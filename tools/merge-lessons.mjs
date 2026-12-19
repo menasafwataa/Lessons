@@ -19,6 +19,7 @@
    - --check بيقول الملاحظات بس من غير ما يكتب أي حاجة.
    ============================================================ */
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
@@ -39,9 +40,38 @@ const DEST = destIdx >= 0 ? args[destIdx + 1] : '';
 const inputs = args.filter((a, i) => a !== '--check' && a !== '--force' && a !== '--dest' && !(destIdx >= 0 && i === destIdx + 1));
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
-const writeJSON = (p, o) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); };
+// ما نكتبش ملف محتواه ما اتغيّرش: الكتابة على ملف سليم بتعمل تعارض لأي وكيل تاني
+let written = 0, skipped = 0;
+function writeJSON(p, o) {
+  const text = JSON.stringify(o);
+  if (fs.existsSync(p)) {
+    try {
+      const cur = fs.readFileSync(p, 'utf8');
+      if (JSON.stringify(JSON.parse(cur)) === text) { skipped += 1; return false; }
+    } catch (e) { /* ملف مش مقروء: نكتبه */ }
+  }
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, text);
+  written += 1;
+  return true;
+}
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const abs = rel => path.join(ROOT, rel);
+
+
+// الفهرس بيتكتب بنفس تنسيق باقي الملفات (مسافة واحدة) — عشان ما يعملش فرق تنسيق مع أي وكيل تاني
+function writeJSONPretty(p, o) {
+  const text = JSON.stringify(o, null, 1) + '\n';
+  if (fs.existsSync(p)) {
+    try {
+      if (fs.readFileSync(p, 'utf8') === text) { skipped += 1; return false; }
+    } catch (e) {}
+  }
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, text);
+  written += 1;
+  return true;
+}
 
 function collect(p, out = []) {
   const st = fs.statSync(p);
@@ -106,12 +136,29 @@ function sumStats(list) {
   return out;
 }
 function termStats(term) {
-  let ready = 0, lessons = 0, questions = 0, exams = 0;
+  let ready = 0, lessons = 0, questions = 0, exams = 0, extraExams = 0, extraLessons = 0;
   for (const u of term.term.units) for (const l of u.lessons) {
     lessons++;
-    if (l.content_ready) { ready++; questions += l.question_count || 0; exams += l.exam_count || 0; }
+    if (!l.content_ready) continue;
+    ready++;
+    questions += l.question_count || 0;
+    exams += l.exam_count || 0;
+    if (l.file) {
+      const extra = path.join(ROOT, 'content', String(l.file).replace(/\.json$/, '-extra.json'));
+      if (fs.existsSync(extra)) {
+        try {
+          const ex = JSON.parse(fs.readFileSync(extra, 'utf8'));
+          questions += Array.isArray(ex.questions) ? ex.questions.length : 0;
+          extraExams += Array.isArray(ex.exams) ? ex.exams.length : 0;
+          extraLessons += 1;
+        } catch (e) {}
+      }
+    }
   }
-  return { units: term.term.units.length, lessons, ready, questions, exams };
+  const out = { units: term.term.units.length, lessons, ready, questions, exams };
+  if (extraExams) out.extraExams = extraExams;
+  if (extraLessons) out.extraLessons = extraLessons;
+  return out;
 }
 
 /* ---------- مدخل الفهرس للمادة/الترم ---------- */
@@ -247,8 +294,10 @@ function main() {
   if (!CHECK) {
     writeJSON(abs(termPath), term);
     ensureIndexEntry(index, term, termRel);
-    writeJSON(abs(INDEX_FILE), index);
-    console.log('\nإحصائيات الترم: ' + JSON.stringify(termStats(term)));
+    writeJSONPretty(abs(INDEX_FILE), index);
+    // الأرقام النهائية بتتحسب بأداة الفهرس الوحيدة — عشان ما يبقاش فيه رقمان مختلفان
+    const bi = spawnSync(process.execPath, ['tools/build-index.mjs'], { stdio: 'inherit' });
+    if (bi.status !== 0) console.log('تحذير: build-index رجع بكود ' + bi.status);
   }
 
   console.log('\n' + (CHECK ? 'فحص' : 'دمج') + ': ' + rows.length + ' ملف درس');
@@ -299,3 +348,4 @@ function findTermEntry(index, term) {
 }
 
 main();
+console.log(`ملفات اتكتبت: ${written} · ملفات ما اتلمستش (محتواها زي ما هو): ${skipped}`);

@@ -20,6 +20,19 @@ const INDEX = path.join(ROOT, 'index.json');
 const META = path.join(ROOT, '_meta.json');
 const CHECK = process.argv.includes('--check');
 
+
+// ما نكتبش ملف محتواه ما اتغيّرش
+function writeIfChanged(p, text) {
+  try {
+    if (fs.existsSync(p)) {
+      const cur = fs.readFileSync(p, 'utf8');
+      if (JSON.stringify(JSON.parse(cur)) === JSON.stringify(JSON.parse(text))) return false;
+    }
+  } catch (e) { /* ملف مش موجود أو مش مقروء */ }
+  fs.writeFileSync(p, text);
+  return true;
+}
+
 const base = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const meta = fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : { grades: {}, subjects: {} };
 
@@ -78,7 +91,7 @@ function termStats(file) {
   let d;
   try { d = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; }
   const units = (d.term && d.term.units) || d.units || [];
-  const stats = { units: units.length, lessons: 0, ready: 0, questions: 0, exams: 0, extraExams: 0, extraLessons: 0 };
+  const stats = { units: units.length, lessons: 0, ready: 0, questions: 0, exams: 0 };
   for (const u of units) {
     for (const l of (u.lessons || [])) {
       stats.lessons += 1;
@@ -93,8 +106,8 @@ function termStats(file) {
         try {
           const ex = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
           stats.questions += Array.isArray(ex.questions) ? ex.questions.length : 0;
-          stats.extraExams += Array.isArray(ex.exams) ? ex.exams.length : 0;
-          stats.extraLessons += 1;
+          stats.extraExams = (stats.extraExams || 0) + (Array.isArray(ex.exams) ? ex.exams.length : 0);
+          stats.extraLessons = (stats.extraLessons || 0) + 1;
         } catch (e) { /* ملف إضافي مش مقروء: مش بنوقف البناء */ }
       }
     }
@@ -245,7 +258,7 @@ if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
 } else {
-  fs.writeFileSync(INDEX, JSON.stringify(base, null, 1) + '\n', 'utf8');
+  const idxChanged = writeIfChanged(INDEX, JSON.stringify(base, null, 1) + '\n');
 
   // ملف الميتا: الأسماء والترتيب والأيقونات — عشان أي إعادة بناء تحافظ عليهم
   const metaOut = { grades: {}, subjects: {} };
@@ -261,11 +274,16 @@ if (CHECK) {
       }
     }
   }
-  fs.writeFileSync(META, JSON.stringify(metaOut, null, 1) + '\n', 'utf8');
+  const metaChanged = writeIfChanged(META, JSON.stringify(metaOut, null, 1) + '\n');
 
   let tot = zero();
   for (const country of base.countries || []) for (const g of country.grades || []) tot = addStats(tot, g.stats || zero());
   console.log(added.length ? 'أضاف:\n  ' + added.join('\n  ') : 'مفيش جديد — الفهرس محدّث');
+  const subsCount = (base.countries || []).reduce((n, c) => n + (c.grades || []).reduce((m, g) => m + (g.subjects || []).length, 0), 0);
+  const newSubs = added.filter(a => a.indexOf('مادة جديدة') === 0).length;
+  console.log(`المواد المسجلة: ${subsCount} · الجديدة: ${newSubs}`);
+  if (!idxChanged) console.log('index.json ما اتلمسش (محتواه زي ما هو)');
+  if (!metaChanged) console.log('_meta.json ما اتلمسش (محتواه زي ما هو)');
   console.log(`TOTAL: ${tot.questions} سؤال · ${tot.ready} درس جاهز`);
   for (const country of base.countries || []) {
     for (const g of country.grades || []) {

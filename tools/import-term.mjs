@@ -38,7 +38,21 @@ if (!TERM_IN || !SUBJECT || !SLUG) {
 }
 
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
-const writeJSON = (p, o) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); };
+// ما نكتبش ملف محتواه ما اتغيّرش: الكتابة على ملف سليم بتعمل تعارض لأي وكيل تاني
+let written = 0, skipped = 0;
+function writeJSON(p, o) {
+  const text = JSON.stringify(o);
+  if (fs.existsSync(p)) {
+    try {
+      const cur = fs.readFileSync(p, 'utf8');
+      if (JSON.stringify(JSON.parse(cur)) === text) { skipped += 1; return false; }
+    } catch (e) { /* ملف مش مقروء: نكتبه */ }
+  }
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, text);
+  written += 1;
+  return true;
+}
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 
 const ORDINALS = { 'الأول': 1, 'الاول': 1, 'الأولى': 1, 'الثاني': 2, 'الثانى': 2, 'الثانية': 2, 'الثالث': 3, 'الثالثة': 3, 'الرابع': 4, 'الرابعة': 4, 'الخامس': 5, 'الخامسة': 5, 'السادس': 6, 'السادسة': 6 };
