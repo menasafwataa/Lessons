@@ -683,13 +683,18 @@
     term.pastExamsLoaded = true;
   }
 
+  // التحميل الجاري بيتشارك: لو حد تاني بيحمّل نفس الملف بنستنى نفس الـpromise
+  // (قبل كده كنا بنرجّع فورًا بقائمة فاضية، فاللينك المباشر لورقة كان بيقول «مش موجودة»)
+  const pendingPast = {};
+
   C.loadPastExams = function (term) {
     if (!term || !term.file) return Promise.resolve(term);
-    if (term.pastExamsLoaded || term.pastExamsLoading) return Promise.resolve(term);
+    if (term.pastExamsLoaded) return Promise.resolve(term);
+    if (term.pastExamsLoading) return pendingPast[term.file] || Promise.resolve(term);
     term.pastExamsLoading = true;
     const path = pastExamsPath(term);
     const key = KEY_PAST + path;
-    return fetch('content/' + path, { cache: 'no-cache' })
+    const job = fetch('content/' + path, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (json) {
         try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
@@ -703,7 +708,13 @@
         else term.pastExams = [];
         term.pastExamsLoaded = true;
       })
-      .then(function () { term.pastExamsLoading = false; return term; });
+      .then(function () {
+        term.pastExamsLoading = false;
+        delete pendingPast[term.file];
+        return term;
+      });
+    pendingPast[term.file] = job;
+    return job;
   };
 
   C.loadTerm = function (subjectId, termId) {

@@ -10,6 +10,11 @@
   let Q = null;        // الجلسة الحالية
   let timerId = null;
 
+  function closePeek() {
+    const b = document.getElementById('peekBox');
+    if (b) b.remove();
+  }
+
   function stopTimer() {
     if (timerId) { clearInterval(timerId); timerId = null; }
   }
@@ -29,6 +34,7 @@
 
   function start(opts) {
     stopTimer();
+    closePeek();
     Q = {
       mode: opts.mode,
       lessonId: opts.lessonId || '',
@@ -411,10 +417,7 @@
     document.body.appendChild(box);
   };
 
-  DR.actions['close-peek'] = function () {
-    const b = document.getElementById('peekBox');
-    if (b) b.remove();
-  };
+  DR.actions['close-peek'] = function () { closePeek(); };
 
   DR.actions['next-q'] = function () {
     if (!Q) return;
@@ -425,6 +428,7 @@
   };
 
   DR.actions['quit-quiz'] = function () {
+    closePeek();
     if (!Q) { DR.go('/home'); return; }
     const back = Q.backTo || (Q.lessonId ? '/lesson/' + Q.lessonId : '/home');
     if (!Q.answers.length) { stopTimer(); Q = null; DR.go(back); return; }
@@ -437,6 +441,7 @@
 
   function finish() {
     stopTimer();
+    closePeek();
     const lesson = C.lessonsById[Q.lessonId];
     const totalLevels = C.baseLevels ? C.baseLevels(lesson) : (lesson ? lesson.exams.length : 5);
     const isExtraExam = !!(Q.exam && Q.exam.extra);
