@@ -51,6 +51,19 @@ function termStats(file) {
     for (const l of (u.lessons || [])) {
       stats.lessons += 1;
       if (!l.file) continue;
+      const lessonPath = path.join(ROOT, 'content', l.file);
+      const lessonExists = fs.existsSync(lessonPath);
+      if (lessonExists && !l.content_ready) {
+        // ملف الدرس موجود ومش متعلّم جاهز = شغل خلص وضاع من الموقع. ده خطأ مش تحذير.
+        errors.push(`درس ملفه موجود ومش متعلّم جاهز: ${l.file}`);
+        continue;
+      }
+      if (!lessonExists) {
+        // مدخل في الفهرس لسه من غير ملف = درس لسه ما اتكتبش (مش خطأ)
+        if (l.content_ready) errors.push(`درس متعلّم جاهز وملفه مش موجود: ${l.file}`);
+        else warn.push(`درس لسه من غير ملف: ${l.file}`);
+        continue;
+      }
       if (!l.content_ready) {
         warn.push(`درس فيه ملف بس مش متعلّم جاهز: ${l.file}`);
         continue;
@@ -104,6 +117,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 let changed = 0;
 const warnings = [];
+const errors = [];
 
 for (const country of idx.countries || []) {
   for (const grade of country.grades || []) {
@@ -135,8 +149,14 @@ for (const country of idx.countries || []) {
     console.log(`${grade.name}: ${s.ready} درس جاهز · ${s.questions} سؤال · ${s.exams} امتحان`);
   }
 }
+if (errors.length) {
+  console.log('\nأخطاء (' + errors.length + '):');
+  errors.slice(0, 40).forEach(e => console.log('  ! ' + e));
+  if (errors.length > 40) console.log('  … و' + (errors.length - 40) + ' كمان');
+}
 if (warnings.length) {
   console.log('\nتحذيرات (' + warnings.length + '):');
   warnings.slice(0, 40).forEach(w => console.log('  -', w));
   if (warnings.length > 40) console.log('  … و' + (warnings.length - 40) + ' كمان');
 }
+if (errors.length) process.exitCode = 1;
