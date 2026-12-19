@@ -17,6 +17,7 @@
     gradeId: '',
     termId: '',       // الترم المختار للصف (term-1 / term-2)
     name: '',
+    parentPhone: '',   // رقم واتساب ولي الأمر — للتقرير الأسبوعي (wa.me، مش API مدفوع)
     progress: {},      // lessonId -> { levels: {1:{best,passed,at,tries}}, answered, correct, lastAt, completedAt }
     review: {},        // questionId -> { lessonId, step, due, wrong, lastAt }
     lastLesson: '',
@@ -74,6 +75,22 @@
     setGrade(gradeId) { state.gradeId = gradeId; state.termId = ''; save(); },
     setTerm(termId) { state.termId = termId || ''; save(); },
     setName(name) { state.name = String(name || '').slice(0, 40); save(); },
+
+    // رقم واتساب ولي الأمر: بنخزنه أرقام بس، وبنحوّل المصري (01…) لـ(201…)
+    setParentPhone(v) {
+      const digits = String(v || '').replace(/[^0-9]/g, '');
+      state.parentPhone = digits;
+      save();
+      return digits;
+    },
+    whatsappNumber() {
+      let d = String(state.parentPhone || '').replace(/[^0-9]/g, '');
+      if (!d) return '';
+      if (d.indexOf('00') === 0) d = d.slice(2);
+      if (d.length === 11 && d.charAt(0) === '0') d = '20' + d.slice(1);
+      if (d.length === 10 && d.charAt(0) === '1') d = '20' + d;
+      return d;
+    },
 
     setRole(role) {
       if (['student', 'teacher', 'parent'].indexOf(role) < 0) return;

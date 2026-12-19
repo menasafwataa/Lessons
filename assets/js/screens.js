@@ -1053,10 +1053,26 @@
         '<span class="gc-t"><b>اكتب اسم الطالب</b><span>عشان اسمه يبان في التقرير اللي هتبعته</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
-    html += '<button class="btn btn-primary wide big" data-act="share-report">ابعت التقرير</button>' +
+    const wa = S.whatsappNumber();
+    html += '<button class="btn btn-primary wide big" data-act="share-whatsapp">' +
+      (wa ? 'ابعت على واتساب (' + esc(wa) + ')' : 'ابعت على واتساب — اكتب رقم ولي الأمر') + '</button>' +
+      '<button class="btn btn-ghost wide" data-act="share-report">نسخ / مشاركة التقرير</button>' +
       '<p class="tiny muted center">التقرير بيتكوّن من نشاط الطالب على الجهاز نفسه — مفيش بيانات بتطلع لأي حد غير اللي تبعتهوله بنفسك.</p>' +
       '</div></div>';
     return html;
+  };
+
+  // واتساب من غير API مدفوع: لينك wa.me جاهز بالرسالة — بيفتح واتساب على الجهاز
+  DR.actions['share-whatsapp'] = function () {
+    const w = S.weekStats(7);
+    const text = DR.reportText(w);
+    const num = S.whatsappNumber();
+    if (!num) { DR.toast('اكتب رقم ولي الأمر في الإعدادات الأول'); DR.go('/settings'); return; }
+    const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    DR.toast('بنفتح واتساب…');
   };
 
   DR.actions['share-report'] = function () {

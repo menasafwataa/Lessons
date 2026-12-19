@@ -20,6 +20,11 @@
       '<button class="btn btn-sm btn-primary" data-act="save-name">حفظ</button></div>' +
       '<p class="tiny muted">الاسم بيظهر في شاشة تقدمك بس. مش مطلوب للتسجيل.</p></div>' +
 
+      '<div class="card block"><div class="block-h"><span class="bh-ico">📱</span><b>رقم واتساب ولي الأمر</b></div>' +
+      '<div class="field"><input id="parentPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="مثال: 01012345678" value="' + esc(st.parentPhone || '') + '">' +
+      '<button class="btn btn-sm btn-primary" data-act="save-parent-phone">حفظ</button></div>' +
+      '<p class="tiny muted">التقرير الأسبوعي بيتبعت على الرقم ده من زرار واحد في شاشة التقرير — من غير أي دفع ولا سيرفر.</p></div>' +
+
       '<div class="card block"><div class="block-h"><span class="bh-ico">🌍</span><b>الدولة</b></div>' +
       '<div class="row-between"><span>' + (C.countryOf(st.gradeId) ? (C.countryOf(st.gradeId).icon + ' ' + esc(C.countryOf(st.gradeId).name)) : esc(((C.selectableCountries || [])[0] || {}).name || '—')) + '</span>' +
       '<button class="btn btn-sm btn-ghost" data-act="open-countries">تغيير</button></div></div>' +
@@ -61,6 +66,14 @@
     if (!el) return;
     VideoStore.keys().then(function (k) { el.textContent = k.length ? k.length + ' فيديو' : 'مفيش'; })
       .catch(function () { el.textContent = '—'; });
+  };
+
+  DR.actions['save-parent-phone'] = function () {
+    const el = document.getElementById('parentPhoneInput');
+    const num = S.setParentPhone(el ? el.value : '');
+    if (!num) { DR.toast('اكتب رقم صحيح'); return; }
+    DR.toast('اتحفظ: ' + S.whatsappNumber());
+    DR.render();
   };
 
   DR.actions['save-name'] = function () {
