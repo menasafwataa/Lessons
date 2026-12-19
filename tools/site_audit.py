@@ -277,6 +277,15 @@ def main():
                 except Exception as ex:
                     print('!! %s: %s' % (f, ex))
                     continue
+                # ملف الأسئلة الإضافي جنب الدرس (-extra.json) جزء من بنك الطالب، فلازم يتفحص
+                _extra = os.path.join(CONTENT, re.sub(r'\.json$', '', f) + '-extra.json')
+                if os.path.exists(_extra):
+                    try:
+                        _ex = json.load(open(_extra, encoding='utf-8'))
+                        lesson = dict(lesson)
+                        lesson['questions'] = list(lesson.get('questions', [])) + list(_ex.get('questions', []))
+                    except Exception as ex:
+                        print('!! %s: %s' % (_extra, ex))
                 for q in lesson.get('questions', []):
                     nq += 1
                     _e = as_expression(str(q.get('question', '')))
