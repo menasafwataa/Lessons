@@ -424,7 +424,9 @@
     return {
       id: lesson.id + '#' + (extra ? 'extra-' : '') + (e.id || ('exam-' + (ei + 1))),
       level: levelOffset + (e.level || e.order || (ei + 1)),
-      title: e.title || (extra ? ('امتحان تدريب إضافي ' + (ei + 1)) : ('امتحان المستوى ' + (ei + 1))),
+      // عناوين التدريب الإضافي بنولّدها إحنا: عناوين الملفات كلها نسخة واحدة مكرّرة
+      // («امتحان إضافي ١ — تدريب من برّه الكتاب») ومش بتاعة الدرس، فمش بنستخدمها.
+      title: extra ? ('امتحان تدريب إضافي — ' + (ei + 1)) : (e.title || ('امتحان المستوى ' + (ei + 1))),
       levelLabel: e.level_label || '',
       totalScore: total,
       passScore: passScore,
