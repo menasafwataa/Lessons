@@ -489,7 +489,9 @@
         count: e.question_count || qs,
         paperClass: cls,
         source: (e.source && (e.source.name || e.source.title)) || e.source_name || '',
-        note: e.note || ''
+        note: e.note || '',
+        // ملاحظة مفتاح الإجابة: «الإجابات مراجَعة ومش منشورة من الوزارة» — بتتعرض للطالب
+        answerNote: String(e.answer_key_note || '')
       };
     });
     term.pastExamsLoaded = true;

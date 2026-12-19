@@ -349,7 +349,9 @@
             html += '<div class="lesson-row past-row">' +
               '<span class="lr-t"><b>' + esc(e.title) + '</b>' +
               '<span>' + (e.year ? esc(e.year) + ' · ' : '') + (e.count ? e.count + ' سؤال' : '') +
-              (e.source ? ' · ' + esc(e.source) : '') + '</span></span></div>';
+              (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
+              (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '') +
+              '</span></div>';
           });
           html += '</div>';
         });
