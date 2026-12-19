@@ -385,6 +385,7 @@
           html += '</section>';
           return;
         }
+      const videoLessons = [];
       (term && term.loaded ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;
         html += '<section class="unit">' +
@@ -394,6 +395,8 @@
         unit.lessons.forEach(function (l, li) {
           const typeTag = (l.type && l.type !== 'درس' && l.title.indexOf(l.type) === -1)
             ? '<span class="type-tag">' + esc(l.type) + '</span>' : '';
+          // فيديوهات المادة: بنجمع بس الدروس اللي ليها فيديو فعلاً
+          if (l.video || l.download) videoLessons.push({ id: l.id, title: l.title, unit: unit.name, video: l.video || '', download: !!l.download });
           if (!l.ready) {
             html += '<div class="lesson-row locked">' +
               '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
@@ -456,6 +459,21 @@
                 '<span class="soon-chip">قريبًا</span></div>';
           });
           html += '</div>';
+        });
+        html += '</section>';
+      }
+
+      // قسم الفيديوهات: ما بيظهرش خالص لو المادة ملهاش فيديوهات (ولا بيعطّل أي حاجة)
+      if (videoLessons.length) {
+        html += '<section class="unit vids-sec">' +
+          '<div class="unit-h"><span class="u-n">🎬</span><b>فيديوهات المادة</b>' +
+          '<span class="u-c">' + videoLessons.length + ' فيديو</span></div>';
+        videoLessons.forEach(function (v) {
+          html += '<a class="lesson-row vid-row" href="#/lesson/' + v.id + '">' +
+            '<span class="lr-ico vid-ico">' + DR.icon('play') + '</span>' +
+            '<span class="lr-t"><b>' + esc(v.title) + '</b>' +
+            '<span>' + esc(v.unit) + (v.download ? ' · بيتشاهد أوفلاين' : ' · على يوتيوب') + '</span></span>' +
+            '<span class="lr-dots">' + DR.icon('back') + '</span></a>';
         });
         html += '</section>';
       }
