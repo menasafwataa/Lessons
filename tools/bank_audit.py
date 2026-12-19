@@ -58,6 +58,8 @@ def value(s):
         return num * U[rest]
     return None
 
+UNKNOWN=[]
+
 def scan(path):
     rows = []
     try:
@@ -68,6 +70,9 @@ def scan(path):
     if not isinstance(qs, list):
         return rows
     for q in qs:
+        for o in (q.get('options') or []):
+            if isinstance(o, str) and o.strip() and value(o) is None and not re.fullmatch(r'[^\d]*', o.strip()):
+                UNKNOWN.append((path, q.get('id'), o))
         qtext = (q.get('question') or '')
         if any(k in qtext for k in ['لا يساوي', 'لا تساوي', 'لا يكافئ', 'ليس من', 'does not', "doesn't", 'NOT ']):
             continue
@@ -124,6 +129,13 @@ def main():
         print('  ', k, v)
     for r in rows[:20]:
         print('-', os.path.relpath(r[0], CONTENT), r[1], r[2], '|', (r[3] or '')[:55], '|', r[5])
+    # تحذير: اختيارات فيها أرقام والأداة مش قادرة تفهمها — السكوت عنها أخطر من العيب نفسه
+    if UNKNOWN:
+        print('unknown_value_options:', len(UNKNOWN), '(الأداة مش فاهمة قيمتهم — راجعهم)')
+        for u in UNKNOWN[:10]:
+            print('  ?', os.path.relpath(u[0], CONTENT), u[1], repr(u[2]))
+    else:
+        print('unknown_value_options: 0')
     print('wrote', outp)
 
 if __name__ == '__main__':
