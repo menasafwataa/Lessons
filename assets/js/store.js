@@ -15,6 +15,7 @@
     v: 1,
     countryId: '',
     gradeId: '',
+    termId: '',       // الترم المختار للصف (term-1 / term-2)
     name: '',
     progress: {},      // lessonId -> { levels: {1:{best,passed,at,tries}}, answered, correct, lastAt, completedAt }
     review: {},        // questionId -> { lessonId, step, due, wrong, lastAt }
@@ -70,7 +71,8 @@
     save: save,
 
     setCountry(countryId) { state.countryId = countryId; save(); },
-    setGrade(gradeId) { state.gradeId = gradeId; save(); },
+    setGrade(gradeId) { state.gradeId = gradeId; state.termId = ''; save(); },
+    setTerm(termId) { state.termId = termId || ''; save(); },
     setName(name) { state.name = String(name || '').slice(0, 40); save(); },
 
     setRole(role) {

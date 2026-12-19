@@ -302,6 +302,28 @@
   };
 
   // الترتيب: دولة → صف → مادة. لو فيه دولة واحدة فيها محتوى بنعديها على طول.
+
+  // ترامات الصف: بنجمعها من مواد الصف نفسه
+  DR.gradeTerms = function (grade) {
+    const out = [], seen = {};
+    (grade.subjects || []).forEach(function (sub) {
+      (sub.terms || []).forEach(function (t) {
+        if (!seen[t.id]) {
+          seen[t.id] = { id: t.id, name: t.name || t.id, ready: false, subjects: 0, lessons: 0, questions: 0, subjectsReady: 0 };
+          out.push(seen[t.id]);
+        }
+        const e = seen[t.id];
+        const st = t.stats || {};
+        if (t.ready) { e.ready = true; e.subjectsReady += 1; }
+        e.subjects += 1;
+        e.lessons += (st.ready || 0);
+        e.questions += (st.questions || 0);
+      });
+    });
+    out.sort(function (a, b) { return (a.id === 'term-2' ? 1 : 0) - (b.id === 'term-2' ? 1 : 0); });
+    return out;
+  };
+
   DR.defaultRoute = function () {
     const st = DR.S.state;
     const sel = DR.C.selectableCountries || [];
@@ -309,7 +331,12 @@
       if (sel.length === 1) DR.S.setCountry(sel[0].id);
       else return '/countries';
     }
-    return DR.S.state.gradeId ? '/home' : '/grades';
+    if (!DR.S.state.gradeId) return '/grades';
+    const g = DR.C.gradeById[DR.S.state.gradeId];
+    const terms = g ? DR.gradeTerms(g).filter(function (t) { return t.ready; }) : [];
+    // الصفوف اللي فيها ترم واحد بتدخل على المواد على طول
+    if (terms.length > 1 && !DR.S.state.termId) return '/terms';
+    return '/home';
   };
 
   DR.navItems = function () {

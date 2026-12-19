@@ -138,7 +138,9 @@
       return;
     }
     S.setGrade(id);
-    DR.go('/home');
+    const readyTerms = DR.gradeTerms(g).filter(function (t) { return t.ready; });
+    if (readyTerms.length > 1) { S.setTerm(''); DR.go('/terms'); }
+    else { S.setTerm(readyTerms.length ? readyTerms[0].id : ''); DR.go('/home'); }
   };
 
   DR.actions['toggle-grade-more'] = function () {
@@ -148,13 +150,56 @@
 
   DR.actions['go-settings'] = function () { DR.go('/settings'); };
 
+
+  /* ---------------- الترم ---------------- */
+  DR.screens.terms = function () {
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+    if (!grade) return '';
+    const terms = DR.gradeTerms(grade).filter(function (t) { return t.ready; });
+    let html = '<div class="screen">' +
+      DR.topbar({ title: 'اختار الترم', sub: grade.name }) +
+      '<div class="pad">' +
+      '<section class="card hero"><div class="hero-t"><b>' + esc(grade.name) + '</b>' +
+      '<span>اختار الفصل الدراسي، وبعدها هتلاقي مواد الترم ده.</span></div></section>';
+
+    terms.forEach(function (t) {
+      html += '<button class="card term-row" data-act="pick-term-grade" data-term="' + t.id + '">' +
+        '<span class="tr-ico">' + DR.icon('book') + '</span>' +
+        '<span class="tr-t"><b>' + esc(t.name) + '</b>' +
+        '<span>' + t.subjectsReady + ' مواد · ' + t.lessons + ' درس · ' + t.questions + ' سؤال</span></span>' +
+        '<span class="gc-go">' + DR.icon('back') + '</span></button>';
+    });
+
+    if (!terms.length) {
+      html += '<div class="card empty big"><span class="e-ico">🚧</span><b>منهج ' + esc(grade.name) + ' لسه بيتجهّز</b>' +
+        '<span>الترامات هتظهر هنا أول ما المحتوى ينزل.</span></div>';
+    }
+    html += '</div></div>';
+    return html;
+  };
+
+  DR.actions['pick-term-grade'] = function (el) {
+    const id = el.getAttribute('data-term');
+    if (!id) return;
+    S.setTerm(id);
+    DR.go('/home');
+  };
+
   /* ---------------- الرئيسية ---------------- */
   DR.screens.home = function () {
     const st = S.state;
     const grade = C.gradeById[st.gradeId];
     if (!grade) return '';
-    const totalLessons = grade.stats ? grade.stats.ready : 0;
-    const totalExams = grade.stats ? grade.stats.exams : 0;
+    const termId = st.termId || (DR.gradeTerms(grade).filter(t => t.ready)[0] || {}).id || '';
+    const termOf = function (sub) { return (sub.terms || []).filter(function (t) { return t.id === termId; })[0] || null; };
+    const termTotals = grade.subjects.reduce(function (acc, sub) {
+      const t = termOf(sub), stt = (t && t.stats) || {};
+      acc.ready += (stt.ready || 0); acc.exams += (stt.exams || 0);
+      return acc;
+    }, { ready: 0, exams: 0 });
+    const totalLessons = termTotals.ready;
+    const totalExams = termTotals.exams;
     const pct = S.gradePct(grade);
     const doneLessons = S.completedLessons(grade);
     const reviewN = S.reviewCount();
@@ -170,8 +215,18 @@
 
     let html = '<div class="screen">' +
       '<header class="home-top">' +
-      '<div class="ht-r"><span class="hi">' + DR.hello() + (st.name ? '، ' + esc(st.name) : '') + '</span>' +
-      '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + DR.gradeIcon(16) + ' ' + esc(grade.name) + ' <i>تغيير</i></button></div>' +
+      '<div class="ht-r">' +
+      ((DR.gradeTerms(grade).filter(t => t.ready).length > 1)
+        ? '<button class="icon-btn" data-act="open-terms" aria-label="رجوع للترم">' + DR.icon('back') + '</button>'
+        : '') +
+      '<span class="hi">' + DR.hello() + (st.name ? '، ' + esc(st.name) : '') + '</span>' +
+      '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + DR.gradeIcon(16) + ' ' + esc(grade.name) + ' <i>تغيير</i></button>' +
+      (function () {
+        const readyTerms = DR.gradeTerms(grade).filter(function (t) { return t.ready; });
+        if (readyTerms.length < 2) return '';
+        const cur = readyTerms.filter(function (t) { return t.id === (st.termId || readyTerms[0].id); })[0] || readyTerms[0];
+        return '<button class="grade-chip" data-act="open-terms" style="--c:' + grade.color + '">' + DR.icon('book') + ' ' + esc(cur.name) + ' <i>تغيير</i></button>';
+      })() + '</div>' +
       '<div class="avatar">' + DR.gradeIcon(20) + '</div>' +
       '</header>' +
       ((st.role && st.role !== 'student')
@@ -223,16 +278,21 @@
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
-    const readySubs = grade.subjects.filter(s => s.ready);
-    const soonSubs = grade.subjects.filter(s => !s.ready);
+    // المواد بتاعت الترم المختار بس
+    const readySubs = grade.subjects.filter(s => { const t = termOf(s); return !!(t && t.ready); });
+    const soonSubs = grade.subjects.filter(s => { const t = termOf(s); return !!(t && !t.ready); });
 
-    html += '<h2 class="sec-h">المواد</h2>';
+    const secName = (DR.gradeTerms(grade).filter(function (t) { return t.id === termId; })[0] || {}).name || '';
+    html += '<h2 class="sec-h">' + (secName ? 'مواد ' + esc(secName) : 'المواد') + '</h2>';
     readySubs.forEach(function (sub) {
       const p = S.subjectPct(sub);
       html += '<a class="card subj" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
         '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
-        '<span>' + statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز · ' + statsOf(sub).questions + ' سؤال</span>' +
+        '<span>' + (function () {
+          const t = termOf(sub), stt = (t && t.stats) || {};
+          return (stt.units || 0) + ' وحدات · ' + (stt.ready || 0) + ' درس جاهز · ' + (stt.questions || 0) + ' سؤال';
+        })() + '</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span>' +
         '</span>' +
         '<span class="s-pct">' + p + '<small>%</small></span></a>';
@@ -257,6 +317,7 @@
   };
 
   DR.actions['open-grades'] = function () { DR.go('/grades'); };
+  DR.actions['open-terms'] = function () { DR.go('/terms'); };
 
   DR.actions['toggle-soon-subs'] = function () {
     soonOpen = !soonOpen;
@@ -293,7 +354,10 @@
           : '<a class="btn btn-primary" href="#/grades">اختار صف تاني</a>') +
         '</div>';
     } else {
-      const terms = sub.terms;
+      const terms = sub.terms.slice().sort(function (a, b) {
+        const sel = S.state.termId;
+        return (b.id === sel ? 1 : 0) - (a.id === sel ? 1 : 0);
+      });
 
       // كل ترم جاهز بيتحمّل، وكل ترم بيظهر قسم لوحده بعنوانه
       terms.forEach(function (t) {
