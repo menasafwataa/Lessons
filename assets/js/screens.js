@@ -525,7 +525,7 @@
           '<span class="bh-tag">' + l.extraExams.length + ' تدريب · مفتوح</span></div>' +
           '<p class="block-p">تدريبات زيادة على نفس الدرس — مفتوحة دايمًا، مش مستويات ومش بتقفل اللي بعدها.</p>' +
           '<div class="levels">' +
-          l.extraExams.map(function (ex, i) {
+          (DR._showAllExtra ? l.extraExams : l.extraExams.slice(0, 8)).map(function (ex, i) {
             const best = S.level(l.id, ex.level);
             return '<div class="lvl open">' +
               '<span class="lvl-n">' + (i + 1) + '</span>' +
@@ -535,7 +535,13 @@
               '<button class="btn btn-sm btn-ghost" data-act="start-exam" data-id="' + l.id + '" data-l="' + ex.level + '" data-extra="1">ابدأ</button>' +
               '</div>';
           }).join('') +
-          '</div></article>'
+          '</div>' +
+          (l.extraExams.length > 8
+            ? (DR._showAllExtra
+                ? '<button class="btn btn-sm btn-ghost" data-act="toggle-extra">اعرض أقل</button>'
+                : '<button class="btn btn-sm btn-ghost" data-act="toggle-extra">اعرض كل التدريبات (' + l.extraExams.length + ')</button>')
+            : '') +
+          '</article>'
         : '') +
       '</div></div>';
     return html;
@@ -633,6 +639,11 @@
       '<button class="btn btn-primary wide big" data-act="start-explain" data-id="' + l.id + '">ابدأ الأسئلة</button>' +
       '</div></div>';
     return html;
+  };
+
+  DR.actions['toggle-extra'] = function () {
+    DR._showAllExtra = !DR._showAllExtra;
+    DR.render();
   };
 
   DR.actions['start-explain'] = function (el) {
