@@ -201,7 +201,7 @@
     // التدريب الإضافي مفتوح دايمًا — القفل على مستويات الدرس الأساسية بس
     if (!isExtra && !S.isLevelUnlocked(lesson.id, level)) { DR.toast('لازم تنجح المستوى اللي قبله الأول'); return; }
     ensureLesson(lesson, function () {
-      const built = isExtra ? QE.buildExam(lesson, level, { extra: true }) : QE.buildExam(lesson, level);
+      const built = QE.buildExam(lesson, level);
       if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
       start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
     });

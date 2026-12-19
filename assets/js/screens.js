@@ -429,7 +429,8 @@
     const cur = S.currentLevel(l.id, totalLevels);
     const rec = S.lessonRec(l.id);
     const bankPct = qCount ? Math.min(100, Math.round((rec.answered || 0) / qCount * 100)) : 0;
-    const levelMeta = l.levels.length ? l.levels : l.exams.map(function (ex) {
+    const coreLevels = (l.levels || []).filter(function (x) { return !x.extra; });
+    const levelMeta = coreLevels.length ? coreLevels : l.exams.filter(function (ex) { return !ex.extra; }).map(function (ex) {
       return { level: ex.level, label: ex.levelLabel, passPercent: ex.passPercent, totalScore: ex.totalScore, minutes: ex.minutes, count: ex.items.length };
     });
     const hasVideo = !!(l.video || l.download);
@@ -520,26 +521,30 @@
       '</article>' +
 
       /* تدريب إضافي: امتحانات مفتوحة، مش مستويات ومش بتقفل حاجة */
-      ((l.extraExams && l.extraExams.length)
+      (((l.extraExams && l.extraExams.length) || (l.practiceLevels && l.practiceLevels.length))
         ? '<article class="card block"><div class="block-h"><span class="bh-ico">➕</span><b>تدريب إضافي</b>' +
-          '<span class="bh-tag">' + l.extraExams.length + ' تدريب · مفتوح</span></div>' +
+          '<span class="bh-tag">' + ((l.extraExams && l.extraExams.length) || l.practiceLevels.length) + ' تدريب · مفتوح</span></div>' +
           '<p class="block-p">تدريبات زيادة على نفس الدرس — مفتوحة دايمًا، مش مستويات ومش بتقفل اللي بعدها.</p>' +
           '<div class="levels">' +
-          (DR._showAllExtra ? l.extraExams : l.extraExams.slice(0, 8)).map(function (ex, i) {
+          (function () {
+            if (l.extraExams && l.extraExams.length) return DR._showAllExtra ? l.extraExams : l.extraExams.slice(0, 8);
+            const pl = l.practiceLevels || [];
+            return DR._showAllExtra ? pl : pl.slice(0, 8);
+          })().map(function (ex, i) {
             const best = S.level(l.id, ex.level);
             return '<div class="lvl open">' +
               '<span class="lvl-n">' + (i + 1) + '</span>' +
-              '<span class="lvl-t"><b>' + esc(ex.title || ('تدريب إضافي ' + (i + 1))) + '</b>' +
-              '<span>' + ex.items.length + ' سؤال · النجاح ' + (ex.passPercent || 50) + '٪' +
-              (best && best.best ? ' · أحسن نتيجة ' + best.best + '/' + ex.totalScore : '') + '</span></span>' +
+              '<span class="lvl-t"><b>' + esc(ex.title || ex.label || ('تدريب إضافي ' + (i + 1))) + '</b>' +
+              '<span>' + ((ex.items && ex.items.length) || ex.count || 0) + ' سؤال · النجاح ' + (ex.passPercent || ex.pass_percentage || 50) + '٪' +
+              (best && best.best ? ' · أحسن نتيجة ' + best.best + '/' + (ex.totalScore || 100) : '') + '</span></span>' +
               '<button class="btn btn-sm btn-ghost" data-act="start-exam" data-id="' + l.id + '" data-l="' + ex.level + '" data-extra="1">ابدأ</button>' +
               '</div>';
           }).join('') +
           '</div>' +
-          (l.extraExams.length > 8
+          ((((l.extraExams && l.extraExams.length) || (l.practiceLevels && l.practiceLevels.length))) > 8
             ? (DR._showAllExtra
                 ? '<button class="btn btn-sm btn-ghost" data-act="toggle-extra">اعرض أقل</button>'
-                : '<button class="btn btn-sm btn-ghost" data-act="toggle-extra">اعرض كل التدريبات (' + l.extraExams.length + ')</button>')
+                : '<button class="btn btn-sm btn-ghost" data-act="toggle-extra">اعرض كل التدريبات (' + ((l.extraExams && l.extraExams.length) || l.practiceLevels.length) + ')</button>')
             : '') +
           '</article>'
         : '') +

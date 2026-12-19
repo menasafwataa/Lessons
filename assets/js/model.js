@@ -264,9 +264,11 @@
           lesson.questionCount = l.question_count || 0;
           lesson.examCount = l.exam_count || 0;
           lesson.levels = (l.levels || []).map(function (e, ei) {
+            const lbl = e.label || '';
             return {
               level: e.level || (ei + 1),
-              label: e.label || '',
+              label: lbl,
+              extra: /^\s*تدريب/.test(lbl),
               passScore: (typeof e.pass_score === 'number') ? e.pass_score : 50,
               totalScore: e.total_score || 100,
               passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : 50,
@@ -274,6 +276,11 @@
               count: e.count || 0
             };
           });
+
+          const practice = lesson.levels.filter(function (x) { return x.extra; });
+          lesson.practiceLevels = practice;
+          const coreLevels = lesson.levels.filter(function (x) { return !x.extra; }).length;
+          if (coreLevels) lesson.baseExamCount = coreLevels;
 
           lessonsById[lessonId] = lesson;
           return lesson;
@@ -385,6 +392,8 @@
     lesson.exams = (json.exams || []).map(function (e, ei) {
       return normExam(e, lesson, ei, 0, false);
     });
+    // ملف الدرس نفسه بيقول عدد المستويات الحقيقية — أي حاجة زيادة بتيجي من -extra.json
+    lesson.baseExamCount = lesson.exams.length;
 
     lesson.questions.forEach(function (q) { questionsById[q.id] = q; });
     lesson.exams.forEach(function (ex) {

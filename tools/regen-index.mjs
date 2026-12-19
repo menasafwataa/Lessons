@@ -56,18 +56,15 @@ function termStats(file) {
         continue;
       }
       stats.ready += 1;
-      let q = l.question_count;
-      let e = l.exam_count;
-      if (typeof q !== 'number' || typeof e !== 'number') {
-        const c = lessonCounts(l.file);
-        if (c) {
-          if (typeof q !== 'number') q = c.questions;
-          if (typeof e !== 'number') e = c.exams;
-          warn.push(`أرقام ناقصة في ${l.file} — اتحسبت من الملف (${q} سؤال، ${e} امتحان)`);
-        } else {
-          warn.push(`مش قادر أقرا ملف الدرس: ${l.file}`);
-          q = q || 0; e = e || 0;
-        }
+      // الأرقام من ملف الدرس نفسه (مش من عدّادات term1.json) — عشان مايتحسبوش مرتين
+      let q = 0;
+      let e = 0;
+      const c = lessonCounts(l.file);
+      if (c) {
+        q = c.questions;
+        e = c.exams;
+      } else {
+        warn.push(`مش قادر أقرا ملف الدرس: ${l.file}`);
       }
       stats.questions += q || 0;
       stats.exams += e || 0;
@@ -79,8 +76,10 @@ function termStats(file) {
           const ex = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
           const xq = Array.isArray(ex.questions) ? ex.questions.length : 0;
           const xe = Array.isArray(ex.exams) ? ex.exams.length : 0;
+          // الأسئلة الإضافية بتتحسب في مجموع الأسئلة، لكن الامتحانات الإضافية
+          // مش مستويات — بتتحسب في عدّاد لوحده عشان «امتحان على مستويات» يفضل صح.
           stats.questions += xq;
-          stats.exams += xe;
+          stats.extraExams = (stats.extraExams || 0) + xe;
           stats.extraLessons = (stats.extraLessons || 0) + 1;
         } catch (e2) {
           warn.push(`ملف إضافي مش مقروء: ${extraFileOf(l.file)}`);
@@ -92,7 +91,15 @@ function termStats(file) {
 }
 
 const zero = () => ({ units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 });
-const add = (a, b) => ({ units: a.units + b.units, lessons: a.lessons + b.lessons, ready: a.ready + b.ready, questions: a.questions + b.questions, exams: a.exams + b.exams });
+const add = (a, b) => ({
+  units: a.units + b.units,
+  lessons: a.lessons + b.lessons,
+  ready: a.ready + b.ready,
+  questions: a.questions + b.questions,
+  exams: a.exams + b.exams,
+  extraExams: (a.extraExams || 0) + (b.extraExams || 0),
+  extraLessons: (a.extraLessons || 0) + (b.extraLessons || 0)
+});
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 let changed = 0;
