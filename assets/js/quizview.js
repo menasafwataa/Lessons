@@ -231,12 +231,24 @@
   }
 
   // بنك أسئلة الدرس — بيتنادى من صفحة الدرس ومن شاشة الشرح (زرار «ابدأ الأسئلة»)
+  // بنفصل الأسئلة المفتوحة (المقالية) عن المصححة: مش بتتصحح ومش بتحسب في الدرجة
+  function splitOpen(items) {
+    const graded = [], essays = [];
+    (items || []).forEach(function (it) {
+      const q = it && it.q;
+      if (q && q.type === 'open') essays.push({ no: essays.length + 1, text: q.text, modelAnswer: q.modelAnswer || '', explain: q.explain || '' });
+      else graded.push(it);
+    });
+    return { graded: graded, essays: essays };
+  }
+
   DR.startBank = function (lessonId) {
     const lesson = C.lessonsById[lessonId];
     if (!lesson) return;
     ensureLesson(lesson, function () {
       if (!lesson.questions.length) { DR.toast('الدرس ده لسه مش جاهز'); return; }
-      start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+      const sp = splitOpen(QE.buildBank(lesson));
+      start({ mode: 'bank', lessonId: lesson.id, items: sp.graded, essays: sp.essays });
     });
   };
 
@@ -289,7 +301,8 @@
     ensureLesson(lesson, function () {
       const built = QE.buildExam(lesson, level);
       if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
-      start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
+      const sp = splitOpen(built.items);
+      start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: sp.graded, essays: sp.essays });
     });
   };
 
@@ -569,7 +582,8 @@
       const built = QE.buildExam(lesson, Q.level);
       if (built) start({ mode: 'exam', lessonId: lesson.id, level: Q.level, exam: built.exam, items: built.items });
     } else if (Q.mode === 'bank' && lesson) {
-      start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+      const sp = splitOpen(QE.buildBank(lesson));
+      start({ mode: 'bank', lessonId: lesson.id, items: sp.graded, essays: sp.essays });
     } else if (Q.mode === 'review') {
       const items = QE.buildReview(S.reviewDue());
       if (!items.length) { DR.go('/review'); return; }
