@@ -705,6 +705,12 @@
 
     if (!l.loaded) return explainLoading(l, subLine);
 
+  // نص عربي وإنجليزي مخلوط: نعزل كل مقطع عربي في <bdi dir="rtl"> عشان اتجاهه ما يقلبش الجملة
+  const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u060C\u061B\u061F\u00AB\u00BB\u2026\u0660-\u0669.,!?():;'"\/\-\u2013\u2014]*[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]|[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  function bidiHtml(p) {
+    return esc(p).replace(AR_RUN, function (m) { return '<bdi dir="rtl">' + m + '</bdi>'; });
+  }
+
     const secs = l.explanation || [];
     const lastPage = secs.reduce(function (n, s) { return Math.max(n, s.page || 0); }, 0);
 
@@ -722,9 +728,9 @@
     secs.forEach(function (s, i) {
       html += '<section class="ex-sec">' +
         '<div class="ex-h"><span class="ex-n">' + (i + 1) + '</span>' +
-        '<h2>' + esc(s.heading) + '</h2>' +
+        '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
         (s.page ? '<span class="ex-pg">صفحة ' + s.page + '</span>' : '') + '</div>' +
-        '<div class="ex-body">' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '<div class="ex-body">' + s.body.map(function (p) { return '<p dir="auto">' + bidiHtml(p) + '</p>'; }).join('') + '</div>' +
         '</section>';
     });
 
