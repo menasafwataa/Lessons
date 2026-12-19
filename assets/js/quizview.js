@@ -196,10 +196,12 @@
   DR.actions['start-exam'] = function (el) {
     const lesson = C.lessonsById[el.getAttribute('data-id')];
     const level = parseInt(el.getAttribute('data-l'), 10);
+    const isExtra = el.getAttribute('data-extra') === '1';
     if (!lesson) return;
-    if (!S.isLevelUnlocked(lesson.id, level)) { DR.toast('لازم تنجح المستوى اللي قبله الأول'); return; }
+    // التدريب الإضافي مفتوح دايمًا — القفل على مستويات الدرس الأساسية بس
+    if (!isExtra && !S.isLevelUnlocked(lesson.id, level)) { DR.toast('لازم تنجح المستوى اللي قبله الأول'); return; }
     ensureLesson(lesson, function () {
-      const built = QE.buildExam(lesson, level);
+      const built = isExtra ? QE.buildExam(lesson, level, { extra: true }) : QE.buildExam(lesson, level);
       if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
       start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
     });
@@ -312,21 +314,28 @@
   function finish() {
     stopTimer();
     const lesson = C.lessonsById[Q.lessonId];
-    const totalLevels = lesson ? lesson.exams.length : 5;
+    const totalLevels = C.baseLevels ? C.baseLevels(lesson) : (lesson ? lesson.exams.length : 5);
+    const isExtraExam = !!(Q.exam && Q.exam.extra);
 
     if (Q.mode === 'exam' && Q.exam) {
       const exam = Q.exam;
       const passed = Q.score >= exam.passScore;
-      S.recordExam(Q.lessonId, Q.level, Q.score, exam.passScore, exam.totalScore, totalLevels);
+      // التدريب الإضافي مش مستوى: بيتسجل نشاط بس ومش بيأثر على القفل ولا الإكمال
+      if (isExtraExam) {
+        S.pushExtraPractice(Q.lessonId, exam.id, Q.score, exam.totalScore);
+      } else {
+        S.recordExam(Q.lessonId, Q.level, Q.score, exam.passScore, exam.totalScore, totalLevels);
+      }
       Q.result = {
         kind: 'exam',
+        extra: isExtraExam,
         score: Q.score,
         total: exam.totalScore,
         passScore: exam.passScore,
         passPercent: exam.passPercent,
         passed: passed,
         level: Q.level,
-        lastLevel: Q.level >= totalLevels
+        lastLevel: !isExtraExam && Q.level >= totalLevels
       };
     } else {
       const correct = Q.answers.filter(a => a.ok).length;
@@ -347,7 +356,13 @@
     const wrong = isExam ? Q.answers.filter(a => !a.ok && !a.missing).length : (r.total - r.correct);
 
     let title, sub, cls;
-    if (isExam) {
+    if (isExam && r.extra) {
+      title = r.passed ? 'تمام — تدريب إضافي' : 'تدريب إضافي';
+      sub = r.passed
+        ? 'عدّيت التدريب. التدريب الإضافي مش مستوى ومش بيقفل حاجة — تقدر تعيده وقت ما تحب.'
+        : 'التدريب الإضافي مش محسوب على مستويات الدرس — عيده وقت ما تحب، كل محاولة بتعلّمك.';
+      cls = r.passed ? 'win' : 'lose';
+    } else if (isExam) {
       if (r.passed && r.lastLevel) { title = 'خلصت الدرس كله 🎉'; sub = 'عدّيت الخمس مستويات. الدرس ده بقى محسوب في تقدمك.'; cls = 'win'; }
       else if (r.passed) { title = 'عدّيت المستوى ' + r.level + ' 🎉'; sub = 'المستوى ' + (r.level + 1) + ' اتفتح لك.'; cls = 'win'; }
       else { title = 'قريب أوي'; sub = 'محتاج ' + r.passScore + ' من ' + r.total + ' (نجاح ' + r.passPercent + '٪). جرّب تاني، كل محاولة بتعلّمك.'; cls = 'lose'; }
@@ -378,9 +393,9 @@
     }
 
     html += '<div class="res-actions">';
-    if (isExam && r.passed && !r.lastLevel) {
+    if (isExam && !r.extra && r.passed && !r.lastLevel) {
       html += '<button class="btn btn-primary wide big" data-act="next-level">المستوى ' + (r.level + 1) + '</button>';
-    } else if (isExam && r.passed && r.lastLevel) {
+    } else if (isExam && !r.extra && r.passed && r.lastLevel) {
       html += '<a class="btn btn-primary wide big" href="#/progress">شوف تقدمك</a>';
     } else if (isExam || r.kind === 'bank') {
       html += '<button class="btn btn-primary wide big" data-act="retry">جرّب تاني</button>';

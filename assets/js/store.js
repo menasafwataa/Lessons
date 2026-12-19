@@ -256,6 +256,12 @@
       return passed;
     },
 
+    // تدريب إضافي (مش مستوى): بيتسجل نشاط بس، ومش بيأثر على القفل ولا الإكمال
+    pushExtraPractice(lessonId, examId, score, total) {
+      pushActivity({ kind: 'extra', lessonId: lessonId, examId: examId, score: score, total: total });
+      save();
+    },
+
     /* ---------- المراجعة ---------- */
     reviewDue() {
       const now = Date.now();

@@ -440,6 +440,8 @@
       nq.extra = true;
       return nq;
     });
+    // عدد امتحانات الدرس الأساسية قبل ما نضيف الإضافية (المستويات بتتحسب عليهم بس)
+    if (typeof lesson.baseExamCount !== 'number') lesson.baseExamCount = lesson.exams.length;
     const baseLevels = lesson.exams.reduce(function (m, e) { return Math.max(m, e.level || 0); }, 0);
     const exs = (json.exams || []).map(function (e, ei) {
       return normExam(e, lesson, ei, baseLevels, true);
@@ -447,25 +449,12 @@
 
     lesson.questions = lesson.questions.concat(qs);
     lesson.exams = lesson.exams.concat(exs);
-    if (Array.isArray(lesson.levels)) {
-      exs.forEach(function (ex) {
-        lesson.levels.push({
-          level: ex.level,
-          label: 'تدريب إضافي',
-          passScore: ex.passScore,
-          totalScore: ex.totalScore,
-          passPercent: ex.passPercent,
-          minutes: ex.minutes,
-          count: ex.items.length,
-          extra: true
-        });
-      });
-    }
     qs.forEach(function (q) { questionsById[q.id] = q; });
     exs.forEach(function (ex) {
       ex.items.forEach(function (it) { if (it.q && it.q.id) questionsById[it.q.id] = it.q; });
     });
 
+    lesson.extraExams = (lesson.extraExams || []).concat(exs);
     lesson.extraCount = qs.length;
     lesson.extraExamCount = exs.length;
     lesson.extraPages = json.source_pages || json.sourcePages || null;
@@ -500,6 +489,14 @@
 
     return pendingExtra[path];
   }
+
+  // عدد المستويات الأساسية (من غير التدريب الإضافي) — ده اللي بيتحسب في التقدم والقفل
+  C.baseLevels = function (lesson) {
+    if (!lesson) return 5;
+    if (typeof lesson.baseExamCount === 'number') return lesson.baseExamCount;
+    const base = (lesson.exams || []).filter(function (e) { return !e.extra; }).length;
+    return base || lesson.examCount || 5;
+  };
 
   C.loadLesson = function (lessonId) {
     const lesson = C.lessonsById[lessonId];

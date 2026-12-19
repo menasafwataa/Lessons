@@ -424,7 +424,7 @@
       C.loadLesson(l.id).then(function () { DR.render(); }).catch(function () {});
     }
 
-    const totalLevels = l.examCount || l.levels.length || l.exams.length || 5;
+    const totalLevels = (C.baseLevels ? C.baseLevels(l) : (l.examCount || l.exams.length || 5));
     const qCount = l.questionCount || l.questions.length;
     const cur = S.currentLevel(l.id, totalLevels);
     const rec = S.lessonRec(l.id);
@@ -517,7 +517,27 @@
 
     html += '</div>' +
       (done ? '<div class="done-note">' + DR.icon('check') + ' خلصت الدرس وعدّيت كل المستويات.</div>' : '') +
-      '</article></div></div>';
+      '</article>' +
+
+      /* تدريب إضافي: امتحانات مفتوحة، مش مستويات ومش بتقفل حاجة */
+      ((l.extraExams && l.extraExams.length)
+        ? '<article class="card block"><div class="block-h"><span class="bh-ico">➕</span><b>تدريب إضافي</b>' +
+          '<span class="bh-tag">' + l.extraExams.length + ' تدريب · مفتوح</span></div>' +
+          '<p class="block-p">تدريبات زيادة على نفس الدرس — مفتوحة دايمًا، مش مستويات ومش بتقفل اللي بعدها.</p>' +
+          '<div class="levels">' +
+          l.extraExams.map(function (ex, i) {
+            const best = S.level(l.id, ex.level);
+            return '<div class="lvl open">' +
+              '<span class="lvl-n">' + (i + 1) + '</span>' +
+              '<span class="lvl-t"><b>' + esc(ex.title || ('تدريب إضافي ' + (i + 1))) + '</b>' +
+              '<span>' + ex.items.length + ' سؤال · النجاح ' + (ex.passPercent || 50) + '٪' +
+              (best && best.best ? ' · أحسن نتيجة ' + best.best + '/' + ex.totalScore : '') + '</span></span>' +
+              '<button class="btn btn-sm btn-ghost" data-act="start-exam" data-id="' + l.id + '" data-l="' + ex.level + '" data-extra="1">ابدأ</button>' +
+              '</div>';
+          }).join('') +
+          '</div></article>'
+        : '') +
+      '</div></div>';
     return html;
   };
 
