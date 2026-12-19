@@ -19,8 +19,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// صح/غلط وأكمل بيتكتبوا باليد (tools/apply-tf-fill.mjs) — الأداة دي بتعمل المقالي بس
-const MIX = { mcq: 55, tf: 0, fill: 0, open: 5 };
+// صح/غلط وأكمل بيتكتبوا باليد (tools/apply-tf-fill.mjs) — الأداة دي بتعمل المقالي بس.
+// نسبة المقالي ٨٪ من إجمالي أسئلة الدرس (٦٠ → ٥ · ١٢٠ → ١٠).
+const openFor = (total) => Math.max(1, Math.round(total * 0.08));
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
@@ -73,6 +74,16 @@ function pickSections(lesson, n) {
 function mixLesson(file) {
   const d = JSON.parse(fs.readFileSync(file, 'utf8'));
   const qs = d.questions || [];
+  // نسبة المقالي ٨٪ من عدد أسئلة الدرس نفسه (٦٠→٥ · ١٢٠→١٠)، والباقي بيتوزّع باليد
+  const MIX = { mcq: qs.length - openFor(qs.length), tf: 0, fill: 0, open: openFor(qs.length) };
+  // حماية: لو الدرس فيه صح/غلط أو أكمل متألّفين باليد، الأداة ما تلمسهمش (كانت بترجّعهم اختيار)
+  const handMade = qs.filter(q => {
+    const t = String(q.type || 'mcq').toLowerCase();
+    return t !== 'mcq' && t !== 'open' && t !== 'essay' && t !== 'written';
+  }).length;
+  if (handMade && !args.includes('--force')) {
+    return { file, skipped: `فيه ${handMade} سؤال صح/غلط أو أكمل متألّف باليد — مش هلمسهم` };
+  }
   if (qs.length < MIX.mcq + MIX.tf + MIX.fill + MIX.open) {
     return { file, skipped: `أسئلة قليلة (${qs.length})` };
   }
@@ -144,9 +155,19 @@ function mixLesson(file) {
   // 3) مقالي — من عناوين شرح الدرس
   const secs = pickSections(d, MIX.open);
   const openTargets = qs.filter(q => !used.has(q.id));
+  // لو الأقسام أقل من عدد المقالي المطلوب، بنسأل على نفس القسم بصيغة تانية
+  const PROMPTS = [
+    (h) => `اشرح «${h}» بأسلوبك في حدود ٤-٦ سطور، واذكر مثالًا من الدرس.`,
+    (h) => `لخّص «${h}» في سطرين بكلامك، من غير نقل من الدرس.`,
+    (h) => `اذكر مثالًا من الدرس على «${h}»، وفسّر ليه هو مثال مناسب.`
+  ];
   let openCount = 0;
-  for (let i = 0; i < secs.length && openCount < MIX.open && openTargets.length; i++) {
-    const s = secs[i];
+  const plan = [];
+  for (let round = 0; round < PROMPTS.length && plan.length < MIX.open; round++) {
+    for (const sec of secs) { if (plan.length < MIX.open) plan.push({ sec: sec, prompt: PROMPTS[round] }); }
+  }
+  for (let i = 0; i < plan.length && openCount < MIX.open && openTargets.length; i++) {
+    const s = plan[i].sec;
     const q = openTargets.shift();
     if (!q) break;
     const body = (s.body || []).filter(Boolean);
@@ -157,7 +178,7 @@ function mixLesson(file) {
       difficulty: q.difficulty || 2,
       difficulty_label: q.difficulty_label || '',
       origin: q.origin || 'book',
-      question: `اشرح «${s.heading}» بأسلوبك في حدود ٤-٦ سطور، واذكر مثالًا من الدرس.`,
+      question: plan[i].prompt(s.heading),
       options: [],
       correct_answer: model,
       answer: model,
