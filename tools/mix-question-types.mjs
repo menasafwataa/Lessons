@@ -19,7 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const MIX = { mcq: 40, tf: 8, fill: 7, open: 5 };
+// صح/غلط وأكمل بيتكتبوا باليد (tools/apply-tf-fill.mjs) — الأداة دي بتعمل المقالي بس
+const MIX = { mcq: 55, tf: 0, fill: 0, open: 5 };
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
