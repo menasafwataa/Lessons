@@ -184,8 +184,13 @@ def audit_question(lesson_id, q):
     expl = str(q.get('explanation', '') or '')
     qtext = str(q.get('question', ''))
 
-    # D1 long float
-    blob = ' | '.join([ans] + opts + [expl])
+    # D1 long float (ignore deliberate tiny decimals below 1e-6, e.g. 0.0000008 as a distractor)
+    def _keep(m):
+        try:
+            return '' if abs(float(m.group(0))) < 1e-6 else m.group(0)
+        except ValueError:
+            return m.group(0)
+    blob = ' | '.join(LONG_DEC.sub(_keep, x) for x in [ans] + opts + [expl])
     if LONG_DEC.search(blob):
         found.append(('D1', 'float_long', ans))
 
