@@ -2,34 +2,74 @@
 /* ============================================================
    إعادة حساب أرقام content/index.json من ملفات الترم نفسها.
    الاستخدام:  node tools/regen-index.mjs
-   ليه؟ عشان الرئيسية تقول نفس الرقم اللي الطالب بيشوفه فعلًا:
-   عدد الدروس الجاهزة وعدد الامتحانات والأسئلة.
+
+   - عدد الدروس الجاهزة والأسئلة والامتحانات بيتحسب من ملفات الدروس نفسها،
+     مش من أرقام مكتوبة بالإيد. لو lesson فيه file ومفيهوش question_count
+     أو exam_count، الأداة بتفتح ملف الدرس وتعدّهم.
+   - بتحذّر من الدروس اللي ليها file ومش متعلّم عليها content_ready
+     (دي دروس موجودة على السيرفر بس مش بتظهر للطالب).
    ============================================================ */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(process.cwd(), 'content');
 const INDEX = path.join(ROOT, 'index.json');
-
 const idx = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+
+const cache = new Map();
+
+function lessonCounts(file) {
+  const p = path.join(ROOT, file);
+  if (!fs.existsSync(p)) return null;
+  if (cache.has(p)) return cache.get(p);
+  let out = null;
+  try {
+    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+    out = {
+      questions: Array.isArray(d.questions) ? d.questions.length : 0,
+      exams: Array.isArray(d.exams) ? d.exams.length : 0
+    };
+  } catch (e) {
+    out = null;
+  }
+  cache.set(p, out);
+  return out;
+}
 
 function termStats(file) {
   const p = path.join(ROOT, file);
-  if (!fs.existsSync(p)) return null;
+  if (!fs.existsSync(p)) return { stats: null, warn: [`ملف الترم مش موجود: ${file}`] };
   const d = JSON.parse(fs.readFileSync(p, 'utf8'));
   const units = (d.term && d.term.units) || d.units || [];
-  let lessons = 0, ready = 0, questions = 0, exams = 0;
+  const stats = { units: units.length, lessons: 0, ready: 0, questions: 0, exams: 0 };
+  const warn = [];
   for (const u of units) {
     for (const l of (u.lessons || [])) {
-      lessons += 1;
-      if (l.content_ready && l.file) {
-        ready += 1;
-        questions += l.question_count || 0;
-        exams += l.exam_count || 0;
+      stats.lessons += 1;
+      if (!l.file) continue;
+      if (!l.content_ready) {
+        warn.push(`درس فيه ملف بس مش متعلّم جاهز: ${l.file}`);
+        continue;
       }
+      stats.ready += 1;
+      let q = l.question_count;
+      let e = l.exam_count;
+      if (typeof q !== 'number' || typeof e !== 'number') {
+        const c = lessonCounts(l.file);
+        if (c) {
+          if (typeof q !== 'number') q = c.questions;
+          if (typeof e !== 'number') e = c.exams;
+          warn.push(`أرقام ناقصة في ${l.file} — اتحسبت من الملف (${q} سؤال، ${e} امتحان)`);
+        } else {
+          warn.push(`مش قادر أقرا ملف الدرس: ${l.file}`);
+          q = q || 0; e = e || 0;
+        }
+      }
+      stats.questions += q || 0;
+      stats.exams += e || 0;
     }
   }
-  return { units: units.length, lessons, ready, questions, exams };
+  return { stats, warn };
 }
 
 const zero = () => ({ units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 });
@@ -37,6 +77,8 @@ const add = (a, b) => ({ units: a.units + b.units, lessons: a.lessons + b.lesson
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 let changed = 0;
+const warnings = [];
+
 for (const country of idx.countries || []) {
   for (const grade of country.grades || []) {
     let gtot = zero();
@@ -44,10 +86,11 @@ for (const country of idx.countries || []) {
       let stot = zero();
       for (const t of sub.terms || []) {
         if (!t.file) continue;
-        const ts = termStats(t.file);
-        if (!ts) continue;
-        if (!same(t.stats || {}, ts)) { t.stats = ts; changed += 1; }
-        stot = add(stot, ts);
+        const { stats, warn } = termStats(t.file);
+        warn.forEach(w => warnings.push(`${sub.id}: ${w}`));
+        if (!stats) continue;
+        if (!same(t.stats || {}, stats)) { t.stats = stats; changed += 1; }
+        stot = add(stot, stats);
       }
       if (!same(sub.stats || {}, stot)) { sub.stats = stot; changed += 1; }
       gtot = add(gtot, stot);
@@ -59,6 +102,15 @@ for (const country of idx.countries || []) {
 idx.generated_at = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(INDEX, JSON.stringify(idx, null, 1) + '\n', 'utf8');
 
-const totals = (idx.countries || []).flatMap(c => c.grades || []).map(g => g.stats || zero());
 console.log('اتحدّث', changed, 'سجل في index.json');
-console.log('الإجمالي:', totals.map(t => t.ready + ' درس / ' + t.exams + ' امتحان').join(' · '));
+for (const country of idx.countries || []) {
+  for (const grade of country.grades || []) {
+    const s = grade.stats || zero();
+    console.log(`${grade.name}: ${s.ready} درس جاهز · ${s.questions} سؤال · ${s.exams} امتحان`);
+  }
+}
+if (warnings.length) {
+  console.log('\nتحذيرات (' + warnings.length + '):');
+  warnings.slice(0, 40).forEach(w => console.log('  -', w));
+  if (warnings.length > 40) console.log('  … و' + (warnings.length - 40) + ' كمان');
+}
