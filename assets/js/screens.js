@@ -11,6 +11,7 @@
   let gradeMoreOpen = false;   // «باقي الصفوف» في شاشة اختيار الصف
   let soonOpen = false;        // «مواد بتتجهّز» في الرئيسية
   DR._preloading = DR._preloading || {};
+  DR._lessonMiss = DR._lessonMiss || {};
 
   function statsOf(subject) { return subject.stats || { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
 
@@ -478,10 +479,15 @@
       const sid = C.lessonSubjectId(id);
       const sub = C.subjectsById[sid];
       if (!sub) { setTimeout(function () { DR.go('/grades'); }, 0); return ''; }
+      if (DR._lessonMiss[id]) return notFoundScreen(id);
       if (DR._loadingLesson !== id) {
         DR._loadingLesson = id;
-        C.loadSubject(sid).then(function () { DR._loadingLesson = ''; DR.render(); })
-          .catch(function () { DR._loadingLesson = ''; DR.render(); });
+        C.loadSubject(sid).then(function () {
+          DR._loadingLesson = '';
+          if (!C.lessonsById[id]) { DR._lessonMiss[id] = true; }
+          DR.render();
+        })
+          .catch(function () { DR._loadingLesson = ''; DR._lessonMiss[id] = true; DR.render(); });
       }
       return '<div class="screen">' + DR.topbar({ title: 'بنفتح الدرس…' }) +
         '<div class="pad"><div class="card empty big"><span class="boot-spin"></span><b>بنزّل الدرس</b>' +
@@ -622,6 +628,15 @@
   };
 
   /* ---------------- شرح الدرس (أول حاجة الطالب يشوفها) ---------------- */
+  // شاشة «الدرس مش موجود» — بتقفل أي محاولة تحميل فاشلة بدل ما الصفحة تفضل تلف
+  function notFoundScreen(id) {
+    return '<div class="screen">' + DR.topbar({ title: 'الدرس مش موجود' }) +
+      '<div class="pad"><div class="card empty big"><span class="e-ico">🔍</span>' +
+      '<b>مش لاقيين الدرس ده</b>' +
+      '<span>يمكن اللينك قديم أو الدرس اتغيّر مكانه.</span>' +
+      '<a class="btn btn-primary" href="#/grades">اختار صفك من الأول</a></div></div></div>';
+  }
+
   function explainLoading(l, sub) {
     return '<div class="screen explain-screen">' +
       DR.topbar({ title: l ? l.title : 'بنفتح الدرس…', sub: sub || '' }) +
@@ -645,10 +660,16 @@
       const sid = C.lessonSubjectId(id);
       const sub = C.subjectsById[sid];
       if (!sub) { setTimeout(function () { DR.go('/grades'); }, 0); return ''; }
+      // الدرس مش موجود بعد ما نزّلنا المادة؟ بنوقف المحاولة ونقول للطالب، مش نلف في حلقة
+      if (DR._lessonMiss[id]) return notFoundScreen(id);
       if (DR._loadingLesson !== id) {
         DR._loadingLesson = id;
-        C.loadSubject(sid).then(function () { DR._loadingLesson = ''; DR.render(); })
-          .catch(function () { DR._loadingLesson = ''; DR.render(); });
+        C.loadSubject(sid).then(function () {
+          DR._loadingLesson = '';
+          if (!C.lessonsById[id]) { DR._lessonMiss[id] = true; }
+          DR.render();
+        })
+          .catch(function () { DR._loadingLesson = ''; DR._lessonMiss[id] = true; DR.render(); });
       }
       return explainLoading(null, '');
     }
