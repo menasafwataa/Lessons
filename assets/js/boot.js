@@ -38,8 +38,13 @@
   function boot() {
     applyBrand();
     DR.showBoot();
+    // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
+    const startHash = location.hash;
     C.load()
-      .then(function () { DR.render(); })
+      .then(function () {
+        if (startHash && location.hash !== startHash) location.hash = startHash;
+        DR.render();
+      })
       .catch(function (err) { DR.showError(err); });
 
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

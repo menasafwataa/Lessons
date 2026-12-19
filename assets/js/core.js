@@ -299,10 +299,37 @@
   };
 
   DR.route = function () {
-    const raw = (location.hash || '').replace(/^#/, '');
+    const raw = (location.hash || '').replace(/^#/, '').replace(/\?.*$/, '');
     const parts = raw.split('/').filter(Boolean);
     if (!parts.length) return { name: '', arg: '' };
     return { name: parts[0], arg: parts.slice(1).join('/') };
+  };
+
+  // أسماء بديلة للمواد: اللينك يشتغل لو مكتوب بالاسم الكامل بدل الكود
+  const SUBJ_ALIAS = {
+    french: 'fr', fre: 'fr', english: 'en', eng: 'en', arabic: 'ar', math: 'math',
+    maths: 'math', mathematics: 'math', religion: 'rel', religious: 'rel',
+    science: 'sci', social: 'social', studies: 'social', skills: 'skills',
+    it: 'it', ict: 'it', values: 'values', discover: 'discover'
+  };
+
+  // بترجّع المادة من أي شكل للينك (eg/p2/fr أو eg/p2/french أو eg/p2/fr/)
+  DR.resolveSubject = function (arg) {
+    const C = DR.C;
+    if (!arg) return null;
+    const key = String(arg).replace(/\/+$/, '');
+    if (C.subjectsById[key]) return C.subjectsById[key];
+    const parts = key.split('/');
+    const last = (parts[parts.length - 1] || '').toLowerCase();
+    const slug = SUBJ_ALIAS[last] || last;
+    const guess = parts.slice(0, -1).concat([slug]).join('/');
+    if (C.subjectsById[guess]) return C.subjectsById[guess];
+    const gradeKey = parts.slice(0, 2).join('/') + '/';
+    const ids = Object.keys(C.subjectsById);
+    for (let i = 0; i < ids.length; i++) {
+      if (ids[i].indexOf(gradeKey) === 0 && ids[i].split('/').pop() === slug) return C.subjectsById[ids[i]];
+    }
+    return null;
   };
 
   DR.go = function (path) {
@@ -419,7 +446,21 @@
       return;
     }
     if (r.name === 'home' && !DR.S.state.gradeId) { DR.go('/grades'); return; }
-    if (r.name === 'subject' && !DR.C.subjectsById[r.arg]) { DR.go('/grades'); return; }
+    if (r.name === 'subject') {
+      const sub = DR.resolveSubject(r.arg);
+      if (!sub) {
+        // يمكن الفهرس اللي في الكاش قديم ومفيهوش المادة: بنجيب الفهرس تاني مرة واحدة بس
+        if (!DR.freshTried && DR.C.loaded) {
+          DR.freshTried = true;
+          DR.showBoot();
+          Promise.resolve(DR.C.load()).then(function () { DR.render(); }).catch(function () { DR.go('/grades'); });
+          return;
+        }
+        DR.go('/grades');
+        return;
+      }
+      if (sub.id !== r.arg) { DR.go('/subject/' + sub.id); return; }
+    }
     // الدرس ممكن يكون محتواه لسه ما نزلش — شاشة الدرس بتنزّله بنفسها
 
     const scr = DR.screens[r.name] || DR.screens.grades;
