@@ -1080,7 +1080,7 @@
       html += '<h2 class="sec-h">الأسئلة الجاية</h2><div class="card list">';
       soon.slice(0, 8).forEach(function (e) {
         html += '<div class="list-row"><span><b>' + esc(reviewLessonName(e)) + '</b>' +
-          (e.snap && e.snap.text ? '<span class="tiny muted rv-q">' + esc(String(e.snap.text).slice(0, 70)) + '</span>' : '') +
+          (e.snap && e.snap.text ? '<span class="tiny muted rv-q" dir="auto">' + esc(String(e.snap.text).slice(0, 70)) + '</span>' : '') +
           '</span><b class="rv-when">' + esc(REVIEW_STAGE[e.step] || 'مراجعة') + ' · ' + DR.until(e.due) + '</b></div>';
       });
       if (soon.length > 8) {

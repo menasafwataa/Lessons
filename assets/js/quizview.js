@@ -86,7 +86,7 @@
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
         : '') +
-      '<h2 class="qtext">' + esc(q.text) + '</h2><div class="options">';
+      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2><div class="options">';
 
     q.options.forEach(function (opt, idx) {
       let cls = 'option';
@@ -96,7 +96,7 @@
         else cls += ' dim';
       }
       html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
-        '<span class="okey">' + LETTERS[idx] + '</span><span class="otext">' + esc(opt) + '</span>' +
+        '<span class="okey">' + LETTERS[idx] + '</span><span class="otext" dir="auto">' + esc(opt) + '</span>' +
         (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
         (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
         '</button>';
@@ -111,22 +111,22 @@
         ? '<div class="feedback">' +
           '<div class="fb-h">' + (q.modelAnswer ? 'إجابة نموذجية' : 'إجابة السؤال مش مسجلة') + '</div>' +
           (q.modelAnswer
-            ? '<div class="fb-a">إجابتك: <b>' + esc(q.options[Q.chosen] || '—') + '</b></div>' +
-              '<div class="fb-a">الإجابة النموذجية: <b>' + esc(q.modelAnswer) + '</b></div>' +
+            ? '<div class="fb-a">إجابتك: <b dir="auto">' + esc(q.options[Q.chosen] || '—') + '</b></div>' +
+              '<div class="fb-a">الإجابة النموذجية: <b dir="auto">' + esc(q.modelAnswer) + '</b></div>' +
               '<div class="fb-w">السؤال المفتوح بيتقارن بالإجابة النموذجية، ومش بيتصحح آليًا ومش محسوب في الدرجة.</div>'
             : '<div class="fb-w">مفتاح الإجابة الناقص مش بيتخمّن — السؤال ده مش محسوب في درجتك.</div>') +
-          (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
+          (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
           '</div>' +
           '<button class="btn btn-primary wide big" data-act="next-q">' +
           (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>'
         : '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
         '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
-        (!ok ? '<div class="fb-a">الإجابة الصح: <b>' + esc(q.answerText) + '</b></div>' : '') +
+        (!ok ? '<div class="fb-a">الإجابة الصح: <b dir="auto">' + esc(q.answerText) + '</b></div>' : '') +
         (!ok && chosenWrong && chosenWrong.reason
-          ? '<div class="fb-why"><b>ليه اختيار «' + esc(chosenWrong.option_text || '') + '» غلط؟</b>' +
-            '<span>' + esc(chosenWrong.reason) + '</span></div>'
+          ? '<div class="fb-why"><b>ليه اختيار «<span dir="auto">' + esc(chosenWrong.option_text || '') + '</span>» غلط؟</b>' +
+            '<span dir="auto">' + esc(chosenWrong.reason) + '</span></div>'
           : '') +
-        (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
+        (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
         '</div>' +
         (!ok
           ? (function () {
