@@ -14,8 +14,30 @@
   const C = window.CURRICULUM;
   const ST = window.STRUCTURE;
   const URL_INDEX = 'content/index.json';
-  const KEY_INDEX = 'drosi.index.v3';
-  const KEY_TERM = 'drosi.term.v3:';
+  const KEY_INDEX = 'drosi.index.v4';
+  const KEY_TERM = 'drosi.term.v4:';
+  const FORMAT = '4.0';
+  const OLD_KEYS = /^drosi\.(index|term)\.v[123]/;   // صيغ قديمة من نسخ البرنامج القديمة
+
+  // بنمسح أي محتوى محفوظ بالصيغة القديمة عشان ميتعارضش مع الفهرس الجديد
+  function purgeOldContent() {
+    try {
+      const drop = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (OLD_KEYS.test(k)) drop.push(k);
+      }
+      drop.forEach(function (k) { localStorage.removeItem(k); });
+      return drop.length;
+    } catch (e) { return 0; }
+  }
+
+  function cachedJson(key) {
+    let raw = null;
+    try { raw = localStorage.getItem(key); } catch (e) { return null; }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { try { localStorage.removeItem(key); } catch (e2) {} return null; }
+  }
 
   const ORDINALS = { 'الأول': 1, 'الاول': 1, 'الأولى': 1, 'الثاني': 2, 'الثانى': 2, 'الثانية': 2, 'الثالث': 3, 'الثالثة': 3, 'الرابع': 4, 'الرابعة': 4, 'الخامس': 5, 'الخامسة': 5, 'السادس': 6, 'السادسة': 6 };
 
@@ -300,11 +322,22 @@
       options: options,
       answer: answer,
       answerText: q.answer || options[answer] || '',
+      image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
       diff: q.difficulty || 1,
       diffLabel: q.difficulty_label || ''
     };
+  }
+
+  /* ---------------- التحقق من شكل الملفات المحفوظة ---------------- */
+  function isTermJson(j) {
+    const units = (j && j.term && j.term.units) || (j && j.units);
+    return Array.isArray(units) && units.length > 0;
+  }
+
+  function isLessonJson(j) {
+    return !!(j && Array.isArray(j.questions) && Array.isArray(j.exams) && (j.questions.length || j.exams.length));
   }
 
   /* ---------------- تحميل ملف درس ---------------- */
@@ -344,6 +377,11 @@
     lesson.exams.forEach(function (ex) {
       ex.items.forEach(function (it) { if (it.q && it.q.id) questionsById[it.q.id] = it.q; });
     });
+    // نحمّل صور الأسئلة مع ملف الدرس، فالـservice worker بيخزّنها وتشتغل أوفلاين
+    const imgs = [];
+    lesson.questions.forEach(function (q) { if (q.image && imgs.indexOf(q.image) === -1) imgs.push(q.image); });
+    imgs.forEach(function (src) { const im = new Image(); im.decoding = 'async'; im.src = src; });
+
     lesson.loaded = true;
     lesson.loading = false;
     lesson.error = '';
@@ -370,9 +408,8 @@
         return lesson;
       })
       .catch(function (err) {
-        let cached = null;
-        try { cached = localStorage.getItem(key); } catch (e) {}
-        if (cached) { fillLesson(lesson, JSON.parse(cached)); return lesson; }
+        const cached = cachedJson(key);
+        if (cached && isLessonJson(cached)) { fillLesson(lesson, cached); return lesson; }
         lesson.loading = false;
         lesson.error = 'مش قادر أنزّل الدرس — اتأكد من النت';
         throw err;
@@ -461,6 +498,8 @@
   };
 
   C.load = function () {
+    C.purgedOldKeys = purgeOldContent();
+
     // نسخة الملف الواحد: الفهرس والتيرمات مدموجين في الصفحة
     if (window.__CONTENT__) {
       buildIndex(window.__CONTENT__);
@@ -501,13 +540,13 @@
         C.offlineContent = false;
       })
       .catch(function (err) {
-        let cached = null;
-        try { cached = localStorage.getItem(KEY_INDEX); } catch (e) {}
-        if (cached) {
-          buildIndex(JSON.parse(cached));
+        const cached = cachedJson(KEY_INDEX);
+        if (cached && cached.format_version === FORMAT) {
+          buildIndex(cached);
           C.offlineContent = true;
           return;
         }
+        try { localStorage.removeItem(KEY_INDEX); } catch (e) {}
         throw err;
       });
   };

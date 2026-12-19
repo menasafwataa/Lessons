@@ -158,6 +158,7 @@
         options: question.options,
         answer: question.answer,
         answerText: question.answerText,
+        image: question.image || '',
         explain: question.explain,
         wrong: question.wrong,
         diff: question.diff,

@@ -72,6 +72,11 @@
       '<div class="pad">' +
       '<div class="card qcard">' +
       (q.diffLabel ? '<span class="qdiff">' + esc(q.diffLabel) + '</span>' : '') +
+      (q.image
+        ? '<button class="qimg-btn" data-act="zoom-img" data-src="' + esc(q.image) + '" aria-label="كبّر الصورة">' +
+          '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
+          '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
+        : '') +
       '<h2 class="qtext">' + esc(q.text) + '</h2><div class="options">';
 
     q.options.forEach(function (opt, idx) {
@@ -154,6 +159,27 @@
     const items = QE.buildReview(S.reviewDue());
     if (!items.length) { DR.toast('مفيش أسئلة مستحقة دلوقتي'); return; }
     start({ mode: 'review', lessonId: items[0].q.lessonId, items: items });
+  };
+
+  /* ---------------- تكبير صورة السؤال ---------------- */
+  function closeZoom() {
+    const z = document.getElementById('zoomBox');
+    if (z) z.remove();
+    document.body.style.overflow = '';
+  }
+
+  DR.actions['zoom-img'] = function (el) {
+    closeZoom();
+    const src = el.getAttribute('data-src');
+    if (!src) return;
+    const box = document.createElement('div');
+    box.className = 'zoombox';
+    box.id = 'zoomBox';
+    box.innerHTML = '<img src="' + esc(src) + '" alt="صورة السؤال">' +
+      '<button class="zoom-x" aria-label="اقفل">' + DR.icon('x') + '</button>';
+    box.addEventListener('click', closeZoom);
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
   };
 
   DR.actions['answer'] = function (el) {

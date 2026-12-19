@@ -43,7 +43,17 @@
       .catch(function (err) { DR.showError(err); });
 
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* مش مشكلة */ });
+      // لو النسخة اللي شغالة قديمة، بنستبدلها ونعمل reload مرة واحدة بس
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (sessionStorage.getItem('drosi.reloaded') === '1') return;
+        sessionStorage.setItem('drosi.reloaded', '1');
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        reg.update().catch(function () {});
+        if (reg.waiting) reg.waiting.postMessage({ type: 'skip-waiting' });
+      }).catch(function () { /* مش مشكلة */ });
+      sessionStorage.removeItem('drosi.reloaded');
     }
   }
 
