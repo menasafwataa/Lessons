@@ -216,16 +216,24 @@
           : '<a class="btn btn-primary" href="#/grades">اختار صف تاني</a>') +
         '</div>';
     } else {
-      // الترم
-      const terms = sub.terms.filter(t => t.units.length);
-      let term = terms.filter(t => t.id === termPick[sub.id])[0] || terms[0];
-      if (terms.length > 1) {
-        html += '<div class="term-chips">' + terms.map(function (t) {
-          return '<button class="term-chip ' + (t.id === term.id ? 'on' : '') + '" data-act="pick-term" data-sub="' + sub.id + '" data-term="' + t.id + '">' + esc(t.name) + '</button>';
-        }).join('') + '</div>';
-      } else if (term && term.bookTitle) {
-        html += '<p class="tiny muted center">' + esc(term.name) + ' · ' + esc(term.bookTitle) + '</p>';
-      }
+      // الترمين: اللي فيه محتوى بيفتح، واللي مفيهوش مقفول و«بيتجهّز»
+      const terms = sub.terms;
+      let term = terms.filter(t => t.id === termPick[sub.id])[0] || terms.filter(t => t.ready)[0] || terms[0];
+      if (term && !term.ready) term = terms.filter(t => t.ready)[0] || term;
+
+      html += '<div class="terms">' + terms.map(function (t) {
+        const lessonsN = t.units.reduce(function (n, u) { return n + u.lessons.length; }, 0);
+        if (!t.ready) {
+          return '<div class="term-card locked">' +
+            '<span class="tc-t"><b>' + esc(t.name) + '</b><span>المنهج بيتجهّز</span></span>' +
+            '<span class="tc-lock">' + DR.icon('lock') + '</span></div>';
+        }
+        const on = t.id === term.id;
+        return '<button class="term-card' + (on ? ' on' : '') + '" data-act="pick-term" data-sub="' + sub.id + '" data-term="' + t.id + '">' +
+          '<span class="tc-t"><b>' + esc(t.name) + '</b><span>' + t.units.length + ' وحدات · ' + lessonsN + ' درس' +
+          (t.bookTitle ? ' · ' + esc(t.bookTitle) : '') + '</span></span>' +
+          (on ? '<span class="tc-check">' + DR.icon('check') + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
 
       (term ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;

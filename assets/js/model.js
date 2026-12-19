@@ -32,6 +32,29 @@
     return { slug: (jsonId || 'subject').replace(/[^a-z0-9-]/gi, ''), icon: '📘', color: '#64748b' };
   }
 
+  // الترمين دايمًا ظاهرين للمادة: اللي فيه محتوى بيفتح، واللي مفيهوش «بيتجهّز»
+  function normalizeTerms(subject, terms) {
+    const byId = {};
+    terms.forEach(function (t) { byId[t.id] = t; });
+    const base = [
+      { id: 'term-1', name: 'الفصل الدراسي الأول' },
+      { id: 'term-2', name: 'الفصل الدراسي الثاني' }
+    ];
+    const out = base.map(function (b) {
+      return byId[b.id] || { id: b.id, name: b.name, bookTitle: '', units: [], placeholder: true };
+    });
+    terms.forEach(function (t) {
+      if (!out.some(function (o) { return o.id === t.id; })) out.push(t);
+    });
+    out.forEach(function (t) {
+      t.placeholder = !!t.placeholder;
+      t.ready = (t.units || []).some(function (u) {
+        return (u.lessons || []).some(function (l) { return l.ready; });
+      });
+    });
+    return out;
+  }
+
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
     const options = (q.options || []).slice();
     const answer = typeof q.correct_index === 'number' ? q.correct_index : 0;
@@ -217,6 +240,7 @@
             };
           });
 
+          subject.terms = normalizeTerms(subject, subject.terms);
           subject.units = subject.terms.reduce(function (all, t) { return all.concat(t.units); }, []);
           subject.ready = subject.readyCount > 0;
           if (subject.ready) grade.hasContent = true;
