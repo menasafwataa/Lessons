@@ -35,8 +35,16 @@ for fam, d in UNITS.items():
 
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩٫', '0123456789.')
 
+# كلمات أعداد مكتوبة بالحرف (نصف ساعة، ربع كيلو) — الأداة مش بتحسبها، فنتجاهل السؤال
+WORD_NUMBERS = ('نصف', 'نص ', 'ربع', 'ثلث', 'ضعف', 'دوبل', 'half', 'quarter', 'double')
+
 def norm(s):
-    return (s or '').translate(AR_DIGITS)
+    t = (s or '').translate(AR_DIGITS)
+    # شيل التشكيل (ثوانٍ = ثوان) عشان يتطابق مع قائمة الوحدات
+    t = re.sub(r'[\u064B-\u0652\u0670]', '', t)
+    # شيل فواصل الآلاف (8,000 = 8000) عشان الرقم ما يتقريش غلط
+    t = re.sub(r'(?<=\d)[,\u066C](?=\d{3})', '', t)
+    return t
 
 def tokenize(text):
     """يرجع [(num, unit_alias, family, factor)] و قائمة الوحدات المذكورة بدون رقم."""
@@ -78,6 +86,11 @@ def scan_file(path):
     for q in qs:
         text = (q.get('question') or '')
         opts = q.get('options') or []
+        low = norm(text).lower()
+        if any(op in low for op in ('\u00f7', '\u00d7', '/', '\u0627\u0642\u0633\u0645', 'divide', 'multipl')):
+            continue  # فيها عملية حسابية — مش تحويل مباشر
+        if any(w in low for w in WORD_NUMBERS):
+            continue  # كمية مكتوبة بالحرف (نصف ساعة) — مش تحويل مباشر
         qty, targets = tokenize(text)
         if len(qty) != 1:
             continue
