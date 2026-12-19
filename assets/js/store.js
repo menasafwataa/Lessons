@@ -99,39 +99,45 @@
       return Math.round(Math.min(1, this.passedCount(lessonId) / total) * 100);
     },
 
-    subjectPct(subject) {
-      const C = window.CURRICULUM;
-      let total = 0, sum = 0;
-      C.readyLessons(subject).forEach(l => {
-        total += l.exams.length;
-        sum += this.passedCount(l.id);
-      });
-      return total ? Math.round(sum / total * 100) : 0;
-    },
-
-    gradePct(grade) {
-      const C = window.CURRICULUM;
-      let total = 0, sum = 0;
-      if (!grade || !grade.subjects) return 0;
-      grade.subjects.forEach(s => C.readyLessons(s).forEach(l => {
-        total += l.exams.length;
-        sum += this.passedCount(l.id);
-      }));
-      return total ? Math.round(sum / total * 100) : 0;
-    },
-
-    completedLessons(grade) {
-      const C = window.CURRICULUM;
+    // عدد المستويات اللي عدّاها الطالب في أي درس بيبدأ بـprefix
+    passedIn(prefix) {
       let n = 0;
-      if (!grade || !grade.subjects) return 0;
-      grade.subjects.forEach(s => C.readyLessons(s).forEach(l => {
-        if (this.isComplete(l.id, l.exams.length)) n += 1;
-      }));
+      const self = this;
+      Object.keys(state.progress).forEach(function (k) {
+        if (k.indexOf(prefix) === 0) n += self.passedCount(k);
+      });
       return n;
     },
 
+    completedIn(prefix) {
+      let n = 0;
+      Object.keys(state.progress).forEach(function (k) {
+        if (k.indexOf(prefix) === 0 && state.progress[k].completedAt) n += 1;
+      });
+      return n;
+    },
+
+    subjectPct(subject) {
+      const total = (subject && subject.stats) ? subject.stats.exams : 0;
+      const sum = this.passedIn(subject.id + '/');
+      return total ? Math.round(Math.min(1, sum / total) * 100) : 0;
+    },
+
+    gradePct(grade) {
+      if (!grade) return 0;
+      const total = grade.stats ? grade.stats.exams : 0;
+      const sum = this.passedIn(grade.countryId + '/' + grade.rawId + '/');
+      return total ? Math.round(Math.min(1, sum / total) * 100) : 0;
+    },
+
+    completedLessons(grade) {
+      if (!grade) return 0;
+      return this.completedIn(grade.countryId + '/' + grade.rawId + '/');
+    },
+
     /* ---------- الإجابات ---------- */
-    recordAnswer(lessonId, questionId, correct, mode) {
+    recordAnswer(lessonId, question, correct, mode) {
+      const questionId = (question && question.id) || question;
       const rec = lessonRec(lessonId);
       rec.answered += 1;
       if (correct) rec.correct += 1;
@@ -139,20 +145,34 @@
       state.lastLesson = lessonId;
       pushActivity({ kind: 'answer', lessonId: lessonId, q: questionId, ok: !!correct, mode: mode || 'bank' });
 
-      if (!correct) this.scheduleWrong(questionId, lessonId);
+      if (!correct) this.scheduleWrong(questionId, lessonId, question);
       else if (mode === 'review') this.reviewPassed(questionId);
       save();
     },
 
     // السؤال الغلط بيرجع بعد يوم، ولو غلط تاني بعد ٣ أيام، وبعدها بعد أسبوع
-    scheduleWrong(questionId, lessonId) {
+    scheduleWrong(questionId, lessonId, question) {
       const cur = state.review[questionId];
+      const snap = (question && question.text) ? {
+        text: question.text,
+        options: question.options,
+        answer: question.answer,
+        answerText: question.answerText,
+        explain: question.explain,
+        wrong: question.wrong,
+        diff: question.diff,
+        diffLabel: question.diffLabel,
+        lessonTitle: question.lessonTitle,
+        lessonId: question.lessonId
+      } : (cur && cur.snap) || null;
+
       state.review[questionId] = {
         lessonId: lessonId || (cur && cur.lessonId) || '',
         step: 0,
         wrong: (cur ? cur.wrong : 0) + 1,
         due: Date.now() + DAY,
-        lastAt: Date.now()
+        lastAt: Date.now(),
+        snap: snap
       };
       save();
     },

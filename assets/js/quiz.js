@@ -42,7 +42,12 @@
     // مراجعة الأسئلة اللي الطالب غلط فيها
     buildReview: function (entries) {
       return entries
-        .map(function (e) { return C.questionsById[e.id]; })
+        .map(function (e) {
+          const q = C.questionsById[e.id];
+          if (q) return q;
+          if (e.snap && e.snap.text) return Object.assign({ id: e.id, lessonId: e.lessonId, subjectId: '' }, e.snap);
+          return null;
+        })
         .filter(Boolean)
         .slice(0, 20)
         .map(function (q) { return { q: q, score: 0 }; });

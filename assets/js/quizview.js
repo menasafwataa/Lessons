@@ -123,10 +123,19 @@
     }, 1000);
   };
 
+  function ensureLesson(lesson, then) {
+    if (lesson.loaded) { then(); return; }
+    DR.toast('بنزّل الدرس…');
+    C.loadLesson(lesson.id).then(then).catch(function () { DR.toast('مش قادر أنزّل الدرس — اتأكد من النت'); });
+  }
+
   DR.actions['start-bank'] = function (el) {
     const lesson = C.lessonsById[el.getAttribute('data-id')];
-    if (!lesson || !lesson.questions.length) return;
-    start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+    if (!lesson) return;
+    ensureLesson(lesson, function () {
+      if (!lesson.questions.length) { DR.toast('الدرس ده لسه مش جاهز'); return; }
+      start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+    });
   };
 
   DR.actions['start-exam'] = function (el) {
@@ -134,9 +143,11 @@
     const level = parseInt(el.getAttribute('data-l'), 10);
     if (!lesson) return;
     if (!S.isLevelUnlocked(lesson.id, level)) { DR.toast('لازم تنجح المستوى اللي قبله الأول'); return; }
-    const built = QE.buildExam(lesson, level);
-    if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
-    start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
+    ensureLesson(lesson, function () {
+      const built = QE.buildExam(lesson, level);
+      if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
+      start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
+    });
   };
 
   DR.actions['start-review'] = function () {
@@ -154,7 +165,7 @@
     Q.answers.push({ id: item.q.id, chosen: idx, ok: ok, points: ok ? item.score : 0 });
     if (ok) Q.score += item.score;
 
-    S.recordAnswer(item.q.lessonId || Q.lessonId, item.q.id, ok, Q.mode);
+    S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
     DR.render();
   };
 

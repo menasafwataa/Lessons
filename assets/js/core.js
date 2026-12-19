@@ -219,7 +219,7 @@
     }
     if (r.name === 'home' && !DR.S.state.gradeId) { DR.go('/grades'); return; }
     if (r.name === 'subject' && !DR.C.subjectsById[r.arg]) { DR.go('/grades'); return; }
-    if (r.name === 'lesson' && !DR.C.lessonsById[r.arg]) { DR.go('/grades'); return; }
+    // الدرس ممكن يكون محتواه لسه ما نزلش — شاشة الدرس بتنزّله بنفسها
 
     const scr = DR.screens[r.name] || DR.screens.grades;
     const html = scr(r.arg);

@@ -1,11 +1,11 @@
 /* برنامج الدروس — ملف الأوفلاين: بيحفظ البرنامج على الجهاز أول مرة، وبيشغّله بعدها من غير نت */
-const CACHE = 'drosi-v3';
+const CACHE = 'drosi-v5';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'assets/css/app.css',
-  'content/lessons-content.json',
+  'content/index.json',
   'assets/js/brand.js',
   'assets/js/data.js',
   'assets/js/model.js',

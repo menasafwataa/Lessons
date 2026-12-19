@@ -4,12 +4,13 @@
 (function () {
   'use strict';
 
+
   const DR = window.DR, C = DR.C, S = DR.S, esc = DR.esc;
 
   const termPick = {};   // subjectId -> termId المختار
+  DR._preloading = DR._preloading || {};
 
-  function readyOf(subject) { return C.readyLessons(subject); }
-  function examsOf(subject) { return readyOf(subject).reduce((n, l) => n + l.exams.length, 0); }
+  function statsOf(subject) { return subject.stats || { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
 
   /* ---------------- اختيار الصف ---------------- */
   function currentCountry() {
@@ -118,9 +119,8 @@
     const st = S.state;
     const grade = C.gradeById[st.gradeId];
     if (!grade) return '';
-    const readySubjects = grade.subjects.filter(s => s.ready);
-    const totalLessons = readySubjects.reduce((n, s) => n + readyOf(s).length, 0);
-    const totalExams = readySubjects.reduce((n, s) => n + examsOf(s), 0);
+    const totalLessons = grade.stats ? grade.stats.ready : 0;
+    const totalExams = grade.stats ? grade.stats.exams : 0;
     const pct = S.gradePct(grade);
     const doneLessons = S.completedLessons(grade);
     const reviewN = S.reviewCount();
@@ -172,7 +172,7 @@
         '<span class="s-ico">' + sub.icon + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
         (sub.ready
-          ? '<span>' + sub.units.length + ' وحدات · ' + readyOf(sub).length + ' درس جاهز · ' + sub.questionCount + ' سؤال</span>' +
+          ? '<span>' + statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز · ' + statsOf(sub).questions + ' سؤال</span>' +
             '<span class="bar"><i style="width:' + p + '%"></i></span>'
           : '<span>المنهج بيتجهّز</span>') +
         '</span>' +
@@ -200,7 +200,7 @@
       '<span class="sh-ico">' + sub.icon + '</span>' +
       '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
       '<span>' + (sub.ready
-        ? sub.units.length + ' وحدات · ' + sub.lessonCount + ' درس · ' + sub.questionCount + ' سؤال'
+        ? statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز من ' + statsOf(sub).lessons + ' · ' + statsOf(sub).questions + ' سؤال'
         : 'المنهج بيتجهّز') + '</span></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
       '</section>';
@@ -221,6 +221,10 @@
       let term = terms.filter(t => t.id === termPick[sub.id])[0] || terms.filter(t => t.ready)[0] || terms[0];
       if (term && !term.ready) term = terms.filter(t => t.ready)[0] || term;
 
+      if (term && term.file && !term.loaded && !term.loading && !term.error) {
+        C.loadTerm(sub.id, term.id).then(function () { DR.render(); }).catch(function () { DR.render(); });
+      }
+
       html += '<div class="terms">' + terms.map(function (t) {
         const lessonsN = t.units.reduce(function (n, u) { return n + u.lessons.length; }, 0);
         if (!t.ready) {
@@ -235,7 +239,16 @@
           (on ? '<span class="tc-check">' + DR.icon('check') + '</span>' : '') + '</button>';
       }).join('') + '</div>';
 
-      (term ? term.units : []).forEach(function (unit, ui) {
+      if (term && term.file && !term.loaded) {
+        html += term.error
+          ? '<div class="card empty big"><span class="e-ico">📡</span><b>مش قادر أنزّل منهج ' + esc(term.name) + '</b>' +
+            '<span>' + esc(term.error) + '</span>' +
+            '<button class="btn btn-primary" data-act="retry-term" data-sub="' + sub.id + '" data-term="' + term.id + '">جرّب تاني</button></div>'
+          : '<div class="card empty big"><span class="boot-spin"></span><b>بنزّل منهج ' + esc(term.name) + '…</b>' +
+            '<span>مرة واحدة بس، وبعدها بيفتح أوفلاين.</span></div>';
+      }
+
+      (term && term.loaded ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;
         html += '<section class="unit">' +
           '<div class="unit-h"><span class="u-n">' + (unit.order || ui + 1) + '</span><b>' + esc(unit.name) + '</b>' +
@@ -252,15 +265,16 @@
               '<span class="soon-chip">قريبًا</span></div>';
             return;
           }
-          const done = S.isComplete(l.id, l.exams.length);
+          const lvls = l.examCount || l.levels.length || l.exams.length || 5;
+          const done = S.isComplete(l.id, lvls);
           const passed = S.passedCount(l.id);
           html += '<a class="lesson-row" href="#/lesson/' + l.id + '">' +
             '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
             (done ? DR.icon('check') : (li + 1)) + '</span>' +
             '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
-            '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + l.questions.length + ' سؤال · ' + l.exams.length + ' امتحانات' +
+            '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
-            '<span class="lr-dots">' + DR.dots(l.id, l.exams.length) + '</span></a>';
+            '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
         });
         html += '</section>';
       });
@@ -268,6 +282,15 @@
 
     html += '</div></div>';
     return html;
+  };
+
+  DR.actions['retry-term'] = function (el) {
+    const subId = el.getAttribute('data-sub');
+    const termId = el.getAttribute('data-term');
+    const sub = C.subjectsById[subId];
+    const term = sub && sub.terms.filter(function (t) { return t.id === termId; })[0];
+    if (term) { term.error = ''; term.loading = false; }
+    DR.render();
   };
 
   DR.actions['pick-term'] = function (el) {
@@ -278,11 +301,33 @@
   /* ---------------- الدرس ---------------- */
   DR.screens.lesson = function (id) {
     const l = C.lessonsById[id];
-    if (!l) return '';
-    const totalLevels = l.exams.length || 5;
+    if (!l) {
+      const sid = C.lessonSubjectId(id);
+      const sub = C.subjectsById[sid];
+      if (!sub) { setTimeout(function () { DR.go('/grades'); }, 0); return ''; }
+      if (DR._loadingLesson !== id) {
+        DR._loadingLesson = id;
+        C.loadSubject(sid).then(function () { DR._loadingLesson = ''; DR.render(); })
+          .catch(function () { DR._loadingLesson = ''; DR.render(); });
+      }
+      return '<div class="screen">' + DR.topbar({ title: 'بنفتح الدرس…' }) +
+        '<div class="pad"><div class="card empty big"><span class="boot-spin"></span><b>بنزّل الدرس</b>' +
+        '<span>لحظة واحدة…</span></div></div></div>';
+    }
+    // بننزّل ملف الدرس في الخلفية أول ما الصفحة تفتح، عشان «ابدأ» يبقى جاهز فورًا
+    if (l.ready && l.file && !l.loaded && !l.loading && !l.error && !DR._preloading[l.id]) {
+      DR._preloading[l.id] = true;
+      C.loadLesson(l.id).then(function () { DR.render(); }).catch(function () {});
+    }
+
+    const totalLevels = l.examCount || l.levels.length || l.exams.length || 5;
+    const qCount = l.questionCount || l.questions.length;
     const cur = S.currentLevel(l.id, totalLevels);
     const rec = S.lessonRec(l.id);
-    const bankPct = l.questions.length ? Math.min(100, Math.round((rec.answered || 0) / l.questions.length * 100)) : 0;
+    const bankPct = qCount ? Math.min(100, Math.round((rec.answered || 0) / qCount * 100)) : 0;
+    const levelMeta = l.levels.length ? l.levels : l.exams.map(function (ex) {
+      return { level: ex.level, label: ex.levelLabel, passPercent: ex.passPercent, totalScore: ex.totalScore, minutes: ex.minutes, count: ex.items.length };
+    });
     const hasVideo = !!(l.video || l.download);
     const done = S.isComplete(l.id, totalLevels);
 
@@ -330,7 +375,7 @@
       /* ٢) الأسئلة */
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">✏️</span><b>الأسئلة</b>' +
-      '<span class="bh-tag">' + l.questions.length + ' سؤال</span></div>' +
+      '<span class="bh-tag">' + qCount + ' سؤال</span></div>' +
       '<p class="block-p">بنك أسئلة الدرس كله — بتجاوب وتشوف التصحيح، وليه الإجابة دي صح، وليه اختيارك غلط.</p>' +
       '<div class="mini-stats"><span><b>' + (rec.answered || 0) + '</b> إجابة</span>' +
       '<span><b>' + (rec.correct || 0) + '</b> صح</span>' +
@@ -345,18 +390,19 @@
       '<p class="block-p">كل مستوى امتحان كامل بدرجاته ونسبة نجاحه. تنجح فيه يفتح لك اللي بعده.</p>' +
       '<div class="levels">';
 
-    l.exams.forEach(function (exam) {
-      const lv = S.level(l.id, exam.level);
-      const unlocked = S.isLevelUnlocked(l.id, exam.level);
+    levelMeta.forEach(function (m) {
+      const lv = S.level(l.id, m.level);
+      const unlocked = S.isLevelUnlocked(l.id, m.level);
+      const totalScore = m.totalScore || 100;
       let state = 'locked', label = 'مقفول لحد ما تنجح اللي قبله', btn = 'مقفول';
-      if (lv.passed) { state = 'passed'; label = 'عدّيته · أحسن نتيجة ' + lv.best + '/' + exam.totalScore; btn = 'أعد'; }
-      else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + exam.totalScore + ' · ' : '') + 'نجاح ' + exam.passPercent + '٪'; btn = 'ابدأ'; }
+      if (lv.passed) { state = 'passed'; label = 'عدّيته · أحسن نتيجة ' + lv.best + '/' + totalScore; btn = 'أعد'; }
+      else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + totalScore + ' · ' : '') + 'نجاح ' + (m.passPercent || 60) + '٪'; btn = 'ابدأ'; }
       html += '<div class="lvl ' + state + '">' +
-        '<span class="lvl-n">' + (lv.passed ? '✓' : exam.level) + '</span>' +
-        '<span class="lvl-t"><b>' + (exam.levelLabel ? 'المستوى ' + exam.level + ' · ' + esc(exam.levelLabel) : 'المستوى ' + exam.level) + '</b>' +
-        '<span>' + label + (exam.minutes ? ' · ' + exam.minutes + ' دقيقة' : '') + ' · ' + exam.items.length + ' سؤال</span></span>' +
+        '<span class="lvl-n">' + (lv.passed ? '✓' : m.level) + '</span>' +
+        '<span class="lvl-t"><b>' + (m.label ? 'المستوى ' + m.level + ' · ' + esc(m.label) : 'المستوى ' + m.level) + '</b>' +
+        '<span>' + label + (m.minutes ? ' · ' + m.minutes + ' دقيقة' : '') + (m.count ? ' · ' + m.count + ' سؤال' : '') + '</span></span>' +
         (unlocked
-          ? '<button class="btn btn-sm ' + (lv.passed ? 'btn-ghost' : 'btn-primary') + '" data-act="start-exam" data-id="' + l.id + '" data-l="' + exam.level + '">' + btn + '</button>'
+          ? '<button class="btn btn-sm ' + (lv.passed ? 'btn-ghost' : 'btn-primary') + '" data-act="start-exam" data-id="' + l.id + '" data-l="' + m.level + '">' + btn + '</button>'
           : '<span class="lvl-lock">' + DR.icon('lock') + '</span>') +
         '</div>';
     });
@@ -454,8 +500,8 @@
     const pct = S.gradePct(grade);
     const stats = S.stats(grade);
     const acc = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
-    const totalLessons = readySubjects.reduce((n, s) => n + readyOf(s).length, 0);
-    const totalExams = readySubjects.reduce((n, s) => n + examsOf(s), 0);
+    const totalLessons = grade.stats ? grade.stats.ready : 0;
+    const totalExams = grade.stats ? grade.stats.exams : 0;
     const doneLessons = S.completedLessons(grade);
     const reviewN = S.reviewCount();
 
@@ -476,11 +522,11 @@
 
     readySubjects.forEach(function (sub) {
       const p = S.subjectPct(sub);
-      const passed = readyOf(sub).reduce((n, l) => n + S.passedCount(l.id), 0);
+      const passed = S.passedIn(sub.id + '/');
       html += '<div class="card subj flat" style="--c:' + sub.color + '">' +
         '<span class="s-ico">' + sub.icon + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
-        '<span>' + passed + ' من ' + examsOf(sub) + ' مستوى</span>' +
+        '<span>' + passed + ' من ' + statsOf(sub).exams + ' مستوى</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span></span>' +
         '<span class="s-pct">' + p + '<small>%</small></span></div>';
     });
@@ -497,6 +543,7 @@
   DR.screens.review = function () {
     const due = S.reviewDue();
     const all = S.reviewAll();
+
     const st = S.state;
     const grade = C.gradeById[st.gradeId];
 
@@ -522,7 +569,7 @@
       const byLesson = {};
       due.forEach(function (e) {
         const l = C.lessonsById[e.lessonId];
-        const name = l ? l.title : 'درس';
+        const name = (l && l.title) || (e.snap && e.snap.lessonTitle) || 'درس';
         byLesson[name] = (byLesson[name] || 0) + 1;
       });
       html += '<h2 class="sec-h">الأسئلة دي من</h2><div class="card list">';

@@ -1,20 +1,24 @@
 /* ============================================================
    برنامج الدروس — تحميل المحتوى
    الترتيب: دولة → صف → مادة → ترم → وحدات → دروس → (أسئلة + امتحانات)
-   بيقرا content/lessons-content.json زي ما هو، وبيبني منه الفهرس.
-   الدولة اللي ملهاش محتوى فعلي مبتظهرش للاختيار.
+
+   المحتوى مقسّم:
+   - content/index.json : الدول والصفوف والمواد والترمات وأسماء ملفاتها + إحصائيات صغيرة
+   - content/<country>/<grade>/<subject>/<term>.json : وحدات ودروس وأسئلة وامتحانات الترم
+   البرنامج بينزّل الـindex بس في الأول، وملف الترم لما الطالب يفتحه،
+   وبيخزّن كل ملف على الجهاز عشان يفتح أوفلاين في المرة الجاية.
    ============================================================ */
 (function () {
   'use strict';
 
   const C = window.CURRICULUM;
   const ST = window.STRUCTURE;
-  const URL_CONTENT = 'content/lessons-content.json';
-  const CACHE_KEY = 'drosi.content.v1';
+  const URL_INDEX = 'content/index.json';
+  const KEY_INDEX = 'drosi.index.v3';
+  const KEY_TERM = 'drosi.term.v3:';
 
   const ORDINALS = { 'الأول': 1, 'الاول': 1, 'الأولى': 1, 'الثاني': 2, 'الثانى': 2, 'الثانية': 2, 'الثالث': 3, 'الثالثة': 3, 'الرابع': 4, 'الرابعة': 4, 'الخامس': 5, 'الخامسة': 5, 'السادس': 6, 'السادسة': 6 };
 
-  // اسم الصف في ملف المحتوى ← معرّفه داخل الدولة (p4 / prep1 / sec3 / kg1)
   function gradeIdFromName(name) {
     const n = String(name || '');
     let ord = 0;
@@ -22,7 +26,7 @@
     if (n.indexOf('ابتدائي') >= 0) return 'p' + ord;
     if (n.indexOf('إعدادي') >= 0 || n.indexOf('اعدادي') >= 0) return 'prep' + ord;
     if (n.indexOf('ثانوي') >= 0) return 'sec' + ord;
-    if (n.indexOf('كي جي') >= 0 || n.indexOf('KG') >= 0 || n.indexOf('Kg') >= 0) return (n.indexOf('٢') >= 0 || n.indexOf('2') >= 0) ? 'kg2' : 'kg1';
+    if (n.indexOf('كي جي') >= 0 || n.indexOf('KG') >= 0) return (n.indexOf('٢') >= 0 || n.indexOf('2') >= 0) ? 'kg2' : 'kg1';
     return null;
   }
 
@@ -32,27 +36,255 @@
     return { slug: (jsonId || 'subject').replace(/[^a-z0-9-]/gi, ''), icon: '📘', color: '#64748b' };
   }
 
-  // الترمين دايمًا ظاهرين للمادة: اللي فيه محتوى بيفتح، واللي مفيهوش «بيتجهّز»
-  function normalizeTerms(subject, terms) {
+  // الترمين دايمًا موجودين: اللي فيه محتوى بيفتح، واللي مفيهوش «بيتجهّز»
+  function ensureTwoTerms(terms) {
     const byId = {};
     terms.forEach(function (t) { byId[t.id] = t; });
-    const base = [
+    const out = [
       { id: 'term-1', name: 'الفصل الدراسي الأول' },
       { id: 'term-2', name: 'الفصل الدراسي الثاني' }
-    ];
-    const out = base.map(function (b) {
-      return byId[b.id] || { id: b.id, name: b.name, bookTitle: '', units: [], placeholder: true };
+    ].map(function (b) {
+      return byId[b.id] || {
+        id: b.id, name: b.name, bookTitle: '', file: '',
+        stats: emptyStats(), units: [], loaded: false, loading: false, error: '',
+        ready: false, placeholder: true
+      };
     });
-    terms.forEach(function (t) {
-      if (!out.some(function (o) { return o.id === t.id; })) out.push(t);
+    terms.forEach(function (t) { if (!out.some(function (o) { return o.id === t.id; })) out.push(t); });
+    return out;
+  }
+
+  function emptyStats() { return { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
+
+  function addStats(a, b) {
+    a.units += b.units || 0; a.lessons += b.lessons || 0; a.ready += b.ready || 0;
+    a.questions += b.questions || 0; a.exams += b.exams || 0;
+    return a;
+  }
+
+  /* ---------------- بناء الفهرس من index.json ---------------- */
+  function buildIndex(json) {
+    const countries = [];
+    const countryById = {};
+    const allGrades = [];
+    const gradeById = {};
+    const subjectsById = {};
+    const stages = [];
+    const warnings = [];
+
+    const jsonCountries = (json.countries && json.countries.length) ? json.countries : [];
+
+    jsonCountries.forEach(function (jc, ci) {
+      const cid = jc.id || ('c' + (ci + 1));
+      const country = {
+        id: cid, name: jc.name || cid, icon: jc.icon || '🌍', order: jc.order || (ci + 1),
+        grades: [], stats: emptyStats(), hasContent: false
+      };
+
+      const structGrades = (cid === 'eg') ? ST.GRADES : ((ST.COUNTRY_GRADES && ST.COUNTRY_GRADES[cid]) || []);
+      const grades = structGrades.map(function (g) {
+        return {
+          id: cid + '-' + g.id, rawId: g.id, countryId: cid,
+          name: g.name, stage: g.stage, icon: g.icon, color: g.color,
+          subjects: [], stats: emptyStats(), hasContent: false
+        };
+      });
+
+      // مواد البنية (لكل صف) — بتبقى موجودة حتى لو مفيش محتوى
+      grades.forEach(function (grade) {
+        (ST.GRADE_SUBJECTS[grade.rawId] || []).forEach(function (name) {
+          const meta = subjectMeta(name);
+          const subject = {
+            id: cid + '/' + grade.rawId + '/' + meta.slug,
+            countryId: cid, gradeId: grade.id, gradeName: grade.name,
+            name: name, icon: meta.icon, color: meta.color,
+            terms: [], stats: emptyStats(), ready: false, hasContent: false
+          };
+          grade.subjects.push(subject);
+          subjectsById[subject.id] = subject;
+        });
+      });
+
+      (jc.grades || []).forEach(function (jg) {
+        const rawId = gradeIdFromName(jg.name);
+        let grade = grades.filter(function (g) { return g.rawId === rawId; })[0];
+        if (!grade) {
+          const gid = rawId || ('g' + grades.length);
+          grade = {
+            id: cid + '-' + gid, rawId: gid, countryId: cid,
+            name: jg.name || gid, stage: jg.stage || 'أخرى', icon: jg.icon || '📘', color: jg.color || '#64748b',
+            subjects: [], stats: emptyStats(), hasContent: false
+          };
+          grades.push(grade);
+          warnings.push('صف جديد من الملف: ' + (jg.name || gid));
+        }
+
+        (jg.subjects || []).forEach(function (js) {
+          let subject = grade.subjects.filter(function (s) { return s.name === js.name; })[0];
+          if (!subject) {
+            const meta = subjectMeta(js.name, js.id);
+            subject = {
+              id: cid + '/' + grade.rawId + '/' + meta.slug,
+              countryId: cid, gradeId: grade.id, gradeName: grade.name,
+              name: js.name, icon: meta.icon, color: meta.color,
+              terms: [], stats: emptyStats(), ready: false, hasContent: false
+            };
+            grade.subjects.push(subject);
+            subjectsById[subject.id] = subject;
+          }
+
+          subject.terms = (js.terms || []).map(function (t) {
+            const stats = Object.assign(emptyStats(), t.stats || {});
+            return {
+              id: t.id,
+              name: t.name,
+              bookTitle: t.book_title || '',
+              file: t.file || '',
+              stats: stats,
+              units: [],
+              loaded: false,
+              loading: false,
+              error: '',
+              ready: stats.ready > 0,
+              placeholder: !t.file
+            };
+          });
+
+          subject.terms = ensureTwoTerms(subject.terms);
+          subject.hasContent = subject.terms.some(function (t) { return t.ready; });
+          subject.ready = subject.hasContent;
+          subject.stats = subject.terms.reduce(function (acc, t) { return addStats(acc, t.stats); }, emptyStats());
+          if (subject.ready) grade.hasContent = true;
+        });
+      });
+
+      grades.forEach(function (g) {
+        g.stats = g.subjects.reduce(function (acc, s) { return addStats(acc, s.stats); }, emptyStats());
+        country.grades.push(g);
+        allGrades.push(g);
+        gradeById[g.id] = g;
+        country.stats = addStats(country.stats, g.stats);
+        if (g.hasContent) country.hasContent = true;
+        if (stages.indexOf(g.stage) === -1) stages.push(g.stage);
+      });
+
+      countries.push(country);
+      countryById[cid] = country;
     });
-    out.forEach(function (t) {
-      t.placeholder = !!t.placeholder;
-      t.ready = (t.units || []).some(function (u) {
-        return (u.lessons || []).some(function (l) { return l.ready; });
+
+    C.countries = countries;
+    C.countryById = countryById;
+    C.selectableCountries = countries.filter(function (c) { return c.hasContent; });
+    C.grades = allGrades;
+    C.gradeById = gradeById;
+    C.stages = stages;
+    C.subjectsById = subjectsById;
+    C.lessonsById = {};
+    C.questionsById = {};
+    C.contentVersion = json.format_version || '';
+    C.contentGeneratedAt = json.generated_at || '';
+    C.source = json.source || null;
+    C.warnings = warnings;
+    C.loaded = true;
+  }
+
+  /* ---------------- بناء وحدات ترم من ملفه ---------------- */
+  function buildTerm(subject, term, json) {
+    const questionsById = C.questionsById;
+    const lessonsById = C.lessonsById;
+
+    term.units = ((json.term && json.term.units) || json.units || []).map(function (u, ui) {
+      return {
+        id: subject.id + '/' + (u.id || ('u' + (ui + 1))),
+        jsonId: u.id,
+        name: u.title || ('الوحدة ' + (ui + 1)),
+        order: u.order || (ui + 1),
+        termId: term.id,
+        subjectId: subject.id,
+        lessons: (u.lessons || []).map(function (l, li) {
+          const lessonId = subject.id + '/' + l.id;
+          const lesson = {
+            id: lessonId,
+            jsonId: l.id,
+            title: l.title || ('الدرس ' + (li + 1)),
+            type: l.type || 'درس',
+            order: l.order || (li + 1),
+            page: (typeof l.page_book === 'number') ? l.page_book : null,
+            objectives: l.objectives || [],
+            ready: !!l.content_ready,
+            video: l.video || '',
+            download: l.download || '',
+            countryId: subject.countryId,
+            gradeId: subject.gradeId,
+            gradeName: subject.gradeName,
+            subjectId: subject.id,
+            subjectName: subject.name,
+            subjectColor: subject.color,
+            subjectIcon: subject.icon,
+            termId: term.id,
+            termName: term.name,
+            unitId: subject.id + '/' + (u.id || ('u' + (ui + 1))),
+            unitName: u.title || '',
+            questions: [],
+            exams: []
+          };
+
+          // الأسئلة والامتحانات بتتحمّل في ملف الدرس لما الطالب يفتحه
+          lesson.questions = [];
+          lesson.exams = [];
+          lesson.file = l.file || '';
+          lesson.loaded = !l.file;
+          lesson.loading = false;
+          lesson.error = '';
+          lesson.questionCount = l.question_count || 0;
+          lesson.examCount = l.exam_count || 0;
+          lesson.levels = (l.levels || []).map(function (e, ei) {
+            return {
+              level: e.level || (ei + 1),
+              label: e.label || '',
+              passScore: (typeof e.pass_score === 'number') ? e.pass_score : 50,
+              totalScore: e.total_score || 100,
+              passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : 50,
+              minutes: e.minutes || 0,
+              count: e.count || 0
+            };
+          });
+
+          lessonsById[lessonId] = lesson;
+          return lesson;
+        })
+      };
+    });
+
+    // لو الملف فيه إحصائيات مختلفة، نحسبها من الواقع
+    let ready = 0, lessons = 0, questions = 0, exams = 0;
+    term.units.forEach(function (u) {
+      u.lessons.forEach(function (l) {
+        lessons += 1;
+        if (l.ready) {
+          ready += 1;
+          questions += (l.questionCount || l.questions.length);
+          exams += (l.examCount || l.exams.length);
+        }
       });
     });
-    return out;
+    term.stats = { units: term.units.length, lessons: lessons, ready: ready, questions: questions, exams: exams };
+    term.loaded = true;
+    term.error = '';
+
+    // تحديث إحصائيات المادة/الصف/الدولة
+    subject.stats = subject.terms.reduce(function (acc, t) { return addStats(acc, t.stats); }, emptyStats());
+    subject.ready = subject.terms.some(function (t) { return t.ready; });
+    const grade = C.gradeById[subject.gradeId];
+    if (grade) {
+      grade.stats = grade.subjects.reduce(function (acc, s) { return addStats(acc, s.stats); }, emptyStats());
+      grade.hasContent = grade.subjects.some(function (s) { return s.ready; });
+      const country = C.countryById[grade.countryId];
+      if (country) {
+        country.stats = country.grades.reduce(function (acc, g) { return addStats(acc, g.stats); }, emptyStats());
+        country.hasContent = country.grades.some(function (g) { return g.hasContent; });
+      }
+    }
   }
 
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
@@ -75,207 +307,144 @@
     };
   }
 
-  function build(json) {
-    const countries = [];
-    const countryById = {};
-    const allGrades = [];
-    const gradeById = {};
-    const subjectsById = {};
-    const lessonsById = {};
-    const questionsById = {};
-    const stages = [];
-    const warnings = [];
+  /* ---------------- تحميل ملف درس ---------------- */
+  const pendingLessons = {};
 
-    const jsonCountries = (json.countries && json.countries.length)
-      ? json.countries
-      : [{ id: 'eg', name: 'مصر', icon: '🇪🇬', order: 1, grades: json.grades || [] }];
-
-    jsonCountries.forEach(function (jc, ci) {
-      const cid = jc.id || ('c' + (ci + 1));
-      const country = {
-        id: cid,
-        name: jc.name || cid,
-        icon: jc.icon || '🌍',
-        order: jc.order || (ci + 1),
-        grades: [],
-        hasContent: false
-      };
-
-      // صفوف الدولة: من هيكل البرنامج (مصر) + أي صف جديد في الملف
-      const structGrades = (cid === 'eg') ? ST.GRADES : ((ST.COUNTRY_GRADES && ST.COUNTRY_GRADES[cid]) || []);
-      const grades = structGrades.map(function (g) {
-        return {
-          id: cid + '-' + g.id, rawId: g.id, countryId: cid,
-          name: g.name, stage: g.stage, icon: g.icon, color: g.color,
-          subjects: [], hasContent: false
-        };
-      });
-
-      // مواد البنية لكل صف
-      grades.forEach(function (grade) {
-        (ST.GRADE_SUBJECTS[grade.rawId] || []).forEach(function (name) {
-          const meta = subjectMeta(name);
-          const subject = {
-            id: cid + '/' + grade.rawId + '/' + meta.slug,
-            countryId: cid, gradeId: grade.id, gradeName: grade.name,
-            name: name, icon: meta.icon, color: meta.color,
-            terms: [], units: [], lessonCount: 0, readyCount: 0, questionCount: 0, ready: false
-          };
-          grade.subjects.push(subject);
-          subjectsById[subject.id] = subject;
-        });
-      });
-
-      // محتوى الدولة من الملف
-      (jc.grades || []).forEach(function (jg) {
-        const rawId = gradeIdFromName(jg.name);
-        let grade = grades.filter(function (g) { return g.rawId === rawId; })[0];
-
-        if (!grade) {
-          const gid = rawId || ('g' + grades.length);
-          grade = {
-            id: cid + '-' + gid, rawId: gid, countryId: cid,
-            name: jg.name || gid, stage: jg.stage || 'أخرى', icon: jg.icon || '📘', color: jg.color || '#64748b',
-            subjects: [], hasContent: false
-          };
-          grades.push(grade);
-          warnings.push('صف جديد من الملف: ' + (jg.name || gid));
-        }
-
-        (jg.subjects || []).forEach(function (js) {
-          let subject = grade.subjects.filter(function (s) { return s.name === js.name; })[0];
-          if (!subject) {
-            const meta = subjectMeta(js.name, js.id);
-            subject = {
-              id: cid + '/' + grade.rawId + '/' + meta.slug,
-              countryId: cid, gradeId: grade.id, gradeName: grade.name,
-              name: js.name, icon: meta.icon, color: meta.color,
-              terms: [], units: [], lessonCount: 0, readyCount: 0, questionCount: 0, ready: false
-            };
-            grade.subjects.push(subject);
-            subjectsById[subject.id] = subject;
-          }
-
-          subject.terms = (js.terms || []).map(function (t) {
-            return {
-              id: t.id,
-              name: t.name,
-              bookTitle: t.book_title || '',
-              units: (t.units || []).map(function (u, ui) {
-                return {
-                  id: subject.id + '/' + u.id,
-                  jsonId: u.id,
-                  name: u.title || ('الوحدة ' + (ui + 1)),
-                  order: u.order || (ui + 1),
-                  termId: t.id,
-                  subjectId: subject.id,
-                  lessons: (u.lessons || []).map(function (l, li) {
-                    const lessonId = subject.id + '/' + l.id;
-                    const lesson = {
-                      id: lessonId,
-                      jsonId: l.id,
-                      title: l.title || ('الدرس ' + (li + 1)),
-                      type: l.type || 'درس',
-                      order: l.order || (li + 1),
-                      page: (typeof l.page_book === 'number') ? l.page_book : null,
-                      objectives: l.objectives || [],
-                      ready: !!l.content_ready,
-                      video: l.video || '',
-                      download: l.download || '',
-                      countryId: cid,
-                      gradeId: grade.id,
-                      gradeName: grade.name,
-                      subjectId: subject.id,
-                      subjectName: subject.name,
-                      subjectColor: subject.color,
-                      subjectIcon: subject.icon,
-                      termId: t.id,
-                      termName: t.name,
-                      unitId: subject.id + '/' + u.id,
-                      unitName: u.title || '',
-                      questions: (l.questions || []).map(function (q) {
-                        return normQuestion(q, lessonId, l.title, subject.id, q.id);
-                      }),
-                      exams: (l.exams || []).map(function (e, ei) {
-                        const total = e.total_score || 100;
-                        const passScore = (typeof e.pass_score === 'number') ? e.pass_score
-                          : Math.ceil(total * ((e.pass_percentage || 60) / 100));
-                        return {
-                          id: lessonId + '#' + (e.id || ('exam-' + (ei + 1))),
-                          level: e.level || e.order || (ei + 1),
-                          title: e.title || ('امتحان المستوى ' + (ei + 1)),
-                          levelLabel: e.level_label || '',
-                          totalScore: total,
-                          passScore: passScore,
-                          passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : Math.round(passScore / total * 100),
-                          minutes: e.duration_minutes || 0,
-                          items: (e.questions || []).map(function (it, ii) {
-                            const q = it.question || {};
-                            return {
-                              qid: it.question_id,
-                              score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
-                              order: ii,
-                              q: normQuestion(q, lessonId, l.title, subject.id, it.question_id)
-                            };
-                          })
-                        };
-                      })
-                    };
-
-                    lesson.questions.forEach(function (q) { questionsById[q.id] = q; });
-                    lesson.exams.forEach(function (ex) {
-                      ex.items.forEach(function (it) { if (it.q && it.q.id) questionsById[it.q.id] = it.q; });
-                    });
-                    lessonsById[lessonId] = lesson;
-
-                    subject.lessonCount += 1;
-                    if (lesson.ready) {
-                      subject.readyCount += 1;
-                      subject.questionCount += lesson.questions.length;
-                    }
-                    return lesson;
-                  })
-                };
-              })
-            };
-          });
-
-          subject.terms = normalizeTerms(subject, subject.terms);
-          subject.units = subject.terms.reduce(function (all, t) { return all.concat(t.units); }, []);
-          subject.ready = subject.readyCount > 0;
-          if (subject.ready) grade.hasContent = true;
-        });
-      });
-
-      grades.forEach(function (g) {
-        country.grades.push(g);
-        allGrades.push(g);
-        gradeById[g.id] = g;
-        if (g.hasContent) country.hasContent = true;
-        if (stages.indexOf(g.stage) === -1) stages.push(g.stage);
-      });
-
-      countries.push(country);
-      countryById[cid] = country;
+  function fillLesson(lesson, json) {
+    const questionsById = C.questionsById;
+    lesson.questions = (json.questions || []).map(function (q) {
+      return normQuestion(q, lesson.id, lesson.title, lesson.subjectId, q.id);
     });
 
-    C.countries = countries;
-    C.countryById = countryById;
-    C.selectableCountries = countries.filter(function (c) { return c.hasContent; });
-    C.grades = allGrades;
-    C.gradeById = gradeById;
-    C.stages = stages;
-    C.subjectsById = subjectsById;
-    C.lessonsById = lessonsById;
-    C.questionsById = questionsById;
-    C.contentVersion = json.format_version || '';
-    C.contentGeneratedAt = json.generated_at || '';
-    C.source = json.source || null;
-    C.warnings = warnings;
-    C.loaded = true;
+    lesson.exams = (json.exams || []).map(function (e, ei) {
+      const total = e.total_score || 100;
+      const passScore = (typeof e.pass_score === 'number') ? e.pass_score
+        : Math.ceil(total * ((e.pass_percentage || 60) / 100));
+      return {
+        id: lesson.id + '#' + (e.id || ('exam-' + (ei + 1))),
+        level: e.level || e.order || (ei + 1),
+        title: e.title || ('امتحان المستوى ' + (ei + 1)),
+        levelLabel: e.level_label || '',
+        totalScore: total,
+        passScore: passScore,
+        passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : Math.round(passScore / total * 100),
+        minutes: e.duration_minutes || 0,
+        items: (e.questions || []).map(function (it, ii) {
+          return {
+            qid: it.question_id,
+            score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
+            order: ii,
+            q: normQuestion(it.question || {}, lesson.id, lesson.title, lesson.subjectId, it.question_id)
+          };
+        })
+      };
+    });
+
+    lesson.questions.forEach(function (q) { questionsById[q.id] = q; });
+    lesson.exams.forEach(function (ex) {
+      ex.items.forEach(function (it) { if (it.q && it.q.id) questionsById[it.q.id] = it.q; });
+    });
+    lesson.loaded = true;
+    lesson.loading = false;
+    lesson.error = '';
   }
 
-  // أدوات بتستخدمها الشاشات
+  C.loadLesson = function (lessonId) {
+    const lesson = C.lessonsById[lessonId];
+    if (!lesson) return Promise.reject(new Error('درس غير معروف'));
+    if (lesson.loaded) return Promise.resolve(lesson);
+    if (!lesson.file) return Promise.reject(new Error('مفيش ملف للدرس ده'));
+    if (pendingLessons[lesson.file]) return pendingLessons[lesson.file];
+
+    const key = KEY_TERM + lesson.file;
+    lesson.loading = true;
+
+    pendingLessons[lesson.file] = fetch('content/' + lesson.file, { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
+        fillLesson(lesson, json);
+        return lesson;
+      })
+      .catch(function (err) {
+        let cached = null;
+        try { cached = localStorage.getItem(key); } catch (e) {}
+        if (cached) { fillLesson(lesson, JSON.parse(cached)); return lesson; }
+        lesson.loading = false;
+        lesson.error = 'مش قادر أنزّل الدرس — اتأكد من النت';
+        throw err;
+      })
+      .finally(function () { delete pendingLessons[lesson.file]; });
+
+    return pendingLessons[lesson.file];
+  };
+
+  /* ---------------- تحميل ترم واحد ---------------- */
+  const pending = {};
+
+  C.termLoaded = function (subjectId, termId) {
+    const s = C.subjectsById[subjectId];
+    if (!s) return false;
+    const t = s.terms.filter(function (x) { return x.id === termId; })[0];
+    return !!(t && t.loaded);
+  };
+
+  C.loadTerm = function (subjectId, termId) {
+    const subject = C.subjectsById[subjectId];
+    if (!subject) return Promise.reject(new Error('مادة غير معروفة'));
+    const term = subject.terms.filter(function (t) { return t.id === termId; })[0];
+    if (!term) return Promise.reject(new Error('ترم غير معروف'));
+    if (term.loaded) return Promise.resolve(term);
+    if (!term.file) return Promise.reject(new Error('مفيش ملف محتوى للترم ده'));
+    if (pending[term.file]) return pending[term.file];
+
+    const key = KEY_TERM + term.file;
+    term.loading = true;
+
+    pending[term.file] = fetch('content/' + term.file, { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
+        buildTerm(subject, term, json);
+        term.loading = false;
+        return term;
+      })
+      .catch(function (err) {
+        let cached = null;
+        try { cached = localStorage.getItem(key); } catch (e) {}
+        if (cached) {
+          buildTerm(subject, term, JSON.parse(cached));
+          term.loading = false;
+          return term;
+        }
+        term.loading = false;
+        term.error = 'مش قادر أنزّل المنهج — اتأكد من النت';
+        throw err;
+      })
+      .finally(function () { delete pending[term.file]; });
+
+    return pending[term.file];
+  };
+
+  // تحميل كل ترمات مادة (لما الطالب يفتح درس من لينك مباشر)
+  C.loadSubject = function (subjectId) {
+    const subject = C.subjectsById[subjectId];
+    if (!subject) return Promise.reject(new Error('مادة غير معروفة'));
+    const todo = subject.terms.filter(function (t) { return t.file && !t.loaded; });
+    return Promise.all(todo.map(function (t) { return C.loadTerm(subjectId, t.id).catch(function () { return null; }); }));
+  };
+
+  C.lessonSubjectId = function (lessonId) {
+    const parts = String(lessonId || '').split('/');
+    return parts.length >= 3 ? parts.slice(0, 3).join('/') : '';
+  };
+
   C.gradeIdFromName = gradeIdFromName;
   C.readyLessons = function (subject) {
     const out = [];
@@ -286,40 +455,56 @@
     });
     return out;
   };
-  C.allLessons = function (subject) {
-    const out = [];
-    (subject.terms || []).forEach(function (t) {
-      t.units.forEach(function (u) { u.lessons.forEach(function (l) { out.push(l); }); });
-    });
-    return out;
-  };
   C.countryOf = function (gradeId) {
     const g = C.gradeById[gradeId];
     return g ? C.countryById[g.countryId] : null;
   };
 
   C.load = function () {
-    // نسخة الملف الواحد: المحتوى مدموج جوه الصفحة
+    // نسخة الملف الواحد: الفهرس والتيرمات مدموجين في الصفحة
     if (window.__CONTENT__) {
-      build(window.__CONTENT__);
+      buildIndex(window.__CONTENT__);
+      const files = window.__TERMS__ || {};
+      C.loadLesson = function (lessonId) {
+        const lesson = C.lessonsById[lessonId];
+        if (!lesson) return Promise.reject(new Error('غير موجود'));
+        if (!lesson.loaded) {
+          const data = files[lesson.file];
+          if (!data) return Promise.reject(new Error('مفيش ملف'));
+          fillLesson(lesson, data);
+        }
+        return Promise.resolve(lesson);
+      };
+      C.loadTerm = function (subjectId, termId) {
+        const subject = C.subjectsById[subjectId];
+        const term = subject && subject.terms.filter(function (t) { return t.id === termId; })[0];
+        if (!subject || !term) return Promise.reject(new Error('غير موجود'));
+        if (!term.loaded) {
+          const data = files[term.file];
+          if (!data) return Promise.reject(new Error('مفيش ملف'));
+          buildTerm(subject, term, data);
+        }
+        return Promise.resolve(term);
+      };
       C.offlineContent = false;
       return Promise.resolve();
     }
-    return fetch(URL_CONTENT, { cache: 'no-cache' })
+
+    return fetch(URL_INDEX, { cache: 'no-cache' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
       .then(function (json) {
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(json)); } catch (e) { /* مساحة */ }
-        build(json);
+        try { localStorage.setItem(KEY_INDEX, JSON.stringify(json)); } catch (e) {}
+        buildIndex(json);
         C.offlineContent = false;
       })
       .catch(function (err) {
         let cached = null;
-        try { cached = localStorage.getItem(CACHE_KEY); } catch (e) {}
+        try { cached = localStorage.getItem(KEY_INDEX); } catch (e) {}
         if (cached) {
-          build(JSON.parse(cached));
+          buildIndex(JSON.parse(cached));
           C.offlineContent = true;
           return;
         }
