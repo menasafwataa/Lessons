@@ -17,7 +17,12 @@
   function modeLabel() {
     if (!Q) return '';
     if (Q.mode === 'exam') return Q.exam ? Q.exam.title : ('المستوى ' + Q.level);
-    if (Q.mode === 'review') return 'مراجعة';
+    if (Q.mode === 'review') {
+      const it = Q.items[Q.i];
+      const rec = it && S.state.review[it.q.id];
+      const step = rec ? rec.step : 0;
+      return ['مراجعة أولى', 'مراجعة تانية', 'مراجعة تالتة'][step] || 'مراجعة';
+    }
     return 'بنك الأسئلة';
   }
 
@@ -116,9 +121,23 @@
         : '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
         '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
         (!ok ? '<div class="fb-a">الإجابة الصح: <b>' + esc(q.answerText) + '</b></div>' : '') +
-        (chosenWrong && chosenWrong.reason ? '<div class="fb-why">' + esc(chosenWrong.reason) + '</div>' : '') +
+        (!ok && chosenWrong && chosenWrong.reason
+          ? '<div class="fb-why"><b>ليه اختيار «' + esc(chosenWrong.option_text || '') + '» غلط؟</b>' +
+            '<span>' + esc(chosenWrong.reason) + '</span></div>'
+          : '') +
         (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
         '</div>' +
+        (!ok
+          ? (function () {
+              // لو السؤال مالوش صفحة محفوظة، بندوّر على القسم المطابق في الشرح (طبقة العرض بس)
+              const target = q.lessonId || Q.lessonId;
+              const match = q.page ? null : DR.matchSection(C.lessonsById[target], q);
+              const page = q.page || (match && match.page) || '';
+              const sec = match ? match.index : '';
+              return '<button class="btn btn-ghost wide fb-go" data-act="go-explain" data-id="' + esc(target) + '" data-page="' + page + '" data-sec="' + sec + '">' +
+                'ارجع لجزء الدرس في الشرح</button>';
+            })()
+          : '') +
         '<button class="btn btn-primary wide big" data-act="next-q">' +
         (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>';
     } else {
@@ -185,10 +204,47 @@
     });
   };
 
+  // بنبني أسئلة المراجعة، ولو الدرس لسه متحمّلش بنحمّله الأول
+  function buildReviewItems(entries, done) {
+    const missing = entries.filter(function (e) {
+      return !C.questionsById[e.id] && !(e.snap && e.snap.text) && e.lessonId;
+    });
+    const ids = [];
+    missing.forEach(function (e) { if (ids.indexOf(e.lessonId) < 0) ids.push(e.lessonId); });
+    if (!ids.length) { done(QE.buildReview(entries)); return; }
+    let left = ids.length;
+    const fin = function () { if (--left <= 0) done(QE.buildReview(entries)); };
+    ids.forEach(function (id) { C.loadLesson(id).then(fin).catch(fin); });
+  }
+
   DR.actions['start-review'] = function () {
-    const items = QE.buildReview(S.reviewDue());
-    if (!items.length) { DR.toast('مفيش أسئلة مستحقة دلوقتي'); return; }
-    start({ mode: 'review', lessonId: items[0].q.lessonId, items: items });
+    const due = S.reviewDue();
+    if (!due.length) { DR.toast('مفيش أسئلة مستحقة دلوقتي'); return; }
+    buildReviewItems(due, function (items) {
+      if (!items.length) { DR.toast('الأسئلة دي محتاجة الدرس يتفتح الأول'); return; }
+      start({ mode: 'review', lessonId: items[0].q.lessonId || '', items: items });
+    });
+  };
+
+  // «ذاكر الأخطاء دلوقتي» من شاشة النتيجة: مراجعة فورية لأخطاء الجلسة
+  DR.actions['review-wrong'] = function () {
+    if (!Q || !Q.items) return;
+    const wrongIds = Q.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.id; });
+    const items = Q.items.filter(function (it) { return wrongIds.indexOf(it.q.id) >= 0; });
+    if (!items.length) { DR.toast('مفيش أخطاء في الجلسة دي'); return; }
+    start({ mode: 'review', lessonId: Q.lessonId || items[0].q.lessonId || '', items: items });
+  };
+
+  /* ---------------- الرجوع لجزء الدرس من التصحيح ---------------- */
+  DR.actions['go-explain'] = function (el) {
+    const id = el.getAttribute('data-id');
+    if (!id) return;
+    const page = parseInt(el.getAttribute('data-page'), 10) || 0;
+    const secRaw = el.getAttribute('data-sec');
+    const sec = secRaw === null || secRaw === '' ? null : parseInt(secRaw, 10);
+    const cur = Q.items && Q.items[Q.i] ? Q.items[Q.i].q : null;
+    DR._explainQuestion = cur ? { text: cur.text, explain: cur.explain } : null;
+    DR.jumpToExplain(id, page, sec);
   };
 
   /* ---------------- تكبير صورة السؤال ---------------- */
@@ -328,7 +384,7 @@
       html += '<button class="btn btn-primary wide big" data-act="retry">جرّب تاني</button>';
     }
     if (wrong && r.kind !== 'review') {
-      html += '<a class="btn btn-ghost wide" href="#/review">ذاكر الأخطاء (' + wrong + ')</a>';
+      html += '<button class="btn btn-ghost wide" data-act="review-wrong">ذاكر الأخطاء دلوقتي (' + wrong + ')</button>';
     }
     html += '<a class="btn btn-ghost wide" href="' + (lesson ? '#/lesson/' + lesson.id : '#/home') + '">رجوع للدرس</a>';
     html += '</div></div></div>';

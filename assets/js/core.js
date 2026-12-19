@@ -124,6 +124,67 @@
     return out + '</div>';
   };
 
+  /* ---------------- مطابقة السؤال مع أقسام الشرح ----------------
+     بندوّر على القسم اللي بيشرح السؤال: كلمة من عنوان القسم موجودة في السؤال،
+     وتطابق واضح مع قسم واحد. لو الثقة مش عالية، بنرجّع null (يفتح الشرح من أوله).
+  */
+  const STOP_WORDS = {};
+  ('من في على عن الى إلى ال هو هي ما لا مع كل ده دي التي الذي ان أن إن او أو ثم قد كان كانت بين عند لكن حتى اي أي ايه إيه ليه كيف كم اين أين متى هل ولا و ب ل ف اللي عشان زي بس مش هذا هذه ذلك تلك عندما حيث كما بعد قبل فوق تحت امام أمام خلف ' +
+   'the and for with that this from are was were what which how why when where who you your its does did has have can will would should about into they them their there here not but all any some one two three more most than then also only very much many each other such same own too out up down off over under again').split(' ').forEach(function (w) { STOP_WORDS[w] = 1; });
+
+  function arNorm(str) {
+    return String(str == null ? '' : str)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0627]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[^\u0621-\u064Aa-zA-Z0-9\s]/g, ' ')
+      .toLowerCase();
+  }
+
+  function arTokens(str) {
+    const out = [];
+    arNorm(str).split(/\s+/).forEach(function (t) {
+      if (t.length < 3 || STOP_WORDS[t]) return;
+      if (t.length > 4 && t.indexOf('ال') === 0) t = t.slice(2);
+      if (t.length < 3 || STOP_WORDS[t]) return;
+      out.push(t);
+    });
+    return out;
+  }
+
+  // بيرجع {index, heading, page} لو المطابقة واضحة، وإلا null
+  DR.matchSection = function (lesson, q) {
+    if (!lesson || !Array.isArray(lesson.explanation) || !lesson.explanation.length) return null;
+    const qt = arTokens(((q && q.text) || '') + ' ' + ((q && q.explain) || ''));
+    if (qt.length < 4) return null;
+    const qset = {};
+    qt.forEach(function (t) { qset[t] = 1; });
+    const keys = Object.keys(qset);
+    if (keys.length < 4) return null;
+
+    const scored = lesson.explanation.map(function (sec, i) {
+      const head = {};
+      arTokens(sec.heading || '').forEach(function (t) { head[t] = 1; });
+      const body = {};
+      arTokens((sec.body || []).join(' ')).forEach(function (t) { body[t] = 1; });
+      let overlap = 0, headHits = 0;
+      keys.forEach(function (t) {
+        if (head[t]) { headHits++; overlap++; }
+        else if (body[t]) overlap++;
+      });
+      return { index: i, heading: sec.heading, page: sec.page || null, overlap: overlap, headHits: headHits };
+    }).sort(function (a, b) { return (b.overlap - a.overlap) || (b.headHits - a.headHits); });
+
+    const best = scored[0];
+    if (!best) return null;
+    const second = scored[1];
+    const margin = best.overlap - (second ? second.overlap : 0);
+    // عتبة ثقة عالية: كلمة من العنوان + تطابق كافٍ + فرق واضح عن أقرب قسم تاني
+    if (best.headHits < 1 || best.overlap < 2 || margin < 2) return null;
+    return { index: best.index, heading: best.heading, page: best.page };
+  };
+
   /* ---------------- التنقل ---------------- */
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '');

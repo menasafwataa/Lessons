@@ -43,9 +43,14 @@
     buildReview: function (entries) {
       return entries
         .map(function (e) {
-          const q = C.questionsById[e.id];
+          // المفتاح في المراجعة شكله lessonId#questionId — بنجرّب الشكلين
+          const raw = String(e.id || '');
+          const bare = raw.indexOf('#') >= 0 ? raw.split('#').pop() : raw;
+          const q = C.questionsById[raw] || C.questionsById[bare];
           if (q) return q;
-          if (e.snap && e.snap.text) return Object.assign({ id: e.id, lessonId: e.lessonId, subjectId: '' }, e.snap);
+          if (e.snap && e.snap.text && e.snap.options && typeof e.snap.answer === 'number') {
+            return Object.assign({ id: bare, lessonId: e.lessonId, subjectId: '' }, e.snap, { id: bare });
+          }
           return null;
         })
         .filter(Boolean)

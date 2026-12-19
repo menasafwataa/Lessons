@@ -8,6 +8,8 @@
 
   const KEY = 'drosi.state.v1';
   const DAY = 24 * 60 * 60 * 1000;
+  // جدول المراجعة: السؤال الغلط يرجع بكرة، وبعدها بعد أسبوع، وبعدها بعد شهر، وبعدها يتقن
+  const REVIEW_DAYS = [1, 7, 30];
 
   const blank = () => ({
     v: 1,
@@ -17,7 +19,9 @@
     progress: {},      // lessonId -> { levels: {1:{best,passed,at,tries}}, answered, correct, lastAt, completedAt }
     review: {},        // questionId -> { lessonId, step, due, wrong, lastAt }
     lastLesson: '',
-    activity: []
+    lastMeta: null,     // {id,title,subjectName,subjectColor,subjectIcon,examCount} عشان الرئيسية تفتح من غير تحميل المحتوى
+    activity: [],
+    mastered: 0        // عدد الأسئلة اللي اتقنتها (خرجت من المراجعة)
   });
 
   let state = blank();
@@ -60,6 +64,22 @@
     setName(name) { state.name = String(name || '').slice(0, 40); save(); },
 
     lessonRec: lessonRec,
+
+    // بنحفظ بيانات الدرس اللي الطالب فيه عشان الرئيسية تعرضه حتى قبل تحميل المحتوى
+    noteLesson(lesson) {
+      if (!lesson || !lesson.id) return;
+      const prev = state.lastMeta;
+      if (prev && prev.id === lesson.id && prev.title === lesson.title && prev.examCount === (lesson.examCount || 0)) return;
+      state.lastMeta = {
+        id: lesson.id,
+        title: lesson.title || '',
+        subjectName: lesson.subjectName || '',
+        subjectColor: lesson.subjectColor || '',
+        subjectIcon: lesson.subjectIcon || '',
+        examCount: lesson.examCount || (lesson.exams && lesson.exams.length) || 0
+      };
+      save();
+    },
 
     level(lessonId, level) {
       const rec = lessonRec(lessonId);
@@ -143,6 +163,8 @@
       if (correct) rec.correct += 1;
       rec.lastAt = Date.now();
       state.lastLesson = lessonId;
+      const lmeta = (window.CURRICULUM && window.CURRICULUM.lessonsById) ? window.CURRICULUM.lessonsById[lessonId] : null;
+      if (lmeta) this.noteLesson(lmeta);
       pushActivity({ kind: 'answer', lessonId: lessonId, q: questionId, ok: !!correct, mode: mode || 'bank' });
 
       if (!correct) this.scheduleWrong(questionId, lessonId, question);
@@ -150,7 +172,7 @@
       save();
     },
 
-    // السؤال الغلط بيرجع بعد يوم، ولو غلط تاني بعد ٣ أيام، وبعدها بعد أسبوع
+    // السؤال الغلط بيرجع بكرة، ولو غلط تاني بيرجع من أول السلم تاني
     scheduleWrong(questionId, lessonId, question) {
       const cur = state.review[questionId];
       const snap = (question && question.text) ? {
@@ -171,7 +193,7 @@
         lessonId: lessonId || (cur && cur.lessonId) || '',
         step: 0,
         wrong: (cur ? cur.wrong : 0) + 1,
-        due: Date.now() + DAY,
+        due: Date.now() + REVIEW_DAYS[0] * DAY,
         lastAt: Date.now(),
         snap: snap
       };
@@ -182,10 +204,14 @@
       const cur = state.review[questionId];
       if (!cur) return;
       const step = (cur.step || 0) + 1;
-      if (step >= 3) { delete state.review[questionId]; }
-      else {
+      if (step >= REVIEW_DAYS.length) {
+        // عدّى كل المراحل — اتقن السؤال وخرج من المراجعة
+        delete state.review[questionId];
+        state.mastered = (state.mastered || 0) + 1;
+        pushActivity({ kind: 'mastered', lessonId: cur.lessonId, q: questionId });
+      } else {
         cur.step = step;
-        cur.due = Date.now() + (step === 1 ? 3 : 7) * DAY;
+        cur.due = Date.now() + REVIEW_DAYS[step] * DAY;
         cur.lastAt = Date.now();
       }
       save();
@@ -204,6 +230,8 @@
       };
       rec.lastAt = Date.now();
       state.lastLesson = lessonId;
+      const lmeta2 = (window.CURRICULUM && window.CURRICULUM.lessonsById) ? window.CURRICULUM.lessonsById[lessonId] : null;
+      if (lmeta2) this.noteLesson(lmeta2);
       if (this.isComplete(lessonId, totalLevels) && !rec.completedAt) rec.completedAt = Date.now();
       pushActivity({ kind: 'exam', lessonId: lessonId, level: level, score: score, total: totalScore, passed: passed });
       save();
@@ -220,6 +248,20 @@
     },
 
     reviewCount() { return this.reviewDue().length; },
+
+    masteredCount() { return state.mastered || 0; },
+
+    // السؤال اللي جاي في المراجعة (أقرب واحد مستحق)
+    reviewNext() {
+      const all = this.reviewAll();
+      if (!all.length) return null;
+      return all.slice().sort((a, b) => a.due - b.due)[0];
+    },
+
+    // مرحلة السؤال في المراجعة: بكرة، بعد أسبوع، بعد شهر
+    reviewStepLabel(step) {
+      return ['بكرة', 'بعد أسبوع', 'بعد شهر'][step] || '';
+    },
 
     reviewAll() {
       return Object.keys(state.review).map(id => Object.assign({ id: id }, state.review[id]));

@@ -335,7 +335,9 @@
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
       diff: q.difficulty || 1,
-      diffLabel: q.difficulty_label || ''
+      diffLabel: q.difficulty_label || '',
+      // صفحة السؤال في الكتاب (لو المحتوى فيها book_page) — بندوّر عليها وقت العرض بس
+      page: (typeof q.book_page === 'number') ? q.book_page : ((typeof q.page === 'number') ? q.page : null)
     };
   }
 

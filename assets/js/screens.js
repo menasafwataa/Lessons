@@ -158,7 +158,14 @@
     const pct = S.gradePct(grade);
     const doneLessons = S.completedLessons(grade);
     const reviewN = S.reviewCount();
-    const last = st.lastLesson ? C.lessonsById[st.lastLesson] : null;
+    const lastMeta = (st.lastMeta && st.lastMeta.id === st.lastLesson) ? st.lastMeta : null;
+    const last = st.lastLesson
+      ? (C.lessonsById[st.lastLesson] || (lastMeta ? {
+          id: lastMeta.id, title: lastMeta.title, subjectName: lastMeta.subjectName,
+          subjectColor: lastMeta.subjectColor, subjectIcon: lastMeta.subjectIcon,
+          examCount: lastMeta.examCount, exams: [], ready: true
+        } : null))
+      : null;
 
     let html = '<div class="screen">' +
       '<header class="home-top">' +
@@ -182,12 +189,13 @@
         '<a class="btn btn-primary" href="#/grades">شوف الصفوف اللي فيها محتوى</a></section>';
     }
 
-    if (last && last.ready && !S.isComplete(last.id, last.exams.length)) {
-      const lv = S.currentLevel(last.id, last.exams.length);
+    const lastLvTotal = last ? (last.examCount || last.exams.length || 5) : 5;
+    if (last && last.ready && !S.isComplete(last.id, lastLvTotal)) {
+      const lv = S.currentLevel(last.id, lastLvTotal);
       html += '<a class="card go-card" href="#/lesson/' + last.id + '">' +
         '<span class="gc-ico" style="--c:' + last.subjectColor + '">' + last.subjectIcon + '</span>' +
         '<span class="gc-t"><small>كمّل من حيث وقفت</small><b>' + esc(last.title) + '</b>' +
-        '<span>' + esc(last.subjectName) + ' · المستوى ' + lv + ' من ' + last.exams.length + '</span></span>' +
+        '<span>' + esc(last.subjectName) + ' · المستوى ' + lv + ' من ' + lastLvTotal + '</span></span>' +
         '<span class="gc-go">' + DR.icon('play') + '</span></a>';
     }
 
@@ -409,6 +417,7 @@
     });
     const hasVideo = !!(l.video || l.download);
     const done = S.isComplete(l.id, totalLevels);
+    S.noteLesson(l);
 
     let html = '<div class="screen">' +
       DR.topbar({ title: l.title, sub: l.subjectName + ' · ' + l.unitName }) +
@@ -738,9 +747,18 @@
   };
 
   /* ---------------- المراجعة ---------------- */
+  function reviewLessonName(e) {
+    const l = C.lessonsById[e.lessonId];
+    return (l && l.title) || (e.snap && e.snap.lessonTitle) || 'درس';
+  }
+
+  const REVIEW_STAGE = ['مراجعة أولى', 'مراجعة تانية', 'مراجعة تالتة'];
+
   DR.screens.review = function () {
     const due = S.reviewDue();
     const all = S.reviewAll();
+    const soon = all.filter(function (e) { return e.due > Date.now(); })
+      .sort(function (a, b) { return a.due - b.due; });
 
     const st = S.state;
     const grade = C.gradeById[st.gradeId];
@@ -750,7 +768,7 @@
 
     if (!all.length) {
       html += '<div class="card empty big"><span class="e-ico">🌟</span><b>مفيش أسئلة محتاجة مراجعة</b>' +
-        '<span>أي سؤال تغلط فيه، البرنامج بيرجّعه لك بعد يوم، وبعدين بعد ٣ أيام، وبعدها بعد أسبوع — لحد ما تتقنه.</span>' +
+        '<span>أي سؤال تغلط فيه، البرنامج بيرجّعه لك بكرة، وبعدها بعد أسبوع، وبعدها بعد شهر — لحد ما تتقنه.</span>' +
         '<a class="btn btn-primary" href="#/home">روح للمواد</a></div>';
     } else if (!due.length) {
       const next = all.slice().sort((a, b) => a.due - b.due)[0];
@@ -761,13 +779,12 @@
       html += '<section class="card hero">' + DR.ring(Math.min(100, due.length * 10), 80) +
         '<div class="hero-t"><b>' + due.length + ' سؤال مستحق النهاردة</b>' +
         '<span>من ' + new Set(due.map(d => d.lessonId)).size + ' درس</span>' +
-        '<span class="hero-hint">جاوب صح وهيرجع بعد ٣ أيام، وبعدها بعد أسبوع، وبعدها يخرج من المراجعة.</span></div></section>' +
+        '<span class="hero-hint">جاوب صح وهيرجع بعد أسبوع، وبعدها بعد شهر، وبعدها يخرج من المراجعة.</span></div></section>' +
         '<button class="btn btn-primary wide big" data-act="start-review">ابدأ المراجعة (' + due.length + ')</button>';
 
       const byLesson = {};
       due.forEach(function (e) {
-        const l = C.lessonsById[e.lessonId];
-        const name = (l && l.title) || (e.snap && e.snap.lessonTitle) || 'درس';
+        const name = reviewLessonName(e);
         byLesson[name] = (byLesson[name] || 0) + 1;
       });
       html += '<h2 class="sec-h">الأسئلة دي من</h2><div class="card list">';
@@ -777,10 +794,64 @@
       html += '</div>';
     }
 
+    if (soon.length) {
+      html += '<h2 class="sec-h">الأسئلة الجاية</h2><div class="card list">';
+      soon.slice(0, 8).forEach(function (e) {
+        html += '<div class="list-row"><span><b>' + esc(reviewLessonName(e)) + '</b>' +
+          (e.snap && e.snap.text ? '<span class="tiny muted rv-q">' + esc(String(e.snap.text).slice(0, 70)) + '</span>' : '') +
+          '</span><b class="rv-when">' + esc(REVIEW_STAGE[e.step] || 'مراجعة') + ' · ' + DR.until(e.due) + '</b></div>';
+      });
+      if (soon.length > 8) {
+        html += '<div class="list-row"><span class="tiny muted">و' + (soon.length - 8) + ' سؤال كمان</span><b></b></div>';
+      }
+      html += '</div>';
+    }
+
+    if (S.masteredCount && S.masteredCount()) {
+      html += '<div class="card mastered-card"><span class="mc-ico">🏅</span>' +
+        '<span class="gc-t"><b>اتقنت ' + S.masteredCount() + ' سؤال</b>' +
+        '<span>الأسئلة دي عدّت المراحل التلاتة وخرجت من المراجعة</span></span></div>';
+    }
+
     if (grade) {
       html += '<p class="tiny muted center">المراجعة بتشتغل على كل الدروس اللي ذاكرتها — دلوقتي ' + esc(grade.name) + '.</p>';
     }
     html += '</div></div>';
     return html;
   };
+
+  /* ---------------- الرجوع لجزء الدرس من الشرح ---------------- */
+  DR.jumpToExplain = function (lessonId, page, sec) {
+    if (!lessonId) return;
+    DR._explainJump = { id: lessonId, page: page || 0, sec: (typeof sec === 'number' && !isNaN(sec)) ? sec : null };
+    if (DR.route().name === 'explain' && DR.route().arg === lessonId) DR.render();
+    else DR.go('/explain/' + lessonId);
+  };
+
+  DR.after.explain = function (id) {
+    const jump = DR._explainJump;
+    if (!jump || jump.id !== id) return;
+    const secs = [].slice.call(document.querySelectorAll('.ex-sec'));
+    if (!secs.length) return;
+    DR._explainJump = null;
+    let target = null;
+    if (jump.sec !== null && secs[jump.sec]) {
+      target = secs[jump.sec];
+    } else if (!jump.page && DR._explainQuestion) {
+      const m = DR.matchSection(C.lessonsById[id], DR._explainQuestion);
+      if (m && secs[m.index]) target = secs[m.index];
+    } else if (jump.page) {
+      secs.forEach(function (sec) {
+        const badge = sec.querySelector('.ex-pg');
+        const pg = badge ? parseInt(String(badge.textContent).replace(/[^0-9]/g, ''), 10) : 0;
+        if (pg && pg <= jump.page) target = sec;
+      });
+    }
+    DR._explainQuestion = null;
+    if (!target) return;
+    target.classList.add('hit');
+    setTimeout(function () { target.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80);
+    setTimeout(function () { target.classList.remove('hit'); }, 4500);
+  };
+
 })();
