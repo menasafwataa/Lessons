@@ -371,7 +371,8 @@
         html += '<section class="term-block">' +
           '<div class="term-title"><b>' + esc(term.name) + '</b>' +
           (term.ready ? '<span>' + DR.plural(term.units.length, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(lessonsN, 'درس واحد', 'درسان', 'دروس', 'درس') + '</span>'
-                      : '<span>المنهج بيتجهّز</span>') + '</div>';
+                      : '<span>المنهج بيتجهّز</span>') + '</div>' +
+          (term.partial_note ? '<p class="term-note">' + esc(term.partial_note) + '</p>' : '');
         if (!term.ready) { html += '</section>'; return; }
         if (term.file && !term.loaded) {
           html += term.error

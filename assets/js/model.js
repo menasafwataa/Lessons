@@ -215,6 +215,7 @@
   function buildTerm(subject, term, json) {
     const questionsById = C.questionsById;
     const lessonsById = C.lessonsById;
+    if (json.term && json.term.partial_note) term.partial_note = json.term.partial_note;
 
     term.units = ((json.term && json.term.units) || json.units || []).map(function (u, ui) {
       return {
