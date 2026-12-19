@@ -55,6 +55,12 @@
   }
 
   /* ---------------- شاشة السؤال ---------------- */
+  // اتجاه نص السؤال: إنجليزي → LTR، عربي → RTL (عشان علامة الاستفهام والفاصلة تتحط في مكانها الصح)
+  function dirOf(t) {
+    const m = String(t || '').match(/[A-Za-z\u0600-\u06FF]/);
+    return (m && /[A-Za-z]/.test(m[0])) ? 'ltr' : 'rtl';
+  }
+
   DR.screens.quiz = function () {
     if (!Q || !Q.items.length) { setTimeout(function () { DR.go('/home'); }, 0); return ''; }
     const item = Q.items[Q.i];
@@ -86,7 +92,7 @@
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
         : '') +
-      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2><div class="options">';
+      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2><div class="options" dir="' + dirOf(q.text) + '">';
 
     q.options.forEach(function (opt, idx) {
       let cls = 'option';
