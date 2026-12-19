@@ -28,7 +28,7 @@
 
   function applyBrand() {
     const B = window.BRAND || { name: '', description: '' };
-    document.title = B.name || document.title;
+    document.title = B.name ? (B.tagline ? B.name + ' — ' + B.tagline : B.name) : document.title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc && B.description) desc.setAttribute('content', B.description);
     const apple = document.querySelector('meta[name="apple-mobile-web-app-title"]');
