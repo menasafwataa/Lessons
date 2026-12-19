@@ -136,14 +136,17 @@
     C.loadLesson(lesson.id).then(then).catch(function () { DR.toast('مش قادر أنزّل الدرس — اتأكد من النت'); });
   }
 
-  DR.actions['start-bank'] = function (el) {
-    const lesson = C.lessonsById[el.getAttribute('data-id')];
+  // بنك أسئلة الدرس — بيتنادى من صفحة الدرس ومن شاشة الشرح (زرار «ابدأ الأسئلة»)
+  DR.startBank = function (lessonId) {
+    const lesson = C.lessonsById[lessonId];
     if (!lesson) return;
     ensureLesson(lesson, function () {
       if (!lesson.questions.length) { DR.toast('الدرس ده لسه مش جاهز'); return; }
       start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
     });
   };
+
+  DR.actions['start-bank'] = function (el) { DR.startBank(el.getAttribute('data-id')); };
 
   DR.actions['start-exam'] = function (el) {
     const lesson = C.lessonsById[el.getAttribute('data-id')];

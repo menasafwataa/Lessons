@@ -910,3 +910,74 @@ body { font-size: 16px; }
   .pad { padding-inline: 13px; }
   .grade-grid, .grades-ready { gap: 8px; }
 }
+
+/* ---------- شرح الدرس (شاشة قبل الأسئلة) ---------- */
+.explain-screen { background: var(--bg); }
+.ex-pad { padding-bottom: 158px; gap: 14px; }
+
+.ex-hero {
+  border-radius: var(--radius);
+  padding: 18px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--c) 20%, #fff), #fff 78%);
+  border: 1px solid color-mix(in srgb, var(--c) 20%, #fff);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ex-hero h1 { font-size: 22px; font-weight: 800; line-height: 1.45; }
+
+.ex-sec {
+  background: var(--card);
+  border: 1px solid #eef0f6;
+  border-radius: 20px;
+  padding: 15px 16px 17px;
+  box-shadow: var(--shadow-sm);
+}
+.ex-h { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.ex-n {
+  width: 26px; height: 26px; flex: 0 0 auto;
+  border-radius: 9px; display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 12.5px; font-weight: 800;
+}
+.ex-h h2 { flex: 1; font-size: 17.5px; font-weight: 800; line-height: 1.5; padding-top: 1px; }
+.ex-pg {
+  flex: 0 0 auto;
+  font-size: 11.5px; font-weight: 700; color: #475467;
+  background: #f2f4f8; border-radius: 99px; padding: 3px 10px;
+  white-space: nowrap;
+}
+.ex-body p {
+  font-size: 17px; line-height: 2.05; color: var(--ink-2);
+  margin: 0 0 12px;
+}
+.ex-body p:last-child { margin-bottom: 0; }
+.ex-body b { color: var(--ink); font-weight: 800; }
+
+.ex-link {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 800; color: var(--primary);
+  background: var(--primary-soft); border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.ex-link .ic { width: 17px; height: 17px; }
+
+.ex-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  max-width: 560px; margin: 0 auto;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(243, 245, 251, .95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid #e4e7f2;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.ex-more {
+  text-align: center; font-size: 12.5px; font-weight: 700;
+  color: var(--muted); padding: 2px 0 4px;
+}
+
+@media (max-width: 380px) {
+  .ex-body p { font-size: 17px; line-height: 2; }
+  .ex-hero h1 { font-size: 20px; }
+  .ex-sec { padding: 14px 14px 16px; }
+  .ex-h h2 { font-size: 16.5px; }
+}

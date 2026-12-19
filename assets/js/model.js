@@ -233,6 +233,8 @@
             order: l.order || (li + 1),
             page: (typeof l.page_book === 'number') ? l.page_book : null,
             objectives: l.objectives || [],
+            hasExplanation: !!l.has_explanation,   // فيه شرح مكتوب؟ (شاشة الشرح قبل الأسئلة)
+            explanation: [],                        // أقسام الشرح — بتتحمّل مع ملف الدرس
             ready: !!l.content_ready,
             video: l.video || '',
             download: l.download || '',
@@ -340,11 +342,33 @@
     return !!(j && Array.isArray(j.questions) && Array.isArray(j.exams) && (j.questions.length || j.exams.length));
   }
 
+  /* ---------------- شرح الدرس: {heading, page, body[]} ---------------- */
+  function normExplanation(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    raw.forEach(function (sec) {
+      if (!sec || typeof sec !== 'object') return;
+      const heading = String(sec.heading == null ? '' : sec.heading).trim();
+      const body = (Array.isArray(sec.body) ? sec.body : [])
+        .map(function (p) { return String(p == null ? '' : p).trim(); })
+        .filter(function (p) { return !!p; });
+      if (!heading && !body.length) return;
+      out.push({
+        heading: heading,
+        page: (typeof sec.page === 'number' && sec.page > 0) ? sec.page : null,
+        body: body
+      });
+    });
+    return out;
+  }
+
   /* ---------------- تحميل ملف درس ---------------- */
   const pendingLessons = {};
 
   function fillLesson(lesson, json) {
     const questionsById = C.questionsById;
+    lesson.explanation = normExplanation(json.explanation);
+    lesson.hasExplanation = lesson.explanation.length > 0;
     lesson.questions = (json.questions || []).map(function (q) {
       return normQuestion(q, lesson.id, lesson.title, lesson.subjectId, q.id);
     });

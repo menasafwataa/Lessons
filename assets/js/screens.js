@@ -14,6 +14,11 @@
 
   function statsOf(subject) { return subject.stats || { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
 
+  // الدرس اللي فيه شرح مكتوب بيفتح على شاشة الشرح الأول، والدرس القديم بيفتح زي ما هو
+  function lessonHref(l) {
+    return (l.hasExplanation ? '#/explain/' : '#/lesson/') + l.id;
+  }
+
   /* ---------------- اختيار الصف ---------------- */
   function currentCountry() {
     const st = S.state;
@@ -314,7 +319,7 @@
           const lvls = l.examCount || l.levels.length || l.exams.length || 5;
           const done = S.isComplete(l.id, lvls);
           const passed = S.passedCount(l.id);
-          html += '<a class="lesson-row" href="#/lesson/' + l.id + '">' +
+          html += '<a class="lesson-row" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
             (done ? DR.icon('check') : (li + 1)) + '</span>' +
             '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
@@ -405,6 +410,9 @@
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">🎬</span><b>الشرح</b>' +
       '<span class="bh-tag">فيديو الدرس</span></div>' +
+      (l.hasExplanation
+        ? '<a class="ex-link" href="#/explain/' + l.id + '">' + DR.icon('book') + ' اقرأ شرح الدرس المكتوب</a>'
+        : '') +
       (hasVideo
         ? '<div class="vid-wrap" data-lesson="' + l.id + '"><div class="vid-slot"><span class="tiny">بجهّز الفيديو…</span></div></div>' +
           '<div class="vid-actions" id="vidActions"></div>'
@@ -457,6 +465,113 @@
       (done ? '<div class="done-note">' + DR.icon('check') + ' خلصت الدرس وعدّيت كل المستويات.</div>' : '') +
       '</article></div></div>';
     return html;
+  };
+
+  /* ---------------- شرح الدرس (أول حاجة الطالب يشوفها) ---------------- */
+  function explainLoading(l, sub) {
+    return '<div class="screen explain-screen">' +
+      DR.topbar({ title: l ? l.title : 'بنفتح الدرس…', sub: sub || '' }) +
+      '<div class="pad ex-pad">' +
+      '<div class="card empty big"><span class="boot-spin"></span><b>بنفتح شرح الدرس…</b>' +
+      '<span>لحظة واحدة…</span></div></div></div>';
+  }
+
+  DR.screens.explain = function (id) {
+    const l = C.lessonsById[id];
+
+    // الدرس لسه ما اتحمّلش من ملف الترم — بنجيب الترم الأول
+    if (!l) {
+      const sid = C.lessonSubjectId(id);
+      const sub = C.subjectsById[sid];
+      if (!sub) { setTimeout(function () { DR.go('/grades'); }, 0); return ''; }
+      if (DR._loadingLesson !== id) {
+        DR._loadingLesson = id;
+        C.loadSubject(sid).then(function () { DR._loadingLesson = ''; DR.render(); })
+          .catch(function () { DR._loadingLesson = ''; DR.render(); });
+      }
+      return explainLoading(null, '');
+    }
+
+    // ملف الدرس فيه الشرح نفسه — بننزّله في الخلفية
+    if (l.ready && l.file && !l.loaded && !l.loading && !l.error && !DR._preloading[l.id]) {
+      DR._preloading[l.id] = true;
+      C.loadLesson(l.id).then(function () { DR.render(); }).catch(function () { DR.render(); });
+    }
+
+    const subLine = l.subjectName + ' · ' + l.unitName;
+
+    // درس قديم من غير شرح: الشاشة بتتخطى لوحدها وتفتح الدرس زي الأول
+    if (l.loaded && !(l.explanation || []).length) {
+      setTimeout(function () { DR.go('/lesson/' + l.id); }, 0);
+      return explainLoading(l, subLine);
+    }
+
+    if (l.error) {
+      return '<div class="screen explain-screen">' + DR.topbar({ title: l.title, sub: subLine }) +
+        '<div class="pad ex-pad"><div class="card empty big"><span class="e-ico">📡</span>' +
+        '<b>مش قادر أنزّل الدرس</b><span>' + esc(l.error) + '</span>' +
+        '<button class="btn btn-primary" data-act="retry-lesson" data-id="' + l.id + '">جرّب تاني</button></div></div></div>';
+    }
+
+    // درس لسه بيتجهّز: مكانه صفحة الدرس
+    if (!l.ready) {
+      setTimeout(function () { DR.go('/lesson/' + l.id); }, 0);
+      return explainLoading(l, subLine);
+    }
+
+    if (!l.loaded) return explainLoading(l, subLine);
+
+    const secs = l.explanation || [];
+    const lastPage = secs.reduce(function (n, s) { return Math.max(n, s.page || 0); }, 0);
+
+    let html = '<div class="screen explain-screen">' +
+      DR.topbar({ title: l.title, sub: subLine }) +
+      '<div class="pad ex-pad">' +
+      '<header class="ex-hero" style="--c:' + l.subjectColor + '">' +
+      '<span class="lh-pill">' + l.subjectIcon + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
+      '<h1>' + esc(l.title) + '</h1>' +
+      '<div class="lh-meta">' +
+      (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + (lastPage > l.page ? ' إلى ' + lastPage : '') + ' في الكتاب</span>' : '') +
+      '<span class="meta-chip">' + secs.length + ' قسم</span>' +
+      '</div></header>';
+
+    secs.forEach(function (s, i) {
+      html += '<section class="ex-sec">' +
+        '<div class="ex-h"><span class="ex-n">' + (i + 1) + '</span>' +
+        '<h2>' + esc(s.heading) + '</h2>' +
+        (s.page ? '<span class="ex-pg">صفحة ' + s.page + '</span>' : '') + '</div>' +
+        '<div class="ex-body">' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '</section>';
+    });
+
+    html += '</div>' +
+      '<div class="ex-bar">' +
+      '<a class="ex-more" href="#/lesson/' + l.id + '">فيديو الدرس والامتحانات</a>' +
+      '<button class="btn btn-primary wide big" data-act="start-explain" data-id="' + l.id + '">ابدأ الأسئلة</button>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.actions['start-explain'] = function (el) {
+    const id = el.getAttribute('data-id');
+    const l = C.lessonsById[id];
+    if (!l) return;
+    if (!l.loaded) {
+      C.loadLesson(id).then(function () { DR.go('/lesson/' + id); })
+        .catch(function () { DR.toast('مش قادر أنزّل الدرس — اتأكد من النت'); });
+      return;
+    }
+    if (DR.startBank && l.questions && l.questions.length) { DR.startBank(id); return; }
+    DR.go('/lesson/' + id);
+  };
+
+  DR.actions['retry-lesson'] = function (el) {
+    const l = C.lessonsById[el.getAttribute('data-id')];
+    if (!l) return;
+    l.error = '';
+    l.loading = false;
+    delete DR._preloading[l.id];
+    DR.render();
   };
 
   /* ---------------- الفيديو: يوتيوب + تحميل أوفلاين ---------------- */
