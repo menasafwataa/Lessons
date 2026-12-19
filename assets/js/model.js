@@ -323,12 +323,48 @@
     }
   }
 
+  /* ---------------- مقارنة إجابات «أكمل» ----------------
+     بنوحّد الهمزات والتشكيل والتطويل والمسافات والأرقام والعلامات، عشان «أحمد» و«احمد»
+     و«أحمَد» يتقبلوا كلهم، وبرضه «٩٩» و«99». */
+  C.normAnswerText = function (s, caseSensitive) {
+    let t = String(s == null ? '' : s);
+    t = t.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    t = t.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه');
+    t = t.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    t = t.replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    t = t.replace(/[؟?،,.؛;:!«»"'\(\)\[\]\{\}]/g, ' ');
+    t = t.replace(/\s+/g, ' ').trim();
+    if (!caseSensitive) t = t.toLowerCase();
+    return t;
+  };
+
+  // سؤال «أكمل» بيتقبل أي صيغة من الإجابات المسجّلة
+  C.checkFill = function (q, raw) {
+    if (!q || !Array.isArray(q.answers) || !q.answers.length) return false;
+    const v = C.normAnswerText(raw, q.caseSensitive);
+    if (!v) return false;
+    for (let i = 0; i < q.answers.length; i++) {
+      if (C.normAnswerText(q.answers[i], q.caseSensitive) === v) return true;
+    }
+    return false;
+  };
+
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
     const options = (q.options || []).slice();
     // مفتاح الإجابة الغايب مايتخمّنش: كان بيتحسب 0 (أول خيار) فبيصحّح غلط.
     // بنعلّم السؤال «إجابة مش مسجلة» بدل ما نخترع إجابة.
     const hasKey = typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index < options.length;
     const answer = hasKey ? q.correct_index : -1;
+    // نوع السؤال: اختيار / صح وغلط / أكمل / مقالي
+    const tRaw = String(q.type || '').toLowerCase();
+    const fillAnswers = Array.isArray(q.answers) ? q.answers.map(String).filter(Boolean) : [];
+    const isFill = tRaw === 'fill' || tRaw === 'blank' || tRaw === 'complete' || tRaw === 'fill_blank'
+      || (fillAnswers.length > 0 && !options.length);
+    const isOpen = !isFill && (tRaw === 'open' || tRaw === 'essay' || tRaw === 'written');
+    const isTF = !isFill && !isOpen && (tRaw === 'true_false' || tRaw === 'tf'
+      || (options.length === 2
+        && /^(صح|صواب|true)$/i.test(String(options[0]).trim())
+        && /^(غلط|خطأ|false)$/i.test(String(options[1]).trim())));
     return {
       id: lessonId + '#' + (idPrefix || q.id),
       jsonId: q.id,
@@ -338,10 +374,14 @@
       text: q.question || '',
       options: options,
       answer: answer,
-      answerMissing: !hasKey,
-      answerText: hasKey ? (q.answer || options[answer] || '') : '',
+      answerMissing: isFill ? false : !hasKey,
+      answerText: isFill ? fillAnswers.join(' أو ') : (hasKey ? (q.answer || options[answer] || '') : ''),
+      // نوع السؤال للعرض: mcq | tf | fill | open
+      type: isFill ? 'fill' : (isOpen ? 'open' : (isTF ? 'tf' : 'mcq')),
+      answers: fillAnswers,
+      caseSensitive: !!q.case_sensitive,
       // إجابة نموذجية للأسئلة المفتوحة (إعراب/استخراج/تعبير): بتتعرض للمقارنة، ومش بتتصحح آليًا
-      modelAnswer: hasKey ? '' : String(q.correct_answer || q.answer || ''),
+      modelAnswer: (hasKey || isFill) ? '' : String(q.correct_answer || q.answer || ''),
       image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
@@ -584,8 +624,11 @@
       const no = q.no || q.number || (i + 1);
       const type = String(q.type || '').toLowerCase();
       const opts = Array.isArray(q.options) ? q.options : [];
-      const isOpen = (type === 'open' || type === 'essay' || type === 'written')
-        || (!opts.length && type !== 'true_false' && type !== 'tf');
+      const fillAnswers = Array.isArray(q.answers) ? q.answers.filter(Boolean) : [];
+      const isFill = type === 'fill' || type === 'blank' || type === 'complete' || type === 'fill_blank'
+        || (fillAnswers.length > 0 && !opts.length);
+      const isOpen = !isFill && ((type === 'open' || type === 'essay' || type === 'written')
+        || (!opts.length && type !== 'true_false' && type !== 'tf'));
       if (isOpen) {
         essays.push({
           no: no,
@@ -596,7 +639,7 @@
         return;
       }
       let base = q;
-      if (!opts.length) {
+      if (!opts.length && !isFill) {
         // «صح/غلط» جاي في الملف بدون خيارات: بنولّد الخيارين من correct_index (أو من نص الإجابة)
         const ans = String(q.correct_answer || q.answer || '').trim();
         const ci = (typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index <= 1)

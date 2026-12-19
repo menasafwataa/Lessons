@@ -87,6 +87,10 @@
             : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'لسه بدأت')) + '</span>') +
       '</header>' +
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
+      (Q.essays && Q.essays.length
+        ? '<div class="essay-peek-wrap"><button class="essay-peek" data-act="peek-essays">' + DR.icon('book') +
+          ' الأسئلة المقالية (' + Q.essays.length + ')</button></div>'
+        : '') +
       '<div class="pad">' +
       '<div class="card qcard">' +
       (q.diffLabel ? '<span class="qdiff">' + esc(q.diffLabel) + '</span>' : '') +
@@ -96,26 +100,43 @@
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
         : '') +
-      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2><div class="options" dir="' + dirOf(q.text) + '">';
+      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2>';
 
-    q.options.forEach(function (opt, idx) {
-      let cls = 'option';
-      if (answered) {
-        if (!q.answerMissing && idx === q.answer) cls += ' right';
-        else if (idx === Q.chosen) cls += ' wrong';
-        else cls += ' dim';
-      }
-      html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
-        '<span class="okey">' + LETTERS[idx] + '</span><span class="otext" dir="auto">' + esc(opt) + '</span>' +
-        (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
-        (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
-        '</button>';
-    });
+    if (q.type === 'fill') {
+      // «أكمل»: خانة كتابة بدل الاختيارات
+      html += '<div class="fillbox" dir="' + dirOf(q.text) + '">' +
+        '<input class="fill-in" id="fillInput" type="text" autocomplete="off" spellcheck="false" ' +
+        (answered
+          ? 'disabled value="' + esc(String(Q.chosen == null ? '' : Q.chosen)) + '"'
+          : 'placeholder="اكتب الإجابة هنا"') + '>' +
+        (answered ? '' : '<button class="btn btn-primary wide big" data-act="answer-fill">تحقّق من الإجابة</button>') +
+        '</div>';
+    } else if (q.options.length) {
+      html += '<div class="options' + (q.type === 'tf' ? ' tf-options' : '') + '" dir="' + dirOf(q.text) + '">';
+      q.options.forEach(function (opt, idx) {
+        let cls = 'option';
+        if (answered) {
+          if (!q.answerMissing && idx === q.answer) cls += ' right';
+          else if (idx === Q.chosen) cls += ' wrong';
+          else cls += ' dim';
+        }
+        html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+          (q.type === 'tf' ? '' : '<span class="okey">' + LETTERS[idx] + '</span>') +
+          '<span class="otext" dir="auto">' + esc(opt) + '</span>' +
+          (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
+          (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
+          '</button>';
+      });
+      html += '</div>';
+    }
 
-    html += '</div></div>';
+    html += '</div>';
 
     if (answered) {
-      const ok = !q.answerMissing && Q.chosen === q.answer;
+      const lastAns = Q.answers[Q.answers.length - 1];
+      const ok = q.type === 'fill'
+        ? !!(lastAns && lastAns.ok)
+        : (!q.answerMissing && Q.chosen === q.answer);
       const chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
       html += q.answerMissing
         ? '<div class="feedback">' +
@@ -131,6 +152,9 @@
           (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>'
         : '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
         '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
+        (!ok && q.type === 'fill'
+          ? '<div class="fb-a">إجابتك: <b dir="auto">' + esc(String(Q.chosen == null || Q.chosen === '' ? '—' : Q.chosen)) + '</b></div>'
+          : '') +
         (!ok ? '<div class="fb-a">الإجابة الصح: <b dir="auto">' + esc(q.answerText) + '</b></div>' : '') +
         (!ok && chosenWrong && chosenWrong.reason
           ? '<div class="fb-why"><b>ليه اختيار «<span dir="auto">' + esc(chosenWrong.option_text || '') + '</span>» غلط؟</b>' +
@@ -152,7 +176,8 @@
         '<button class="btn btn-primary wide big" data-act="next-q">' +
         (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>';
     } else {
-      html += '<p class="tiny muted center">اختار إجابة واحدة</p>';
+      html += '<p class="tiny muted center">' +
+        (q.type === 'fill' ? 'اكتب الإجابة في الخانة' : (q.type === 'tf' ? 'اختار صح أو غلط' : 'اختار إجابة واحدة')) + '</p>';
     }
 
     html += '</div></div>';
@@ -173,6 +198,14 @@
       };
       if (qimg.complete && qimg.naturalWidth === 0) dropImg();
       else qimg.addEventListener('error', dropImg, { once: true });
+    }
+    // «أكمل»: الخانة بتوقف عليه، وEnter بيسلّم الإجابة
+    const fillIn = document.getElementById('fillInput');
+    if (fillIn && !fillIn.disabled) {
+      fillIn.focus();
+      fillIn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); DR.actions['answer-fill'](); }
+      });
     }
     if (!Q || !Q.endsAt) return;
     const el = document.getElementById('qTimer');
@@ -338,6 +371,49 @@
     // امتحان سابق: مش بيتسجل في تقدّم الطالب خالص — بيتفرج عليه وخلاص
     if (!item.q.answerMissing && Q.mode !== 'pastexam') S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
     DR.render();
+  };
+
+  // «أكمل»: بنقارن اللي اتكتب بأي صيغة مسجّلة بعد توحيد الهمزات والتشكيل والمسافات
+  DR.actions['answer-fill'] = function () {
+    if (!Q || Q.chosen !== null) return;
+    const item = Q.items[Q.i];
+    const el = document.getElementById('fillInput');
+    const raw = el ? String(el.value || '') : '';
+    if (!raw.trim()) { DR.toast('اكتب الإجابة الأول'); if (el) el.focus(); return; }
+    const ok = C.checkFill(item.q, raw);
+    Q.chosen = raw;
+    Q.answers.push({ id: item.q.id, chosen: raw, ok: ok, points: ok ? item.score : 0 });
+    if (ok) Q.score += item.score;
+    if (Q.mode !== 'pastexam') S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
+    DR.render();
+  };
+
+  // الأسئلة المقالية بتتعرض قبل التسليم كمان (الأسئلة بس — الإجابة النموذجية بعد التسليم)
+  DR.actions['peek-essays'] = function () {
+    if (!Q || !Q.essays || !Q.essays.length) return;
+    const old = document.getElementById('peekBox');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.className = 'peekbox';
+    box.id = 'peekBox';
+    box.innerHTML = '<div class="peek-card">' +
+      '<div class="peek-h"><b>الأسئلة المقالية (' + Q.essays.length + ')</b>' +
+      '<button class="zoom-x" data-act="close-peek" aria-label="اقفل">' + DR.icon('x') + '</button></div>' +
+      '<p class="peek-note">الأسئلة دي بتيجي في آخر الورقة، وبتتصحح بالقلم، ومش محسوبة في درجة الاختيار. الإجابات النموذجية تظهر بعد التسليم.</p>' +
+      '<div class="peek-list">' +
+      Q.essays.map(function (e) {
+        return '<div class="peek-q"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>';
+      }).join('') +
+      '</div></div>';
+    box.addEventListener('click', function (ev) {
+      if (ev.target === box || ev.target.closest('[data-act="close-peek"]')) box.remove();
+    });
+    document.body.appendChild(box);
+  };
+
+  DR.actions['close-peek'] = function () {
+    const b = document.getElementById('peekBox');
+    if (b) b.remove();
   };
 
   DR.actions['next-q'] = function () {

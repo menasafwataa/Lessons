@@ -444,7 +444,7 @@
             const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
             const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
               (e.count ? e.count + ' سؤال' : '') +
-              (e.essayCount ? (e.count ? ' + ' : '') + e.essayCount + ' مقالي' : '') +
+              (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
               (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
               (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
             html += openable
