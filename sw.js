@@ -1,11 +1,14 @@
-/* برنامج الدروس — ملف الأوفلاين: بيحفظ البرنامج على الجهاز أول مرة، وبيشغّله بعدها من غير نت */
-const CACHE = 'drosi-past-note-249';
-const FILES = [
+/* برنامج الدروس — ملف الأوفلاين.
+   كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
+   كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
+const SHELL = 'drosi-shell-v2';
+const CONTENT = 'drosi-content-v1';
+
+const SHELL_FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'assets/css/app.css',
-  'content/index.json',
   'assets/js/brand.js',
   'assets/js/data.js',
   'assets/js/model.js',
@@ -23,13 +26,21 @@ const FILES = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(
+    caches.open(SHELL).then(function (c) {
+      // كل ملف لوحده: ملف واحد فشل ما يمنعش الباقي
+      return Promise.all(SHELL_FILES.map(function (f) {
+        return c.add(f).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== CONTENT; })
+        .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -38,9 +49,9 @@ self.addEventListener('message', function (e) {
   if (e.data && e.data.type === 'skip-waiting') self.skipWaiting();
 });
 
-function cachePut(req, res) {
+function put(cacheName, req, res) {
   const copy = res.clone();
-  caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+  caches.open(cacheName).then(function (c) { c.put(req, copy); }).catch(function () {});
 }
 
 self.addEventListener('fetch', function (e) {
@@ -49,33 +60,37 @@ self.addEventListener('fetch', function (e) {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;   // الفيديوهات والروابط الخارجية زي ما هي
 
-  // التنقل بين الصفحات والمحتوى: نجيب من النت الأول (عشان أي تحديث يبان فورًا)، ولو مفيش نت من الكاش
-  const isContent = url.pathname.indexOf('/content/') >= 0;
-  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
-
-  if (isContent || isPage) {
+  // المحتوى (ملفات الدروس والفهرس): من النت الأول، ولو مفيش نت من الكاش.
+  // كل ملف بيتخزّن لوحده، فالملف اللي ما اتغيرش ما بيتنزّلش تاني.
+  if (url.pathname.indexOf('/content/') >= 0) {
     e.respondWith(
       fetch(req).then(function (res) {
-        if (res && res.ok) cachePut(req, res);
+        if (res && res.ok) put(CONTENT, req, res);
         return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) {
-          return hit || caches.match('index.html');
-        });
-      })
+      }).catch(function () { return caches.match(req); })
     );
     return;
   }
 
+  // صفحات التنقل: من النت، ولو مفيش نت من كاش القشرة
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) put(SHELL, req, res);
+        return res;
+      }).catch(function () { return caches.match(req).then(function (h) { return h || caches.match('index.html'); }); })
+    );
+    return;
+  }
+
+  // باقي القشرة: من الكاش الأول (سرعة)، ولو مش موجودة من النت
   e.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) return hit;
       return fetch(req).then(function (res) {
-        if (res && res.ok) cachePut(req, res);
+        if (res && res.ok) put(SHELL, req, res);
         return res;
-      }).catch(function () {
-        return caches.match('index.html');
-      });
+      }).catch(function () { return caches.match('index.html'); });
     })
   );
 });
