@@ -14,9 +14,10 @@
 
   function statsOf(subject) { return subject.stats || { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
 
-  // الدرس اللي فيه شرح مكتوب بيفتح على شاشة الشرح الأول، والدرس القديم بيفتح زي ما هو
+  // كل درس جاهز بيفتح على شاشة الشرح الأول. لو الدرس مفيهوش شرح، الشاشة بتتخطى لوحدها
+  // على صفحة الدرس من غير ما الطالب يحس بحاجة — فمش محتاجين أي علامة في ملف الترم.
   function lessonHref(l) {
-    return (l.hasExplanation ? '#/explain/' : '#/lesson/') + l.id;
+    return '#/explain/' + l.id;
   }
 
   /* ---------------- اختيار الصف ---------------- */
@@ -472,8 +473,15 @@
     return '<div class="screen explain-screen">' +
       DR.topbar({ title: l ? l.title : 'بنفتح الدرس…', sub: sub || '' }) +
       '<div class="pad ex-pad">' +
-      '<div class="card empty big"><span class="boot-spin"></span><b>بنفتح شرح الدرس…</b>' +
+      '<div class="card empty big"><span class="boot-spin"></span><b>بنفتح الدرس…</b>' +
       '<span>لحظة واحدة…</span></div></div></div>';
+  }
+
+  // بنحوّل على صفحة الدرس من غير ما نسيب الشاشة دي في تاريخ التنقل
+  function skipToLesson(l) {
+    try { history.replaceState(null, '', '#/lesson/' + l.id); }
+    catch (e) { setTimeout(function () { DR.go('/lesson/' + l.id); }, 0); return; }
+    setTimeout(function () { DR.render(); }, 0);
   }
 
   DR.screens.explain = function (id) {
@@ -500,13 +508,15 @@
 
     const subLine = l.subjectName + ' · ' + l.unitName;
 
-    // درس قديم من غير شرح: الشاشة بتتخطى لوحدها وتفتح الدرس زي الأول
+    // درس من غير شرح: الشاشة بتتخطى لوحدها وتفتح الدرس زي الأول
     if (l.loaded && !(l.explanation || []).length) {
-      setTimeout(function () { DR.go('/lesson/' + l.id); }, 0);
+      skipToLesson(l);
       return explainLoading(l, subLine);
     }
 
+    // ملف الدرس ما نزلش: لو عارفين إن فيه شرح بنورّي زرار المحاولة، وإلا بنرجع لصفحة الدرس زي الأول
     if (l.error) {
+      if (!l.hasExplanation) { skipToLesson(l); return explainLoading(l, subLine); }
       return '<div class="screen explain-screen">' + DR.topbar({ title: l.title, sub: subLine }) +
         '<div class="pad ex-pad"><div class="card empty big"><span class="e-ico">📡</span>' +
         '<b>مش قادر أنزّل الدرس</b><span>' + esc(l.error) + '</span>' +
@@ -515,7 +525,7 @@
 
     // درس لسه بيتجهّز: مكانه صفحة الدرس
     if (!l.ready) {
-      setTimeout(function () { DR.go('/lesson/' + l.id); }, 0);
+      skipToLesson(l);
       return explainLoading(l, subLine);
     }
 
