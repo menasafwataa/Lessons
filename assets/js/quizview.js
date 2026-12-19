@@ -420,6 +420,7 @@
   DR.actions['close-peek'] = function () { closePeek(); };
 
   DR.actions['next-q'] = function () {
+    closePeek();
     if (!Q) return;
     if (Q.i + 1 >= Q.items.length) { finish(); return; }
     Q.i += 1;
