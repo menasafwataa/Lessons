@@ -1,0 +1,289 @@
+/* ============================================================
+   برنامج الدروس — شاشة السؤال والامتحان والنتيجة
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const DR = window.DR, C = DR.C, S = DR.S, QE = DR.QE, esc = DR.esc;
+  const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+
+  let Q = null;        // الجلسة الحالية
+  let timerId = null;
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function modeLabel() {
+    if (!Q) return '';
+    if (Q.mode === 'exam') return Q.exam ? Q.exam.title : ('المستوى ' + Q.level);
+    if (Q.mode === 'review') return 'مراجعة';
+    return 'بنك الأسئلة';
+  }
+
+  function start(opts) {
+    stopTimer();
+    Q = {
+      mode: opts.mode,
+      lessonId: opts.lessonId || '',
+      level: opts.level || 0,
+      exam: opts.exam || null,
+      items: opts.items,
+      i: 0,
+      chosen: null,
+      answers: [],
+      score: 0,
+      finished: false,
+      startedAt: Date.now(),
+      endsAt: (opts.exam && opts.exam.minutes) ? Date.now() + opts.exam.minutes * 60000 : 0
+    };
+    DR.go('/quiz');
+  }
+
+  function remaining() {
+    if (!Q || !Q.endsAt) return '';
+    const ms = Math.max(0, Q.endsAt - Date.now());
+    const m = Math.floor(ms / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---------------- شاشة السؤال ---------------- */
+  DR.screens.quiz = function () {
+    if (!Q || !Q.items.length) { setTimeout(function () { DR.go('/home'); }, 0); return ''; }
+    const item = Q.items[Q.i];
+    const q = item.q;
+    const answered = Q.chosen !== null;
+    const pct = Math.round((Q.i + (answered ? 1 : 0)) / Q.items.length * 100);
+    const lesson = C.lessonsById[Q.lessonId];
+    const isExam = Q.mode === 'exam';
+    const rightCount = Q.answers.filter(a => a.ok).length;
+
+    let html = '<div class="screen quiz-screen">' +
+      '<header class="quiz-top">' +
+      '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
+      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : modeLabel()) + '</b>' +
+      '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + Q.items.length + '</span></div>' +
+      (isExam && Q.endsAt
+        ? '<span class="qt-timer" id="qTimer">' + remaining() + '</span>'
+        : '<span class="qt-score">' + (isExam ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100) : rightCount + ' من ' + Q.answers.length) + '</span>') +
+      '</header>' +
+      '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="pad">' +
+      '<div class="card qcard">' +
+      (q.diffLabel ? '<span class="qdiff">' + esc(q.diffLabel) + '</span>' : '') +
+      '<h2 class="qtext">' + esc(q.text) + '</h2><div class="options">';
+
+    q.options.forEach(function (opt, idx) {
+      let cls = 'option';
+      if (answered) {
+        if (idx === q.answer) cls += ' right';
+        else if (idx === Q.chosen) cls += ' wrong';
+        else cls += ' dim';
+      }
+      html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="okey">' + LETTERS[idx] + '</span><span class="otext">' + esc(opt) + '</span>' +
+        (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
+        (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
+        '</button>';
+    });
+
+    html += '</div></div>';
+
+    if (answered) {
+      const ok = Q.chosen === q.answer;
+      const chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
+      html += '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
+        '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
+        (!ok ? '<div class="fb-a">الإجابة الصح: <b>' + esc(q.answerText) + '</b></div>' : '') +
+        (chosenWrong && chosenWrong.reason ? '<div class="fb-why">' + esc(chosenWrong.reason) + '</div>' : '') +
+        (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
+        '</div>' +
+        '<button class="btn btn-primary wide big" data-act="next-q">' +
+        (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>';
+    } else {
+      html += '<p class="tiny muted center">اختار إجابة واحدة</p>';
+    }
+
+    html += '</div></div>';
+    return html;
+  };
+
+  // المؤقّت في الامتحانات
+  DR.after.quiz = function () {
+    stopTimer();
+    if (!Q || !Q.endsAt) return;
+    const el = document.getElementById('qTimer');
+    if (!el) return;
+    timerId = setInterval(function () {
+      const el2 = document.getElementById('qTimer');
+      if (!el2) { stopTimer(); return; }
+      el2.textContent = remaining();
+      if (Date.now() >= Q.endsAt) { stopTimer(); finish(); }
+    }, 1000);
+  };
+
+  DR.actions['start-bank'] = function (el) {
+    const lesson = C.lessonsById[el.getAttribute('data-id')];
+    if (!lesson || !lesson.questions.length) return;
+    start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+  };
+
+  DR.actions['start-exam'] = function (el) {
+    const lesson = C.lessonsById[el.getAttribute('data-id')];
+    const level = parseInt(el.getAttribute('data-l'), 10);
+    if (!lesson) return;
+    if (!S.isLevelUnlocked(lesson.id, level)) { DR.toast('لازم تنجح المستوى اللي قبله الأول'); return; }
+    const built = QE.buildExam(lesson, level);
+    if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
+    start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: built.items });
+  };
+
+  DR.actions['start-review'] = function () {
+    const items = QE.buildReview(S.reviewDue());
+    if (!items.length) { DR.toast('مفيش أسئلة مستحقة دلوقتي'); return; }
+    start({ mode: 'review', lessonId: items[0].q.lessonId, items: items });
+  };
+
+  DR.actions['answer'] = function (el) {
+    if (!Q || Q.chosen !== null) return;
+    const idx = parseInt(el.getAttribute('data-i'), 10);
+    const item = Q.items[Q.i];
+    const ok = idx === item.q.answer;
+    Q.chosen = idx;
+    Q.answers.push({ id: item.q.id, chosen: idx, ok: ok, points: ok ? item.score : 0 });
+    if (ok) Q.score += item.score;
+
+    S.recordAnswer(item.q.lessonId || Q.lessonId, item.q.id, ok, Q.mode);
+    DR.render();
+  };
+
+  DR.actions['next-q'] = function () {
+    if (!Q) return;
+    if (Q.i + 1 >= Q.items.length) { finish(); return; }
+    Q.i += 1;
+    Q.chosen = null;
+    DR.render();
+  };
+
+  DR.actions['quit-quiz'] = function () {
+    if (!Q) { DR.go('/home'); return; }
+    const back = Q.lessonId ? '/lesson/' + Q.lessonId : '/home';
+    if (!Q.answers.length) { stopTimer(); Q = null; DR.go(back); return; }
+    DR.ask({
+      title: Q.mode === 'exam' ? 'تسيب الامتحان؟' : 'تسيب الأسئلة؟',
+      text: Q.mode === 'exam' ? 'الامتحان مش هيتحسب لو خرجت دلوقتي.' : 'إجاباتك اللي جاوبتها هتتسجل.',
+      ok: 'اسيب', cancel: 'كمّل'
+    }).then(function (ok) { if (ok) { stopTimer(); Q = null; DR.go(back); } });
+  };
+
+  function finish() {
+    stopTimer();
+    const lesson = C.lessonsById[Q.lessonId];
+    const totalLevels = lesson ? lesson.exams.length : 5;
+
+    if (Q.mode === 'exam' && Q.exam) {
+      const exam = Q.exam;
+      const passed = Q.score >= exam.passScore;
+      S.recordExam(Q.lessonId, Q.level, Q.score, exam.passScore, exam.totalScore, totalLevels);
+      Q.result = {
+        kind: 'exam',
+        score: Q.score,
+        total: exam.totalScore,
+        passScore: exam.passScore,
+        passPercent: exam.passPercent,
+        passed: passed,
+        level: Q.level,
+        lastLevel: Q.level >= totalLevels
+      };
+    } else {
+      const correct = Q.answers.filter(a => a.ok).length;
+      Q.result = { kind: Q.mode, correct: correct, total: Q.items.length };
+    }
+    Q.finished = true;
+    DR.go('/result');
+  }
+
+  /* ---------------- شاشة النتيجة ---------------- */
+  DR.screens.result = function () {
+    if (!Q || !Q.finished) { setTimeout(function () { DR.go('/home'); }, 0); return ''; }
+    const r = Q.result;
+    const lesson = C.lessonsById[Q.lessonId];
+    const isExam = r.kind === 'exam';
+    const pct = isExam ? Math.round(r.score / r.total * 100) : Math.round(r.correct / r.total * 100);
+    const wrong = isExam ? Q.answers.filter(a => !a.ok).length : (r.total - r.correct);
+
+    let title, sub, cls;
+    if (isExam) {
+      if (r.passed && r.lastLevel) { title = 'خلصت الدرس كله 🎉'; sub = 'عدّيت الخمس مستويات. الدرس ده بقى محسوب في تقدمك.'; cls = 'win'; }
+      else if (r.passed) { title = 'عدّيت المستوى ' + r.level + ' 🎉'; sub = 'المستوى ' + (r.level + 1) + ' اتفتح لك.'; cls = 'win'; }
+      else { title = 'قريب أوي'; sub = 'محتاج ' + r.passScore + ' من ' + r.total + ' (نجاح ' + r.passPercent + '٪). جرّب تاني، كل محاولة بتعلّمك.'; cls = 'lose'; }
+    } else if (r.kind === 'review') {
+      title = 'خلصت المراجعة';
+      sub = wrong ? wrong + ' سؤال لسه محتاج تركيز — هيرجع لك تاني.' : 'كل الأسئلة صح. الأسئلة اللي عدّيتها بتخرج من المراجعة.';
+      cls = wrong ? 'lose' : 'win';
+    } else {
+      title = wrong ? 'خلصت بنك الأسئلة' : 'كل الأسئلة صح 🌟';
+      sub = wrong ? wrong + ' سؤال غلط راحوا للمراجعة، وهيرجعوا لك بعد يوم.' : 'بنك أسئلة الدرس كله صح. جرّب الامتحانات.';
+      cls = wrong ? 'lose' : 'win';
+    }
+
+    let html = '<div class="screen result-screen ' + cls + '">' +
+      '<div class="res-wrap">' +
+      '<div class="res-ring">' + DR.ring(pct, 140) + '</div>' +
+      '<h1>' + title + '</h1>' +
+      '<p class="res-sub">' + esc(sub) + '</p>' +
+      '<div class="res-stats">' +
+      (isExam
+        ? '<span><b dir="ltr">' + r.score + ' / ' + r.total + '</b> الدرجة</span><span><b>' + wrong + '</b> غلط</span><span><b>' + r.passScore + '</b> النجاح</span>'
+        : '<span><b>' + r.correct + '</b> صح</span><span><b>' + wrong + '</b> غلط</span>') +
+      '</div>';
+
+    if (lesson) {
+      html += '<div class="res-lesson"><span>' + esc(lesson.title) + '</span>' + DR.dots(lesson.id, lesson.exams.length) + '</div>';
+    }
+
+    html += '<div class="res-actions">';
+    if (isExam && r.passed && !r.lastLevel) {
+      html += '<button class="btn btn-primary wide big" data-act="next-level">المستوى ' + (r.level + 1) + '</button>';
+    } else if (isExam && r.passed && r.lastLevel) {
+      html += '<a class="btn btn-primary wide big" href="#/progress">شوف تقدمك</a>';
+    } else if (isExam || r.kind === 'bank') {
+      html += '<button class="btn btn-primary wide big" data-act="retry">جرّب تاني</button>';
+    }
+    if (wrong && r.kind !== 'review') {
+      html += '<a class="btn btn-ghost wide" href="#/review">ذاكر الأخطاء (' + wrong + ')</a>';
+    }
+    html += '<a class="btn btn-ghost wide" href="' + (lesson ? '#/lesson/' + lesson.id : '#/home') + '">رجوع للدرس</a>';
+    html += '</div></div></div>';
+    return html;
+  };
+
+  DR.actions['retry'] = function () {
+    if (!Q) return;
+    const lesson = C.lessonsById[Q.lessonId];
+    if (Q.mode === 'exam' && lesson) {
+      const built = QE.buildExam(lesson, Q.level);
+      if (built) start({ mode: 'exam', lessonId: lesson.id, level: Q.level, exam: built.exam, items: built.items });
+    } else if (Q.mode === 'bank' && lesson) {
+      start({ mode: 'bank', lessonId: lesson.id, items: QE.buildBank(lesson) });
+    } else if (Q.mode === 'review') {
+      const items = QE.buildReview(S.reviewDue());
+      if (!items.length) { DR.go('/review'); return; }
+      start({ mode: 'review', lessonId: items[0].q.lessonId, items: items });
+    }
+  };
+
+  DR.actions['next-level'] = function () {
+    if (!Q) return;
+    const lesson = C.lessonsById[Q.lessonId];
+    if (!lesson) return;
+    const lvl = Math.min(lesson.exams.length, Q.level + 1);
+    const built = QE.buildExam(lesson, lvl);
+    if (!built) { DR.toast('المستوى ده لسه مش جاهز'); return; }
+    start({ mode: 'exam', lessonId: lesson.id, level: lvl, exam: built.exam, items: built.items });
+  };
+
+  DR.currentQuiz = function () { return Q; };
+  DR.clearQuiz = function () { stopTimer(); Q = null; };
+})();

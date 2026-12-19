@@ -1,0 +1,260 @@
+/* ============================================================
+   برنامج الدروس — النواة: تنقل، شاشات، أدوات مشتركة
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const DR = window.DR = {
+    C: window.CURRICULUM,
+    S: window.Store,
+    QE: window.QuizEngine,
+    screens: {},
+    after: {},
+    actions: {},
+    tabbed: { home: 1, progress: 1, review: 1, settings: 1 }
+  };
+
+  const app = document.getElementById('app');
+  const toastEl = document.getElementById('toast');
+
+  /* ---------------- أدوات ---------------- */
+  DR.esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  DR.toast = function (msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    toastEl.classList.add('show');
+    clearTimeout(DR._toastT);
+    DR._toastT = setTimeout(function () {
+      toastEl.classList.remove('show');
+      setTimeout(function () { toastEl.hidden = true; }, 250);
+    }, 2600);
+  };
+
+  DR.ago = function (ts) {
+    if (!ts) return 'لسه مفيش نشاط';
+    const diff = Date.now() - ts;
+    const m = Math.round(diff / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    const h = Math.round(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    const d = Math.round(h / 24);
+    if (d === 1) return 'امبارح';
+    if (d < 30) return 'من ' + d + ' يوم';
+    return 'من ' + Math.round(d / 30) + ' شهر';
+  };
+
+  DR.until = function (ts) {
+    const diff = ts - Date.now();
+    if (diff <= 0) return 'دلوقتي';
+    const m = Math.round(diff / 60000);
+    if (m < 60) return 'بعد ' + m + ' دقيقة';
+    const h = Math.round(m / 60);
+    if (h < 24) return 'بعد ' + h + ' ساعة';
+    return 'بعد ' + Math.round(h / 24) + ' يوم';
+  };
+
+  DR.hello = function () {
+    const h = new Date().getHours();
+    if (h < 12) return 'صباح الخير';
+    if (h < 18) return 'مساء الخير';
+    return 'مساء الخير';
+  };
+
+  /* ---------------- أيقونات ---------------- */
+  const ICONS = {
+    back: '<path d="M9 6l6 6-6 6"/>',
+    home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    review: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+    check: '<path d="M4 12.5l5 5L20 6.5"/>',
+    play: '<path d="M7 4.5v15l13-7.5z"/>',
+    download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/>',
+    book: '<path d="M4 4.5h6a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h6v13h-6a2.5 2.5 0 0 0-2 1 2.5 2.5 0 0 0-2-1H4z"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.9 6.7 19.6l1.1-5.8L3.5 9.7l5.9-.8z"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    users: '<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.6"/><path d="M18 20a6 6 0 0 0-2-4.5"/>',
+    parent: '<circle cx="12" cy="7" r="3.4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+    flame: '<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-3 1.6-4.2C9.6 9.4 12 8 12 3z"/>',
+    wifi: '<path d="M3 9a15 15 0 0 1 18 0"/><path d="M6.5 12.5a10 10 0 0 1 11 0"/><path d="M10 16a5 5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1"/>'
+  };
+
+  DR.icon = function (name, cls) {
+    return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || '') + '</svg>';
+  };
+
+  DR.ring = function (pct, size, opts) {
+    size = size || 88;
+    const r = (size / 2) - 7;
+    const c = 2 * Math.PI * r;
+    const off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+    const cls = (opts && opts.cls) || '';
+    return '<div class="ring ' + cls + '" style="width:' + size + 'px;height:' + size + 'px">' +
+      '<svg viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<circle class="ring-bg" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '"/>' +
+      '<circle class="ring-fg" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" ' +
+      'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" ' +
+      'transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' +
+      '</svg>' +
+      '<div class="ring-txt"><b>' + pct + '<span>%</span></b></div>' +
+      '</div>';
+  };
+
+  DR.dots = function (lessonId, total) {
+    const S = DR.S;
+    total = total || 5;
+    let out = '<div class="dots">';
+    for (let i = 1; i <= total; i++) {
+      const lv = S.level(lessonId, i);
+      const cls = lv.passed ? 'on' : (S.isLevelUnlocked(lessonId, i) ? 'open' : '');
+      out += '<span class="dot ' + cls + '" title="المستوى ' + i + '">' + (lv.passed ? '✓' : i) + '</span>';
+    }
+    return out + '</div>';
+  };
+
+  /* ---------------- التنقل ---------------- */
+  DR.route = function () {
+    const raw = (location.hash || '').replace(/^#/, '');
+    const parts = raw.split('/').filter(Boolean);
+    if (!parts.length) return { name: '', arg: '' };
+    return { name: parts[0], arg: parts.slice(1).join('/') };
+  };
+
+  DR.go = function (path) {
+    const h = '#' + (path.charAt(0) === '/' ? path : '/' + path);
+    if (location.hash === h) DR.render();
+    else location.hash = h;
+  };
+
+  // الترتيب: دولة → صف → مادة. لو فيه دولة واحدة فيها محتوى بنعديها على طول.
+  DR.defaultRoute = function () {
+    const st = DR.S.state;
+    const sel = DR.C.selectableCountries || [];
+    if (!st.countryId) {
+      if (sel.length === 1) DR.S.setCountry(sel[0].id);
+      else return '/countries';
+    }
+    return DR.S.state.gradeId ? '/home' : '/grades';
+  };
+
+  DR.navItems = function () {
+    return [
+      { path: '/home', label: 'الرئيسية', icon: 'home' },
+      { path: '/progress', label: 'تقدمي', icon: 'chart' },
+      { path: '/review', label: 'المراجعة', icon: 'review' },
+      { path: '/settings', label: 'الإعدادات', icon: 'gear' }
+    ];
+  };
+
+  function navHTML(active) {
+    const items = DR.navItems();
+    const cur = DR.route().name;
+    return '<nav class="tabbar">' + items.map(function (it) {
+      const on = ('/' + cur) === it.path || (it.path === '/grades' && ['grades', 'subject', 'lesson'].indexOf(cur) >= 0);
+      return '<a class="tab ' + (on ? 'on' : '') + '" href="#' + it.path + '">' +
+        DR.icon(it.icon) + '<span>' + it.label + '</span></a>';
+    }).join('') + '</nav>';
+  }
+
+  DR.topbar = function (opts) {
+    const back = opts.back !== false;
+    return '<header class="topbar">' +
+      (back ? '<button class="icon-btn" data-act="back" aria-label="رجوع">' + DR.icon('back') + '</button>' : '<span class="icon-btn ghost"></span>') +
+      '<div class="topbar-t"><b>' + DR.esc(opts.title || '') + '</b>' +
+      (opts.sub ? '<span>' + DR.esc(opts.sub) + '</span>' : '') + '</div>' +
+      (opts.action || '<span class="icon-btn ghost"></span>') +
+      '</header>';
+  };
+
+  DR.offlineChip = function () {
+    return navigator.onLine ? '' : '<div class="offline-chip">' + DR.icon('wifi') + ' أوفلاين — كل حاجة شغالة</div>';
+  };
+
+  /* ---------------- مودال تأكيد ---------------- */
+  DR.ask = function (opts) {
+    return new Promise(function (resolve) {
+      const wrap = document.createElement('div');
+      wrap.className = 'sheet-wrap';
+      wrap.innerHTML = '<div class="sheet-bg" data-ask="0"></div>' +
+        '<div class="sheet" role="dialog" aria-modal="true">' +
+        '<h3>' + DR.esc(opts.title || '') + '</h3>' +
+        '<p>' + DR.esc(opts.text || '') + '</p>' +
+        '<div class="sheet-btns">' +
+        '<button class="btn btn-ghost" data-ask="0">' + DR.esc(opts.cancel || 'إلغاء') + '</button>' +
+        '<button class="btn ' + (opts.danger ? 'btn-danger' : 'btn-primary') + '" data-ask="1">' + DR.esc(opts.ok || 'تمام') + '</button>' +
+        '</div></div>';
+      document.body.appendChild(wrap);
+      requestAnimationFrame(function () { wrap.classList.add('in'); });
+      function done(v) {
+        wrap.classList.remove('in');
+        setTimeout(function () { wrap.remove(); }, 200);
+        resolve(v);
+      }
+      wrap.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-ask]');
+        if (!b) return;
+        done(b.getAttribute('data-ask') === '1');
+      });
+    });
+  };
+
+  /* ---------------- الرسم ---------------- */
+  DR.render = function () {
+    if (!DR.C.loaded) { DR.showBoot(); return; }
+    let r = DR.route();
+    if (!r.name) {
+      DR.go(DR.defaultRoute());
+      return;
+    }
+    if (r.name === 'home' && !DR.S.state.gradeId) { DR.go('/grades'); return; }
+    if (r.name === 'subject' && !DR.C.subjectsById[r.arg]) { DR.go('/grades'); return; }
+    if (r.name === 'lesson' && !DR.C.lessonsById[r.arg]) { DR.go('/grades'); return; }
+
+    const scr = DR.screens[r.name] || DR.screens.grades;
+    const html = scr(r.arg);
+    app.innerHTML = html + (DR.tabbed[r.name] ? navHTML(r.name) : '');
+    document.body.setAttribute('data-screen', r.name);
+    if (DR.after[r.name]) DR.after[r.name](r.arg);
+    window.scrollTo(0, 0);
+    app.scrollTop = 0;
+  };
+
+  /* ---------------- الأحداث ---------------- */
+  app.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const fn = DR.actions[el.getAttribute('data-act')];
+    if (!fn) return;
+    e.preventDefault();
+    fn(el, e);
+  });
+
+  app.addEventListener('change', function (e) {
+    const el = e.target.closest('[data-change]');
+    if (!el) return;
+    const fn = DR.actions[el.getAttribute('data-change')];
+    if (fn) fn(el, e);
+  });
+
+  DR.actions.back = function () {
+    if (history.length > 1) history.back();
+    else DR.go(DR.defaultRoute());
+  };
+
+  window.addEventListener('hashchange', DR.render);
+  window.addEventListener('online', function () { DR.render(); });
+  window.addEventListener('offline', function () { DR.render(); });
+
+  DR.app = app;
+})();

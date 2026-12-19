@@ -1,0 +1,533 @@
+/* ============================================================
+   برنامج الدروس — شاشات الطالب: الصفوف، الرئيسية، المادة، الدرس، التقدم، المراجعة
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const DR = window.DR, C = DR.C, S = DR.S, esc = DR.esc;
+
+  const termPick = {};   // subjectId -> termId المختار
+
+  function readyOf(subject) { return C.readyLessons(subject); }
+  function examsOf(subject) { return readyOf(subject).reduce((n, l) => n + l.exams.length, 0); }
+
+  /* ---------------- اختيار الصف ---------------- */
+  function currentCountry() {
+    const st = S.state;
+    return C.countryById[st.countryId] || (C.selectableCountries || [])[0] || (C.countries || [])[0] || null;
+  }
+
+  /* ---------------- اختيار الدولة (بتظهر لما يبقى فيه أكتر من دولة بمحتوى) ---------------- */
+  DR.screens.countries = function () {
+    const list = C.selectableCountries || [];
+    let html = '<div class="screen">' +
+      DR.topbar({ title: 'اختار الدولة', back: false, action: '<button class="icon-btn" data-act="go-settings" aria-label="الإعدادات">' + DR.icon('gear') + '</button>' }) +
+      '<div class="pad">' + DR.offlineChip();
+
+    if (!list.length) {
+      html += '<div class="card empty big"><span class="e-ico">🌍</span><b>مفيش دولة فيها محتوى لسه</b>' +
+        '<span>الدول بتتضاف أول ما يبقى لها منهج فعلي.</span></div>';
+    } else {
+      html += '<p class="lead">اختار الدولة، وبعدها الصف والمادة.</p>';
+      list.forEach(function (c) {
+        const ready = c.grades.filter(function (g) { return g.hasContent; });
+        html += '<button class="card country-card" data-act="pick-country" data-id="' + c.id + '">' +
+          '<span class="cc-flag">' + (c.icon || '🌍') + '</span>' +
+          '<span class="gc-t"><b>' + esc(c.name) + '</b><span>' + ready.length + ' صف فيه محتوى · ' +
+          ready.reduce(function (n, g) { return n + g.subjects.filter(function (s) { return s.ready; }).length; }, 0) + ' مادة</span></span>' +
+          '<span class="gc-go">' + DR.icon('back') + '</span></button>';
+      });
+    }
+
+    html += '<p class="tiny muted center">باقي الدول هتتضاف في نفس الملف، ومش هتظهر هنا غير لما يبقى لها محتوى فعلي.</p>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.actions['pick-country'] = function (el) {
+    const id = el.getAttribute('data-id');
+    if (!C.countryById[id]) return;
+    S.setCountry(id);
+    const g = C.gradeById[S.state.gradeId];
+    if (g && g.countryId !== id) S.setGrade('');
+    DR.go('/grades');
+  };
+
+  DR.actions['open-countries'] = function () { DR.go('/countries'); };
+
+  /* ---------------- اختيار الصف ---------------- */
+  DR.screens.grades = function () {
+    const st = S.state;
+    const country = currentCountry();
+    const grades = country ? country.grades : [];
+    const multi = (C.selectableCountries || []).length > 1;
+
+    let html = '<div class="screen">' +
+      DR.topbar({ title: 'اختار صفك', sub: country ? (country.name + ' · من كي جي ١ لتالتة ثانوي') : '', back: false, action: '<button class="icon-btn" data-act="go-settings" aria-label="الإعدادات">' + DR.icon('gear') + '</button>' }) +
+      '<div class="pad">' +
+      '<div class="brand-row"><span class="br-logo">' + esc((window.BRAND || {}).logo || '📚') + '</span>' +
+      '<div><b>' + esc((window.BRAND || {}).name || '') + '</b>' +
+      '<span>' + esc((window.BRAND || {}).tagline || '') + '</span></div></div>' +
+      (multi && country
+        ? '<button class="country-chip" data-act="open-countries">' + (country.icon || '🌍') + ' ' + esc(country.name) + ' <i>تغيير الدولة</i></button>'
+        : '') +
+      DR.offlineChip() +
+      '<p class="lead">اختار الصف اللي انت فيه، وبعدها المادة.</p>';
+
+    C.stages.forEach(function (stage) {
+      const list = grades.filter(g => g.stage === stage);
+      if (!list.length) return;
+      html += '<h2 class="stage-h">' + esc(stage) + '</h2><div class="grade-grid">';
+      list.forEach(function (g) {
+        const cur = st.gradeId === g.id;
+        const ready = g.subjects.filter(s => s.ready);
+        html += '<button class="grade-tile' + (cur ? ' cur' : '') + '" ' +
+          'data-act="pick-grade" data-id="' + g.id + '" style="--c:' + g.color + '">' +
+          '<span class="g-ico">' + g.icon + '</span>' +
+          '<span class="g-name">' + esc(g.name) + '</span>' +
+          (ready.length
+            ? '<span class="g-meta">' + ready.length + ' مادة جاهزة</span>'
+            : '<span class="g-meta">' + g.subjects.length + ' مواد · بيتجهّز</span>') +
+          (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +
+          '</button>';
+      });
+      html += '</div>';
+    });
+
+    if (!grades.length) {
+      html += '<div class="card empty big"><span class="e-ico">📘</span><b>صفوف الدولة دي لسه بتتضاف</b>' +
+        '<span>اختار دولة تانية، أو استنى المحتوى ينزل.</span></div>';
+    }
+
+    html += '<p class="tiny muted center">قوايم المواد لكل الصفوف جاهزة. المحتوى بينزل صف صف — النهاردة: رابعة ابتدائي · الدراسات الاجتماعية.</p>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.actions['pick-grade'] = function (el) {
+    const id = el.getAttribute('data-id');
+    if (!C.gradeById[id]) return;
+    S.setGrade(id);
+    DR.go('/home');
+  };
+
+  DR.actions['go-settings'] = function () { DR.go('/settings'); };
+
+  /* ---------------- الرئيسية ---------------- */
+  DR.screens.home = function () {
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+    if (!grade) return '';
+    const readySubjects = grade.subjects.filter(s => s.ready);
+    const totalLessons = readySubjects.reduce((n, s) => n + readyOf(s).length, 0);
+    const totalExams = readySubjects.reduce((n, s) => n + examsOf(s), 0);
+    const pct = S.gradePct(grade);
+    const doneLessons = S.completedLessons(grade);
+    const reviewN = S.reviewCount();
+    const last = st.lastLesson ? C.lessonsById[st.lastLesson] : null;
+
+    let html = '<div class="screen">' +
+      '<header class="home-top">' +
+      '<div class="ht-r"><span class="hi">' + DR.hello() + (st.name ? '، ' + esc(st.name) : '') + ' 👋</span>' +
+      '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + grade.icon + ' ' + esc(grade.name) + ' <i>تغيير</i></button></div>' +
+      '<div class="avatar">' + grade.icon + '</div>' +
+      '</header>' +
+      '<div class="pad">' + DR.offlineChip();
+
+    if (totalLessons) {
+      html += '<section class="card hero">' +
+        DR.ring(pct, 92) +
+        '<div class="hero-t"><b>مشوارك في ' + esc(grade.name) + '</b>' +
+        '<span>' + doneLessons + ' من ' + totalLessons + ' درس مكتمل</span>' +
+        '<span class="hero-hint">' + totalExams + ' امتحان على مستويات — تنجح مستوى يفتح اللي بعده</span>' +
+        '</div></section>';
+    } else {
+      html += '<section class="card empty"><span class="e-ico">' + grade.icon + '</span>' +
+        '<b>منهج ' + esc(grade.name) + ' بيتجهّز</b>' +
+        '<span>قايمة المواد جاهزة تحت. المحتوى بينزل مادة مادة — أول مادة كاملة: رابعة ابتدائي · الدراسات الاجتماعية.</span>' +
+        '<a class="btn btn-primary" href="#/grades">شوف الصفوف اللي فيها محتوى</a></section>';
+    }
+
+    if (last && last.ready && !S.isComplete(last.id, last.exams.length)) {
+      const lv = S.currentLevel(last.id, last.exams.length);
+      html += '<a class="card go-card" href="#/lesson/' + last.id + '">' +
+        '<span class="gc-ico" style="--c:' + last.subjectColor + '">' + last.subjectIcon + '</span>' +
+        '<span class="gc-t"><small>كمّل من حيث وقفت</small><b>' + esc(last.title) + '</b>' +
+        '<span>' + esc(last.subjectName) + ' · المستوى ' + lv + ' من ' + last.exams.length + '</span></span>' +
+        '<span class="gc-go">' + DR.icon('play') + '</span></a>';
+    }
+
+    if (reviewN) {
+      html += '<a class="card review-card" href="#/review">' +
+        '<span class="rc-ico">🔁</span>' +
+        '<span class="gc-t"><b>' + reviewN + ' سؤال محتاج مراجعة</b><span>الأسئلة اللي غلطت فيها بترجع لك لحد ما تتقنها</span></span>' +
+        '<span class="gc-go">' + DR.icon('back') + '</span></a>';
+    }
+
+    html += '<h2 class="sec-h">المواد</h2>';
+    const ordered = grade.subjects.slice().sort(function (a, b) { return (b.ready ? 1 : 0) - (a.ready ? 1 : 0); });
+    ordered.forEach(function (sub) {
+      const p = S.subjectPct(sub);
+      html += '<a class="card subj" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
+        '<span class="s-ico">' + sub.icon + '</span>' +
+        '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
+        (sub.ready
+          ? '<span>' + sub.units.length + ' وحدات · ' + readyOf(sub).length + ' درس جاهز · ' + sub.questionCount + ' سؤال</span>' +
+            '<span class="bar"><i style="width:' + p + '%"></i></span>'
+          : '<span>المنهج بيتجهّز</span>') +
+        '</span>' +
+        (sub.ready ? '<span class="s-pct">' + p + '<small>%</small></span>' : '<span class="soon-chip">قريبًا</span>') +
+        '</a>';
+    });
+
+    html += '</div></div>';
+    return html;
+  };
+
+  DR.actions['open-grades'] = function () { DR.go('/grades'); };
+
+  /* ---------------- المادة ---------------- */
+  DR.screens.subject = function (id) {
+    const sub = C.subjectsById[id];
+    if (!sub) return '';
+    const grade = C.gradeById[sub.gradeId];
+    const pct = S.subjectPct(sub);
+
+    let html = '<div class="screen">' +
+      DR.topbar({ title: sub.name, sub: grade.name }) +
+      '<div class="pad">' +
+      '<section class="subj-hero" style="--c:' + sub.color + '">' +
+      '<span class="sh-ico">' + sub.icon + '</span>' +
+      '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
+      '<span>' + (sub.ready
+        ? sub.units.length + ' وحدات · ' + sub.lessonCount + ' درس · ' + sub.questionCount + ' سؤال'
+        : 'المنهج بيتجهّز') + '</span></div>' +
+      (sub.ready ? DR.ring(pct, 64) : '') +
+      '</section>';
+
+    if (!sub.ready) {
+      const readyInGrade = grade.subjects.filter(s => s.ready);
+      html += '<div class="card empty big"><span class="e-ico">🚧</span>' +
+        '<b>منهج ' + esc(sub.name) + ' لسه بيتجهّز</b>' +
+        '<span>البرنامج جاهز يستقبل المنهج كله بالوحدات والدروس والأسئلة والامتحانات. المحتوى بيتكتب مادة مادة، وأول مادة نزلت كاملة: ' +
+        (readyInGrade.length ? readyInGrade.map(s => esc(s.name)).join(' · ') : 'لسه مفيش') + '.</span>' +
+        (readyInGrade.length
+          ? '<a class="btn btn-primary" href="#/subject/' + readyInGrade[0].id + '">افتح ' + esc(readyInGrade[0].name) + '</a>'
+          : '<a class="btn btn-primary" href="#/grades">اختار صف تاني</a>') +
+        '</div>';
+    } else {
+      // الترم
+      const terms = sub.terms.filter(t => t.units.length);
+      let term = terms.filter(t => t.id === termPick[sub.id])[0] || terms[0];
+      if (terms.length > 1) {
+        html += '<div class="term-chips">' + terms.map(function (t) {
+          return '<button class="term-chip ' + (t.id === term.id ? 'on' : '') + '" data-act="pick-term" data-sub="' + sub.id + '" data-term="' + t.id + '">' + esc(t.name) + '</button>';
+        }).join('') + '</div>';
+      } else if (term && term.bookTitle) {
+        html += '<p class="tiny muted center">' + esc(term.name) + ' · ' + esc(term.bookTitle) + '</p>';
+      }
+
+      (term ? term.units : []).forEach(function (unit, ui) {
+        const readyCount = unit.lessons.filter(l => l.ready).length;
+        html += '<section class="unit">' +
+          '<div class="unit-h"><span class="u-n">' + (unit.order || ui + 1) + '</span><b>' + esc(unit.name) + '</b>' +
+          '<span class="u-c">جاهز ' + readyCount + ' من ' + unit.lessons.length + '</span></div>';
+
+        unit.lessons.forEach(function (l, li) {
+          const typeTag = (l.type && l.type !== 'درس' && l.title.indexOf(l.type) === -1)
+            ? '<span class="type-tag">' + esc(l.type) + '</span>' : '';
+          if (!l.ready) {
+            html += '<div class="lesson-row locked">' +
+              '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
+              '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
+              '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
+              '<span class="soon-chip">قريبًا</span></div>';
+            return;
+          }
+          const done = S.isComplete(l.id, l.exams.length);
+          const passed = S.passedCount(l.id);
+          html += '<a class="lesson-row" href="#/lesson/' + l.id + '">' +
+            '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
+            (done ? DR.icon('check') : (li + 1)) + '</span>' +
+            '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
+            '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + l.questions.length + ' سؤال · ' + l.exams.length + ' امتحانات' +
+            (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
+            '<span class="lr-dots">' + DR.dots(l.id, l.exams.length) + '</span></a>';
+        });
+        html += '</section>';
+      });
+    }
+
+    html += '</div></div>';
+    return html;
+  };
+
+  DR.actions['pick-term'] = function (el) {
+    termPick[el.getAttribute('data-sub')] = el.getAttribute('data-term');
+    DR.render();
+  };
+
+  /* ---------------- الدرس ---------------- */
+  DR.screens.lesson = function (id) {
+    const l = C.lessonsById[id];
+    if (!l) return '';
+    const totalLevels = l.exams.length || 5;
+    const cur = S.currentLevel(l.id, totalLevels);
+    const rec = S.lessonRec(l.id);
+    const bankPct = l.questions.length ? Math.min(100, Math.round((rec.answered || 0) / l.questions.length * 100)) : 0;
+    const hasVideo = !!(l.video || l.download);
+    const done = S.isComplete(l.id, totalLevels);
+
+    let html = '<div class="screen">' +
+      DR.topbar({ title: l.title, sub: l.subjectName + ' · ' + l.unitName }) +
+      '<div class="pad">' +
+      '<section class="lesson-hero" style="--c:' + l.subjectColor + '">' +
+      '<span class="lh-pill">' + l.subjectIcon + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
+      '<h1>' + esc(l.title) + '</h1>' +
+      '<div class="lh-meta">' +
+      (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + ' في الكتاب</span>' : '') +
+      (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
+      '</div>' +
+      '<div class="lh-prog">' + DR.dots(l.id, totalLevels) +
+      '<span>' + (done ? 'خلصت الدرس 🎉' : 'المستوى ' + cur + ' من ' + totalLevels) + '</span></div>' +
+      '</section>';
+
+    if (!l.ready) {
+      html += '<div class="card empty big"><span class="e-ico">🚧</span>' +
+        '<b>الدرس ده لسه بيتجهّز</b>' +
+        '<span>الدرس موجود في المنهج، وأسئلته وامتحاناته هتتضاف قريب.</span>' +
+        (l.objectives.length ? '<div class="obj-list">' + l.objectives.map(o => '<span>' + esc(o) + '</span>').join('') + '</div>' : '') +
+        '<a class="btn btn-ghost" href="#/subject/' + l.subjectId + '">رجوع للمنهج</a></div></div></div>';
+      return html;
+    }
+
+    html +=
+      /* ١) الشرح */
+      '<article class="card block">' +
+      '<div class="block-h"><span class="bh-ico">🎬</span><b>الشرح</b>' +
+      '<span class="bh-tag">فيديو الدرس</span></div>' +
+      (hasVideo
+        ? '<div class="vid-wrap" data-lesson="' + l.id + '"><div class="vid-slot"><span class="tiny">بجهّز الفيديو…</span></div></div>' +
+          '<div class="vid-actions" id="vidActions"></div>'
+        : '<div class="vid-empty"><span class="ve-ico">🎬</span><b>فيديو الدرس لسه مش متسجل</b>' +
+          '<span>كل درس هيطلع له فيديو شرح على قناتنا على يوتيوب، ويتحمّل على الموبايل مرة واحدة ويتشاف من غير نت. الدرس جاهز بأسئلته وامتحاناته لحد ما الفيديو ينزل.</span></div>') +
+      '</article>' +
+
+      /* أهداف الدرس */
+      (l.objectives.length
+        ? '<article class="card block"><div class="block-h"><span class="bh-ico">🎯</span><b>هتتعلم إيه في الدرس؟</b></div>' +
+          '<div class="obj-list">' + l.objectives.map(o => '<span>' + esc(o) + '</span>').join('') + '</div></article>'
+        : '') +
+
+      /* ٢) الأسئلة */
+      '<article class="card block">' +
+      '<div class="block-h"><span class="bh-ico">✏️</span><b>الأسئلة</b>' +
+      '<span class="bh-tag">' + l.questions.length + ' سؤال</span></div>' +
+      '<p class="block-p">بنك أسئلة الدرس كله — بتجاوب وتشوف التصحيح، وليه الإجابة دي صح، وليه اختيارك غلط.</p>' +
+      '<div class="mini-stats"><span><b>' + (rec.answered || 0) + '</b> إجابة</span>' +
+      '<span><b>' + (rec.correct || 0) + '</b> صح</span>' +
+      '<span><b>' + bankPct + '%</b> من البنك</span></div>' +
+      '<button class="btn btn-primary wide" data-act="start-bank" data-id="' + l.id + '">ابدأ الأسئلة</button>' +
+      '</article>' +
+
+      /* ٣) الامتحانات */
+      '<article class="card block">' +
+      '<div class="block-h"><span class="bh-ico">🏆</span><b>الامتحانات</b>' +
+      '<span class="bh-tag">' + totalLevels + ' مستويات</span></div>' +
+      '<p class="block-p">كل مستوى امتحان كامل بدرجاته ونسبة نجاحه. تنجح فيه يفتح لك اللي بعده.</p>' +
+      '<div class="levels">';
+
+    l.exams.forEach(function (exam) {
+      const lv = S.level(l.id, exam.level);
+      const unlocked = S.isLevelUnlocked(l.id, exam.level);
+      let state = 'locked', label = 'مقفول لحد ما تنجح اللي قبله', btn = 'مقفول';
+      if (lv.passed) { state = 'passed'; label = 'عدّيته · أحسن نتيجة ' + lv.best + '/' + exam.totalScore; btn = 'أعد'; }
+      else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + exam.totalScore + ' · ' : '') + 'نجاح ' + exam.passPercent + '٪'; btn = 'ابدأ'; }
+      html += '<div class="lvl ' + state + '">' +
+        '<span class="lvl-n">' + (lv.passed ? '✓' : exam.level) + '</span>' +
+        '<span class="lvl-t"><b>' + (exam.levelLabel ? 'المستوى ' + exam.level + ' · ' + esc(exam.levelLabel) : 'المستوى ' + exam.level) + '</b>' +
+        '<span>' + label + (exam.minutes ? ' · ' + exam.minutes + ' دقيقة' : '') + ' · ' + exam.items.length + ' سؤال</span></span>' +
+        (unlocked
+          ? '<button class="btn btn-sm ' + (lv.passed ? 'btn-ghost' : 'btn-primary') + '" data-act="start-exam" data-id="' + l.id + '" data-l="' + exam.level + '">' + btn + '</button>'
+          : '<span class="lvl-lock">' + DR.icon('lock') + '</span>') +
+        '</div>';
+    });
+
+    html += '</div>' +
+      (done ? '<div class="done-note">' + DR.icon('check') + ' خلصت الدرس وعدّيت كل المستويات.</div>' : '') +
+      '</article></div></div>';
+    return html;
+  };
+
+  /* ---------------- الفيديو: يوتيوب + تحميل أوفلاين ---------------- */
+  DR.loadVideo = function (lesson, wrap) {
+    const slot = wrap.querySelector('.vid-slot');
+    const actions = document.getElementById('vidActions');
+    if (!slot) return;
+
+    function actionsHTML(cached) {
+      let out = '';
+      if (cached) out += '<span class="vid-badge ok">' + DR.icon('check') + ' متاح أوفلاين</span>';
+      if (lesson.video) out += '<a class="btn btn-sm btn-ghost" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">' + DR.icon('play') + ' شاهد على يوتيوب</a>';
+      if (cached) out += '<button class="btn btn-sm btn-ghost" data-act="del-video" data-id="' + lesson.id + '">امسح التحميل</button>';
+      else if (lesson.download) out += '<button class="btn btn-sm btn-primary" data-act="dl-video" data-id="' + lesson.id + '">' + DR.icon('download') + ' حمّل الفيديو على الموبايل</button>';
+      return out;
+    }
+
+    VideoStore.get(lesson.id).then(function (blob) {
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        slot.innerHTML = '<video controls playsinline preload="metadata" src="' + url + '"></video>';
+        if (actions) actions.innerHTML = actionsHTML(true);
+        return;
+      }
+      if (lesson.download) {
+        slot.innerHTML = '<div class="vid-notdl"><span class="ve-ico">📥</span>' +
+          '<b>الفيديو مش متحمّل على الجهاز</b>' +
+          '<span>حمّله مرة واحدة، وبعدها يتشاف من غير نت في أي وقت.</span></div>';
+        if (actions) actions.innerHTML = actionsHTML(false);
+        return;
+      }
+      slot.innerHTML = '<div class="vid-yt"><b>الفيديو على يوتيوب</b>' +
+        '<span>اتفرج عليه من يوتيوب. نسخة التحميل الأوفلاين هتتضاف مع الفيديو.</span>' +
+        '<a class="btn btn-sm btn-primary" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">افتح الفيديو</a></div>';
+      if (actions) actions.innerHTML = '';
+    }).catch(function () {
+      slot.innerHTML = '<div class="vid-yt"><b>الفيديو على يوتيوب</b>' +
+        '<a class="btn btn-sm btn-primary" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">افتح الفيديو</a></div>';
+    });
+  };
+
+  DR.after.lesson = function (id) {
+    const l = C.lessonsById[id];
+    if (!l || !(l.video || l.download)) return;
+    const wrap = document.querySelector('.vid-wrap');
+    if (wrap) DR.loadVideo(l, wrap);
+  };
+
+  DR.actions['dl-video'] = function (el) {
+    const id = el.getAttribute('data-id');
+    const l = C.lessonsById[id];
+    if (!l || !l.download) return;
+    el.disabled = true;
+    el.textContent = 'بحمّل…';
+    fetch(l.download, { mode: 'cors' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); })
+      .then(function (blob) {
+        if (blob.size < 1000) throw new Error('ملف فاضي');
+        return VideoStore.put(id, blob).then(function () { return blob.size; });
+      })
+      .then(function (size) {
+        DR.toast('الفيديو اتحفظ على الجهاز (' + Math.round(size / 1024 / 1024 * 10) / 10 + ' ميجا) — هيشتغل من غير نت');
+        DR.render();
+      })
+      .catch(function () {
+        el.disabled = false;
+        el.innerHTML = DR.icon('download') + ' حمّل الفيديو على الموبايل';
+        DR.toast('مش قادر أحمّل الفيديو — لازم يكون رابط ملف مباشر');
+      });
+  };
+
+  DR.actions['del-video'] = function (el) {
+    const id = el.getAttribute('data-id');
+    DR.ask({ title: 'تمسح الفيديو من الجهاز؟', text: 'هيتشال من التخزين، وتقدر تحمّله تاني وقت ما تحب.', ok: 'امسح', danger: true })
+      .then(function (ok) {
+        if (!ok) return;
+        VideoStore.del(id).then(function () { DR.toast('اتمسح'); DR.render(); });
+      });
+  };
+
+  /* ---------------- التقدم ---------------- */
+  DR.screens.progress = function () {
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+    if (!grade) return DR.screens.grades();
+    const readySubjects = grade.subjects.filter(s => s.ready);
+    const pct = S.gradePct(grade);
+    const stats = S.stats(grade);
+    const acc = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
+    const totalLessons = readySubjects.reduce((n, s) => n + readyOf(s).length, 0);
+    const totalExams = readySubjects.reduce((n, s) => n + examsOf(s), 0);
+    const doneLessons = S.completedLessons(grade);
+    const reviewN = S.reviewCount();
+
+    let html = '<div class="screen">' + DR.topbar({ title: 'تقدمي', sub: grade.name, back: false }) +
+      '<div class="pad">' +
+      '<section class="card hero">' + DR.ring(pct, 92) +
+      '<div class="hero-t"><b>تقدمك الكلي</b>' +
+      '<span>' + doneLessons + ' من ' + totalLessons + ' درس مكتمل · ' + stats.passed + ' من ' + totalExams + ' مستوى</span>' +
+      '<span class="hero-hint">' + (S.lastActive() ? 'آخر نشاط ' + DR.ago(S.lastActive()) : 'ابدأ أول درس النهاردة') + '</span>' +
+      '</div></section>' +
+      '<div class="stat-grid">' +
+      '<div class="stat"><b>' + stats.passed + '</b><span>مستوى عدّيته</span></div>' +
+      '<div class="stat"><b>' + stats.exams + '</b><span>امتحان دخلته</span></div>' +
+      '<div class="stat"><b>' + stats.answered + '</b><span>سؤال جاوبته</span></div>' +
+      '<div class="stat"><b>' + acc + '%</b><span>إجابات صح</span></div>' +
+      '</div>' +
+      '<h2 class="sec-h">المواد</h2>';
+
+    readySubjects.forEach(function (sub) {
+      const p = S.subjectPct(sub);
+      const passed = readyOf(sub).reduce((n, l) => n + S.passedCount(l.id), 0);
+      html += '<div class="card subj flat" style="--c:' + sub.color + '">' +
+        '<span class="s-ico">' + sub.icon + '</span>' +
+        '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
+        '<span>' + passed + ' من ' + examsOf(sub) + ' مستوى</span>' +
+        '<span class="bar"><i style="width:' + p + '%"></i></span></span>' +
+        '<span class="s-pct">' + p + '<small>%</small></span></div>';
+    });
+
+    html += '<a class="card review-card" href="#/review"><span class="rc-ico">🔁</span>' +
+      '<span class="gc-t"><b>' + (reviewN ? reviewN + ' سؤال مستحق للمراجعة' : 'مفيش أسئلة مستحقة') + '</b>' +
+      '<span>' + (reviewN ? 'راجعها عشان تثبت في دماغك' : 'أي سؤال تغلط فيه هيرجع لك بعد يوم') + '</span></span>' +
+      '<span class="gc-go">' + DR.icon('back') + '</span></a>' +
+      '</div></div>';
+    return html;
+  };
+
+  /* ---------------- المراجعة ---------------- */
+  DR.screens.review = function () {
+    const due = S.reviewDue();
+    const all = S.reviewAll();
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+
+    let html = '<div class="screen">' + DR.topbar({ title: 'المراجعة', sub: 'الأسئلة اللي غلطت فيها', back: false }) +
+      '<div class="pad">';
+
+    if (!all.length) {
+      html += '<div class="card empty big"><span class="e-ico">🌟</span><b>مفيش أسئلة محتاجة مراجعة</b>' +
+        '<span>أي سؤال تغلط فيه، البرنامج بيرجّعه لك بعد يوم، وبعدين بعد ٣ أيام، وبعدها بعد أسبوع — لحد ما تتقنه.</span>' +
+        '<a class="btn btn-primary" href="#/home">روح للمواد</a></div>';
+    } else if (!due.length) {
+      const next = all.slice().sort((a, b) => a.due - b.due)[0];
+      html += '<div class="card empty big"><span class="e-ico">⏳</span><b>' + all.length + ' سؤال مستني دوره</b>' +
+        '<span>أقرب سؤال هيرجع لك ' + DR.until(next.due) + '. أي غلطة جديدة بتتحسب فورًا.</span>' +
+        '<a class="btn btn-ghost" href="#/home">روح للمواد</a></div>';
+    } else {
+      html += '<section class="card hero">' + DR.ring(Math.min(100, due.length * 10), 80) +
+        '<div class="hero-t"><b>' + due.length + ' سؤال مستحق النهاردة</b>' +
+        '<span>من ' + new Set(due.map(d => d.lessonId)).size + ' درس</span>' +
+        '<span class="hero-hint">جاوب صح وهيرجع بعد ٣ أيام، وبعدها بعد أسبوع، وبعدها يخرج من المراجعة.</span></div></section>' +
+        '<button class="btn btn-primary wide big" data-act="start-review">ابدأ المراجعة (' + due.length + ')</button>';
+
+      const byLesson = {};
+      due.forEach(function (e) {
+        const l = C.lessonsById[e.lessonId];
+        const name = l ? l.title : 'درس';
+        byLesson[name] = (byLesson[name] || 0) + 1;
+      });
+      html += '<h2 class="sec-h">الأسئلة دي من</h2><div class="card list">';
+      Object.keys(byLesson).forEach(function (name) {
+        html += '<div class="list-row"><span>' + esc(name) + '</span><b>' + byLesson[name] + '</b></div>';
+      });
+      html += '</div>';
+    }
+
+    if (grade) {
+      html += '<p class="tiny muted center">المراجعة بتشتغل على كل الدروس اللي ذاكرتها — دلوقتي ' + esc(grade.name) + '.</p>';
+    }
+    html += '</div></div>';
+    return html;
+  };
+})();

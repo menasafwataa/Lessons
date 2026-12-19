@@ -1,0 +1,82 @@
+/* ============================================================
+   برنامج الدروس — الإعدادات
+   (شاشات الأدوار — مدرس وولي أمر — هتتضاف هنا لما نتفق عليها)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const DR = window.DR, C = DR.C, S = DR.S, esc = DR.esc;
+
+  DR.screens.settings = function () {
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+
+    let html = '<div class="screen">' +
+      DR.topbar({ title: 'الإعدادات', back: false }) +
+      '<div class="pad">' + DR.offlineChip() +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">✏️</span><b>اسم الطالب</b></div>' +
+      '<div class="field"><input id="nameInput" type="text" maxlength="40" placeholder="اكتب اسمك (اختياري)" value="' + esc(st.name) + '">' +
+      '<button class="btn btn-sm btn-primary" data-act="save-name">حفظ</button></div>' +
+      '<p class="tiny muted">الاسم بيظهر في شاشة تقدمك بس. مش مطلوب للتسجيل.</p></div>' +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">🌍</span><b>الدولة</b></div>' +
+      '<div class="row-between"><span>' + (C.countryOf(st.gradeId) ? (C.countryOf(st.gradeId).icon + ' ' + esc(C.countryOf(st.gradeId).name)) : esc(((C.selectableCountries || [])[0] || {}).name || '—')) + '</span>' +
+      '<button class="btn btn-sm btn-ghost" data-act="open-countries">تغيير</button></div></div>' +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">🎓</span><b>الصف</b></div>' +
+      '<div class="row-between"><span>' + (grade ? grade.icon + ' ' + esc(grade.name) : 'لسه مختارتش صف') + '</span>' +
+      '<button class="btn btn-sm btn-ghost" data-act="change-grade">تغيير</button></div></div>' +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">📥</span><b>التحميل والأوفلاين</b></div>' +
+      '<div class="row-between"><span>حالة النت</span><b>' + (navigator.onLine ? 'متصل' : 'أوفلاين') + '</b></div>' +
+      '<div class="row-between"><span>فيديوهات محفوظة على الجهاز</span><b id="vidCount">…</b></div>' +
+      '<p class="tiny muted">المنهج والأسئلة والامتحانات كلها على الموبايل. النت بيتستخدم لتحميل الفيديو بس.</p></div>' +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">📚</span><b>المحتوى</b></div>' +
+      '<div class="row-between"><span>النسخة</span><b>' + C.version + '</b></div>' +
+      '<div class="row-between"><span>ملف المحتوى</span><b>' + (C.contentVersion || '—') + '</b></div>' +
+      '<div class="row-between"><span>المناهج المتاحة</span><b>' + C.grades.filter(g => g.hasContent).map(g => g.name).join(' · ') + '</b></div>' +
+      (C.source && C.source.book_title ? '<div class="row-between"><span>المصدر</span><b>' + esc(C.source.book_title) + '</b></div>' : '') +
+      '<p class="tiny muted">باقي الصفوف بتتضاف بنفس الطريقة، مادة مادة.</p></div>' +
+
+      '<div class="card block"><div class="block-h"><span class="bh-ico">⚠️</span><b>تصفير التقدم</b></div>' +
+      '<p class="block-p">بيمسح كل المستويات والإجابات والمراجعة. مش بيرجع.</p>' +
+      '<button class="btn btn-danger wide" data-act="reset-progress">' + DR.icon('trash') + ' امسح التقدم</button></div>' +
+
+      '<p class="tiny muted center">' + esc((window.BRAND || {}).name || '') + ' · نسخة الهيكل ' + C.version + ' · شغال أوفلاين بالكامل</p>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.after.settings = function () {
+    const el = document.getElementById('vidCount');
+    if (!el) return;
+    VideoStore.keys().then(function (k) { el.textContent = k.length ? k.length + ' فيديو' : 'مفيش'; })
+      .catch(function () { el.textContent = '—'; });
+  };
+
+  DR.actions['save-name'] = function () {
+    const input = document.getElementById('nameInput');
+    if (!input) return;
+    S.setName(input.value.trim());
+    DR.toast(input.value.trim() ? 'الاسم اتحفظ' : 'الاسم اتشال');
+    DR.render();
+  };
+
+  DR.actions['change-grade'] = function () { DR.go('/grades'); };
+
+  DR.actions['reset-progress'] = function () {
+    DR.ask({
+      title: 'تمسح كل التقدم؟',
+      text: 'كل المستويات والإجابات والمراجعة هتتمسح من الجهاز. مش هينفع ترجع.',
+      ok: 'امسح',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      S.reset();
+      DR.toast('اتمسح — تقدر تبدأ من جديد');
+      DR.go('/home');
+    });
+  };
+})();

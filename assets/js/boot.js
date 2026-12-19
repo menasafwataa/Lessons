@@ -1,0 +1,52 @@
+/* ============================================================
+   برنامج الدروس — التشغيل
+   بيحمّل ملف المحتوى الأول، وبعدها بيفتح البرنامج.
+   ============================================================ */
+(function () {
+  'use strict';
+  const DR = window.DR;
+  const C = window.CURRICULUM;
+
+  DR.showBoot = function () {
+    DR.app.innerHTML = '<div class="boot">' +
+      '<div class="boot-logo">📚</div>' +
+      '<div class="boot-spin"></div>' +
+      '<p>بجهّز المنهج…</p></div>';
+  };
+
+  DR.showError = function (err) {
+    DR.app.innerHTML = '<div class="boot">' +
+      '<div class="boot-logo">📚</div>' +
+      '<b>مش قادر أفتح المحتوى</b>' +
+      '<p class="tiny muted">اتأكد إن النت شغال أول مرة، وبعدها البرنامج هيشتغل أوفلاين.</p>' +
+      '<button class="btn btn-primary" data-act="reload-app">جرّب تاني</button>' +
+      (err && err.message ? '<p class="tiny muted">' + DR.esc(err.message) + '</p>' : '') +
+      '</div>';
+  };
+
+  DR.actions['reload-app'] = function () { boot(); };
+
+  function applyBrand() {
+    const B = window.BRAND || { name: '', description: '' };
+    document.title = B.name || document.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && B.description) desc.setAttribute('content', B.description);
+    const apple = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (apple && (B.short || B.name)) apple.setAttribute('content', B.short || B.name);
+  }
+
+  function boot() {
+    applyBrand();
+    DR.showBoot();
+    C.load()
+      .then(function () { DR.render(); })
+      .catch(function (err) { DR.showError(err); });
+
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* مش مشكلة */ });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
