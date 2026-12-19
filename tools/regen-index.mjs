@@ -51,7 +51,7 @@ function termStats(file) {
     for (const l of (u.lessons || [])) {
       stats.lessons += 1;
       if (!l.file) continue;
-      const lessonPath = path.join(ROOT, 'content', l.file);
+      const lessonPath = path.join(ROOT, l.file);
       const lessonExists = fs.existsSync(lessonPath);
       if (lessonExists && !l.content_ready) {
         // ملف الدرس موجود ومش متعلّم جاهز = شغل خلص وضاع من الموقع. ده خطأ مش تحذير.
