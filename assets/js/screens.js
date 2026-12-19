@@ -293,38 +293,32 @@
           : '<a class="btn btn-primary" href="#/grades">اختار صف تاني</a>') +
         '</div>';
     } else {
-      // الترمين: اللي فيه محتوى بيفتح، واللي مفيهوش مقفول و«بيتجهّز»
       const terms = sub.terms;
-      let term = terms.filter(t => t.id === termPick[sub.id])[0] || terms.filter(t => t.ready)[0] || terms[0];
-      if (term && !term.ready) term = terms.filter(t => t.ready)[0] || term;
 
-      if (term && term.file && !term.loaded && !term.loading && !term.error) {
-        C.loadTerm(sub.id, term.id).then(function () { DR.render(); }).catch(function () { DR.render(); });
-      }
-
-      html += '<div class="terms">' + terms.map(function (t) {
-        const lessonsN = t.units.reduce(function (n, u) { return n + u.lessons.length; }, 0);
-        if (!t.ready) {
-          return '<div class="term-card locked">' +
-            '<span class="tc-t"><b>' + esc(t.name) + '</b><span>المنهج بيتجهّز</span></span>' +
-            '<span class="tc-lock">' + DR.icon('lock') + '</span></div>';
+      // كل ترم جاهز بيتحمّل، وكل ترم بيظهر قسم لوحده بعنوانه
+      terms.forEach(function (t) {
+        if (t.ready && t.file && !t.loaded && !t.loading && !t.error) {
+          C.loadTerm(sub.id, t.id).then(function () { DR.render(); }).catch(function () { DR.render(); });
         }
-        const on = t.id === term.id;
-        return '<button class="term-card' + (on ? ' on' : '') + '" data-act="pick-term" data-sub="' + sub.id + '" data-term="' + t.id + '">' +
-          '<span class="tc-t"><b>' + esc(t.name) + '</b><span>' + t.units.length + ' وحدات · ' + lessonsN + ' درس' +
-          (t.bookTitle ? ' · ' + esc(t.bookTitle) : '') + '</span></span>' +
-          (on ? '<span class="tc-check">' + DR.icon('check') + '</span>' : '') + '</button>';
-      }).join('') + '</div>';
+      });
 
-      if (term && term.file && !term.loaded) {
-        html += term.error
-          ? '<div class="card empty big"><span class="e-ico">📡</span><b>مش قادر أنزّل منهج ' + esc(term.name) + '</b>' +
-            '<span>' + esc(term.error) + '</span>' +
-            '<button class="btn btn-primary" data-act="retry-term" data-sub="' + sub.id + '" data-term="' + term.id + '">جرّب تاني</button></div>'
-          : '<div class="card empty big"><span class="boot-spin"></span><b>بنزّل منهج ' + esc(term.name) + '…</b>' +
-            '<span>مرة واحدة بس، وبعدها بيفتح أوفلاين.</span></div>';
-      }
-
+      terms.forEach(function (term) {
+        const lessonsN = term.units.reduce(function (n, u) { return n + u.lessons.length; }, 0);
+        html += '<section class="term-block">' +
+          '<div class="term-title"><b>' + esc(term.name) + '</b>' +
+          (term.ready ? '<span>' + term.units.length + ' وحدات · ' + lessonsN + ' درس</span>'
+                      : '<span>المنهج بيتجهّز</span>') + '</div>';
+        if (!term.ready) { html += '</section>'; return; }
+        if (term.file && !term.loaded) {
+          html += term.error
+            ? '<div class="card empty big"><span class="e-ico">📡</span><b>مش قادر أنزّل منهج ' + esc(term.name) + '</b>' +
+              '<span>' + esc(term.error) + '</span>' +
+              '<button class="btn btn-primary" data-act="retry-term" data-sub="' + sub.id + '" data-term="' + term.id + '">جرّب تاني</button></div>'
+            : '<div class="card empty big"><span class="boot-spin"></span><b>بنزّل منهج ' + esc(term.name) + '…</b>' +
+              '<span>مرة واحدة بس، وبعدها بيفتح أوفلاين.</span></div>';
+          html += '</section>';
+          return;
+        }
       (term && term.loaded ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;
         html += '<section class="unit">' +
@@ -382,6 +376,7 @@
         });
         html += '</section>';
       }
+      });
     }
 
     html += '</div></div>';
