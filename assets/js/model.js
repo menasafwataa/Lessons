@@ -218,15 +218,8 @@
     if (json.term && json.term.partial_note) term.partial_note = json.term.partial_note;
 
     term.units = ((json.term && json.term.units) || json.units || []).map(function (u, ui) {
-      return {
-        id: subject.id + '/' + (u.id || ('u' + (ui + 1))),
-        jsonId: u.id,
-        name: u.title || ('الوحدة ' + (ui + 1)),
-        order: u.order || (ui + 1),
-        termId: term.id,
-        subjectId: subject.id,
-        lessons: (u.lessons || []).map(function (l, li) {
-          const lessonId = subject.id + '/' + l.id;
+      const mkLesson = function (l, li) {
+        const lessonId = subject.id + '/' + l.id;
           const lesson = {
             id: lessonId,
             jsonId: l.id,
@@ -285,7 +278,17 @@
 
           lessonsById[lessonId] = lesson;
           return lesson;
-        })
+      };
+
+      return {
+        id: subject.id + '/' + (u.id || ('u' + (ui + 1))),
+        jsonId: u.id,
+        name: u.title || ('الوحدة ' + (ui + 1)),
+        order: u.order || (ui + 1),
+        termId: term.id,
+        subjectId: subject.id,
+        lessons: (u.lessons || []).map(mkLesson),
+        extraLessons: (u.extra_lessons || []).map(mkLesson)
       };
     });
 

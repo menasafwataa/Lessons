@@ -412,6 +412,15 @@
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
         });
+        (unit.extraLessons || []).forEach(function (l) {
+          if (!l.ready) return;
+          const lvls = l.examCount || l.levels.length || l.exams.length || 5;
+          html += '<a class="lesson-row extra-lesson" href="' + lessonHref(l) + '">' +
+            '<span class="lr-ico extra" style="--c:' + sub.color + '">➕</span>' +
+            '<span class="lr-t"><b>' + esc(l.title) + ' <span class="type-tag">إضافي</span></b>' +
+            '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات · مش جزء من المنهج</span></span>' +
+            '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
+        });
         html += '</section>';
       });
 
