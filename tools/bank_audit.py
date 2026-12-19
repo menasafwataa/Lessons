@@ -31,7 +31,14 @@ def value(s):
     t = norm(s)
     if not t:
         return None
-    t2 = t.replace('٬', '').replace(',', '')
+    # الفاصلة: لو بعدها ٣ أرقام بالظبط يبقى فاصل آلاف، لو ١-٢ يبقى فاصلة عشرية
+    # (من غير كده «٣٤,٥» و«٣٤٥» بيتشافوا نفس القيمة وده غلط)
+    t2 = t.replace('٬', '')
+    def _comma(m):
+        tail = m.group(1)
+        return '.' if len(tail) in (1, 2) else ''
+    t2 = re.sub(r',(\d+)(?![\d])', lambda m: ('.' if len(m.group(1)) in (1, 2) else '') + m.group(1), t2)
+    t2 = t2.replace(',', '')
     m = re.search(r'-?\d+(?:\.\d+)?', t2)
     if not m:
         return None
