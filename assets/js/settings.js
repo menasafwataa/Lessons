@@ -28,6 +28,9 @@
       '<div class="row-between"><span>' + (grade ? grade.icon + ' ' + esc(grade.name) : 'لسه مختارتش صف') + '</span>' +
       '<button class="btn btn-sm btn-ghost" data-act="change-grade">تغيير</button></div></div>' +
 
+      '<a class="card block" href="#/report"><div class="block-h"><span class="bh-ico">📊</span><b>تقرير الأسبوع لولي الأمر</b></div>' +
+      '<p class="tiny muted">ملخص أسبوع الطالب في رسالة واحدة تبعتها لولي أمره.</p></a>' +
+
       '<div class="card block"><div class="block-h"><span class="bh-ico">📥</span><b>التحميل والأوفلاين</b></div>' +
       '<div class="row-between"><span>حالة النت</span><b>' + (navigator.onLine ? 'متصل' : 'أوفلاين') + '</b></div>' +
       '<div class="row-between"><span>فيديوهات محفوظة على الجهاز</span><b id="vidCount">…</b></div>' +

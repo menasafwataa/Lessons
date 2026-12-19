@@ -78,6 +78,8 @@
         subjectIcon: lesson.subjectIcon || '',
         examCount: lesson.examCount || (lesson.exams && lesson.exams.length) || 0
       };
+      if (!state.lessonTitles) state.lessonTitles = {};
+      if (lesson.title) state.lessonTitles[lesson.id] = lesson.title;
       save();
     },
 
@@ -265,6 +267,105 @@
 
     reviewAll() {
       return Object.keys(state.review).map(id => Object.assign({ id: id }, state.review[id]));
+    },
+
+    /* ---------- تقرير الأسبوع لولي الأمر ---------- */
+    lessonTitleOf(lessonId, snap) {
+      const l = window.CURRICULUM.lessonsById[lessonId];
+      if (l && l.title) return l.title;
+      if (state.lessonTitles && state.lessonTitles[lessonId]) return state.lessonTitles[lessonId];
+      if (state.lastMeta && state.lastMeta.id === lessonId && state.lastMeta.title) return state.lastMeta.title;
+      if (snap && snap.lessonTitle) return snap.lessonTitle;
+      return 'درس';
+    },
+
+    subjectOf(lessonId) {
+      const l = window.CURRICULUM.lessonsById[lessonId];
+      if (l && l.subjectId) return { id: l.subjectId, name: l.subjectName, icon: l.subjectIcon, color: l.subjectColor };
+      const key = String(lessonId || '').split('/').slice(0, 3).join('/');
+      const sub = (window.CURRICULUM.subjectsById || {})[key];
+      if (sub) return { id: sub.id, name: sub.name, icon: sub.icon, color: sub.color };
+      return null;
+    },
+
+    // كل حاجة من سجل النشاط المحفوظ على الجهاز — مفيش سيرفر
+    weekStats(days) {
+      days = days || 7;
+      const since = Date.now() - days * DAY;
+      const acts = (state.activity || []).filter(function (e) { return e.ts >= since; });
+      const answers = acts.filter(function (e) { return e.kind === 'answer'; });
+      const exams = acts.filter(function (e) { return e.kind === 'exam'; });
+      const correct = answers.filter(function (e) { return e.ok; }).length;
+      const mastered = acts.filter(function (e) { return e.kind === 'mastered'; }).length;
+
+      const lessons = {}, subjects = {}, daysOn = {};
+      function bump(map, key) {
+        if (!map[key]) map[key] = { answers: 0, correct: 0, exams: 0, passed: 0 };
+        return map[key];
+      }
+      const self = this;
+      answers.forEach(function (e) {
+        const lr = bump(lessons, e.lessonId);
+        lr.answers += 1; if (e.ok) lr.correct += 1;
+        lr.title = self.lessonTitleOf(e.lessonId);
+        const sub = self.subjectOf(e.lessonId);
+        if (sub) {
+          const sr = bump(subjects, sub.id);
+          sr.answers += 1; if (e.ok) sr.correct += 1;
+          sr.name = sub.name; sr.icon = sub.icon; sr.color = sub.color;
+        }
+      });
+      exams.forEach(function (e) {
+        const lr = bump(lessons, e.lessonId);
+        lr.exams += 1; if (e.passed) lr.passed += 1;
+        lr.title = lr.title || self.lessonTitleOf(e.lessonId);
+        const sub = self.subjectOf(e.lessonId);
+        if (sub) {
+          const sr = bump(subjects, sub.id);
+          sr.exams += 1; if (e.passed) sr.passed += 1;
+          sr.name = sub.name; sr.icon = sub.icon; sr.color = sub.color;
+        }
+      });
+      acts.forEach(function (e) {
+        const d = new Date(e.ts);
+        daysOn[d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()] = 1;
+      });
+
+      const lessonsArr = Object.keys(lessons).map(function (id) {
+        return Object.assign({ id: id }, lessons[id]);
+      }).sort(function (a, b) { return b.answers - a.answers; });
+      const subjectsArr = Object.keys(subjects).map(function (id) {
+        return Object.assign({ id: id }, subjects[id]);
+      }).sort(function (a, b) { return b.answers - a.answers; });
+
+      return {
+        days: days,
+        since: since,
+        answers: answers.length,
+        correct: correct,
+        accuracy: answers.length ? Math.round(correct / answers.length * 100) : 0,
+        exams: exams.length,
+        passed: exams.filter(function (e) { return e.passed; }).length,
+        mastered: mastered,
+        activeDays: Object.keys(daysOn).length,
+        lessons: lessonsArr,
+        subjects: subjectsArr,
+        reviewAll: this.reviewAll().length,
+        reviewDue: this.reviewCount()
+      };
+    },
+
+    // الدروس اللي فيها أسئلة محتاجة تركيز (من المراجعة)
+    weakLessons() {
+      const out = {};
+      const self = this;
+      this.reviewAll().forEach(function (e) {
+        const key = e.lessonId;
+        if (!out[key]) out[key] = { id: key, n: 0, title: self.lessonTitleOf(key, e.snap) };
+        out[key].n += 1;
+      });
+      return Object.keys(out).map(function (k) { return out[k]; })
+        .sort(function (a, b) { return b.n - a.n; });
     },
 
     /* ---------- تقارير ---------- */

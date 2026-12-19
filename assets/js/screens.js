@@ -206,6 +206,14 @@
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
+    // تقرير الأسبوع: بيظهر لما يكون فيه نشاط، وبيتبعت لولي الأمر برسالة واحدة
+    if ((st.activity || []).length) {
+      html += '<a class="card review-card" href="#/report">' +
+        '<span class="rc-ico">📊</span>' +
+        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ابعت لولي أمرك ملخص الأسبوع في رسالة واحدة</span></span>' +
+        '<span class="gc-go">' + DR.icon('back') + '</span></a>';
+    }
+
     const readySubs = grade.subjects.filter(s => s.ready);
     const soonSubs = grade.subjects.filter(s => !s.ready);
 
@@ -747,6 +755,130 @@
   };
 
   /* ---------------- المراجعة ---------------- */
+  /* ---------------- تقرير الأسبوع لولي الأمر ---------------- */
+  function reportDateRange(w) {
+    const from = new Date(w.since);
+    const opts = { day: 'numeric', month: 'long' };
+    try {
+      return from.toLocaleDateString('ar-EG', opts) + ' → النهاردة';
+    } catch (e) {
+      return 'آخر ' + w.days + ' أيام';
+    }
+  }
+
+  DR.reportText = function (w) {
+    const st = S.state;
+    const lines = [];
+    lines.push('تقرير أسبوعي — ' + (st.name || 'الطالب'));
+    lines.push(reportDateRange(w));
+    if (w.answers) lines.push('• ' + w.answers + ' سؤال، ' + w.accuracy + '٪ صح');
+    if (w.passed || w.exams) lines.push('• عدّى ' + w.passed + ' مستوى' + (w.exams ? ' من ' + w.exams + ' امتحان' : ''));
+    if (w.mastered) lines.push('• اتقن ' + w.mastered + ' سؤال من المراجعة');
+    if (w.activeDays) lines.push('• نشاط في ' + w.activeDays + ' يوم من ' + w.days);
+    const weak = S.weakLessons().slice(0, 3);
+    if (weak.length) {
+      lines.push('• محتاج تركيز في: ' + weak.map(function (x) {
+        return (x.title || 'درس') + ' (' + x.n + ')';
+      }).join('، '));
+    }
+    if (!w.answers && !w.exams) lines.push('مفيش نشاط في الفترة دي.');
+    lines.push('— تطبيق الطالب الناجح');
+    return lines.join('\n');
+  };
+
+  DR.screens.report = function () {
+    const w = S.weekStats(7);
+    // نحمّل الدروس اللي في التقرير عشان أسماءها تبان (مرة واحدة بس)
+    if (!DR._reportLoading) {
+      const ids = w.lessons.slice(0, 6).map(function (l) { return l.id; });
+      const need = ids.filter(function (id) {
+        const l = C.lessonsById[id];
+        return l && l.file && !l.loaded && !l.loading;
+      });
+      if (need.length) {
+        DR._reportLoading = true;
+        let left = need.length;
+        need.forEach(function (id) {
+          C.loadLesson(id).then(function () { if (--left <= 0) { DR._reportLoading = false; DR.render(); } })
+            .catch(function () { if (--left <= 0) { DR._reportLoading = false; DR.render(); } });
+        });
+      }
+    }
+    const st = S.state;
+    const grade = C.gradeById[st.gradeId];
+    const weak = S.weakLessons();
+
+    let html = '<div class="screen">' + DR.topbar({ title: 'تقرير الأسبوع', sub: grade ? grade.name : '', back: true }) +
+      '<div class="pad">';
+
+    if (!w.answers && !w.exams) {
+      html += '<div class="card empty big"><span class="e-ico">📊</span><b>لسه مفيش نشاط الأسبوع ده</b>' +
+        '<span>أول ما تحل أسئلة أو امتحانات، التقرير هيتكوّن لوحده — وتقدر تبعته لولي أمرك في أي وقت.</span>' +
+        '<a class="btn btn-primary" href="#/home">روح للمواد</a></div></div></div>';
+      return html;
+    }
+
+    html += '<section class="card hero">' + DR.ring(w.accuracy, 92) +
+      '<div class="hero-t"><b>أسبوع ' + (st.name || 'الطالب') + '</b>' +
+      '<span>' + reportDateRange(w) + '</span>' +
+      '<span class="hero-hint">' + w.answers + ' سؤال في ' + w.activeDays + ' يوم نشاط</span></div></section>' +
+
+      '<div class="stat-grid">' +
+      '<div class="stat"><b>' + w.answers + '</b><span>سؤال حلّه</span></div>' +
+      '<div class="stat"><b>' + w.accuracy + '%</b><span>إجابات صح</span></div>' +
+      '<div class="stat"><b>' + w.passed + '</b><span>مستوى عدّاه</span></div>' +
+      '<div class="stat"><b>' + w.mastered + '</b><span>سؤال اتقنه</span></div>' +
+      '</div>';
+
+    if (w.subjects.length) {
+      html += '<h2 class="sec-h">المواد</h2><div class="card list">';
+      w.subjects.forEach(function (sub) {
+        const acc = sub.answers ? Math.round(sub.correct / sub.answers * 100) : 0;
+        html += '<div class="list-row"><span>' + (sub.icon || '📘') + ' ' + esc(sub.name || sub.id) + '</span>' +
+          '<b class="rv-when">' + sub.answers + ' سؤال · ' + acc + '%</b></div>';
+      });
+      html += '</div>';
+    }
+
+    if (w.lessons.length) {
+      html += '<h2 class="sec-h">أكتر دروس اشتغل عليها</h2><div class="card list">';
+      w.lessons.slice(0, 5).forEach(function (l) {
+        html += '<div class="list-row"><span><b>' + esc(l.title || 'درس') + '</b></span>' +
+          '<b class="rv-when">' + l.answers + ' سؤال' + (l.passed ? ' · عدّى ' + l.passed + ' مستوى' : '') + '</b></div>';
+      });
+      html += '</div>';
+    }
+
+    if (weak.length) {
+      html += '<h2 class="sec-h">محتاج تركيز</h2><div class="card list">';
+      weak.slice(0, 5).forEach(function (x) {
+        html += '<div class="list-row"><span>' + esc(x.title || 'درس') + '</span><b class="rv-when">' + x.n + ' سؤال</b></div>';
+      });
+      html += '</div>';
+      html += '<a class="btn btn-ghost wide" href="#/review">راجع الأسئلة دي (' + w.reviewAll + ')</a>';
+    }
+
+    html += '<button class="btn btn-primary wide big" data-act="share-report">ابعت التقرير لولي الأمر</button>' +
+      '<p class="tiny muted center">التقرير بيتكوّن من نشاط الطالب على الجهاز نفسه — مفيش بيانات بتطلع لأي حد غير اللي تبعتهوله بنفسك.</p>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.actions['share-report'] = function () {
+    const w = S.weekStats(7);
+    const text = DR.reportText(w);
+    if (navigator.share) {
+      navigator.share({ title: 'تقرير الأسبوع', text: text }).catch(function () {});
+      return;
+    }
+    const done = function () { DR.toast('اتنسخ — الصقه في واتساب أو أي رسالة'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { DR.ask({ title: 'التقرير', text: text, ok: 'تمام' }); });
+    } else {
+      DR.ask({ title: 'التقرير', text: text, ok: 'تمام' });
+    }
+  };
+
   function reviewLessonName(e) {
     const l = C.lessonsById[e.lessonId];
     return (l && l.title) || (e.snap && e.snap.lessonTitle) || 'درس';
