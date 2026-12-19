@@ -383,27 +383,7 @@
     });
 
     lesson.exams = (json.exams || []).map(function (e, ei) {
-      const total = e.total_score || 100;
-      const passScore = (typeof e.pass_score === 'number') ? e.pass_score
-        : Math.ceil(total * ((e.pass_percentage || 60) / 100));
-      return {
-        id: lesson.id + '#' + (e.id || ('exam-' + (ei + 1))),
-        level: e.level || e.order || (ei + 1),
-        title: e.title || ('امتحان المستوى ' + (ei + 1)),
-        levelLabel: e.level_label || '',
-        totalScore: total,
-        passScore: passScore,
-        passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : Math.round(passScore / total * 100),
-        minutes: e.duration_minutes || 0,
-        items: (e.questions || []).map(function (it, ii) {
-          return {
-            qid: it.question_id,
-            score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
-            order: ii,
-            q: normQuestion(it.question || {}, lesson.id, lesson.title, lesson.subjectId, it.question_id)
-          };
-        })
-      };
+      return normExam(e, lesson, ei, 0, false);
     });
 
     lesson.questions.forEach(function (q) { questionsById[q.id] = q; });
@@ -418,6 +398,107 @@
     lesson.loaded = true;
     lesson.loading = false;
     lesson.error = '';
+  }
+
+  /* ---------------- ملف أسئلة إضافي للدرس ----------------
+     content/<...>/term1/<lesson-id>-extra.json — نفس شكل ملف الدرس (questions + exams)
+     من غير شرح. لو الملف مش موجود، مفيش أي تغيير في السلوك.
+  */
+  function extraPath(lesson) {
+    return String(lesson.file || '').replace(/\.json$/, '') + '-extra.json';
+  }
+
+  function normExam(e, lesson, ei, levelOffset, extra) {
+    const total = e.total_score || 100;
+    const passScore = (typeof e.pass_score === 'number') ? e.pass_score
+      : Math.ceil(total * ((e.pass_percentage || 60) / 100));
+    return {
+      id: lesson.id + '#' + (extra ? 'extra-' : '') + (e.id || ('exam-' + (ei + 1))),
+      level: levelOffset + (e.level || e.order || (ei + 1)),
+      title: e.title || (extra ? ('امتحان تدريب إضافي ' + (ei + 1)) : ('امتحان المستوى ' + (ei + 1))),
+      levelLabel: e.level_label || '',
+      totalScore: total,
+      passScore: passScore,
+      passPercent: (typeof e.pass_percentage === 'number') ? e.pass_percentage : Math.round(passScore / total * 100),
+      minutes: e.duration_minutes || 0,
+      extra: !!extra,
+      items: (e.questions || []).map(function (it, ii) {
+        return {
+          qid: it.question_id,
+          score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
+          order: ii,
+          q: normQuestion(it.question || {}, lesson.id, lesson.title, lesson.subjectId, it.question_id)
+        };
+      })
+    };
+  }
+
+  function fillExtra(lesson, json) {
+    const questionsById = C.questionsById;
+    const qs = (json.questions || []).map(function (q) {
+      const nq = normQuestion(q, lesson.id, lesson.title, lesson.subjectId, q.id);
+      nq.extra = true;
+      return nq;
+    });
+    const baseLevels = lesson.exams.reduce(function (m, e) { return Math.max(m, e.level || 0); }, 0);
+    const exs = (json.exams || []).map(function (e, ei) {
+      return normExam(e, lesson, ei, baseLevels, true);
+    });
+
+    lesson.questions = lesson.questions.concat(qs);
+    lesson.exams = lesson.exams.concat(exs);
+    if (Array.isArray(lesson.levels)) {
+      exs.forEach(function (ex) {
+        lesson.levels.push({
+          level: ex.level,
+          label: 'تدريب إضافي',
+          passScore: ex.passScore,
+          totalScore: ex.totalScore,
+          passPercent: ex.passPercent,
+          minutes: ex.minutes,
+          count: ex.items.length,
+          extra: true
+        });
+      });
+    }
+    qs.forEach(function (q) { questionsById[q.id] = q; });
+    exs.forEach(function (ex) {
+      ex.items.forEach(function (it) { if (it.q && it.q.id) questionsById[it.q.id] = it.q; });
+    });
+
+    lesson.extraCount = qs.length;
+    lesson.extraExamCount = exs.length;
+    lesson.extraPages = json.source_pages || json.sourcePages || null;
+    lesson.hasExtra = (qs.length + exs.length) > 0;
+    lesson.questionCount = lesson.questions.length;
+    lesson.examCount = lesson.exams.length;
+
+    const imgs = [];
+    qs.forEach(function (q) { if (q.image && imgs.indexOf(q.image) === -1) imgs.push(q.image); });
+    imgs.forEach(function (src) { const im = new Image(); im.decoding = 'async'; im.src = src; });
+  }
+
+  const pendingExtra = {};
+  // بنجرّب ملف الإضافي مرة واحدة لكل درس؛ لو مش موجود بنكمّل عادي
+  function loadExtra(lesson) {
+    if (lesson.extraChecked) return Promise.resolve(lesson);
+    lesson.extraChecked = true;
+    const path = extraPath(lesson);
+    if (pendingExtra[path]) return pendingExtra[path];
+
+    pendingExtra[path] = fetch('content/' + path, { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        fillExtra(lesson, json);
+        return lesson;
+      })
+      .catch(function () { return lesson; })   // مفيش ملف إضافي أو النت قطع — عادي
+      .finally(function () { delete pendingExtra[path]; });
+
+    return pendingExtra[path];
   }
 
   C.loadLesson = function (lessonId) {
@@ -438,11 +519,14 @@
       .then(function (json) {
         try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
         fillLesson(lesson, json);
-        return lesson;
+        return loadExtra(lesson).then(function () { return lesson; });
       })
       .catch(function (err) {
         const cached = cachedJson(key);
-        if (cached && isLessonJson(cached)) { fillLesson(lesson, cached); return lesson; }
+        if (cached && isLessonJson(cached)) {
+          fillLesson(lesson, cached);
+          return loadExtra(lesson).then(function () { return lesson; });
+        }
         lesson.loading = false;
         lesson.error = 'مش قادر أنزّل الدرس — اتأكد من النت';
         throw err;

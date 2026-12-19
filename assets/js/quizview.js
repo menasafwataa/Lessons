@@ -80,6 +80,7 @@
       '<div class="pad">' +
       '<div class="card qcard">' +
       (q.diffLabel ? '<span class="qdiff">' + esc(q.diffLabel) + '</span>' : '') +
+      (q.extra ? '<span class="qdiff qextra">تدريب إضافي</span>' : '') +
       (q.image
         ? '<button class="qimg-btn" data-act="zoom-img" data-src="' + esc(q.image) + '" aria-label="كبّر الصورة">' +
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +

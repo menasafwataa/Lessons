@@ -483,7 +483,7 @@
       /* ٢) الأسئلة */
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">✏️</span><b>الأسئلة</b>' +
-      '<span class="bh-tag">' + qCount + ' سؤال</span></div>' +
+      '<span class="bh-tag">' + qCount + ' سؤال' + (l.hasExtra && l.extraCount ? ' · منها ' + l.extraCount + ' تدريب إضافي' : '') + '</span></div>' +
       '<p class="block-p">بنك أسئلة الدرس كله — بتجاوب وتشوف التصحيح، وليه الإجابة دي صح، وليه اختيارك غلط.</p>' +
       '<div class="mini-stats"><span><b>' + (rec.answered || 0) + '</b> إجابة</span>' +
       '<span><b>' + (rec.correct || 0) + '</b> صح</span>' +

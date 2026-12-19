@@ -18,6 +18,10 @@ const idx = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 
 const cache = new Map();
 
+function extraFileOf(file) {
+  return String(file).replace(/\.json$/, '-extra.json');
+}
+
 function lessonCounts(file) {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) return null;
@@ -67,6 +71,21 @@ function termStats(file) {
       }
       stats.questions += q || 0;
       stats.exams += e || 0;
+
+      // ملف أسئلة إضافي جنب ملف الدرس؟ نضيف عدده كمان
+      const extraPath = path.join(ROOT, extraFileOf(l.file));
+      if (fs.existsSync(extraPath)) {
+        try {
+          const ex = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
+          const xq = Array.isArray(ex.questions) ? ex.questions.length : 0;
+          const xe = Array.isArray(ex.exams) ? ex.exams.length : 0;
+          stats.questions += xq;
+          stats.exams += xe;
+          stats.extraLessons = (stats.extraLessons || 0) + 1;
+        } catch (e2) {
+          warn.push(`ملف إضافي مش مقروء: ${extraFileOf(l.file)}`);
+        }
+      }
     }
   }
   return { stats, warn };
