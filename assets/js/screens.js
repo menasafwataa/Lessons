@@ -167,7 +167,7 @@
       html += '<button class="card term-row" data-act="pick-term-grade" data-term="' + t.id + '">' +
         '<span class="tr-ico">' + DR.icon('book') + '</span>' +
         '<span class="tr-t"><b>' + esc(t.name) + '</b>' +
-        '<span>' + t.subjectsReady + ' مواد · ' + t.lessons + ' درس · ' + t.questions + ' سؤال</span></span>' +
+        '<span>' + DR.plural(t.subjectsReady, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' + DR.plural(t.lessons, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(t.questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + '</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></button>';
     });
 
@@ -291,7 +291,7 @@
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
         '<span>' + (function () {
           const t = termOf(sub), stt = (t && t.stats) || {};
-          return (stt.units || 0) + ' وحدات · ' + (stt.ready || 0) + ' درس جاهز · ' + (stt.questions || 0) + ' سؤال';
+          return DR.plural(stt.units || 0, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(stt.ready || 0, 'درس جاهز واحد', 'درسان جاهزان', 'دروس جاهزة', 'درس جاهز') + ' · ' + DR.plural(stt.questions || 0, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال');
         })() + '</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span>' +
         '</span>' +
@@ -338,7 +338,7 @@
       '<span class="sh-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub, 30) + '</span>' +
       '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
       '<span>' + (sub.ready
-        ? statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس · ' + statsOf(sub).questions + ' سؤال'
+        ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
         : 'المنهج بيتجهّز') + '</span></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
       '</section>';
@@ -370,7 +370,7 @@
         const lessonsN = term.units.reduce(function (n, u) { return n + u.lessons.length; }, 0);
         html += '<section class="term-block">' +
           '<div class="term-title"><b>' + esc(term.name) + '</b>' +
-          (term.ready ? '<span>' + term.units.length + ' وحدات · ' + lessonsN + ' درس</span>'
+          (term.ready ? '<span>' + DR.plural(term.units.length, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(lessonsN, 'درس واحد', 'درسان', 'دروس', 'درس') + '</span>'
                       : '<span>المنهج بيتجهّز</span>') + '</div>';
         if (!term.ready) { html += '</section>'; return; }
         if (term.file && !term.loaded) {

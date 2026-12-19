@@ -288,6 +288,16 @@
   DR.gradeIcon = function (size) { return svgIcon('school', size); };
 
   /* ---------------- التنقل ---------------- */
+
+  // جمع عربي صح: ١ / ٢ / ٣-١٠ / ١١+
+  DR.plural = function (n, one, two, few, many) {
+    n = Number(n) || 0;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + ' ' + few;
+    return n + ' ' + many;
+  };
+
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '');
     const parts = raw.split('/').filter(Boolean);
