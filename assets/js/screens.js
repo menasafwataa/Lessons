@@ -428,7 +428,7 @@
       // امتحانات سابقة: بتظهر بس لو المادة عندها ملف، ومقسومة على نوع الورقة
       const past = (term && term.pastExams) || [];
       if (past.length) {
-        const order = ['official_administered', 'official_model_paper', 'published_monthly_model', 'training'];
+        const order = ['official_administered', 'ministry_assessment', 'official_model_paper', 'published_monthly_model', 'training'];
         const groups = {};
         past.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
         html += '<section class="unit past-exams">' +
