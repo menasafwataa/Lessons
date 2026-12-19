@@ -284,7 +284,8 @@
     Q.answers.push({ id: item.q.id, chosen: idx, ok: ok, points: ok ? item.score : 0 });
     if (ok) Q.score += item.score;
 
-    S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
+    // السؤال اللي مفتاح إجابته ناقص (سؤال مفتوح) مش بيتحسب صح ولا غلط، ومش بيدخل المراجعة
+    if (!item.q.answerMissing) S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
     DR.render();
   };
 

@@ -21,6 +21,7 @@
     lastLesson: '',
     lastMeta: null,     // {id,title,subjectName,subjectColor,subjectIcon,examCount} عشان الرئيسية تفتح من غير تحميل المحتوى
     activity: [],
+    daily: {},         // ملخص يومي: 'YYYY-M-D' -> {answers, correct, exams, passed, mastered}
     mastered: 0        // عدد الأسئلة اللي اتقنتها (خرجت من المراجعة)
   });
 
@@ -52,7 +53,15 @@
   function pushActivity(ev) {
     ev.ts = ev.ts || Date.now();
     state.activity.push(ev);
-    if (state.activity.length > 300) state.activity = state.activity.slice(-300);
+    if (state.activity.length > 3000) state.activity = state.activity.slice(-3000);
+    // ملخص يومي للأرقام الأساسية — مش بيتقص زي سجل النشاط
+    if (!state.daily) state.daily = {};
+    const d = new Date(ev.ts);
+    const dayKey = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    const day = state.daily[dayKey] || (state.daily[dayKey] = { answers: 0, correct: 0, exams: 0, passed: 0, mastered: 0 });
+    if (ev.kind === 'answer') { day.answers += 1; if (ev.ok) day.correct += 1; }
+    else if (ev.kind === 'exam') { day.exams += 1; if (ev.passed) day.passed += 1; }
+    else if (ev.kind === 'mastered') { day.mastered += 1; }
   }
 
   const Store = {
@@ -293,6 +302,20 @@
       days = days || 7;
       const since = Date.now() - days * DAY;
       const acts = (state.activity || []).filter(function (e) { return e.ts >= since; });
+      // الأرقام الأساسية من الملخص اليومي — مفيش قص ولا ازدواج
+      const dsum = { answers: 0, correct: 0, exams: 0, passed: 0, mastered: 0 };
+      Object.keys(state.daily || {}).forEach(function (k) {
+        const parts = k.split('-').map(Number);
+        const t = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0).getTime();
+        if (t >= since - DAY) {
+          const d = state.daily[k];
+          dsum.answers += d.answers || 0;
+          dsum.correct += d.correct || 0;
+          dsum.exams += d.exams || 0;
+          dsum.passed += d.passed || 0;
+          dsum.mastered += d.mastered || 0;
+        }
+      });
       const answers = acts.filter(function (e) { return e.kind === 'answer'; });
       const exams = acts.filter(function (e) { return e.kind === 'exam'; });
       const correct = answers.filter(function (e) { return e.ok; }).length;
@@ -338,15 +361,18 @@
         return Object.assign({ id: id }, subjects[id]);
       }).sort(function (a, b) { return b.answers - a.answers; });
 
+      const useDaily = (dsum.answers + dsum.exams + dsum.mastered) > 0;
+      const A = useDaily ? dsum.answers : answers.length;
+      const Cc = useDaily ? dsum.correct : correct;
       return {
         days: days,
         since: since,
-        answers: answers.length,
-        correct: correct,
-        accuracy: answers.length ? Math.round(correct / answers.length * 100) : 0,
-        exams: exams.length,
-        passed: exams.filter(function (e) { return e.passed; }).length,
-        mastered: mastered,
+        answers: A,
+        correct: Cc,
+        accuracy: A ? Math.round(Cc / A * 100) : 0,
+        exams: useDaily ? dsum.exams : exams.length,
+        passed: useDaily ? dsum.passed : exams.filter(function (e) { return e.passed; }).length,
+        mastered: useDaily ? dsum.mastered : mastered,
         activeDays: Object.keys(daysOn).length,
         lessons: lessonsArr,
         subjects: subjectsArr,

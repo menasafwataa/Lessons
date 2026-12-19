@@ -210,7 +210,7 @@
     if ((st.activity || []).length) {
       html += '<a class="card review-card" href="#/report">' +
         '<span class="rc-ico">📊</span>' +
-        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ابعت لولي أمرك ملخص الأسبوع في رسالة واحدة</span></span>' +
+        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب في رسالة واحدة — ابعته لولي الأمر أو المدرس</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
@@ -813,7 +813,7 @@
 
     if (!w.answers && !w.exams) {
       html += '<div class="card empty big"><span class="e-ico">📊</span><b>لسه مفيش نشاط الأسبوع ده</b>' +
-        '<span>أول ما تحل أسئلة أو امتحانات، التقرير هيتكوّن لوحده — وتقدر تبعته لولي أمرك في أي وقت.</span>' +
+        '<span>أول ما تحل أسئلة أو امتحانات، التقرير هيتكوّن لوحده — وتقدر تبعته لأي حد في أي وقت.</span>' +
         '<a class="btn btn-primary" href="#/home">روح للمواد</a></div></div></div>';
       return html;
     }
@@ -858,7 +858,12 @@
       html += '<a class="btn btn-ghost wide" href="#/review">راجع الأسئلة دي (' + w.reviewAll + ')</a>';
     }
 
-    html += '<button class="btn btn-primary wide big" data-act="share-report">ابعت التقرير لولي الأمر</button>' +
+    if (!st.name) {
+      html += '<a class="card review-card" href="#/settings"><span class="rc-ico">✏️</span>' +
+        '<span class="gc-t"><b>اكتب اسم الطالب</b><span>عشان اسمه يبان في التقرير اللي هتبعته</span></span>' +
+        '<span class="gc-go">' + DR.icon('back') + '</span></a>';
+    }
+    html += '<button class="btn btn-primary wide big" data-act="share-report">ابعت التقرير</button>' +
       '<p class="tiny muted center">التقرير بيتكوّن من نشاط الطالب على الجهاز نفسه — مفيش بيانات بتطلع لأي حد غير اللي تبعتهوله بنفسك.</p>' +
       '</div></div>';
     return html;
