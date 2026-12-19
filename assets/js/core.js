@@ -239,6 +239,54 @@
     return { index: best.index, heading: best.heading, page: best.page };
   };
 
+  /* ---------------- أيقونات SVG محلية (بدل الإيموجي) ----------------
+     الإيموجي مش مضمون على كل جهاز/خط، فبنرسم الأيقونات هنا جوّه الملفات.
+     كلها stroke بـ currentColor عشان تاخد لون المادة.
+  */
+  const SUBJECT_ICONS = {
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M8 7h7M8 10.5h5"/>',
+    calc: '<rect x="4.5" y="3" width="15" height="18" rx="2.5"/><rect x="7.5" y="6" width="9" height="3.4" rx="1"/><path d="M8.2 13.2h.01M12 13.2h.01M15.8 13.2h.01M8.2 17h.01M12 17h.01M15.8 17h.01"/>',
+    flask: '<path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17A3 3 0 0 0 8.2 21h7.6a3 3 0 0 0 2.6-4.5L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/>',
+    map: '<path d="M9 4.5 4 6.5v13l5-2 6 2 5-2v-13l-5 2-6-2Z"/><path d="M9 4.5v13M15 6.5v13"/>',
+    lang: '<path d="M4 6.5h9M8.5 4.5v2c0 4-2 7-4.5 9"/><path d="M6 11c1.5 2.5 3.5 4 6 5"/><path d="M12.5 20l3.8-9 3.7 9M14 17h4.6"/>',
+    faith: '<path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 20l-1.8-7.4L4.5 10.8 10.2 9 12 3.5Z"/>',
+    tech: '<rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M2.5 19.5h19"/><path d="M9.5 9.5 11 12l-1.5 2.5M14.5 9.5 13 12l1.5 2.5"/>',
+    school: '<path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="M6 10v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3V10"/><path d="M21 8v6"/>'
+  };
+
+  function svgIcon(key, size) {
+    const body = SUBJECT_ICONS[key] || SUBJECT_ICONS.book;
+    const s = size || 24;
+    return '<svg class="ic" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ' +
+      'aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+
+  const SLUG_ICON = {
+    ar: 'book', arabic: 'book', 'language-ar': 'book',
+    math: 'calc', 'math-en': 'calc', pure: 'calc', applied: 'calc',
+    sci: 'flask', 'science-en': 'flask', science: 'flask',
+    social: 'map', 'social-studies': 'map', geog: 'map', hist: 'map',
+    en: 'lang', english: 'lang', 'math-en-lang': 'lang', lang1: 'lang',
+    rel: 'faith', 'islamic-religion': 'faith', islamic: 'faith',
+    ict: 'tech', computer: 'tech'
+  };
+
+  function slugOf(subject) {
+    if (!subject) return '';
+    if (subject.slug) return String(subject.slug);
+    const id = String(subject.id || '');
+    return id.split('/').filter(Boolean).pop() || '';
+  }
+
+  // أيقونة مادة: SVG محلي، ومعاه fallback للون المادة
+  DR.subjectIcon = function (subject, size) {
+    const slug = slugOf(subject);
+    return svgIcon(SLUG_ICON[slug] || 'book', size);
+  };
+
+  DR.gradeIcon = function (size) { return svgIcon('school', size); };
+
   /* ---------------- التنقل ---------------- */
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '');

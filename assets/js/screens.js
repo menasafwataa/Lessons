@@ -170,9 +170,9 @@
 
     let html = '<div class="screen">' +
       '<header class="home-top">' +
-      '<div class="ht-r"><span class="hi">' + DR.hello() + (st.name ? '، ' + esc(st.name) : '') + ' 👋</span>' +
-      '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + grade.icon + ' ' + esc(grade.name) + ' <i>تغيير</i></button></div>' +
-      '<div class="avatar">' + grade.icon + '</div>' +
+      '<div class="ht-r"><span class="hi">' + DR.hello() + (st.name ? '، ' + esc(st.name) : '') + '</span>' +
+      '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + DR.gradeIcon(16) + ' ' + esc(grade.name) + ' <i>تغيير</i></button></div>' +
+      '<div class="avatar">' + DR.gradeIcon(20) + '</div>' +
       '</header>' +
       ((st.role && st.role !== 'student')
         ? '<div class="pad role-bar"><button class="role-chip" data-act="open-roles">وضع ' + roleName(st.role) + ' · تغيير</button></div>'
@@ -202,7 +202,7 @@
     if (!isWatcher && last && last.ready && !S.isComplete(last.id, lastLvTotal)) {
       const lv = S.currentLevel(last.id, lastLvTotal);
       html += '<a class="card go-card" href="#/lesson/' + last.id + '">' +
-        '<span class="gc-ico" style="--c:' + last.subjectColor + '">' + last.subjectIcon + '</span>' +
+        '<span class="gc-ico" style="--c:' + last.subjectColor + '">' + DR.subjectIcon(last) + '</span>' +
         '<span class="gc-t"><small>كمّل من حيث وقفت</small><b>' + esc(last.title) + '</b>' +
         '<span>' + esc(last.subjectName) + ' · المستوى ' + lv + ' من ' + lastLvTotal + '</span></span>' +
         '<span class="gc-go">' + DR.icon('play') + '</span></a>';
@@ -230,7 +230,7 @@
     readySubs.forEach(function (sub) {
       const p = S.subjectPct(sub);
       html += '<a class="card subj" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
-        '<span class="s-ico">' + sub.icon + '</span>' +
+        '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
         '<span>' + statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز · ' + statsOf(sub).questions + ' سؤال</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span>' +
@@ -245,7 +245,7 @@
       if (soonOpen) {
         soonSubs.forEach(function (sub) {
           html += '<a class="subj soon-row" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
-            '<span class="s-ico">' + sub.icon + '</span>' +
+            '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
             '<span class="s-body"><b>' + esc(sub.name) + '</b></span>' +
             '<span class="soon-chip">قريبًا</span></a>';
         });
@@ -274,7 +274,7 @@
       DR.topbar({ title: sub.name, sub: grade.name }) +
       '<div class="pad">' +
       '<section class="subj-hero" style="--c:' + sub.color + '">' +
-      '<span class="sh-ico">' + sub.icon + '</span>' +
+      '<span class="sh-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub, 30) + '</span>' +
       '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
       '<span>' + (sub.ready
         ? statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس · ' + statsOf(sub).questions + ' سؤال'
@@ -440,7 +440,7 @@
       DR.topbar({ title: l.title, sub: l.subjectName + ' · ' + l.unitName }) +
       '<div class="pad">' +
       '<section class="lesson-hero" style="--c:' + l.subjectColor + '">' +
-      '<span class="lh-pill">' + l.subjectIcon + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
+      '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
       '<h1>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + ' في الكتاب</span>' : '') +
@@ -591,7 +591,7 @@
       DR.topbar({ title: l.title, sub: subLine }) +
       '<div class="pad ex-pad">' +
       '<header class="ex-hero" style="--c:' + l.subjectColor + '">' +
-      '<span class="lh-pill">' + l.subjectIcon + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
+      '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
       '<h1>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + (lastPage > l.page ? ' إلى ' + lastPage : '') + ' في الكتاب</span>' : '') +
@@ -748,7 +748,7 @@
       const p = S.subjectPct(sub);
       const passed = S.passedIn(sub.id + '/');
       html += '<div class="card subj flat" style="--c:' + sub.color + '">' +
-        '<span class="s-ico">' + sub.icon + '</span>' +
+        '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
         '<span>' + passed + ' من ' + statsOf(sub).exams + ' مستوى</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span></span>' +
@@ -884,7 +884,7 @@
       html += '<h2 class="sec-h">المواد</h2><div class="card list">';
       w.subjects.forEach(function (sub) {
         const acc = sub.answers ? Math.round(sub.correct / sub.answers * 100) : 0;
-        html += '<div class="list-row"><span>' + (sub.icon || '📘') + ' ' + esc(sub.name || sub.id) + '</span>' +
+        html += '<div class="list-row"><span style="display:flex;align-items:center;gap:6px">' + DR.subjectIcon(sub, 18) + ' ' + esc(sub.name || sub.id) + '</span>' +
           '<b class="rv-when">' + sub.answers + ' سؤال · ' + acc + '%</b></div>';
       });
       html += '</div>';
