@@ -1,5 +1,5 @@
 /* برنامج الدروس — ملف الأوفلاين: بيحفظ البرنامج على الجهاز أول مرة، وبيشغّله بعدها من غير نت */
-const CACHE = 'drosi-past-note-98';
+const CACHE = 'drosi-past-note-99';
 const FILES = [
   './',
   'index.html',
