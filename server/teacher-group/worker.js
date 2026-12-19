@@ -45,7 +45,7 @@ const num = (v, max = 1000000) => {
 
 export default {
   async fetch(req, env) {
-    if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
 
     const url = new URL(req.url);
     const parts = url.pathname.split('/').filter(Boolean);

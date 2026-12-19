@@ -37,6 +37,10 @@
       '<div class="row-between"><span>مين اللي بيستخدم البرنامج</span><b>' + ({student:'طالب', teacher:'مدرس', parent:'ولي أمر'}[st.role || 'student'] || 'طالب') + '</b></div>' +
       '<p class="tiny muted">الطالب بيحل، والمدرس وولي الأمر بيشوفوا التقرير والتقدم — كله على الجهاز، مفيش حسابات.</p></a>' +
 
+      (DR.GROUP_API ? '<a class="card block" href="#/group"><div class="block-h"><span class="bh-ico">👥</span><b>جروب المدرس</b></div>' +
+      '<div class="row-between"><span>كود الجروب من مدرسك</span><b>' + (st.group && st.group.code ? st.group.code : 'لسه') + '</b></div>' +
+      '<p class="tiny muted">أرقام تقدّمك بس — من غير إيميل ولا تليفون.</p></a>' : '') +
+
       '<a class="card block" href="#/report"><div class="block-h"><span class="bh-ico">📊</span><b>تقرير الأسبوع</b></div>' +
       '<p class="tiny muted">ملخص أسبوع الطالب في رسالة واحدة — ابعته لولي الأمر أو المدرس.</p></a>' +
 

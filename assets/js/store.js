@@ -25,7 +25,8 @@
     lastMeta: null,     // {id,title,subjectName,subjectColor,subjectIcon,examCount} عشان الرئيسية تفتح من غير تحميل المحتوى
     activity: [],
     daily: {},         // ملخص يومي: 'YYYY-M-D' -> {answers, correct, exams, passed, mastered}
-    mastered: 0        // عدد الأسئلة اللي اتقنتها (خرجت من المراجعة)
+    mastered: 0,       // عدد الأسئلة اللي اتقنتها (خرجت من المراجعة)
+    group: { code: '', writeKey: '', alias: '', queue: [] }  // جروب المدرس: كود + مفتاح + طابور بيتبعت لما النت يرجع
   });
 
   let state = blank();
@@ -75,6 +76,11 @@
     setGrade(gradeId) { state.gradeId = gradeId; state.termId = ''; save(); },
     setTerm(termId) { state.termId = termId || ''; save(); },
     setName(name) { state.name = String(name || '').slice(0, 40); save(); },
+    setGroup(patch) {
+      state.group = Object.assign({ code: '', writeKey: '', alias: '', queue: [] }, state.group || {}, patch || {});
+      save();
+    },
+    saveGroup() { save(); },
 
     // رقم واتساب ولي الأمر: بنخزنه أرقام بس، وبنحوّل المصري (01…) لـ(201…)
     setParentPhone(v) {
