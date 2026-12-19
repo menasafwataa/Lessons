@@ -109,7 +109,11 @@ function emptyStats() { return { units: 0, lessons: 0, ready: 0, questions: 0, e
 function sumStats(list) { const out = emptyStats(); for (const s of list) for (const k of Object.keys(out)) out[k] += (s && s[k]) || 0; return out; }
 
 const raw = readJSON(path.resolve(TERM_IN));
-if (!Array.isArray(raw.units)) { console.log('ملف الترم مش فيه units'); process.exit(1); }
+// شكلين مقبولين: {units:[...]} من وكلاء المحتوى، أو {term:{units:[...]}} بشكل البرنامج
+const APP_SHAPE = !!(raw.term && Array.isArray(raw.term.units));
+const RAW_UNITS = APP_SHAPE ? raw.term.units : raw.units;
+if (!Array.isArray(RAW_UNITS)) { console.log('ملف الترم مش فيه units ولا term.units'); process.exit(1); }
+const RAW_TERM = APP_SHAPE ? raw.term : raw;
 
 const lessonFiles = new Map();
 if (LESSONS_DIR && fs.existsSync(LESSONS_DIR)) {
@@ -118,7 +122,11 @@ if (LESSONS_DIR && fs.existsSync(LESSONS_DIR)) {
       const p = path.join(d, f);
       if (fs.statSync(p).isDirectory()) walk(p);
       else if (f.endsWith('.json')) {
-        try { const j = readJSON(p); if (j && j.id && Array.isArray(j.questions)) lessonFiles.set(j.id, j); } catch (e) {}
+        try {
+          const j = readJSON(p);
+          const lid = j && (j.lesson || j.id);
+          if (lid && Array.isArray(j.questions)) lessonFiles.set(lid, j);
+        } catch (e) {}
       }
     }
   };
@@ -131,24 +139,24 @@ const termPath = path.join(ROOT, 'content', termRel);
 const lessonDirRel = COUNTRY + '/' + gradeId + '/' + SLUG + '/term1';
 
 // البرنامج بيعرف ترمين بس: term-1 و term-2
-const TERM_ID = (raw.id === 'term-2' || /الثاني/.test(raw.name || '')) ? 'term-2' : 'term-1';
+const TERM_ID = (RAW_TERM.id === 'term-2' || /الثاني/.test(RAW_TERM.name || '')) ? 'term-2' : 'term-1';
 const termOut = {
   format_version: '4.0',
   country: COUNTRY,
   grade: GRADE,
-  subject: { id: SLUG, name: SUBJECT },
-  term: { id: TERM_ID, name: raw.name || 'الفصل الدراسي الأول', book_title: raw.book_title || '', units: [] }
+  subject: { id: (APP_SHAPE && raw.subject && raw.subject.id) || SLUG, name: (APP_SHAPE && raw.subject && raw.subject.name) || SUBJECT },
+  term: { id: TERM_ID, name: RAW_TERM.name || 'الفصل الدراسي الأول', book_title: RAW_TERM.book_title || '', units: [] }
 };
 
 const rows = [];
 let ready = 0, lessons = 0, questions = 0, exams = 0;
 
-for (const u of raw.units) {
+for (const u of RAW_UNITS) {
   const unit = { id: u.id, order: u.order, title: u.title, lessons: [] };
   for (const l of u.lessons || []) {
     lessons++;
     const isReady = !!l.content_ready;
-    const src = lessonFiles.get(l.id) || (isReady ? l : null);
+    const src = lessonFiles.get(l.id) || (isReady && !APP_SHAPE ? l : null);
     const entry = {
       id: l.id,
       order: l.order,
@@ -167,7 +175,7 @@ for (const u of raw.units) {
 
     if (isReady && src) {
       const res = checkLesson(src, l.id);
-      const lessonRel = lessonDirRel + '/' + l.id + '.json';
+      const lessonRel = l.file || (lessonDirRel + '/' + l.id + '.json');
       entry.file = lessonRel;
       entry.question_count = (src.questions || []).length;
       entry.exam_count = (src.exams || []).length;
@@ -195,13 +203,13 @@ for (const u of raw.units) {
 
 if (!CHECK) {
   writeJSON(termPath, termOut);
-  if (Array.isArray(raw.past_exams) && raw.past_exams.length) {
+  if (Array.isArray(RAW_TERM.past_exams) && RAW_TERM.past_exams.length) {
     writeJSON(path.join(ROOT, 'content', lessonDirRel, 'past-exams.json'), {
       format_version: '4.0',
       term: termOut.term.id,
       subject: SUBJECT,
       note: 'امتحانات سابقة — مش بتتحمّل في البرنامج (مفيش شاشة ليها لسه)',
-      exams: raw.past_exams
+      exams: RAW_TERM.past_exams
     });
   }
 
@@ -231,7 +239,7 @@ if (!CHECK) {
 console.log((CHECK ? 'فحص' : 'استيراد') + ': ' + SUBJECT + ' — ' + termOut.term.name);
 console.log('ملف الترم: ' + termRel);
 console.log('دروس: ' + lessons + ' (جاهز ' + ready + ') · أسئلة ' + questions + ' · امتحانات ' + exams);
-if (Array.isArray(raw.past_exams) && raw.past_exams.length) console.log('امتحانات سابقة: ' + raw.past_exams.length + ' (اتحفظوا في ' + lessonDirRel + '/past-exams.json)');
+if (Array.isArray(RAW_TERM.past_exams) && RAW_TERM.past_exams.length) console.log('امتحانات سابقة: ' + RAW_TERM.past_exams.length + ' (اتحفظوا في ' + lessonDirRel + '/past-exams.json)');
 console.log('\nالدروس الجاهزة:');
 for (const r of rows) {
   console.log('- ' + r.id + ': ' + r.sections + ' قسم' + (r.words ? ' / ' + r.words + ' كلمة' : '') + ' · ' + r.q + ' سؤال · ' + r.ex + ' امتحان' + (r.warn.length ? '' : ' ✓'));

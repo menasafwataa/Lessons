@@ -119,6 +119,18 @@
   // المؤقّت في الامتحانات
   DR.after.quiz = function () {
     stopTimer();
+    // صورة السؤال لو مش موجودة على الجهاز: نشيلها بدل ما تبان مكسورة
+    const qimg = document.querySelector('.qimg');
+    if (qimg) {
+      const dropImg = function () {
+        const btn = qimg.closest('.qimg-btn');
+        if (btn) btn.remove(); else qimg.remove();
+        const hint = document.querySelector('.qimg-hint');
+        if (hint) hint.remove();
+      };
+      if (qimg.complete && qimg.naturalWidth === 0) dropImg();
+      else qimg.addEventListener('error', dropImg, { once: true });
+    }
     if (!Q || !Q.endsAt) return;
     const el = document.getElementById('qTimer');
     if (!el) return;
