@@ -103,8 +103,12 @@
       const chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
       html += q.answerMissing
         ? '<div class="feedback">' +
-          '<div class="fb-h">إجابة السؤال مش مسجلة</div>' +
-          '<div class="fb-w">مفتاح الإجابة الناقص مش بيتخمّن — السؤال ده مش محسوب في درجتك.</div>' +
+          '<div class="fb-h">' + (q.modelAnswer ? 'إجابة نموذجية' : 'إجابة السؤال مش مسجلة') + '</div>' +
+          (q.modelAnswer
+            ? '<div class="fb-a">إجابتك: <b>' + esc(q.options[Q.chosen] || '—') + '</b></div>' +
+              '<div class="fb-a">الإجابة النموذجية: <b>' + esc(q.modelAnswer) + '</b></div>' +
+              '<div class="fb-w">السؤال المفتوح بيتقارن بالإجابة النموذجية، ومش بيتصحح آليًا ومش محسوب في الدرجة.</div>'
+            : '<div class="fb-w">مفتاح الإجابة الناقص مش بيتخمّن — السؤال ده مش محسوب في درجتك.</div>') +
           (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
           '</div>' +
           '<button class="btn btn-primary wide big" data-act="next-q">' +

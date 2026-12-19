@@ -329,6 +329,8 @@
       answer: answer,
       answerMissing: !hasKey,
       answerText: hasKey ? (q.answer || options[answer] || '') : '',
+      // إجابة نموذجية للأسئلة المفتوحة (إعراب/استخراج/تعبير): بتتعرض للمقارنة، ومش بتتصحح آليًا
+      modelAnswer: hasKey ? '' : String(q.correct_answer || q.answer || ''),
       image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
