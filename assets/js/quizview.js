@@ -17,6 +17,7 @@
   function modeLabel() {
     if (!Q) return '';
     if (Q.mode === 'exam') return Q.exam ? Q.exam.title : ('المستوى ' + Q.level);
+    if (Q.mode === 'pastexam') return 'امتحان سابق';
     if (Q.mode === 'review') {
       const it = Q.items[Q.i];
       const rec = it && S.state.review[it.q.id];
@@ -34,6 +35,9 @@
       level: opts.level || 0,
       exam: opts.exam || null,
       items: opts.items,
+      essays: opts.essays || [],
+      pastArg: opts.pastArg || '',
+      backTo: opts.backTo || '',
       i: 0,
       chosen: null,
       answers: [],
@@ -74,7 +78,7 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : modeLabel()) + '</b>' +
+      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + Q.items.length + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + remaining() + '</span>'
@@ -134,7 +138,7 @@
           : '') +
         (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
         '</div>' +
-        (!ok
+        (!ok && Q.mode !== 'pastexam'
           ? (function () {
               // لو السؤال مالوش صفحة محفوظة، بندوّر على القسم المطابق في الشرح (طبقة العرض بس)
               const target = q.lessonId || Q.lessonId;
@@ -198,6 +202,43 @@
   };
 
   DR.actions['start-bank'] = function (el) { DR.startBank(el.getAttribute('data-id')); };
+
+  /* ---------------- امتحان سابق (ورقة وزارة/نموذج) ----------------
+     الورقة بتفتح على محرك الأسئلة نفسه: اختيار من متعدد + صح/غلط بيتصححوا،
+     والأسئلة المقالية بتتعرض في الآخر في قسم لوحده من غير تصحيح ولا درجة. */
+  DR.screens.pastexam = function () {
+    return '<div class="screen"><div class="pad"><div class="card"><p class="center muted">بنفتح الورقة…</p></div></div></div>';
+  };
+
+  DR.startPastExam = function (arg) {
+    const parts = String(arg || '').split('/').filter(Boolean);
+    const examId = parts.pop();
+    const termId = parts.pop();
+    const subId = parts.join('/');
+    const sub = C.subjectsById[subId];
+    const term = sub && sub.terms.filter(function (t) { return t.id === termId; })[0];
+    const backTo = '/subject/' + subId;
+    if (!sub || !term) { DR.toast('الورقة مش موجودة'); DR.go('/grades'); return; }
+    C.loadTerm(subId, termId)
+      .then(function (t) { return C.loadPastExams(t); })
+      .then(function (t) {
+        const exam = (t.pastExams || []).filter(function (e) { return e.id === examId; })[0];
+        if (!exam) { DR.toast('الورقة مش موجودة'); DR.go(backTo); return; }
+        if (!exam.items || !exam.items.length) { DR.toast('أسئلة الورقة دي لسه مش جاهزة'); DR.go(backTo); return; }
+        start({
+          mode: 'pastexam',
+          lessonId: '',
+          pastArg: arg,
+          backTo: backTo,
+          exam: { id: exam.id, title: exam.title, minutes: 0 },
+          items: exam.items.map(function (q) { return { q: q, score: 1 }; }),
+          essays: exam.essays || []
+        });
+      })
+      .catch(function () { DR.toast('مش قادر أنزّل الورقة — اتأكد من النت'); DR.go(backTo); });
+  };
+
+  DR.after.pastexam = function (arg) { DR.startPastExam(arg); };
 
   DR.actions['start-exam'] = function (el) {
     const lesson = C.lessonsById[el.getAttribute('data-id')];
@@ -294,7 +335,8 @@
     if (ok) Q.score += item.score;
 
     // السؤال اللي مفتاح إجابته ناقص (سؤال مفتوح) مش بيتحسب صح ولا غلط، ومش بيدخل المراجعة
-    if (!item.q.answerMissing) S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
+    // امتحان سابق: مش بيتسجل في تقدّم الطالب خالص — بيتفرج عليه وخلاص
+    if (!item.q.answerMissing && Q.mode !== 'pastexam') S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
     DR.render();
   };
 
@@ -308,7 +350,7 @@
 
   DR.actions['quit-quiz'] = function () {
     if (!Q) { DR.go('/home'); return; }
-    const back = Q.lessonId ? '/lesson/' + Q.lessonId : '/home';
+    const back = Q.backTo || (Q.lessonId ? '/lesson/' + Q.lessonId : '/home');
     if (!Q.answers.length) { stopTimer(); Q = null; DR.go(back); return; }
     DR.ask({
       title: Q.mode === 'exam' ? 'تسيب الامتحان؟' : 'تسيب الأسئلة؟',
@@ -323,7 +365,11 @@
     const totalLevels = C.baseLevels ? C.baseLevels(lesson) : (lesson ? lesson.exams.length : 5);
     const isExtraExam = !!(Q.exam && Q.exam.extra);
 
-    if (Q.mode === 'exam' && Q.exam) {
+    if (Q.mode === 'pastexam') {
+      // امتحان سابق: بيتحسب للطالب في الشاشة بس، ومش بيتسجل ولا بيفتح مستويات
+      const correct = Q.answers.filter(a => a.ok).length;
+      Q.result = { kind: 'pastexam', correct: correct, total: Q.items.length, essays: (Q.essays || []).length };
+    } else if (Q.mode === 'exam' && Q.exam) {
       const exam = Q.exam;
       const passed = Q.score >= exam.passScore;
       // التدريب الإضافي مش مستوى: بيتسجل نشاط بس ومش بيأثر على القفل ولا الإكمال
@@ -376,6 +422,11 @@
       title = 'خلصت المراجعة';
       sub = wrong ? wrong + ' سؤال لسه محتاج تركيز — هيرجع لك تاني.' : 'كل الأسئلة صح. الأسئلة اللي عدّيتها بتخرج من المراجعة.';
       cls = wrong ? 'lose' : 'win';
+    } else if (r.kind === 'pastexam') {
+      title = 'خلصت الورقة';
+      sub = 'الورقة دي للتدريب على شكل الامتحان — مش بتتسجل في تقدمك ومش بتفتح مستويات.' +
+        (r.essays ? ' وفيه ' + r.essays + ' سؤال مقالي تحت.' : '');
+      cls = wrong ? 'lose' : 'win';
     } else {
       title = wrong ? 'خلصت بنك الأسئلة' : 'كل الأسئلة صح 🌟';
       sub = wrong ? wrong + ' سؤال غلط راحوا للمراجعة، وهيرجعوا لك بعد يوم.' : 'بنك أسئلة الدرس كله صح. جرّب الامتحانات.';
@@ -398,18 +449,31 @@
       html += '<div class="res-lesson"><span>' + esc(lesson.title) + '</span>' + DR.dots(lesson.id, lesson.exams.length) + '</div>';
     }
 
+    if (r.kind === 'pastexam' && Q.essays && Q.essays.length) {
+      html += '<div class="past-essays">' +
+        '<div class="pe-h">أسئلة مقالية</div>' +
+        '<p class="pe-sub">الأسئلة دي مفتوحة — بتتقرأ وتتصحح بالقلم، ومش محسوبة في درجة الاختيار.</p>' +
+        Q.essays.map(function (e) {
+          return '<div class="pe-q"><div class="pe-t"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>' +
+            (e.modelAnswer ? '<div class="pe-a">إجابة نموذجية: <span dir="auto">' + esc(e.modelAnswer) + '</span></div>' : '') +
+            (e.explain ? '<div class="pe-x" dir="auto">' + esc(e.explain) + '</div>' : '') +
+            '</div>';
+        }).join('') +
+        '</div>';
+    }
+
     html += '<div class="res-actions">';
     if (isExam && !r.extra && r.passed && !r.lastLevel) {
       html += '<button class="btn btn-primary wide big" data-act="next-level">المستوى ' + (r.level + 1) + '</button>';
     } else if (isExam && !r.extra && r.passed && r.lastLevel) {
       html += '<a class="btn btn-primary wide big" href="#/progress">شوف تقدمك</a>';
-    } else if (isExam || r.kind === 'bank') {
+    } else if (isExam || r.kind === 'bank' || r.kind === 'pastexam') {
       html += '<button class="btn btn-primary wide big" data-act="retry">جرّب تاني</button>';
     }
-    if (wrong && r.kind !== 'review') {
+    if (wrong && r.kind !== 'review' && r.kind !== 'pastexam') {
       html += '<button class="btn btn-ghost wide" data-act="review-wrong">ذاكر الأخطاء دلوقتي (' + wrong + ')</button>';
     }
-    html += '<a class="btn btn-ghost wide" href="' + (lesson ? '#/lesson/' + lesson.id : '#/home') + '">رجوع للدرس</a>';
+    html += '<a class="btn btn-ghost wide" href="' + (Q.backTo ? '#' + Q.backTo : (lesson ? '#/lesson/' + lesson.id : '#/home')) + '">رجوع</a>';
     html += '</div></div></div>';
     return html;
   };
@@ -417,7 +481,9 @@
   DR.actions['retry'] = function () {
     if (!Q) return;
     const lesson = C.lessonsById[Q.lessonId];
-    if (Q.mode === 'exam' && lesson) {
+    if (Q.mode === 'pastexam' && Q.pastArg) {
+      DR.go('/pastexam/' + Q.pastArg);
+    } else if (Q.mode === 'exam' && lesson) {
       const built = QE.buildExam(lesson, Q.level);
       if (built) start({ mode: 'exam', lessonId: lesson.id, level: Q.level, exam: built.exam, items: built.items });
     } else if (Q.mode === 'bank' && lesson) {

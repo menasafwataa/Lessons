@@ -574,18 +574,62 @@
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
 
+  // أسئلة الورقة: الاختيار من متعدد و«صح/غلط» بيدخلوا محرك الأسئلة،
+  // والأسئلة المفتوحة (open) بتروح لقسم «أسئلة مقالية» في آخر الورقة — مش بتتصحح ومش محسوبة.
+  function pastExamQuestions(exam, examId) {
+    const raw = Array.isArray(exam && exam.questions) ? exam.questions : [];
+    const items = [], essays = [];
+    raw.forEach(function (q, i) {
+      if (!q) return;
+      const no = q.no || q.number || (i + 1);
+      const type = String(q.type || '').toLowerCase();
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const isOpen = (type === 'open' || type === 'essay' || type === 'written')
+        || (!opts.length && type !== 'true_false' && type !== 'tf');
+      if (isOpen) {
+        essays.push({
+          no: no,
+          text: q.question || q.text || '',
+          modelAnswer: String(q.correct_answer || q.answer || ''),
+          explain: q.explanation || ''
+        });
+        return;
+      }
+      let base = q;
+      if (!opts.length) {
+        // «صح/غلط» جاي في الملف بدون خيارات: بنولّد الخيارين من correct_index (أو من نص الإجابة)
+        const ans = String(q.correct_answer || q.answer || '').trim();
+        const ci = (typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index <= 1)
+          ? q.correct_index
+          : (/(خطأ|غلط|false)/i.test(ans) ? 1 : 0);
+        base = Object.assign({}, q, {
+          options: ['صح', 'غلط'],
+          correct_index: ci,
+          correct_answer: ['صح', 'غلط'][ci]
+        });
+      }
+      items.push(normQuestion(base, '', '', '', examId + '-q' + no));
+    });
+    return { items: items, essays: essays };
+  }
+
   function buildPastExams(term, json) {
     const arr = Array.isArray(json && json.exams) ? json.exams
       : (Array.isArray(json && json.past_exams) ? json.past_exams : []);
     term.pastExams = arr.map(function (e, i) {
       const cls = e.paper_class || e.paperClass
         || (e.source_type === 'official' ? 'official_administered' : 'training');
-      const qs = Array.isArray(e.questions) ? e.questions.length : 0;
+      const id = e.id || ('pe-' + (i + 1));
+      const built = pastExamQuestions(e, id);
       return {
-        id: e.id || ('pe-' + (i + 1)),
+        id: id,
         title: e.title || ('امتحان ' + (i + 1)),
         year: e.year == null ? '' : String(e.year),
-        count: e.question_count || qs,
+        // العدّاد للأسئلة اللي بتتصحح بس — المقالي بيتعرض جنبه ومش داخل العدّ
+        count: built.items.length,
+        essayCount: built.essays.length,
+        items: built.items,
+        essays: built.essays,
         paperClass: cls,
         source: (e.source && (e.source.name || e.source.title)) || e.source_name || '',
         note: e.note || '',

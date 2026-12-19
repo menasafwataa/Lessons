@@ -440,12 +440,20 @@
           html += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
             ' <span>' + list.length + '</span></div>';
           list.forEach(function (e) {
-            html += '<div class="lesson-row past-row">' +
-              '<span class="lr-t"><b>' + esc(e.title) + '</b>' +
-              '<span>' + (e.year ? esc(e.year) + ' · ' : '') + (e.count ? e.count + ' سؤال' : '') +
+            const openable = !!(e.items && e.items.length);
+            const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
+            const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
+              (e.count ? e.count + ' سؤال' : '') +
+              (e.essayCount ? (e.count ? ' + ' : '') + e.essayCount + ' مقالي' : '') +
               (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
-              (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '') +
-              '</span></div>';
+              (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
+            html += openable
+              ? '<a class="lesson-row past-row" href="' + href + '">' +
+                '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+                '<span class="lr-dots">' + DR.icon('play') + '</span></a>'
+              : '<div class="lesson-row past-row">' +
+                '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+                '<span class="soon-chip">قريبًا</span></div>';
           });
           html += '</div>';
         });
