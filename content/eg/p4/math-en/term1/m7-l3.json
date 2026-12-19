@@ -1,1 +1,4746 @@
-{"format_version":"4.0","lesson":"m7-l3","title":"The Partial Products Algorithm — خوارزمية الضرب بالتجزئة","explanation":[{"heading":"هنعمل إيه النهاردة؟","page":104,"body":["الدرس ده عن خوارزمية الضرب بالتجزئة (partial products): بنفكك الضرب لنواتج جزئية ونجمعها.","ودي نفس فكرة نموذج المساحة، بس مكتوبة بشكل عمودي."]},{"heading":"الخطوات","page":104,"body":["مثال ٢٣ × ٤: الناتج الجزئي الأول = ٢٠ × ٤ = ٨٠، والتاني = ٣ × ٤ = ١٢، والمجموع ٩٢.","ولو الضرب ٢٤ × ١٣، النواتج: ٢٠ × ١٠ = ٢٠٠، و٤ × ١٠ = ٤٠، و٢٠ × ٣ = ٦٠، و٤ × ٣ = ١٢ — والمجموع ٣١٢.","بنكتب النواتج تحت بعض بمحاذاة القيم المكانية، وبعدها نجمع."]},{"heading":"ليه بنستخدمها","page":105,"body":["بتوضح مصدر كل رقم في الناتج، فبتقلل الغلط.","وبتشتغل مع أي عدد من الأرقام، وبتفتح الباب لخوارزمية الضرب المعيارية.","وبتخليك تقدر تحسب في دماغك: ١٩ × ٢٤ = ٤٨٠ − ٢٤ = ٤٥٦."]},{"heading":"ملاحظات","page":105,"body":["ترتيب النواتج الجزئية مش مهم، المهم تجمعهم كلهم مرة واحدة.","وخد بالك من الأصفار: ٢٠ × ١٠ = ٢٠٠ مش ٢٠.","ولو نسيت جزء، الناتج هيطلع أصغر من الحقيقة — قارن بتقديرك."]},{"heading":"تدريب وملاحظات","page":106,"body":["جرّب: ٤٥ × ٦ = (40 × 6) + (5 × 6) = 240 + 30 = 270.","ولو ٣٥ × ٢٤: (30 × 20) + (30 × 4) + (5 × 20) + (5 × 4) = 600 + 120 + 100 + 20 = 840.","ولاحظ إن ترتيب النواتج الجزئية مش مهم — المهم تجمعهم كلهم.","ولو الناتج طلع أقل من التقدير بكتير، يبقى فيه ناتج جزئي ناقص.","وافتح طريقة تحقق: اجمع النواتج مرة تانية بترتيب مختلف، لازم تطلع نفس النتيجة."]},{"heading":"اللي اتعلمناه","page":106,"body":["التجزئة بتفكك الضرب لنواتج بسيطة ونجمعها.","كل ناتج جزئي هو ضرب جزئين من العددين.","الطريقة بتشتغل مع أي عدد من الأرقام.","ولو الضرب فيه صفر في الناتج الجزئي، اكتبه في مكانه الصح — الصفر مش بيتشال.","وافتح ترتيب النواتج من الأكبر للأصغر عشان الجمع يبقى أسهل.","ولو الناتج الجزئي فيه صفر، اكتبه — الصفر بيحافظ على القيمة المكانية.","ولو المساحة الكلية كبيرة، قسّمها لأكتر من جزئين عشان الحساب يبقى أسهل.","ولو النموذج فيه جزئين بس، ده معناه إن العدد التاني من رقم واحد.","ولو النموذج فيه ٤ أجزاء، فالاتنين من رقمين، وكل جزء بيتضرب في التاني.","ولو حاصل ضرب جزء طلع صفر (زي ٢٠ × ٠)، اكتبه صفر وكمّل.","ولو مجموع الأجزاء مش مطابق لتقديرك، راجع كل جزء لوحده.","ولو الضرب ١٤ × ٣، النموذج بيبقى ٣٠ + ١٢ = ٤٢، وده أسهل من الضرب المباشر.","ولو المسألة عن مساحة، النموذج بيربط الضرب بالمساحة اللي اتعلمتها في الوحدة الرابعة."]}],"questions":[{"id":"m7-l3-q01","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 23 × 4: first partial product?","options":["80","92","12","24"],"correct_index":0,"answer":"80","explanation":"الجزء الأول = 20 × 4 = 80.","wrong_options":[{"option_index":1,"option_text":"92","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"12","reason":"ده الجزء التاني."},{"option_index":3,"option_text":"24","reason":"جمعت بدل ما تضرب."}]},{"id":"m7-l3-q02","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 34 × 3: first partial product?","options":["12","33","90","102"],"correct_index":2,"answer":"90","explanation":"الجزء الأول = 30 × 3 = 90.","wrong_options":[{"option_index":0,"option_text":"12","reason":"ده الجزء التاني."},{"option_index":1,"option_text":"33","reason":"جمعت بدل ما تضرب."},{"option_index":3,"option_text":"102","reason":"ده الناتج النهائي."}]},{"id":"m7-l3-q03","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 42 × 5: first partial product?","options":["200","210","10","45"],"correct_index":0,"answer":"200","explanation":"الجزء الأول = 40 × 5 = 200.","wrong_options":[{"option_index":1,"option_text":"210","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"10","reason":"ده الجزء التاني."},{"option_index":3,"option_text":"45","reason":"جمعت بدل ما تضرب."}]},{"id":"m7-l3-q04","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 51 × 6: first partial product?","options":["6","56","306","300"],"correct_index":3,"answer":"300","explanation":"الجزء الأول = 50 × 6 = 300.","wrong_options":[{"option_index":0,"option_text":"6","reason":"ده الجزء التاني."},{"option_index":1,"option_text":"56","reason":"جمعت بدل ما تضرب."},{"option_index":2,"option_text":"306","reason":"ده الناتج النهائي."}]},{"id":"m7-l3-q05","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 26 × 7: first partial product?","options":["140","42","27","182"],"correct_index":0,"answer":"140","explanation":"الجزء الأول = 20 × 7 = 140.","wrong_options":[{"option_index":1,"option_text":"42","reason":"ده الجزء التاني."},{"option_index":2,"option_text":"27","reason":"جمعت بدل ما تضرب."},{"option_index":3,"option_text":"182","reason":"ده الناتج النهائي."}]},{"id":"m7-l3-q06","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 38 × 4: first partial product?","options":["152","32","34","120"],"correct_index":3,"answer":"120","explanation":"الجزء الأول = 30 × 4 = 120.","wrong_options":[{"option_index":0,"option_text":"152","reason":"ده الناتج النهائي."},{"option_index":1,"option_text":"32","reason":"ده الجزء التاني."},{"option_index":2,"option_text":"34","reason":"جمعت بدل ما تضرب."}]},{"id":"m7-l3-q07","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 23 × 4. What is the answer?","options":["83","80","92","12"],"correct_index":2,"answer":"92","explanation":"80 + 12 = 92.","wrong_options":[{"option_index":0,"option_text":"83","reason":"جمعت الآحاد بدون ضرب."},{"option_index":1,"option_text":"80","reason":"نسيت الجزء التاني."},{"option_index":3,"option_text":"12","reason":"نسيت الجزء الأول."}]},{"id":"m7-l3-q08","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 34 × 3. What is the answer?","options":["90","12","94","102"],"correct_index":3,"answer":"102","explanation":"90 + 12 = 102.","wrong_options":[{"option_index":0,"option_text":"90","reason":"نسيت الجزء التاني."},{"option_index":1,"option_text":"12","reason":"نسيت الجزء الأول."},{"option_index":2,"option_text":"94","reason":"جمعت الآحاد بدون ضرب."}]},{"id":"m7-l3-q09","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 42 × 5. What is the answer?","options":["202","10","210","200"],"correct_index":2,"answer":"210","explanation":"200 + 10 = 210.","wrong_options":[{"option_index":0,"option_text":"202","reason":"جمعت الآحاد بدون ضرب."},{"option_index":1,"option_text":"10","reason":"نسيت الجزء الأول."},{"option_index":3,"option_text":"200","reason":"نسيت الجزء التاني."}]},{"id":"m7-l3-q10","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 51 × 6. What is the answer?","options":["300","6","306","301"],"correct_index":2,"answer":"306","explanation":"300 + 6 = 306.","wrong_options":[{"option_index":0,"option_text":"300","reason":"نسيت الجزء التاني."},{"option_index":1,"option_text":"6","reason":"نسيت الجزء الأول."},{"option_index":3,"option_text":"301","reason":"جمعت الآحاد بدون ضرب."}]},{"id":"m7-l3-q11","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 26 × 7. What is the answer?","options":["140","42","182","146"],"correct_index":2,"answer":"182","explanation":"140 + 42 = 182.","wrong_options":[{"option_index":0,"option_text":"140","reason":"نسيت الجزء التاني."},{"option_index":1,"option_text":"42","reason":"نسيت الجزء الأول."},{"option_index":3,"option_text":"146","reason":"جمعت الآحاد بدون ضرب."}]},{"id":"m7-l3-q12","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 38 × 4. What is the answer?","options":["152","32","120","128"],"correct_index":0,"answer":"152","explanation":"120 + 32 = 152.","wrong_options":[{"option_index":1,"option_text":"32","reason":"نسيت الجزء الأول."},{"option_index":2,"option_text":"120","reason":"نسيت الجزء التاني."},{"option_index":3,"option_text":"128","reason":"جمعت الآحاد بدون ضرب."}]},{"id":"m7-l3-q13","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 45 × 6?","options":["240 and 30","240 and 5","40 and 5","270 and 30"],"correct_index":0,"answer":"240 and 30","explanation":"40 × 6 = 240، و5 × 6 = 30.","wrong_options":[{"option_index":1,"option_text":"240 and 5","reason":"التاني مش مضروب."},{"option_index":2,"option_text":"40 and 5","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":3,"option_text":"270 and 30","reason":"الأول ناتج نهائي."}]},{"id":"m7-l3-q14","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 56 × 7?","options":["350 and 6","392 and 42","50 and 6","350 and 42"],"correct_index":3,"answer":"350 and 42","explanation":"50 × 7 = 350، و6 × 7 = 42.","wrong_options":[{"option_index":0,"option_text":"350 and 6","reason":"التاني مش مضروب."},{"option_index":1,"option_text":"392 and 42","reason":"الأول ناتج نهائي."},{"option_index":2,"option_text":"50 and 6","reason":"دي الأجزاء مش نواتج الضرب."}]},{"id":"m7-l3-q15","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 67 × 8?","options":["480 and 7","536 and 56","60 and 7","480 and 56"],"correct_index":3,"answer":"480 and 56","explanation":"60 × 8 = 480، و7 × 8 = 56.","wrong_options":[{"option_index":0,"option_text":"480 and 7","reason":"التاني مش مضروب."},{"option_index":1,"option_text":"536 and 56","reason":"الأول ناتج نهائي."},{"option_index":2,"option_text":"60 and 7","reason":"دي الأجزاء مش نواتج الضرب."}]},{"id":"m7-l3-q16","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 78 × 9?","options":["630 and 8","630 and 72","702 and 72","70 and 8"],"correct_index":1,"answer":"630 and 72","explanation":"70 × 9 = 630، و8 × 9 = 72.","wrong_options":[{"option_index":0,"option_text":"630 and 8","reason":"التاني مش مضروب."},{"option_index":2,"option_text":"702 and 72","reason":"الأول ناتج نهائي."},{"option_index":3,"option_text":"70 and 8","reason":"دي الأجزاء مش نواتج الضرب."}]},{"id":"m7-l3-q17","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 89 × 5?","options":["80 and 9","400 and 9","400 and 45","445 and 45"],"correct_index":2,"answer":"400 and 45","explanation":"80 × 5 = 400، و9 × 5 = 45.","wrong_options":[{"option_index":0,"option_text":"80 and 9","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":1,"option_text":"400 and 9","reason":"التاني مش مضروب."},{"option_index":3,"option_text":"445 and 45","reason":"الأول ناتج نهائي."}]},{"id":"m7-l3-q18","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 92 × 6?","options":["90 and 2","540 and 2","540 and 12","552 and 12"],"correct_index":2,"answer":"540 and 12","explanation":"90 × 6 = 540، و2 × 6 = 12.","wrong_options":[{"option_index":0,"option_text":"90 and 2","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":1,"option_text":"540 and 2","reason":"التاني مش مضروب."},{"option_index":3,"option_text":"552 and 12","reason":"الأول ناتج نهائي."}]},{"id":"m7-l3-q19","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 123 × 4 = ?","options":["480","492","400","127"],"correct_index":1,"answer":"492","explanation":"100 × 4 = 400، و20 × 4 = 80، و3 × 4 = 12 → المجموع 492.","wrong_options":[{"option_index":0,"option_text":"480","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"400","reason":"نسيت باقي الأجزاء."},{"option_index":3,"option_text":"127","reason":"جمعت."}]},{"id":"m7-l3-q20","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 214 × 3 = ?","options":["642","630","217","600"],"correct_index":0,"answer":"642","explanation":"200 × 3 = 600، و10 × 3 = 30، و4 × 3 = 12 → المجموع 642.","wrong_options":[{"option_index":1,"option_text":"630","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"217","reason":"جمعت."},{"option_index":3,"option_text":"600","reason":"نسيت باقي الأجزاء."}]},{"id":"m7-l3-q21","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 321 × 5 = ?","options":["1605","1600","326","1500"],"correct_index":0,"answer":"1605","explanation":"300 × 5 = 1500، و20 × 5 = 100، و1 × 5 = 5 → المجموع 1605.","wrong_options":[{"option_index":1,"option_text":"1600","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"326","reason":"جمعت."},{"option_index":3,"option_text":"1500","reason":"نسيت باقي الأجزاء."}]},{"id":"m7-l3-q22","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 432 × 2 = ?","options":["800","864","860","434"],"correct_index":1,"answer":"864","explanation":"400 × 2 = 800، و30 × 2 = 60، و2 × 2 = 4 → المجموع 864.","wrong_options":[{"option_index":0,"option_text":"800","reason":"نسيت باقي الأجزاء."},{"option_index":2,"option_text":"860","reason":"نسيت جزء الآحاد."},{"option_index":3,"option_text":"434","reason":"جمعت."}]},{"id":"m7-l3-q23","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 231 × 6 = ?","options":["1386","1200","1380","237"],"correct_index":0,"answer":"1386","explanation":"200 × 6 = 1200، و30 × 6 = 180، و1 × 6 = 6 → المجموع 1386.","wrong_options":[{"option_index":1,"option_text":"1200","reason":"نسيت باقي الأجزاء."},{"option_index":2,"option_text":"1380","reason":"نسيت جزء الآحاد."},{"option_index":3,"option_text":"237","reason":"جمعت."}]},{"id":"m7-l3-q24","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 142 × 7 = ?","options":["980","994","149","700"],"correct_index":1,"answer":"994","explanation":"100 × 7 = 700، و40 × 7 = 280، و2 × 7 = 14 → المجموع 994.","wrong_options":[{"option_index":0,"option_text":"980","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"149","reason":"جمعت."},{"option_index":3,"option_text":"700","reason":"نسيت باقي الأجزاء."}]},{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]},{"id":"m7-l3-q26","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 32 × 14","options":["46","448","300","438"],"correct_index":1,"answer":"448","explanation":"32 × 14 = 448 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"46","reason":"جمعت."},{"option_index":2,"option_text":"300","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"438","reason":"ناقص ١٠."}]},{"id":"m7-l3-q27","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 21 × 16","options":["200","37","336","326"],"correct_index":2,"answer":"336","explanation":"21 × 16 = 336 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":1,"option_text":"37","reason":"جمعت."},{"option_index":3,"option_text":"326","reason":"ناقص ١٠."}]},{"id":"m7-l3-q28","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 15 × 22","options":["320","37","330","200"],"correct_index":2,"answer":"330","explanation":"15 × 22 = 330 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"320","reason":"ناقص ١٠."},{"option_index":1,"option_text":"37","reason":"جمعت."},{"option_index":3,"option_text":"200","reason":"ضربت العشرات بس."}]},{"id":"m7-l3-q29","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 18 × 21","options":["368","200","39","378"],"correct_index":3,"answer":"378","explanation":"18 × 21 = 378 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"368","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":2,"option_text":"39","reason":"جمعت."}]},{"id":"m7-l3-q30","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 26 × 12","options":["38","200","312","302"],"correct_index":2,"answer":"312","explanation":"26 × 12 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"38","reason":"جمعت."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"302","reason":"ناقص ١٠."}]},{"id":"m7-l3-q31","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 35 × 24?","options":["600, 100, 120, 20","840","35, 24","600, 100, 20"],"correct_index":0,"answer":"600, 100, 120, 20","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":1,"option_text":"840","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"35, 24","reason":"دي الأعداد مش النواتج."},{"option_index":3,"option_text":"600, 100, 20","reason":"ناقص جزء."}]},{"id":"m7-l3-q32","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 46 × 13?","options":["400, 60, 18","598","400, 60, 120, 18","46, 13"],"correct_index":2,"answer":"400, 60, 120, 18","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"400, 60, 18","reason":"ناقص جزء."},{"option_index":1,"option_text":"598","reason":"ده الناتج النهائي."},{"option_index":3,"option_text":"46, 13","reason":"دي الأعداد مش النواتج."}]},{"id":"m7-l3-q33","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 57 × 12?","options":["57, 12","500, 70, 14","500, 70, 100, 14","684"],"correct_index":2,"answer":"500, 70, 100, 14","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"57, 12","reason":"دي الأعداد مش النواتج."},{"option_index":1,"option_text":"500, 70, 14","reason":"ناقص جزء."},{"option_index":3,"option_text":"684","reason":"ده الناتج النهائي."}]},{"id":"m7-l3-q34","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 68 × 15?","options":["600, 80, 40","1020","600, 80, 300, 40","68, 15"],"correct_index":2,"answer":"600, 80, 300, 40","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"600, 80, 40","reason":"ناقص جزء."},{"option_index":1,"option_text":"1020","reason":"ده الناتج النهائي."},{"option_index":3,"option_text":"68, 15","reason":"دي الأعداد مش النواتج."}]},{"id":"m7-l3-q35","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 72 × 23?","options":["72, 23","1400, 40, 6","1400, 40, 210, 6","1656"],"correct_index":2,"answer":"1400, 40, 210, 6","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"72, 23","reason":"دي الأعداد مش النواتج."},{"option_index":1,"option_text":"1400, 40, 6","reason":"ناقص جزء."},{"option_index":3,"option_text":"1656","reason":"ده الناتج النهائي."}]},{"id":"m7-l3-q36","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 84 × 12?","options":["1008","84, 12","800, 40, 8","800, 40, 160, 8"],"correct_index":3,"answer":"800, 40, 160, 8","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"1008","reason":"ده الناتج النهائي."},{"option_index":1,"option_text":"84, 12","reason":"دي الأعداد مش النواتج."},{"option_index":2,"option_text":"800, 40, 8","reason":"ناقص جزء."}]},{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q38","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 38 × 32","options":["1316","1216","70","1116"],"correct_index":1,"answer":"1216","explanation":"38 × 32 = 1216.","wrong_options":[{"option_index":0,"option_text":"1316","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"70","reason":"جمعت."},{"option_index":3,"option_text":"1116","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q39","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 57 × 41","options":["2437","98","2337","2237"],"correct_index":2,"answer":"2337","explanation":"57 × 41 = 2337.","wrong_options":[{"option_index":0,"option_text":"2437","reason":"زيادة ١٠٠."},{"option_index":1,"option_text":"98","reason":"جمعت."},{"option_index":3,"option_text":"2237","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q40","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 63 × 24","options":["1412","87","1612","1512"],"correct_index":3,"answer":"1512","explanation":"63 × 24 = 1512.","wrong_options":[{"option_index":0,"option_text":"1412","reason":"ناقص ١٠٠."},{"option_index":1,"option_text":"87","reason":"جمعت."},{"option_index":2,"option_text":"1612","reason":"زيادة ١٠٠."}]},{"id":"m7-l3-q41","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 72 × 36","options":["108","2692","2592","2492"],"correct_index":2,"answer":"2592","explanation":"72 × 36 = 2592.","wrong_options":[{"option_index":0,"option_text":"108","reason":"جمعت."},{"option_index":1,"option_text":"2692","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"2492","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q42","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 85 × 23","options":["108","2055","1855","1955"],"correct_index":3,"answer":"1955","explanation":"85 × 23 = 1955.","wrong_options":[{"option_index":0,"option_text":"108","reason":"جمعت."},{"option_index":1,"option_text":"2055","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1855","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q43","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 24 boxes of 15 items each, and each item costs 3 pounds. What is the total value?","options":["1080","42","108","360"],"correct_index":0,"answer":"1080","explanation":"24 × 15 = 360 عنصر، × 3 = 1080 جنيه.","wrong_options":[{"option_index":1,"option_text":"42","reason":"جمعت."},{"option_index":2,"option_text":"108","reason":"ناقص صفر."},{"option_index":3,"option_text":"360","reason":"ده عدد العناصر بس."}]},{"id":"m7-l3-q44","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 32 boxes of 12 items each, and each item costs 5 pounds. What is the total value?","options":["192","384","49","1920"],"correct_index":3,"answer":"1920","explanation":"32 × 12 = 384 عنصر، × 5 = 1920 جنيه.","wrong_options":[{"option_index":0,"option_text":"192","reason":"ناقص صفر."},{"option_index":1,"option_text":"384","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"49","reason":"جمعت."}]},{"id":"m7-l3-q45","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 45 boxes of 13 items each, and each item costs 2 pounds. What is the total value?","options":["60","1170","117","585"],"correct_index":1,"answer":"1170","explanation":"45 × 13 = 585 عنصر، × 2 = 1170 جنيه.","wrong_options":[{"option_index":0,"option_text":"60","reason":"جمعت."},{"option_index":2,"option_text":"117","reason":"ناقص صفر."},{"option_index":3,"option_text":"585","reason":"ده عدد العناصر بس."}]},{"id":"m7-l3-q46","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 56 boxes of 21 items each, and each item costs 4 pounds. What is the total value?","options":["81","1176","470","4704"],"correct_index":3,"answer":"4704","explanation":"56 × 21 = 1176 عنصر، × 4 = 4704 جنيه.","wrong_options":[{"option_index":0,"option_text":"81","reason":"جمعت."},{"option_index":1,"option_text":"1176","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"470","reason":"ناقص صفر."}]},{"id":"m7-l3-q47","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 63 boxes of 15 items each, and each item costs 3 pounds. What is the total value?","options":["283","2835","945","81"],"correct_index":1,"answer":"2835","explanation":"63 × 15 = 945 عنصر، × 3 = 2835 جنيه.","wrong_options":[{"option_index":0,"option_text":"283","reason":"ناقص صفر."},{"option_index":2,"option_text":"945","reason":"ده عدد العناصر بس."},{"option_index":3,"option_text":"81","reason":"جمعت."}]},{"id":"m7-l3-q48","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 72 boxes of 14 items each, and each item costs 5 pounds. What is the total value?","options":["91","1008","504","5040"],"correct_index":3,"answer":"5040","explanation":"72 × 14 = 1008 عنصر، × 5 = 5040 جنيه.","wrong_options":[{"option_index":0,"option_text":"91","reason":"جمعت."},{"option_index":1,"option_text":"1008","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"504","reason":"ناقص صفر."}]},{"id":"m7-l3-q49","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 125 × 24","options":["149","2900","3100","3000"],"correct_index":3,"answer":"3000","explanation":"125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"149","reason":"جمعت."},{"option_index":1,"option_text":"2900","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"3100","reason":"زيادة ١٠٠."}]},{"id":"m7-l3-q50","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 216 × 15","options":["3140","3340","3240","231"],"correct_index":2,"answer":"3240","explanation":"216 × 15 = 3240 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"3140","reason":"ناقص ١٠٠."},{"option_index":1,"option_text":"3340","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"231","reason":"جمعت."}]},{"id":"m7-l3-q51","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 134 × 32","options":["166","4188","4288","4388"],"correct_index":2,"answer":"4288","explanation":"134 × 32 = 4288 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"166","reason":"جمعت."},{"option_index":1,"option_text":"4188","reason":"ناقص ١٠٠."},{"option_index":3,"option_text":"4388","reason":"زيادة ١٠٠."}]},{"id":"m7-l3-q52","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 145 × 22","options":["167","3190","3090","3290"],"correct_index":1,"answer":"3190","explanation":"145 × 22 = 3190 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"167","reason":"جمعت."},{"option_index":2,"option_text":"3090","reason":"ناقص ١٠٠."},{"option_index":3,"option_text":"3290","reason":"زيادة ١٠٠."}]},{"id":"m7-l3-q53","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 236 × 14","options":["3304","3204","250","3404"],"correct_index":0,"answer":"3304","explanation":"236 × 14 = 3304 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":1,"option_text":"3204","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"250","reason":"جمعت."},{"option_index":3,"option_text":"3404","reason":"زيادة ١٠٠."}]},{"id":"m7-l3-q54","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 152 × 25","options":["177","3900","3800","3700"],"correct_index":2,"answer":"3800","explanation":"152 × 25 = 3800 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"177","reason":"جمعت."},{"option_index":1,"option_text":"3900","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"3700","reason":"ناقص ١٠٠."}]},{"id":"m7-l3-q55","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 19 = 20 − 1: 19 × 24","options":["480","4800","504","456"],"correct_index":3,"answer":"456","explanation":"19 × 24 = (20 × 24) − 24 = 456.","wrong_options":[{"option_index":0,"option_text":"480","reason":"نسيت تطرح 24."},{"option_index":1,"option_text":"4800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"504","reason":"زودت بدل ما تطرح."}]},{"id":"m7-l3-q56","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 29 = 30 − 1: 29 × 15","options":["465","450","4500","435"],"correct_index":3,"answer":"435","explanation":"29 × 15 = (30 × 15) − 15 = 435.","wrong_options":[{"option_index":0,"option_text":"465","reason":"زودت بدل ما تطرح."},{"option_index":1,"option_text":"450","reason":"نسيت تطرح 15."},{"option_index":2,"option_text":"4500","reason":"قيمة مش صح — راجع الخانة والحساب."}]},{"id":"m7-l3-q57","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 39 = 40 − 1: 39 × 12","options":["468","480","4800","492"],"correct_index":0,"answer":"468","explanation":"39 × 12 = (40 × 12) − 12 = 468.","wrong_options":[{"option_index":1,"option_text":"480","reason":"نسيت تطرح 12."},{"option_index":2,"option_text":"4800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":3,"option_text":"492","reason":"زودت بدل ما تطرح."}]},{"id":"m7-l3-q58","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 49 = 50 − 1: 49 × 21","options":["10500","1029","1071","1050"],"correct_index":1,"answer":"1029","explanation":"49 × 21 = (50 × 21) − 21 = 1029.","wrong_options":[{"option_index":0,"option_text":"10500","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"1071","reason":"زودت بدل ما تطرح."},{"option_index":3,"option_text":"1050","reason":"نسيت تطرح 21."}]},{"id":"m7-l3-q59","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 59 = 60 − 1: 59 × 13","options":["7800","780","793","767"],"correct_index":3,"answer":"767","explanation":"59 × 13 = (60 × 13) − 13 = 767.","wrong_options":[{"option_index":0,"option_text":"7800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":1,"option_text":"780","reason":"نسيت تطرح 13."},{"option_index":2,"option_text":"793","reason":"زودت بدل ما تطرح."}]},{"id":"m7-l3-q60","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 69 = 70 − 1: 69 × 11","options":["759","7700","781","770"],"correct_index":0,"answer":"759","explanation":"69 × 11 = (70 × 11) − 11 = 759.","wrong_options":[{"option_index":1,"option_text":"7700","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"781","reason":"زودت بدل ما تطرح."},{"option_index":3,"option_text":"770","reason":"نسيت تطرح 11."}]}],"exams":[{"id":"m7-l3-exam-1","order":1,"title":"امتحان المستوى الأول — مستوى أول: الأساسيات","level":1,"level_label":"مستوى أول: الأساسيات","total_score":100,"pass_percentage":50,"pass_score":50,"duration_minutes":15,"questions":[{"question_id":"m7-l3-q01","score":10,"question":{"id":"m7-l3-q01","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 23 × 4: first partial product?","options":["80","92","12","24"],"correct_index":0,"answer":"80","explanation":"الجزء الأول = 20 × 4 = 80.","wrong_options":[{"option_index":1,"option_text":"92","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"12","reason":"ده الجزء التاني."},{"option_index":3,"option_text":"24","reason":"جمعت بدل ما تضرب."}]}},{"question_id":"m7-l3-q02","score":10,"question":{"id":"m7-l3-q02","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 34 × 3: first partial product?","options":["12","33","90","102"],"correct_index":2,"answer":"90","explanation":"الجزء الأول = 30 × 3 = 90.","wrong_options":[{"option_index":0,"option_text":"12","reason":"ده الجزء التاني."},{"option_index":1,"option_text":"33","reason":"جمعت بدل ما تضرب."},{"option_index":3,"option_text":"102","reason":"ده الناتج النهائي."}]}},{"question_id":"m7-l3-q03","score":10,"question":{"id":"m7-l3-q03","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 42 × 5: first partial product?","options":["200","210","10","45"],"correct_index":0,"answer":"200","explanation":"الجزء الأول = 40 × 5 = 200.","wrong_options":[{"option_index":1,"option_text":"210","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"10","reason":"ده الجزء التاني."},{"option_index":3,"option_text":"45","reason":"جمعت بدل ما تضرب."}]}},{"question_id":"m7-l3-q04","score":10,"question":{"id":"m7-l3-q04","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 51 × 6: first partial product?","options":["6","56","306","300"],"correct_index":3,"answer":"300","explanation":"الجزء الأول = 50 × 6 = 300.","wrong_options":[{"option_index":0,"option_text":"6","reason":"ده الجزء التاني."},{"option_index":1,"option_text":"56","reason":"جمعت بدل ما تضرب."},{"option_index":2,"option_text":"306","reason":"ده الناتج النهائي."}]}},{"question_id":"m7-l3-q05","score":10,"question":{"id":"m7-l3-q05","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 26 × 7: first partial product?","options":["140","42","27","182"],"correct_index":0,"answer":"140","explanation":"الجزء الأول = 20 × 7 = 140.","wrong_options":[{"option_index":1,"option_text":"42","reason":"ده الجزء التاني."},{"option_index":2,"option_text":"27","reason":"جمعت بدل ما تضرب."},{"option_index":3,"option_text":"182","reason":"ده الناتج النهائي."}]}},{"question_id":"m7-l3-q06","score":10,"question":{"id":"m7-l3-q06","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Partial products for 38 × 4: first partial product?","options":["152","32","34","120"],"correct_index":3,"answer":"120","explanation":"الجزء الأول = 30 × 4 = 120.","wrong_options":[{"option_index":0,"option_text":"152","reason":"ده الناتج النهائي."},{"option_index":1,"option_text":"32","reason":"ده الجزء التاني."},{"option_index":2,"option_text":"34","reason":"جمعت بدل ما تضرب."}]}},{"question_id":"m7-l3-q07","score":10,"question":{"id":"m7-l3-q07","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 23 × 4. What is the answer?","options":["83","80","92","12"],"correct_index":2,"answer":"92","explanation":"80 + 12 = 92.","wrong_options":[{"option_index":0,"option_text":"83","reason":"جمعت الآحاد بدون ضرب."},{"option_index":1,"option_text":"80","reason":"نسيت الجزء التاني."},{"option_index":3,"option_text":"12","reason":"نسيت الجزء الأول."}]}},{"question_id":"m7-l3-q08","score":10,"question":{"id":"m7-l3-q08","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 34 × 3. What is the answer?","options":["90","12","94","102"],"correct_index":3,"answer":"102","explanation":"90 + 12 = 102.","wrong_options":[{"option_index":0,"option_text":"90","reason":"نسيت الجزء التاني."},{"option_index":1,"option_text":"12","reason":"نسيت الجزء الأول."},{"option_index":2,"option_text":"94","reason":"جمعت الآحاد بدون ضرب."}]}},{"question_id":"m7-l3-q13","score":10,"question":{"id":"m7-l3-q13","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 45 × 6?","options":["240 and 30","240 and 5","40 and 5","270 and 30"],"correct_index":0,"answer":"240 and 30","explanation":"40 × 6 = 240، و5 × 6 = 30.","wrong_options":[{"option_index":1,"option_text":"240 and 5","reason":"التاني مش مضروب."},{"option_index":2,"option_text":"40 and 5","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":3,"option_text":"270 and 30","reason":"الأول ناتج نهائي."}]}},{"question_id":"m7-l3-q14","score":10,"question":{"id":"m7-l3-q14","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 56 × 7?","options":["350 and 6","392 and 42","50 and 6","350 and 42"],"correct_index":3,"answer":"350 and 42","explanation":"50 × 7 = 350، و6 × 7 = 42.","wrong_options":[{"option_index":0,"option_text":"350 and 6","reason":"التاني مش مضروب."},{"option_index":1,"option_text":"392 and 42","reason":"الأول ناتج نهائي."},{"option_index":2,"option_text":"50 and 6","reason":"دي الأجزاء مش نواتج الضرب."}]}}]},{"id":"m7-l3-exam-2","order":2,"title":"امتحان المستوى الثاني — مستوى ثانٍ: خطوة أعلى","level":2,"level_label":"مستوى ثانٍ: خطوة أعلى","total_score":100,"pass_percentage":55,"pass_score":55,"duration_minutes":15,"questions":[{"question_id":"m7-l3-q15","score":10,"question":{"id":"m7-l3-q15","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 67 × 8?","options":["480 and 7","536 and 56","60 and 7","480 and 56"],"correct_index":3,"answer":"480 and 56","explanation":"60 × 8 = 480، و7 × 8 = 56.","wrong_options":[{"option_index":0,"option_text":"480 and 7","reason":"التاني مش مضروب."},{"option_index":1,"option_text":"536 and 56","reason":"الأول ناتج نهائي."},{"option_index":2,"option_text":"60 and 7","reason":"دي الأجزاء مش نواتج الضرب."}]}},{"question_id":"m7-l3-q16","score":10,"question":{"id":"m7-l3-q16","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 78 × 9?","options":["630 and 8","630 and 72","702 and 72","70 and 8"],"correct_index":1,"answer":"630 and 72","explanation":"70 × 9 = 630، و8 × 9 = 72.","wrong_options":[{"option_index":0,"option_text":"630 and 8","reason":"التاني مش مضروب."},{"option_index":2,"option_text":"702 and 72","reason":"الأول ناتج نهائي."},{"option_index":3,"option_text":"70 and 8","reason":"دي الأجزاء مش نواتج الضرب."}]}},{"question_id":"m7-l3-q17","score":10,"question":{"id":"m7-l3-q17","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 89 × 5?","options":["80 and 9","400 and 9","400 and 45","445 and 45"],"correct_index":2,"answer":"400 and 45","explanation":"80 × 5 = 400، و9 × 5 = 45.","wrong_options":[{"option_index":0,"option_text":"80 and 9","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":1,"option_text":"400 and 9","reason":"التاني مش مضروب."},{"option_index":3,"option_text":"445 and 45","reason":"الأول ناتج نهائي."}]}},{"question_id":"m7-l3-q18","score":10,"question":{"id":"m7-l3-q18","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 92 × 6?","options":["90 and 2","540 and 2","540 and 12","552 and 12"],"correct_index":2,"answer":"540 and 12","explanation":"90 × 6 = 540، و2 × 6 = 12.","wrong_options":[{"option_index":0,"option_text":"90 and 2","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":1,"option_text":"540 and 2","reason":"التاني مش مضروب."},{"option_index":3,"option_text":"552 and 12","reason":"الأول ناتج نهائي."}]}},{"question_id":"m7-l3-q19","score":10,"question":{"id":"m7-l3-q19","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 123 × 4 = ?","options":["480","492","400","127"],"correct_index":1,"answer":"492","explanation":"100 × 4 = 400، و20 × 4 = 80، و3 × 4 = 12 → المجموع 492.","wrong_options":[{"option_index":0,"option_text":"480","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"400","reason":"نسيت باقي الأجزاء."},{"option_index":3,"option_text":"127","reason":"جمعت."}]}},{"question_id":"m7-l3-q20","score":10,"question":{"id":"m7-l3-q20","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 214 × 3 = ?","options":["642","630","217","600"],"correct_index":0,"answer":"642","explanation":"200 × 3 = 600، و10 × 3 = 30، و4 × 3 = 12 → المجموع 642.","wrong_options":[{"option_index":1,"option_text":"630","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"217","reason":"جمعت."},{"option_index":3,"option_text":"600","reason":"نسيت باقي الأجزاء."}]}},{"question_id":"m7-l3-q21","score":10,"question":{"id":"m7-l3-q21","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 321 × 5 = ?","options":["1605","1600","326","1500"],"correct_index":0,"answer":"1605","explanation":"300 × 5 = 1500، و20 × 5 = 100، و1 × 5 = 5 → المجموع 1605.","wrong_options":[{"option_index":1,"option_text":"1600","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"326","reason":"جمعت."},{"option_index":3,"option_text":"1500","reason":"نسيت باقي الأجزاء."}]}},{"question_id":"m7-l3-q22","score":10,"question":{"id":"m7-l3-q22","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 432 × 2 = ?","options":["800","864","860","434"],"correct_index":1,"answer":"864","explanation":"400 × 2 = 800، و30 × 2 = 60، و2 × 2 = 4 → المجموع 864.","wrong_options":[{"option_index":0,"option_text":"800","reason":"نسيت باقي الأجزاء."},{"option_index":2,"option_text":"860","reason":"نسيت جزء الآحاد."},{"option_index":3,"option_text":"434","reason":"جمعت."}]}},{"question_id":"m7-l3-q25","score":10,"question":{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]}},{"question_id":"m7-l3-q26","score":10,"question":{"id":"m7-l3-q26","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 32 × 14","options":["46","448","300","438"],"correct_index":1,"answer":"448","explanation":"32 × 14 = 448 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"46","reason":"جمعت."},{"option_index":2,"option_text":"300","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"438","reason":"ناقص ١٠."}]}}]},{"id":"m7-l3-exam-3","order":3,"title":"امتحان المستوى الثالث — مستوى ثالث: متوسط","level":3,"level_label":"مستوى ثالث: متوسط","total_score":100,"pass_percentage":60,"pass_score":60,"duration_minutes":20,"questions":[{"question_id":"m7-l3-q27","score":10,"question":{"id":"m7-l3-q27","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 21 × 16","options":["200","37","336","326"],"correct_index":2,"answer":"336","explanation":"21 × 16 = 336 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":1,"option_text":"37","reason":"جمعت."},{"option_index":3,"option_text":"326","reason":"ناقص ١٠."}]}},{"question_id":"m7-l3-q28","score":10,"question":{"id":"m7-l3-q28","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 15 × 22","options":["320","37","330","200"],"correct_index":2,"answer":"330","explanation":"15 × 22 = 330 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"320","reason":"ناقص ١٠."},{"option_index":1,"option_text":"37","reason":"جمعت."},{"option_index":3,"option_text":"200","reason":"ضربت العشرات بس."}]}},{"question_id":"m7-l3-q29","score":10,"question":{"id":"m7-l3-q29","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 18 × 21","options":["368","200","39","378"],"correct_index":3,"answer":"378","explanation":"18 × 21 = 378 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"368","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":2,"option_text":"39","reason":"جمعت."}]}},{"question_id":"m7-l3-q30","score":10,"question":{"id":"m7-l3-q30","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 26 × 12","options":["38","200","312","302"],"correct_index":2,"answer":"312","explanation":"26 × 12 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"38","reason":"جمعت."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"302","reason":"ناقص ١٠."}]}},{"question_id":"m7-l3-q31","score":10,"question":{"id":"m7-l3-q31","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 35 × 24?","options":["600, 100, 120, 20","840","35, 24","600, 100, 20"],"correct_index":0,"answer":"600, 100, 120, 20","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":1,"option_text":"840","reason":"ده الناتج النهائي."},{"option_index":2,"option_text":"35, 24","reason":"دي الأعداد مش النواتج."},{"option_index":3,"option_text":"600, 100, 20","reason":"ناقص جزء."}]}},{"question_id":"m7-l3-q32","score":10,"question":{"id":"m7-l3-q32","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 46 × 13?","options":["400, 60, 18","598","400, 60, 120, 18","46, 13"],"correct_index":2,"answer":"400, 60, 120, 18","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"400, 60, 18","reason":"ناقص جزء."},{"option_index":1,"option_text":"598","reason":"ده الناتج النهائي."},{"option_index":3,"option_text":"46, 13","reason":"دي الأعداد مش النواتج."}]}},{"question_id":"m7-l3-q33","score":10,"question":{"id":"m7-l3-q33","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 57 × 12?","options":["57, 12","500, 70, 14","500, 70, 100, 14","684"],"correct_index":2,"answer":"500, 70, 100, 14","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"57, 12","reason":"دي الأعداد مش النواتج."},{"option_index":1,"option_text":"500, 70, 14","reason":"ناقص جزء."},{"option_index":3,"option_text":"684","reason":"ده الناتج النهائي."}]}},{"question_id":"m7-l3-q34","score":10,"question":{"id":"m7-l3-q34","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 68 × 15?","options":["600, 80, 40","1020","600, 80, 300, 40","68, 15"],"correct_index":2,"answer":"600, 80, 300, 40","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"600, 80, 40","reason":"ناقص جزء."},{"option_index":1,"option_text":"1020","reason":"ده الناتج النهائي."},{"option_index":3,"option_text":"68, 15","reason":"دي الأعداد مش النواتج."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q38","score":10,"question":{"id":"m7-l3-q38","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 38 × 32","options":["1316","1216","70","1116"],"correct_index":1,"answer":"1216","explanation":"38 × 32 = 1216.","wrong_options":[{"option_index":0,"option_text":"1316","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"70","reason":"جمعت."},{"option_index":3,"option_text":"1116","reason":"ناقص ١٠٠."}]}}]},{"id":"m7-l3-exam-4","order":4,"title":"امتحان المستوى الرابع — مستوى رابع: أصعب","level":4,"level_label":"مستوى رابع: أصعب","total_score":100,"pass_percentage":65,"pass_score":65,"duration_minutes":20,"questions":[{"question_id":"m7-l3-q39","score":10,"question":{"id":"m7-l3-q39","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 57 × 41","options":["2437","98","2337","2237"],"correct_index":2,"answer":"2337","explanation":"57 × 41 = 2337.","wrong_options":[{"option_index":0,"option_text":"2437","reason":"زيادة ١٠٠."},{"option_index":1,"option_text":"98","reason":"جمعت."},{"option_index":3,"option_text":"2237","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q40","score":10,"question":{"id":"m7-l3-q40","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 63 × 24","options":["1412","87","1612","1512"],"correct_index":3,"answer":"1512","explanation":"63 × 24 = 1512.","wrong_options":[{"option_index":0,"option_text":"1412","reason":"ناقص ١٠٠."},{"option_index":1,"option_text":"87","reason":"جمعت."},{"option_index":2,"option_text":"1612","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q41","score":10,"question":{"id":"m7-l3-q41","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 72 × 36","options":["108","2692","2592","2492"],"correct_index":2,"answer":"2592","explanation":"72 × 36 = 2592.","wrong_options":[{"option_index":0,"option_text":"108","reason":"جمعت."},{"option_index":1,"option_text":"2692","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"2492","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q42","score":10,"question":{"id":"m7-l3-q42","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 85 × 23","options":["108","2055","1855","1955"],"correct_index":3,"answer":"1955","explanation":"85 × 23 = 1955.","wrong_options":[{"option_index":0,"option_text":"108","reason":"جمعت."},{"option_index":1,"option_text":"2055","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1855","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q43","score":10,"question":{"id":"m7-l3-q43","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 24 boxes of 15 items each, and each item costs 3 pounds. What is the total value?","options":["1080","42","108","360"],"correct_index":0,"answer":"1080","explanation":"24 × 15 = 360 عنصر، × 3 = 1080 جنيه.","wrong_options":[{"option_index":1,"option_text":"42","reason":"جمعت."},{"option_index":2,"option_text":"108","reason":"ناقص صفر."},{"option_index":3,"option_text":"360","reason":"ده عدد العناصر بس."}]}},{"question_id":"m7-l3-q44","score":10,"question":{"id":"m7-l3-q44","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 32 boxes of 12 items each, and each item costs 5 pounds. What is the total value?","options":["192","384","49","1920"],"correct_index":3,"answer":"1920","explanation":"32 × 12 = 384 عنصر، × 5 = 1920 جنيه.","wrong_options":[{"option_index":0,"option_text":"192","reason":"ناقص صفر."},{"option_index":1,"option_text":"384","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"49","reason":"جمعت."}]}},{"question_id":"m7-l3-q45","score":10,"question":{"id":"m7-l3-q45","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 45 boxes of 13 items each, and each item costs 2 pounds. What is the total value?","options":["60","1170","117","585"],"correct_index":1,"answer":"1170","explanation":"45 × 13 = 585 عنصر، × 2 = 1170 جنيه.","wrong_options":[{"option_index":0,"option_text":"60","reason":"جمعت."},{"option_index":2,"option_text":"117","reason":"ناقص صفر."},{"option_index":3,"option_text":"585","reason":"ده عدد العناصر بس."}]}},{"question_id":"m7-l3-q46","score":10,"question":{"id":"m7-l3-q46","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 56 boxes of 21 items each, and each item costs 4 pounds. What is the total value?","options":["81","1176","470","4704"],"correct_index":3,"answer":"4704","explanation":"56 × 21 = 1176 عنصر، × 4 = 4704 جنيه.","wrong_options":[{"option_index":0,"option_text":"81","reason":"جمعت."},{"option_index":1,"option_text":"1176","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"470","reason":"ناقص صفر."}]}},{"question_id":"m7-l3-q49","score":10,"question":{"id":"m7-l3-q49","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 125 × 24","options":["149","2900","3100","3000"],"correct_index":3,"answer":"3000","explanation":"125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"149","reason":"جمعت."},{"option_index":1,"option_text":"2900","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"3100","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q50","score":10,"question":{"id":"m7-l3-q50","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 216 × 15","options":["3140","3340","3240","231"],"correct_index":2,"answer":"3240","explanation":"216 × 15 = 3240 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"3140","reason":"ناقص ١٠٠."},{"option_index":1,"option_text":"3340","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"231","reason":"جمعت."}]}}]},{"id":"m7-l3-exam-5","order":5,"title":"امتحان المستوى الخامس — مستوى خامس: تحدّي","level":5,"level_label":"مستوى خامس: تحدّي","total_score":100,"pass_percentage":70,"pass_score":70,"duration_minutes":25,"questions":[{"question_id":"m7-l3-q51","score":10,"question":{"id":"m7-l3-q51","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 134 × 32","options":["166","4188","4288","4388"],"correct_index":2,"answer":"4288","explanation":"134 × 32 = 4288 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"166","reason":"جمعت."},{"option_index":1,"option_text":"4188","reason":"ناقص ١٠٠."},{"option_index":3,"option_text":"4388","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q52","score":10,"question":{"id":"m7-l3-q52","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 145 × 22","options":["167","3190","3090","3290"],"correct_index":1,"answer":"3190","explanation":"145 × 22 = 3190 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"167","reason":"جمعت."},{"option_index":2,"option_text":"3090","reason":"ناقص ١٠٠."},{"option_index":3,"option_text":"3290","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q53","score":10,"question":{"id":"m7-l3-q53","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 236 × 14","options":["3304","3204","250","3404"],"correct_index":0,"answer":"3304","explanation":"236 × 14 = 3304 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":1,"option_text":"3204","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"250","reason":"جمعت."},{"option_index":3,"option_text":"3404","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q54","score":10,"question":{"id":"m7-l3-q54","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 152 × 25","options":["177","3900","3800","3700"],"correct_index":2,"answer":"3800","explanation":"152 × 25 = 3800 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"177","reason":"جمعت."},{"option_index":1,"option_text":"3900","reason":"زيادة ١٠٠."},{"option_index":3,"option_text":"3700","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q55","score":10,"question":{"id":"m7-l3-q55","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 19 = 20 − 1: 19 × 24","options":["480","4800","504","456"],"correct_index":3,"answer":"456","explanation":"19 × 24 = (20 × 24) − 24 = 456.","wrong_options":[{"option_index":0,"option_text":"480","reason":"نسيت تطرح 24."},{"option_index":1,"option_text":"4800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"504","reason":"زودت بدل ما تطرح."}]}},{"question_id":"m7-l3-q56","score":10,"question":{"id":"m7-l3-q56","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 29 = 30 − 1: 29 × 15","options":["465","450","4500","435"],"correct_index":3,"answer":"435","explanation":"29 × 15 = (30 × 15) − 15 = 435.","wrong_options":[{"option_index":0,"option_text":"465","reason":"زودت بدل ما تطرح."},{"option_index":1,"option_text":"450","reason":"نسيت تطرح 15."},{"option_index":2,"option_text":"4500","reason":"قيمة مش صح — راجع الخانة والحساب."}]}},{"question_id":"m7-l3-q47","score":10,"question":{"id":"m7-l3-q47","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 63 boxes of 15 items each, and each item costs 3 pounds. What is the total value?","options":["283","2835","945","81"],"correct_index":1,"answer":"2835","explanation":"63 × 15 = 945 عنصر، × 3 = 2835 جنيه.","wrong_options":[{"option_index":0,"option_text":"283","reason":"ناقص صفر."},{"option_index":2,"option_text":"945","reason":"ده عدد العناصر بس."},{"option_index":3,"option_text":"81","reason":"جمعت."}]}},{"question_id":"m7-l3-q48","score":10,"question":{"id":"m7-l3-q48","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"A shop sells 72 boxes of 14 items each, and each item costs 5 pounds. What is the total value?","options":["91","1008","504","5040"],"correct_index":3,"answer":"5040","explanation":"72 × 14 = 1008 عنصر، × 5 = 5040 جنيه.","wrong_options":[{"option_index":0,"option_text":"91","reason":"جمعت."},{"option_index":1,"option_text":"1008","reason":"ده عدد العناصر بس."},{"option_index":2,"option_text":"504","reason":"ناقص صفر."}]}},{"question_id":"m7-l3-q35","score":10,"question":{"id":"m7-l3-q35","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 72 × 23?","options":["72, 23","1400, 40, 6","1400, 40, 210, 6","1656"],"correct_index":2,"answer":"1400, 40, 210, 6","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"72, 23","reason":"دي الأعداد مش النواتج."},{"option_index":1,"option_text":"1400, 40, 6","reason":"ناقص جزء."},{"option_index":3,"option_text":"1656","reason":"ده الناتج النهائي."}]}},{"question_id":"m7-l3-q36","score":10,"question":{"id":"m7-l3-q36","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Which is the correct set of partial products for 84 × 12?","options":["1008","84, 12","800, 40, 8","800, 40, 160, 8"],"correct_index":3,"answer":"800, 40, 160, 8","explanation":"النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.","wrong_options":[{"option_index":0,"option_text":"1008","reason":"ده الناتج النهائي."},{"option_index":1,"option_text":"84, 12","reason":"دي الأعداد مش النواتج."},{"option_index":2,"option_text":"800, 40, 8","reason":"ناقص جزء."}]}}]},{"id":"m7-l3-exam-6","order":6,"title":"امتحان المستوى السادس — مستوى سادس: مراجعة شاملة","level":6,"level_label":"مستوى سادس: مراجعة شاملة","total_score":100,"pass_percentage":65,"pass_score":65,"duration_minutes":20,"questions":[{"question_id":"m7-l3-q09","score":10,"question":{"id":"m7-l3-q09","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 42 × 5. What is the answer?","options":["202","10","210","200"],"correct_index":2,"answer":"210","explanation":"200 + 10 = 210.","wrong_options":[{"option_index":0,"option_text":"202","reason":"جمعت الآحاد بدون ضرب."},{"option_index":1,"option_text":"10","reason":"نسيت الجزء الأول."},{"option_index":3,"option_text":"200","reason":"نسيت الجزء التاني."}]}},{"question_id":"m7-l3-q23","score":10,"question":{"id":"m7-l3-q23","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 231 × 6 = ?","options":["1386","1200","1380","237"],"correct_index":0,"answer":"1386","explanation":"200 × 6 = 1200، و30 × 6 = 180، و1 × 6 = 6 → المجموع 1386.","wrong_options":[{"option_index":1,"option_text":"1200","reason":"نسيت باقي الأجزاء."},{"option_index":2,"option_text":"1380","reason":"نسيت جزء الآحاد."},{"option_index":3,"option_text":"237","reason":"جمعت."}]}},{"question_id":"m7-l3-q25","score":10,"question":{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q57","score":10,"question":{"id":"m7-l3-q57","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 39 = 40 − 1: 39 × 12","options":["468","480","4800","492"],"correct_index":0,"answer":"468","explanation":"39 × 12 = (40 × 12) − 12 = 468.","wrong_options":[{"option_index":1,"option_text":"480","reason":"نسيت تطرح 12."},{"option_index":2,"option_text":"4800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":3,"option_text":"492","reason":"زودت بدل ما تطرح."}]}},{"question_id":"m7-l3-q10","score":10,"question":{"id":"m7-l3-q10","difficulty":1,"difficulty_label":"سهل جدًا","origin":"generated","question":"Add the partial products of 51 × 6. What is the answer?","options":["300","6","306","301"],"correct_index":2,"answer":"306","explanation":"300 + 6 = 306.","wrong_options":[{"option_index":0,"option_text":"300","reason":"نسيت الجزء التاني."},{"option_index":1,"option_text":"6","reason":"نسيت الجزء الأول."},{"option_index":3,"option_text":"301","reason":"جمعت الآحاد بدون ضرب."}]}},{"question_id":"m7-l3-q24","score":10,"question":{"id":"m7-l3-q24","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"Use partial products: 142 × 7 = ?","options":["980","994","149","700"],"correct_index":1,"answer":"994","explanation":"100 × 7 = 700، و40 × 7 = 280، و2 × 7 = 14 → المجموع 994.","wrong_options":[{"option_index":0,"option_text":"980","reason":"نسيت جزء الآحاد."},{"option_index":2,"option_text":"149","reason":"جمعت."},{"option_index":3,"option_text":"700","reason":"نسيت باقي الأجزاء."}]}},{"question_id":"m7-l3-q25","score":10,"question":{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q58","score":10,"question":{"id":"m7-l3-q58","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 49 = 50 − 1: 49 × 21","options":["10500","1029","1071","1050"],"correct_index":1,"answer":"1029","explanation":"49 × 21 = (50 × 21) − 21 = 1029.","wrong_options":[{"option_index":0,"option_text":"10500","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"1071","reason":"زودت بدل ما تطرح."},{"option_index":3,"option_text":"1050","reason":"نسيت تطرح 21."}]}}]},{"id":"m7-l3-exam-7","order":7,"title":"امتحان المستوى السابع — مستوى سابع: الاختبار النهائي","level":7,"level_label":"مستوى سابع: الاختبار النهائي","total_score":100,"pass_percentage":75,"pass_score":75,"duration_minutes":25,"questions":[{"question_id":"m7-l3-q59","score":10,"question":{"id":"m7-l3-q59","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 59 = 60 − 1: 59 × 13","options":["7800","780","793","767"],"correct_index":3,"answer":"767","explanation":"59 × 13 = (60 × 13) − 13 = 767.","wrong_options":[{"option_index":0,"option_text":"7800","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":1,"option_text":"780","reason":"نسيت تطرح 13."},{"option_index":2,"option_text":"793","reason":"زودت بدل ما تطرح."}]}},{"question_id":"m7-l3-q60","score":10,"question":{"id":"m7-l3-q60","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Compute using 69 = 70 − 1: 69 × 11","options":["759","7700","781","770"],"correct_index":0,"answer":"759","explanation":"69 × 11 = (70 × 11) − 11 = 759.","wrong_options":[{"option_index":1,"option_text":"7700","reason":"قيمة مش صح — راجع الخانة والحساب."},{"option_index":2,"option_text":"781","reason":"زودت بدل ما تطرح."},{"option_index":3,"option_text":"770","reason":"نسيت تطرح 11."}]}},{"question_id":"m7-l3-q49","score":10,"question":{"id":"m7-l3-q49","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 125 × 24","options":["149","2900","3100","3000"],"correct_index":3,"answer":"3000","explanation":"125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"149","reason":"جمعت."},{"option_index":1,"option_text":"2900","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"3100","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q49","score":10,"question":{"id":"m7-l3-q49","difficulty":5,"difficulty_label":"صعب جدًا","origin":"generated","question":"Find the product: 125 × 24","options":["149","2900","3100","3000"],"correct_index":3,"answer":"3000","explanation":"125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).","wrong_options":[{"option_index":0,"option_text":"149","reason":"جمعت."},{"option_index":1,"option_text":"2900","reason":"ناقص ١٠٠."},{"option_index":2,"option_text":"3100","reason":"زيادة ١٠٠."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q37","score":10,"question":{"id":"m7-l3-q37","difficulty":4,"difficulty_label":"صعب","origin":"generated","question":"Find the product: 46 × 25","options":["71","1250","1050","1150"],"correct_index":3,"answer":"1150","explanation":"46 × 25 = 1150.","wrong_options":[{"option_index":0,"option_text":"71","reason":"جمعت."},{"option_index":1,"option_text":"1250","reason":"زيادة ١٠٠."},{"option_index":2,"option_text":"1050","reason":"ناقص ١٠٠."}]}},{"question_id":"m7-l3-q25","score":10,"question":{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]}},{"question_id":"m7-l3-q25","score":10,"question":{"id":"m7-l3-q25","difficulty":3,"difficulty_label":"متوسط","origin":"generated","question":"Use partial products to multiply 24 × 13","options":["302","200","312","37"],"correct_index":2,"answer":"312","explanation":"24 × 13 = 312 (٤ نواتج جزئية).","wrong_options":[{"option_index":0,"option_text":"302","reason":"ناقص ١٠."},{"option_index":1,"option_text":"200","reason":"ضربت العشرات بس."},{"option_index":3,"option_text":"37","reason":"جمعت."}]}},{"question_id":"m7-l3-q13","score":10,"question":{"id":"m7-l3-q13","difficulty":2,"difficulty_label":"سهل","origin":"generated","question":"What are the two partial products of 45 × 6?","options":["240 and 30","240 and 5","40 and 5","270 and 30"],"correct_index":0,"answer":"240 and 30","explanation":"40 × 6 = 240، و5 × 6 = 30.","wrong_options":[{"option_index":1,"option_text":"240 and 5","reason":"التاني مش مضروب."},{"option_index":2,"option_text":"40 and 5","reason":"دي الأجزاء مش نواتج الضرب."},{"option_index":3,"option_text":"270 and 30","reason":"الأول ناتج نهائي."}]}}]}]}
+{
+ "format_version": "4.0",
+ "lesson": "m7-l3",
+ "title": "The Partial Products Algorithm — خوارزمية الضرب بالتجزئة",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 104,
+   "body": [
+    "الدرس ده عن خوارزمية الضرب بالتجزئة (partial products): بنفكك الضرب لنواتج جزئية ونجمعها.",
+    "ودي نفس فكرة نموذج المساحة، بس مكتوبة بشكل عمودي."
+   ]
+  },
+  {
+   "heading": "الخطوات",
+   "page": 104,
+   "body": [
+    "مثال ٢٣ × ٤: الناتج الجزئي الأول = ٢٠ × ٤ = ٨٠، والتاني = ٣ × ٤ = ١٢، والمجموع ٩٢.",
+    "ولو الضرب ٢٤ × ١٣، النواتج: ٢٠ × ١٠ = ٢٠٠، و٤ × ١٠ = ٤٠، و٢٠ × ٣ = ٦٠، و٤ × ٣ = ١٢ — والمجموع ٣١٢.",
+    "بنكتب النواتج تحت بعض بمحاذاة القيم المكانية، وبعدها نجمع."
+   ]
+  },
+  {
+   "heading": "ليه بنستخدمها",
+   "page": 105,
+   "body": [
+    "بتوضح مصدر كل رقم في الناتج، فبتقلل الغلط.",
+    "وبتشتغل مع أي عدد من الأرقام، وبتفتح الباب لخوارزمية الضرب المعيارية.",
+    "وبتخليك تقدر تحسب في دماغك: ١٩ × ٢٤ = ٤٨٠ − ٢٤ = ٤٥٦."
+   ]
+  },
+  {
+   "heading": "ملاحظات",
+   "page": 105,
+   "body": [
+    "ترتيب النواتج الجزئية مش مهم، المهم تجمعهم كلهم مرة واحدة.",
+    "وخد بالك من الأصفار: ٢٠ × ١٠ = ٢٠٠ مش ٢٠.",
+    "ولو نسيت جزء، الناتج هيطلع أصغر من الحقيقة — قارن بتقديرك."
+   ]
+  },
+  {
+   "heading": "تدريب وملاحظات",
+   "page": 106,
+   "body": [
+    "جرّب: ٤٥ × ٦ = (40 × 6) + (5 × 6) = 240 + 30 = 270.",
+    "ولو ٣٥ × ٢٤: (30 × 20) + (30 × 4) + (5 × 20) + (5 × 4) = 600 + 120 + 100 + 20 = 840.",
+    "ولاحظ إن ترتيب النواتج الجزئية مش مهم — المهم تجمعهم كلهم.",
+    "ولو الناتج طلع أقل من التقدير بكتير، يبقى فيه ناتج جزئي ناقص.",
+    "وافتح طريقة تحقق: اجمع النواتج مرة تانية بترتيب مختلف، لازم تطلع نفس النتيجة."
+   ]
+  },
+  {
+   "heading": "خطوات مرتبة",
+   "body": [
+    "١. بنكتب النواتج تحت بعض بمحاذاة القيم المكانية، وبعدها نجمع.",
+    "٢. بتوضح مصدر كل رقم في الناتج، فبتقلل الغلط.",
+    "٣. ولو نسيت جزء، الناتج هيطلع أصغر من الحقيقة — قارن بتقديرك.",
+    "٤. وافتح طريقة تحقق: اجمع النواتج مرة تانية بترتيب مختلف، لازم تطلع نفس النتيجة."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 106,
+   "body": [
+    "التجزئة بتفكك الضرب لنواتج بسيطة ونجمعها.",
+    "كل ناتج جزئي هو ضرب جزئين من العددين.",
+    "الطريقة بتشتغل مع أي عدد من الأرقام.",
+    "ولو الضرب فيه صفر في الناتج الجزئي، اكتبه في مكانه الصح — الصفر مش بيتشال.",
+    "وافتح ترتيب النواتج من الأكبر للأصغر عشان الجمع يبقى أسهل.",
+    "ولو الناتج الجزئي فيه صفر، اكتبه — الصفر بيحافظ على القيمة المكانية.",
+    "ولو المساحة الكلية كبيرة، قسّمها لأكتر من جزئين عشان الحساب يبقى أسهل.",
+    "ولو النموذج فيه جزئين بس، ده معناه إن العدد التاني من رقم واحد.",
+    "ولو النموذج فيه ٤ أجزاء، فالاتنين من رقمين، وكل جزء بيتضرب في التاني.",
+    "ولو حاصل ضرب جزء طلع صفر (زي ٢٠ × ٠)، اكتبه صفر وكمّل.",
+    "ولو مجموع الأجزاء مش مطابق لتقديرك، راجع كل جزء لوحده.",
+    "ولو الضرب ١٤ × ٣، النموذج بيبقى ٣٠ + ١٢ = ٤٢، وده أسهل من الضرب المباشر.",
+    "ولو المسألة عن مساحة، النموذج بيربط الضرب بالمساحة اللي اتعلمتها في الوحدة الرابعة."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "m7-l3-q01",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 23 × 4: first partial product?",
+   "options": [
+    "80",
+    "92",
+    "12",
+    "24"
+   ],
+   "correct_index": 0,
+   "answer": "80",
+   "explanation": "الجزء الأول = 20 × 4 = 80.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "92",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 2,
+     "option_text": "12",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 3,
+     "option_text": "24",
+     "reason": "جمعت بدل ما تضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q02",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 34 × 3: first partial product?",
+   "options": [
+    "12",
+    "33",
+    "90",
+    "102"
+   ],
+   "correct_index": 2,
+   "answer": "90",
+   "explanation": "الجزء الأول = 30 × 3 = 90.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "12",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 1,
+     "option_text": "33",
+     "reason": "جمعت بدل ما تضرب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "102",
+     "reason": "ده الناتج النهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q03",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 42 × 5: first partial product?",
+   "options": [
+    "200",
+    "210",
+    "10",
+    "45"
+   ],
+   "correct_index": 0,
+   "answer": "200",
+   "explanation": "الجزء الأول = 40 × 5 = 200.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "210",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 2,
+     "option_text": "10",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 3,
+     "option_text": "45",
+     "reason": "جمعت بدل ما تضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q04",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 51 × 6: first partial product?",
+   "options": [
+    "6",
+    "56",
+    "306",
+    "300"
+   ],
+   "correct_index": 3,
+   "answer": "300",
+   "explanation": "الجزء الأول = 50 × 6 = 300.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 1,
+     "option_text": "56",
+     "reason": "جمعت بدل ما تضرب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "306",
+     "reason": "ده الناتج النهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q05",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 26 × 7: first partial product?",
+   "options": [
+    "140",
+    "42",
+    "27",
+    "182"
+   ],
+   "correct_index": 0,
+   "answer": "140",
+   "explanation": "الجزء الأول = 20 × 7 = 140.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "42",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 2,
+     "option_text": "27",
+     "reason": "جمعت بدل ما تضرب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "182",
+     "reason": "ده الناتج النهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q06",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Partial products for 38 × 4: first partial product?",
+   "options": [
+    "152",
+    "32",
+    "34",
+    "120"
+   ],
+   "correct_index": 3,
+   "answer": "120",
+   "explanation": "الجزء الأول = 30 × 4 = 120.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "152",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 1,
+     "option_text": "32",
+     "reason": "ده الجزء التاني."
+    },
+    {
+     "option_index": 2,
+     "option_text": "34",
+     "reason": "جمعت بدل ما تضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q07",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 23 × 4. What is the answer?",
+   "options": [
+    "83",
+    "80",
+    "92",
+    "12"
+   ],
+   "correct_index": 2,
+   "answer": "92",
+   "explanation": "80 + 12 = 92.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "83",
+     "reason": "جمعت الآحاد بدون ضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "80",
+     "reason": "نسيت الجزء التاني."
+    },
+    {
+     "option_index": 3,
+     "option_text": "12",
+     "reason": "نسيت الجزء الأول."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q08",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 34 × 3. What is the answer?",
+   "options": [
+    "90",
+    "12",
+    "94",
+    "102"
+   ],
+   "correct_index": 3,
+   "answer": "102",
+   "explanation": "90 + 12 = 102.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "90",
+     "reason": "نسيت الجزء التاني."
+    },
+    {
+     "option_index": 1,
+     "option_text": "12",
+     "reason": "نسيت الجزء الأول."
+    },
+    {
+     "option_index": 2,
+     "option_text": "94",
+     "reason": "جمعت الآحاد بدون ضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q09",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 42 × 5. What is the answer?",
+   "options": [
+    "202",
+    "10",
+    "210",
+    "200"
+   ],
+   "correct_index": 2,
+   "answer": "210",
+   "explanation": "200 + 10 = 210.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "202",
+     "reason": "جمعت الآحاد بدون ضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "10",
+     "reason": "نسيت الجزء الأول."
+    },
+    {
+     "option_index": 3,
+     "option_text": "200",
+     "reason": "نسيت الجزء التاني."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q10",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 51 × 6. What is the answer?",
+   "options": [
+    "300",
+    "6",
+    "306",
+    "301"
+   ],
+   "correct_index": 2,
+   "answer": "306",
+   "explanation": "300 + 6 = 306.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "300",
+     "reason": "نسيت الجزء التاني."
+    },
+    {
+     "option_index": 1,
+     "option_text": "6",
+     "reason": "نسيت الجزء الأول."
+    },
+    {
+     "option_index": 3,
+     "option_text": "301",
+     "reason": "جمعت الآحاد بدون ضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q11",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 26 × 7. What is the answer?",
+   "options": [
+    "140",
+    "42",
+    "182",
+    "146"
+   ],
+   "correct_index": 2,
+   "answer": "182",
+   "explanation": "140 + 42 = 182.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "140",
+     "reason": "نسيت الجزء التاني."
+    },
+    {
+     "option_index": 1,
+     "option_text": "42",
+     "reason": "نسيت الجزء الأول."
+    },
+    {
+     "option_index": 3,
+     "option_text": "146",
+     "reason": "جمعت الآحاد بدون ضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q12",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "generated",
+   "question": "Add the partial products of 38 × 4. What is the answer?",
+   "options": [
+    "152",
+    "32",
+    "120",
+    "128"
+   ],
+   "correct_index": 0,
+   "answer": "152",
+   "explanation": "120 + 32 = 152.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "32",
+     "reason": "نسيت الجزء الأول."
+    },
+    {
+     "option_index": 2,
+     "option_text": "120",
+     "reason": "نسيت الجزء التاني."
+    },
+    {
+     "option_index": 3,
+     "option_text": "128",
+     "reason": "جمعت الآحاد بدون ضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 45 × 6?",
+   "options": [
+    "240 and 30",
+    "240 and 5",
+    "40 and 5",
+    "270 and 30"
+   ],
+   "correct_index": 0,
+   "answer": "240 and 30",
+   "explanation": "40 × 6 = 240، و5 × 6 = 30.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "240 and 5",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "40 and 5",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "270 and 30",
+     "reason": "الأول ناتج نهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 56 × 7?",
+   "options": [
+    "350 and 6",
+    "392 and 42",
+    "50 and 6",
+    "350 and 42"
+   ],
+   "correct_index": 3,
+   "answer": "350 and 42",
+   "explanation": "50 × 7 = 350، و6 × 7 = 42.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "350 and 6",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "392 and 42",
+     "reason": "الأول ناتج نهائي."
+    },
+    {
+     "option_index": 2,
+     "option_text": "50 and 6",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 67 × 8?",
+   "options": [
+    "480 and 7",
+    "536 and 56",
+    "60 and 7",
+    "480 and 56"
+   ],
+   "correct_index": 3,
+   "answer": "480 and 56",
+   "explanation": "60 × 8 = 480، و7 × 8 = 56.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "480 and 7",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "536 and 56",
+     "reason": "الأول ناتج نهائي."
+    },
+    {
+     "option_index": 2,
+     "option_text": "60 and 7",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 78 × 9?",
+   "options": [
+    "630 and 8",
+    "630 and 72",
+    "702 and 72",
+    "70 and 8"
+   ],
+   "correct_index": 1,
+   "answer": "630 and 72",
+   "explanation": "70 × 9 = 630، و8 × 9 = 72.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "630 and 8",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "702 and 72",
+     "reason": "الأول ناتج نهائي."
+    },
+    {
+     "option_index": 3,
+     "option_text": "70 and 8",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 89 × 5?",
+   "options": [
+    "80 and 9",
+    "400 and 9",
+    "400 and 45",
+    "445 and 45"
+   ],
+   "correct_index": 2,
+   "answer": "400 and 45",
+   "explanation": "80 × 5 = 400، و9 × 5 = 45.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "80 and 9",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "400 and 9",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "445 and 45",
+     "reason": "الأول ناتج نهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "What are the two partial products of 92 × 6?",
+   "options": [
+    "90 and 2",
+    "540 and 2",
+    "540 and 12",
+    "552 and 12"
+   ],
+   "correct_index": 2,
+   "answer": "540 and 12",
+   "explanation": "90 × 6 = 540، و2 × 6 = 12.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "90 and 2",
+     "reason": "دي الأجزاء مش نواتج الضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "540 and 2",
+     "reason": "التاني مش مضروب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "552 and 12",
+     "reason": "الأول ناتج نهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 123 × 4 = ?",
+   "options": [
+    "480",
+    "492",
+    "400",
+    "127"
+   ],
+   "correct_index": 1,
+   "answer": "492",
+   "explanation": "100 × 4 = 400، و20 × 4 = 80، و3 × 4 = 12 → المجموع 492.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "480",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "400",
+     "reason": "نسيت باقي الأجزاء."
+    },
+    {
+     "option_index": 3,
+     "option_text": "127",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 214 × 3 = ?",
+   "options": [
+    "642",
+    "630",
+    "217",
+    "600"
+   ],
+   "correct_index": 0,
+   "answer": "642",
+   "explanation": "200 × 3 = 600، و10 × 3 = 30، و4 × 3 = 12 → المجموع 642.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "630",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "217",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "600",
+     "reason": "نسيت باقي الأجزاء."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 321 × 5 = ?",
+   "options": [
+    "1605",
+    "1600",
+    "326",
+    "1500"
+   ],
+   "correct_index": 0,
+   "answer": "1605",
+   "explanation": "300 × 5 = 1500، و20 × 5 = 100، و1 × 5 = 5 → المجموع 1605.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1600",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "326",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1500",
+     "reason": "نسيت باقي الأجزاء."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 432 × 2 = ?",
+   "options": [
+    "800",
+    "864",
+    "860",
+    "434"
+   ],
+   "correct_index": 1,
+   "answer": "864",
+   "explanation": "400 × 2 = 800، و30 × 2 = 60، و2 × 2 = 4 → المجموع 864.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "800",
+     "reason": "نسيت باقي الأجزاء."
+    },
+    {
+     "option_index": 2,
+     "option_text": "860",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 3,
+     "option_text": "434",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 231 × 6 = ?",
+   "options": [
+    "1386",
+    "1200",
+    "1380",
+    "237"
+   ],
+   "correct_index": 0,
+   "answer": "1386",
+   "explanation": "200 × 6 = 1200، و30 × 6 = 180، و1 × 6 = 6 → المجموع 1386.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1200",
+     "reason": "نسيت باقي الأجزاء."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1380",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 3,
+     "option_text": "237",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "generated",
+   "question": "Use partial products: 142 × 7 = ?",
+   "options": [
+    "980",
+    "994",
+    "149",
+    "700"
+   ],
+   "correct_index": 1,
+   "answer": "994",
+   "explanation": "100 × 7 = 700، و40 × 7 = 280، و2 × 7 = 14 → المجموع 994.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "980",
+     "reason": "نسيت جزء الآحاد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "149",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "700",
+     "reason": "نسيت باقي الأجزاء."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q25",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 24 × 13",
+   "options": [
+    "302",
+    "200",
+    "312",
+    "37"
+   ],
+   "correct_index": 2,
+   "answer": "312",
+   "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "302",
+     "reason": "ناقص ١٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "200",
+     "reason": "ضربت العشرات بس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "37",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q26",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 32 × 14",
+   "options": [
+    "46",
+    "448",
+    "300",
+    "438"
+   ],
+   "correct_index": 1,
+   "answer": "448",
+   "explanation": "32 × 14 = 448 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "46",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 2,
+     "option_text": "300",
+     "reason": "ضربت العشرات بس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "438",
+     "reason": "ناقص ١٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q27",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 21 × 16",
+   "options": [
+    "200",
+    "37",
+    "336",
+    "326"
+   ],
+   "correct_index": 2,
+   "answer": "336",
+   "explanation": "21 × 16 = 336 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "200",
+     "reason": "ضربت العشرات بس."
+    },
+    {
+     "option_index": 1,
+     "option_text": "37",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "326",
+     "reason": "ناقص ١٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q28",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 15 × 22",
+   "options": [
+    "320",
+    "37",
+    "330",
+    "200"
+   ],
+   "correct_index": 2,
+   "answer": "330",
+   "explanation": "15 × 22 = 330 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "320",
+     "reason": "ناقص ١٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "37",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "200",
+     "reason": "ضربت العشرات بس."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q29",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 18 × 21",
+   "options": [
+    "368",
+    "200",
+    "39",
+    "378"
+   ],
+   "correct_index": 3,
+   "answer": "378",
+   "explanation": "18 × 21 = 378 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "368",
+     "reason": "ناقص ١٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "200",
+     "reason": "ضربت العشرات بس."
+    },
+    {
+     "option_index": 2,
+     "option_text": "39",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q30",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Use partial products to multiply 26 × 12",
+   "options": [
+    "38",
+    "200",
+    "312",
+    "302"
+   ],
+   "correct_index": 2,
+   "answer": "312",
+   "explanation": "26 × 12 = 312 (٤ نواتج جزئية).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "38",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "200",
+     "reason": "ضربت العشرات بس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "302",
+     "reason": "ناقص ١٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q31",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 35 × 24?",
+   "options": [
+    "600, 100, 120, 20",
+    "840",
+    "35, 24",
+    "600, 100, 20"
+   ],
+   "correct_index": 0,
+   "answer": "600, 100, 120, 20",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "840",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 2,
+     "option_text": "35, 24",
+     "reason": "دي الأعداد مش النواتج."
+    },
+    {
+     "option_index": 3,
+     "option_text": "600, 100, 20",
+     "reason": "ناقص جزء."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q32",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 46 × 13?",
+   "options": [
+    "400, 60, 18",
+    "598",
+    "400, 60, 120, 18",
+    "46, 13"
+   ],
+   "correct_index": 2,
+   "answer": "400, 60, 120, 18",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "400, 60, 18",
+     "reason": "ناقص جزء."
+    },
+    {
+     "option_index": 1,
+     "option_text": "598",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 3,
+     "option_text": "46, 13",
+     "reason": "دي الأعداد مش النواتج."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q33",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 57 × 12?",
+   "options": [
+    "57, 12",
+    "500, 70, 14",
+    "500, 70, 100, 14",
+    "684"
+   ],
+   "correct_index": 2,
+   "answer": "500, 70, 100, 14",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "57, 12",
+     "reason": "دي الأعداد مش النواتج."
+    },
+    {
+     "option_index": 1,
+     "option_text": "500, 70, 14",
+     "reason": "ناقص جزء."
+    },
+    {
+     "option_index": 3,
+     "option_text": "684",
+     "reason": "ده الناتج النهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q34",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 68 × 15?",
+   "options": [
+    "600, 80, 40",
+    "1020",
+    "600, 80, 300, 40",
+    "68, 15"
+   ],
+   "correct_index": 2,
+   "answer": "600, 80, 300, 40",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "600, 80, 40",
+     "reason": "ناقص جزء."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1020",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 3,
+     "option_text": "68, 15",
+     "reason": "دي الأعداد مش النواتج."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q35",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 72 × 23?",
+   "options": [
+    "72, 23",
+    "1400, 40, 6",
+    "1400, 40, 210, 6",
+    "1656"
+   ],
+   "correct_index": 2,
+   "answer": "1400, 40, 210, 6",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "72, 23",
+     "reason": "دي الأعداد مش النواتج."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1400, 40, 6",
+     "reason": "ناقص جزء."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1656",
+     "reason": "ده الناتج النهائي."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q36",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "generated",
+   "question": "Which is the correct set of partial products for 84 × 12?",
+   "options": [
+    "1008",
+    "84, 12",
+    "800, 40, 8",
+    "800, 40, 160, 8"
+   ],
+   "correct_index": 3,
+   "answer": "800, 40, 160, 8",
+   "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1008",
+     "reason": "ده الناتج النهائي."
+    },
+    {
+     "option_index": 1,
+     "option_text": "84, 12",
+     "reason": "دي الأعداد مش النواتج."
+    },
+    {
+     "option_index": 2,
+     "option_text": "800, 40, 8",
+     "reason": "ناقص جزء."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q37",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 46 × 25",
+   "options": [
+    "71",
+    "1250",
+    "1050",
+    "1150"
+   ],
+   "correct_index": 3,
+   "answer": "1150",
+   "explanation": "46 × 25 = 1150.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "71",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1250",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1050",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q38",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 38 × 32",
+   "options": [
+    "1316",
+    "1216",
+    "70",
+    "1116"
+   ],
+   "correct_index": 1,
+   "answer": "1216",
+   "explanation": "38 × 32 = 1216.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1316",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 2,
+     "option_text": "70",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1116",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q39",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 57 × 41",
+   "options": [
+    "2437",
+    "98",
+    "2337",
+    "2237"
+   ],
+   "correct_index": 2,
+   "answer": "2337",
+   "explanation": "57 × 41 = 2337.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2437",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "98",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2237",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q40",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 63 × 24",
+   "options": [
+    "1412",
+    "87",
+    "1612",
+    "1512"
+   ],
+   "correct_index": 3,
+   "answer": "1512",
+   "explanation": "63 × 24 = 1512.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1412",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "87",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1612",
+     "reason": "زيادة ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q41",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 72 × 36",
+   "options": [
+    "108",
+    "2692",
+    "2592",
+    "2492"
+   ],
+   "correct_index": 2,
+   "answer": "2592",
+   "explanation": "72 × 36 = 2592.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "108",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2692",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2492",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q42",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "Find the product: 85 × 23",
+   "options": [
+    "108",
+    "2055",
+    "1855",
+    "1955"
+   ],
+   "correct_index": 3,
+   "answer": "1955",
+   "explanation": "85 × 23 = 1955.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "108",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2055",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1855",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q43",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 24 boxes of 15 items each, and each item costs 3 pounds. What is the total value?",
+   "options": [
+    "1080",
+    "42",
+    "108",
+    "360"
+   ],
+   "correct_index": 0,
+   "answer": "1080",
+   "explanation": "24 × 15 = 360 عنصر، × 3 = 1080 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "42",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 2,
+     "option_text": "108",
+     "reason": "ناقص صفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "360",
+     "reason": "ده عدد العناصر بس."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q44",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 32 boxes of 12 items each, and each item costs 5 pounds. What is the total value?",
+   "options": [
+    "192",
+    "384",
+    "49",
+    "1920"
+   ],
+   "correct_index": 3,
+   "answer": "1920",
+   "explanation": "32 × 12 = 384 عنصر، × 5 = 1920 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "192",
+     "reason": "ناقص صفر."
+    },
+    {
+     "option_index": 1,
+     "option_text": "384",
+     "reason": "ده عدد العناصر بس."
+    },
+    {
+     "option_index": 2,
+     "option_text": "49",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q45",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 45 boxes of 13 items each, and each item costs 2 pounds. What is the total value?",
+   "options": [
+    "60",
+    "1170",
+    "117",
+    "585"
+   ],
+   "correct_index": 1,
+   "answer": "1170",
+   "explanation": "45 × 13 = 585 عنصر، × 2 = 1170 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "60",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 2,
+     "option_text": "117",
+     "reason": "ناقص صفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "585",
+     "reason": "ده عدد العناصر بس."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q46",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 56 boxes of 21 items each, and each item costs 4 pounds. What is the total value?",
+   "options": [
+    "81",
+    "1176",
+    "470",
+    "4704"
+   ],
+   "correct_index": 3,
+   "answer": "4704",
+   "explanation": "56 × 21 = 1176 عنصر، × 4 = 4704 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "81",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1176",
+     "reason": "ده عدد العناصر بس."
+    },
+    {
+     "option_index": 2,
+     "option_text": "470",
+     "reason": "ناقص صفر."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q47",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 63 boxes of 15 items each, and each item costs 3 pounds. What is the total value?",
+   "options": [
+    "283",
+    "2835",
+    "945",
+    "81"
+   ],
+   "correct_index": 1,
+   "answer": "2835",
+   "explanation": "63 × 15 = 945 عنصر، × 3 = 2835 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "283",
+     "reason": "ناقص صفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "945",
+     "reason": "ده عدد العناصر بس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "81",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q48",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "generated",
+   "question": "A shop sells 72 boxes of 14 items each, and each item costs 5 pounds. What is the total value?",
+   "options": [
+    "91",
+    "1008",
+    "504",
+    "5040"
+   ],
+   "correct_index": 3,
+   "answer": "5040",
+   "explanation": "72 × 14 = 1008 عنصر، × 5 = 5040 جنيه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "91",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1008",
+     "reason": "ده عدد العناصر بس."
+    },
+    {
+     "option_index": 2,
+     "option_text": "504",
+     "reason": "ناقص صفر."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q49",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 125 × 24",
+   "options": [
+    "149",
+    "2900",
+    "3100",
+    "3000"
+   ],
+   "correct_index": 3,
+   "answer": "3000",
+   "explanation": "125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "149",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2900",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3100",
+     "reason": "زيادة ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q50",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 216 × 15",
+   "options": [
+    "3140",
+    "3340",
+    "3240",
+    "231"
+   ],
+   "correct_index": 2,
+   "answer": "3240",
+   "explanation": "216 × 15 = 3240 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3140",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3340",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 3,
+     "option_text": "231",
+     "reason": "جمعت."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q51",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 134 × 32",
+   "options": [
+    "166",
+    "4188",
+    "4288",
+    "4388"
+   ],
+   "correct_index": 2,
+   "answer": "4288",
+   "explanation": "134 × 32 = 4288 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "166",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4188",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4388",
+     "reason": "زيادة ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q52",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 145 × 22",
+   "options": [
+    "167",
+    "3190",
+    "3090",
+    "3290"
+   ],
+   "correct_index": 1,
+   "answer": "3190",
+   "explanation": "145 × 22 = 3190 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "167",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3090",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3290",
+     "reason": "زيادة ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q53",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 236 × 14",
+   "options": [
+    "3304",
+    "3204",
+    "250",
+    "3404"
+   ],
+   "correct_index": 0,
+   "answer": "3304",
+   "explanation": "236 × 14 = 3304 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3204",
+     "reason": "ناقص ١٠٠."
+    },
+    {
+     "option_index": 2,
+     "option_text": "250",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3404",
+     "reason": "زيادة ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q54",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Find the product: 152 × 25",
+   "options": [
+    "177",
+    "3900",
+    "3800",
+    "3700"
+   ],
+   "correct_index": 2,
+   "answer": "3800",
+   "explanation": "152 × 25 = 3800 (بالتجزئة: ٣ أو ٤ نواتج).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "177",
+     "reason": "جمعت."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3900",
+     "reason": "زيادة ١٠٠."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3700",
+     "reason": "ناقص ١٠٠."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q55",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 19 = 20 − 1: 19 × 24",
+   "options": [
+    "480",
+    "4800",
+    "504",
+    "456"
+   ],
+   "correct_index": 3,
+   "answer": "456",
+   "explanation": "19 × 24 = (20 × 24) − 24 = 456.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "480",
+     "reason": "نسيت تطرح 24."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4800",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "504",
+     "reason": "زودت بدل ما تطرح."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q56",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 29 = 30 − 1: 29 × 15",
+   "options": [
+    "465",
+    "450",
+    "4500",
+    "435"
+   ],
+   "correct_index": 3,
+   "answer": "435",
+   "explanation": "29 × 15 = (30 × 15) − 15 = 435.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "465",
+     "reason": "زودت بدل ما تطرح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "450",
+     "reason": "نسيت تطرح 15."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4500",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q57",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 39 = 40 − 1: 39 × 12",
+   "options": [
+    "468",
+    "480",
+    "4800",
+    "492"
+   ],
+   "correct_index": 0,
+   "answer": "468",
+   "explanation": "39 × 12 = (40 × 12) − 12 = 468.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "480",
+     "reason": "نسيت تطرح 12."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4800",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "492",
+     "reason": "زودت بدل ما تطرح."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q58",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 49 = 50 − 1: 49 × 21",
+   "options": [
+    "10500",
+    "1029",
+    "1071",
+    "1050"
+   ],
+   "correct_index": 1,
+   "answer": "1029",
+   "explanation": "49 × 21 = (50 × 21) − 21 = 1029.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10500",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1071",
+     "reason": "زودت بدل ما تطرح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1050",
+     "reason": "نسيت تطرح 21."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q59",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 59 = 60 − 1: 59 × 13",
+   "options": [
+    "7800",
+    "780",
+    "793",
+    "767"
+   ],
+   "correct_index": 3,
+   "answer": "767",
+   "explanation": "59 × 13 = (60 × 13) − 13 = 767.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "7800",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "780",
+     "reason": "نسيت تطرح 13."
+    },
+    {
+     "option_index": 2,
+     "option_text": "793",
+     "reason": "زودت بدل ما تطرح."
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-q60",
+   "difficulty": 5,
+   "difficulty_label": "صعب جدًا",
+   "origin": "generated",
+   "question": "Compute using 69 = 70 − 1: 69 × 11",
+   "options": [
+    "759",
+    "7700",
+    "781",
+    "770"
+   ],
+   "correct_index": 0,
+   "answer": "759",
+   "explanation": "69 × 11 = (70 × 11) − 11 = 759.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "7700",
+     "reason": "قيمة مش صح — راجع الخانة والحساب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "781",
+     "reason": "زودت بدل ما تطرح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "770",
+     "reason": "نسيت تطرح 11."
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "m7-l3-exam-1",
+   "order": 1,
+   "title": "امتحان المستوى الأول — مستوى أول: الأساسيات",
+   "level": 1,
+   "level_label": "مستوى أول: الأساسيات",
+   "total_score": 100,
+   "pass_percentage": 50,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "m7-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q01",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 23 × 4: first partial product?",
+      "options": [
+       "80",
+       "92",
+       "12",
+       "24"
+      ],
+      "correct_index": 0,
+      "answer": "80",
+      "explanation": "الجزء الأول = 20 × 4 = 80.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "92",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 2,
+        "option_text": "12",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 3,
+        "option_text": "24",
+        "reason": "جمعت بدل ما تضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q02",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 34 × 3: first partial product?",
+      "options": [
+       "12",
+       "33",
+       "90",
+       "102"
+      ],
+      "correct_index": 2,
+      "answer": "90",
+      "explanation": "الجزء الأول = 30 × 3 = 90.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 1,
+        "option_text": "33",
+        "reason": "جمعت بدل ما تضرب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "102",
+        "reason": "ده الناتج النهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q03",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 42 × 5: first partial product?",
+      "options": [
+       "200",
+       "210",
+       "10",
+       "45"
+      ],
+      "correct_index": 0,
+      "answer": "200",
+      "explanation": "الجزء الأول = 40 × 5 = 200.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "210",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 2,
+        "option_text": "10",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 3,
+        "option_text": "45",
+        "reason": "جمعت بدل ما تضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q04",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 51 × 6: first partial product?",
+      "options": [
+       "6",
+       "56",
+       "306",
+       "300"
+      ],
+      "correct_index": 3,
+      "answer": "300",
+      "explanation": "الجزء الأول = 50 × 6 = 300.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 1,
+        "option_text": "56",
+        "reason": "جمعت بدل ما تضرب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "306",
+        "reason": "ده الناتج النهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q05",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 26 × 7: first partial product?",
+      "options": [
+       "140",
+       "42",
+       "27",
+       "182"
+      ],
+      "correct_index": 0,
+      "answer": "140",
+      "explanation": "الجزء الأول = 20 × 7 = 140.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "42",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 2,
+        "option_text": "27",
+        "reason": "جمعت بدل ما تضرب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "182",
+        "reason": "ده الناتج النهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q06",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Partial products for 38 × 4: first partial product?",
+      "options": [
+       "152",
+       "32",
+       "34",
+       "120"
+      ],
+      "correct_index": 3,
+      "answer": "120",
+      "explanation": "الجزء الأول = 30 × 4 = 120.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "152",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 1,
+        "option_text": "32",
+        "reason": "ده الجزء التاني."
+       },
+       {
+        "option_index": 2,
+        "option_text": "34",
+        "reason": "جمعت بدل ما تضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q07",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Add the partial products of 23 × 4. What is the answer?",
+      "options": [
+       "83",
+       "80",
+       "92",
+       "12"
+      ],
+      "correct_index": 2,
+      "answer": "92",
+      "explanation": "80 + 12 = 92.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "83",
+        "reason": "جمعت الآحاد بدون ضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "80",
+        "reason": "نسيت الجزء التاني."
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "نسيت الجزء الأول."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q08",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Add the partial products of 34 × 3. What is the answer?",
+      "options": [
+       "90",
+       "12",
+       "94",
+       "102"
+      ],
+      "correct_index": 3,
+      "answer": "102",
+      "explanation": "90 + 12 = 102.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "90",
+        "reason": "نسيت الجزء التاني."
+       },
+       {
+        "option_index": 1,
+        "option_text": "12",
+        "reason": "نسيت الجزء الأول."
+       },
+       {
+        "option_index": 2,
+        "option_text": "94",
+        "reason": "جمعت الآحاد بدون ضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q13",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 45 × 6?",
+      "options": [
+       "240 and 30",
+       "240 and 5",
+       "40 and 5",
+       "270 and 30"
+      ],
+      "correct_index": 0,
+      "answer": "240 and 30",
+      "explanation": "40 × 6 = 240، و5 × 6 = 30.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "240 and 5",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "40 and 5",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "270 and 30",
+        "reason": "الأول ناتج نهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q14",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 56 × 7?",
+      "options": [
+       "350 and 6",
+       "392 and 42",
+       "50 and 6",
+       "350 and 42"
+      ],
+      "correct_index": 3,
+      "answer": "350 and 42",
+      "explanation": "50 × 7 = 350، و6 × 7 = 42.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "350 and 6",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "392 and 42",
+        "reason": "الأول ناتج نهائي."
+       },
+       {
+        "option_index": 2,
+        "option_text": "50 and 6",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-2",
+   "order": 2,
+   "title": "امتحان المستوى الثاني — مستوى ثانٍ: خطوة أعلى",
+   "level": 2,
+   "level_label": "مستوى ثانٍ: خطوة أعلى",
+   "total_score": 100,
+   "pass_percentage": 55,
+   "pass_score": 55,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "m7-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q15",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 67 × 8?",
+      "options": [
+       "480 and 7",
+       "536 and 56",
+       "60 and 7",
+       "480 and 56"
+      ],
+      "correct_index": 3,
+      "answer": "480 and 56",
+      "explanation": "60 × 8 = 480، و7 × 8 = 56.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "480 and 7",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "536 and 56",
+        "reason": "الأول ناتج نهائي."
+       },
+       {
+        "option_index": 2,
+        "option_text": "60 and 7",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q16",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 78 × 9?",
+      "options": [
+       "630 and 8",
+       "630 and 72",
+       "702 and 72",
+       "70 and 8"
+      ],
+      "correct_index": 1,
+      "answer": "630 and 72",
+      "explanation": "70 × 9 = 630، و8 × 9 = 72.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "630 and 8",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "702 and 72",
+        "reason": "الأول ناتج نهائي."
+       },
+       {
+        "option_index": 3,
+        "option_text": "70 and 8",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q17",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 89 × 5?",
+      "options": [
+       "80 and 9",
+       "400 and 9",
+       "400 and 45",
+       "445 and 45"
+      ],
+      "correct_index": 2,
+      "answer": "400 and 45",
+      "explanation": "80 × 5 = 400، و9 × 5 = 45.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "80 and 9",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "400 and 9",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "445 and 45",
+        "reason": "الأول ناتج نهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q18",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 92 × 6?",
+      "options": [
+       "90 and 2",
+       "540 and 2",
+       "540 and 12",
+       "552 and 12"
+      ],
+      "correct_index": 2,
+      "answer": "540 and 12",
+      "explanation": "90 × 6 = 540، و2 × 6 = 12.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "90 and 2",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "540 and 2",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "552 and 12",
+        "reason": "الأول ناتج نهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q19",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 123 × 4 = ?",
+      "options": [
+       "480",
+       "492",
+       "400",
+       "127"
+      ],
+      "correct_index": 1,
+      "answer": "492",
+      "explanation": "100 × 4 = 400، و20 × 4 = 80، و3 × 4 = 12 → المجموع 492.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "480",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "400",
+        "reason": "نسيت باقي الأجزاء."
+       },
+       {
+        "option_index": 3,
+        "option_text": "127",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q20",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 214 × 3 = ?",
+      "options": [
+       "642",
+       "630",
+       "217",
+       "600"
+      ],
+      "correct_index": 0,
+      "answer": "642",
+      "explanation": "200 × 3 = 600، و10 × 3 = 30، و4 × 3 = 12 → المجموع 642.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "630",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "217",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "600",
+        "reason": "نسيت باقي الأجزاء."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q21",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 321 × 5 = ?",
+      "options": [
+       "1605",
+       "1600",
+       "326",
+       "1500"
+      ],
+      "correct_index": 0,
+      "answer": "1605",
+      "explanation": "300 × 5 = 1500، و20 × 5 = 100، و1 × 5 = 5 → المجموع 1605.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1600",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "326",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1500",
+        "reason": "نسيت باقي الأجزاء."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q22",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 432 × 2 = ?",
+      "options": [
+       "800",
+       "864",
+       "860",
+       "434"
+      ],
+      "correct_index": 1,
+      "answer": "864",
+      "explanation": "400 × 2 = 800، و30 × 2 = 60، و2 × 2 = 4 → المجموع 864.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "800",
+        "reason": "نسيت باقي الأجزاء."
+       },
+       {
+        "option_index": 2,
+        "option_text": "860",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 3,
+        "option_text": "434",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q25",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 24 × 13",
+      "options": [
+       "302",
+       "200",
+       "312",
+       "37"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "37",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q26",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 32 × 14",
+      "options": [
+       "46",
+       "448",
+       "300",
+       "438"
+      ],
+      "correct_index": 1,
+      "answer": "448",
+      "explanation": "32 × 14 = 448 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "46",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 2,
+        "option_text": "300",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "438",
+        "reason": "ناقص ١٠."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-3",
+   "order": 3,
+   "title": "امتحان المستوى الثالث — مستوى ثالث: متوسط",
+   "level": 3,
+   "level_label": "مستوى ثالث: متوسط",
+   "total_score": 100,
+   "pass_percentage": 60,
+   "pass_score": 60,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "m7-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q27",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 21 × 16",
+      "options": [
+       "200",
+       "37",
+       "336",
+       "326"
+      ],
+      "correct_index": 2,
+      "answer": "336",
+      "explanation": "21 × 16 = 336 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 1,
+        "option_text": "37",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "326",
+        "reason": "ناقص ١٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q28",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 15 × 22",
+      "options": [
+       "320",
+       "37",
+       "330",
+       "200"
+      ],
+      "correct_index": 2,
+      "answer": "330",
+      "explanation": "15 × 22 = 330 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "320",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "37",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q29",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 18 × 21",
+      "options": [
+       "368",
+       "200",
+       "39",
+       "378"
+      ],
+      "correct_index": 3,
+      "answer": "378",
+      "explanation": "18 × 21 = 378 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "368",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 2,
+        "option_text": "39",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q30",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 26 × 12",
+      "options": [
+       "38",
+       "200",
+       "312",
+       "302"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "26 × 12 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "38",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q31",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 35 × 24?",
+      "options": [
+       "600, 100, 120, 20",
+       "840",
+       "35, 24",
+       "600, 100, 20"
+      ],
+      "correct_index": 0,
+      "answer": "600, 100, 120, 20",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "840",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 2,
+        "option_text": "35, 24",
+        "reason": "دي الأعداد مش النواتج."
+       },
+       {
+        "option_index": 3,
+        "option_text": "600, 100, 20",
+        "reason": "ناقص جزء."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q32",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 46 × 13?",
+      "options": [
+       "400, 60, 18",
+       "598",
+       "400, 60, 120, 18",
+       "46, 13"
+      ],
+      "correct_index": 2,
+      "answer": "400, 60, 120, 18",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "400, 60, 18",
+        "reason": "ناقص جزء."
+       },
+       {
+        "option_index": 1,
+        "option_text": "598",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 3,
+        "option_text": "46, 13",
+        "reason": "دي الأعداد مش النواتج."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q33",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 57 × 12?",
+      "options": [
+       "57, 12",
+       "500, 70, 14",
+       "500, 70, 100, 14",
+       "684"
+      ],
+      "correct_index": 2,
+      "answer": "500, 70, 100, 14",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "57, 12",
+        "reason": "دي الأعداد مش النواتج."
+       },
+       {
+        "option_index": 1,
+        "option_text": "500, 70, 14",
+        "reason": "ناقص جزء."
+       },
+       {
+        "option_index": 3,
+        "option_text": "684",
+        "reason": "ده الناتج النهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q34",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 68 × 15?",
+      "options": [
+       "600, 80, 40",
+       "1020",
+       "600, 80, 300, 40",
+       "68, 15"
+      ],
+      "correct_index": 2,
+      "answer": "600, 80, 300, 40",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "600, 80, 40",
+        "reason": "ناقص جزء."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1020",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 3,
+        "option_text": "68, 15",
+        "reason": "دي الأعداد مش النواتج."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q38",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 38 × 32",
+      "options": [
+       "1316",
+       "1216",
+       "70",
+       "1116"
+      ],
+      "correct_index": 1,
+      "answer": "1216",
+      "explanation": "38 × 32 = 1216.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1316",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "70",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1116",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-4",
+   "order": 4,
+   "title": "امتحان المستوى الرابع — مستوى رابع: أصعب",
+   "level": 4,
+   "level_label": "مستوى رابع: أصعب",
+   "total_score": 100,
+   "pass_percentage": 65,
+   "pass_score": 65,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "m7-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q39",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 57 × 41",
+      "options": [
+       "2437",
+       "98",
+       "2337",
+       "2237"
+      ],
+      "correct_index": 2,
+      "answer": "2337",
+      "explanation": "57 × 41 = 2337.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2437",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "98",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2237",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q40",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 63 × 24",
+      "options": [
+       "1412",
+       "87",
+       "1612",
+       "1512"
+      ],
+      "correct_index": 3,
+      "answer": "1512",
+      "explanation": "63 × 24 = 1512.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1412",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "87",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1612",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q41",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 72 × 36",
+      "options": [
+       "108",
+       "2692",
+       "2592",
+       "2492"
+      ],
+      "correct_index": 2,
+      "answer": "2592",
+      "explanation": "72 × 36 = 2592.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "108",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2692",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2492",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q42",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 85 × 23",
+      "options": [
+       "108",
+       "2055",
+       "1855",
+       "1955"
+      ],
+      "correct_index": 3,
+      "answer": "1955",
+      "explanation": "85 × 23 = 1955.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "108",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2055",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1855",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q43",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 24 boxes of 15 items each, and each item costs 3 pounds. What is the total value?",
+      "options": [
+       "1080",
+       "42",
+       "108",
+       "360"
+      ],
+      "correct_index": 0,
+      "answer": "1080",
+      "explanation": "24 × 15 = 360 عنصر، × 3 = 1080 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "42",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 2,
+        "option_text": "108",
+        "reason": "ناقص صفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "360",
+        "reason": "ده عدد العناصر بس."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q44",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 32 boxes of 12 items each, and each item costs 5 pounds. What is the total value?",
+      "options": [
+       "192",
+       "384",
+       "49",
+       "1920"
+      ],
+      "correct_index": 3,
+      "answer": "1920",
+      "explanation": "32 × 12 = 384 عنصر، × 5 = 1920 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "192",
+        "reason": "ناقص صفر."
+       },
+       {
+        "option_index": 1,
+        "option_text": "384",
+        "reason": "ده عدد العناصر بس."
+       },
+       {
+        "option_index": 2,
+        "option_text": "49",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q45",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 45 boxes of 13 items each, and each item costs 2 pounds. What is the total value?",
+      "options": [
+       "60",
+       "1170",
+       "117",
+       "585"
+      ],
+      "correct_index": 1,
+      "answer": "1170",
+      "explanation": "45 × 13 = 585 عنصر، × 2 = 1170 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "60",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 2,
+        "option_text": "117",
+        "reason": "ناقص صفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "585",
+        "reason": "ده عدد العناصر بس."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q46",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 56 boxes of 21 items each, and each item costs 4 pounds. What is the total value?",
+      "options": [
+       "81",
+       "1176",
+       "470",
+       "4704"
+      ],
+      "correct_index": 3,
+      "answer": "4704",
+      "explanation": "56 × 21 = 1176 عنصر، × 4 = 4704 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "81",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1176",
+        "reason": "ده عدد العناصر بس."
+       },
+       {
+        "option_index": 2,
+        "option_text": "470",
+        "reason": "ناقص صفر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q49",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 125 × 24",
+      "options": [
+       "149",
+       "2900",
+       "3100",
+       "3000"
+      ],
+      "correct_index": 3,
+      "answer": "3000",
+      "explanation": "125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "149",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2900",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3100",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q50",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 216 × 15",
+      "options": [
+       "3140",
+       "3340",
+       "3240",
+       "231"
+      ],
+      "correct_index": 2,
+      "answer": "3240",
+      "explanation": "216 × 15 = 3240 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3140",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3340",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 3,
+        "option_text": "231",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-5",
+   "order": 5,
+   "title": "امتحان المستوى الخامس — مستوى خامس: تحدّي",
+   "level": 5,
+   "level_label": "مستوى خامس: تحدّي",
+   "total_score": 100,
+   "pass_percentage": 70,
+   "pass_score": 70,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "m7-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q51",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 134 × 32",
+      "options": [
+       "166",
+       "4188",
+       "4288",
+       "4388"
+      ],
+      "correct_index": 2,
+      "answer": "4288",
+      "explanation": "134 × 32 = 4288 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "166",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4188",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4388",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q52",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 145 × 22",
+      "options": [
+       "167",
+       "3190",
+       "3090",
+       "3290"
+      ],
+      "correct_index": 1,
+      "answer": "3190",
+      "explanation": "145 × 22 = 3190 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "167",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3090",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3290",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q53",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 236 × 14",
+      "options": [
+       "3304",
+       "3204",
+       "250",
+       "3404"
+      ],
+      "correct_index": 0,
+      "answer": "3304",
+      "explanation": "236 × 14 = 3304 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3204",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "250",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3404",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q54",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 152 × 25",
+      "options": [
+       "177",
+       "3900",
+       "3800",
+       "3700"
+      ],
+      "correct_index": 2,
+      "answer": "3800",
+      "explanation": "152 × 25 = 3800 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "177",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3900",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3700",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q55",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 19 = 20 − 1: 19 × 24",
+      "options": [
+       "480",
+       "4800",
+       "504",
+       "456"
+      ],
+      "correct_index": 3,
+      "answer": "456",
+      "explanation": "19 × 24 = (20 × 24) − 24 = 456.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "480",
+        "reason": "نسيت تطرح 24."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4800",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "504",
+        "reason": "زودت بدل ما تطرح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q56",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 29 = 30 − 1: 29 × 15",
+      "options": [
+       "465",
+       "450",
+       "4500",
+       "435"
+      ],
+      "correct_index": 3,
+      "answer": "435",
+      "explanation": "29 × 15 = (30 × 15) − 15 = 435.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "465",
+        "reason": "زودت بدل ما تطرح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "450",
+        "reason": "نسيت تطرح 15."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4500",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q47",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 63 boxes of 15 items each, and each item costs 3 pounds. What is the total value?",
+      "options": [
+       "283",
+       "2835",
+       "945",
+       "81"
+      ],
+      "correct_index": 1,
+      "answer": "2835",
+      "explanation": "63 × 15 = 945 عنصر، × 3 = 2835 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "283",
+        "reason": "ناقص صفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "945",
+        "reason": "ده عدد العناصر بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "81",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q48",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "A shop sells 72 boxes of 14 items each, and each item costs 5 pounds. What is the total value?",
+      "options": [
+       "91",
+       "1008",
+       "504",
+       "5040"
+      ],
+      "correct_index": 3,
+      "answer": "5040",
+      "explanation": "72 × 14 = 1008 عنصر، × 5 = 5040 جنيه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "91",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1008",
+        "reason": "ده عدد العناصر بس."
+       },
+       {
+        "option_index": 2,
+        "option_text": "504",
+        "reason": "ناقص صفر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q35",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 72 × 23?",
+      "options": [
+       "72, 23",
+       "1400, 40, 6",
+       "1400, 40, 210, 6",
+       "1656"
+      ],
+      "correct_index": 2,
+      "answer": "1400, 40, 210, 6",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "72, 23",
+        "reason": "دي الأعداد مش النواتج."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1400, 40, 6",
+        "reason": "ناقص جزء."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1656",
+        "reason": "ده الناتج النهائي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q36",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Which is the correct set of partial products for 84 × 12?",
+      "options": [
+       "1008",
+       "84, 12",
+       "800, 40, 8",
+       "800, 40, 160, 8"
+      ],
+      "correct_index": 3,
+      "answer": "800, 40, 160, 8",
+      "explanation": "النواتج الجزئية ٤: عشرات×عشرات، آحاد×عشرات، عشرات×آحاد، آحاد×آحاد.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1008",
+        "reason": "ده الناتج النهائي."
+       },
+       {
+        "option_index": 1,
+        "option_text": "84, 12",
+        "reason": "دي الأعداد مش النواتج."
+       },
+       {
+        "option_index": 2,
+        "option_text": "800, 40, 8",
+        "reason": "ناقص جزء."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-6",
+   "order": 6,
+   "title": "امتحان المستوى السادس — مستوى سادس: مراجعة شاملة",
+   "level": 6,
+   "level_label": "مستوى سادس: مراجعة شاملة",
+   "total_score": 100,
+   "pass_percentage": 65,
+   "pass_score": 65,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "m7-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q09",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Add the partial products of 42 × 5. What is the answer?",
+      "options": [
+       "202",
+       "10",
+       "210",
+       "200"
+      ],
+      "correct_index": 2,
+      "answer": "210",
+      "explanation": "200 + 10 = 210.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "202",
+        "reason": "جمعت الآحاد بدون ضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "نسيت الجزء الأول."
+       },
+       {
+        "option_index": 3,
+        "option_text": "200",
+        "reason": "نسيت الجزء التاني."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q23",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 231 × 6 = ?",
+      "options": [
+       "1386",
+       "1200",
+       "1380",
+       "237"
+      ],
+      "correct_index": 0,
+      "answer": "1386",
+      "explanation": "200 × 6 = 1200، و30 × 6 = 180، و1 × 6 = 6 → المجموع 1386.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1200",
+        "reason": "نسيت باقي الأجزاء."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1380",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 3,
+        "option_text": "237",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q25",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 24 × 13",
+      "options": [
+       "302",
+       "200",
+       "312",
+       "37"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "37",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q57",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 39 = 40 − 1: 39 × 12",
+      "options": [
+       "468",
+       "480",
+       "4800",
+       "492"
+      ],
+      "correct_index": 0,
+      "answer": "468",
+      "explanation": "39 × 12 = (40 × 12) − 12 = 468.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "480",
+        "reason": "نسيت تطرح 12."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4800",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "492",
+        "reason": "زودت بدل ما تطرح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q10",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "generated",
+      "question": "Add the partial products of 51 × 6. What is the answer?",
+      "options": [
+       "300",
+       "6",
+       "306",
+       "301"
+      ],
+      "correct_index": 2,
+      "answer": "306",
+      "explanation": "300 + 6 = 306.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "300",
+        "reason": "نسيت الجزء التاني."
+       },
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "نسيت الجزء الأول."
+       },
+       {
+        "option_index": 3,
+        "option_text": "301",
+        "reason": "جمعت الآحاد بدون ضرب."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q24",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "Use partial products: 142 × 7 = ?",
+      "options": [
+       "980",
+       "994",
+       "149",
+       "700"
+      ],
+      "correct_index": 1,
+      "answer": "994",
+      "explanation": "100 × 7 = 700، و40 × 7 = 280، و2 × 7 = 14 → المجموع 994.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "980",
+        "reason": "نسيت جزء الآحاد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "149",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 3,
+        "option_text": "700",
+        "reason": "نسيت باقي الأجزاء."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q25",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 24 × 13",
+      "options": [
+       "302",
+       "200",
+       "312",
+       "37"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "37",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q58",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 49 = 50 − 1: 49 × 21",
+      "options": [
+       "10500",
+       "1029",
+       "1071",
+       "1050"
+      ],
+      "correct_index": 1,
+      "answer": "1029",
+      "explanation": "49 × 21 = (50 × 21) − 21 = 1029.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10500",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1071",
+        "reason": "زودت بدل ما تطرح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1050",
+        "reason": "نسيت تطرح 21."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m7-l3-exam-7",
+   "order": 7,
+   "title": "امتحان المستوى السابع — مستوى سابع: الاختبار النهائي",
+   "level": 7,
+   "level_label": "مستوى سابع: الاختبار النهائي",
+   "total_score": 100,
+   "pass_percentage": 75,
+   "pass_score": 75,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "m7-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q59",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 59 = 60 − 1: 59 × 13",
+      "options": [
+       "7800",
+       "780",
+       "793",
+       "767"
+      ],
+      "correct_index": 3,
+      "answer": "767",
+      "explanation": "59 × 13 = (60 × 13) − 13 = 767.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "7800",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "780",
+        "reason": "نسيت تطرح 13."
+       },
+       {
+        "option_index": 2,
+        "option_text": "793",
+        "reason": "زودت بدل ما تطرح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q60",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Compute using 69 = 70 − 1: 69 × 11",
+      "options": [
+       "759",
+       "7700",
+       "781",
+       "770"
+      ],
+      "correct_index": 0,
+      "answer": "759",
+      "explanation": "69 × 11 = (70 × 11) − 11 = 759.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "7700",
+        "reason": "قيمة مش صح — راجع الخانة والحساب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "781",
+        "reason": "زودت بدل ما تطرح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "770",
+        "reason": "نسيت تطرح 11."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q49",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 125 × 24",
+      "options": [
+       "149",
+       "2900",
+       "3100",
+       "3000"
+      ],
+      "correct_index": 3,
+      "answer": "3000",
+      "explanation": "125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "149",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2900",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3100",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q49",
+      "difficulty": 5,
+      "difficulty_label": "صعب جدًا",
+      "origin": "generated",
+      "question": "Find the product: 125 × 24",
+      "options": [
+       "149",
+       "2900",
+       "3100",
+       "3000"
+      ],
+      "correct_index": 3,
+      "answer": "3000",
+      "explanation": "125 × 24 = 3000 (بالتجزئة: ٣ أو ٤ نواتج).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "149",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2900",
+        "reason": "ناقص ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3100",
+        "reason": "زيادة ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q37",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "generated",
+      "question": "Find the product: 46 × 25",
+      "options": [
+       "71",
+       "1250",
+       "1050",
+       "1150"
+      ],
+      "correct_index": 3,
+      "answer": "1150",
+      "explanation": "46 × 25 = 1150.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "71",
+        "reason": "جمعت."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1250",
+        "reason": "زيادة ١٠٠."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1050",
+        "reason": "ناقص ١٠٠."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q25",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 24 × 13",
+      "options": [
+       "302",
+       "200",
+       "312",
+       "37"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "37",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q25",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "generated",
+      "question": "Use partial products to multiply 24 × 13",
+      "options": [
+       "302",
+       "200",
+       "312",
+       "37"
+      ],
+      "correct_index": 2,
+      "answer": "312",
+      "explanation": "24 × 13 = 312 (٤ نواتج جزئية).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "302",
+        "reason": "ناقص ١٠."
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "ضربت العشرات بس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "37",
+        "reason": "جمعت."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "m7-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "m7-l3-q13",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "generated",
+      "question": "What are the two partial products of 45 × 6?",
+      "options": [
+       "240 and 30",
+       "240 and 5",
+       "40 and 5",
+       "270 and 30"
+      ],
+      "correct_index": 0,
+      "answer": "240 and 30",
+      "explanation": "40 × 6 = 240، و5 × 6 = 30.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "240 and 5",
+        "reason": "التاني مش مضروب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "40 and 5",
+        "reason": "دي الأجزاء مش نواتج الضرب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "270 and 30",
+        "reason": "الأول ناتج نهائي."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
