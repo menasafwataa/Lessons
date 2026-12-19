@@ -467,7 +467,7 @@
       if (videoLessons.length) {
         html += '<section class="unit vids-sec">' +
           '<div class="unit-h"><span class="u-n">🎬</span><b>فيديوهات المادة</b>' +
-          '<span class="u-c">' + videoLessons.length + ' فيديو</span></div>';
+          '<span class="u-c">' + DR.plural(videoLessons.length, 'فيديو واحد', 'فيديوهان', 'فيديوهات', 'فيديو') + '</span></div>';
         videoLessons.forEach(function (v) {
           html += '<a class="lesson-row vid-row" href="#/lesson/' + v.id + '">' +
             '<span class="lr-ico vid-ico">' + DR.icon('play') + '</span>' +
