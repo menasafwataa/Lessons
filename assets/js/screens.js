@@ -330,6 +330,31 @@
         });
         html += '</section>';
       });
+
+      // امتحانات سابقة: بتظهر بس لو المادة عندها ملف، ومقسومة على نوع الورقة
+      const past = (term && term.pastExams) || [];
+      if (past.length) {
+        const order = ['official_administered', 'official_model_paper', 'published_monthly_model', 'training'];
+        const groups = {};
+        past.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
+        html += '<section class="unit past-exams">' +
+          '<div class="unit-h"><span class="u-n">📄</span><b>امتحانات سابقة</b>' +
+          '<span class="u-c">' + past.length + ' ورقة</span></div>';
+        order.forEach(function (cls) {
+          const list = groups[cls];
+          if (!list || !list.length) return;
+          html += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
+            ' <span>' + list.length + '</span></div>';
+          list.forEach(function (e) {
+            html += '<div class="lesson-row past-row">' +
+              '<span class="lr-t"><b>' + esc(e.title) + '</b>' +
+              '<span>' + (e.year ? esc(e.year) + ' · ' : '') + (e.count ? e.count + ' سؤال' : '') +
+              (e.source ? ' · ' + esc(e.source) : '') + '</span></span></div>';
+          });
+          html += '</div>';
+        });
+        html += '</section>';
+      }
     }
 
     html += '</div></div>';

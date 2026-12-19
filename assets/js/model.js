@@ -16,6 +16,7 @@
   const URL_INDEX = 'content/index.json';
   const KEY_INDEX = 'drosi.index.v4';
   const KEY_TERM = 'drosi.term.v4:';
+  const KEY_PAST = 'drosi.past.v4:';
   const FORMAT = '4.0';
   const OLD_KEYS = /^drosi\.(index|term)\.v[123]/;   // صيغ قديمة من نسخ البرنامج القديمة
 
@@ -453,6 +454,64 @@
     return !!(t && t.loaded);
   };
 
+  /* ---------------- امتحانات سابقة ----------------
+     الملف جنب ملف الترم: content/<term.file minus .json>/past-exams.json
+     ويقبل المصفوفة باسم exams أو past_exams (المواد القديمة استخدمت الاسمين). */
+  function pastExamsPath(term) {
+    return String(term.file || '').replace(/\.json$/, '') + '/past-exams.json';
+  }
+
+  const PAST_CLASS_LABEL = {
+    official_administered: 'ورق رسمي — امتُحن فيه الطلاب',
+    official_model_paper: 'نموذج رسمي منشور',
+    published_monthly_model: 'نموذج شهري منشور',
+    training: 'نماذج تدريبية'
+  };
+  C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
+
+  function buildPastExams(term, json) {
+    const arr = Array.isArray(json && json.exams) ? json.exams
+      : (Array.isArray(json && json.past_exams) ? json.past_exams : []);
+    term.pastExams = arr.map(function (e, i) {
+      const cls = e.paper_class || e.paperClass
+        || (e.source_type === 'official' ? 'official_administered' : 'training');
+      const qs = Array.isArray(e.questions) ? e.questions.length : 0;
+      return {
+        id: e.id || ('pe-' + (i + 1)),
+        title: e.title || ('امتحان ' + (i + 1)),
+        year: e.year == null ? '' : String(e.year),
+        count: e.question_count || qs,
+        paperClass: cls,
+        source: (e.source && (e.source.name || e.source.title)) || e.source_name || '',
+        note: e.note || ''
+      };
+    });
+    term.pastExamsLoaded = true;
+  }
+
+  C.loadPastExams = function (term) {
+    if (!term || !term.file) return Promise.resolve(term);
+    if (term.pastExamsLoaded || term.pastExamsLoading) return Promise.resolve(term);
+    term.pastExamsLoading = true;
+    const path = pastExamsPath(term);
+    const key = KEY_PAST + path;
+    return fetch('content/' + path, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (json) {
+        try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
+        buildPastExams(term, json);
+      })
+      .catch(function () {
+        // مفيش ملف امتحانات سابقة للمادة دي: القسم مايظهرش، وده مش خطأ
+        let cached = null;
+        try { cached = localStorage.getItem(key); } catch (e) {}
+        if (cached) { try { buildPastExams(term, JSON.parse(cached)); } catch (e2) { term.pastExams = []; } }
+        else term.pastExams = [];
+        term.pastExamsLoaded = true;
+      })
+      .then(function () { term.pastExamsLoading = false; return term; });
+  };
+
   C.loadTerm = function (subjectId, termId) {
     const subject = C.subjectsById[subjectId];
     if (!subject) return Promise.reject(new Error('مادة غير معروفة'));
@@ -474,6 +533,8 @@
         try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
         buildTerm(subject, term, json);
         term.loading = false;
+        // امتحانات سابقة بتتحمّل بعد الترم — لو مفيش ملف، القسم مايظهرش
+        C.loadPastExams(term).then(function () { if (typeof DR !== 'undefined' && DR.render) DR.render(); }).catch(function () {});
         return term;
       })
       .catch(function (err) {
