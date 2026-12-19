@@ -39,6 +39,13 @@ def value(s):
         return '.' if len(tail) in (1, 2) else ''
     t2 = re.sub(r',(\d+)(?![\d])', lambda m: ('.' if len(m.group(1)) in (1, 2) else '') + m.group(1), t2)
     t2 = t2.replace(',', '')
+    # كسور: ٢/٨ = ١/٤ = 0.25 — لازم تتحول لقيمة واحدة عشان التكرار يبان
+    fm = re.fullmatch(r'\s*(-?\d+)\s*/\s*(\d+)\s*', t2)
+    if fm:
+        den = float(fm.group(2))
+        if den == 0:
+            return None
+        return float(fm.group(1)) / den
     m = re.search(r'-?\d+(?:\.\d+)?', t2)
     if not m:
         return None
