@@ -33,6 +33,7 @@
       chosen: null,
       answers: [],
       score: 0,
+      missing: opts.items.filter(function (it) { return it.q && it.q.answerMissing; }).length,
       finished: false,
       startedAt: Date.now(),
       endsAt: (opts.exam && opts.exam.minutes) ? Date.now() + opts.exam.minutes * 60000 : 0
@@ -84,7 +85,7 @@
     q.options.forEach(function (opt, idx) {
       let cls = 'option';
       if (answered) {
-        if (idx === q.answer) cls += ' right';
+        if (!q.answerMissing && idx === q.answer) cls += ' right';
         else if (idx === Q.chosen) cls += ' wrong';
         else cls += ' dim';
       }
@@ -98,9 +99,17 @@
     html += '</div></div>';
 
     if (answered) {
-      const ok = Q.chosen === q.answer;
+      const ok = !q.answerMissing && Q.chosen === q.answer;
       const chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
-      html += '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
+      html += q.answerMissing
+        ? '<div class="feedback">' +
+          '<div class="fb-h">إجابة السؤال مش مسجلة</div>' +
+          '<div class="fb-w">مفتاح الإجابة الناقص مش بيتخمّن — السؤال ده مش محسوب في درجتك.</div>' +
+          (q.explain ? '<div class="fb-w">' + esc(q.explain) + '</div>' : '') +
+          '</div>' +
+          '<button class="btn btn-primary wide big" data-act="next-q">' +
+          (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>'
+        : '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
         '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
         (!ok ? '<div class="fb-a">الإجابة الصح: <b>' + esc(q.answerText) + '</b></div>' : '') +
         (chosenWrong && chosenWrong.reason ? '<div class="fb-why">' + esc(chosenWrong.reason) + '</div>' : '') +
@@ -203,6 +212,13 @@
     if (!Q || Q.chosen !== null) return;
     const idx = parseInt(el.getAttribute('data-i'), 10);
     const item = Q.items[Q.i];
+    // سؤال مفتاحه مش مسجل: مفيش تصحيح ومفيش خصم، ومش بيتسجل غلط في تقدّم الطالب
+    if (item.q.answerMissing) {
+      Q.chosen = idx;
+      Q.answers.push({ id: item.q.id, chosen: idx, ok: false, missing: true, points: 0 });
+      DR.render();
+      return;
+    }
     const ok = idx === item.q.answer;
     Q.chosen = idx;
     Q.answers.push({ id: item.q.id, chosen: idx, ok: ok, points: ok ? item.score : 0 });
@@ -265,7 +281,8 @@
     const lesson = C.lessonsById[Q.lessonId];
     const isExam = r.kind === 'exam';
     const pct = isExam ? Math.round(r.score / r.total * 100) : Math.round(r.correct / r.total * 100);
-    const wrong = isExam ? Q.answers.filter(a => !a.ok).length : (r.total - r.correct);
+    const missing = (Q.answers || []).filter(a => a.missing).length;
+    const wrong = isExam ? Q.answers.filter(a => !a.ok && !a.missing).length : (r.total - r.correct);
 
     let title, sub, cls;
     if (isExam) {
@@ -287,6 +304,7 @@
       '<div class="res-ring">' + DR.ring(pct, 140) + '</div>' +
       '<h1>' + title + '</h1>' +
       '<p class="res-sub">' + esc(sub) + '</p>' +
+      (missing ? '<p class="res-note">الامتحان غير مكتمل: ' + missing + ' سؤال إجابته مش مسجلة في المحتوى، ومش محسوب في الدرجة.</p>' : '') +
       '<div class="res-stats">' +
       (isExam
         ? '<span><b dir="ltr">' + r.score + ' / ' + r.total + '</b> الدرجة</span><span><b>' + wrong + '</b> غلط</span><span><b>' + r.passScore + '</b> النجاح</span>'

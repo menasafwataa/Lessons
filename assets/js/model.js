@@ -314,7 +314,10 @@
 
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
     const options = (q.options || []).slice();
-    const answer = typeof q.correct_index === 'number' ? q.correct_index : 0;
+    // مفتاح الإجابة الغايب مايتخمّنش: كان بيتحسب 0 (أول خيار) فبيصحّح غلط.
+    // بنعلّم السؤال «إجابة مش مسجلة» بدل ما نخترع إجابة.
+    const hasKey = typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index < options.length;
+    const answer = hasKey ? q.correct_index : -1;
     return {
       id: lessonId + '#' + (idPrefix || q.id),
       jsonId: q.id,
@@ -324,7 +327,8 @@
       text: q.question || '',
       options: options,
       answer: answer,
-      answerText: q.answer || options[answer] || '',
+      answerMissing: !hasKey,
+      answerText: hasKey ? (q.answer || options[answer] || '') : '',
       image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
