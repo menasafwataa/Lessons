@@ -1,7 +1,7 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v14';
+const SHELL = 'drosi-shell-v15';
 const CONTENT = 'drosi-content-v1';
 
 const SHELL_FILES = [
@@ -30,7 +30,8 @@ self.addEventListener('install', function (e) {
     caches.open(SHELL).then(function (c) {
       // كل ملف لوحده: ملف واحد فشل ما يمنعش الباقي
       return Promise.all(SHELL_FILES.map(function (f) {
-        return c.add(f).catch(function () {});
+        // cache:'reload' عشان ما ناخدش نسخة قديمة من كاش المتصفح وقت التثبيت
+        return c.add(new Request(f, { cache: 'reload' })).catch(function () {});
       }));
     }).then(function () { return self.skipWaiting(); })
   );
