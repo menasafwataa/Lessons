@@ -19,7 +19,7 @@ import json, os, re, csv, sys
 from fractions import Fraction
 from decimal import Decimal, InvalidOperation
 
-ROOT = '/workspace/Lessons'
+ROOT = os.environ.get('AUDIT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 OUT = os.environ.get('AUDIT_OUT', '/workspace/audit')
 AR = '٠١٢٣٤٥٦٧٨٩'
