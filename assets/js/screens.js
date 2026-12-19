@@ -158,6 +158,7 @@
     const pct = S.gradePct(grade);
     const doneLessons = S.completedLessons(grade);
     const reviewN = S.reviewCount();
+    const isWatcher = !!(st.role && st.role !== 'student');
     const lastMeta = (st.lastMeta && st.lastMeta.id === st.lastLesson) ? st.lastMeta : null;
     const last = st.lastLesson
       ? (C.lessonsById[st.lastLesson] || (lastMeta ? {
@@ -173,6 +174,9 @@
       '<button class="grade-chip" data-act="open-grades" style="--c:' + grade.color + '">' + grade.icon + ' ' + esc(grade.name) + ' <i>تغيير</i></button></div>' +
       '<div class="avatar">' + grade.icon + '</div>' +
       '</header>' +
+      ((st.role && st.role !== 'student')
+        ? '<div class="pad role-bar"><button class="role-chip" data-act="open-roles">وضع ' + roleName(st.role) + ' · تغيير</button></div>'
+        : '') +
       '<div class="pad">' + DR.offlineChip();
 
     if (totalLessons) {
@@ -190,7 +194,12 @@
     }
 
     const lastLvTotal = last ? (last.examCount || last.exams.length || 5) : 5;
-    if (last && last.ready && !S.isComplete(last.id, lastLvTotal)) {
+    if (isWatcher && (st.activity || []).length) {
+      html += '<a class="card review-card" href="#/report"><span class="rc-ico">📊</span>' +
+        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب — ابعته واتساب بزرار واحد</span></span>' +
+        '<span class="gc-go">' + DR.icon('back') + '</span></a>';
+    }
+    if (!isWatcher && last && last.ready && !S.isComplete(last.id, lastLvTotal)) {
       const lv = S.currentLevel(last.id, lastLvTotal);
       html += '<a class="card go-card" href="#/lesson/' + last.id + '">' +
         '<span class="gc-ico" style="--c:' + last.subjectColor + '">' + last.subjectIcon + '</span>' +
@@ -207,7 +216,7 @@
     }
 
     // تقرير الأسبوع: بيظهر لما يكون فيه نشاط، وبيتبعت لولي الأمر برسالة واحدة
-    if ((st.activity || []).length) {
+    if (!isWatcher && (st.activity || []).length) {
       html += '<a class="card review-card" href="#/report">' +
         '<span class="rc-ico">📊</span>' +
         '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب في رسالة واحدة — ابعته لولي الأمر أو المدرس</span></span>' +
@@ -755,6 +764,47 @@
   };
 
   /* ---------------- المراجعة ---------------- */
+  /* ---------------- الأدوار: طالب / مدرس / ولي أمر ---------------- */
+  const ROLES = [
+    { id: 'student', icon: '🎒', name: 'طالب', desc: 'بتحل الأسئلة والامتحانات، وتتابع تقدمك ومراجعتك.' },
+    { id: 'teacher', icon: '🧑‍🏫', name: 'مدرس', desc: 'بتفتح أي درس وشرحه وأسئلته، وبتاخد تقرير الطالب اللي على الجهاز وتبعته واتساب.' },
+    { id: 'parent', icon: '👨‍👩‍👦', name: 'ولي أمر', desc: 'بتشوف تقرير الأسبوع وتقدم الطالب — من غير ما تحل أسئلة.' }
+  ];
+
+  function roleName(id) {
+    const r = ROLES.filter(function (x) { return x.id === id; })[0];
+    return r ? r.name : 'طالب';
+  }
+
+  DR.screens.roles = function () {
+    const cur = S.state.role || 'student';
+    let html = '<div class="screen">' + DR.topbar({ title: 'الأدوار', sub: 'مين اللي بيستخدم البرنامج دلوقتي؟', back: true }) +
+      '<div class="pad">' +
+      '<p class="tiny muted">البرنامج كله على الجهاز — مفيش حسابات ولا سيرفر. الدور بيغيّر شكل الرئيسية بس: الطالب بيحل، والمدرس وولي الأمر بيشوفوا التقرير والتقدم.</p>';
+
+    ROLES.forEach(function (r) {
+      const on = r.id === cur;
+      html += '<button class="card role-card' + (on ? ' on' : '') + '" data-act="set-role" data-role="' + r.id + '">' +
+        '<span class="rc-ico">' + r.icon + '</span>' +
+        '<span class="gc-t"><b>' + r.name + '</b><span>' + r.desc + '</span></span>' +
+        '<span class="role-tick">' + (on ? DR.icon('check') : '') + '</span></button>';
+    });
+
+    html += '<a class="btn btn-ghost wide" href="#/report">شوف تقرير الأسبوع</a>' +
+      '<p class="tiny muted center">التقرير بيتبعت واتساب من زرار «ابعت التقرير» — مش محتاج نت.</p>' +
+      '</div></div>';
+    return html;
+  };
+
+  DR.actions['set-role'] = function (el) {
+    const role = el.getAttribute('data-role');
+    S.setRole(role);
+    DR.toast('بقيت في وضع ' + roleName(role));
+    DR.render();
+  };
+
+  DR.actions['open-roles'] = function () { DR.go('/roles'); };
+
   /* ---------------- تقرير الأسبوع لولي الأمر ---------------- */
   function reportDateRange(w) {
     const from = new Date(w.since);

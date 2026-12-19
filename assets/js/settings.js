@@ -28,6 +28,10 @@
       '<div class="row-between"><span>' + (grade ? grade.icon + ' ' + esc(grade.name) : 'لسه مختارتش صف') + '</span>' +
       '<button class="btn btn-sm btn-ghost" data-act="change-grade">تغيير</button></div></div>' +
 
+      '<a class="card block" href="#/roles"><div class="block-h"><span class="bh-ico">🧑‍🏫</span><b>الأدوار</b></div>' +
+      '<div class="row-between"><span>مين اللي بيستخدم البرنامج</span><b>' + ({student:'طالب', teacher:'مدرس', parent:'ولي أمر'}[st.role || 'student'] || 'طالب') + '</b></div>' +
+      '<p class="tiny muted">الطالب بيحل، والمدرس وولي الأمر بيشوفوا التقرير والتقدم — كله على الجهاز، مفيش حسابات.</p></a>' +
+
       '<a class="card block" href="#/report"><div class="block-h"><span class="bh-ico">📊</span><b>تقرير الأسبوع</b></div>' +
       '<p class="tiny muted">ملخص أسبوع الطالب في رسالة واحدة — ابعته لولي الأمر أو المدرس.</p></a>' +
 

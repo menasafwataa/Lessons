@@ -19,6 +19,7 @@
     progress: {},      // lessonId -> { levels: {1:{best,passed,at,tries}}, answered, correct, lastAt, completedAt }
     review: {},        // questionId -> { lessonId, step, due, wrong, lastAt }
     lastLesson: '',
+    role: 'student',   // student | teacher | parent — بيغيّر شكل الرئيسية بس، مفيش حسابات ولا سيرفر
     lastMeta: null,     // {id,title,subjectName,subjectColor,subjectIcon,examCount} عشان الرئيسية تفتح من غير تحميل المحتوى
     activity: [],
     daily: {},         // ملخص يومي: 'YYYY-M-D' -> {answers, correct, exams, passed, mastered}
@@ -71,6 +72,12 @@
     setCountry(countryId) { state.countryId = countryId; save(); },
     setGrade(gradeId) { state.gradeId = gradeId; save(); },
     setName(name) { state.name = String(name || '').slice(0, 40); save(); },
+
+    setRole(role) {
+      if (['student', 'teacher', 'parent'].indexOf(role) < 0) return;
+      state.role = role;
+      save();
+    },
 
     lessonRec: lessonRec,
 

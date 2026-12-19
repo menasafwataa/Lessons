@@ -142,10 +142,64 @@
       .toLowerCase();
   }
 
-  function arTokens(str) {
+  // كلمات إنجليزية شائعة في المنهج → مرادفها العربي، عشان المواد الإنجليزية تتطابق
+  // مع عناوين الشرح العربي من غير ما نوسّع العتبة (المرادف لازم يطابق حرفيًا).
+  const EN_AR = {
+    sum: 'جمع', addition: 'جمع', add: 'جمع', subtract: 'طرح', subtraction: 'طرح',
+    multiply: 'ضرب', multiplication: 'ضرب', divide: 'قسمة', division: 'قسمة',
+    product: 'حاصل', quotient: 'خارج', remainder: 'باقي', perimeter: 'محيط', area: 'مساحة',
+    rectangle: 'مستطيل', square: 'مربع', triangle: 'مثلث', circle: 'دايرة', angle: 'زاوية',
+    length: 'طول', width: 'عرض', height: 'ارتفاع', number: 'عدد', numbers: 'اعداد',
+    digit: 'رقم', digits: 'ارقام', value: 'قيمه', place: 'خانه', millions: 'ملايين',
+    thousands: 'الاف', hundred: 'مئات', fraction: 'كسر', decimal: 'عشري', equation: 'معادله',
+    property: 'خاصيه', identity: 'محايد', zero: 'صفر', pattern: 'نمط', sequence: 'متتابعه',
+    order: 'ترتيب', greater: 'اكبر', less: 'اصغر', equal: 'يساوي', estimate: 'تقدير',
+    round: 'تقريب', rounding: 'تقريب', data: 'بيانات', graph: 'رسم', table: 'جدول',
+    time: 'وقت', hour: 'ساعه', minute: 'دقيقه', money: 'فلوس', measure: 'قياس', units: 'وحدات',
+    weight: 'وزن', mass: 'كتله', volume: 'حجم', temperature: 'حراره', thermometer: 'ترمومتر',
+    light: 'ضوء', sound: 'صوت', heat: 'حراره', energy: 'طاقه', force: 'قوه', motion: 'حركه',
+    plant: 'نبات', plants: 'نباتات', animal: 'حيوان', animals: 'حيوانات', living: 'حي',
+    organisms: 'كائنات', habitat: 'بيئه', desert: 'صحرا', river: 'نهر', water: 'مياه',
+    soil: 'تربه', air: 'هوا', senses: 'حواس', sense: 'حاسه', sight: 'نظر', hearing: 'سمع',
+    smell: 'شم', taste: 'تذوق', touch: 'لمس', body: 'جسم', food: 'غذاء', grow: 'نمو',
+    growth: 'نمو', life: 'حياه', cycle: 'دوره', egg: 'بيضه', eggs: 'بيض', larva: 'يرقه',
+    butterfly: 'فراشه', frog: 'ضفدع', root: 'جذر', roots: 'جذور', stem: 'ساق', leaf: 'ورقه',
+    leaves: 'ورق', flower: 'زهره', seed: 'بذره', seeds: 'بذور', mirror: 'مرايا', shadow: 'ظل',
+    sun: 'شمس', moon: 'قمر', stars: 'نجوم', magnet: 'مغناطيس', electricity: 'كهربا',
+    battery: 'بطاريه', circuit: 'دايره', computer: 'كمبيوتر', safety: 'امان', healthy: 'صحه',
+    exercise: 'رياضه', family: 'اسره', friend: 'صديق', friends: 'اصدقاء', school: 'مدرسه',
+    teacher: 'مدرس', diary: 'مذكرات', story: 'قصه', sentence: 'جمله', word: 'كلمه',
+    words: 'كلمات', letter: 'حرف', write: 'كتابه', read: 'قراءه', listen: 'استماع',
+    speak: 'تحدث', question: 'سؤال', answer: 'اجابه', true: 'صح', false: 'غلط',
+    paragraph: 'فقره', text: 'نص', character: 'شخصيه', hero: 'بطل', map: 'خريطه',
+    direction: 'اتجاه', directions: 'اتجاهات', north: 'شمال', south: 'جنوب', east: 'شرق',
+    west: 'غرب', weather: 'طقس', season: 'فصل', seasons: 'فصول', rain: 'مطر', wind: 'رياح',
+    delta: 'دلتا', valley: 'وادي', mountain: 'جبل', sea: 'بحر', lake: 'بحيره', city: 'مدينه',
+    village: 'قريه', street: 'شارع', house: 'بيت', home: 'بيت', work: 'عمل', job: 'وظيفه',
+    doctor: 'طبيب', farmer: 'فلاح', engineer: 'مهندس', buy: 'شراء', sell: 'بيع',
+    price: 'سعر', cheap: 'رخيص', expensive: 'غالي', heavy: 'ثقيل', fast: 'سريع', slow: 'بطيء',
+    hot: 'ساخن', cold: 'بارد', big: 'كبير', small: 'صغير', long: 'طويل', short: 'قصير',
+    many: 'كثير', few: 'قليل', first: 'اول', last: 'اخير', next: 'التالي', before: 'قبل',
+    after: 'بعد', inside: 'داخل', outside: 'خارج'
+  };
+  const EN_SUFFIX = ['ing', 'ed', 'es', 's'];
+
+  function arTokens(str, bridge) {
     const out = [];
     arNorm(str).split(/\s+/).forEach(function (t) {
       if (t.length < 3 || STOP_WORDS[t]) return;
+      // كلمة إنجليزية: نجيب مرادفها العربي (بالجذر البسيط كمان) ونضيفه للتطابق
+      if (bridge && /^[a-z]+$/.test(t)) {
+        let base = t;
+        if (!EN_AR[base]) {
+          for (let i = 0; i < EN_SUFFIX.length; i++) {
+            const suf = EN_SUFFIX[i];
+            if (base.length - suf.length >= 3 && base.slice(-suf.length) === suf) { base = base.slice(0, -suf.length); break; }
+          }
+        }
+        const ar = EN_AR[t] || EN_AR[base];
+        if (ar) out.push(ar);
+      }
       if (t.length > 4 && t.indexOf('ال') === 0) t = t.slice(2);
       if (t.length < 3 || STOP_WORDS[t]) return;
       out.push(t);
@@ -156,7 +210,7 @@
   // بيرجع {index, heading, page} لو المطابقة واضحة، وإلا null
   DR.matchSection = function (lesson, q) {
     if (!lesson || !Array.isArray(lesson.explanation) || !lesson.explanation.length) return null;
-    const qt = arTokens(((q && q.text) || '') + ' ' + ((q && q.explain) || ''));
+    const qt = arTokens(((q && q.text) || '') + ' ' + ((q && q.explain) || ''), true);
     if (qt.length < 4) return null;
     const qset = {};
     qt.forEach(function (t) { qset[t] = 1; });
