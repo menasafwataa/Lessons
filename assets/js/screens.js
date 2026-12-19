@@ -8,6 +8,8 @@
   const DR = window.DR, C = DR.C, S = DR.S, esc = DR.esc;
 
   const termPick = {};   // subjectId -> termId المختار
+  let gradeMoreOpen = false;   // «باقي الصفوف» في شاشة اختيار الصف
+  let soonOpen = false;        // «مواد بتتجهّز» في الرئيسية
   DR._preloading = DR._preloading || {};
 
   function statsOf(subject) { return subject.stats || { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
@@ -75,25 +77,41 @@
       DR.offlineChip() +
       '<p class="lead">اختار الصف اللي انت فيه، وبعدها المادة.</p>';
 
-    C.stages.forEach(function (stage) {
-      const list = grades.filter(g => g.stage === stage);
-      if (!list.length) return;
-      html += '<h2 class="stage-h">' + esc(stage) + '</h2><div class="grade-grid">';
-      list.forEach(function (g) {
-        const cur = st.gradeId === g.id;
-        const ready = g.subjects.filter(s => s.ready);
-        html += '<button class="grade-tile' + (cur ? ' cur' : '') + '" ' +
-          'data-act="pick-grade" data-id="' + g.id + '" style="--c:' + g.color + '">' +
-          '<span class="g-ico">' + g.icon + '</span>' +
-          '<span class="g-name">' + esc(g.name) + '</span>' +
-          (ready.length
-            ? '<span class="g-meta">' + ready.length + ' مادة جاهزة</span>'
-            : '<span class="g-meta">' + g.subjects.length + ' مواد · بيتجهّز</span>') +
-          (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +
-          '</button>';
-      });
-      html += '</div>';
-    });
+    function tile(g) {
+      const cur = st.gradeId === g.id;
+      const ready = g.subjects.filter(s => s.ready);
+      return '<button class="grade-tile' + (cur ? ' cur' : '') + (ready.length ? '' : ' soon') + '" ' +
+        'data-act="pick-grade" data-id="' + g.id + '" data-ready="' + (ready.length ? '1' : '0') + '" style="--c:' + g.color + '">' +
+        '<span class="g-ico">' + g.icon + '</span>' +
+        '<span class="g-name">' + esc(g.name) + '</span>' +
+        (ready.length
+          ? '<span class="g-meta">' + ready.length + ' مادة جاهزة</span>'
+          : '<span class="g-meta">' + g.subjects.length + ' مواد · بيتجهّز</span>') +
+        (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +
+        '</button>';
+    }
+
+    const readyGrades = grades.filter(g => g.hasContent);
+    const restGrades = grades.filter(g => !g.hasContent);
+
+    if (readyGrades.length) {
+      html += '<h2 class="stage-h">متاح دلوقتي</h2><div class="grades-ready' + (readyGrades.length === 1 ? ' one' : '') + '">' +
+        readyGrades.map(tile).join('') + '</div>';
+    }
+
+    if (restGrades.length) {
+      const open = !!gradeMoreOpen;
+      html += '<button class="grade-more' + (open ? ' open' : '') + '" data-act="toggle-grade-more">' +
+        '<span>' + (open ? 'اقفل باقي الصفوف' : 'باقي الصفوف (' + restGrades.length + ') — بيتجهّزوا') + '</span>' +
+        DR.icon('back') + '</button>';
+      if (open) {
+        C.stages.forEach(function (stage) {
+          const list = restGrades.filter(g => g.stage === stage);
+          if (!list.length) return;
+          html += '<h2 class="stage-h">' + esc(stage) + '</h2><div class="grade-grid">' + list.map(tile).join('') + '</div>';
+        });
+      }
+    }
 
     if (!grades.length) {
       html += '<div class="card empty big"><span class="e-ico">📘</span><b>صفوف الدولة دي لسه بتتضاف</b>' +
@@ -107,9 +125,19 @@
 
   DR.actions['pick-grade'] = function (el) {
     const id = el.getAttribute('data-id');
-    if (!C.gradeById[id]) return;
+    const g = C.gradeById[id];
+    if (!g) return;
+    if (el.getAttribute('data-ready') === '0') {
+      DR.toast('منهج ' + g.name + ' لسه بيتجهّز — هتلاقي المواد اللي نزلت فوق');
+      return;
+    }
     S.setGrade(id);
     DR.go('/home');
+  };
+
+  DR.actions['toggle-grade-more'] = function () {
+    gradeMoreOpen = !gradeMoreOpen;
+    DR.render();
   };
 
   DR.actions['go-settings'] = function () { DR.go('/settings'); };
@@ -164,27 +192,45 @@
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
+    const readySubs = grade.subjects.filter(s => s.ready);
+    const soonSubs = grade.subjects.filter(s => !s.ready);
+
     html += '<h2 class="sec-h">المواد</h2>';
-    const ordered = grade.subjects.slice().sort(function (a, b) { return (b.ready ? 1 : 0) - (a.ready ? 1 : 0); });
-    ordered.forEach(function (sub) {
+    readySubs.forEach(function (sub) {
       const p = S.subjectPct(sub);
       html += '<a class="card subj" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
         '<span class="s-ico">' + sub.icon + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
-        (sub.ready
-          ? '<span>' + statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز · ' + statsOf(sub).questions + ' سؤال</span>' +
-            '<span class="bar"><i style="width:' + p + '%"></i></span>'
-          : '<span>المنهج بيتجهّز</span>') +
+        '<span>' + statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز · ' + statsOf(sub).questions + ' سؤال</span>' +
+        '<span class="bar"><i style="width:' + p + '%"></i></span>' +
         '</span>' +
-        (sub.ready ? '<span class="s-pct">' + p + '<small>%</small></span>' : '<span class="soon-chip">قريبًا</span>') +
-        '</a>';
+        '<span class="s-pct">' + p + '<small>%</small></span></a>';
     });
+
+    if (soonSubs.length) {
+      html += '<button class="grade-more' + (soonOpen ? ' open' : '') + '" data-act="toggle-soon-subs">' +
+        '<span>' + (soonOpen ? 'اقفل' : soonSubs.length + ' مواد تانية بتتجهّز') + '</span>' +
+        DR.icon('back') + '</button>';
+      if (soonOpen) {
+        soonSubs.forEach(function (sub) {
+          html += '<a class="subj soon-row" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
+            '<span class="s-ico">' + sub.icon + '</span>' +
+            '<span class="s-body"><b>' + esc(sub.name) + '</b></span>' +
+            '<span class="soon-chip">قريبًا</span></a>';
+        });
+      }
+    }
 
     html += '</div></div>';
     return html;
   };
 
   DR.actions['open-grades'] = function () { DR.go('/grades'); };
+
+  DR.actions['toggle-soon-subs'] = function () {
+    soonOpen = !soonOpen;
+    DR.render();
+  };
 
   /* ---------------- المادة ---------------- */
   DR.screens.subject = function (id) {
@@ -200,7 +246,7 @@
       '<span class="sh-ico">' + sub.icon + '</span>' +
       '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
       '<span>' + (sub.ready
-        ? statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس جاهز من ' + statsOf(sub).lessons + ' · ' + statsOf(sub).questions + ' سؤال'
+        ? statsOf(sub).units + ' وحدات · ' + statsOf(sub).ready + ' درس · ' + statsOf(sub).questions + ' سؤال'
         : 'المنهج بيتجهّز') + '</span></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
       '</section>';
@@ -272,7 +318,7 @@
             '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
             (done ? DR.icon('check') : (li + 1)) + '</span>' +
             '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
-            '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
+            '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
         });

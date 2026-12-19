@@ -66,7 +66,9 @@
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + Q.items.length + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + remaining() + '</span>'
-        : '<span class="qt-score">' + (isExam ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100) : rightCount + ' من ' + Q.answers.length) + '</span>') +
+        : '<span class="qt-score">' + (isExam
+            ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100)
+            : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'لسه بدأت')) + '</span>') +
       '</header>' +
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="pad">' +
