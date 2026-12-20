@@ -31,7 +31,7 @@ for (const t of A.tf || []) {
   const q = qs[take[k++]];
   changed.set(q.id, {
     id: q.id, type: 'true_false', difficulty: q.difficulty || 4, difficulty_label: q.difficulty_label || '',
-    origin: 'book', question: t.statement, options: null,
+    origin: 'book', question: t.statement, options: ['صح', 'غلط'],
     correct_index: t.value ? 0 : 1, answer: t.value ? 'صح' : 'خطأ',
     explanation: t.value ? 'الجملة مطابقة لنص شرح الدرس.' : 'الجملة غلط — الصح: ' + t.fix,
     source_pages: t.source_pages || q.source_pages || ''

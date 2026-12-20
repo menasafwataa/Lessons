@@ -117,7 +117,7 @@ function mixLesson(file) {
       difficulty_label: q.difficulty_label || '',
       origin: q.origin || 'book',
       question: statement,
-      options: null,
+      options: ['صح', 'غلط'],
       correct_index: isTrue ? 0 : 1,
       answer: isTrue ? 'صح' : 'خطأ',
       explanation: expl,
