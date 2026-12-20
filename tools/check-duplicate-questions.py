@@ -14,10 +14,17 @@ whitespace normalisation) count. A lesson may legitimately ask about the same
 word twice with different options or a different question, so a loose version
 that keys on the question text alone would flag real content. Do not loosen it.
 
+Second, separate signal (--low-distinct): a lesson whose number of DISTINCT
+question texts is less than half its total question count. That catches a bank
+padded with the same question in different option orders, which the exact
+duplicate check above cannot see. The threshold is exactly "fewer than half",
+nothing else; do not tune it.
+
 Usage:
   python3 tools/check-duplicate-questions.py            # summary per subject
   python3 tools/check-duplicate-questions.py --json     # machine readable
   python3 tools/check-duplicate-questions.py --lesson PATH
+  python3 tools/check-duplicate-questions.py --low-distinct [--verbose]
 """
 import json
 import os
@@ -73,7 +80,49 @@ def lessons():
                         yield grade, subject, term, os.path.join(tdir, name)
 
 
+def low_distinct(threshold_ratio=0.5):
+    """Lessons where distinct question texts are fewer than half the questions."""
+    rows = []
+    for grade, subject, term, path in lessons():
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        qs = data.get("questions") or []
+        if not qs:
+            continue
+        texts = {norm(q.get("question")) for q in qs}
+        if len(texts) < len(qs) * threshold_ratio:
+            counts = {}
+            for q in qs:
+                k = norm(q.get("question"))
+                counts[k] = counts.get(k, 0) + 1
+            top = max(counts.values())
+            rows.append({"grade": grade, "subject": subject, "term": term,
+                         "lesson": os.path.basename(path)[:-5],
+                         "questions": len(qs), "distinct": len(texts),
+                         "most_repeated": top})
+    rows.sort(key=lambda r: (r["distinct"], -r["questions"]))
+    return rows
+
+
 def main():
+    if "--low-distinct" in sys.argv:
+        rows = low_distinct()
+        if "--json" in sys.argv:
+            print(json.dumps({"lessons": len(rows), "rows": rows},
+                             ensure_ascii=False, indent=1))
+            return
+        per = {}
+        for r in rows:
+            per[(r["grade"], r["subject"])] = per.get((r["grade"], r["subject"]), 0) + 1
+        for (grade, subject), n in sorted(per.items()):
+            print(f"{grade:5s} {subject:18s} lessons={n:3d}")
+        print(f"TOTAL lessons={len(rows)}")
+        if "--verbose" in sys.argv:
+            for r in rows:
+                print(f"  {r['grade']}/{r['subject']}/{r['lesson']}: "
+                      f"{r['questions']} questions, {r['distinct']} distinct, "
+                      f"most repeated {r['most_repeated']}x")
+        return
     only = None
     if "--lesson" in sys.argv:
         only = sys.argv[sys.argv.index("--lesson") + 1]
