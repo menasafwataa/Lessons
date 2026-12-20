@@ -68,6 +68,13 @@ const SUBJECT_META = {
 
 const TERM_NAME = { 1: 'الفصل الدراسي الأول', 2: 'الفصل الدراسي الثاني' };
 
+function subjectDisplayName(subjectId) {
+  const known = meta.subjects && meta.subjects[subjectId];
+  const knownName = known && typeof known.name === 'string' ? known.name : '';
+  if (knownName && knownName !== subjectId) return knownName;
+  return SUBJECT_META[subjectId] || knownName || subjectId;
+}
+
 /* ---------------- حساب أرقام ترم من ملفاته ---------------- */
 const lessonCache = new Map();
 function lessonCounts(file) {
@@ -189,12 +196,13 @@ for (const country of base.countries || []) {
 
     for (const subjectId of Object.keys(sTree)) {
       let sub = (grade.subjects || []).find(s => s.id === subjectId);
+      const known = meta.subjects && meta.subjects[subjectId];
+      const displayName = subjectDisplayName(subjectId);
       if (!sub) {
-        const known = meta.subjects && meta.subjects[subjectId];
         const maxOrder = grade.subjects.reduce((m, s) => Math.max(m, typeof s.order === 'number' ? s.order : -1), -1);
         sub = {
           id: subjectId,
-          name: (known && known.name) || SUBJECT_META[subjectId] || subjectId,
+          name: displayName,
           order: maxOrder + 1,
           terms: [],
           stats: zero()
@@ -202,6 +210,8 @@ for (const country of base.countries || []) {
         if (known && known.icon) sub.icon = known.icon;
         grade.subjects.push(sub);
         added.push(`مادة جديدة: ${country.id}/${gradeKey}/${subjectId}`);
+      } else if (sub.name === subjectId && displayName !== subjectId) {
+        sub.name = displayName;
       }
       sub.terms = sub.terms || [];
 
