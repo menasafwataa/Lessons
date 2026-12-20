@@ -12,8 +12,7 @@
    - أكمل: نفس الجملة بدون خيارات + كل الصيغ المعقولة للإجابة.
    - مقالي: من عناوين شرح الدرس نفسه (مفيش تأليف من برّه الكتاب) + الإجابة النموذجية
      من نص الشرح.
-   - نسخ الأسئلة اللي جوّه الامتحانات (exams[].questions[].question) بتتحدّث معاها،
-     عشان نفس السؤال ما يظهرش اختيار في الامتحان وأكمل في البنك.
+   - نسخ الاختيار وصح/غلط وأكمل داخل الامتحانات بتتحدّث معاهم؛ المقال بيبقى في البنك فقط.
    - عدد الأسئلة والامتحانات ودرجات الامتحانات ما بتتغيّرش.
    ============================================================ */
 import fs from 'node:fs';
@@ -74,8 +73,9 @@ function pickSections(lesson, n) {
 function mixLesson(file) {
   const d = JSON.parse(fs.readFileSync(file, 'utf8'));
   const qs = d.questions || [];
-  // نسبة المقالي ٨٪ من عدد أسئلة الدرس نفسه (٦٠→٥ · ١٢٠→١٠)، والباقي بيتوزّع باليد
-  const MIX = { mcq: qs.length - openFor(qs.length), tf: 0, fill: 0, open: openFor(qs.length) };
+  const existingOpen = qs.filter(q => ['open', 'essay', 'written'].includes(String(q.type || '').toLowerCase())).length;
+  // نسبة المقال ٨٪ من عدد الأسئلة، مع الحفاظ على المقال الموجود وعدم تحويل الأنواع اليدوية.
+  const MIX = { mcq: qs.length - openFor(qs.length), tf: 0, fill: 0, open: Math.max(0, openFor(qs.length) - existingOpen) };
   // حماية: لو الدرس فيه صح/غلط أو أكمل متألّفين باليد، الأداة ما تلمسهمش (كانت بترجّعهم اختيار)
   const handMade = qs.filter(q => {
     const t = String(q.type || 'mcq').toLowerCase();
@@ -154,7 +154,7 @@ function mixLesson(file) {
 
   // 3) مقالي — من عناوين شرح الدرس
   const secs = pickSections(d, MIX.open);
-  const openTargets = qs.filter(q => !used.has(q.id));
+  const openTargets = qs.filter(q => !used.has(q.id) && ['mcq', ''].includes(String(q.type || 'mcq').toLowerCase()));
   // لو الأقسام أقل من عدد المقالي المطلوب، بنسأل على نفس القسم بصيغة تانية
   const PROMPTS = [
     (h) => `اشرح «${h}» بأسلوبك في حدود ٤-٦ سطور، واذكر مثالًا من الدرس.`,
@@ -194,12 +194,10 @@ function mixLesson(file) {
     openCount += 1;
   }
 
-  // 4) الباقي اختيار من متعدد زي ما هو (بنشيل أي نوع قديم)
+  // 4) الباقي يحتفظ بنوعه كما هو.
   const newQuestions = qs.map(q => {
     if (changed.has(q.id)) return changed.get(q.id);
-    const keep = Object.assign({}, q);
-    if (keep.type && keep.type !== 'mcq') delete keep.type;
-    return keep;
+    return Object.assign({}, q);
   });
 
   // 5) نسخ الامتحانات
@@ -207,7 +205,7 @@ function mixLesson(file) {
   for (const ex of d.exams || []) {
     for (const item of ex.questions || []) {
       const id = item.question_id || (item.question && item.question.id);
-      if (id && changed.has(id)) {
+      if (id && changed.has(id) && changed.get(id).type !== 'open') {
         item.question = JSON.parse(JSON.stringify(changed.get(id)));
         mirrored += 1;
       }
