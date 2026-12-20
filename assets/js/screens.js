@@ -443,10 +443,10 @@
           html += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
             ' <span>' + list.length + '</span></div>';
           list.forEach(function (e) {
-            const openable = !!(e.items && e.items.length);
+            const openable = !!((e.items && e.items.length) || (e.essayCount || 0) > 0);
             const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
             const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
-              (e.count ? e.count + ' سؤال' : '') +
+              ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') +
               (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
               (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
               (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
