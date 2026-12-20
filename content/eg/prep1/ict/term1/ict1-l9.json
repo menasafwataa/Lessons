@@ -1,0 +1,4503 @@
+{
+ "id": "ict1-l9",
+ "order": 9,
+ "type": "درس",
+ "title": "النماذج والاستعلامات (Forms & Queries)",
+ "concept": "النماذج والاستعلامات في قواعد البيانات Access",
+ "objectives": [
+  "أشرح خطوات تنفيذ نموذج Form في قواعد البيانات.",
+  "أجري استعلامات Query في قواعد البيانات التي قمت بتنفيذها.",
+  "أستخدم عمليات إضافة حقل وإخفاء حقل من نتيجة الاستعلام."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "ict1-l9.html",
+ "page_book": "87-98",
+ "source_pages": "صفحة ٨٧-٩٨",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": "٨٧",
+   "body": [
+    "درسنا التاسع هو «النماذج والاستعلامات (Forms & Queries)»، صفحات ٨٧ إلى ٩٨ من الكتاب.",
+    "في نهاية الدرس سأكون قادرًا على أن أشرح خطوات تنفيذ نموذج Form في قواعد البيانات، وأجري استعلامات Query في قواعد البيانات التي قمت بتنفيذها، وأستخدم عمليات إضافة حقل وإخفاء حقل من نتيجة الاستعلام لقاعدة البيانات.",
+    "وسنجيب عن سؤال «لنتفاعل معًا»: كيف يمكن إنشاء قاعدة بيانات خاصة بفصلك؟ وما التطبيقات التي ستستخدمها لذلك؟"
+   ]
+  },
+  {
+   "heading": "النموذج Form في قواعد البيانات",
+   "page": "٨٧",
+   "body": [
+    "النموذج (Form) هو عبارة عن واجهة رسومية مصممة خصيصًا للتفاعل مع البيانات المخزنة في قاعدة البيانات.",
+    "فهو شاشة تعرض معلومات محددة من قاعدة البيانات، وتتيح للمستخدم إدخال أو تعديل أو حذف هذه المعلومات بطريقة منظمة ومريحة.",
+    "ويمكن إنشاء نموذج جديد تحت اسم «إدخال درجات الطالب» باستخدام معالج النماذج."
+   ]
+  },
+  {
+   "heading": "خطوات إنشاء نموذج من جدول درجات الطالب",
+   "page": "٨٧-٨٨",
+   "body": [
+    "لإنشاء نموذج من الجدول الحالي «درجات الطالب»: انقر فوق اسم الجدول «درجات الطالب» في جزء التنقل Navigation Pane يسار الشاشة، فتظهر بيانات جدول «درجات الطالب» يمين الشاشة.",
+    "ثم اختر علامة التبويب Create، ثم انقر فوق Form.",
+    "فيقوم برنامج Access بإنشاء النموذج، ومن خلال النموذج يتم عرض البيانات الخاصة بسجل كل طالب على حدة."
+   ]
+  },
+  {
+   "heading": "عرض السجلات في النموذج",
+   "page": "٨٩",
+   "body": [
+    "النافذة الحالية تسمى عرض التخطيط Layout view، حيث يتم عرض بيانات السجل الأول.",
+    "واضغط على أيقونة «السجل التالي» Next record لعرض بيانات السجل التالي، وأيقونة «آخر سجل» Last record لعرض بيانات آخر السجل، وأيقونة «أول سجل» First record لعرض بيانات أول السجل.",
+    "ولاحظ أن النموذج يُستخدم لإدخال وتعديل البيانات في جدول «درجات الطالب»، وأن جميع البيانات التي تم إدخالها من خلال النموذج تظهر في جدول «درجات الطالب»، ويمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج، وهناك طرق أخرى متعددة لإنشاء نموذج في قاعدة بيانات Access لسطح المكتب."
+   ]
+  },
+  {
+   "heading": "الاستعلامات Queries",
+   "page": "٩٠",
+   "body": [
+    "الاستعلامات هي أدوات تُستخدم للحصول على البيانات من قاعدة البيانات وفقًا لمعايير أو شروط محددة، ومن خلال الاستعلام يمكن الحصول على معلومات من قاعدة البيانات اعتمادًا على البيانات المخزنة فيها.",
+    "ومن أمثلة الاستعلامات: إنشاء استعلام لعرض بيانات سجل أحد الطلاب، وإنشاء استعلام لعرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في مادة الإنجليزي.",
+    "ويوفر برنامج Access العديد من الطرق التي تتيح إنشاء الاستعلام، ومنها استخدام طريقة عرض التصميم Query Design، وهي الطريقة التي تناسب المطلوب إنشاءه؛ فعند استخدام طريقة تصميم استعلام يمكنك التحكم بشكل أكبر في تفاصيل تصميم الاستعلام."
+   ]
+  },
+  {
+   "heading": "خطوات تصميم الاستعلام وإضافة الحقول وإخفاؤها والمعايير",
+   "page": "٩٠-٩٥",
+   "body": [
+    "خطوات إنشاء استعلام جديد بطريقة تصميم استعلام: اختر التبويب إنشاء Create، ثم انقر فوق تصميم الاستعلام Query Design، فتظهر الشاشة، ثم اختر جدول مصدر البيانات المطلوب وهو «درجات الطالب»، ثم اضغط فوق إضافة Add ثم إغلاق Close.",
+    "فتظهر نافذة تصميم الاستعلام Design View وهي تنقسم لجزئين: الجزء العلوي به الجدول مصدر البيانات، والجزء السفلي شبكة تصميم الاستعلام.",
+    "ولإضافة حقل لشبكة التصميم استخدم طريقة السحب والإلقاء: اسحب الحقل من جدول مصدر البيانات في الجزء العلوي إلى شبكة التصميم.",
+    "ولإخفاء حقل أو أكثر من نتيجة الاستعلام: من قائمة View اختر Design View فتظهر نافذة تصميم الاستعلام، ثم اضغط على علامة في مربع الاختيار الموجود بالصف عرض Show في شبكة التصميم أسفل عمودي درجة الكمبيوتر ودرجة الإنجليزي، فتُزال العلامة مما يعني إخفاء الحقل في نتيجة الاستعلام، ثم اضغط على أيقونة Run في المجموعة Results فتظهر النتيجة.",
+    "وتساعدك المعايير Criteria في الاستعلام على تحديد عناصر محددة في قاعدة بيانات Access؛ فإذا تطابق سجل مع جميع المعايير التي أدخلتها في شبكة الاستعلام فسيظهر السجل في نتائج الاستعلام. ولإضافة معايير إلى الاستعلام يجب فتح الاستعلام في عرض التصميم Design View ثم كتابة المعيار أو المعايير في صف المعايير Criteria؛ فمثلًا لإظهار بيانات سجل الطالبة «ياسمين» فقط نكتب المعيار =«ياسمين» في عمود «اسم الطالب» في خانة Criteria ثم ننفذ الاستعلام فتُعرض سجلات الطلاب التي تحقق الشرط."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": "٨٧-٩٨",
+   "body": [
+    "اتعلمنا أن النموذج Form واجهة رسومية للتفاعل مع البيانات المخزنة في قاعدة البيانات، تعرض معلومات محددة وتتيح إدخالها أو تعديلها أو حذفها بطريقة منظمة ومريحة.",
+    "واتعلمنا خطوات إنشاء النموذج: نختار الجدول من جزء التنقل، ثم تبويب Create، ثم Form؛ وأن النافذة تسمى عرض التخطيط Layout view، وأن أيقونات السجل التالي وآخر سجل وأول سجل تُستخدم للتنقل بين السجلات، وأن البيانات المدخلة في النموذج تظهر في الجدول.",
+    "واتعلمنا أن الاستعلامات أدوات للحصول على البيانات وفق معايير وشروط محددة، وأن تصميم الاستعلام يبدأ من Create ثم Query Design ثم اختيار جدول المصدر ثم Add ثم Close، وأن نافذة التصميم جزءان: الجدول مصدر البيانات أعلى وشبكة التصميم أسفل، وأن الحقول تُضاف بالسحب والإلقاء، وتُخفى بإزالة علامة Show، وتُحدَّد البيانات بكتابة المعيار في صف Criteria ثم الضغط على Run."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ict1-l9-q01",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "النموذج Form في قواعد البيانات هو:",
+   "options": [
+    "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+    "برنامج لمعالجة النصوص",
+    "جدول بيانات بسيط",
+    "نظام تشغيل"
+   ],
+   "correct_index": 0,
+   "answer": "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+   "explanation": "صفحة ٨٧",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "برنامج لمعالجة النصوص",
+     "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "جدول بيانات بسيط",
+     "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نظام تشغيل",
+     "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+    }
+   ],
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q02",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يتيح النموذج للمستخدم:",
+   "options": [
+    "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+    "طباعة الصور",
+    "تثبيت البرامج",
+    "تغيير نظام التشغيل"
+   ],
+   "correct_index": 0,
+   "answer": "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+   "explanation": "صفحة ٨٧",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "طباعة الصور",
+     "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تثبيت البرامج",
+     "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تغيير نظام التشغيل",
+     "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+    }
+   ],
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q03",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما اسم النموذج الذي يمكن إنشاؤه باستخدام معالج النماذج في الدرس؟",
+   "options": [
+    "إدخال درجات الطالب",
+    "نتائج المستشفى",
+    "بيانات المخزون",
+    "حسابات البنك"
+   ],
+   "correct_index": 0,
+   "answer": "إدخال درجات الطالب",
+   "explanation": "صفحة ٨٧",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "نتائج المستشفى",
+     "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "بيانات المخزون",
+     "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "حسابات البنك",
+     "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+    }
+   ],
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q04",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "من أي جزء نختار الجدول قبل إنشاء النموذج؟",
+   "options": [
+    "جزء التنقل Navigation Pane",
+    "قائمة View",
+    "صف Criteria",
+    "شبكة التصميم"
+   ],
+   "correct_index": 0,
+   "answer": "جزء التنقل Navigation Pane",
+   "explanation": "صفحة ٨٧",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "قائمة View",
+     "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+    },
+    {
+     "option_index": 2,
+     "option_text": "صف Criteria",
+     "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+    },
+    {
+     "option_index": 3,
+     "option_text": "شبكة التصميم",
+     "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+    }
+   ],
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q05",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بعد اختيار الجدول نختار علامة التبويب:",
+   "options": [
+    "Create",
+    "View",
+    "Results",
+    "Home"
+   ],
+   "correct_index": 0,
+   "answer": "Create",
+   "explanation": "صفحة ٨٨",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "View",
+     "reason": "الإجابة الصحيحة هي: Create"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Results",
+     "reason": "الإجابة الصحيحة هي: Create"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Home",
+     "reason": "الإجابة الصحيحة هي: Create"
+    }
+   ],
+   "source_pages": "صفحة ٨٨"
+  },
+  {
+   "id": "ict1-l9-q06",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لإنشاء النموذج ننقر فوق:",
+   "options": [
+    "Form",
+    "Query Design",
+    "Table Design",
+    "Add"
+   ],
+   "correct_index": 0,
+   "answer": "Form",
+   "explanation": "صفحة ٨٨",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Query Design",
+     "reason": "الإجابة الصحيحة هي: Form"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Table Design",
+     "reason": "الإجابة الصحيحة هي: Form"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Add",
+     "reason": "الإجابة الصحيحة هي: Form"
+    }
+   ],
+   "source_pages": "صفحة ٨٨"
+  },
+  {
+   "id": "ict1-l9-q07",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ماذا نسمي النافذة التي تعرض بيانات السجل الأول في النموذج؟",
+   "options": [
+    "عرض التخطيط Layout view",
+    "عرض التصميم Design View",
+    "شبكة التصميم",
+    "جزء التنقل"
+   ],
+   "correct_index": 0,
+   "answer": "عرض التخطيط Layout view",
+   "explanation": "صفحة ٨٩",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "عرض التصميم Design View",
+     "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+    },
+    {
+     "option_index": 2,
+     "option_text": "شبكة التصميم",
+     "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+    },
+    {
+     "option_index": 3,
+     "option_text": "جزء التنقل",
+     "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+    }
+   ],
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q08",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي أيقونة نضغط لعرض بيانات السجل التالي؟",
+   "options": [
+    "Next record",
+    "Last record",
+    "First record",
+    "Run"
+   ],
+   "correct_index": 0,
+   "answer": "Next record",
+   "explanation": "صفحة ٨٩",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Last record",
+     "reason": "الإجابة الصحيحة هي: Next record"
+    },
+    {
+     "option_index": 2,
+     "option_text": "First record",
+     "reason": "الإجابة الصحيحة هي: Next record"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Run",
+     "reason": "الإجابة الصحيحة هي: Next record"
+    }
+   ],
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q09",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي أيقونة نضغط لعرض بيانات آخر سجل؟",
+   "options": [
+    "Last record",
+    "Next record",
+    "First record",
+    "Add"
+   ],
+   "correct_index": 0,
+   "answer": "Last record",
+   "explanation": "صفحة ٨٩",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Next record",
+     "reason": "الإجابة الصحيحة هي: Last record"
+    },
+    {
+     "option_index": 2,
+     "option_text": "First record",
+     "reason": "الإجابة الصحيحة هي: Last record"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Add",
+     "reason": "الإجابة الصحيحة هي: Last record"
+    }
+   ],
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q10",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي أيقونة نضغط لعرض بيانات أول سجل؟",
+   "options": [
+    "First record",
+    "Last record",
+    "Next record",
+    "Close"
+   ],
+   "correct_index": 0,
+   "answer": "First record",
+   "explanation": "صفحة ٨٩",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Last record",
+     "reason": "الإجابة الصحيحة هي: First record"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Next record",
+     "reason": "الإجابة الصحيحة هي: First record"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Close",
+     "reason": "الإجابة الصحيحة هي: First record"
+    }
+   ],
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q11",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الاستعلامات Queries هي:",
+   "options": [
+    "أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة",
+    "برامج لتصميم الصور",
+    "أجهزة لإدخال البيانات",
+    "طرق لطباعة الجداول"
+   ],
+   "correct_index": 0,
+   "answer": "أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة",
+   "explanation": "صفحة ٩٠",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "برامج لتصميم الصور",
+     "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أجهزة لإدخال البيانات",
+     "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "طرق لطباعة الجداول",
+     "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+    }
+   ],
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q12",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "من أمثلة الاستعلامات:",
+   "options": [
+    "عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي",
+    "طباعة الجدول",
+    "تثبيت برنامج",
+    "تصميم نموذج"
+   ],
+   "correct_index": 0,
+   "answer": "عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي",
+   "explanation": "صفحة ٩٠",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "طباعة الجدول",
+     "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تثبيت برنامج",
+     "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تصميم نموذج",
+     "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+    }
+   ],
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q13",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الطريقة التي تناسب إنشاء الاستعلام في الدرس؟",
+   "options": [
+    "عرض التصميم Query Design",
+    "عرض التخطيط Layout view",
+    "معالج النماذج",
+    "جزء التنقل"
+   ],
+   "correct_index": 0,
+   "answer": "عرض التصميم Query Design",
+   "explanation": "صفحة ٩٠",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "عرض التخطيط Layout view",
+     "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+    },
+    {
+     "option_index": 2,
+     "option_text": "معالج النماذج",
+     "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+    },
+    {
+     "option_index": 3,
+     "option_text": "جزء التنقل",
+     "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+    }
+   ],
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q14",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما أول خطوة في إنشاء استعلام جديد؟",
+   "options": [
+    "اختيار التبويب إنشاء Create",
+    "اختيار Add",
+    "الضغط على Run",
+    "كتابة المعيار"
+   ],
+   "correct_index": 0,
+   "answer": "اختيار التبويب إنشاء Create",
+   "explanation": "صفحة ٩٠",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "اختيار Add",
+     "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الضغط على Run",
+     "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+    },
+    {
+     "option_index": 3,
+     "option_text": "كتابة المعيار",
+     "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+    }
+   ],
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q15",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بعد اختيار جدول مصدر البيانات نضغط:",
+   "options": [
+    "إضافة Add ثم إغلاق Close",
+    "Run",
+    "Form",
+    "Show"
+   ],
+   "correct_index": 0,
+   "answer": "إضافة Add ثم إغلاق Close",
+   "explanation": "صفحة ٩١",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Run",
+     "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Form",
+     "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Show",
+     "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+    }
+   ],
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q16",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تنقسم نافذة تصميم الاستعلام إلى:",
+   "options": [
+    "جزئين",
+    "ثلاثة أجزاء",
+    "أربعة أجزاء",
+    "خمسة أجزاء"
+   ],
+   "correct_index": 0,
+   "answer": "جزئين",
+   "explanation": "صفحة ٩١",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "ثلاثة أجزاء",
+     "reason": "الإجابة الصحيحة هي: جزئين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أربعة أجزاء",
+     "reason": "الإجابة الصحيحة هي: جزئين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "خمسة أجزاء",
+     "reason": "الإجابة الصحيحة هي: جزئين"
+    }
+   ],
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q17",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الجزء العلوي من نافذة تصميم الاستعلام يحتوي على:",
+   "options": [
+    "الجدول مصدر البيانات",
+    "شبكة تصميم الاستعلام",
+    "صف المعايير",
+    "قائمة View"
+   ],
+   "correct_index": 0,
+   "answer": "الجدول مصدر البيانات",
+   "explanation": "صفحة ٩١",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "شبكة تصميم الاستعلام",
+     "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "صف المعايير",
+     "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "قائمة View",
+     "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+    }
+   ],
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q18",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الجزء السفلي من نافذة تصميم الاستعلام هو:",
+   "options": [
+    "شبكة تصميم الاستعلام",
+    "الجدول مصدر البيانات",
+    "جزء التنقل",
+    "شريط الأدوات"
+   ],
+   "correct_index": 0,
+   "answer": "شبكة تصميم الاستعلام",
+   "explanation": "صفحة ٩١",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "الجدول مصدر البيانات",
+     "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+    },
+    {
+     "option_index": 2,
+     "option_text": "جزء التنقل",
+     "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+    },
+    {
+     "option_index": 3,
+     "option_text": "شريط الأدوات",
+     "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+    }
+   ],
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q19",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كيف نضيف حقلًا لشبكة التصميم؟",
+   "options": [
+    "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+    "بكتابته يدويًا في صف Criteria",
+    "بالضغط على Run",
+    "من قائمة View"
+   ],
+   "correct_index": 0,
+   "answer": "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+   "explanation": "صفحة ٩١",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "بكتابته يدويًا في صف Criteria",
+     "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "بالضغط على Run",
+     "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "من قائمة View",
+     "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+    }
+   ],
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q20",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كيف نخفي حقلًا من نتيجة الاستعلام؟",
+   "options": [
+    "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+    "بحذف الجدول",
+    "بالضغط على Close",
+    "بكتابة معيار"
+   ],
+   "correct_index": 0,
+   "answer": "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+   "explanation": "صفحة ٩٤",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "بحذف الجدول",
+     "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "بالضغط على Close",
+     "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "بكتابة معيار",
+     "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+    }
+   ],
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "من أي قائمة نختار Design View عند إخفاء حقل؟",
+   "options": [
+    "View",
+    "Create",
+    "Results",
+    "Home"
+   ],
+   "correct_index": 0,
+   "answer": "View",
+   "explanation": "صفحة ٩٤",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Create",
+     "reason": "الإجابة الصحيحة هي: View"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Results",
+     "reason": "الإجابة الصحيحة هي: View"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Home",
+     "reason": "الإجابة الصحيحة هي: View"
+    }
+   ],
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بأي أيقونة ننفذ الاستعلام لعرض النتيجة؟",
+   "options": [
+    "Run",
+    "Add",
+    "Form",
+    "Next record"
+   ],
+   "correct_index": 0,
+   "answer": "Run",
+   "explanation": "صفحة ٩٤",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Add",
+     "reason": "الإجابة الصحيحة هي: Run"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Form",
+     "reason": "الإجابة الصحيحة هي: Run"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Next record",
+     "reason": "الإجابة الصحيحة هي: Run"
+    }
+   ],
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تساعدنا المعايير Criteria في الاستعلام على:",
+   "options": [
+    "تحديد عناصر محددة في قاعدة البيانات",
+    "طباعة الجداول",
+    "تصميم النماذج",
+    "تثبيت البرامج"
+   ],
+   "correct_index": 0,
+   "answer": "تحديد عناصر محددة في قاعدة البيانات",
+   "explanation": "صفحة ٩٥",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "طباعة الجداول",
+     "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تصميم النماذج",
+     "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تثبيت البرامج",
+     "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+    }
+   ],
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في أي صف نكتب المعيار في شبكة التصميم؟",
+   "options": [
+    "صف المعايير Criteria",
+    "صف عرض Show",
+    "صف الجدول",
+    "صف الفرز"
+   ],
+   "correct_index": 0,
+   "answer": "صف المعايير Criteria",
+   "explanation": "صفحة ٩٥",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "صف عرض Show",
+     "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+    },
+    {
+     "option_index": 2,
+     "option_text": "صف الجدول",
+     "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+    },
+    {
+     "option_index": 3,
+     "option_text": "صف الفرز",
+     "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+    }
+   ],
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q25",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "النموذج هو واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q26",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "نستخدم النموذج لإدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q27",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يمكن إنشاء نموذج جديد تحت اسم «إدخال درجات الطالب» باستخدام معالج النماذج.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q28",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "جميع البيانات التي تم إدخالها من خلال النموذج لا تظهر في جدول «درجات الطالب».",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": false,
+   "answer": "صح",
+   "explanation": "بل تظهر في الجدول.",
+   "source_pages": "صفحة ٩٧"
+  },
+  {
+   "id": "ict1-l9-q29",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٧",
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q30",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "هناك طرق أخرى متعددة لإنشاء نموذج في قاعدة بيانات Access لسطح المكتب.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٧",
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q31",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "نستخدم طريقة عرض التصميم Query Design لعرض نتائج الاستعلام.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": false,
+   "answer": "صح",
+   "explanation": "بل لعرض تصميم الاستعلام، ونتائجه تُعرض بالضغط على Run.",
+   "source_pages": "صفحة ٩٧"
+  },
+  {
+   "id": "ict1-l9-q32",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "نافذة تصميم الاستعلام Design View تنقسم لثلاثة أجزاء.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": false,
+   "answer": "صح",
+   "explanation": "بل تنقسم لجزئين.",
+   "source_pages": "صفحة ٩٧"
+  },
+  {
+   "id": "ict1-l9-q33",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الجزء العلوي من نافذة تصميم الاستعلام هو شبكة تصميم الاستعلام.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": false,
+   "answer": "صح",
+   "explanation": "بل الجزء العلوي هو الجدول مصدر البيانات، والسفلي شبكة التصميم.",
+   "source_pages": "صفحة ٩٧"
+  },
+  {
+   "id": "ict1-l9-q34",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الجزء السفلي من نافذة تصميم الاستعلام هو الجدول مصدر البيانات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": false,
+   "answer": "صح",
+   "explanation": "بل السفلي شبكة تصميم الاستعلام.",
+   "source_pages": "صفحة ٩٧"
+  },
+  {
+   "id": "ict1-l9-q35",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا تطابق سجل مع جميع المعايير التي أدخلتها في شبكة الاستعلام فسيظهر في نتائج الاستعلام.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٥",
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q36",
+   "type": "true_false",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يمكن عرض بيانات سجل طالبة واحدة فقط بكتابة اسمها في صف Criteria.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": true,
+   "answer": "غلط",
+   "explanation": "صفحة ٩٥",
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q37",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "النموذج باللغة الإنجليزية هو ______.",
+   "options": [],
+   "answers": [
+    "Form"
+   ],
+   "explanation": "صفحة ٨٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q38",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الاستعلامات باللغة الإنجليزية هي ______.",
+   "options": [],
+   "answers": [
+    "Queries"
+   ],
+   "explanation": "صفحة ٨٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q39",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لإنشاء نموذج نختار تبويب Create ثم ______.",
+   "options": [],
+   "answers": [
+    "Form"
+   ],
+   "explanation": "صفحة ٨٨",
+   "source_pages": "صفحة ٨٨"
+  },
+  {
+   "id": "ict1-l9-q40",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "النافذة التي تعرض بيانات السجل الأول تسمى عرض ______ Layout view.",
+   "options": [],
+   "answers": [
+    "التخطيط"
+   ],
+   "explanation": "صفحة ٨٩",
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q41",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لإنشاء استعلام نختار Create ثم ______ Design.",
+   "options": [],
+   "answers": [
+    "Query"
+   ],
+   "explanation": "صفحة ٩٠",
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q42",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "نضغط فوق ______ ثم Close لإضافة جدول مصدر البيانات.",
+   "options": [],
+   "answers": [
+    "Add"
+   ],
+   "explanation": "صفحة ٩١",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q43",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "نافذة تصميم الاستعلام تسمى ______ View.",
+   "options": [],
+   "answers": [
+    "Design"
+   ],
+   "explanation": "صفحة ٩١",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q44",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الصف الذي نزيل منه العلامة لإخفاء الحقل هو صف ______ Show.",
+   "options": [],
+   "answers": [
+    "عرض"
+   ],
+   "explanation": "صفحة ٩٤",
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q45",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لتنفيذ الاستعلام نضغط على أيقونة ______ في المجموعة Results.",
+   "options": [],
+   "answers": [
+    "Run"
+   ],
+   "explanation": "صفحة ٩٤",
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q46",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المعايير في الاستعلام تسمى باللغة الإنجليزية ______.",
+   "options": [],
+   "answers": [
+    "Criteria"
+   ],
+   "explanation": "صفحة ٩٥",
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q47",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لعرض بيانات الطالبة ياسمين نكتب في عمود اسم الطالب: =«______».",
+   "options": [],
+   "answers": [
+    "ياسمين"
+   ],
+   "explanation": "صفحة ٩٥",
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q48",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لإضافة حقل لشبكة التصميم نستخدم طريقة السحب و______.",
+   "options": [],
+   "answers": [
+    "الإلقاء"
+   ],
+   "explanation": "صفحة ٩١",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q49",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ما المقصود بالنموذج Form في قواعد البيانات؟",
+   "options": [],
+   "correct_answer": ".هو واجهة رسومية مصممة خصيصًا للتفاعل مع البيانات المخزنة في قاعدة البيانات، فهو شاشة تعرض معلومات محددة من قاعدة البيانات وتتيح للمستخدم إدخال أو تعديل أو حذف هذه المعلومات بطريقة منظمة ومريحة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٨٧",
+   "source_pages": "صفحة ٨٧"
+  },
+  {
+   "id": "ict1-l9-q50",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اكتب خطوات إنشاء نموذج من جدول «درجات الطالب».",
+   "options": [],
+   "correct_answer": ".انقر فوق اسم الجدول «درجات الطالب» في جزء التنقل Navigation Pane يسار الشاشة فتظهر بياناته يمين الشاشة، ثم اختر علامة التبويب Create، ثم انقر فوق Form، فيقوم برنامج Access بإنشاء النموذج ويعرض بيانات سجل كل طالب على حدة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٨٧",
+   "source_pages": "صفحة ٨٨"
+  },
+  {
+   "id": "ict1-l9-q51",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "كيف تتنقل بين سجلات النموذج؟",
+   "options": [],
+   "correct_answer": ".باستخدام أيقونات التنقل: أيقونة «السجل التالي» Next record لعرض السجل التالي، وأيقونة «آخر سجل» Last record لعرض بيانات آخر سجل، وأيقونة «أول سجل» First record لعرض بيانات أول سجل، والنافذة في البداية تسمى عرض التخطيط Layout view وتعرض السجل الأول.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٨٩",
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q52",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ما العلاقة بين النموذج وجدول البيانات؟",
+   "options": [],
+   "correct_answer": ".النموذج يُستخدم لإدخال وتعديل البيانات في الجدول، وجميع البيانات التي تم إدخالها من خلال النموذج تظهر في جدول «درجات الطالب»، ويمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٨٩",
+   "source_pages": "صفحة ٨٩"
+  },
+  {
+   "id": "ict1-l9-q53",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ما المقصود بالاستعلامات Queries؟",
+   "options": [],
+   "correct_answer": ".هي أدوات تُستخدم للحصول على البيانات من قاعدة البيانات وفقًا لمعايير أو شروط محددة، ومن خلالها يمكن الحصول على معلومات من قاعدة البيانات اعتمادًا على البيانات المخزنة فيها.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩٠",
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q54",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اذكر مثالين للاستعلامات.",
+   "options": [],
+   "correct_answer": ".إنشاء استعلام لعرض بيانات سجل أحد الطلاب، وإنشاء استعلام لعرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في مادة الإنجليزي.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩٠",
+   "source_pages": "صفحة ٩٠"
+  },
+  {
+   "id": "ict1-l9-q55",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اكتب خطوات إنشاء استعلام بطريقة تصميم استعلام.",
+   "options": [],
+   "correct_answer": ".اختر التبويب إنشاء Create، ثم انقر فوق تصميم الاستعلام Query Design، فتظهر الشاشة، ثم اختر جدول مصدر البيانات «درجات الطالب»، ثم اضغط فوق إضافة Add ثم إغلاق Close، فتظهر نافذة تصميم الاستعلام Design View.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩٠",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q56",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ممَّ تتكون نافذة تصميم الاستعلام Design View؟",
+   "options": [],
+   "correct_answer": ".تنقسم لجزئين: الجزء العلوي به الجدول مصدر البيانات، والجزء السفلي شبكة تصميم الاستعلام.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩١",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q57",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "كيف تضيف حقلًا إلى شبكة التصميم؟",
+   "options": [],
+   "correct_answer": ".باستخدام طريقة السحب والإلقاء: اسحب الحقل من جدول مصدر البيانات في الجزء العلوي في النافذة إلى شبكة التصميم في الجزء السفلي.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩١",
+   "source_pages": "صفحة ٩١"
+  },
+  {
+   "id": "ict1-l9-q58",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "كيف تخفي حقلًا من نتيجة الاستعلام؟",
+   "options": [],
+   "correct_answer": ".من قائمة View اختر Design View فتظهر نافذة تصميم الاستعلام، ثم اضغط على العلامة في مربع الاختيار بالصف عرض Show في شبكة التصميم أسفل عمود الحقل المطلوب، فتُزال العلامة ويعني ذلك عدم ظهور الحقل عند تنفيذ الاستعلام، ثم اضغط على أيقونة Run في المجموعة Results فتظهر النتيجة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩٤",
+   "source_pages": "صفحة ٩٤"
+  },
+  {
+   "id": "ict1-l9-q59",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "كيف تضيف معيارًا Criteria إلى الاستعلام؟",
+   "options": [],
+   "correct_answer": ".افتح الاستعلام في عرض التصميم Design View، ثم اكتب المعيار أو المعايير في صف المعايير Criteria؛ فمثلًا لإظهار بيانات سجل الطالبة «ياسمين» فقط نكتب في عمود «اسم الطالب» في خانة Criteria: =«ياسمين»، ثم ننفذ الاستعلام فتظهر السجلات التي تحقق الشرط.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٩٥",
+   "source_pages": "صفحة ٩٥"
+  },
+  {
+   "id": "ict1-l9-q60",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "لماذا تُعد النماذج أسهل في الإدخال من جدول البيانات؟",
+   "options": [],
+   "correct_answer": ".لأن النموذج واجهة رسومية منظمة تعرض معلومات محددة من سجل واحد وتتيح إدخالها أو تعديلها أو حذفها بطريقة مريحة، فيقل الخطأ ويسهل التنقل بين السجلات بأيقونات أول وآخر وتالٍ، مع أن البيانات المدخلة تظهر في الجدول نفسه.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق لما في النص",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "صفحة ٨٧",
+   "source_pages": "صفحة ٨٩"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict1-l9-exam1",
+   "level": 1,
+   "level_label": "الموقع الجغرافي",
+   "title": "امتحان المستوى الأول — الموقع الجغرافي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q01",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q01",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النموذج Form في قواعد البيانات هو:",
+      "options": [
+       "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+       "برنامج لمعالجة النصوص",
+       "جدول بيانات بسيط",
+       "نظام تشغيل"
+      ],
+      "correct_index": 0,
+      "answer": "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "برنامج لمعالجة النصوص",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "جدول بيانات بسيط",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "نظام تشغيل",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q02",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q02",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يتيح النموذج للمستخدم:",
+      "options": [
+       "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+       "طباعة الصور",
+       "تثبيت البرامج",
+       "تغيير نظام التشغيل"
+      ],
+      "correct_index": 0,
+      "answer": "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "طباعة الصور",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تثبيت البرامج",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تغيير نظام التشغيل",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q03",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q03",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما اسم النموذج الذي يمكن إنشاؤه باستخدام معالج النماذج في الدرس؟",
+      "options": [
+       "إدخال درجات الطالب",
+       "نتائج المستشفى",
+       "بيانات المخزون",
+       "حسابات البنك"
+      ],
+      "correct_index": 0,
+      "answer": "إدخال درجات الطالب",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "نتائج المستشفى",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بيانات المخزون",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حسابات البنك",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q04",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q04",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من أي جزء نختار الجدول قبل إنشاء النموذج؟",
+      "options": [
+       "جزء التنقل Navigation Pane",
+       "قائمة View",
+       "صف Criteria",
+       "شبكة التصميم"
+      ],
+      "correct_index": 0,
+      "answer": "جزء التنقل Navigation Pane",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قائمة View",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       },
+       {
+        "option_index": 2,
+        "option_text": "صف Criteria",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       },
+       {
+        "option_index": 3,
+        "option_text": "شبكة التصميم",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q05",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q05",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بعد اختيار الجدول نختار علامة التبويب:",
+      "options": [
+       "Create",
+       "View",
+       "Results",
+       "Home"
+      ],
+      "correct_index": 0,
+      "answer": "Create",
+      "explanation": "صفحة ٨٨",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "View",
+        "reason": "الإجابة الصحيحة هي: Create"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Results",
+        "reason": "الإجابة الصحيحة هي: Create"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Home",
+        "reason": "الإجابة الصحيحة هي: Create"
+       }
+      ],
+      "source_pages": "صفحة ٨٨"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q06",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q06",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لإنشاء النموذج ننقر فوق:",
+      "options": [
+       "Form",
+       "Query Design",
+       "Table Design",
+       "Add"
+      ],
+      "correct_index": 0,
+      "answer": "Form",
+      "explanation": "صفحة ٨٨",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Query Design",
+        "reason": "الإجابة الصحيحة هي: Form"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Table Design",
+        "reason": "الإجابة الصحيحة هي: Form"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Add",
+        "reason": "الإجابة الصحيحة هي: Form"
+       }
+      ],
+      "source_pages": "صفحة ٨٨"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q07",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q07",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا نسمي النافذة التي تعرض بيانات السجل الأول في النموذج؟",
+      "options": [
+       "عرض التخطيط Layout view",
+       "عرض التصميم Design View",
+       "شبكة التصميم",
+       "جزء التنقل"
+      ],
+      "correct_index": 0,
+      "answer": "عرض التخطيط Layout view",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عرض التصميم Design View",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       },
+       {
+        "option_index": 2,
+        "option_text": "شبكة التصميم",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       },
+       {
+        "option_index": 3,
+        "option_text": "جزء التنقل",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q08",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q08",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات السجل التالي؟",
+      "options": [
+       "Next record",
+       "Last record",
+       "First record",
+       "Run"
+      ],
+      "correct_index": 0,
+      "answer": "Next record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Last record",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "First record",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Run",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q09",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q09",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات آخر سجل؟",
+      "options": [
+       "Last record",
+       "Next record",
+       "First record",
+       "Add"
+      ],
+      "correct_index": 0,
+      "answer": "Last record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "First record",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Add",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q10",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q10",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات أول سجل؟",
+      "options": [
+       "First record",
+       "Last record",
+       "Next record",
+       "Close"
+      ],
+      "correct_index": 0,
+      "answer": "First record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Last record",
+        "reason": "الإجابة الصحيحة هي: First record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: First record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Close",
+        "reason": "الإجابة الصحيحة هي: First record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam2",
+   "level": 2,
+   "level_label": "الموقع الفلكي",
+   "title": "امتحان المستوى الثاني — الموقع الفلكي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q11",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q11",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاستعلامات Queries هي:",
+      "options": [
+       "أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة",
+       "برامج لتصميم الصور",
+       "أجهزة لإدخال البيانات",
+       "طرق لطباعة الجداول"
+      ],
+      "correct_index": 0,
+      "answer": "أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "برامج لتصميم الصور",
+        "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أجهزة لإدخال البيانات",
+        "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "طرق لطباعة الجداول",
+        "reason": "الإجابة الصحيحة هي: أدوات تستخدم للحصول على البيانات وفق معايير أو شروط محددة"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q12",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q12",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من أمثلة الاستعلامات:",
+      "options": [
+       "عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي",
+       "طباعة الجدول",
+       "تثبيت برنامج",
+       "تصميم نموذج"
+      ],
+      "correct_index": 0,
+      "answer": "عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "طباعة الجدول",
+        "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تثبيت برنامج",
+        "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تصميم نموذج",
+        "reason": "الإجابة الصحيحة هي: عرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في الإنجليزي"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q13",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q13",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الطريقة التي تناسب إنشاء الاستعلام في الدرس؟",
+      "options": [
+       "عرض التصميم Query Design",
+       "عرض التخطيط Layout view",
+       "معالج النماذج",
+       "جزء التنقل"
+      ],
+      "correct_index": 0,
+      "answer": "عرض التصميم Query Design",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عرض التخطيط Layout view",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       },
+       {
+        "option_index": 2,
+        "option_text": "معالج النماذج",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       },
+       {
+        "option_index": 3,
+        "option_text": "جزء التنقل",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q14",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q14",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما أول خطوة في إنشاء استعلام جديد؟",
+      "options": [
+       "اختيار التبويب إنشاء Create",
+       "اختيار Add",
+       "الضغط على Run",
+       "كتابة المعيار"
+      ],
+      "correct_index": 0,
+      "answer": "اختيار التبويب إنشاء Create",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "اختيار Add",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الضغط على Run",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       },
+       {
+        "option_index": 3,
+        "option_text": "كتابة المعيار",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q15",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q15",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بعد اختيار جدول مصدر البيانات نضغط:",
+      "options": [
+       "إضافة Add ثم إغلاق Close",
+       "Run",
+       "Form",
+       "Show"
+      ],
+      "correct_index": 0,
+      "answer": "إضافة Add ثم إغلاق Close",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Run",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Form",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Show",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q16",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q16",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تنقسم نافذة تصميم الاستعلام إلى:",
+      "options": [
+       "جزئين",
+       "ثلاثة أجزاء",
+       "أربعة أجزاء",
+       "خمسة أجزاء"
+      ],
+      "correct_index": 0,
+      "answer": "جزئين",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "ثلاثة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أربعة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "خمسة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q17",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q17",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الجزء العلوي من نافذة تصميم الاستعلام يحتوي على:",
+      "options": [
+       "الجدول مصدر البيانات",
+       "شبكة تصميم الاستعلام",
+       "صف المعايير",
+       "قائمة View"
+      ],
+      "correct_index": 0,
+      "answer": "الجدول مصدر البيانات",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "شبكة تصميم الاستعلام",
+        "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "صف المعايير",
+        "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "قائمة View",
+        "reason": "الإجابة الصحيحة هي: الجدول مصدر البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q18",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q18",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الجزء السفلي من نافذة تصميم الاستعلام هو:",
+      "options": [
+       "شبكة تصميم الاستعلام",
+       "الجدول مصدر البيانات",
+       "جزء التنقل",
+       "شريط الأدوات"
+      ],
+      "correct_index": 0,
+      "answer": "شبكة تصميم الاستعلام",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "الجدول مصدر البيانات",
+        "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+       },
+       {
+        "option_index": 2,
+        "option_text": "جزء التنقل",
+        "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+       },
+       {
+        "option_index": 3,
+        "option_text": "شريط الأدوات",
+        "reason": "الإجابة الصحيحة هي: شبكة تصميم الاستعلام"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q19",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q19",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كيف نضيف حقلًا لشبكة التصميم؟",
+      "options": [
+       "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+       "بكتابته يدويًا في صف Criteria",
+       "بالضغط على Run",
+       "من قائمة View"
+      ],
+      "correct_index": 0,
+      "answer": "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بكتابته يدويًا في صف Criteria",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بالضغط على Run",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "من قائمة View",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q20",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q20",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كيف نخفي حقلًا من نتيجة الاستعلام؟",
+      "options": [
+       "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+       "بحذف الجدول",
+       "بالضغط على Close",
+       "بكتابة معيار"
+      ],
+      "correct_index": 0,
+      "answer": "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بحذف الجدول",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بالضغط على Close",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "بكتابة معيار",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam3",
+   "level": 3,
+   "level_label": "أهمية الموقع",
+   "title": "امتحان المستوى الثالث — أهمية الموقع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q21",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من أي قائمة نختار Design View عند إخفاء حقل؟",
+      "options": [
+       "View",
+       "Create",
+       "Results",
+       "Home"
+      ],
+      "correct_index": 0,
+      "answer": "View",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Create",
+        "reason": "الإجابة الصحيحة هي: View"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Results",
+        "reason": "الإجابة الصحيحة هي: View"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Home",
+        "reason": "الإجابة الصحيحة هي: View"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q22",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بأي أيقونة ننفذ الاستعلام لعرض النتيجة؟",
+      "options": [
+       "Run",
+       "Add",
+       "Form",
+       "Next record"
+      ],
+      "correct_index": 0,
+      "answer": "Run",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Add",
+        "reason": "الإجابة الصحيحة هي: Run"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Form",
+        "reason": "الإجابة الصحيحة هي: Run"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: Run"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q23",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تساعدنا المعايير Criteria في الاستعلام على:",
+      "options": [
+       "تحديد عناصر محددة في قاعدة البيانات",
+       "طباعة الجداول",
+       "تصميم النماذج",
+       "تثبيت البرامج"
+      ],
+      "correct_index": 0,
+      "answer": "تحديد عناصر محددة في قاعدة البيانات",
+      "explanation": "صفحة ٩٥",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "طباعة الجداول",
+        "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تصميم النماذج",
+        "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تثبيت البرامج",
+        "reason": "الإجابة الصحيحة هي: تحديد عناصر محددة في قاعدة البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q24",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في أي صف نكتب المعيار في شبكة التصميم؟",
+      "options": [
+       "صف المعايير Criteria",
+       "صف عرض Show",
+       "صف الجدول",
+       "صف الفرز"
+      ],
+      "correct_index": 0,
+      "answer": "صف المعايير Criteria",
+      "explanation": "صفحة ٩٥",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "صف عرض Show",
+        "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+       },
+       {
+        "option_index": 2,
+        "option_text": "صف الجدول",
+        "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+       },
+       {
+        "option_index": 3,
+        "option_text": "صف الفرز",
+        "reason": "الإجابة الصحيحة هي: صف المعايير Criteria"
+       }
+      ],
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q25",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q25",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "النموذج هو واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q26",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q26",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نستخدم النموذج لإدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q27",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q27",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يمكن إنشاء نموذج جديد تحت اسم «إدخال درجات الطالب» باستخدام معالج النماذج.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q28",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q28",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "جميع البيانات التي تم إدخالها من خلال النموذج لا تظهر في جدول «درجات الطالب».",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل تظهر في الجدول.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q29",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q29",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q30",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q30",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "هناك طرق أخرى متعددة لإنشاء نموذج في قاعدة بيانات Access لسطح المكتب.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٩"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam4",
+   "level": 4,
+   "level_label": "الخريطة السياسية",
+   "title": "امتحان المستوى الرابع — الخريطة السياسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q31",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q31",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نستخدم طريقة عرض التصميم Query Design لعرض نتائج الاستعلام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل لعرض تصميم الاستعلام، ونتائجه تُعرض بالضغط على Run.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q32",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q32",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نافذة تصميم الاستعلام Design View تنقسم لثلاثة أجزاء.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل تنقسم لجزئين.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q33",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q33",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الجزء العلوي من نافذة تصميم الاستعلام هو شبكة تصميم الاستعلام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل الجزء العلوي هو الجدول مصدر البيانات، والسفلي شبكة التصميم.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q34",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q34",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الجزء السفلي من نافذة تصميم الاستعلام هو الجدول مصدر البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل السفلي شبكة تصميم الاستعلام.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q35",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q35",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا تطابق سجل مع جميع المعايير التي أدخلتها في شبكة الاستعلام فسيظهر في نتائج الاستعلام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q36",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q36",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يمكن عرض بيانات سجل طالبة واحدة فقط بكتابة اسمها في صف Criteria.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q37",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q37",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النموذج باللغة الإنجليزية هو ______.",
+      "options": [],
+      "answers": [
+       "Form"
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q38",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q38",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاستعلامات باللغة الإنجليزية هي ______.",
+      "options": [],
+      "answers": [
+       "Queries"
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q39",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q39",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لإنشاء نموذج نختار تبويب Create ثم ______.",
+      "options": [],
+      "answers": [
+       "Form"
+      ],
+      "explanation": "صفحة ٨٨",
+      "source_pages": "صفحة ٨٨"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q40",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q40",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النافذة التي تعرض بيانات السجل الأول تسمى عرض ______ Layout view.",
+      "options": [],
+      "answers": [
+       "التخطيط"
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam5",
+   "level": 5,
+   "level_label": "الكشوف الجغرافية",
+   "title": "امتحان المستوى الخامس — الكشوف الجغرافية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q41",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q41",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لإنشاء استعلام نختار Create ثم ______ Design.",
+      "options": [],
+      "answers": [
+       "Query"
+      ],
+      "explanation": "صفحة ٩٠",
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q42",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q42",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "نضغط فوق ______ ثم Close لإضافة جدول مصدر البيانات.",
+      "options": [],
+      "answers": [
+       "Add"
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q43",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q43",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "نافذة تصميم الاستعلام تسمى ______ View.",
+      "options": [],
+      "answers": [
+       "Design"
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q44",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q44",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الصف الذي نزيل منه العلامة لإخفاء الحقل هو صف ______ Show.",
+      "options": [],
+      "answers": [
+       "عرض"
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q45",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q45",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لتنفيذ الاستعلام نضغط على أيقونة ______ في المجموعة Results.",
+      "options": [],
+      "answers": [
+       "Run"
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q46",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q46",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المعايير في الاستعلام تسمى باللغة الإنجليزية ______.",
+      "options": [],
+      "answers": [
+       "Criteria"
+      ],
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q47",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q47",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لعرض بيانات الطالبة ياسمين نكتب في عمود اسم الطالب: =«______».",
+      "options": [],
+      "answers": [
+       "ياسمين"
+      ],
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q48",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q48",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لإضافة حقل لشبكة التصميم نستخدم طريقة السحب و______.",
+      "options": [],
+      "answers": [
+       "الإلقاء"
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q49",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q49",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ما المقصود بالنموذج Form في قواعد البيانات؟",
+      "options": [],
+      "correct_answer": ".هو واجهة رسومية مصممة خصيصًا للتفاعل مع البيانات المخزنة في قاعدة البيانات، فهو شاشة تعرض معلومات محددة من قاعدة البيانات وتتيح للمستخدم إدخال أو تعديل أو حذف هذه المعلومات بطريقة منظمة ومريحة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q50",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q50",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اكتب خطوات إنشاء نموذج من جدول «درجات الطالب».",
+      "options": [],
+      "correct_answer": ".انقر فوق اسم الجدول «درجات الطالب» في جزء التنقل Navigation Pane يسار الشاشة فتظهر بياناته يمين الشاشة، ثم اختر علامة التبويب Create، ثم انقر فوق Form، فيقوم برنامج Access بإنشاء النموذج ويعرض بيانات سجل كل طالب على حدة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٨"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam6",
+   "level": 6,
+   "level_label": "مراجعة الدرس",
+   "title": "امتحان المستوى السادس — مراجعة الدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q51",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q51",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تتنقل بين سجلات النموذج؟",
+      "options": [],
+      "correct_answer": ".باستخدام أيقونات التنقل: أيقونة «السجل التالي» Next record لعرض السجل التالي، وأيقونة «آخر سجل» Last record لعرض بيانات آخر سجل، وأيقونة «أول سجل» First record لعرض بيانات أول سجل، والنافذة في البداية تسمى عرض التخطيط Layout view وتعرض السجل الأول.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q52",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q52",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ما العلاقة بين النموذج وجدول البيانات؟",
+      "options": [],
+      "correct_answer": ".النموذج يُستخدم لإدخال وتعديل البيانات في الجدول، وجميع البيانات التي تم إدخالها من خلال النموذج تظهر في جدول «درجات الطالب»، ويمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q53",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q53",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ما المقصود بالاستعلامات Queries؟",
+      "options": [],
+      "correct_answer": ".هي أدوات تُستخدم للحصول على البيانات من قاعدة البيانات وفقًا لمعايير أو شروط محددة، ومن خلالها يمكن الحصول على معلومات من قاعدة البيانات اعتمادًا على البيانات المخزنة فيها.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٠",
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q54",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q54",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اذكر مثالين للاستعلامات.",
+      "options": [],
+      "correct_answer": ".إنشاء استعلام لعرض بيانات سجل أحد الطلاب، وإنشاء استعلام لعرض قائمة بالطلاب الذين حصلوا على أكثر من ١٨ درجة في مادة الإنجليزي.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٠",
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q55",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q55",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اكتب خطوات إنشاء استعلام بطريقة تصميم استعلام.",
+      "options": [],
+      "correct_answer": ".اختر التبويب إنشاء Create، ثم انقر فوق تصميم الاستعلام Query Design، فتظهر الشاشة، ثم اختر جدول مصدر البيانات «درجات الطالب»، ثم اضغط فوق إضافة Add ثم إغلاق Close، فتظهر نافذة تصميم الاستعلام Design View.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٠",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q56",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q56",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ممَّ تتكون نافذة تصميم الاستعلام Design View؟",
+      "options": [],
+      "correct_answer": ".تنقسم لجزئين: الجزء العلوي به الجدول مصدر البيانات، والجزء السفلي شبكة تصميم الاستعلام.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q57",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q57",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تضيف حقلًا إلى شبكة التصميم؟",
+      "options": [],
+      "correct_answer": ".باستخدام طريقة السحب والإلقاء: اسحب الحقل من جدول مصدر البيانات في الجزء العلوي في النافذة إلى شبكة التصميم في الجزء السفلي.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q58",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q58",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تخفي حقلًا من نتيجة الاستعلام؟",
+      "options": [],
+      "correct_answer": ".من قائمة View اختر Design View فتظهر نافذة تصميم الاستعلام، ثم اضغط على العلامة في مربع الاختيار بالصف عرض Show في شبكة التصميم أسفل عمود الحقل المطلوب، فتُزال العلامة ويعني ذلك عدم ظهور الحقل عند تنفيذ الاستعلام، ثم اضغط على أيقونة Run في المجموعة Results فتظهر النتيجة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q59",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q59",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تضيف معيارًا Criteria إلى الاستعلام؟",
+      "options": [],
+      "correct_answer": ".افتح الاستعلام في عرض التصميم Design View، ثم اكتب المعيار أو المعايير في صف المعايير Criteria؛ فمثلًا لإظهار بيانات سجل الطالبة «ياسمين» فقط نكتب في عمود «اسم الطالب» في خانة Criteria: =«ياسمين»، ثم ننفذ الاستعلام فتظهر السجلات التي تحقق الشرط.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q60",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q60",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "لماذا تُعد النماذج أسهل في الإدخال من جدول البيانات؟",
+      "options": [],
+      "correct_answer": ".لأن النموذج واجهة رسومية منظمة تعرض معلومات محددة من سجل واحد وتتيح إدخالها أو تعديلها أو حذفها بطريقة مريحة، فيقل الخطأ ويسهل التنقل بين السجلات بأيقونات أول وآخر وتالٍ، مع أن البيانات المدخلة تظهر في الجدول نفسه.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٩"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam7",
+   "level": 7,
+   "level_label": "تدريبات التقييم",
+   "title": "امتحان المستوى السابع — تدريبات التقييم",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q01",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q01",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النموذج Form في قواعد البيانات هو:",
+      "options": [
+       "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+       "برنامج لمعالجة النصوص",
+       "جدول بيانات بسيط",
+       "نظام تشغيل"
+      ],
+      "correct_index": 0,
+      "answer": "واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "برنامج لمعالجة النصوص",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "جدول بيانات بسيط",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "نظام تشغيل",
+        "reason": "الإجابة الصحيحة هي: واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q07",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q07",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا نسمي النافذة التي تعرض بيانات السجل الأول في النموذج؟",
+      "options": [
+       "عرض التخطيط Layout view",
+       "عرض التصميم Design View",
+       "شبكة التصميم",
+       "جزء التنقل"
+      ],
+      "correct_index": 0,
+      "answer": "عرض التخطيط Layout view",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عرض التصميم Design View",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       },
+       {
+        "option_index": 2,
+        "option_text": "شبكة التصميم",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       },
+       {
+        "option_index": 3,
+        "option_text": "جزء التنقل",
+        "reason": "الإجابة الصحيحة هي: عرض التخطيط Layout view"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q13",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q13",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الطريقة التي تناسب إنشاء الاستعلام في الدرس؟",
+      "options": [
+       "عرض التصميم Query Design",
+       "عرض التخطيط Layout view",
+       "معالج النماذج",
+       "جزء التنقل"
+      ],
+      "correct_index": 0,
+      "answer": "عرض التصميم Query Design",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عرض التخطيط Layout view",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       },
+       {
+        "option_index": 2,
+        "option_text": "معالج النماذج",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       },
+       {
+        "option_index": 3,
+        "option_text": "جزء التنقل",
+        "reason": "الإجابة الصحيحة هي: عرض التصميم Query Design"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q19",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q19",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كيف نضيف حقلًا لشبكة التصميم؟",
+      "options": [
+       "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+       "بكتابته يدويًا في صف Criteria",
+       "بالضغط على Run",
+       "من قائمة View"
+      ],
+      "correct_index": 0,
+      "answer": "بطريقة السحب والإلقاء من جدول مصدر البيانات",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بكتابته يدويًا في صف Criteria",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بالضغط على Run",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "من قائمة View",
+        "reason": "الإجابة الصحيحة هي: بطريقة السحب والإلقاء من جدول مصدر البيانات"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q25",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q25",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "النموذج هو واجهة رسومية مصممة للتفاعل مع البيانات المخزنة في قاعدة البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q31",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q31",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نستخدم طريقة عرض التصميم Query Design لعرض نتائج الاستعلام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل لعرض تصميم الاستعلام، ونتائجه تُعرض بالضغط على Run.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q37",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q37",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النموذج باللغة الإنجليزية هو ______.",
+      "options": [],
+      "answers": [
+       "Form"
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q43",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q43",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "نافذة تصميم الاستعلام تسمى ______ View.",
+      "options": [],
+      "answers": [
+       "Design"
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q49",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q49",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ما المقصود بالنموذج Form في قواعد البيانات؟",
+      "options": [],
+      "correct_answer": ".هو واجهة رسومية مصممة خصيصًا للتفاعل مع البيانات المخزنة في قاعدة البيانات، فهو شاشة تعرض معلومات محددة من قاعدة البيانات وتتيح للمستخدم إدخال أو تعديل أو حذف هذه المعلومات بطريقة منظمة ومريحة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q55",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q55",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اكتب خطوات إنشاء استعلام بطريقة تصميم استعلام.",
+      "options": [],
+      "correct_answer": ".اختر التبويب إنشاء Create، ثم انقر فوق تصميم الاستعلام Query Design، فتظهر الشاشة، ثم اختر جدول مصدر البيانات «درجات الطالب»، ثم اضغط فوق إضافة Add ثم إغلاق Close، فتظهر نافذة تصميم الاستعلام Design View.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٠",
+      "source_pages": "صفحة ٩١"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam8",
+   "level": 8,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى الثامن — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q02",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q02",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يتيح النموذج للمستخدم:",
+      "options": [
+       "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+       "طباعة الصور",
+       "تثبيت البرامج",
+       "تغيير نظام التشغيل"
+      ],
+      "correct_index": 0,
+      "answer": "إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "طباعة الصور",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تثبيت البرامج",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تغيير نظام التشغيل",
+        "reason": "الإجابة الصحيحة هي: إدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q08",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q08",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات السجل التالي؟",
+      "options": [
+       "Next record",
+       "Last record",
+       "First record",
+       "Run"
+      ],
+      "correct_index": 0,
+      "answer": "Next record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Last record",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "First record",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Run",
+        "reason": "الإجابة الصحيحة هي: Next record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q14",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q14",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما أول خطوة في إنشاء استعلام جديد؟",
+      "options": [
+       "اختيار التبويب إنشاء Create",
+       "اختيار Add",
+       "الضغط على Run",
+       "كتابة المعيار"
+      ],
+      "correct_index": 0,
+      "answer": "اختيار التبويب إنشاء Create",
+      "explanation": "صفحة ٩٠",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "اختيار Add",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الضغط على Run",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       },
+       {
+        "option_index": 3,
+        "option_text": "كتابة المعيار",
+        "reason": "الإجابة الصحيحة هي: اختيار التبويب إنشاء Create"
+       }
+      ],
+      "source_pages": "صفحة ٩٠"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q20",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q20",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كيف نخفي حقلًا من نتيجة الاستعلام؟",
+      "options": [
+       "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+       "بحذف الجدول",
+       "بالضغط على Close",
+       "بكتابة معيار"
+      ],
+      "correct_index": 0,
+      "answer": "بإزالة علامة الاختيار من مربع Show في شبكة التصميم",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بحذف الجدول",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بالضغط على Close",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "بكتابة معيار",
+        "reason": "الإجابة الصحيحة هي: بإزالة علامة الاختيار من مربع Show في شبكة التصميم"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q26",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q26",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نستخدم النموذج لإدخال أو تعديل أو حذف المعلومات بطريقة منظمة ومريحة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q32",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q32",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "نافذة تصميم الاستعلام Design View تنقسم لثلاثة أجزاء.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل تنقسم لجزئين.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q38",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q38",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاستعلامات باللغة الإنجليزية هي ______.",
+      "options": [],
+      "answers": [
+       "Queries"
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q44",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q44",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الصف الذي نزيل منه العلامة لإخفاء الحقل هو صف ______ Show.",
+      "options": [],
+      "answers": [
+       "عرض"
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q50",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q50",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اكتب خطوات إنشاء نموذج من جدول «درجات الطالب».",
+      "options": [],
+      "correct_answer": ".انقر فوق اسم الجدول «درجات الطالب» في جزء التنقل Navigation Pane يسار الشاشة فتظهر بياناته يمين الشاشة، ثم اختر علامة التبويب Create، ثم انقر فوق Form، فيقوم برنامج Access بإنشاء النموذج ويعرض بيانات سجل كل طالب على حدة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٧",
+      "source_pages": "صفحة ٨٨"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q56",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q56",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ممَّ تتكون نافذة تصميم الاستعلام Design View؟",
+      "options": [],
+      "correct_answer": ".تنقسم لجزئين: الجزء العلوي به الجدول مصدر البيانات، والجزء السفلي شبكة تصميم الاستعلام.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam9",
+   "level": 9,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى التاسع — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q03",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q03",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما اسم النموذج الذي يمكن إنشاؤه باستخدام معالج النماذج في الدرس؟",
+      "options": [
+       "إدخال درجات الطالب",
+       "نتائج المستشفى",
+       "بيانات المخزون",
+       "حسابات البنك"
+      ],
+      "correct_index": 0,
+      "answer": "إدخال درجات الطالب",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "نتائج المستشفى",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "بيانات المخزون",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حسابات البنك",
+        "reason": "الإجابة الصحيحة هي: إدخال درجات الطالب"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q09",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q09",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات آخر سجل؟",
+      "options": [
+       "Last record",
+       "Next record",
+       "First record",
+       "Add"
+      ],
+      "correct_index": 0,
+      "answer": "Last record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "First record",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Add",
+        "reason": "الإجابة الصحيحة هي: Last record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q15",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q15",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بعد اختيار جدول مصدر البيانات نضغط:",
+      "options": [
+       "إضافة Add ثم إغلاق Close",
+       "Run",
+       "Form",
+       "Show"
+      ],
+      "correct_index": 0,
+      "answer": "إضافة Add ثم إغلاق Close",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Run",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Form",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Show",
+        "reason": "الإجابة الصحيحة هي: إضافة Add ثم إغلاق Close"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q21",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من أي قائمة نختار Design View عند إخفاء حقل؟",
+      "options": [
+       "View",
+       "Create",
+       "Results",
+       "Home"
+      ],
+      "correct_index": 0,
+      "answer": "View",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Create",
+        "reason": "الإجابة الصحيحة هي: View"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Results",
+        "reason": "الإجابة الصحيحة هي: View"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Home",
+        "reason": "الإجابة الصحيحة هي: View"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q27",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q27",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يمكن إنشاء نموذج جديد تحت اسم «إدخال درجات الطالب» باستخدام معالج النماذج.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": true,
+      "answer": "غلط",
+      "explanation": "صفحة ٩٧",
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q33",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q33",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الجزء العلوي من نافذة تصميم الاستعلام هو شبكة تصميم الاستعلام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل الجزء العلوي هو الجدول مصدر البيانات، والسفلي شبكة التصميم.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q39",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q39",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لإنشاء نموذج نختار تبويب Create ثم ______.",
+      "options": [],
+      "answers": [
+       "Form"
+      ],
+      "explanation": "صفحة ٨٨",
+      "source_pages": "صفحة ٨٨"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q45",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q45",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لتنفيذ الاستعلام نضغط على أيقونة ______ في المجموعة Results.",
+      "options": [],
+      "answers": [
+       "Run"
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q51",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q51",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تتنقل بين سجلات النموذج؟",
+      "options": [],
+      "correct_answer": ".باستخدام أيقونات التنقل: أيقونة «السجل التالي» Next record لعرض السجل التالي، وأيقونة «آخر سجل» Last record لعرض بيانات آخر سجل، وأيقونة «أول سجل» First record لعرض بيانات أول سجل، والنافذة في البداية تسمى عرض التخطيط Layout view وتعرض السجل الأول.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q57",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q57",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تضيف حقلًا إلى شبكة التصميم؟",
+      "options": [],
+      "correct_answer": ".باستخدام طريقة السحب والإلقاء: اسحب الحقل من جدول مصدر البيانات في الجزء العلوي في النافذة إلى شبكة التصميم في الجزء السفلي.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩١",
+      "source_pages": "صفحة ٩١"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-l9-exam10",
+   "level": 10,
+   "level_label": "التمكن",
+   "title": "امتحان المستوى العاشر — التمكن",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "ict1-l9-q04",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q04",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من أي جزء نختار الجدول قبل إنشاء النموذج؟",
+      "options": [
+       "جزء التنقل Navigation Pane",
+       "قائمة View",
+       "صف Criteria",
+       "شبكة التصميم"
+      ],
+      "correct_index": 0,
+      "answer": "جزء التنقل Navigation Pane",
+      "explanation": "صفحة ٨٧",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قائمة View",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       },
+       {
+        "option_index": 2,
+        "option_text": "صف Criteria",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       },
+       {
+        "option_index": 3,
+        "option_text": "شبكة التصميم",
+        "reason": "الإجابة الصحيحة هي: جزء التنقل Navigation Pane"
+       }
+      ],
+      "source_pages": "صفحة ٨٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q10",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q10",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أيقونة نضغط لعرض بيانات أول سجل؟",
+      "options": [
+       "First record",
+       "Last record",
+       "Next record",
+       "Close"
+      ],
+      "correct_index": 0,
+      "answer": "First record",
+      "explanation": "صفحة ٨٩",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Last record",
+        "reason": "الإجابة الصحيحة هي: First record"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: First record"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Close",
+        "reason": "الإجابة الصحيحة هي: First record"
+       }
+      ],
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q16",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q16",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تنقسم نافذة تصميم الاستعلام إلى:",
+      "options": [
+       "جزئين",
+       "ثلاثة أجزاء",
+       "أربعة أجزاء",
+       "خمسة أجزاء"
+      ],
+      "correct_index": 0,
+      "answer": "جزئين",
+      "explanation": "صفحة ٩١",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "ثلاثة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أربعة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "خمسة أجزاء",
+        "reason": "الإجابة الصحيحة هي: جزئين"
+       }
+      ],
+      "source_pages": "صفحة ٩١"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q22",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بأي أيقونة ننفذ الاستعلام لعرض النتيجة؟",
+      "options": [
+       "Run",
+       "Add",
+       "Form",
+       "Next record"
+      ],
+      "correct_index": 0,
+      "answer": "Run",
+      "explanation": "صفحة ٩٤",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Add",
+        "reason": "الإجابة الصحيحة هي: Run"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Form",
+        "reason": "الإجابة الصحيحة هي: Run"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Next record",
+        "reason": "الإجابة الصحيحة هي: Run"
+       }
+      ],
+      "source_pages": "صفحة ٩٤"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q28",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q28",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "جميع البيانات التي تم إدخالها من خلال النموذج لا تظهر في جدول «درجات الطالب».",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل تظهر في الجدول.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q34",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q34",
+      "type": "true_false",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الجزء السفلي من نافذة تصميم الاستعلام هو الجدول مصدر البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": false,
+      "answer": "صح",
+      "explanation": "بل السفلي شبكة تصميم الاستعلام.",
+      "source_pages": "صفحة ٩٧"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q40",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q40",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النافذة التي تعرض بيانات السجل الأول تسمى عرض ______ Layout view.",
+      "options": [],
+      "answers": [
+       "التخطيط"
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q46",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q46",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المعايير في الاستعلام تسمى باللغة الإنجليزية ______.",
+      "options": [],
+      "answers": [
+       "Criteria"
+      ],
+      "explanation": "صفحة ٩٥",
+      "source_pages": "صفحة ٩٥"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q52",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q52",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ما العلاقة بين النموذج وجدول البيانات؟",
+      "options": [],
+      "correct_answer": ".النموذج يُستخدم لإدخال وتعديل البيانات في الجدول، وجميع البيانات التي تم إدخالها من خلال النموذج تظهر في جدول «درجات الطالب»، ويمكن إدخال البيانات من خلال جدول البيانات أو من خلال النموذج.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٨٩",
+      "source_pages": "صفحة ٨٩"
+     }
+    },
+    {
+     "question_id": "ict1-l9-q58",
+     "score": 10,
+     "question": {
+      "id": "ict1-l9-q58",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "كيف تخفي حقلًا من نتيجة الاستعلام؟",
+      "options": [],
+      "correct_answer": ".من قائمة View اختر Design View فتظهر نافذة تصميم الاستعلام، ثم اضغط على العلامة في مربع الاختيار بالصف عرض Show في شبكة التصميم أسفل عمود الحقل المطلوب، فتُزال العلامة ويعني ذلك عدم ظهور الحقل عند تنفيذ الاستعلام، ثم اضغط على أيقونة Run في المجموعة Results فتظهر النتيجة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق لما في النص",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "صفحة ٩٤",
+      "source_pages": "صفحة ٩٤"
+     }
+    }
+   ]
+  }
+ ]
+}
