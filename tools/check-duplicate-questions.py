@@ -14,6 +14,11 @@ whitespace normalisation) count. A lesson may legitimately ask about the same
 word twice with different options or a different question, so a loose version
 that keys on the question text alone would flag real content. Do not loosen it.
 
+Third, separate signal (--text-repeats): the SAME question text appearing more
+than once with DIFFERENT options or a different answer. The pupil sees the same
+question twice, so the change of options does not make it new content. The exact
+check above cannot see these because it keys on text plus options.
+
 Second, separate signal (--low-distinct): a lesson whose number of DISTINCT
 question texts is less than half its total question count. That catches a bank
 padded with the same question in different option orders, which the exact
@@ -25,6 +30,7 @@ Usage:
   python3 tools/check-duplicate-questions.py --json     # machine readable
   python3 tools/check-duplicate-questions.py --lesson PATH
   python3 tools/check-duplicate-questions.py --low-distinct [--verbose]
+  python3 tools/check-duplicate-questions.py --text-repeats [--verbose]
 """
 import json
 import os
@@ -104,7 +110,62 @@ def low_distinct(threshold_ratio=0.5):
     return rows
 
 
+def text_repeats():
+    """Same question text repeated with different options or a different answer."""
+    rows = []
+    for grade, subject, term, path in lessons():
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        groups = {}
+        for q in data.get("questions") or []:
+            t = norm(q.get("question"))
+            if not t:
+                continue
+            opts = tuple(norm(o) for o in (q.get("options") or []))
+            groups.setdefault(t, []).append((opts, norm(q.get("answer")), q.get("id")))
+        hits = []
+        for t, items in groups.items():
+            if len(items) < 2:
+                continue
+            # skip pure exact duplicates: those belong to the exact check
+            sigs = {(o, a) for o, a, _ in items}
+            if len(sigs) < 2:
+                continue
+            hits.append({"text": t, "count": len(items), "variants": len(sigs),
+                         "ids": [i for _, _, i in items]})
+        if hits:
+            hits.sort(key=lambda h: -h["count"])
+            rows.append({"grade": grade, "subject": subject, "term": term,
+                         "lesson": os.path.basename(path)[:-5],
+                         "repeats": len(hits),
+                         "extra": sum(h["count"] - 1 for h in hits),
+                         "rows": hits})
+    rows.sort(key=lambda r: -r["extra"])
+    return rows
+
+
 def main():
+    if "--text-repeats" in sys.argv:
+        rows = text_repeats()
+        if "--json" in sys.argv:
+            print(json.dumps({"lessons_affected": len(rows),
+                              "extra_questions": sum(r["extra"] for r in rows),
+                              "rows": rows}, ensure_ascii=False, indent=1))
+            return
+        per = {}
+        for r in rows:
+            k = (r["grade"], r["subject"])
+            a, b = per.get(k, (0, 0))
+            per[k] = (a + r["repeats"], b + r["extra"])
+        for (grade, subject), (n_groups, n_extra) in sorted(per.items()):
+            print(f"{grade:5s} {subject:18s} repeated_texts={n_groups:4d} extra_questions={n_extra:4d}")
+        print(f"TOTAL lessons_affected={len(rows)} extra_questions={sum(r['extra'] for r in rows)}")
+        if "--verbose" in sys.argv:
+            for r in rows:
+                print(f"  {r['grade']}/{r['subject']}/{r['term']}/{r['lesson']}: {r['repeats']} repeated texts")
+                for h in r["rows"]:
+                    print(f"    {h['count']}x, {h['variants']} variants: {h['text'][:70]}")
+        return
     if "--low-distinct" in sys.argv:
         rows = low_distinct()
         if "--json" in sys.argv:
