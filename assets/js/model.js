@@ -292,19 +292,19 @@
       };
     });
 
-    // لو الملف فيه إحصائيات مختلفة، نحسبها من الواقع
-    let ready = 0, lessons = 0, questions = 0, exams = 0;
+    // Keep the generated index total so the subject header matches the grade list.
+    const indexedQuestions = term.stats.questions;
+    let ready = 0, lessons = 0, exams = 0;
     term.units.forEach(function (u) {
       u.lessons.forEach(function (l) {
         lessons += 1;
         if (l.ready) {
           ready += 1;
-          questions += (l.questionCount || l.questions.length);
           exams += (l.examCount || l.exams.length);
         }
       });
     });
-    term.stats = { units: term.units.length, lessons: lessons, ready: ready, questions: questions, exams: exams };
+    term.stats = { units: term.units.length, lessons: lessons, ready: ready, questions: indexedQuestions, exams: exams };
     term.loaded = true;
     term.error = '';
 
