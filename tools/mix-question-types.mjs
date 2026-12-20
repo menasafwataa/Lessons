@@ -172,6 +172,10 @@ function mixLesson(file) {
     if (!q) break;
     const body = (s.body || []).filter(Boolean);
     const model = body.slice(0, 2).join(' ').replace(/\s+/g, ' ').trim().slice(0, 600);
+    const rubric = body.slice(0, 2).filter(Boolean).map(function (criterion) {
+      return { criterion: String(criterion).trim(), points: 1 };
+    });
+    if (!model || !rubric.length) continue;
     changed.set(q.id, {
       id: q.id,
       type: 'open',
@@ -182,6 +186,7 @@ function mixLesson(file) {
       options: [],
       correct_answer: model,
       answer: model,
+      rubric: rubric,
       explanation: '',
       source_pages: q.source_pages || (s.page ? `صفحة الكتاب ${s.page}` : '')
     });

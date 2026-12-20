@@ -45,6 +45,14 @@ def verify_lesson(path, d):
             errs.append('فراغ بلا إجابات في %s' % q.get('id'))
         if t == 'open' and not (q.get('correct_answer') or q.get('answer')):
             errs.append('مقالي بلا إجابة في %s' % q.get('id'))
+        rubric = q.get('rubric')
+        if rubric is not None:
+            if not isinstance(rubric, list) or not rubric:
+                errs.append('rubric لازم تكون قائمة غير فارغة في %s' % q.get('id'))
+            else:
+                for item in rubric:
+                    if not isinstance(item, dict) or not str(item.get('criterion') or '').strip() or not isinstance(item.get('points'), (int, float)) or item.get('points') <= 0:
+                        errs.append('rubric ناقص criterion/points في %s' % q.get('id'))
     bank = set(ids)
     exam_ids = [e.get('id') for e in d.get('exams') or []]
     if len(exam_ids) != len(set(exam_ids)):

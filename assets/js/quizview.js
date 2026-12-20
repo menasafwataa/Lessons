@@ -40,15 +40,25 @@
       lessonId: opts.lessonId || '',
       level: opts.level || 0,
       exam: opts.exam || null,
-      items: opts.items,
-      essays: opts.essays || [],
+      items: opts.items || [],
+      essays: (opts.essays || []).map(function (e, index) {
+        return Object.assign({}, e, {
+          no: (opts.mode === 'pastexam' && e.no) ? e.no : ((opts.items || []).length + index + 1),
+          response: '',
+          submitted: false
+        });
+      }),
+      essayMode: opts.mode !== 'pastexam' && !(opts.items || []).length && !!(opts.essays || []).length,
+      essayIndex: 0,
+      essayBaseNo: (opts.items || []).length,
+      totalQuestions: (opts.items || []).length + (opts.mode === 'pastexam' ? 0 : (opts.essays || []).length),
       pastArg: opts.pastArg || '',
       backTo: opts.backTo || '',
       i: 0,
       chosen: null,
       answers: [],
       score: 0,
-      missing: opts.items.filter(function (it) { return it.q && it.q.answerMissing; }).length,
+      missing: (opts.items || []).filter(function (it) { return it.q && it.q.answerMissing; }).length,
       finished: false,
       startedAt: Date.now(),
       endsAt: (opts.exam && opts.exam.minutes) ? Date.now() + opts.exam.minutes * 60000 : 0
@@ -71,12 +81,69 @@
     return (m && /[A-Za-z]/.test(m[0])) ? 'ltr' : 'rtl';
   }
 
+  function rubricHtml(rubric) {
+    const points = Array.isArray(rubric) ? rubric.filter(Boolean) : (rubric ? [rubric] : []);
+    const rows = points.map(function (point) {
+      const criterion = (point && typeof point === 'object') ? String(point.criterion || point.text || '') : String(point || '');
+      const value = (point && typeof point === 'object' && typeof point.points === 'number') ? point.points : 1;
+      return criterion ? '<li dir="auto"><span>' + esc(criterion) + '</span><b>' + value + ' نقطة</b></li>' : '';
+    }).filter(Boolean);
+    const total = points.reduce(function (sum, point) { return sum + ((point && typeof point === 'object' && Number(point.points)) || 1); }, 0);
+    return rows.length
+      ? '<div class="essay-rubric"><b>نقاط التصحيح · ' + total + ' نقطة</b><ul>' + rows.join('') + '</ul></div>'
+      : '<div class="essay-rubric"><b>نقاط التصحيح</b><p>النقاط لسه مش متسجلة.</p></div>';
+  }
+
+  function renderEssayQuestion() {
+    const essay = Q && Q.essays && Q.essays[Q.essayIndex];
+    if (!essay) return '';
+    const lesson = C.lessonsById[Q.lessonId];
+    const total = Q.totalQuestions || (Q.items.length + Q.essays.length);
+    const number = Q.essayBaseNo + Q.essayIndex + 1;
+    const completed = Q.answers.length + Q.essays.filter(function (e) { return e.submitted; }).length;
+    const pct = Math.round(completed / Math.max(1, total) * 100);
+    const rightCount = Q.answers.filter(function (a) { return a.ok; }).length;
+    const isExam = Q.mode === 'exam';
+    let html = '<div class="screen quiz-screen">' +
+      '<header class="quiz-top">' +
+      '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
+      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
+      '<span>مقالي · سؤال ' + number + ' من ' + total + '</span></div>' +
+      '<span class="qt-score">' + (isExam ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100) : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'بنك الأسئلة')) + '</span>' +
+      '</header><div class="qbar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="pad"><div class="card qcard essay-answer-card">' +
+      '<span class="qdiff">سؤال مقالي · خارج الدرجة الآلية</span>' +
+      '<h2 class="qtext" dir="auto">' + esc(essay.text) + '</h2>';
+
+    if (!essay.submitted) {
+      html += '<div class="essay-answer-form">' +
+        '<label for="essayInput">اكتب إجابتك</label>' +
+        '<textarea class="essay-in" id="essayInput" rows="6" dir="auto" placeholder="اكتب إجابتك هنا"></textarea>' +
+        '<button class="btn btn-primary wide big" data-act="answer-essay">سلّم الإجابة</button>' +
+        '</div>';
+    } else {
+      html += '<div class="essay-result">' +
+        '<div class="essay-state">✓ تم تسليم الإجابة، وهي خارج الدرجة الآلية.</div>' +
+        '<div class="essay-block"><b>إجابتك</b><p dir="auto">' + esc(essay.response || '') + '</p></div>' +
+        '<div class="essay-block"><b>الإجابة النموذجية</b><p dir="auto">' + esc(essay.modelAnswer || 'الإجابة النموذجية غير مسجلة.') + '</p></div>' +
+        rubricHtml(essay.rubric) +
+        (essay.explain ? '<div class="essay-block essay-explain"><b>من شرح الدرس</b><p dir="auto">' + esc(essay.explain) + '</p></div>' : '') +
+        '</div>' +
+        '<button class="btn btn-primary wide big" data-act="next-essay">' +
+        (Q.essayIndex + 1 >= Q.essays.length ? 'شوف النتيجة' : 'السؤال المقالي التالي') + '</button>';
+    }
+    html += '</div></div></div>';
+    return html;
+  }
+
   DR.screens.quiz = function () {
-    if (!Q || !Q.items.length) { setTimeout(function () { DR.go('/home'); }, 0); return ''; }
+    if (!Q || (!Q.items.length && !Q.essays.length)) { setTimeout(function () { DR.go('/home'); }, 0); return ''; }
+    if (Q.essayMode) return renderEssayQuestion();
     const item = Q.items[Q.i];
     const q = item.q;
     const answered = Q.chosen !== null;
-    const pct = Math.round((Q.i + (answered ? 1 : 0)) / Q.items.length * 100);
+    const totalQuestions = Q.totalQuestions || Q.items.length;
+    const pct = Math.round((Q.i + (answered ? 1 : 0)) / Math.max(1, totalQuestions) * 100);
     const lesson = C.lessonsById[Q.lessonId];
     const isExam = Q.mode === 'exam';
     const rightCount = Q.answers.filter(a => a.ok).length;
@@ -85,7 +152,7 @@
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
       '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
-      '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + Q.items.length + '</span></div>' +
+      '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + remaining() + '</span>'
         : '<span class="qt-score">' + (isExam
@@ -95,7 +162,7 @@
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       (Q.essays && Q.essays.length
         ? '<div class="essay-peek-wrap"><button class="essay-peek" data-act="peek-essays">' + DR.icon('book') +
-          ' الأسئلة المقالية (' + Q.essays.length + ')</button></div>'
+          ' الأسئلة المقالية (' + (Q.mode === 'pastexam' ? Q.essays.length : Q.essays.filter(function (e) { return e.submitted; }).length + ' من ' + Q.essays.length) + ')</button></div>'
         : '') +
       '<div class="pad">' +
       '<div class="card qcard">' +
@@ -155,7 +222,7 @@
           (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
           '</div>' +
           '<button class="btn btn-primary wide big" data-act="next-q">' +
-          (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>'
+          (Q.i + 1 >= Q.items.length ? (Q.mode !== 'pastexam' && Q.essays.length ? 'إجابة الأسئلة المقالية' : 'شوف النتيجة') : 'السؤال اللي بعده') + '</button>'
         : '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
         '<div class="fb-h">' + (ok ? '✓ صح' : '✕ غلط') + '</div>' +
         (!ok && q.type === 'fill'
@@ -180,7 +247,7 @@
             })()
           : '') +
         '<button class="btn btn-primary wide big" data-act="next-q">' +
-        (Q.i + 1 >= Q.items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>';
+        (Q.i + 1 >= Q.items.length ? (Q.mode !== 'pastexam' && Q.essays.length ? 'إجابة الأسئلة المقالية' : 'شوف النتيجة') : 'السؤال اللي بعده') + '</button>';
     } else {
       html += '<p class="tiny muted center">' +
         (q.type === 'fill' ? 'اكتب الإجابة في الخانة' : (q.type === 'tf' ? 'اختار صح أو غلط' : 'اختار إجابة واحدة')) + '</p>';
@@ -220,7 +287,7 @@
       const el2 = document.getElementById('qTimer');
       if (!el2) { stopTimer(); return; }
       el2.textContent = remaining();
-      if (Date.now() >= Q.endsAt) { stopTimer(); finish(); }
+      if (Date.now() >= Q.endsAt) { stopTimer(); if (!beginEssayPhase()) finish(); }
     }, 1000);
   };
 
@@ -232,13 +299,27 @@
 
   // بنك أسئلة الدرس — بيتنادى من صفحة الدرس ومن شاشة الشرح (زرار «ابدأ الأسئلة»)
   // بنفصل الأسئلة المفتوحة (المقالية) عن المصححة: مش بتتصحح ومش بتحسب في الدرجة
-  function splitOpen(items) {
+  function splitOpen(items, exam) {
     const graded = [], essays = [];
     (items || []).forEach(function (it) {
       const q = it && it.q;
-      if (q && q.type === 'open') essays.push({ no: essays.length + 1, text: q.text, modelAnswer: q.modelAnswer || '', explain: q.explain || '' });
+      if (q && q.type === 'open') essays.push({
+        id: q.id,
+        no: essays.length + 1,
+        text: q.text,
+        modelAnswer: q.modelAnswer || '',
+        rubric: q.rubric || [],
+        explain: q.explain || ''
+      });
       else graded.push(it);
     });
+    // المقال خارج الدرجة الآلية، فمجموع الامتحان ونقطة النجاح يحسبوا الأسئلة المصححة بس.
+    if (exam && essays.length) {
+      const autoTotal = graded.reduce(function (sum, it) { return sum + (Number(it.score) || 0); }, 0);
+      const passPercent = (typeof exam.passPercent === 'number') ? exam.passPercent : 60;
+      exam.totalScore = autoTotal;
+      exam.passScore = autoTotal > 0 ? Math.ceil(autoTotal * passPercent / 100) : 0;
+    }
     return { graded: graded, essays: essays };
   }
 
@@ -301,7 +382,7 @@
     ensureLesson(lesson, function () {
       const built = QE.buildExam(lesson, level);
       if (!built) { DR.toast('الامتحان ده لسه مش جاهز'); return; }
-      const sp = splitOpen(built.items);
+      const sp = splitOpen(built.items, built.exam);
       start({ mode: 'exam', lessonId: lesson.id, level: level, exam: built.exam, items: sp.graded, essays: sp.essays });
     });
   };
@@ -430,12 +511,47 @@
     document.body.appendChild(box);
   };
 
+  function beginEssayPhase() {
+    if (!Q || Q.mode === 'pastexam' || !Q.essays.length) return false;
+    Q.essayMode = true;
+    Q.essayIndex = 0;
+    Q.chosen = null;
+    Q.endsAt = 0;
+    stopTimer();
+    DR.render();
+    return true;
+  }
+
+  DR.actions['answer-essay'] = function () {
+    if (!Q || !Q.essayMode) return;
+    const essay = Q.essays[Q.essayIndex];
+    const el = document.getElementById('essayInput');
+    const response = el ? String(el.value || '').trim() : '';
+    if (!response) { DR.toast('اكتب إجابتك الأول'); if (el) el.focus(); return; }
+    essay.response = response;
+    essay.submitted = true;
+    DR.render();
+  };
+
+  DR.actions['next-essay'] = function () {
+    if (!Q || !Q.essayMode) return;
+    const essay = Q.essays[Q.essayIndex];
+    if (!essay || !essay.submitted) { DR.toast('سلّم إجابتك الأول'); return; }
+    if (Q.essayIndex + 1 >= Q.essays.length) { finish(); return; }
+    Q.essayIndex += 1;
+    DR.render();
+  };
+
   DR.actions['close-peek'] = function () { closePeek(); };
 
   DR.actions['next-q'] = function () {
     closePeek();
     if (!Q) return;
-    if (Q.i + 1 >= Q.items.length) { finish(); return; }
+    if (Q.i + 1 >= Q.items.length) {
+      if (beginEssayPhase()) return;
+      finish();
+      return;
+    }
     Q.i += 1;
     Q.chosen = null;
     DR.render();
@@ -445,10 +561,11 @@
     closePeek();
     if (!Q) { DR.go('/home'); return; }
     const back = Q.backTo || (Q.lessonId ? '/lesson/' + Q.lessonId : '/home');
-    if (!Q.answers.length) { stopTimer(); Q = null; DR.go(back); return; }
+    const essayAnswers = (Q.essays || []).filter(function (e) { return e.submitted; }).length;
+    if (!Q.answers.length && !essayAnswers) { stopTimer(); Q = null; DR.go(back); return; }
     DR.ask({
       title: Q.mode === 'exam' ? 'تسيب الامتحان؟' : 'تسيب الأسئلة؟',
-      text: Q.mode === 'exam' ? 'الامتحان مش هيتحسب لو خرجت دلوقتي.' : 'إجاباتك اللي جاوبتها هتتسجل.',
+      text: essayAnswers ? 'إجاباتك المقالية هتضيع لو خرجت دلوقتي.' : (Q.mode === 'exam' ? 'الامتحان مش هيتحسب لو خرجت دلوقتي.' : 'إجاباتك اللي جاوبتها هتتسجل.'),
       ok: 'اسيب', cancel: 'كمّل'
     }).then(function (ok) { if (ok) { stopTimer(); Q = null; DR.go(back); } });
   };
@@ -466,16 +583,20 @@
       Q.result = { kind: 'pastexam', correct: correct, total: Q.items.length, essays: (Q.essays || []).length };
     } else if (Q.mode === 'exam' && Q.exam) {
       const exam = Q.exam;
-      const passed = Q.score >= exam.passScore;
-      // التدريب الإضافي مش مستوى: بيتسجل نشاط بس ومش بيأثر على القفل ولا الإكمال
-      if (isExtraExam) {
-        S.pushExtraPractice(Q.lessonId, exam.id, Q.score, exam.totalScore);
-      } else {
-        S.recordExam(Q.lessonId, Q.level, Q.score, exam.passScore, exam.totalScore, totalLevels);
+      const hasGradedQuestions = exam.totalScore > 0;
+      const passed = hasGradedQuestions && Q.score >= exam.passScore;
+      // التدريب الإضافي مش مستوى؛ والامتحان اللي مفيهوش سؤال مصحح ما يسجلش نجاح أو رسوب.
+      if (hasGradedQuestions) {
+        if (isExtraExam) {
+          S.pushExtraPractice(Q.lessonId, exam.id, Q.score, exam.totalScore);
+        } else {
+          S.recordExam(Q.lessonId, Q.level, Q.score, exam.passScore, exam.totalScore, totalLevels);
+        }
       }
       Q.result = {
         kind: 'exam',
         extra: isExtraExam,
+        unscored: !hasGradedQuestions,
         score: Q.score,
         total: exam.totalScore,
         passScore: exam.passScore,
@@ -488,6 +609,13 @@
       const correct = Q.answers.filter(a => a.ok).length;
       Q.result = { kind: Q.mode, correct: correct, total: Q.items.length };
     }
+    if (Q.mode !== 'pastexam' && Q.essays && Q.essays.length) {
+      const answeredEssays = Q.essays.filter(function (e) { return e.submitted; }).length;
+      Q.result.essaysAnswered = answeredEssays;
+      Q.result.essaysTotal = Q.essays.length;
+      Q.result.answeredCount = Q.answers.length + answeredEssays;
+      Q.result.questionCount = Q.totalQuestions || (Q.items.length + Q.essays.length);
+    }
     Q.finished = true;
     DR.go('/result');
   }
@@ -498,20 +626,24 @@
     const r = Q.result;
     const lesson = C.lessonsById[Q.lessonId];
     const isExam = r.kind === 'exam';
-    const pct = isExam ? Math.round(r.score / r.total * 100) : Math.round(r.correct / r.total * 100);
+    const pct = isExam ? (r.total ? Math.round(r.score / r.total * 100) : 0) : (r.total ? Math.round(r.correct / r.total * 100) : 0);
     const missing = (Q.answers || []).filter(a => a.missing).length;
     const wrong = isExam ? Q.answers.filter(a => !a.ok && !a.missing).length : (r.total - r.correct);
 
     let title, sub, cls;
-    if (isExam && r.extra) {
+    if (isExam && r.unscored) {
+      title = 'الامتحان مفيهوش أسئلة للتصحيح الآلي';
+      sub = 'الإجابات المقالية بتظهر في المراجعة، لكنها مش محسوبة في الدرجة أو التقدم.';
+      cls = '';
+    } else if (isExam && r.extra) {
       title = r.passed ? 'تمام — تدريب إضافي' : 'تدريب إضافي';
       sub = r.passed
         ? 'عدّيت التدريب. التدريب الإضافي مش مستوى ومش بيقفل حاجة — تقدر تعيده وقت ما تحب.'
         : 'التدريب الإضافي مش محسوب على مستويات الدرس — عيده وقت ما تحب، كل محاولة بتعلّمك.';
       cls = r.passed ? 'win' : 'lose';
     } else if (isExam) {
-      if (r.passed && r.lastLevel) { title = 'خلصت الدرس كله 🎉'; sub = 'عدّيت الخمس مستويات. الدرس ده بقى محسوب في تقدمك.'; cls = 'win'; }
-      else if (r.passed) { title = 'عدّيت المستوى ' + r.level + ' 🎉'; sub = 'المستوى ' + (r.level + 1) + ' اتفتح لك.'; cls = 'win'; }
+      if (r.passed && r.lastLevel) { title = 'خلصت الدرس كله'; sub = 'عدّيت الخمس مستويات. الدرس ده بقى محسوب في تقدمك.'; cls = 'win'; }
+      else if (r.passed) { title = 'عدّيت المستوى ' + r.level; sub = 'المستوى ' + (r.level + 1) + ' اتفتح لك.'; cls = 'win'; }
       else { title = 'قريب أوي'; sub = 'محتاج ' + r.passScore + ' من ' + r.total + ' (نجاح ' + r.passPercent + '٪). جرّب تاني، كل محاولة بتعلّمك.'; cls = 'lose'; }
     } else if (r.kind === 'review') {
       title = 'خلصت المراجعة';
@@ -530,7 +662,9 @@
 
     let html = '<div class="screen result-screen ' + cls + '">' +
       '<div class="res-wrap">' +
-      '<div class="res-ring">' + DR.ring(pct, 140) + '</div>' +
+      '<div class="res-ring">' + DR.ring(pct, 140) +
+        (isExam && r.essaysTotal ? '<div class="essay-score-note">الدرجة المحسوبة من ' + r.total + '، + ' + r.essaysTotal + ' سؤال مقالي خارجها</div>' : '') +
+      '</div>' +
       '<h1>' + title + '</h1>' +
       '<p class="res-sub">' + esc(sub) + '</p>' +
       (missing ? '<p class="res-note">الامتحان غير مكتمل: ' + missing + ' سؤال إجابته مش مسجلة في المحتوى، ومش محسوب في الدرجة.</p>' : '') +
@@ -538,7 +672,8 @@
       (isExam
         ? '<span><b dir="ltr">' + r.score + ' / ' + r.total + '</b> الدرجة</span><span><b>' + wrong + '</b> غلط</span><span><b>' + r.passScore + '</b> النجاح</span>'
         : '<span><b>' + r.correct + '</b> صح</span><span><b>' + wrong + '</b> غلط</span>') +
-      '</div>';
+      '</div>' +
+      (r.essaysTotal ? '<p class="essay-answer-summary">أجبت على ' + r.answeredCount + ' من ' + r.questionCount + ' أسئلة، منها ' + r.essaysAnswered + ' من ' + r.essaysTotal + ' سؤال مقالي. المقال لا يدخل في الدرجة الآلية.</p>' : '');
 
     if (lesson) {
       html += '<div class="res-lesson"><span>' + esc(lesson.title) + '</span>' + DR.dots(lesson.id, lesson.exams.length) + '</div>';
@@ -551,7 +686,21 @@
         Q.essays.map(function (e) {
           return '<div class="pe-q"><div class="pe-t"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>' +
             (e.modelAnswer ? '<div class="pe-a">إجابة نموذجية: <span dir="auto">' + esc(e.modelAnswer) + '</span></div>' : '') +
+            rubricHtml(e.rubric) +
             (e.explain ? '<div class="pe-x" dir="auto">' + esc(e.explain) + '</div>' : '') +
+            '</div>';
+        }).join('') +
+        '</div>';
+    }
+
+    if (r.essaysTotal && Q.essays && Q.mode !== 'pastexam') {
+      html += '<div class="past-essays lesson-essay-review">' +
+        '<div class="pe-h">إجابات المقال</div>' +
+        Q.essays.map(function (e) {
+          return '<div class="pe-q"><div class="pe-t"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>' +
+            '<div class="pe-a">إجابتك: <span dir="auto">' + esc(e.response || '') + '</span></div>' +
+            '<div class="pe-a">الإجابة النموذجية: <span dir="auto">' + esc(e.modelAnswer || '') + '</span></div>' +
+            rubricHtml(e.rubric) +
             '</div>';
         }).join('') +
         '</div>';
@@ -580,7 +729,10 @@
       DR.go('/pastexam/' + Q.pastArg);
     } else if (Q.mode === 'exam' && lesson) {
       const built = QE.buildExam(lesson, Q.level);
-      if (built) start({ mode: 'exam', lessonId: lesson.id, level: Q.level, exam: built.exam, items: built.items });
+      if (built) {
+        const sp = splitOpen(built.items, built.exam);
+        start({ mode: 'exam', lessonId: lesson.id, level: Q.level, exam: built.exam, items: sp.graded, essays: sp.essays });
+      }
     } else if (Q.mode === 'bank' && lesson) {
       const sp = splitOpen(QE.buildBank(lesson));
       start({ mode: 'bank', lessonId: lesson.id, items: sp.graded, essays: sp.essays });
@@ -598,7 +750,8 @@
     const lvl = Math.min(lesson.exams.length, Q.level + 1);
     const built = QE.buildExam(lesson, lvl);
     if (!built) { DR.toast('المستوى ده لسه مش جاهز'); return; }
-    start({ mode: 'exam', lessonId: lesson.id, level: lvl, exam: built.exam, items: built.items });
+    const sp = splitOpen(built.items, built.exam);
+    start({ mode: 'exam', lessonId: lesson.id, level: lvl, exam: built.exam, items: sp.graded, essays: sp.essays });
   };
 
   DR.currentQuiz = function () { return Q; };

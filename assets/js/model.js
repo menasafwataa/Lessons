@@ -349,6 +349,17 @@
     return false;
   };
 
+  function normalizeRubric(raw) {
+    const items = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+    return items.map(function (item) {
+      if (typeof item === 'string') return { criterion: item.trim(), points: 1 };
+      if (!item || typeof item !== 'object') return null;
+      const criterion = String(item.criterion || item.text || item.point || '').trim();
+      const points = (typeof item.points === 'number' && item.points > 0) ? item.points : 1;
+      return criterion ? { criterion: criterion, points: points } : null;
+    }).filter(Boolean);
+  }
+
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
     const options = (q.options || []).slice();
     // مفتاح الإجابة الغايب مايتخمّنش: كان بيتحسب 0 (أول خيار) فبيصحّح غلط.
@@ -382,6 +393,7 @@
       caseSensitive: !!q.case_sensitive,
       // إجابة نموذجية للأسئلة المفتوحة (إعراب/استخراج/تعبير): بتتعرض للمقارنة، ومش بتتصحح آليًا
       modelAnswer: (hasKey || isFill) ? '' : String(q.correct_answer || q.answer || ''),
+      rubric: normalizeRubric(q.rubric),
       image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
       wrong: q.wrong_options || [],
@@ -634,6 +646,7 @@
           no: no,
           text: q.question || q.text || '',
           modelAnswer: String(q.correct_answer || q.answer || ''),
+          rubric: normalizeRubric(q.rubric),
           explain: q.explanation || ''
         });
         return;

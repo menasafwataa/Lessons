@@ -10,7 +10,7 @@
   mcq:  options (٤) + correct_index  (+ answer = نص الخيار الصح)
   tf:   answer "صح" أو "خطأ"
   fill: answers (كل الصيغ) + answer
-  open: correct_answer
+  open: correct_answer + rubric: [{criterion, points}] (points must be positive)
 المعرّفات بتتولّد تلقائيًا بعد آخر معرّف في الدرس، والعدد في ملف الدرس وملف الترم بيتحدّث.
 """
 import argparse
@@ -73,9 +73,18 @@ def normalize(q, qid, lesson):
     elif t == 'open':
         model = q.get('correct_answer') or q.get('answer')
         assert model, 'مقالي محتاج إجابة نموذجية: ' + q['question'][:50]
+        rubric = q.get('rubric') or []
+        assert isinstance(rubric, list) and rubric, 'مقالي محتاج rubric فيه نقاط تصحيح: ' + q['question'][:50]
+        points = []
+        for item in rubric:
+            assert isinstance(item, dict) and str(item.get('criterion') or '').strip(), 'كل نقطة rubric محتاجة criterion'
+            score = item.get('points')
+            assert isinstance(score, (int, float)) and score > 0, 'كل نقطة rubric محتاجة points موجبة'
+            points.append({'criterion': str(item['criterion']).strip(), 'points': score})
         out['options'] = []
         out['correct_answer'] = model
         out['answer'] = model
+        out['rubric'] = points
     else:
         raise SystemExit('نوع مش معروف: ' + t)
     out['explanation'] = q.get('explanation') or ''
