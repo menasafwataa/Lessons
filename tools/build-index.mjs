@@ -38,6 +38,7 @@ const meta = fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : {
 
 const GRADE_META = {
   kg1: { name: 'كي جي ١', stage: 'المرحلة الابتدائية', icon: '🧸', color: '#f59e0b' },
+  kg2: { name: 'كي جي ٢', stage: 'المرحلة الابتدائية', icon: '🧸', color: '#eab308' },
   p1: { name: 'الصف الأول الابتدائي', stage: 'المرحلة الابتدائية', icon: '🌱', color: '#0ea5e9' },
   p2: { name: 'الصف الثاني الابتدائي', stage: 'المرحلة الابتدائية', icon: '🌱', color: '#22c55e' },
   p3: { name: 'الصف الثالث الابتدائي', stage: 'المرحلة الابتدائية', icon: '🧮', color: '#14b8a6' },
