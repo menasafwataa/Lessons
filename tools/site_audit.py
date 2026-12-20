@@ -214,12 +214,37 @@ def audit_question(lesson_id, q):
         else:
             tseen[k] = i
 
-    # D3 answer missing / index bad
-    if not isinstance(ci, int) or ci < 0 or ci >= len(opts):
-        found.append(('D3', 'answer_missing', 'correct_index %r' % (ci,)))
+    # D3 answer missing / index bad — الشرط بيختلف بنوع السؤال:
+    #   fill        ⇒ لازم يكون فيه answers (وoptions فاضية زي ما الواجهة بتتوقع)
+    #   open        ⇒ لازم يكون فيه correct_answer (أو answer) — الإجابة النموذجية
+    #   true_false  ⇒ correct_index ٠/١ وanswer من (صح/خطأ)
+    #   mcq         ⇒ زي ما هو: answer == options[correct_index]
+    qtype = str(q.get('type') or '').lower()
+    fill_answers = [str(a).strip() for a in (q.get('answers') or []) if str(a).strip()]
+    is_fill = qtype in ('fill', 'blank', 'complete', 'fill_blank') or (bool(fill_answers) and not opts)
+    is_open = (not is_fill) and (qtype in ('open', 'essay', 'written')
+                                or (not opts and qtype not in ('true_false', 'tf')))
+    is_tf = (not is_fill) and (not is_open) and qtype in ('true_false', 'tf')
+    if is_fill:
+        if not fill_answers:
+            found.append(('D3', 'answer_missing', 'fill بدون answers'))
+    elif is_open:
+        if not (str(q.get('correct_answer') or '').strip() or ans.strip()):
+            found.append(('D3', 'answer_missing', 'open بدون correct_answer'))
+    elif is_tf:
+        norm_ans = nrm(ans)
+        tf_true = ('صح', 'صواب', 'true', 't')
+        tf_false = ('خطأ', 'غلط', 'false', 'f')
+        if ci not in (0, 1) or norm_ans not in tf_true + tf_false:
+            found.append(('D3', 'answer_missing', 'tf ci=%r answer=%r' % (ci, ans)))
+        elif (norm_ans in tf_true and ci != 0) or (norm_ans in tf_false and ci != 1):
+            found.append(('D3', 'answer_missing', 'tf ci=%r answer=%r متعارضين' % (ci, ans)))
     else:
-        if nrm(ans).replace(',', '') != nrm(opts[ci]).replace(',', ''):
-            found.append(('D3', 'answer_missing', 'answer=%r option=%r' % (ans, opts[ci])))
+        if not isinstance(ci, int) or ci < 0 or ci >= len(opts):
+            found.append(('D3', 'answer_missing', 'correct_index %r' % (ci,)))
+        else:
+            if nrm(ans).replace(',', '') != nrm(opts[ci]).replace(',', ''):
+                found.append(('D3', 'answer_missing', 'answer=%r option=%r' % (ans, opts[ci])))
 
     # D5 / D6 / D7 on arithmetic expressions
     low_ans = ans.lower()
