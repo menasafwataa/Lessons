@@ -48,6 +48,16 @@ def num_ar(n):
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
 
+
+def _rotate_options(qid, opts, correct):
+    """توزيع الإجابة على الاختيارات بترتيب ثابت مشتق من id السؤال."""
+    import hashlib
+    n = len(opts)
+    k = int(hashlib.sha1(qid.encode('utf-8')).hexdigest(), 16) % n
+    if k == 0:
+        return opts, correct
+    return opts[k:] + opts[:k], (correct - k) % n
+
 def build(src, subject):
     lid = src['id']
     qs = []
@@ -58,13 +68,14 @@ def build(src, subject):
                 'difficulty_label': DIFF[diff], 'origin': 'book',
                 'question': q['q'], 'source_pages': q['p']}
         if q['t'] == 'mcq':
-            base['options'] = q['o']
-            base['correct_index'] = q['a']
-            base['answer'] = q['o'][q['a']]
+            _o, _a = _rotate_options(qid, q['o'], q['a'])
+            base['options'] = _o
+            base['correct_index'] = _a
+            base['answer'] = _o[_a]
             base['explanation'] = q['e']
             wrong = []
-            for j, opt in enumerate(q['o']):
-                if j == q['a']:
+            for j, opt in enumerate(_o):
+                if j == _a:
                     continue
                 wrong.append({'option_index': j, 'option_text': opt,
                               'reason': q['w'][len(wrong)]})
