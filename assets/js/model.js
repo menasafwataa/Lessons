@@ -79,6 +79,17 @@
 
   function emptyStats() { return { units: 0, lessons: 0, ready: 0, questions: 0, exams: 0 }; }
 
+  // مجموع دروس الفهرس — بنستخدمه عشان منرجعش لنسخة أقدم
+  function totalLessons(idx) {
+    let n = 0;
+    try {
+      (idx.countries || []).forEach(function (c) {
+        (c.grades || []).forEach(function (g) { n += (g.stats && g.stats.lessons) || 0; });
+      });
+    } catch (e) { }
+    return n;
+  }
+
   function addStats(a, b) {
     a.units += b.units || 0; a.lessons += b.lessons || 0; a.ready += b.ready || 0;
     a.questions += b.questions || 0; a.exams += b.exams || 0;
@@ -841,9 +852,13 @@
         return r.json();
       })
       .then(function (json) {
-        try { localStorage.setItem(KEY_INDEX, JSON.stringify(json)); } catch (e) {}
-        buildIndex(json);
-        C.offlineContent = false;
+        // لو الموقع رجّع نسخة أقدم من اللي عندنا، بنكمل باللي عندنا
+        const cached = cachedJson(KEY_INDEX);
+        let best = json;
+        if (cached && cached.format_version === FORMAT && totalLessons(cached) > totalLessons(json)) best = cached;
+        try { localStorage.setItem(KEY_INDEX, JSON.stringify(best)); } catch (e) {}
+        buildIndex(best);
+        C.offlineContent = best !== json;
       })
       .catch(function (err) {
         const cached = cachedJson(KEY_INDEX);
