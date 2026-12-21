@@ -129,6 +129,11 @@ def check(src, lesson):
     want = {'mcq': 28, 'tf': 12, 'fill': 12, 'open': 8}
     if dict(c) != want:
         errs.append('توزيع الأسئلة %s مش %s' % (dict(c), want))
+    from collections import Counter as _C
+    dist = _C(q['correct_index'] for q in lesson['questions'] if q['type'] == 'mcq')
+    top = max(dist.values()) if dist else 0
+    if dist and top > 12:
+        errs.append('إجابات MCQ مركّزة في اختيار واحد: %s (شغّل tools/shuffle-prep2.py)' % dict(dist))
     for q in lesson['questions']:
         if not q.get('source_pages'):
             errs.append('سؤال من غير source_pages: %s' % q['id'])
