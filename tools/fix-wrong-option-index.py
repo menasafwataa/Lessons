@@ -42,6 +42,8 @@ def classify(q):
     absent = 0
     ambiguous = 0
     for w in q.get('wrong_options') or []:
+        if not isinstance(w, dict):
+            continue
         i, t = w.get('option_index'), w.get('option_text')
         if not isinstance(i, int) or not isinstance(t, str):
             continue

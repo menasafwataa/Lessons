@@ -60,6 +60,8 @@ def rotate(q, salt=0):
     q['options'] = opts[k:] + opts[:k]
     q['correct_index'] = (q['correct_index'] - k) % n
     for w in q.get('wrong_options') or []:
+        if not isinstance(w, dict):
+            continue
         if isinstance(w.get('option_index'), int):
             w['option_index'] = (w['option_index'] - k) % n
     return True
@@ -88,6 +90,8 @@ def inspect(path, doc):
         if len(set(q['options'])) != len(q['options']):
             errs.append('اختيارات مكررة: %s %s' % (rel, q['id']))
         for w in q.get('wrong_options') or []:
+            if not isinstance(w, dict):
+                continue
             i = w.get('option_index')
             if isinstance(i, int) and (i < 0 or i >= len(q['options']) or q['options'][i] != w.get('option_text')):
                 warns.append('wrong_options نصه مش مطابق للاختيار: %s %s' % (rel, q['id']))
@@ -157,6 +161,8 @@ def main():
                                 q['options'] = q['options'][1:] + q['options'][:1]
                                 q['correct_index'] = (q['correct_index'] - 1) % n
                                 for w in q.get('wrong_options') or []:
+                                    if not isinstance(w, dict):
+                                        continue
                                     if isinstance(w.get('option_index'), int):
                                         w['option_index'] = (w['option_index'] - 1) % n
                     touched += 1

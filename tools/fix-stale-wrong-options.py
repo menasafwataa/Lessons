@@ -47,6 +47,8 @@ def stale(q):
     n = 0
     seen = set()
     for w in q.get('wrong_options') or []:
+        if not isinstance(w, dict):
+            continue
         t = w.get('option_text')
         if not isinstance(t, str) or t not in opts:
             n += 1
@@ -85,6 +87,8 @@ def repair(q):
     seen = set()
     filled = 0
     for w in q.get('wrong_options') or []:
+        if not isinstance(w, dict):
+            continue
         i, t = w.get('option_index'), w.get('option_text')
         if not isinstance(t, str) or t not in opts:
             continue                      # بند بايت → يتشال
