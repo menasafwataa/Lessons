@@ -28,6 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {'term1.json'}
 POS_GENERIC = ('هذا هو الصحيح.', 'هذا هو الصحيح', 'هذا هو الصواب.', 'هذا هو الصواب')
+GEN_PREFIX = ('غير صحيح', 'هذا هو الصحيح', 'هذا هو الصواب', 'الإجابة الصحيحة هي')
 FALLBACK = 'غير صحيح.'
 
 
@@ -57,16 +58,15 @@ def src_map(grade, lid):
     return m
 
 
-def pick_target(reason, options, own, correct):
+def mentioned(reason, options, own):
+    """كل نصوص الاختيارات اللي السبب بيذكرها (غير اختياره هو)."""
     hits = []
     for o in options:
-        if o == own or o == correct or not isinstance(o, str) or len(o) < 4:
+        if o == own or not isinstance(o, str) or len(o) < 4:
             continue
-        if o in reason:
+        if o in reason and o not in hits:
             hits.append(o)
-    if len(hits) != 1:
-        return None
-    return hits[0]
+    return hits
 
 
 def fix_q(q, smap, stat):
@@ -75,22 +75,39 @@ def fix_q(q, smap, stat):
     wo = q.get('wrong_options') or []
     if not isinstance(opts, list) or not isinstance(ci, int) or not wo:
         return False
+    if not (0 <= ci < len(opts)):
+        return False
+    correct = opts[ci]
+    generic = 'الإجابة الصحيحة هي: %s' % correct
     changed = False
+    # ١) تصنيف كل سبب: بيذكر اختياره / مفيش اختيار / اختيار واحد تاني / أكتر من واحد
     moves = {}
     for w in wo:
         r = (w.get('reason') or '').strip()
         own = w.get('option_text')
-        if not r or own is None:
+        if not r or own is None or r.startswith(GEN_PREFIX):
             continue
-        t = pick_target(r, opts, own, opts[ci] if 0 <= ci < len(opts) else None)
-        if t and t in opts:
+        if own and own in r:
+            stat['b1_self'] += 1
+            continue
+        hits = mentioned(r, opts, own)
+        if len(hits) == 0:
+            stat['b1_none'] += 1
+            continue
+        if len(hits) == 1:
+            t = hits[0]
             if t in moves:
                 stat['conflict'] += 1
                 continue
             moves[t] = (w, r)
-    for target, (w, r) in moves.items():
-        if target == w.get('option_text'):
             continue
+        # أكتر من اختيار → غامض
+        if r != generic:
+            w['reason'] = generic
+            changed = True
+            stat['b3'] += 1
+    # ٢) نقل السبب اللي بيذكر اختيار واحد لاختياره
+    for target, (w, r) in moves.items():
         dest = next((x for x in wo if x.get('option_text') == target), None)
         if dest is None or dest is w:
             stat['nomatch'] += 1
@@ -102,16 +119,25 @@ def fix_q(q, smap, stat):
             continue
         if (dest.get('reason') or '').strip() != r:
             dest['reason'] = r
-            stat['moved'] += 1
+            stat['b2'] += 1
             changed = True
-        if (w.get('reason') or '').strip() in POS_GENERIC:
-            w['reason'] = FALLBACK
+    # ٣) أي سبب فضل بيذكر اختيار تاني (بعد النقل) → جملة عامة صحيحة
+    for w in wo:
+        r = (w.get('reason') or '').strip()
+        own = w.get('option_text')
+        if not r or not own or r.startswith(GEN_PREFIX) or own in r:
+            continue
+        if mentioned(r, opts, own) and r != generic:
+            w['reason'] = generic
+            stat['b3'] += 1
             changed = True
+    # ٤) سبب «هذا هو الصحيح.» على اختيار غلط
     for w in wo:
         if (w.get('reason') or '').strip() in POS_GENERIC:
             w['reason'] = FALLBACK
             changed = True
             stat['pos'] += 1
+    # ٥) option_index من نص الاختيار
     for w in wo:
         txt = w.get('option_text')
         if txt in opts and opts.count(txt) == 1:
@@ -120,9 +146,18 @@ def fix_q(q, smap, stat):
                 w['option_index'] = i
                 changed = True
                 stat['index'] += 1
+    # ٦) بند بيوصف الإجابة الصح نفسها → مش اختيار غلط، بيتشال
+    keep = []
     for w in wo:
+        if w.get('option_index') == ci and w.get('option_text') == correct:
+            stat['dropped'] += 1
+            changed = True
+            continue
+        keep.append(w)
         if w.get('option_index') == ci:
             stat['points_correct'] += 1
+    if len(keep) != len(wo):
+        q['wrong_options'] = keep
     return changed
 
 
@@ -141,7 +176,7 @@ def main():
     grades = (arg('--grades', 'prep1,prep2,prep3,sec3') or '').split(',')
     only_subj = arg('--subjects')
     subjects = only_subj.split(',') if only_subj else None
-    stat = dict(src=0, moved=0, pos=0, index=0, conflict=0, nomatch=0, keep=0, points_correct=0, files=0, qs=0)
+    stat = dict(src=0, b1_self=0, b1_none=0, b2=0, b3=0, pos=0, index=0, conflict=0, nomatch=0, keep=0, points_correct=0, dropped=0, files=0, qs=0)
     per = {}
     for g in grades:
         for f in sorted(glob.glob(os.path.join(ROOT, 'content/eg', g, '*', 'term*', '*.json'))):
@@ -171,10 +206,12 @@ def main():
                         json.dump(doc, fh, ensure_ascii=False, indent=1)
                         fh.write('\n')
     print('%s · أسئلة اختيار من متعدد %d · ملفات اتغيّرت %d' % (mode, stat['qs'], stat['files']))
-    print('أسباب من المصدر %d · أسباب اتنقلت %d · سبب إيجابي اتحوّل %d · فهارس اتظبطت %d'
-          % (stat['src'], stat['moved'], stat['pos'], stat['index']))
-    print('تعارض %d · سبب سليم مش هنلمسه %d · بنود لسه بتشاور على الإجابة الصح %d'
-          % (stat['conflict'], stat['keep'], stat['points_correct']))
+    print('سبب بيذكر اختياره (سليم) %d · سبب مش بيذكر أي اختيار (سايب) %d'
+          % (stat['b1_self'], stat['b1_none']))
+    print('سبب اتنقل لاختياره %d · سبب غامض اتحوّل لجملة عامة %d · سبب إيجابي اتحوّل %d · فهارس اتظبطت %d'
+          % (stat['b2'], stat['b3'], stat['pos'], stat['index']))
+    print('تعارض %d · سبب سليم مش هنلمسه %d · بند بيوصف الإجابة الصح اتشال %d · لسه بيشاور على الصح %d'
+          % (stat['conflict'], stat['keep'], stat['dropped'], stat['points_correct']))
     for (g, s), v in sorted(per.items()):
         print('  %s/%s: ملفات %d · أسئلة %d' % (g, s, v[0], v[1]))
 
