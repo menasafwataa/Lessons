@@ -82,10 +82,24 @@ def main():
             "verified_header": head[:200],
         })
     trans = json.load(open("/tmp/transcribed.json"))
+    skip = {
+        "2025-1-1-5-05021-1.pdf": "نفس أسئلة ورقة 2024-12-1-5-05021-1.pdf بالحرف (إعادة نشر) — مش منقولة تاني عشان مفيش تكرار",
+        "2024-12-1-3-03060-1.pdf": "مفيش مادة فرنساوي لتالتة ابتدائي في البرنامج",
+        "2025-1-1-3-03070-1.pdf": "مفيش مادة فرنساوي لتالتة ابتدائي في البرنامج",
+        "2025-12-1-3-03060-1.pdf": "مفيش مادة فرنساوي لتالتة ابتدائي في البرنامج",
+        "2025-1-1-4-04051-1.pdf": "p4/math متوقف بقرار سابق (تكرار نص)",
+    }
     for e in out:
         where = trans.get(e["source_url"])
+        name = e["source_url"].split("/")[-1]
         e["transcribed_in"] = where
-        e["status"] = "transcribed" if where else "pending"
+        if where:
+            e["status"] = "transcribed"
+        elif name in skip:
+            e["status"] = "skipped"
+            e["skip_reason"] = skip[name]
+        else:
+            e["status"] = "pending"
     out.sort(key=lambda e: (e["status"] != "pending", e["grade"], e["subject"], e["year"]))
     pending = [e for e in out if e["status"] == "pending"]
     print("pending", len(pending), "transcribed", len(out) - len(pending))
