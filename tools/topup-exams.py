@@ -32,6 +32,7 @@ def build_exams(lesson, lesson_id, need):
     mid = [q for q in pool if (q.get('difficulty') or 1) == 3]
     hard = [q for q in pool if (q.get('difficulty') or 1) >= 4]
     out = []
+    used_ids = {e.get('id') for e in exams}
     base = max([e.get('level') or 0 for e in exams] or [0])
     for k in range(need):
         level = base + k + 1
@@ -56,8 +57,13 @@ def build_exams(lesson, lesson_id, need):
                 pick.append(q)
         if len(pick) < 10:
             break
+        n = level
+        while '%s-exam-%d' % (lesson_id, n) in used_ids:
+            n += 1
+        new_id = '%s-exam-%d' % (lesson_id, n)
+        used_ids.add(new_id)
         out.append({
-            'id': '%s-exam-%d' % (lesson_id, level),
+            'id': new_id,
             'order': level, 'title': 'امتحان المستوى %d — %s' % (level, label),
             'level': level, 'level_label': label, 'total_score': 100,
             'pass_percentage': pass_pct, 'pass_score': pass_pct, 'duration_minutes': minutes,
