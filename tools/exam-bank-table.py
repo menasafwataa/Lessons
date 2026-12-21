@@ -55,10 +55,11 @@ for term_path in sorted(glob.glob("content/eg/*/*/term*.json")):
                 oldest = yy
     ROWS.append((grade, subject, real, gen, oldest, sources))
 
-print("%-6s %-20s %5s %5s %6s %s" % ("صف", "مادة", "حقيقي", "مولَّد", "أقدم", "المصدر"))
+print("| صف | مادة | ورق حقيقي | ورق مولَّد | أقدم سنة | المصدر |")
+print("|---|---|---|---|---|---|")
 for g, s, real, gen, oldest, sources in ROWS:
     src = " · ".join("%s %d" % (SRC_LABEL[k], v) for k, v in sorted(sources.items(), key=lambda x: -x[1])) or "—"
-    print("%-6s %-20s %5d %5d %6s %s" % (g, s, real, gen, oldest or "—", src))
+    print("| %s | %s | %d | %d | %s | %s |" % (g, s, real, gen, oldest or "—", src or "—"))
 
 tot_real = sum(r[2] for r in ROWS)
 tot_gen = sum(r[3] for r in ROWS)
