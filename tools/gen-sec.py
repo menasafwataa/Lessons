@@ -91,9 +91,14 @@ def build(src, subject):
 
     levels = src.get('levels') or [{'label': l, 'minutes': m}
                                    for l, m in zip(LEVEL_LABELS, LEVEL_MINUTES)]
+    # قاعدة الموقع: عدد الامتحانات = min(10, bank // 10)، وكل امتحان ١٠ أسئلة
+    # مختلفة تغطي البنك كله مرة واحدة، وترتيب الأنواع اختيار → صح/خطأ → إكمال → مقالي.
+    type_rank = {'mcq': 0, 'tf': 1, 'fill': 2, 'open': 3}
+    pool = sorted(qs, key=lambda q: type_rank.get(q['type'], 9))
+    n_exams = min(10, len(pool) // 10)
     exams = []
-    for k in range(1, 11):
-        picked = [qs[(k - 1 + 6 * j) % len(qs)] for j in range(10)]
+    for k in range(1, n_exams + 1):
+        picked = pool[(k - 1) * 10:k * 10]
         exams.append({
             'id': '%s-exam%d' % (lid, k),
             'level': k,
