@@ -768,7 +768,7 @@
       html += '<section class="ex-sec">' +
         '<div class="ex-h"><span class="ex-n">' + (i + 1) + '</span>' +
         '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
-        (s.page ? '<span class="ex-pg">صفحة ' + s.page + '</span>' : '') + '</div>' +
+        (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + s.page + '</span>' : '') + '</div>' +
         '<div class="ex-body">' + s.body.map(function (p) { return '<p dir="auto">' + bidiHtml(p) + '</p>'; }).join('') + '</div>' +
         '</section>';
     });

@@ -428,6 +428,7 @@
       out.push({
         heading: heading,
         page: (typeof sec.page === 'number' && sec.page > 0) ? sec.page : null,
+        page_type: (sec.page_type === 'lesson') ? 'lesson' : 'question',
         body: body
       });
     });
