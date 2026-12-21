@@ -8,6 +8,7 @@
 """
 import glob
 import json
+import os
 import sys
 
 AUTH = "وزارة التربية والتعليم والتعليم الفني — منصة الاختبارات الإلكترونية لأبنائنا في الخارج"
@@ -59,7 +60,19 @@ def main():
         p = json.load(open(f, encoding="utf-8"))
         path = p["subject_path"]
         if path not in cache:
-            cache[path] = json.load(open(path, encoding="utf-8"))
+            if os.path.exists(path):
+                cache[path] = json.load(open(path, encoding="utf-8"))
+            else:
+                term_path = os.path.dirname(path) + ".json"
+                term = json.load(open(term_path, encoding="utf-8")) if os.path.exists(term_path) else {}
+                subj = term.get("subject") or {}
+                cache[path] = {
+                    "format_version": "1.0", "country": "eg", "grade": p["grade"],
+                    "subject": {"id": subj.get("id") or "", "name": subj.get("name") or ""},
+                    "term": term.get("term") or {"id": "term-1", "name": "الفصل الدراسي الأول"},
+                    "exam_count": 0, "target": 0, "note": "", "exams": [],
+                    "created_by": "tools/merge-archive-papers.py",
+                }
         d = cache[path]
         if any(e.get("id") == p["id"] for e in d["exams"]):
             continue
