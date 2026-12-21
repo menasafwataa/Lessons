@@ -73,8 +73,9 @@ for f in sorted(glob.glob("content/eg/*/*/term*/past-exams.json")):
         for L, qlist in sorted(groups.items()):
             order = list(range(len(qlist)))
             rng.shuffle(order)
+            offset = rng.randrange(L)   # إزاحة عشوائية لكل ورقة عشان الوراقي الصغيرة متكدّسش على الموضع ٠
             for pos, idx in enumerate(order):
-                targets[id(qlist[idx])] = pos % L
+                targets[id(qlist[idx])] = (pos + offset) % L
         for q in mcq:
             opts = q["options"]
             ci = q["correct_index"]
