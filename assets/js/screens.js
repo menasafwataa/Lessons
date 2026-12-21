@@ -339,10 +339,10 @@
       '<span class="sh-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub, 30) + '</span>' +
       '<div class="sh-t"><b>' + esc(sub.name) + '</b></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
-      '</section>' +
       '<div class="subj-stats">' + (sub.ready
         ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
-        : 'المنهج بيتجهّز') + '</div>';
+        : 'المنهج بيتجهّز') + '</div>' +
+      '</section>';
 
     if (!sub.ready) {
       const readyInGrade = grade.subjects.filter(s => s.ready);
