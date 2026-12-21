@@ -372,6 +372,20 @@ h1, h2, h3, p { margin: 0; }
   display: block; overflow: visible; white-space: normal;
 }
 /* عنوان الدرس بيتعرض كامل: ٣ سطور من غير نقط، ولو لسه طويل الخط يصغّر درجة */
+
+/* عنوان فيه إنجليزي وعربي: كل واحد سطر لوحده، عرض كامل، والإنجليزي بيتقصّ بسطرين */
+
+/* سطر العنوان بياخد العرض كله، والنقط تنزل تحته */
+.lesson-row { flex-wrap: wrap; }
+.lesson-row .lr-t { flex: 1 1 100%; min-width: 0; }
+.lesson-row .lr-dots { flex: 1 1 100%; max-width: 100%; margin-top: 6px; }
+.lesson-row .lr-go { display: none; }
+
+.lr-t b.lr-title { display: block; width: 100%; }
+.lr-t b.lr-title span { display: -webkit-box; -webkit-box-orient: vertical; width: 100%; overflow: hidden; }
+.lr-t b.lr-title .tt-en { -webkit-line-clamp: 2; direction: ltr; text-align: right; unicode-bidi: isolate; }
+.lr-t b.lr-title .tt-ar { -webkit-line-clamp: 3; direction: rtl; text-align: right; unicode-bidi: isolate; }
+
 .lr-t b.fit-2 { font-size: 12.8px; }
 .lr-t b.fit-3 { font-size: 11.8px; }
 .lr-dots { flex: 0 1 auto; min-width: 0; max-width: 46%; }

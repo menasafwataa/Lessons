@@ -400,7 +400,7 @@
           if (!l.ready) {
             html += '<div class="lesson-row locked">' +
               '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
-              '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
+              '<span class="lr-t">' + titleHtml(l.title + ' ' + typeTag) +
               '<span>' + (l.page ? 'صفحة ' + DR.arNum(l.page) + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
               '<span class="soon-chip">قريبًا</span></div>';
             return;
@@ -410,8 +410,8 @@
           const passed = S.passedCount(l.id);
           html += '<a class="lesson-row" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
-            (done ? DR.icon('check') : (li + 1)) + '</span>' +
-            '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
+            (done ? DR.icon('check') : DR.arNum(li + 1)) + '</span>' +
+            '<span class="lr-t">' + titleHtml(l.title + ' ' + typeTag) +
             '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
@@ -421,7 +421,7 @@
           const lvls = l.examCount || l.levels.length || l.exams.length || 5;
           html += '<a class="lesson-row extra-lesson" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico extra" style="--c:' + sub.color + '">➕</span>' +
-            '<span class="lr-t"><b>' + esc(l.title) + ' <span class="type-tag">إضافي</span></b>' +
+            '<span class="lr-t">' + titleHtml(l.title) + ' <span class="type-tag">إضافي</span>' +
             '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات · مش جزء من المنهج</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
@@ -488,7 +488,7 @@
         videoLessons.forEach(function (v) {
           html += '<a class="lesson-row vid-row" href="#/lesson/' + v.id + '">' +
             '<span class="lr-ico vid-ico">' + DR.icon('play') + '</span>' +
-            '<span class="lr-t"><b>' + esc(v.title) + '</b>' +
+            '<span class="lr-t">' + titleHtml(v.title) +
             '<span>' + esc(v.unit) + (v.download ? ' · بيتشاهد أوفلاين' : ' · على يوتيوب') + '</span></span>' +
             '<span class="lr-dots">' + DR.icon('back') + '</span></a>';
         });
@@ -511,6 +511,35 @@
       if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-2');
       if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-3');
     }
+  }
+
+
+  /* عنوان الدرس: العربي واللاتيني كل واحد في سطر لوحده، ومفيش لزق بينهم */
+  function titleParts(t) {
+    const s = String(t || '').trim();
+    const parts = [];
+    let cur = '', curType = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      const t2 = /[\u0600-\u06FF]/.test(ch) ? 'ar' : (/[A-Za-z]/.test(ch) ? 'en' : (curType || 'other'));
+      if (curType && t2 !== curType && (t2 === 'ar' || t2 === 'en')) {
+        parts.push({ type: curType, text: cur });
+        cur = ''; curType = t2;
+      } else if (!curType) curType = t2;
+      cur += ch;
+    }
+    if (cur) parts.push({ type: curType, text: cur });
+    return parts.filter(function (p) { return p.text.trim(); });
+  }
+
+  function titleHtml(t) {
+    const parts = titleParts(t);
+    if (parts.length < 2) return '<b>' + esc(t) + '</b>';
+    return '<b class="lr-title">' + parts.map(function (p) {
+      const cls = p.type === 'en' ? 'tt-en' : 'tt-ar';
+      const dir = p.type === 'en' ? 'ltr' : 'rtl';
+      return '<span class="' + cls + '" dir="' + dir + '">' + esc(p.text.trim()) + '</span>';
+    }).join('') + '</b>';
   }
 
   DR.after.subject = function () { fitLessonTitles(); };
