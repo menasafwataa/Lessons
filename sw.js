@@ -1,7 +1,7 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v32';
+const SHELL = 'drosi-shell-v34';
 const CONTENT = 'drosi-content-v2';
 
 const SHELL_FILES = [
@@ -86,7 +86,7 @@ self.addEventListener('fetch', function (e) {
   // صفحات التنقل: من النت، ولو مفيش نت من كاش القشرة
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && res.ok) put(SHELL, req, res);
         return res;
       }).catch(function () { return caches.match(req).then(function (h) { return h || caches.match('index.html'); }); })
@@ -94,14 +94,14 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // باقي القشرة: من الكاش الأول (سرعة)، ولو مش موجودة من النت
+  // باقي القشرة (JS/CSS): من النت الأول عشان الزائر ما يعلقش على نسخة قديمة،
+  // ولو النت قطع بنخدمه من الكاش — الأوفلاين زي ما هو.
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok) put(SHELL, req, res);
-        return res;
-      }).catch(function () { return caches.match('index.html'); });
+    fetch(req, { cache: 'no-store' }).then(function (res) {
+      if (res && res.ok) put(SHELL, req, res);
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) { return hit || caches.match('index.html'); });
     })
   );
 });
