@@ -39,15 +39,23 @@ def copies(doc):
 
 
 def stale(q):
-    """عدد البنود اللي نصّها مش موجود في الاختيارات الحالية."""
+    """عدد البنود الخربانة: نص مش موجود في الاختيارات، أو بتشاور على الاختيار الصح، أو مكررة."""
     opts = q.get('options')
     if not isinstance(opts, list) or len(opts) < 2 or not isinstance(q.get('correct_index'), int):
         return 0
+    ci = q['correct_index']
     n = 0
+    seen = set()
     for w in q.get('wrong_options') or []:
         t = w.get('option_text')
-        if isinstance(t, str) and t not in opts:
+        if not isinstance(t, str) or t not in opts:
             n += 1
+            continue
+        k = opts.index(t)
+        if k == ci or k in seen:
+            n += 1
+            continue
+        seen.add(k)
     return n
 
 
