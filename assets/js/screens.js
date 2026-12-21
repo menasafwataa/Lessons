@@ -400,7 +400,7 @@
           if (!l.ready) {
             html += '<div class="lesson-row locked">' +
               '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
-              '<span class="lr-t">' + titleHtml(l.title + ' ' + typeTag) +
+              '<span class="lr-t">' + titleHtml(l.title) + ' ' + typeTag +
               '<span>' + (l.page ? 'صفحة ' + DR.arNum(l.page) + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
               '<span class="soon-chip">قريبًا</span></div>';
             return;
@@ -411,8 +411,8 @@
           html += '<a class="lesson-row" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico ' + (done ? 'done' : '') + '" style="--c:' + sub.color + '">' +
             (done ? DR.icon('check') : DR.arNum(li + 1)) + '</span>' +
-            '<span class="lr-t">' + titleHtml(l.title + ' ' + typeTag) +
-            '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
+            '<span class="lr-t">' + titleHtml(l.title) + ' ' + typeTag +
+            '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات' +
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
@@ -422,7 +422,7 @@
           html += '<a class="lesson-row extra-lesson" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico extra" style="--c:' + sub.color + '">➕</span>' +
             '<span class="lr-t">' + titleHtml(l.title) + ' <span class="type-tag">إضافي</span>' +
-            '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات · مش جزء من المنهج</span></span>' +
+            '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات · مش جزء من المنهج</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         html += '</section>';

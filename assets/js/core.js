@@ -300,6 +300,13 @@
   };
 
   // جمع عربي صح: ١ / ٢ / ٣-١٠ / ١١+
+  // رقم صحيح للعرض: من غير كسور ولا فواصل عشرية
+  DR.num = function (v) {
+    var n = Number(v);
+    if (!isFinite(n)) return DR.arNum(String(v == null ? '' : v));
+    return DR.arNum(String(Math.round(n)));
+  };
+
   DR.plural = function (n, one, two, few, many) {
     n = Number(n) || 0;
     if (n === 1) return one;
