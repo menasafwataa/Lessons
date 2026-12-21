@@ -81,6 +81,7 @@ const SUBJECT_META = {
   'pure-math-en': 'Pure Mathematics',
   'general-math-en': 'General Mathematics',
   'applied-math-en': 'Applied Mathematics',
+  'applied-math-fr': 'Mathématiques appliquées',
   'physics-en': 'Physics',
   'chemistry-en': 'Chemistry',
   'biology-en': 'Biology',
