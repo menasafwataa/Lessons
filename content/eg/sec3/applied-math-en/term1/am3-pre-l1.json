@@ -1,0 +1,4667 @@
+{
+ "id": "am3-pre-l1",
+ "unit": "pre",
+ "order": 0,
+ "type": "درس",
+ "title": "Pre-Requisites for Statics — Friction and Rough Surfaces",
+ "concept": "Statics · مقدمة الاستاتيكا: قوة الاحتكاك وسببها، والاحتكاك الساكن الحدي ومعامله، والاحتكاك الحركي، ورد الفعل المحصل وزاوية الاحتكاك، واتزان الجسم على مستوى أفقي خشن تحت قوة مائلة وعلى مستوى مائل خشن.",
+ "objectives": [
+  "يعرّف قوة الاحتكاك ومعامل الاحتكاك الساكن والحركي",
+  "يعيّن رد الفعل المحصل وزاوية الاحتكاك",
+  "يحل مسائل الاتزان على مستوى أفقي خشن تحت قوة مائلة",
+  "يحل مسائل الاتزان على مستوى مائل خشن",
+  "يستخدم العلاقة ns = tan m"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/applied-math-en/term1/am3-pre-l1.json",
+ "page_book": "2-7",
+ "source_pages": "book page 2-7",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 2,
+   "body": [
+    "قبل الوحدة الأولى في كتاب الرياضيات التطبيقية (الميكانيكا) يوجد جزء تمهيدي بعنوان «Pre-Requisites for Statics» في صفحات ٢–٧، وهو أساس كل مسائل الاحتكاك في الوحدات التالية.",
+    "هناخد: سبب قوة الاحتكاك، والاحتكاك الساكن الحدي ومعامله، والاحتكاك الحركي، ورد الفعل المحصل وزاوية الاحتكاك، ثم اتزان الجسم على مستوى أفقي خشن تحت قوة مائلة، وعلى مستوى مائل خشن.",
+    "الجزء مكتوب في الكتاب بأنه غير مطلوب للامتحان، لكنه ضروري لفهم مسائل الاتزان التي تعتمد على الاحتكاك، ولذلك غطيناه كدرس مستقل."
+   ]
+  },
+  {
+   "heading": "قوة الاحتكاك والسطح الأملس والخشن",
+   "page": 2,
+   "body": [
+    "يربط الكتاب بين قوى الاحتكاك وبين التجاويف والنتوءات المجهرية في أسطح الأجسام مهما كانت ناعمة. فتداخل هذه النتوءات في السطحين المتلامسين ينتج قوة تعارض محاولة تحريك أحدهما على الآخر، وهي قوة الاحتكاك.",
+    "ومعامل الاحتكاك مقياس لدرجة خشونة السطحين: كلما زاد المعامل زادت الخشونة، وإذا كان المعامل صفرا لم توجد قوى احتكاك أصلا.",
+    "رد الفعل بين جسمين متلامسين يعتمد على طبيعة الجسمين وعلى القوى الأخرى المؤثرة. ففي حالة السطحين الأملسين يكون رد الفعل عموديا على المستوى المماس المشترك. أما في حالة السطحين الخشنين فلكل رد الفعل مركبة في اتجاه المماس تسمى الاحتكاك الساكن، ومركبة عمودية على المماس تسمى رد الفعل العمودي."
+   ]
+  },
+  {
+   "heading": "الاحتكاك الساكن الحدي ومعامله والاحتكاك الحركي",
+   "page": 3,
+   "body": [
+    "النسبة بين الاحتكاك الساكن الحدي ورد الفعل العمودي N مقدار ثابت يعتمد على طبيعة الجسمين المتلامسين لا على شكلهما أو كتلتهما، ويسمى معامل الاحتكاك الساكن ورمزه ns، أي ns = Fs / N حيث Fs الاحتكاك الساكن الحدي.",
+    "وإذا تحرك الجسم على سطح خشن فإنه يتأثر بقوة احتكاك حركي Fk اتجاهها معاكس لاتجاه الحركة، ومقدارها Fk = nk N حيث nk معامل الاحتكاك الحركي و N رد الفعل العمودي. ومن ثم يمكن تعريف معامل الاحتكاك الحركي بأنه النسبة بين قوة الاحتكاك الحركي ورد الفعل العمودي.",
+    "الاحتكاك الساكن الحدي هو أقصى قيمة يصل إليها الاحتكاك قبل بدء الحركة مباشرة، ولهذا نستخدمه في مسائل «الجسم على وشك الحركة»."
+   ]
+  },
+  {
+   "heading": "رد الفعل المحصل وزاوية الاحتكاك",
+   "page": 3,
+   "body": [
+    "في حالة السطح الخشن يكون رد الفعل المحصل R' مائلا على المستوى المماس، لأنه محصلة رد الفعل العمودي N وقوة الاحتكاك الساكنة.",
+    "زاوية الاحتكاك هي الزاوية المحصورة بين رد الفعل العمودي ورد الفعل المحصل. وتزداد هذه الزاوية كلما زاد مقدار قوة الاحتكاك مع ثبات رد الفعل العمودي، وتصل إلى قيمتها الحدية m عندما يصبح الاحتكاك حديا، وهذه الزاوية تسمى زاوية الاحتكاك.",
+    "ومقدار رد الفعل المحصل R' = جذر(N² + F²)، وعندما يكون الاحتكاك حديا يكون Fs = ns N فيكون R' = N جذر(1 + ns²).",
+    "والعلاقة بين المعامل وزاوية الاحتكاك عند الاحتكاك الحدي: tan m = Fs / N = ns، أي أن معامل الاحتكاك يساوي ظل زاوية الاحتكاك."
+   ]
+  },
+  {
+   "heading": "الاتزان على مستوى أفقي خشن تحت قوة مائلة",
+   "page": 5,
+   "body": [
+    "إذا كان جسم وزنه w في اتزان على مستوى أفقي خشن وتؤثر عليه قوة P تميل بزاوية i على الأفق، فإننا نحلل P إلى مركبتين P cos i أفقيا و P sin i رأسيا، ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F.",
+    "ومعادلتا الاتزان هما: F = P cos i في الاتجاه الأفقي، و N + P sin i = w في الاتجاه الرأسي.",
+    "مثال الكتاب: كريم يدفع صندوقا كتلته مع كتبه 124 نيوتن على طريق أفقي خشن ومعامل الاحتكاك 0.45. من شرط الاتزان الرأسي N = 124، ومن F = ns N نحصل على F = 0.45 × 124 = 55.8 نيوتن، وهي القوة الأفقية اللازمة لجعل الصندوق على وشك الحركة.",
+    "وتطبيق آخر في التمارين: جسم وزنه 32 نيوتن على مستوى أفقي خشن، فإذا كان على وشك الحركة بقوة أفقية 8 نيوتن كان المعامل 8 ÷ 32 = 0.25، وإذا كان المعامل 0.4 كانت القوة اللازمة 0.4 × 32 = 12.8 نيوتن."
+   ]
+  },
+  {
+   "heading": "الاتزان على مستوى مائل خشن",
+   "page": 6,
+   "body": [
+    "الجسم على مستوى مائل خشن بزاوية i يكون في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، ومن شرط الاتزان R' = w.",
+    "وبتحليل الوزن بالنسبة للمستوى المائل تكون المركبة الموازية للمستوى w sin i والمركبة العمودية w cos i، فيكون رد الفعل العمودي N = w cos i وقوة الاحتكاك F = w sin i.",
+    "وإذا كان الجسم على وشك الانزلاق فإن الاحتكاك يكون حديا، وتصبح زاوية رد الفعل المحصل على العمودي مساوية لزاوية الاحتكاك m، ومن هندسة الشكل ينتج أن زاوية ميل المستوى i تساوي m. ومن ثم ns = tan m = tan i.",
+    "ولهذا لا ينزلق الجسم ما دامت زاوية الميل أقل من زاوية الاحتكاك، لأنه في هذه الحالة تكون المركبة المحركة أصغر من أقصى احتكاك متاح."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 7,
+   "body": [
+    "الاحتكاك قوة ناتجة عن تداخل نتوءات السطحين، ومعامل الاحتكاك مقياس لخشونة السطحين.",
+    "على السطح الأملس يكون رد الفعل عموديا على المستوى المماس، وعلى السطح الخشن يضاف احتكاك في اتجاه المماس.",
+    "الاحتكاك الساكن الحدي Fs = ns N، والاحتكاك الحركي Fk = nk N واتجاهه معاكس للحركة.",
+    "رد الفعل المحصل R' = جذر(N² + F²)، وزاوية الاحتكاك بينه وبين العمودي، و ns = tan m عند الاحتكاك الحدي.",
+    "على مستوى أفقي خشن تحت قوة مائلة: F = P cos i و N + P sin i = w.",
+    "على مستوى مائل خشن: N = w cos i و F = w sin i، وعند بدء الانزلاق i = m و ns = tan i.",
+    "هذه الأدوات هي التي ستُستخدم في مسائل السلم والقضيب على أسطح خشنة في الوحدات التالية."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "am3-pre-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The friction force between two surfaces arises from:",
+   "source_pages": "page 2",
+   "options": [
+    "the overlapping of microscopic projections and cavities of the two surfaces",
+    "the colour of the surfaces",
+    "the temperature of the body",
+    "the weight of the body only"
+   ],
+   "correct_index": 0,
+   "answer": "the overlapping of microscopic projections and cavities of the two surfaces",
+   "explanation": "تعريف الكتاب لسبب قوة الاحتكاك.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the colour of the surfaces",
+     "reason": "الوزن يؤثر في رد الفعل لا في سبب الاحتكاك"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the temperature of the body",
+     "reason": "اللون لا علاقة له"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the weight of the body only",
+     "reason": "درجة الحرارة ليست السبب المذكور"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "On a smooth surface the reaction is:",
+   "source_pages": "page 2",
+   "options": [
+    "parallel to the tangent plane",
+    "normal to the common tangent plane of the two contact surfaces",
+    "zero",
+    "inclined to the tangent plane"
+   ],
+   "correct_index": 1,
+   "answer": "normal to the common tangent plane of the two contact surfaces",
+   "explanation": "السطح الأملس يعطي رد فعل عموديا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "parallel to the tangent plane",
+     "reason": "الرد لا ينعدم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero",
+     "reason": "الموازاة تعني احتكاكا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "inclined to the tangent plane",
+     "reason": "الميل يكون على السطح الخشن"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The ratio between the limiting static friction and the normal reaction is called:",
+   "source_pages": "page 3",
+   "options": [
+    "the kinetic friction",
+    "the angle of friction",
+    "the coefficient of static friction",
+    "the resultant reaction"
+   ],
+   "correct_index": 2,
+   "answer": "the coefficient of static friction",
+   "explanation": "ns = Fs / N.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the kinetic friction",
+     "reason": "الرد المحصل محصلة القوتين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the angle of friction",
+     "reason": "الاحتكاك الحركي نوع آخر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the resultant reaction",
+     "reason": "الزاوية مفهوم آخر"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The kinetic friction force equals:",
+   "source_pages": "page 3",
+   "options": [
+    "ns / N",
+    "N / nk",
+    "zero always",
+    "nk N"
+   ],
+   "correct_index": 3,
+   "answer": "nk N",
+   "explanation": "Fk = nk N.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ns / N",
+     "reason": "القسمة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "N / nk",
+     "reason": "القسمة معكوسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero always",
+     "reason": "لا تنعدم أثناء الحركة"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The resultant reaction on a rough surface is:",
+   "source_pages": "page 3",
+   "options": [
+    "the resultant of the normal reaction and the static friction force",
+    "the weight of the body",
+    "the applied force",
+    "the normal reaction only"
+   ],
+   "correct_index": 0,
+   "answer": "the resultant of the normal reaction and the static friction force",
+   "explanation": "تعريف الرد المحصل R'.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the weight of the body",
+     "reason": "الرد العمودي مكون واحد"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the applied force",
+     "reason": "الوزن قوة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the normal reaction only",
+     "reason": "القوة المؤثرة ليست الرد"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The angle of friction is the angle between:",
+   "source_pages": "page 4",
+   "options": [
+    "the weight and the normal",
+    "the normal reaction and the resultant reaction when friction is limiting",
+    "the friction and the weight",
+    "the force and the horizontal"
+   ],
+   "correct_index": 1,
+   "answer": "the normal reaction and the resultant reaction when friction is limiting",
+   "explanation": "تعريف زاوية الاحتكاك.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the weight and the normal",
+     "reason": "هذه زاوية الميل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the friction and the weight",
+     "reason": "الاحتكاك والوزن ليسا زاوية الاحتكاك"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the force and the horizontal",
+     "reason": "الوزن والعمودي متوازيان"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The relation between the coefficient of friction and the angle of friction at limiting friction is:",
+   "source_pages": "page 4",
+   "options": [
+    "n = m",
+    "n = sin m",
+    "n = tan m",
+    "n = cos m"
+   ],
+   "correct_index": 2,
+   "answer": "n = tan m",
+   "explanation": "n = tan m.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "n = m",
+     "reason": "الدالة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "n = sin m",
+     "reason": "ليست الزاوية نفسها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "n = cos m",
+     "reason": "الدالة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A box of weight 124 Newton on a horizontal rough road with coefficient 0.45. The horizontal force needed to make it about to move equals:",
+   "source_pages": "page 5",
+   "options": [
+    "0.45 Newton",
+    "275 Newton",
+    "124 Newton",
+    "55.8 Newton"
+   ],
+   "correct_index": 3,
+   "answer": "55.8 Newton",
+   "explanation": "F = 0.45 × 124 = 55.8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.45 Newton",
+     "reason": "هذا الوزن"
+    },
+    {
+     "option_index": 1,
+     "option_text": "275 Newton",
+     "reason": "هذا المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "124 Newton",
+     "reason": "قسمة بدل ضرب"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For a body in equilibrium on a rough horizontal plane under a force P inclined at angle i to the horizontal, the equilibrium equations are:",
+   "source_pages": "page 5",
+   "options": [
+    "F = P cos i and N + P sin i = w",
+    "F = P sin i and N = w",
+    "N = P cos i and F = w",
+    "F = P and N = w"
+   ],
+   "correct_index": 0,
+   "answer": "F = P cos i and N + P sin i = w",
+   "explanation": "معادلتا الاتزان في الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "F = P sin i and N = w",
+     "reason": "إهمال الميل خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "N = P cos i and F = w",
+     "reason": "التحليل مقلوب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "F = P and N = w",
+     "reason": "معادلات غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the friction is limiting, the magnitude of the resultant reaction equals:",
+   "source_pages": "page 4",
+   "options": [
+    "n N",
+    "N root(1 + n squared)",
+    "N + n N",
+    "N"
+   ],
+   "correct_index": 1,
+   "answer": "N root(1 + n squared)",
+   "explanation": "R' = N جذر(1 + n²).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "n N",
+     "reason": "هذا الاحتكاك"
+    },
+    {
+     "option_index": 2,
+     "option_text": "N + n N",
+     "reason": "هذا الرد العمودي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "N",
+     "reason": "الجمع المباشر خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "When a body is about to slip on a rough inclined plane, the angle of inclination of the plane equals:",
+   "source_pages": "page 7",
+   "options": [
+    "zero",
+    "the coefficient of friction",
+    "the angle of friction",
+    "twice the angle of friction"
+   ],
+   "correct_index": 2,
+   "answer": "the angle of friction",
+   "explanation": "الكتاب يبرهن أن i = m عند بدء الانزلاق.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "zero",
+     "reason": "المعامل هو ظل الزاوية لا الزاوية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the coefficient of friction",
+     "reason": "لا ضعف الزاوية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "twice the angle of friction",
+     "reason": "الزاوية لا تنعدم"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A body on a rough inclined plane is in equilibrium under:",
+   "source_pages": "page 6",
+   "options": [
+    "the friction only",
+    "its weight only",
+    "the normal reaction only",
+    "its weight and the resultant reaction"
+   ],
+   "correct_index": 3,
+   "answer": "its weight and the resultant reaction",
+   "explanation": "قوتان: الوزن والرد المحصل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the friction only",
+     "reason": "الرد المحصل يشمل العمودي والاحتكاك"
+    },
+    {
+     "option_index": 1,
+     "option_text": "its weight only",
+     "reason": "قوة واحدة لا تحقق الاتزان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the normal reaction only",
+     "reason": "الاحتكاك مكون"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "On an inclined plane the component of the weight along the plane equals:",
+   "source_pages": "page 6",
+   "options": [
+    "w sin i",
+    "w cos i",
+    "w",
+    "w tan i"
+   ],
+   "correct_index": 0,
+   "answer": "w sin i",
+   "explanation": "من تحليل الوزن.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "w cos i",
+     "reason": "هذه المركبة العمودية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "w",
+     "reason": "هذا الوزن كله"
+    },
+    {
+     "option_index": 3,
+     "option_text": "w tan i",
+     "reason": "هذه نسبة"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "On an inclined plane the normal reaction equals:",
+   "source_pages": "page 6",
+   "options": [
+    "zero",
+    "w cos i",
+    "w sin i",
+    "w"
+   ],
+   "correct_index": 1,
+   "answer": "w cos i",
+   "explanation": "N = w cos i.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "zero",
+     "reason": "هذه المركبة الموازية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "w sin i",
+     "reason": "هذا الوزن كله"
+    },
+    {
+     "option_index": 3,
+     "option_text": "w",
+     "reason": "لا تنعدم"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A body of weight 50 Newton rests on a rough horizontal plane with coefficient of friction 0.3. The limiting static friction equals:",
+   "source_pages": "page 3",
+   "options": [
+    "0.3 Newton",
+    "166.7 Newton",
+    "15 Newton",
+    "50 Newton"
+   ],
+   "correct_index": 2,
+   "answer": "15 Newton",
+   "explanation": "Fs = ns N = 0.3 × 50 = 15 نيوتن.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3 Newton",
+     "reason": "هذا الوزن"
+    },
+    {
+     "option_index": 1,
+     "option_text": "166.7 Newton",
+     "reason": "هذا المعامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "50 Newton",
+     "reason": "قسمة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the coefficient of static friction between a mass and a plane is zero, then:",
+   "source_pages": "page 2",
+   "options": [
+    "the friction is maximum",
+    "the angle of friction is 90 degrees",
+    "the normal reaction vanishes",
+    "there is no friction and the surface is smooth"
+   ],
+   "correct_index": 3,
+   "answer": "there is no friction and the surface is smooth",
+   "explanation": "المعامل صفر يعني عدم وجود احتكاك.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the friction is maximum",
+     "reason": "العكس صحيح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the angle of friction is 90 degrees",
+     "reason": "tan m = 0 تعني زاوية صفر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the normal reaction vanishes",
+     "reason": "الرد لا ينعدم"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A mass of weight 32 Newton on a horizontal rough plane is about to move under a horizontal force 8 Newton. The coefficient of static friction equals:",
+   "source_pages": "page 5",
+   "options": [
+    "0.25",
+    "4",
+    "8",
+    "0.4"
+   ],
+   "correct_index": 0,
+   "answer": "0.25",
+   "explanation": "n = 8 / 32 = 0.25.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "هذه نسبة معكوسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "8",
+     "reason": "هذه القوة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.4",
+     "reason": "هذه قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the same problem, if n = 0.4 the force needed to make the mass about to move equals:",
+   "source_pages": "page 5",
+   "options": [
+    "0.0125 Newton",
+    "12.8 Newton",
+    "8 Newton",
+    "32 Newton"
+   ],
+   "correct_index": 1,
+   "answer": "12.8 Newton",
+   "explanation": "P = 0.4 × 32 = 12.8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.0125 Newton",
+     "reason": "هذا الوزن"
+    },
+    {
+     "option_index": 2,
+     "option_text": "8 Newton",
+     "reason": "قسمة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "32 Newton",
+     "reason": "هذه القوة الأولى"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The kinetic friction force acts:",
+   "source_pages": "page 3",
+   "options": [
+    "vertically upwards",
+    "in the direction of motion",
+    "opposite to the direction of motion",
+    "perpendicular to the surface"
+   ],
+   "correct_index": 2,
+   "answer": "opposite to the direction of motion",
+   "explanation": "تعريف الكتاب للاحتكاك الحركي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "vertically upwards",
+     "reason": "العمودي هو الرد"
+    },
+    {
+     "option_index": 1,
+     "option_text": "in the direction of motion",
+     "reason": "يعيق الحركة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "perpendicular to the surface",
+     "reason": "الرأسي هو الوزن"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the coefficient of static friction is ns and the angle of friction is m, then when the body is about to slip on an inclined plane:",
+   "source_pages": "page 7",
+   "options": [
+    "ns = cos i",
+    "ns = 1 / tan i",
+    "ns = sin i",
+    "ns = tan i where i is the angle of inclination"
+   ],
+   "correct_index": 3,
+   "answer": "ns = tan i where i is the angle of inclination",
+   "explanation": "عند بدء الانزلاق i = m و ns = tan m = tan i.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ns = cos i",
+     "reason": "الدالة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ns = 1 / tan i",
+     "reason": "الدالة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ns = sin i",
+     "reason": "المقلوب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The normal reaction N in the equilibrium of a body on a rough horizontal plane under an inclined force P equals:",
+   "source_pages": "page 5",
+   "options": [
+    "w - P sin i",
+    "w + P sin i",
+    "w",
+    "P cos i"
+   ],
+   "correct_index": 0,
+   "answer": "w - P sin i",
+   "explanation": "من المعادلة N + P sin i = w.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "w + P sin i",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "w",
+     "reason": "هذا الاحتكاك"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P cos i",
+     "reason": "هذا الوزن فقط"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The magnitude of the resultant reaction R' is given by:",
+   "source_pages": "page 4",
+   "options": [
+    "N F",
+    "root(N squared + F squared)",
+    "N + F",
+    "N - F"
+   ],
+   "correct_index": 1,
+   "answer": "root(N squared + F squared)",
+   "explanation": "R' = جذر(N² + F²).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "N F",
+     "reason": "الجمع الخطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "N + F",
+     "reason": "الطرح خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "N - F",
+     "reason": "الضرب الخطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The coefficient of friction depends on:",
+   "source_pages": "page 3",
+   "options": [
+    "the area of contact",
+    "the shape of the bodies",
+    "the nature of the two bodies in contact",
+    "the masses of the bodies"
+   ],
+   "correct_index": 2,
+   "answer": "the nature of the two bodies in contact",
+   "explanation": "نص الكتاب: يعتمد على طبيعة الجسمين لا شكلهما أو كتلتيهما.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the area of contact",
+     "reason": "الشكل ليس عاملا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the shape of the bodies",
+     "reason": "الكتلة ليست عاملا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the masses of the bodies",
+     "reason": "المساحة ليست عاملا في النموذج"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example of the two forces 4 and 4 kg.wt acting at 60 degrees on a body of weight 12 kg.wt about to move, the coefficient of friction equals:",
+   "source_pages": "page 6",
+   "options": [
+    "root 3",
+    "2",
+    "1 / 2",
+    "root 3 / 3"
+   ],
+   "correct_index": 3,
+   "answer": "root 3 / 3",
+   "explanation": "المحصلة 4 جذر 3 و ns = 4 جذر 3 / 12 = جذر 3 / 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "root 3",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "هذه قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 / 2",
+     "reason": "حساب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example the angle of friction equals:",
+   "source_pages": "page 6",
+   "options": [
+    "30 degrees",
+    "60 degrees",
+    "45 degrees",
+    "90 degrees"
+   ],
+   "correct_index": 0,
+   "answer": "30 degrees",
+   "explanation": "tan m = جذر 3 / 3 إذن m = 30 درجة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "60 degrees",
+     "reason": "هذه زاوية القوتين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "45 degrees",
+     "reason": "زاوية كبيرة جدا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "90 degrees",
+     "reason": "الدالة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The limiting static friction is:",
+   "source_pages": "page 3",
+   "options": [
+    "the friction during motion",
+    "the maximum friction force that acts just before motion starts",
+    "always equal to the weight",
+    "zero"
+   ],
+   "correct_index": 1,
+   "answer": "the maximum friction force that acts just before motion starts",
+   "explanation": "تعريف الاحتكاك الساكن الحدي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the friction during motion",
+     "reason": "لا يساوي الوزن دائما"
+    },
+    {
+     "option_index": 2,
+     "option_text": "always equal to the weight",
+     "reason": "هذا الاحتكاك الحركي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "لا ينعدم قبل الحركة"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A body on a rough horizontal plane is about to move. Then the friction force equals:",
+   "source_pages": "page 3",
+   "options": [
+    "zero",
+    "w",
+    "ns N",
+    "nk N"
+   ],
+   "correct_index": 2,
+   "answer": "ns N",
+   "explanation": "عند بدء الحركة يستخدم الاحتكاك الساكن الحدي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "zero",
+     "reason": "الحركي أثناء الحركة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "w",
+     "reason": "لا ينعدم قبل الحركة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "nk N",
+     "reason": "الوزن قد يساوي N فقط"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the angle of friction is 45 degrees, the coefficient of static friction equals:",
+   "source_pages": "page 4",
+   "options": [
+    "0.707",
+    "45",
+    "0.5",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "n = tan 45 = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.707",
+     "reason": "هذه قيمة جيب الزاوية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "45",
+     "reason": "هذه قيمة جيب التمام"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "المعامل نسبة لا زاوية"
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The coefficient of friction is a measure of the roughness of the surfaces.",
+   "source_pages": "page 2",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نص الكتاب."
+  },
+  {
+   "id": "am3-pre-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "On a smooth surface the reaction has a tangential component.",
+   "source_pages": "page 2",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الرد عمودي على المستوى المماس."
+  },
+  {
+   "id": "am3-pre-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The kinetic friction force equals nk N.",
+   "source_pages": "page 3",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نص الكتاب."
+  },
+  {
+   "id": "am3-pre-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The resultant reaction is the resultant of the normal reaction and the static friction.",
+   "source_pages": "page 3",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "تعريف R'."
+  },
+  {
+   "id": "am3-pre-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "At limiting friction the coefficient of friction equals the tangent of the angle of friction.",
+   "source_pages": "page 4",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "n = tan m."
+  },
+  {
+   "id": "am3-pre-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The coefficient of friction depends on the masses of the two bodies.",
+   "source_pages": "page 3",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يعتمد على طبيعة الجسمين."
+  },
+  {
+   "id": "am3-pre-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "When a body is about to slip on a rough inclined plane, the angle of inclination equals the angle of friction.",
+   "source_pages": "page 7",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "i = m."
+  },
+  {
+   "id": "am3-pre-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The normal reaction on an inclined plane equals w sin i.",
+   "source_pages": "page 6",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "تساوي w cos i."
+  },
+  {
+   "id": "am3-pre-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example of the box of weight 124 Newton the horizontal force needed is 55.8 Newton.",
+   "source_pages": "page 5",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.45 × 124."
+  },
+  {
+   "id": "am3-pre-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The friction force acts in the direction of motion for a moving body.",
+   "source_pages": "page 3",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "تعاكس اتجاه الحركة."
+  },
+  {
+   "id": "am3-pre-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For a body in equilibrium on a rough horizontal plane under an inclined force, N + P sin i = w.",
+   "source_pages": "page 5",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "معادلة الاتزان الرأسية."
+  },
+  {
+   "id": "am3-pre-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the coefficient of friction is zero the surface behaves as smooth.",
+   "source_pages": "page 2",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "لا يوجد احتكاك."
+  },
+  {
+   "id": "am3-pre-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The coefficient of static friction ns equals the limiting static friction divided by the ..............",
+   "source_pages": "page 3",
+   "options": [],
+   "answers": [
+    "normal reaction"
+   ],
+   "explanation": "ns = Fs / N."
+  },
+  {
+   "id": "am3-pre-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The kinetic friction force Fk equals .............. multiplied by N",
+   "source_pages": "page 3",
+   "options": [],
+   "answers": [
+    "nk"
+   ],
+   "explanation": "Fk = nk N."
+  },
+  {
+   "id": "am3-pre-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "At limiting friction the coefficient of friction equals the .............. of the angle of friction",
+   "source_pages": "page 4",
+   "options": [],
+   "answers": [
+    "tangent"
+   ],
+   "explanation": "n = tan m."
+  },
+  {
+   "id": "am3-pre-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A box of weight 124 Newton with coefficient 0.45 needs a horizontal force of .............. Newton to be about to move",
+   "source_pages": "page 5",
+   "options": [],
+   "answers": [
+    "55.8"
+   ],
+   "explanation": "0.45 × 124."
+  },
+  {
+   "id": "am3-pre-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A mass of weight 32 Newton about to move under a horizontal force 8 Newton has a coefficient of friction of ..............",
+   "source_pages": "page 5",
+   "options": [],
+   "answers": [
+    "0.25"
+   ],
+   "explanation": "8 / 32."
+  },
+  {
+   "id": "am3-pre-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The normal reaction of a body of weight w on a rough inclined plane of angle i equals ..............",
+   "source_pages": "page 6",
+   "options": [],
+   "answers": [
+    "w cos i"
+   ],
+   "explanation": "تحليل الوزن."
+  },
+  {
+   "id": "am3-pre-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The component of the weight along an inclined plane equals ..............",
+   "source_pages": "page 6",
+   "options": [],
+   "answers": [
+    "w sin i"
+   ],
+   "explanation": "تحليل الوزن."
+  },
+  {
+   "id": "am3-pre-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "When a body is about to slip on a rough inclined plane, the angle of inclination equals the ..............",
+   "source_pages": "page 7",
+   "options": [],
+   "answers": [
+    "angle of friction"
+   ],
+   "explanation": "i = m."
+  },
+  {
+   "id": "am3-pre-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The magnitude of the resultant reaction equals the square root of N squared plus .............. squared",
+   "source_pages": "page 4",
+   "options": [],
+   "answers": [
+    "F"
+   ],
+   "explanation": "R' = جذر(N² + F²)."
+  },
+  {
+   "id": "am3-pre-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If the angle of friction is 30 degrees the coefficient of friction equals ..............",
+   "source_pages": "page 6",
+   "options": [],
+   "answers": [
+    "root 3 / 3"
+   ],
+   "explanation": "tan 30."
+  },
+  {
+   "id": "am3-pre-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the equilibrium of a body on a rough horizontal plane under an inclined force P, the friction force equals ..............",
+   "source_pages": "page 5",
+   "options": [],
+   "answers": [
+    "P cos i"
+   ],
+   "explanation": "المعادلة الأفقية."
+  },
+  {
+   "id": "am3-pre-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The coefficient of friction depends on the .............. of the two bodies in contact",
+   "source_pages": "page 3",
+   "options": [],
+   "answers": [
+    "nature"
+   ],
+   "explanation": "نص الكتاب."
+  },
+  {
+   "id": "am3-pre-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the coefficient of static friction, the limiting static friction and the angle of friction, and state the relation between the last two.",
+   "source_pages": "page 3",
+   "options": [],
+   "correct_answer": "الاحتكاك الساكن الحدي هو أقصى قوة احتكاك تؤثر قبل بدء الحركة مباشرة. ومعامل الاحتكاك الساكن ns هو النسبة بين الاحتكاك الساكن الحدي ورد الفعل العمودي N، أي ns = Fs / N، وهو يعتمد على طبيعة الجسمين المتلامسين لا على شكلهما أو كتلتيهما. وزاوية الاحتكاك m هي الزاوية بين رد الفعل العمودي ورد الفعل المحصل في حالة الاحتكاك الحدي. ومن تشابه المثلثات ومن أن Fs = ns N نحصل على tan m = Fs / N = ns، أي أن معامل الاحتكاك يساوي ظل زاوية الاحتكاك.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتكاك الساكن الحدي هو أقصى قوة احتكاك تؤثر قبل بدء الحركة مباشرة. ومعامل الاحتكاك الساكن ns هو النسبة بين الاحتكاك الساكن الحدي ورد الفعل العمودي N، أي ns = Fs / N، وهو يعتمد على طبيعة الجسمين المتلامسين لا على شكلهما"
+  },
+  {
+   "id": "am3-pre-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Compare the static friction and the kinetic friction, and explain the resultant reaction on a rough surface.",
+   "source_pages": "page 3",
+   "options": [],
+   "correct_answer": "الاحتكاك الساكن يؤثر قبل الحركة ويزداد حتى يصل إلى قيمته الحدية Fs = ns N عند لحظة بدء الحركة. أما الاحتكاك الحركي فيؤثر أثناء الحركة ويساوي Fk = nk N، واتجاهه دائما معاكس لاتجاه الحركة. ورد الفعل المحصل R' على سطح خشن هو محصلة رد الفعل العمودي N وقوة الاحتكاك الساكنة، وهو مائل على المستوى المماس بزاوية تسمى زاوية الاحتكاك، ومقداره R' = جذر(N² + F²). وعندما يكون الاحتكاك حديا يكون R' = N جذر(1 + ns²).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتكاك الساكن يؤثر قبل الحركة ويزداد حتى يصل إلى قيمته الحدية Fs = ns N عند لحظة بدء الحركة. أما الاحتكاك الحركي فيؤثر أثناء الحركة ويساوي Fk = nk N، واتجاهه دائما معاكس لاتجاه الحركة. ورد الفعل المحصل R' على سطح خشن ه"
+  },
+  {
+   "id": "am3-pre-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A box of weight 124 Newton rests on a horizontal rough road with coefficient of friction 0.45. Find the horizontal force needed to make the box about to move, and explain the steps.",
+   "source_pages": "page 5",
+   "options": [],
+   "correct_answer": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأفقية اللازمة لجعل الصندوق على وشك الحركة هي 55.8 نيوتن، وهي تساوي الاحتكاك الساكن الحدي في هذه الحالة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأ"
+  },
+  {
+   "id": "am3-pre-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the equilibrium of a body on a rough horizontal plane when a force P inclined at angle i to the horizontal acts on it.",
+   "source_pages": "page 5",
+   "options": [],
+   "correct_answer": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن هاتين المعادلتين يمكن إيجاد قوة الاحتكاك ورد الفعل العمودي، ثم معامل الاحتكاك من ns = F / N إذا كان الجسم على وشك الحركة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن ه"
+  },
+  {
+   "id": "am3-pre-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the equilibrium of a body on a rough inclined plane and prove that the angle of inclination equals the angle of friction when the body is about to slip.",
+   "source_pages": "page 6",
+   "options": [],
+   "correct_answer": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمودية تساوي w cos i، فيكون رد الفعل العمودي N = w cos i وقوة الاحتكاك F = w sin i. وعندما يكون الجسم على وشك الانزلاق يكون الاحتكاك حديا، فتكون زاوية رد الفعل المحصل على العمودي مساوية لزاوية الاحتكاك m، ومن هندسة الشكل يكون i = m، وبالتالي ns = tan m = tan i.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمود"
+  },
+  {
+   "id": "am3-pre-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A mass of weight 32 Newton rests on a horizontal rough plane and a horizontal force P acts on it until it is about to move. Solve the two cases: P = 8 Newton, and n = 0.4.",
+   "source_pages": "page 5",
+   "options": [],
+   "correct_answer": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N = 0.4 × 32 = 12.8 نيوتن. ويلاحظ أن زيادة المعامل تعني حاجة إلى قوة أكبر لبدء الحركة على السطح نفسه.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N "
+  },
+  {
+   "id": "am3-pre-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why a body does not slip on a rough inclined plane as long as the angle of inclination is less than the angle of friction.",
+   "source_pages": "page 7",
+   "options": [],
+   "correct_answer": "على المستوى المائل تكون القوة التي تحاول تحريك الجسم لأسفل هي المركبة w sin i، وأقصى احتكاك متاح هو ns N = ns w cos i. فالجسم لا ينزلق إذا كان w sin i أصغر من أو يساوي ns w cos i، أي tan i أصغر من أو يساوي ns. وبما أن ns = tan m حيث m زاوية الاحتكاك، فإن الشرط يصبح tan i أصغر من أو يساوي tan m أي i أصغر من أو يساوي m. فالجسم يبقى متزنا ما دامت زاوية الميل أقل من زاوية الاحتكاك، ويصبح على وشك الانزلاق عندما تتساوى الزاويتان.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "على المستوى المائل تكون القوة التي تحاول تحريك الجسم لأسفل هي المركبة w sin i، وأقصى احتكاك متاح هو ns N = ns w cos i. فالجسم لا ينزلق إذا كان w sin i أصغر من أو يساوي ns w cos i، أي tan i أصغر من أو يساوي ns. وبما أن ns"
+  },
+  {
+   "id": "am3-pre-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the meaning of the resultant reaction and how its magnitude and direction change as the friction force increases.",
+   "source_pages": "page 4",
+   "options": [],
+   "correct_answer": "رد الفعل المحصل هو محصلة رد الفعل العمودي N وقوة الاحتكاك F عند سطح خشن. ومقداره يساوي جذر(N² + F²)، فكلما زادت قوة الاحتكاك مع ثبات الرد العمودي زاد مقداره. وزاويته على العمودي تزداد أيضا، وتصل إلى قيمتها الحدية عندما يصبح الاحتكاك حديا، وهذه الزاوية تسمى زاوية الاحتكاك m. وعندئذ يكون tan m = Fs / N = ns و R' = N جذر(1 + ns²). أما على سطح أملس فإن F = 0 فينطبق رد الفعل المحصل على الرد العمودي.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "رد الفعل المحصل هو محصلة رد الفعل العمودي N وقوة الاحتكاك F عند سطح خشن. ومقداره يساوي جذر(N² + F²)، فكلما زادت قوة الاحتكاك مع ثبات الرد العمودي زاد مقداره. وزاويته على العمودي تزداد أيضا، وتصل إلى قيمتها الحدية عندما ي"
+  }
+ ],
+ "exams": [
+  {
+   "id": "am3-pre-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The friction force between two surfaces arises from:",
+      "source_pages": "page 2",
+      "options": [
+       "the overlapping of microscopic projections and cavities of the two surfaces",
+       "the colour of the surfaces",
+       "the temperature of the body",
+       "the weight of the body only"
+      ],
+      "correct_index": 0,
+      "answer": "the overlapping of microscopic projections and cavities of the two surfaces",
+      "explanation": "تعريف الكتاب لسبب قوة الاحتكاك.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the colour of the surfaces",
+        "reason": "الوزن يؤثر في رد الفعل لا في سبب الاحتكاك"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the temperature of the body",
+        "reason": "اللون لا علاقة له"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the weight of the body only",
+        "reason": "درجة الحرارة ليست السبب المذكور"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation between the coefficient of friction and the angle of friction at limiting friction is:",
+      "source_pages": "page 4",
+      "options": [
+       "n = tan m",
+       "n = cos m",
+       "n = m",
+       "n = sin m"
+      ],
+      "correct_index": 0,
+      "answer": "n = tan m",
+      "explanation": "n = tan m.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "n = cos m",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "n = m",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "n = sin m",
+        "reason": "ليست الزاوية نفسها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On an inclined plane the component of the weight along the plane equals:",
+      "source_pages": "page 6",
+      "options": [
+       "w sin i",
+       "w cos i",
+       "w",
+       "w tan i"
+      ],
+      "correct_index": 0,
+      "answer": "w sin i",
+      "explanation": "من تحليل الوزن.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "w cos i",
+        "reason": "هذه المركبة العمودية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w",
+        "reason": "هذا الوزن كله"
+       },
+       {
+        "option_index": 3,
+        "option_text": "w tan i",
+        "reason": "هذه نسبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The kinetic friction force acts:",
+      "source_pages": "page 3",
+      "options": [
+       "vertically upwards",
+       "in the direction of motion",
+       "opposite to the direction of motion",
+       "perpendicular to the surface"
+      ],
+      "correct_index": 2,
+      "answer": "opposite to the direction of motion",
+      "explanation": "تعريف الكتاب للاحتكاك الحركي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "vertically upwards",
+        "reason": "العمودي هو الرد"
+       },
+       {
+        "option_index": 1,
+        "option_text": "in the direction of motion",
+        "reason": "يعيق الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "perpendicular to the surface",
+        "reason": "الرأسي هو الوزن"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example the angle of friction equals:",
+      "source_pages": "page 6",
+      "options": [
+       "30 degrees",
+       "60 degrees",
+       "45 degrees",
+       "90 degrees"
+      ],
+      "correct_index": 0,
+      "answer": "30 degrees",
+      "explanation": "tan m = جذر 3 / 3 إذن m = 30 درجة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "60 degrees",
+        "reason": "هذه زاوية القوتين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "45 degrees",
+        "reason": "زاوية كبيرة جدا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "90 degrees",
+        "reason": "الدالة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The kinetic friction force equals nk N.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example of the box of weight 124 Newton the horizontal force needed is 55.8 Newton.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.45 × 124."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "At limiting friction the coefficient of friction equals the .............. of the angle of friction",
+      "source_pages": "page 4",
+      "options": [],
+      "answers": [
+       "tangent"
+      ],
+      "explanation": "n = tan m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The magnitude of the resultant reaction equals the square root of N squared plus .............. squared",
+      "source_pages": "page 4",
+      "options": [],
+      "answers": [
+       "F"
+      ],
+      "explanation": "R' = جذر(N² + F²)."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A box of weight 124 Newton rests on a horizontal rough road with coefficient of friction 0.45. Find the horizontal force needed to make the box about to move, and explain the steps.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأفقية اللازمة لجعل الصندوق على وشك الحركة هي 55.8 نيوتن، وهي تساوي الاحتكاك الساكن الحدي في هذه الحالة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On a smooth surface the reaction is:",
+      "source_pages": "page 2",
+      "options": [
+       "zero",
+       "inclined to the tangent plane",
+       "parallel to the tangent plane",
+       "normal to the common tangent plane of the two contact surfaces"
+      ],
+      "correct_index": 3,
+      "answer": "normal to the common tangent plane of the two contact surfaces",
+      "explanation": "السطح الأملس يعطي رد فعل عموديا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "الموازاة تعني احتكاكا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "inclined to the tangent plane",
+        "reason": "الميل يكون على السطح الخشن"
+       },
+       {
+        "option_index": 2,
+        "option_text": "parallel to the tangent plane",
+        "reason": "الرد لا ينعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A box of weight 124 Newton on a horizontal rough road with coefficient 0.45. The horizontal force needed to make it about to move equals:",
+      "source_pages": "page 5",
+      "options": [
+       "55.8 Newton",
+       "0.45 Newton",
+       "275 Newton",
+       "124 Newton"
+      ],
+      "correct_index": 0,
+      "answer": "55.8 Newton",
+      "explanation": "F = 0.45 × 124 = 55.8.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.45 Newton",
+        "reason": "هذا الوزن"
+       },
+       {
+        "option_index": 2,
+        "option_text": "275 Newton",
+        "reason": "هذا المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "124 Newton",
+        "reason": "قسمة بدل ضرب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On an inclined plane the normal reaction equals:",
+      "source_pages": "page 6",
+      "options": [
+       "zero",
+       "w cos i",
+       "w sin i",
+       "w"
+      ],
+      "correct_index": 1,
+      "answer": "w cos i",
+      "explanation": "N = w cos i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "هذه المركبة الموازية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w sin i",
+        "reason": "هذا الوزن كله"
+       },
+       {
+        "option_index": 3,
+        "option_text": "w",
+        "reason": "لا تنعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the coefficient of static friction is ns and the angle of friction is m, then when the body is about to slip on an inclined plane:",
+      "source_pages": "page 7",
+      "options": [
+       "ns = cos i",
+       "ns = 1 / tan i",
+       "ns = sin i",
+       "ns = tan i where i is the angle of inclination"
+      ],
+      "correct_index": 3,
+      "answer": "ns = tan i where i is the angle of inclination",
+      "explanation": "عند بدء الانزلاق i = m و ns = tan m = tan i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ns = cos i",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ns = 1 / tan i",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ns = sin i",
+        "reason": "المقلوب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The limiting static friction is:",
+      "source_pages": "page 3",
+      "options": [
+       "the friction during motion",
+       "the maximum friction force that acts just before motion starts",
+       "always equal to the weight",
+       "zero"
+      ],
+      "correct_index": 1,
+      "answer": "the maximum friction force that acts just before motion starts",
+      "explanation": "تعريف الاحتكاك الساكن الحدي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the friction during motion",
+        "reason": "لا يساوي الوزن دائما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "always equal to the weight",
+        "reason": "هذا الاحتكاك الحركي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "لا ينعدم قبل الحركة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The resultant reaction is the resultant of the normal reaction and the static friction.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تعريف R'."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The friction force acts in the direction of motion for a moving body.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "تعاكس اتجاه الحركة."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A box of weight 124 Newton with coefficient 0.45 needs a horizontal force of .............. Newton to be about to move",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "55.8"
+      ],
+      "explanation": "0.45 × 124."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the angle of friction is 30 degrees the coefficient of friction equals ..............",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "root 3 / 3"
+      ],
+      "explanation": "tan 30."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the equilibrium of a body on a rough horizontal plane when a force P inclined at angle i to the horizontal acts on it.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن هاتين المعادلتين يمكن إيجاد قوة الاحتكاك ورد الفعل العمودي، ثم معامل الاحتكاك من ns = F / N إذا كان الجسم على وشك الحركة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن ه"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The ratio between the limiting static friction and the normal reaction is called:",
+      "source_pages": "page 3",
+      "options": [
+       "the resultant reaction",
+       "the kinetic friction",
+       "the angle of friction",
+       "the coefficient of static friction"
+      ],
+      "correct_index": 3,
+      "answer": "the coefficient of static friction",
+      "explanation": "ns = Fs / N.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the resultant reaction",
+        "reason": "الزاوية مفهوم آخر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the kinetic friction",
+        "reason": "الرد المحصل محصلة القوتين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the angle of friction",
+        "reason": "الاحتكاك الحركي نوع آخر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For a body in equilibrium on a rough horizontal plane under a force P inclined at angle i to the horizontal, the equilibrium equations are:",
+      "source_pages": "page 5",
+      "options": [
+       "F = P and N = w",
+       "F = P cos i and N + P sin i = w",
+       "F = P sin i and N = w",
+       "N = P cos i and F = w"
+      ],
+      "correct_index": 1,
+      "answer": "F = P cos i and N + P sin i = w",
+      "explanation": "معادلتا الاتزان في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "F = P and N = w",
+        "reason": "معادلات غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "F = P sin i and N = w",
+        "reason": "إهمال الميل خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N = P cos i and F = w",
+        "reason": "التحليل مقلوب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A body of weight 50 Newton rests on a rough horizontal plane with coefficient of friction 0.3. The limiting static friction equals:",
+      "source_pages": "page 3",
+      "options": [
+       "0.3 Newton",
+       "166.7 Newton",
+       "15 Newton",
+       "50 Newton"
+      ],
+      "correct_index": 2,
+      "answer": "15 Newton",
+      "explanation": "Fs = ns N = 0.3 × 50 = 15 نيوتن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3 Newton",
+        "reason": "هذا الوزن"
+       },
+       {
+        "option_index": 1,
+        "option_text": "166.7 Newton",
+        "reason": "هذا المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "50 Newton",
+        "reason": "قسمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The normal reaction N in the equilibrium of a body on a rough horizontal plane under an inclined force P equals:",
+      "source_pages": "page 5",
+      "options": [
+       "w - P sin i",
+       "w + P sin i",
+       "w",
+       "P cos i"
+      ],
+      "correct_index": 0,
+      "answer": "w - P sin i",
+      "explanation": "من المعادلة N + P sin i = w.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "w + P sin i",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w",
+        "reason": "هذا الاحتكاك"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P cos i",
+        "reason": "هذا الوزن فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A body on a rough horizontal plane is about to move. Then the friction force equals:",
+      "source_pages": "page 3",
+      "options": [
+       "zero",
+       "w",
+       "ns N",
+       "nk N"
+      ],
+      "correct_index": 2,
+      "answer": "ns N",
+      "explanation": "عند بدء الحركة يستخدم الاحتكاك الساكن الحدي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "الحركي أثناء الحركة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "w",
+        "reason": "لا ينعدم قبل الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "nk N",
+        "reason": "الوزن قد يساوي N فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "At limiting friction the coefficient of friction equals the tangent of the angle of friction.",
+      "source_pages": "page 4",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "n = tan m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For a body in equilibrium on a rough horizontal plane under an inclined force, N + P sin i = w.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "معادلة الاتزان الرأسية."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A mass of weight 32 Newton about to move under a horizontal force 8 Newton has a coefficient of friction of ..............",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "0.25"
+      ],
+      "explanation": "8 / 32."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the equilibrium of a body on a rough horizontal plane under an inclined force P, the friction force equals ..............",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "P cos i"
+      ],
+      "explanation": "المعادلة الأفقية."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the equilibrium of a body on a rough inclined plane and prove that the angle of inclination equals the angle of friction when the body is about to slip.",
+      "source_pages": "page 6",
+      "options": [],
+      "correct_answer": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمودية تساوي w cos i، فيكون رد الفعل العمودي N = w cos i وقوة الاحتكاك F = w sin i. وعندما يكون الجسم على وشك الانزلاق يكون الاحتكاك حديا، فتكون زاوية رد الفعل المحصل على العمودي مساوية لزاوية الاحتكاك m، ومن هندسة الشكل يكون i = m، وبالتالي ns = tan m = tan i.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمود"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The kinetic friction force equals:",
+      "source_pages": "page 3",
+      "options": [
+       "N / nk",
+       "zero always",
+       "nk N",
+       "ns / N"
+      ],
+      "correct_index": 2,
+      "answer": "nk N",
+      "explanation": "Fk = nk N.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "N / nk",
+        "reason": "القسمة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero always",
+        "reason": "لا تنعدم أثناء الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ns / N",
+        "reason": "القسمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the friction is limiting, the magnitude of the resultant reaction equals:",
+      "source_pages": "page 4",
+      "options": [
+       "n N",
+       "N root(1 + n squared)",
+       "N + n N",
+       "N"
+      ],
+      "correct_index": 1,
+      "answer": "N root(1 + n squared)",
+      "explanation": "R' = N جذر(1 + n²).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "n N",
+        "reason": "هذا الاحتكاك"
+       },
+       {
+        "option_index": 2,
+        "option_text": "N + n N",
+        "reason": "هذا الرد العمودي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N",
+        "reason": "الجمع المباشر خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the coefficient of static friction between a mass and a plane is zero, then:",
+      "source_pages": "page 2",
+      "options": [
+       "the friction is maximum",
+       "the angle of friction is 90 degrees",
+       "the normal reaction vanishes",
+       "there is no friction and the surface is smooth"
+      ],
+      "correct_index": 3,
+      "answer": "there is no friction and the surface is smooth",
+      "explanation": "المعامل صفر يعني عدم وجود احتكاك.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the friction is maximum",
+        "reason": "العكس صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the angle of friction is 90 degrees",
+        "reason": "tan m = 0 تعني زاوية صفر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the normal reaction vanishes",
+        "reason": "الرد لا ينعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The magnitude of the resultant reaction R' is given by:",
+      "source_pages": "page 4",
+      "options": [
+       "N F",
+       "root(N squared + F squared)",
+       "N + F",
+       "N - F"
+      ],
+      "correct_index": 1,
+      "answer": "root(N squared + F squared)",
+      "explanation": "R' = جذر(N² + F²).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "N F",
+        "reason": "الجمع الخطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "N + F",
+        "reason": "الطرح خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N - F",
+        "reason": "الضرب الخطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the angle of friction is 45 degrees, the coefficient of static friction equals:",
+      "source_pages": "page 4",
+      "options": [
+       "0.707",
+       "45",
+       "0.5",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "n = tan 45 = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.707",
+        "reason": "هذه قيمة جيب الزاوية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "45",
+        "reason": "هذه قيمة جيب التمام"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "المعامل نسبة لا زاوية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The coefficient of friction depends on the masses of the two bodies.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يعتمد على طبيعة الجسمين."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the coefficient of friction is zero the surface behaves as smooth.",
+      "source_pages": "page 2",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لا يوجد احتكاك."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The normal reaction of a body of weight w on a rough inclined plane of angle i equals ..............",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "w cos i"
+      ],
+      "explanation": "تحليل الوزن."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The coefficient of friction depends on the .............. of the two bodies in contact",
+      "source_pages": "page 3",
+      "options": [],
+      "answers": [
+       "nature"
+      ],
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A mass of weight 32 Newton rests on a horizontal rough plane and a horizontal force P acts on it until it is about to move. Solve the two cases: P = 8 Newton, and n = 0.4.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N = 0.4 × 32 = 12.8 نيوتن. ويلاحظ أن زيادة المعامل تعني حاجة إلى قوة أكبر لبدء الحركة على السطح نفسه.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N "
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The resultant reaction on a rough surface is:",
+      "source_pages": "page 3",
+      "options": [
+       "the resultant of the normal reaction and the static friction force",
+       "the weight of the body",
+       "the applied force",
+       "the normal reaction only"
+      ],
+      "correct_index": 0,
+      "answer": "the resultant of the normal reaction and the static friction force",
+      "explanation": "تعريف الرد المحصل R'.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the weight of the body",
+        "reason": "الرد العمودي مكون واحد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the applied force",
+        "reason": "الوزن قوة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the normal reaction only",
+        "reason": "القوة المؤثرة ليست الرد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "When a body is about to slip on a rough inclined plane, the angle of inclination of the plane equals:",
+      "source_pages": "page 7",
+      "options": [
+       "zero",
+       "the coefficient of friction",
+       "the angle of friction",
+       "twice the angle of friction"
+      ],
+      "correct_index": 2,
+      "answer": "the angle of friction",
+      "explanation": "الكتاب يبرهن أن i = m عند بدء الانزلاق.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "المعامل هو ظل الزاوية لا الزاوية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the coefficient of friction",
+        "reason": "لا ضعف الزاوية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "twice the angle of friction",
+        "reason": "الزاوية لا تنعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A mass of weight 32 Newton on a horizontal rough plane is about to move under a horizontal force 8 Newton. The coefficient of static friction equals:",
+      "source_pages": "page 5",
+      "options": [
+       "0.25",
+       "4",
+       "8",
+       "0.4"
+      ],
+      "correct_index": 0,
+      "answer": "0.25",
+      "explanation": "n = 8 / 32 = 0.25.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "هذه نسبة معكوسة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "8",
+        "reason": "هذه القوة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4",
+        "reason": "هذه قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The coefficient of friction depends on:",
+      "source_pages": "page 3",
+      "options": [
+       "the area of contact",
+       "the shape of the bodies",
+       "the nature of the two bodies in contact",
+       "the masses of the bodies"
+      ],
+      "correct_index": 2,
+      "answer": "the nature of the two bodies in contact",
+      "explanation": "نص الكتاب: يعتمد على طبيعة الجسمين لا شكلهما أو كتلتيهما.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the area of contact",
+        "reason": "الشكل ليس عاملا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the shape of the bodies",
+        "reason": "الكتلة ليست عاملا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the masses of the bodies",
+        "reason": "المساحة ليست عاملا في النموذج"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The coefficient of friction is a measure of the roughness of the surfaces.",
+      "source_pages": "page 2",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When a body is about to slip on a rough inclined plane, the angle of inclination equals the angle of friction.",
+      "source_pages": "page 7",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "i = m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The coefficient of static friction ns equals the limiting static friction divided by the ..............",
+      "source_pages": "page 3",
+      "options": [],
+      "answers": [
+       "normal reaction"
+      ],
+      "explanation": "ns = Fs / N."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The component of the weight along an inclined plane equals ..............",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "w sin i"
+      ],
+      "explanation": "تحليل الوزن."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the coefficient of static friction, the limiting static friction and the angle of friction, and state the relation between the last two.",
+      "source_pages": "page 3",
+      "options": [],
+      "correct_answer": "الاحتكاك الساكن الحدي هو أقصى قوة احتكاك تؤثر قبل بدء الحركة مباشرة. ومعامل الاحتكاك الساكن ns هو النسبة بين الاحتكاك الساكن الحدي ورد الفعل العمودي N، أي ns = Fs / N، وهو يعتمد على طبيعة الجسمين المتلامسين لا على شكلهما أو كتلتيهما. وزاوية الاحتكاك m هي الزاوية بين رد الفعل العمودي ورد الفعل المحصل في حالة الاحتكاك الحدي. ومن تشابه المثلثات ومن أن Fs = ns N نحصل على tan m = Fs / N = ns، أي أن معامل الاحتكاك يساوي ظل زاوية الاحتكاك.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتكاك الساكن الحدي هو أقصى قوة احتكاك تؤثر قبل بدء الحركة مباشرة. ومعامل الاحتكاك الساكن ns هو النسبة بين الاحتكاك الساكن الحدي ورد الفعل العمودي N، أي ns = Fs / N، وهو يعتمد على طبيعة الجسمين المتلامسين لا على شكلهما"
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why a body does not slip on a rough inclined plane as long as the angle of inclination is less than the angle of friction.",
+      "source_pages": "page 7",
+      "options": [],
+      "correct_answer": "على المستوى المائل تكون القوة التي تحاول تحريك الجسم لأسفل هي المركبة w sin i، وأقصى احتكاك متاح هو ns N = ns w cos i. فالجسم لا ينزلق إذا كان w sin i أصغر من أو يساوي ns w cos i، أي tan i أصغر من أو يساوي ns. وبما أن ns = tan m حيث m زاوية الاحتكاك، فإن الشرط يصبح tan i أصغر من أو يساوي tan m أي i أصغر من أو يساوي m. فالجسم يبقى متزنا ما دامت زاوية الميل أقل من زاوية الاحتكاك، ويصبح على وشك الانزلاق عندما تتساوى الزاويتان.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "على المستوى المائل تكون القوة التي تحاول تحريك الجسم لأسفل هي المركبة w sin i، وأقصى احتكاك متاح هو ns N = ns w cos i. فالجسم لا ينزلق إذا كان w sin i أصغر من أو يساوي ns w cos i، أي tan i أصغر من أو يساوي ns. وبما أن ns"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The angle of friction is the angle between:",
+      "source_pages": "page 4",
+      "options": [
+       "the force and the horizontal",
+       "the weight and the normal",
+       "the normal reaction and the resultant reaction when friction is limiting",
+       "the friction and the weight"
+      ],
+      "correct_index": 2,
+      "answer": "the normal reaction and the resultant reaction when friction is limiting",
+      "explanation": "تعريف زاوية الاحتكاك.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the force and the horizontal",
+        "reason": "الوزن والعمودي متوازيان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the weight and the normal",
+        "reason": "هذه زاوية الميل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the friction and the weight",
+        "reason": "الاحتكاك والوزن ليسا زاوية الاحتكاك"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A body on a rough inclined plane is in equilibrium under:",
+      "source_pages": "page 6",
+      "options": [
+       "the friction only",
+       "its weight only",
+       "the normal reaction only",
+       "its weight and the resultant reaction"
+      ],
+      "correct_index": 3,
+      "answer": "its weight and the resultant reaction",
+      "explanation": "قوتان: الوزن والرد المحصل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the friction only",
+        "reason": "الرد المحصل يشمل العمودي والاحتكاك"
+       },
+       {
+        "option_index": 1,
+        "option_text": "its weight only",
+        "reason": "قوة واحدة لا تحقق الاتزان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the normal reaction only",
+        "reason": "الاحتكاك مكون"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the same problem, if n = 0.4 the force needed to make the mass about to move equals:",
+      "source_pages": "page 5",
+      "options": [
+       "0.0125 Newton",
+       "12.8 Newton",
+       "8 Newton",
+       "32 Newton"
+      ],
+      "correct_index": 1,
+      "answer": "12.8 Newton",
+      "explanation": "P = 0.4 × 32 = 12.8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0125 Newton",
+        "reason": "هذا الوزن"
+       },
+       {
+        "option_index": 2,
+        "option_text": "8 Newton",
+        "reason": "قسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "32 Newton",
+        "reason": "هذه القوة الأولى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example of the two forces 4 and 4 kg.wt acting at 60 degrees on a body of weight 12 kg.wt about to move, the coefficient of friction equals:",
+      "source_pages": "page 6",
+      "options": [
+       "root 3",
+       "2",
+       "1 / 2",
+       "root 3 / 3"
+      ],
+      "correct_index": 3,
+      "answer": "root 3 / 3",
+      "explanation": "المحصلة 4 جذر 3 و ns = 4 جذر 3 / 12 = جذر 3 / 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "root 3",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "هذه قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 / 2",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "On a smooth surface the reaction has a tangential component.",
+      "source_pages": "page 2",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الرد عمودي على المستوى المماس."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The normal reaction on an inclined plane equals w sin i.",
+      "source_pages": "page 6",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "تساوي w cos i."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The kinetic friction force Fk equals .............. multiplied by N",
+      "source_pages": "page 3",
+      "options": [],
+      "answers": [
+       "nk"
+      ],
+      "explanation": "Fk = nk N."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "When a body is about to slip on a rough inclined plane, the angle of inclination equals the ..............",
+      "source_pages": "page 7",
+      "options": [],
+      "answers": [
+       "angle of friction"
+      ],
+      "explanation": "i = m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Compare the static friction and the kinetic friction, and explain the resultant reaction on a rough surface.",
+      "source_pages": "page 3",
+      "options": [],
+      "correct_answer": "الاحتكاك الساكن يؤثر قبل الحركة ويزداد حتى يصل إلى قيمته الحدية Fs = ns N عند لحظة بدء الحركة. أما الاحتكاك الحركي فيؤثر أثناء الحركة ويساوي Fk = nk N، واتجاهه دائما معاكس لاتجاه الحركة. ورد الفعل المحصل R' على سطح خشن هو محصلة رد الفعل العمودي N وقوة الاحتكاك الساكنة، وهو مائل على المستوى المماس بزاوية تسمى زاوية الاحتكاك، ومقداره R' = جذر(N² + F²). وعندما يكون الاحتكاك حديا يكون R' = N جذر(1 + ns²).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتكاك الساكن يؤثر قبل الحركة ويزداد حتى يصل إلى قيمته الحدية Fs = ns N عند لحظة بدء الحركة. أما الاحتكاك الحركي فيؤثر أثناء الحركة ويساوي Fk = nk N، واتجاهه دائما معاكس لاتجاه الحركة. ورد الفعل المحصل R' على سطح خشن ه"
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the meaning of the resultant reaction and how its magnitude and direction change as the friction force increases.",
+      "source_pages": "page 4",
+      "options": [],
+      "correct_answer": "رد الفعل المحصل هو محصلة رد الفعل العمودي N وقوة الاحتكاك F عند سطح خشن. ومقداره يساوي جذر(N² + F²)، فكلما زادت قوة الاحتكاك مع ثبات الرد العمودي زاد مقداره. وزاويته على العمودي تزداد أيضا، وتصل إلى قيمتها الحدية عندما يصبح الاحتكاك حديا، وهذه الزاوية تسمى زاوية الاحتكاك m. وعندئذ يكون tan m = Fs / N = ns و R' = N جذر(1 + ns²). أما على سطح أملس فإن F = 0 فينطبق رد الفعل المحصل على الرد العمودي.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "رد الفعل المحصل هو محصلة رد الفعل العمودي N وقوة الاحتكاك F عند سطح خشن. ومقداره يساوي جذر(N² + F²)، فكلما زادت قوة الاحتكاك مع ثبات الرد العمودي زاد مقداره. وزاويته على العمودي تزداد أيضا، وتصل إلى قيمتها الحدية عندما ي"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation between the coefficient of friction and the angle of friction at limiting friction is:",
+      "source_pages": "page 4",
+      "options": [
+       "n = tan m",
+       "n = cos m",
+       "n = m",
+       "n = sin m"
+      ],
+      "correct_index": 0,
+      "answer": "n = tan m",
+      "explanation": "n = tan m.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "n = cos m",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "n = m",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "n = sin m",
+        "reason": "ليست الزاوية نفسها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On an inclined plane the component of the weight along the plane equals:",
+      "source_pages": "page 6",
+      "options": [
+       "w sin i",
+       "w cos i",
+       "w",
+       "w tan i"
+      ],
+      "correct_index": 0,
+      "answer": "w sin i",
+      "explanation": "من تحليل الوزن.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "w cos i",
+        "reason": "هذه المركبة العمودية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w",
+        "reason": "هذا الوزن كله"
+       },
+       {
+        "option_index": 3,
+        "option_text": "w tan i",
+        "reason": "هذه نسبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The kinetic friction force acts:",
+      "source_pages": "page 3",
+      "options": [
+       "vertically upwards",
+       "in the direction of motion",
+       "opposite to the direction of motion",
+       "perpendicular to the surface"
+      ],
+      "correct_index": 2,
+      "answer": "opposite to the direction of motion",
+      "explanation": "تعريف الكتاب للاحتكاك الحركي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "vertically upwards",
+        "reason": "العمودي هو الرد"
+       },
+       {
+        "option_index": 1,
+        "option_text": "in the direction of motion",
+        "reason": "يعيق الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "perpendicular to the surface",
+        "reason": "الرأسي هو الوزن"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example the angle of friction equals:",
+      "source_pages": "page 6",
+      "options": [
+       "30 degrees",
+       "60 degrees",
+       "45 degrees",
+       "90 degrees"
+      ],
+      "correct_index": 0,
+      "answer": "30 degrees",
+      "explanation": "tan m = جذر 3 / 3 إذن m = 30 درجة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "60 degrees",
+        "reason": "هذه زاوية القوتين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "45 degrees",
+        "reason": "زاوية كبيرة جدا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "90 degrees",
+        "reason": "الدالة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The kinetic friction force equals nk N.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example of the box of weight 124 Newton the horizontal force needed is 55.8 Newton.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.45 × 124."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "At limiting friction the coefficient of friction equals the .............. of the angle of friction",
+      "source_pages": "page 4",
+      "options": [],
+      "answers": [
+       "tangent"
+      ],
+      "explanation": "n = tan m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The magnitude of the resultant reaction equals the square root of N squared plus .............. squared",
+      "source_pages": "page 4",
+      "options": [],
+      "answers": [
+       "F"
+      ],
+      "explanation": "R' = جذر(N² + F²)."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A box of weight 124 Newton rests on a horizontal rough road with coefficient of friction 0.45. Find the horizontal force needed to make the box about to move, and explain the steps.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأفقية اللازمة لجعل الصندوق على وشك الحركة هي 55.8 نيوتن، وهي تساوي الاحتكاك الساكن الحدي في هذه الحالة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "عند بدء الحركة يكون الجسم في اتزان تحت تأثير وزنه ورد الفعل العمودي وقوة الدفع الأفقية والاحتكاك الحدي. ومن شرط الاتزان الرأسي N = w = 124 نيوتن. ومن تعريف معامل الاحتكاك F = ns N = 0.45 × 124 = 55.8 نيوتن. إذن القوة الأ"
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The friction force between two surfaces arises from:",
+      "source_pages": "page 2",
+      "options": [
+       "the overlapping of microscopic projections and cavities of the two surfaces",
+       "the colour of the surfaces",
+       "the temperature of the body",
+       "the weight of the body only"
+      ],
+      "correct_index": 0,
+      "answer": "the overlapping of microscopic projections and cavities of the two surfaces",
+      "explanation": "تعريف الكتاب لسبب قوة الاحتكاك.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the colour of the surfaces",
+        "reason": "الوزن يؤثر في رد الفعل لا في سبب الاحتكاك"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the temperature of the body",
+        "reason": "اللون لا علاقة له"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the weight of the body only",
+        "reason": "درجة الحرارة ليست السبب المذكور"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A box of weight 124 Newton on a horizontal rough road with coefficient 0.45. The horizontal force needed to make it about to move equals:",
+      "source_pages": "page 5",
+      "options": [
+       "55.8 Newton",
+       "0.45 Newton",
+       "275 Newton",
+       "124 Newton"
+      ],
+      "correct_index": 0,
+      "answer": "55.8 Newton",
+      "explanation": "F = 0.45 × 124 = 55.8.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.45 Newton",
+        "reason": "هذا الوزن"
+       },
+       {
+        "option_index": 2,
+        "option_text": "275 Newton",
+        "reason": "هذا المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "124 Newton",
+        "reason": "قسمة بدل ضرب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On an inclined plane the normal reaction equals:",
+      "source_pages": "page 6",
+      "options": [
+       "zero",
+       "w cos i",
+       "w sin i",
+       "w"
+      ],
+      "correct_index": 1,
+      "answer": "w cos i",
+      "explanation": "N = w cos i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "هذه المركبة الموازية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w sin i",
+        "reason": "هذا الوزن كله"
+       },
+       {
+        "option_index": 3,
+        "option_text": "w",
+        "reason": "لا تنعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the coefficient of static friction is ns and the angle of friction is m, then when the body is about to slip on an inclined plane:",
+      "source_pages": "page 7",
+      "options": [
+       "ns = cos i",
+       "ns = 1 / tan i",
+       "ns = sin i",
+       "ns = tan i where i is the angle of inclination"
+      ],
+      "correct_index": 3,
+      "answer": "ns = tan i where i is the angle of inclination",
+      "explanation": "عند بدء الانزلاق i = m و ns = tan m = tan i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ns = cos i",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ns = 1 / tan i",
+        "reason": "الدالة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ns = sin i",
+        "reason": "المقلوب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The limiting static friction is:",
+      "source_pages": "page 3",
+      "options": [
+       "the friction during motion",
+       "the maximum friction force that acts just before motion starts",
+       "always equal to the weight",
+       "zero"
+      ],
+      "correct_index": 1,
+      "answer": "the maximum friction force that acts just before motion starts",
+      "explanation": "تعريف الاحتكاك الساكن الحدي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the friction during motion",
+        "reason": "لا يساوي الوزن دائما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "always equal to the weight",
+        "reason": "هذا الاحتكاك الحركي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "لا ينعدم قبل الحركة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The resultant reaction is the resultant of the normal reaction and the static friction.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تعريف R'."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The friction force acts in the direction of motion for a moving body.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "تعاكس اتجاه الحركة."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A box of weight 124 Newton with coefficient 0.45 needs a horizontal force of .............. Newton to be about to move",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "55.8"
+      ],
+      "explanation": "0.45 × 124."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the angle of friction is 30 degrees the coefficient of friction equals ..............",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "root 3 / 3"
+      ],
+      "explanation": "tan 30."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the equilibrium of a body on a rough horizontal plane when a force P inclined at angle i to the horizontal acts on it.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن هاتين المعادلتين يمكن إيجاد قوة الاحتكاك ورد الفعل العمودي، ثم معامل الاحتكاك من ns = F / N إذا كان الجسم على وشك الحركة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نحلل القوة P إلى مركبتين: أفقية P cos i ورأسية P sin i. ونحلل رد الفعل المحصل إلى رد فعل عمودي N وقوة احتكاك F. ومن شرطي الاتزان نحصل على معادلتين: في الاتجاه الأفقي F = P cos i، وفي الاتجاه الرأسي N + P sin i = w. ومن ه"
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On a smooth surface the reaction is:",
+      "source_pages": "page 2",
+      "options": [
+       "zero",
+       "inclined to the tangent plane",
+       "parallel to the tangent plane",
+       "normal to the common tangent plane of the two contact surfaces"
+      ],
+      "correct_index": 3,
+      "answer": "normal to the common tangent plane of the two contact surfaces",
+      "explanation": "السطح الأملس يعطي رد فعل عموديا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "الموازاة تعني احتكاكا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "inclined to the tangent plane",
+        "reason": "الميل يكون على السطح الخشن"
+       },
+       {
+        "option_index": 2,
+        "option_text": "parallel to the tangent plane",
+        "reason": "الرد لا ينعدم"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For a body in equilibrium on a rough horizontal plane under a force P inclined at angle i to the horizontal, the equilibrium equations are:",
+      "source_pages": "page 5",
+      "options": [
+       "F = P and N = w",
+       "F = P cos i and N + P sin i = w",
+       "F = P sin i and N = w",
+       "N = P cos i and F = w"
+      ],
+      "correct_index": 1,
+      "answer": "F = P cos i and N + P sin i = w",
+      "explanation": "معادلتا الاتزان في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "F = P and N = w",
+        "reason": "معادلات غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "F = P sin i and N = w",
+        "reason": "إهمال الميل خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N = P cos i and F = w",
+        "reason": "التحليل مقلوب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A body of weight 50 Newton rests on a rough horizontal plane with coefficient of friction 0.3. The limiting static friction equals:",
+      "source_pages": "page 3",
+      "options": [
+       "0.3 Newton",
+       "166.7 Newton",
+       "15 Newton",
+       "50 Newton"
+      ],
+      "correct_index": 2,
+      "answer": "15 Newton",
+      "explanation": "Fs = ns N = 0.3 × 50 = 15 نيوتن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3 Newton",
+        "reason": "هذا الوزن"
+       },
+       {
+        "option_index": 1,
+        "option_text": "166.7 Newton",
+        "reason": "هذا المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "50 Newton",
+        "reason": "قسمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The normal reaction N in the equilibrium of a body on a rough horizontal plane under an inclined force P equals:",
+      "source_pages": "page 5",
+      "options": [
+       "w - P sin i",
+       "w + P sin i",
+       "w",
+       "P cos i"
+      ],
+      "correct_index": 0,
+      "answer": "w - P sin i",
+      "explanation": "من المعادلة N + P sin i = w.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "w + P sin i",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "w",
+        "reason": "هذا الاحتكاك"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P cos i",
+        "reason": "هذا الوزن فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A body on a rough horizontal plane is about to move. Then the friction force equals:",
+      "source_pages": "page 3",
+      "options": [
+       "zero",
+       "w",
+       "ns N",
+       "nk N"
+      ],
+      "correct_index": 2,
+      "answer": "ns N",
+      "explanation": "عند بدء الحركة يستخدم الاحتكاك الساكن الحدي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero",
+        "reason": "الحركي أثناء الحركة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "w",
+        "reason": "لا ينعدم قبل الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "nk N",
+        "reason": "الوزن قد يساوي N فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "At limiting friction the coefficient of friction equals the tangent of the angle of friction.",
+      "source_pages": "page 4",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "n = tan m."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For a body in equilibrium on a rough horizontal plane under an inclined force, N + P sin i = w.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "معادلة الاتزان الرأسية."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A mass of weight 32 Newton about to move under a horizontal force 8 Newton has a coefficient of friction of ..............",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "0.25"
+      ],
+      "explanation": "8 / 32."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the equilibrium of a body on a rough horizontal plane under an inclined force P, the friction force equals ..............",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "P cos i"
+      ],
+      "explanation": "المعادلة الأفقية."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the equilibrium of a body on a rough inclined plane and prove that the angle of inclination equals the angle of friction when the body is about to slip.",
+      "source_pages": "page 6",
+      "options": [],
+      "correct_answer": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمودية تساوي w cos i، فيكون رد الفعل العمودي N = w cos i وقوة الاحتكاك F = w sin i. وعندما يكون الجسم على وشك الانزلاق يكون الاحتكاك حديا، فتكون زاوية رد الفعل المحصل على العمودي مساوية لزاوية الاحتكاك m، ومن هندسة الشكل يكون i = m، وبالتالي ns = tan m = tan i.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الجسم على مستوى مائل خشن في اتزان تحت تأثير قوتين: وزنه w رأسيا لأسفل، ورد الفعل المحصل R' الذي يؤثر رأسيا لأعلى، فيكون R' = w. وبتحليل الوزن بالنسبة للمستوى المائل نحصل على مركبة موازية للمستوى تساوي w sin i ومركبة عمود"
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The ratio between the limiting static friction and the normal reaction is called:",
+      "source_pages": "page 3",
+      "options": [
+       "the resultant reaction",
+       "the kinetic friction",
+       "the angle of friction",
+       "the coefficient of static friction"
+      ],
+      "correct_index": 3,
+      "answer": "the coefficient of static friction",
+      "explanation": "ns = Fs / N.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the resultant reaction",
+        "reason": "الزاوية مفهوم آخر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the kinetic friction",
+        "reason": "الرد المحصل محصلة القوتين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the angle of friction",
+        "reason": "الاحتكاك الحركي نوع آخر"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-pre-l1-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-pre-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the friction is limiting, the magnitude of the resultant reaction equals:",
+      "source_pages": "page 4",
+      "options": [
+       "n N",
+       "N root(1 + n squared)",
+       "N + n N",
+       "N"
+      ],
+      "correct_index": 1,
+      "answer": "N root(1 + n squared)",
+      "explanation": "R' = N جذر(1 + n²).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "n N",
+        "reason": "هذا الاحتكاك"
+       },
+       {
+        "option_index": 2,
+        "option_text": "N + n N",
+        "reason": "هذا الرد العمودي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N",
+        "reason": "الجمع المباشر خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the coefficient of static friction between a mass and a plane is zero, then:",
+      "source_pages": "page 2",
+      "options": [
+       "the friction is maximum",
+       "the angle of friction is 90 degrees",
+       "the normal reaction vanishes",
+       "there is no friction and the surface is smooth"
+      ],
+      "correct_index": 3,
+      "answer": "there is no friction and the surface is smooth",
+      "explanation": "المعامل صفر يعني عدم وجود احتكاك.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the friction is maximum",
+        "reason": "العكس صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the angle of friction is 90 degrees",
+        "reason": "tan m = 0 تعني زاوية صفر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the normal reaction vanishes",
+        "reason": "الرد لا ينعدم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The magnitude of the resultant reaction R' is given by:",
+      "source_pages": "page 4",
+      "options": [
+       "N F",
+       "root(N squared + F squared)",
+       "N + F",
+       "N - F"
+      ],
+      "correct_index": 1,
+      "answer": "root(N squared + F squared)",
+      "explanation": "R' = جذر(N² + F²).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "N F",
+        "reason": "الجمع الخطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "N + F",
+        "reason": "الطرح خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N - F",
+        "reason": "الضرب الخطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the angle of friction is 45 degrees, the coefficient of static friction equals:",
+      "source_pages": "page 4",
+      "options": [
+       "0.707",
+       "45",
+       "0.5",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "n = tan 45 = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.707",
+        "reason": "هذه قيمة جيب الزاوية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "45",
+        "reason": "هذه قيمة جيب التمام"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "المعامل نسبة لا زاوية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The coefficient of friction depends on the masses of the two bodies.",
+      "source_pages": "page 3",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يعتمد على طبيعة الجسمين."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the coefficient of friction is zero the surface behaves as smooth.",
+      "source_pages": "page 2",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لا يوجد احتكاك."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The normal reaction of a body of weight w on a rough inclined plane of angle i equals ..............",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "w cos i"
+      ],
+      "explanation": "تحليل الوزن."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The coefficient of friction depends on the .............. of the two bodies in contact",
+      "source_pages": "page 3",
+      "options": [],
+      "answers": [
+       "nature"
+      ],
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A mass of weight 32 Newton rests on a horizontal rough plane and a horizontal force P acts on it until it is about to move. Solve the two cases: P = 8 Newton, and n = 0.4.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N = 0.4 × 32 = 12.8 نيوتن. ويلاحظ أن زيادة المعامل تعني حاجة إلى قوة أكبر لبدء الحركة على السطح نفسه.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في الحالة الأولى: الجسم على وشك الحركة، فيكون الاحتكاك حديا ويساوي القوة المؤثرة. ورد الفعل العمودي N = w = 32 نيوتن. إذن ns = P / N = 8 / 32 = 0.25. وفي الحالة الثانية: إذا كان المعامل 0.4 فإن القوة اللازمة هي P = ns N "
+     }
+    },
+    {
+     "question_id": "am3-pre-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-pre-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The kinetic friction force equals:",
+      "source_pages": "page 3",
+      "options": [
+       "N / nk",
+       "zero always",
+       "nk N",
+       "ns / N"
+      ],
+      "correct_index": 2,
+      "answer": "nk N",
+      "explanation": "Fk = nk N.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "N / nk",
+        "reason": "القسمة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero always",
+        "reason": "لا تنعدم أثناء الحركة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ns / N",
+        "reason": "القسمة خطأ"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

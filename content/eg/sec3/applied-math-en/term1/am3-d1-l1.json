@@ -1,0 +1,4677 @@
+{
+ "id": "am3-d1-l1",
+ "unit": "d1",
+ "order": 7,
+ "type": "درس",
+ "title": "Differentiation and Integration of Vector Functions — Rectilinear Motion",
+ "concept": "Dynamics · Unit 1 Lesson 1-1: الحركة المستقيمة — العلاقات v = dr/dt و a = dv/dt و a = v dv/dr، والإزاحة والمسافة، والسرعة المتوسطة واللحظية، وحساب العجلة عندما تكون السرعة دالة في الموضع، والانتقال بالتكامل بين العجلة والسرعة والموضع.",
+ "objectives": [
+  "يستخدم العلاقات بين الموضع والسرعة والعجلة",
+  "يفرق بين الإزاحة والمسافة ويحسبهما بالتكامل",
+  "يحلل حركة جسم بسياق المنحنيات",
+  "يحسب العجلة عندما تكون السرعة دالة في الموضع",
+  "ينتقل بالتكامل من العجلة إلى السرعة والموضع"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/applied-math-en/term1/am3-d1-l1.json",
+ "page_book": "72-85",
+ "source_pages": "book page 72-85",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 72,
+   "body": [
+    "درس النهاردة أول دروس الديناميكا: Unit One — Lesson 1-1 «Differentiation of vector functions» أي الحركة المستقيمة، صفحات ٧٢–٨٥.",
+    "هناخد: العلاقات الثلاث بين الموضع والسرعة والعجلة، والإزاحة والمسافة والفرق بينهما، والسرعة المتوسطة واللحظية، ثم حساب العجلة عندما تكون السرعة دالة في الموضع، والانتقال بالتكامل.",
+    "الدرس يعتمد على أمثلة الكتاب وتمارين 1-1، وكل سؤال هنا مكتوب عليه صفحة الكتاب."
+   ]
+  },
+  {
+   "heading": "العلاقات بين الموضع والسرعة والعجلة",
+   "page": 72,
+   "body": [
+    "إذا كان موضع الجسم s دالة في الزمن فإن السرعة هي معدل تغير الموضع: v = ds/dt.",
+    "وإذا كانت السرعة دالة في الزمن فإن العجلة هي معدل تغير السرعة: a = dv/dt.",
+    "وإذا كانت السرعة دالة في الموضع r فإننا نستخدم قاعدة السلسلة: dv/dt = (dv/dr)(dr/dt) = v (dv/dr)، أي a = v dv/dr.",
+    "والعلاقة الثالثة هي الأداة الأساسية في مسائل «السرعة بدلالة الموضع»، وتسمح بالانتقال من العجلة إلى السرعة بتكامل الطرفين: a dr = v dv.",
+    "ويبدأ الكتاب بمراجعة التكامل المحدود: تكامل f'(x) dx من a إلى b يساوي f(b) - f(a)."
+   ]
+  },
+  {
+   "heading": "الإزاحة والمسافة والسرعة المتوسطة",
+   "page": 73,
+   "body": [
+    "إزاحة الجسم هي تغير موضعه، أي s(t) = r(t) - r(0). والمسافة كمية قياسية يحددها مقدار فقط، أما الإزاحة فكمية متجهة يحددها مقدار واتجاه. ومقدار الإزاحة أصغر من أو يساوي المسافة المقطوعة.",
+    "والسرعة المتوسطة تساوي الإزاحة مقسومة على الزمن، أي V = Δr/Δt، ومن منحنى الموضع-الزمن فإن قياسها الجبري يساوي ميل القاطع AB.",
+    "والسرعة اللحظية هي نهاية النسبة عندما يؤول Δt إلى صفر، أي المشتقة. ومن ثم s = تكامل v dt من 0 إلى t، ويعطي r - r0.",
+    "والمسافة المقطوعة في الفترة [t1, t2] تساوي تكامل |v| dt على الفترة، وليس تكامل v، لأن الإشارة قد تتغير."
+   ]
+  },
+  {
+   "heading": "تحليل حركة جسم مقذوف لأعلى",
+   "page": 74,
+   "body": [
+    "مثال الكتاب الأول: حجر قذف لأعلى وموضعه r(t) = 49t - 4.9t². السرعة v = 49 - 9.8t.",
+    "يصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة: 49 - 9.8t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 122.5 متر.",
+    "ويكون الحجر على ارتفاع 78.4 متر عندما 4.9t² - 49t + 78.4 = 0، أي t² - 10t + 16 = 0، فيكون t = 2 أو t = 8. أي أنه يكون على هذا الارتفاع مرة صعودا بعد ثانيتين ومرة هبوطا بعد 8 ثوان.",
+    "والسرعة عند t = 2 تساوي 29.4 م/ث، وعند t = 8 تساوي -29.4 م/ث، ومقدار السرعة في الحالتين 29.4 م/ث.",
+    "ويعود الحجر إلى نقطة القذف عندما r = 0 أي t = 10 ثوان. وأقصى ارتفاع يمكن حسابه من مساحة المثلث تحت منحنى السرعة = نصف × 5 × 49 = 122.5 متر، أو بالتكامل تكامل v dt من 0 إلى 5."
+   ]
+  },
+  {
+   "heading": "تحليل حركة بمعادلة موضع من درجة ثالثة",
+   "page": 76,
+   "body": [
+    "مثال الكتاب الثاني: s = t³ - 6t² + 9t. السرعة v = 3t² - 12t + 9، والعجلة a = 6t - 12.",
+    "تنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة -6 م/ث²، وعند t = 3 تكون +6 م/ث².",
+    "وتنعدم العجلة عند 6t - 12 = 0 أي t = 2، وعندها تكون السرعة -3 فمقدارها 3 م/ث.",
+    "وبدراسة إشارة السرعة نجد أن الجسم يتحرك في الاتجاه الموجب في الفترة 0 إلى 1، ثم يغير اتجاهه في الفترة 1 إلى 3. والمسافة المقطوعة من 0 إلى 2 تساوي تكامل |v| dt وتساوي 6 أمتار، بينما الإزاحة تختلف لأن الاتجاه تغير.",
+    "مثال السرعة المتوسطة: سيارة سرعتها v = 3t² - 6t تتغير إشارتها عند t = 2 فتقسم الفترة، والسرعة المقدارية المتوسطة على [0, 3.5] تساوي 113 ÷ 28 أي نحو 4.04 م/ث.",
+    "ولهذا يجب تقسيم الفترة عند t = 2 عند حساب المسافة، ثم جمع مقادير التكاملات. والسرعة المقدارية المتوسطة تساوي المسافة الكلية مقسومة على طول الفترة.",
+    "وفي المثال كانت السرعة المقدارية المتوسطة على الفترة [0, 3.5] تساوي 113 ÷ 28 أي نحو 4.04 م/ث.",
+    "والقاعدة: إذا لم تتغير إشارة السرعة فإن المسافة تساوي مقدار الإزاحة، وإذا تغيرت فلا."
+   ]
+  },
+  {
+   "heading": "العجلة عندما تكون السرعة دالة في الموضع",
+   "page": 79,
+   "body": [
+    "إذا كانت السرعة معطاة بدلالة الموضع مثل v = (1/20)(400 - r²)، فإن العجلة توجد من a = v dv/dr.",
+    "نشتق أولا: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × 175 = -105/8.",
+    "ومثال آخر في التمارين: v = 5/(4 + r) عند r = 2. هنا dv/dr = -5/(4 + r)²، فيكون a = -(25)/(4 + r)³ = -25/216 عند r = 2.",
+    "أما إذا كانت العجلة معطاة بدلالة الموضع فإننا نكامل: تكامل a dr = تكامل v dv، مع استخدام السرعة الابتدائية لتحديد الثابت.",
+    "مثال الكتاب: a = 2r + 5 والسرعة الابتدائية 2 م/ث. من التكامل r² + 5r = نصف (v² - 4) نحصل على v² = 2r² + 10r + 4، وعند r = 1 تكون v = 4 م/ث، وعندما v = 4 نحل r² + 5r - 6 = 0 فيكون r = 1 أو r = -6.",
+    "ومثال آخر: a = 40 e^-r والسرعة الابتدائية 8 م/ث. من التكامل نحصل على v² = 144 - 80 e^-r، وعندما v = 10 يكون r = ln(20/11)، والسرعة العظمى 12 م/ث عندما تؤول r إلى ما لا نهاية."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 85,
+   "body": [
+    "v = dr/dt و a = dv/dt و a = v dv/dr، والعلاقة الثالثة هي مفتاح مسائل السرعة بدلالة الموضع.",
+    "الإزاحة متجه وتساوي تكامل v dt، والمسافة قياسية وتساوي تكامل |v| dt، وهما يتساويان فقط إذا لم يتغير اتجاه الحركة.",
+    "السرعة المتوسطة تعتمد على الإزاحة، والسرعة المقدارية المتوسطة تعتمد على المسافة، وتختلفان عند تغير الاتجاه.",
+    "أقصى ارتفاع أو أقصى سرعة يوجد عند انعدام السرعة أو انعدام العجلة حسب المسألة.",
+    "عندما تكون العجلة دالة في الموضع نكامل a dr = v dv ونستخدم الشرط الابتدائي.",
+    "تحليل الحركة يعتمد على إشارة السرعة وعلى إشارة العجلة معا، لا على قيمتهما فقط.",
+    "واجب: تمارين 1-1 في الكتاب صفحات ٨٢–٨٥."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "am3-d1-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If s is a function of time, the velocity is given by:",
+   "source_pages": "page 72",
+   "options": [
+    "v = ds / dt",
+    "v = s t",
+    "v = ds / dr",
+    "v = d2s / dt2"
+   ],
+   "correct_index": 0,
+   "answer": "v = ds / dt",
+   "explanation": "السرعة مشتقة الموضع بالنسبة للزمن.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "v = s t",
+     "reason": "هذه العجلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "v = ds / dr",
+     "reason": "الضرب في الزمن خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "v = d2s / dt2",
+     "reason": "المشتقة بالنسبة للموضع تعطي علاقة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If v is a function of time, the acceleration is given by:",
+   "source_pages": "page 72",
+   "options": [
+    "a = v / t",
+    "a = dv / dt",
+    "a = dr / dt",
+    "a = dv / dr"
+   ],
+   "correct_index": 1,
+   "answer": "a = dv / dt",
+   "explanation": "العجلة مشتقة السرعة بالنسبة للزمن.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a = v / t",
+     "reason": "هذه السرعة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a = dr / dt",
+     "reason": "القسمة على الزمن خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a = dv / dr",
+     "reason": "هذه الصورة الثانية عند v بدلالة r"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If v is a function of the displacement r, the acceleration is given by:",
+   "source_pages": "page 72",
+   "options": [
+    "a = dv / dt only",
+    "a = v / r",
+    "a = v dv / dr",
+    "a = dv / dr"
+   ],
+   "correct_index": 2,
+   "answer": "a = v dv / dr",
+   "explanation": "من قاعدة السلسلة a = v dv/dr.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a = dv / dt only",
+     "reason": "نسيان العامل v"
+    },
+    {
+     "option_index": 1,
+     "option_text": "a = v / r",
+     "reason": "الصيغة غير كاملة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a = dv / dr",
+     "reason": "القسمة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The displacement of a particle is:",
+   "source_pages": "page 73",
+   "options": [
+    "always equal to the distance",
+    "the velocity multiplied by time",
+    "a scalar quantity equal to the path length",
+    "a vector quantity equal to the change of position"
+   ],
+   "correct_index": 3,
+   "answer": "a vector quantity equal to the change of position",
+   "explanation": "الإزاحة متجه والمسافة قياسية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "always equal to the distance",
+     "reason": "هذه صيغة خاصة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the velocity multiplied by time",
+     "reason": "هذا تعريف المسافة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a scalar quantity equal to the path length",
+     "reason": "يتساويان فقط في الحركة في اتجاه واحد"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The covered distance during the interval from t1 to t2 equals:",
+   "source_pages": "page 73",
+   "options": [
+    "the integral of the norm of velocity over the interval",
+    "the average velocity multiplied by time",
+    "the integral of velocity over the interval",
+    "the displacement always"
+   ],
+   "correct_index": 0,
+   "answer": "the integral of the norm of velocity over the interval",
+   "explanation": "المسافة = تكامل |v|.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the average velocity multiplied by time",
+     "reason": "يتساويان فقط عند ثبات الإشارة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the integral of velocity over the interval",
+     "reason": "تكامل v يعطي الإزاحة لا المسافة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the displacement always",
+     "reason": "هذه صيغة خاصة"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the velocity of the stone is given by:",
+   "source_pages": "page 74",
+   "options": [
+    "9.8 t",
+    "49 - 9.8 t",
+    "49 + 9.8 t",
+    "49 t - 4.9 t squared"
+   ],
+   "correct_index": 1,
+   "answer": "49 - 9.8 t",
+   "explanation": "مشتقة r = 49t - 4.9t².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "9.8 t",
+     "reason": "هذه دالة الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "49 + 9.8 t",
+     "reason": "إشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "49 t - 4.9 t squared",
+     "reason": "نسيان الحد الأول"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the stone reaches its maximum height when:",
+   "source_pages": "page 74",
+   "options": [
+    "t = 8 sec",
+    "t = 2 sec",
+    "t = 5 sec",
+    "t = 10 sec"
+   ],
+   "correct_index": 2,
+   "answer": "t = 5 sec",
+   "explanation": "من 49 - 9.8 t = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "t = 8 sec",
+     "reason": "هذه لحظة العودة للأرض"
+    },
+    {
+     "option_index": 1,
+     "option_text": "t = 2 sec",
+     "reason": "هذه اللحظة الثانية لارتفاع 78.4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 10 sec",
+     "reason": "هذه لحظة ارتفاع 78.4"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the maximum height equals:",
+   "source_pages": "page 74",
+   "options": [
+    "49 meter",
+    "245 meter",
+    "78.4 meter",
+    "122.5 meter"
+   ],
+   "correct_index": 3,
+   "answer": "122.5 meter",
+   "explanation": "r(5) = 49 × 5 - 4.9 × 25 = 122.5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "49 meter",
+     "reason": "الضعف خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "245 meter",
+     "reason": "هذا ارتفاع آخر مذكور"
+    },
+    {
+     "option_index": 2,
+     "option_text": "78.4 meter",
+     "reason": "هذه السرعة الابتدائية"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the stone is at height 78.4 meter at:",
+   "source_pages": "page 74",
+   "options": [
+    "t = 2 sec and t = 8 sec",
+    "t = 10 sec",
+    "t = 1 sec and t = 9 sec",
+    "t = 5 sec only"
+   ],
+   "correct_index": 0,
+   "answer": "t = 2 sec and t = 8 sec",
+   "explanation": "من 4.9t² - 49t + 78.4 = 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "t = 10 sec",
+     "reason": "هذه لحظة أقصى ارتفاع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "t = 1 sec and t = 9 sec",
+     "reason": "هذه لحظة العودة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 5 sec only",
+     "reason": "حل خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the norm of the velocity at t = 2 sec equals:",
+   "source_pages": "page 74",
+   "options": [
+    "19.6 m/sec",
+    "29.4 m/sec",
+    "-29.4 m/sec",
+    "9.8 m/sec"
+   ],
+   "correct_index": 1,
+   "answer": "29.4 m/sec",
+   "explanation": "v = 49 - 19.6 = 29.4 والمقدار 29.4.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "19.6 m/sec",
+     "reason": "هذه عجلة الجذب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-29.4 m/sec",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "9.8 m/sec",
+     "reason": "هذا القياس الجبري عند الهبوط"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 1, the stone returns to the projection point when:",
+   "source_pages": "page 74",
+   "options": [
+    "t = 5 sec",
+    "t = 8 sec",
+    "t = 10 sec",
+    "t = 2 sec"
+   ],
+   "correct_index": 2,
+   "answer": "t = 10 sec",
+   "explanation": "من r = 0 يكون 49t - 4.9t² = 0 إذن t = 10.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "t = 5 sec",
+     "reason": "هذه لحظة ارتفاع 78.4"
+    },
+    {
+     "option_index": 1,
+     "option_text": "t = 8 sec",
+     "reason": "هذه لحظة أقصى ارتفاع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 2 sec",
+     "reason": "هذه لحظة ارتفاع 78.4 صعودا"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The maximum height in example 1 equals the area of the triangle under the velocity-time graph, which is:",
+   "source_pages": "page 75",
+   "options": [
+    "5 times 49 = 245 meter",
+    "half times 10 times 49 = 245 meter",
+    "10 times 9.8 meter",
+    "half times 5 times 49 = 122.5 meter"
+   ],
+   "correct_index": 3,
+   "answer": "half times 5 times 49 = 122.5 meter",
+   "explanation": "مساحة المثلث = نصف × القاعدة × الارتفاع.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5 times 49 = 245 meter",
+     "reason": "نسيان النصف"
+    },
+    {
+     "option_index": 1,
+     "option_text": "half times 10 times 49 = 245 meter",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10 times 9.8 meter",
+     "reason": "حساب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the velocity of the particle is:",
+   "source_pages": "page 76",
+   "options": [
+    "3 t squared - 12 t + 9",
+    "t cubed - 6 t squared + 9 t",
+    "6 t - 12",
+    "3 t squared - 6 t"
+   ],
+   "correct_index": 0,
+   "answer": "3 t squared - 12 t + 9",
+   "explanation": "مشتقة s.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "t cubed - 6 t squared + 9 t",
+     "reason": "هذه دالة الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6 t - 12",
+     "reason": "هذه العجلة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3 t squared - 6 t",
+     "reason": "حساب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the acceleration of the particle is:",
+   "source_pages": "page 76",
+   "options": [
+    "12 t - 6",
+    "6 t - 12",
+    "6 t + 12",
+    "3 t squared - 12 t + 9"
+   ],
+   "correct_index": 1,
+   "answer": "6 t - 12",
+   "explanation": "مشتقة السرعة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "12 t - 6",
+     "reason": "مشتقة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6 t + 12",
+     "reason": "هذه السرعة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3 t squared - 12 t + 9",
+     "reason": "إشارة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the velocity vanishes at:",
+   "source_pages": "page 76",
+   "options": [
+    "t = 2 sec only",
+    "t = 0 and t = 3",
+    "t = 1 sec and t = 3 sec",
+    "t = 1 sec only"
+   ],
+   "correct_index": 2,
+   "answer": "t = 1 sec and t = 3 sec",
+   "explanation": "3t² - 12t + 9 = 0 إذن t = 1 أو 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "t = 2 sec only",
+     "reason": "حل خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "t = 0 and t = 3",
+     "reason": "هذه لحظة انعدام العجلة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 1 sec only",
+     "reason": "ناقص حل"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the acceleration when the velocity vanishes at t = 1 sec equals:",
+   "source_pages": "page 76",
+   "options": [
+    "6 m/sec squared",
+    "0",
+    "12 m/sec squared",
+    "-6 m/sec squared"
+   ],
+   "correct_index": 3,
+   "answer": "-6 m/sec squared",
+   "explanation": "a = 6(1) - 12 = -6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6 m/sec squared",
+     "reason": "العجلة لا تنعدم هنا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "12 m/sec squared",
+     "reason": "هذه القيمة عند t = 3"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the acceleration vanishes at:",
+   "source_pages": "page 76",
+   "options": [
+    "t = 2 sec",
+    "t = 1 sec",
+    "t = 3 sec",
+    "t = 0"
+   ],
+   "correct_index": 0,
+   "answer": "t = 2 sec",
+   "explanation": "من 6t - 12 = 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "t = 1 sec",
+     "reason": "هذه لحظة انعدام السرعة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "t = 3 sec",
+     "reason": "هذه لحظة انعدام السرعة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 0",
+     "reason": "العجلة لا تنعدم عند الصفر"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the norm of the velocity when the acceleration vanishes equals:",
+   "source_pages": "page 76",
+   "options": [
+    "6 m/sec",
+    "3 m/sec",
+    "0",
+    "9 m/sec"
+   ],
+   "correct_index": 1,
+   "answer": "3 m/sec",
+   "explanation": "|v(2)| = |12 - 24 + 9| = 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6 m/sec",
+     "reason": "هذه قيمة العجلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "السرعة لا تنعدم هنا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "9 m/sec",
+     "reason": "حساب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2, the distance covered from t = 0 to t = 2 equals:",
+   "source_pages": "page 76",
+   "options": [
+    "3 meter",
+    "9 meter",
+    "6 meter",
+    "2 meter"
+   ],
+   "correct_index": 2,
+   "answer": "6 meter",
+   "explanation": "من تكامل |v| على الفترتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3 meter",
+     "reason": "هذه الإزاحة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "9 meter",
+     "reason": "هذه السرعة عند t=2"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 meter",
+     "reason": "هذا الزمن"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the car example, the velocity is v = 3 t squared - 6 t. The car changes its direction of motion at:",
+   "source_pages": "page 77",
+   "options": [
+    "t = 0",
+    "t = 3.5 sec",
+    "t = 1 sec",
+    "t = 2 sec"
+   ],
+   "correct_index": 3,
+   "answer": "t = 2 sec",
+   "explanation": "v = 3t(t - 2) فتتغير الإشارة عند t = 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "t = 0",
+     "reason": "السرعة تنعدم هنا لكن لا تتغير الإشارة قبلها"
+    },
+    {
+     "option_index": 1,
+     "option_text": "t = 3.5 sec",
+     "reason": "هذه نهاية الفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "t = 1 sec",
+     "reason": "حل خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example with v = (1/20)(400 - r squared), the value of dv/dr equals:",
+   "source_pages": "page 79",
+   "options": [
+    "-r / 10",
+    "(400 - r squared) / 20",
+    "-r / 200",
+    "-r / 20"
+   ],
+   "correct_index": 0,
+   "answer": "-r / 10",
+   "explanation": "مشتقة الدالة بالنسبة لـ r.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(400 - r squared) / 20",
+     "reason": "نسيان المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-r / 200",
+     "reason": "هذه الدالة نفسها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "-r / 20",
+     "reason": "قسمة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the acceleration when r = 15 equals:",
+   "source_pages": "page 79",
+   "options": [
+    "105 / 8",
+    "-105 / 8",
+    "-105",
+    "-15 / 8"
+   ],
+   "correct_index": 1,
+   "answer": "-105 / 8",
+   "explanation": "a = -(1/200) × 15 × (400 - 225) = -105/8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "105 / 8",
+     "reason": "إشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-105",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "-15 / 8",
+     "reason": "نسيان القسمة"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If v = 5 / (4 + r) and r = 2, the acceleration equals:",
+   "source_pages": "page 79",
+   "options": [
+    "-5 / 216",
+    "-25 / 8",
+    "-25 / 216",
+    "25 / 216"
+   ],
+   "correct_index": 2,
+   "answer": "-25 / 216",
+   "explanation": "a = v dv/dr = -(25)/(4+r)³.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-5 / 216",
+     "reason": "بسط خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "-25 / 8",
+     "reason": "قوة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "25 / 216",
+     "reason": "إشارة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example with a = 2 r + 5 and initial velocity 2 m/sec, v squared equals:",
+   "source_pages": "page 80",
+   "options": [
+    "2 r squared + 10 r",
+    "2 r squared + 5 r + 4",
+    "r squared + 5 r + 2",
+    "2 r squared + 10 r + 4"
+   ],
+   "correct_index": 3,
+   "answer": "2 r squared + 10 r + 4",
+   "explanation": "من تكامل a dr = تكامل v dv.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2 r squared + 10 r",
+     "reason": "معاملات خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2 r squared + 5 r + 4",
+     "reason": "نسيان الحد الأخير"
+    },
+    {
+     "option_index": 2,
+     "option_text": "r squared + 5 r + 2",
+     "reason": "نسيان الحد الثابت"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the velocity when r = 1 equals:",
+   "source_pages": "page 80",
+   "options": [
+    "4 m/sec",
+    "16 m/sec",
+    "2 m/sec",
+    "6 m/sec"
+   ],
+   "correct_index": 0,
+   "answer": "4 m/sec",
+   "explanation": "v² = 2 + 10 + 4 = 16 إذن v = 4.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "16 m/sec",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2 m/sec",
+     "reason": "هذه السرعة الابتدائية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "6 m/sec",
+     "reason": "هذه v² لا v"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example with a = 40 e to the power minus r and initial velocity 8 m/sec, v squared equals:",
+   "source_pages": "page 81",
+   "options": [
+    "64 - 40 e to the power minus r",
+    "144 - 80 e to the power minus r",
+    "144 + 80 e to the power minus r",
+    "80 e to the power minus r"
+   ],
+   "correct_index": 1,
+   "answer": "144 - 80 e to the power minus r",
+   "explanation": "من التكامل مع الشرط الابتدائي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "64 - 40 e to the power minus r",
+     "reason": "حساب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "144 + 80 e to the power minus r",
+     "reason": "إشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "80 e to the power minus r",
+     "reason": "نسيان الحد الثابت"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the maximum velocity of the particle equals:",
+   "source_pages": "page 81",
+   "options": [
+    "8 m/sec",
+    "10 m/sec",
+    "12 m/sec",
+    "144 m/sec"
+   ],
+   "correct_index": 2,
+   "answer": "12 m/sec",
+   "explanation": "عندما r تؤول إلى ما لا نهاية يكون v² = 144.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8 m/sec",
+     "reason": "هذه سرعة معطاة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "10 m/sec",
+     "reason": "هذه السرعة الابتدائية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "144 m/sec",
+     "reason": "هذه v² لا v"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A particle moves such that v = 3 e to the power (t + 2). Its initial velocity equals:",
+   "source_pages": "page 82",
+   "options": [
+    "3 e",
+    "3",
+    "e squared",
+    "3 e squared"
+   ],
+   "correct_index": 3,
+   "answer": "3 e squared",
+   "explanation": "عند t = 0 تكون v = 3e².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3 e",
+     "reason": "هذه قيمة e"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "نسيان الأس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e squared",
+     "reason": "حساب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Velocity is the derivative of position with respect to time.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "v = dr/dt."
+  },
+  {
+   "id": "am3-d1-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Acceleration is the derivative of velocity with respect to time.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "a = dv/dt."
+  },
+  {
+   "id": "am3-d1-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "When velocity is a function of position, acceleration equals v dv/dr.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من قاعدة السلسلة."
+  },
+  {
+   "id": "am3-d1-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Displacement is a scalar quantity while distance is a vector.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الإزاحة متجه والمسافة قياسية."
+  },
+  {
+   "id": "am3-d1-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The distance covered equals the integral of the norm of velocity.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "المسافة = تكامل |v|."
+  },
+  {
+   "id": "am3-d1-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The average velocity equals the slope of the secant on the position-time curve.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نص الكتاب."
+  },
+  {
+   "id": "am3-d1-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 1 the maximum height is 122.5 meter.",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "r(5)."
+  },
+  {
+   "id": "am3-d1-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 1 the stone returns to the projection point at t = 10 sec.",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "r = 0 عند t = 10."
+  },
+  {
+   "id": "am3-d1-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 2 the acceleration vanishes at t = 2 sec.",
+   "source_pages": "page 76",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "6t - 12 = 0."
+  },
+  {
+   "id": "am3-d1-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 2 the distance from t = 0 to t = 2 equals the displacement because the direction does not change.",
+   "source_pages": "page 76",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الاتجاه يتغير عند t = 1 فالمسافة 6 والإزاحة مختلفة."
+  },
+  {
+   "id": "am3-d1-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The velocity of a particle can be negative while its speed is positive.",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "السرعة قياس جبري والسرعة المقدارية موجبة."
+  },
+  {
+   "id": "am3-d1-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example with a = 40 e to the power minus r the maximum velocity is 12 m/sec.",
+   "source_pages": "page 81",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "عندما r تؤول لما لا نهاية."
+  },
+  {
+   "id": "am3-d1-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If s is a function of time, then v = ..............",
+   "source_pages": "page 72",
+   "options": [],
+   "answers": [
+    "ds/dt"
+   ],
+   "explanation": "تعريف السرعة."
+  },
+  {
+   "id": "am3-d1-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If v is a function of position r, then a = v multiplied by ..............",
+   "source_pages": "page 72",
+   "options": [],
+   "answers": [
+    "dv/dr"
+   ],
+   "explanation": "قاعدة السلسلة."
+  },
+  {
+   "id": "am3-d1-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The displacement of a particle equals its change of ..............",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "position"
+   ],
+   "explanation": "s = r(t) - r(0)."
+  },
+  {
+   "id": "am3-d1-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The distance covered during an interval equals the integral of the .............. of velocity",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "norm"
+   ],
+   "explanation": "تكامل |v|."
+  },
+  {
+   "id": "am3-d1-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 1 the stone reaches the maximum height at t = .............. sec",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "explanation": "49 - 9.8 t = 0."
+  },
+  {
+   "id": "am3-d1-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 1 the maximum height equals .............. meter",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "122.5"
+   ],
+   "explanation": "r(5)."
+  },
+  {
+   "id": "am3-d1-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 2 the velocity vanishes at t = 1 and t = ..............",
+   "source_pages": "page 76",
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "حل المعادلة التربيعية."
+  },
+  {
+   "id": "am3-d1-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 2 the norm of the velocity when the acceleration vanishes equals .............. m/sec",
+   "source_pages": "page 76",
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "|v(2)|."
+  },
+  {
+   "id": "am3-d1-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 2 the distance covered from t = 0 to t = 2 equals .............. meter",
+   "source_pages": "page 76",
+   "options": [],
+   "answers": [
+    "6"
+   ],
+   "explanation": "تكامل |v|."
+  },
+  {
+   "id": "am3-d1-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the example with v = (1/20)(400 - r squared) the acceleration at r = 15 equals ..............",
+   "source_pages": "page 79",
+   "options": [],
+   "answers": [
+    "-105/8"
+   ],
+   "explanation": "a = v dv/dr."
+  },
+  {
+   "id": "am3-d1-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the example with a = 2 r + 5 and initial velocity 2, v squared equals 2 r squared + 10 r + ..............",
+   "source_pages": "page 80",
+   "options": [],
+   "answers": [
+    "4"
+   ],
+   "explanation": "الحد الثابت من الشرط الابتدائي."
+  },
+  {
+   "id": "am3-d1-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the example with a = 40 e to the power minus r the maximum velocity equals .............. m/sec",
+   "source_pages": "page 81",
+   "options": [],
+   "answers": [
+    "12"
+   ],
+   "explanation": "عندما r تؤول لما لا نهاية."
+  },
+  {
+   "id": "am3-d1-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the three relations between position, velocity and acceleration in rectilinear motion.",
+   "source_pages": "page 72",
+   "options": [],
+   "correct_answer": "إذا كان الموضع r دالة في الزمن فإن السرعة هي معدل تغير الموضع بالنسبة للزمن أي v = dr/dt. وإذا كانت السرعة دالة في الزمن فإن العجلة هي معدل تغير السرعة بالنسبة للزمن أي a = dv/dt. وإذا كانت السرعة معطاة كدالة في الموضع r فإننا نستخدم قاعدة السلسلة: a = dv/dt = (dv/dr)(dr/dt) = v dv/dr. وهذه الصورة الثالثة هي الأداة التي تسمح بحساب العجلة عندما تكون السرعة معطاة بدلالة الموضع، وتسمح أيضا بالانتقال من العجلة إلى السرعة بتكامل الطرفين a dr = v dv.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "إذا كان الموضع r دالة في الزمن فإن السرعة هي معدل تغير الموضع بالنسبة للزمن أي v = dr/dt. وإذا كانت السرعة دالة في الزمن فإن العجلة هي معدل تغير السرعة بالنسبة للزمن أي a = dv/dt. وإذا كانت السرعة معطاة كدالة في الموضع r"
+  },
+  {
+   "id": "am3-d1-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Distinguish between displacement and distance, and explain how each is calculated by integration.",
+   "source_pages": "page 73",
+   "options": [],
+   "correct_answer": "الإزاحة كمية متجهة تعبر عن تغير الموضع، أي s(t) = r(t) - r(0)، وتقاس بالتكامل s = تكامل v dt من 0 إلى t. أما المسافة فهي كمية قياسية تمثل طول المسار الفعلي، وتقاس بالتكامل تكامل |v| dt على الفترة. ويختلف الناتجان إذا تغير اتجاه الحركة داخل الفترة، أي إذا تغيرت إشارة السرعة. أما إذا لم يتغير الاتجاه فإن المسافة تساوي مقدار الإزاحة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإزاحة كمية متجهة تعبر عن تغير الموضع، أي s(t) = r(t) - r(0)، وتقاس بالتكامل s = تكامل v dt من 0 إلى t. أما المسافة فهي كمية قياسية تمثل طول المسار الفعلي، وتقاس بالتكامل تكامل |v| dt على الفترة. ويختلف الناتجان إذا تغي"
+  },
+  {
+   "id": "am3-d1-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Analyze the motion of a stone thrown vertically upwards where r = 49 t - 4.9 t squared, finding the maximum height and the two instants at which it is 78.4 meter high.",
+   "source_pages": "page 74",
+   "options": [],
+   "correct_answer": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي 4.9t² - 49t + 78.4 = 0، وبالقسمة على 4.9 نحصل على t² - 10t + 16 = 0 أي (t - 2)(t - 8) = 0، فيكون t = 2 أو t = 8. عند t = 2 تكون السرعة 29.4 م/ث صعودا، وعند t = 8 تكون -29.4 م/ث هبوطا، ومقدار السرعة في الحالتين 29.4 م/ث.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي"
+  },
+  {
+   "id": "am3-d1-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Analyze the motion of a particle where s = t cubed - 6 t squared + 9 t, finding the acceleration when the velocity vanishes and the norm of velocity when the acceleration vanishes.",
+   "source_pages": "page 76",
+   "options": [],
+   "correct_answer": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم العجلة عند 6t - 12 = 0 أي t = 2، وعندها تكون السرعة 12 - 24 + 9 = -3، فمقدار السرعة 3 م/ث.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم"
+  },
+  {
+   "id": "am3-d1-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the difference between average velocity and average speed, and why they differ when the direction of motion changes.",
+   "source_pages": "page 77",
+   "options": [],
+   "correct_answer": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإن جزءا من المسار يقطع ذهابا ثم يعود، فتكون المسافة أكبر من مقدار الإزاحة، ومن ثم تختلف القيمتان. مثال الكتاب: سيارة سرعتها v = 3t² - 6t تتغير إشارتها عند t = 2، والسرعة المتوسطة المقدارية على الفترة [0, 3.5] تساوي 113 ÷ 28 أي نحو 4.04 م/ث.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإ"
+  },
+  {
+   "id": "am3-d1-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how to find the acceleration when the velocity is given as a function of position, with the example v = (1/20)(400 - r squared) at r = 15.",
+   "source_pages": "page 79",
+   "options": [],
+   "correct_answer": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = -105/8 وحدة عجلة. والإشارة السالبة تعني أن العجلة في اتجاه معاكس لاتجاه زيادة الموضع.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = "
+  },
+  {
+   "id": "am3-d1-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A particle moves with a = 2 r + 5 and initial velocity 2 m/sec. Find v squared in terms of r, the velocity at r = 1 and the value of r when v = 4 m/sec.",
+   "source_pages": "page 80",
+   "options": [],
+   "correct_answer": "نستخدم a dr = v dv ونكامل الطرفين: تكامل (2r + 5) dr = تكامل v dv، فيكون r² + 5r = نصف (v² - 4) لأن السرعة الابتدائية 2. إذن v² = 2r² + 10r + 4. وعند r = 1 يكون v² = 2 + 10 + 4 = 16 فالسرعة 4 م/ث. وعندما تكون v = 4 يكون 16 = 2r² + 10r + 4 أي 2r² + 10r - 12 = 0 أي r² + 5r - 6 = 0، وبالتحليل (r + 6)(r - 1) = 0 فيكون r = 1 متر أو r = -6 متر.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نستخدم a dr = v dv ونكامل الطرفين: تكامل (2r + 5) dr = تكامل v dv، فيكون r² + 5r = نصف (v² - 4) لأن السرعة الابتدائية 2. إذن v² = 2r² + 10r + 4. وعند r = 1 يكون v² = 2 + 10 + 4 = 16 فالسرعة 4 م/ث. وعندما تكون v = 4 يكون "
+  },
+  {
+   "id": "am3-d1-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A particle moves with a = 40 e to the power minus r and initial velocity 8 m/sec. Find v squared in terms of r, r when v = 10 m/sec and the maximum velocity.",
+   "source_pages": "page 81",
+   "options": [],
+   "correct_answer": "نكامل a dr = v dv: تكامل 40 e^-r dr من 0 إلى r يساوي تكامل v dv من 8 إلى v. فيكون -40 (e^-r - 1) = نصف (v² - 64)، أي 40(1 - e^-r) = نصف (v² - 64)، ومنها v² = 144 - 80 e^-r. وعندما v = 10 يكون 100 = 144 - 80 e^-r أي 80 e^-r = 44 و e^r = 20/11 فيكون r = ln(20/11) متر. وبما أن e^-r موجبة دائما وتؤول إلى صفر عندما يكبر r فإن v² تقترب من 144، فالسرعة العظمى 12 م/ث.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نكامل a dr = v dv: تكامل 40 e^-r dr من 0 إلى r يساوي تكامل v dv من 8 إلى v. فيكون -40 (e^-r - 1) = نصف (v² - 64)، أي 40(1 - e^-r) = نصف (v² - 64)، ومنها v² = 144 - 80 e^-r. وعندما v = 10 يكون 100 = 144 - 80 e^-r أي 80 e^"
+  }
+ ],
+ "exams": [
+  {
+   "id": "am3-d1-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If s is a function of time, the velocity is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "v = s t",
+       "v = ds / dr",
+       "v = d2s / dt2",
+       "v = ds / dt"
+      ],
+      "correct_index": 3,
+      "answer": "v = ds / dt",
+      "explanation": "السرعة مشتقة الموضع بالنسبة للزمن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "v = s t",
+        "reason": "هذه العجلة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "v = ds / dr",
+        "reason": "الضرب في الزمن خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "v = d2s / dt2",
+        "reason": "المشتقة بالنسبة للموضع تعطي علاقة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the stone reaches its maximum height when:",
+      "source_pages": "page 74",
+      "options": [
+       "t = 10 sec",
+       "t = 8 sec",
+       "t = 2 sec",
+       "t = 5 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 5 sec",
+      "explanation": "من 49 - 9.8 t = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 10 sec",
+        "reason": "هذه لحظة ارتفاع 78.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 8 sec",
+        "reason": "هذه لحظة العودة للأرض"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 2 sec",
+        "reason": "هذه اللحظة الثانية لارتفاع 78.4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the velocity of the particle is:",
+      "source_pages": "page 76",
+      "options": [
+       "3 t squared - 12 t + 9",
+       "t cubed - 6 t squared + 9 t",
+       "6 t - 12",
+       "3 t squared - 6 t"
+      ],
+      "correct_index": 0,
+      "answer": "3 t squared - 12 t + 9",
+      "explanation": "مشتقة s.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "t cubed - 6 t squared + 9 t",
+        "reason": "هذه دالة الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6 t - 12",
+        "reason": "هذه العجلة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3 t squared - 6 t",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the distance covered from t = 0 to t = 2 equals:",
+      "source_pages": "page 76",
+      "options": [
+       "3 meter",
+       "9 meter",
+       "6 meter",
+       "2 meter"
+      ],
+      "correct_index": 2,
+      "answer": "6 meter",
+      "explanation": "من تكامل |v| على الفترتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 meter",
+        "reason": "هذه الإزاحة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "9 meter",
+        "reason": "هذه السرعة عند t=2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 meter",
+        "reason": "هذا الزمن"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the velocity when r = 1 equals:",
+      "source_pages": "page 80",
+      "options": [
+       "4 m/sec",
+       "16 m/sec",
+       "2 m/sec",
+       "6 m/sec"
+      ],
+      "correct_index": 0,
+      "answer": "4 m/sec",
+      "explanation": "v² = 2 + 10 + 4 = 16 إذن v = 4.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "16 m/sec",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2 m/sec",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6 m/sec",
+        "reason": "هذه v² لا v"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When velocity is a function of position, acceleration equals v dv/dr.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من قاعدة السلسلة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 2 the acceleration vanishes at t = 2 sec.",
+      "source_pages": "page 76",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "6t - 12 = 0."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The displacement of a particle equals its change of ..............",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "position"
+      ],
+      "explanation": "s = r(t) - r(0)."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 2 the distance covered from t = 0 to t = 2 equals .............. meter",
+      "source_pages": "page 76",
+      "options": [],
+      "answers": [
+       "6"
+      ],
+      "explanation": "تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Analyze the motion of a stone thrown vertically upwards where r = 49 t - 4.9 t squared, finding the maximum height and the two instants at which it is 78.4 meter high.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي 4.9t² - 49t + 78.4 = 0، وبالقسمة على 4.9 نحصل على t² - 10t + 16 = 0 أي (t - 2)(t - 8) = 0، فيكون t = 2 أو t = 8. عند t = 2 تكون السرعة 29.4 م/ث صعودا، وعند t = 8 تكون -29.4 م/ث هبوطا، ومقدار السرعة في الحالتين 29.4 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If v is a function of time, the acceleration is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "a = dr / dt",
+       "a = dv / dr",
+       "a = v / t",
+       "a = dv / dt"
+      ],
+      "correct_index": 3,
+      "answer": "a = dv / dt",
+      "explanation": "العجلة مشتقة السرعة بالنسبة للزمن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a = dr / dt",
+        "reason": "القسمة على الزمن خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a = dv / dr",
+        "reason": "هذه الصورة الثانية عند v بدلالة r"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a = v / t",
+        "reason": "هذه السرعة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the maximum height equals:",
+      "source_pages": "page 74",
+      "options": [
+       "245 meter",
+       "78.4 meter",
+       "122.5 meter",
+       "49 meter"
+      ],
+      "correct_index": 2,
+      "answer": "122.5 meter",
+      "explanation": "r(5) = 49 × 5 - 4.9 × 25 = 122.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "245 meter",
+        "reason": "هذا ارتفاع آخر مذكور"
+       },
+       {
+        "option_index": 1,
+        "option_text": "78.4 meter",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "49 meter",
+        "reason": "الضعف خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the acceleration of the particle is:",
+      "source_pages": "page 76",
+      "options": [
+       "12 t - 6",
+       "6 t - 12",
+       "6 t + 12",
+       "3 t squared - 12 t + 9"
+      ],
+      "correct_index": 1,
+      "answer": "6 t - 12",
+      "explanation": "مشتقة السرعة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12 t - 6",
+        "reason": "مشتقة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6 t + 12",
+        "reason": "هذه السرعة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3 t squared - 12 t + 9",
+        "reason": "إشارة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the car example, the velocity is v = 3 t squared - 6 t. The car changes its direction of motion at:",
+      "source_pages": "page 77",
+      "options": [
+       "t = 0",
+       "t = 3.5 sec",
+       "t = 1 sec",
+       "t = 2 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 2 sec",
+      "explanation": "v = 3t(t - 2) فتتغير الإشارة عند t = 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 0",
+        "reason": "السرعة تنعدم هنا لكن لا تتغير الإشارة قبلها"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 3.5 sec",
+        "reason": "هذه نهاية الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 1 sec",
+        "reason": "حل خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r and initial velocity 8 m/sec, v squared equals:",
+      "source_pages": "page 81",
+      "options": [
+       "64 - 40 e to the power minus r",
+       "144 - 80 e to the power minus r",
+       "144 + 80 e to the power minus r",
+       "80 e to the power minus r"
+      ],
+      "correct_index": 1,
+      "answer": "144 - 80 e to the power minus r",
+      "explanation": "من التكامل مع الشرط الابتدائي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "64 - 40 e to the power minus r",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "144 + 80 e to the power minus r",
+        "reason": "إشارة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "80 e to the power minus r",
+        "reason": "نسيان الحد الثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Displacement is a scalar quantity while distance is a vector.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الإزاحة متجه والمسافة قياسية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 2 the distance from t = 0 to t = 2 equals the displacement because the direction does not change.",
+      "source_pages": "page 76",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الاتجاه يتغير عند t = 1 فالمسافة 6 والإزاحة مختلفة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The distance covered during an interval equals the integral of the .............. of velocity",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "norm"
+      ],
+      "explanation": "تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with v = (1/20)(400 - r squared) the acceleration at r = 15 equals ..............",
+      "source_pages": "page 79",
+      "options": [],
+      "answers": [
+       "-105/8"
+      ],
+      "explanation": "a = v dv/dr."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Analyze the motion of a particle where s = t cubed - 6 t squared + 9 t, finding the acceleration when the velocity vanishes and the norm of velocity when the acceleration vanishes.",
+      "source_pages": "page 76",
+      "options": [],
+      "correct_answer": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم العجلة عند 6t - 12 = 0 أي t = 2، وعندها تكون السرعة 12 - 24 + 9 = -3، فمقدار السرعة 3 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If v is a function of the displacement r, the acceleration is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "a = v / r",
+       "a = v dv / dr",
+       "a = dv / dr",
+       "a = dv / dt only"
+      ],
+      "correct_index": 1,
+      "answer": "a = v dv / dr",
+      "explanation": "من قاعدة السلسلة a = v dv/dr.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a = v / r",
+        "reason": "الصيغة غير كاملة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a = dv / dr",
+        "reason": "القسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a = dv / dt only",
+        "reason": "نسيان العامل v"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the stone is at height 78.4 meter at:",
+      "source_pages": "page 74",
+      "options": [
+       "t = 10 sec",
+       "t = 1 sec and t = 9 sec",
+       "t = 5 sec only",
+       "t = 2 sec and t = 8 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 2 sec and t = 8 sec",
+      "explanation": "من 4.9t² - 49t + 78.4 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 10 sec",
+        "reason": "هذه لحظة أقصى ارتفاع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 1 sec and t = 9 sec",
+        "reason": "هذه لحظة العودة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 5 sec only",
+        "reason": "حل خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the velocity vanishes at:",
+      "source_pages": "page 76",
+      "options": [
+       "t = 2 sec only",
+       "t = 0 and t = 3",
+       "t = 1 sec and t = 3 sec",
+       "t = 1 sec only"
+      ],
+      "correct_index": 2,
+      "answer": "t = 1 sec and t = 3 sec",
+      "explanation": "3t² - 12t + 9 = 0 إذن t = 1 أو 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 2 sec only",
+        "reason": "حل خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 0 and t = 3",
+        "reason": "هذه لحظة انعدام العجلة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "t = 1 sec only",
+        "reason": "ناقص حل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with v = (1/20)(400 - r squared), the value of dv/dr equals:",
+      "source_pages": "page 79",
+      "options": [
+       "-r / 10",
+       "(400 - r squared) / 20",
+       "-r / 200",
+       "-r / 20"
+      ],
+      "correct_index": 0,
+      "answer": "-r / 10",
+      "explanation": "مشتقة الدالة بالنسبة لـ r.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(400 - r squared) / 20",
+        "reason": "نسيان المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-r / 200",
+        "reason": "هذه الدالة نفسها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-r / 20",
+        "reason": "قسمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the maximum velocity of the particle equals:",
+      "source_pages": "page 81",
+      "options": [
+       "8 m/sec",
+       "10 m/sec",
+       "12 m/sec",
+       "144 m/sec"
+      ],
+      "correct_index": 2,
+      "answer": "12 m/sec",
+      "explanation": "عندما r تؤول إلى ما لا نهاية يكون v² = 144.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8 m/sec",
+        "reason": "هذه سرعة معطاة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "10 m/sec",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "144 m/sec",
+        "reason": "هذه v² لا v"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The distance covered equals the integral of the norm of velocity.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "المسافة = تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The velocity of a particle can be negative while its speed is positive.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "السرعة قياس جبري والسرعة المقدارية موجبة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 1 the stone reaches the maximum height at t = .............. sec",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "49 - 9.8 t = 0."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with a = 2 r + 5 and initial velocity 2, v squared equals 2 r squared + 10 r + ..............",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "4"
+      ],
+      "explanation": "الحد الثابت من الشرط الابتدائي."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the difference between average velocity and average speed, and why they differ when the direction of motion changes.",
+      "source_pages": "page 77",
+      "options": [],
+      "correct_answer": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإن جزءا من المسار يقطع ذهابا ثم يعود، فتكون المسافة أكبر من مقدار الإزاحة، ومن ثم تختلف القيمتان. مثال الكتاب: سيارة سرعتها v = 3t² - 6t تتغير إشارتها عند t = 2، والسرعة المتوسطة المقدارية على الفترة [0, 3.5] تساوي 113 ÷ 28 أي نحو 4.04 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The displacement of a particle is:",
+      "source_pages": "page 73",
+      "options": [
+       "the velocity multiplied by time",
+       "a scalar quantity equal to the path length",
+       "a vector quantity equal to the change of position",
+       "always equal to the distance"
+      ],
+      "correct_index": 2,
+      "answer": "a vector quantity equal to the change of position",
+      "explanation": "الإزاحة متجه والمسافة قياسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the velocity multiplied by time",
+        "reason": "هذا تعريف المسافة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a scalar quantity equal to the path length",
+        "reason": "يتساويان فقط في الحركة في اتجاه واحد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "always equal to the distance",
+        "reason": "هذه صيغة خاصة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the norm of the velocity at t = 2 sec equals:",
+      "source_pages": "page 74",
+      "options": [
+       "19.6 m/sec",
+       "29.4 m/sec",
+       "-29.4 m/sec",
+       "9.8 m/sec"
+      ],
+      "correct_index": 1,
+      "answer": "29.4 m/sec",
+      "explanation": "v = 49 - 19.6 = 29.4 والمقدار 29.4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "19.6 m/sec",
+        "reason": "هذه عجلة الجذب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-29.4 m/sec",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9.8 m/sec",
+        "reason": "هذا القياس الجبري عند الهبوط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the acceleration when the velocity vanishes at t = 1 sec equals:",
+      "source_pages": "page 76",
+      "options": [
+       "6 m/sec squared",
+       "0",
+       "12 m/sec squared",
+       "-6 m/sec squared"
+      ],
+      "correct_index": 3,
+      "answer": "-6 m/sec squared",
+      "explanation": "a = 6(1) - 12 = -6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6 m/sec squared",
+        "reason": "العجلة لا تنعدم هنا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "12 m/sec squared",
+        "reason": "هذه القيمة عند t = 3"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the acceleration when r = 15 equals:",
+      "source_pages": "page 79",
+      "options": [
+       "105 / 8",
+       "-105 / 8",
+       "-105",
+       "-15 / 8"
+      ],
+      "correct_index": 1,
+      "answer": "-105 / 8",
+      "explanation": "a = -(1/200) × 15 × (400 - 225) = -105/8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "105 / 8",
+        "reason": "إشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-105",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-15 / 8",
+        "reason": "نسيان القسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A particle moves such that v = 3 e to the power (t + 2). Its initial velocity equals:",
+      "source_pages": "page 82",
+      "options": [
+       "3 e",
+       "3",
+       "e squared",
+       "3 e squared"
+      ],
+      "correct_index": 3,
+      "answer": "3 e squared",
+      "explanation": "عند t = 0 تكون v = 3e².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 e",
+        "reason": "هذه قيمة e"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "نسيان الأس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e squared",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The average velocity equals the slope of the secant on the position-time curve.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r the maximum velocity is 12 m/sec.",
+      "source_pages": "page 81",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "عندما r تؤول لما لا نهاية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 1 the maximum height equals .............. meter",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "122.5"
+      ],
+      "explanation": "r(5)."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r the maximum velocity equals .............. m/sec",
+      "source_pages": "page 81",
+      "options": [],
+      "answers": [
+       "12"
+      ],
+      "explanation": "عندما r تؤول لما لا نهاية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to find the acceleration when the velocity is given as a function of position, with the example v = (1/20)(400 - r squared) at r = 15.",
+      "source_pages": "page 79",
+      "options": [],
+      "correct_answer": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = -105/8 وحدة عجلة. والإشارة السالبة تعني أن العجلة في اتجاه معاكس لاتجاه زيادة الموضع.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = "
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The covered distance during the interval from t1 to t2 equals:",
+      "source_pages": "page 73",
+      "options": [
+       "the average velocity multiplied by time",
+       "the integral of velocity over the interval",
+       "the displacement always",
+       "the integral of the norm of velocity over the interval"
+      ],
+      "correct_index": 3,
+      "answer": "the integral of the norm of velocity over the interval",
+      "explanation": "المسافة = تكامل |v|.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the average velocity multiplied by time",
+        "reason": "يتساويان فقط عند ثبات الإشارة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the integral of velocity over the interval",
+        "reason": "تكامل v يعطي الإزاحة لا المسافة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the displacement always",
+        "reason": "هذه صيغة خاصة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the stone returns to the projection point when:",
+      "source_pages": "page 74",
+      "options": [
+       "t = 5 sec",
+       "t = 8 sec",
+       "t = 10 sec",
+       "t = 2 sec"
+      ],
+      "correct_index": 2,
+      "answer": "t = 10 sec",
+      "explanation": "من r = 0 يكون 49t - 4.9t² = 0 إذن t = 10.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 5 sec",
+        "reason": "هذه لحظة ارتفاع 78.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 8 sec",
+        "reason": "هذه لحظة أقصى ارتفاع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "t = 2 sec",
+        "reason": "هذه لحظة ارتفاع 78.4 صعودا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the acceleration vanishes at:",
+      "source_pages": "page 76",
+      "options": [
+       "t = 2 sec",
+       "t = 1 sec",
+       "t = 3 sec",
+       "t = 0"
+      ],
+      "correct_index": 0,
+      "answer": "t = 2 sec",
+      "explanation": "من 6t - 12 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "t = 1 sec",
+        "reason": "هذه لحظة انعدام السرعة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 3 sec",
+        "reason": "هذه لحظة انعدام السرعة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "t = 0",
+        "reason": "العجلة لا تنعدم عند الصفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If v = 5 / (4 + r) and r = 2, the acceleration equals:",
+      "source_pages": "page 79",
+      "options": [
+       "-5 / 216",
+       "-25 / 8",
+       "-25 / 216",
+       "25 / 216"
+      ],
+      "correct_index": 2,
+      "answer": "-25 / 216",
+      "explanation": "a = v dv/dr = -(25)/(4+r)³.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-5 / 216",
+        "reason": "بسط خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "-25 / 8",
+        "reason": "قوة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "25 / 216",
+        "reason": "إشارة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Velocity is the derivative of position with respect to time.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "v = dr/dt."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 1 the maximum height is 122.5 meter.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "r(5)."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If s is a function of time, then v = ..............",
+      "source_pages": "page 72",
+      "options": [],
+      "answers": [
+       "ds/dt"
+      ],
+      "explanation": "تعريف السرعة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 2 the velocity vanishes at t = 1 and t = ..............",
+      "source_pages": "page 76",
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "حل المعادلة التربيعية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the three relations between position, velocity and acceleration in rectilinear motion.",
+      "source_pages": "page 72",
+      "options": [],
+      "correct_answer": "إذا كان الموضع r دالة في الزمن فإن السرعة هي معدل تغير الموضع بالنسبة للزمن أي v = dr/dt. وإذا كانت السرعة دالة في الزمن فإن العجلة هي معدل تغير السرعة بالنسبة للزمن أي a = dv/dt. وإذا كانت السرعة معطاة كدالة في الموضع r فإننا نستخدم قاعدة السلسلة: a = dv/dt = (dv/dr)(dr/dt) = v dv/dr. وهذه الصورة الثالثة هي الأداة التي تسمح بحساب العجلة عندما تكون السرعة معطاة بدلالة الموضع، وتسمح أيضا بالانتقال من العجلة إلى السرعة بتكامل الطرفين a dr = v dv.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا كان الموضع r دالة في الزمن فإن السرعة هي معدل تغير الموضع بالنسبة للزمن أي v = dr/dt. وإذا كانت السرعة دالة في الزمن فإن العجلة هي معدل تغير السرعة بالنسبة للزمن أي a = dv/dt. وإذا كانت السرعة معطاة كدالة في الموضع r"
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A particle moves with a = 2 r + 5 and initial velocity 2 m/sec. Find v squared in terms of r, the velocity at r = 1 and the value of r when v = 4 m/sec.",
+      "source_pages": "page 80",
+      "options": [],
+      "correct_answer": "نستخدم a dr = v dv ونكامل الطرفين: تكامل (2r + 5) dr = تكامل v dv، فيكون r² + 5r = نصف (v² - 4) لأن السرعة الابتدائية 2. إذن v² = 2r² + 10r + 4. وعند r = 1 يكون v² = 2 + 10 + 4 = 16 فالسرعة 4 م/ث. وعندما تكون v = 4 يكون 16 = 2r² + 10r + 4 أي 2r² + 10r - 12 = 0 أي r² + 5r - 6 = 0، وبالتحليل (r + 6)(r - 1) = 0 فيكون r = 1 متر أو r = -6 متر.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نستخدم a dr = v dv ونكامل الطرفين: تكامل (2r + 5) dr = تكامل v dv، فيكون r² + 5r = نصف (v² - 4) لأن السرعة الابتدائية 2. إذن v² = 2r² + 10r + 4. وعند r = 1 يكون v² = 2 + 10 + 4 = 16 فالسرعة 4 م/ث. وعندما تكون v = 4 يكون "
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the velocity of the stone is given by:",
+      "source_pages": "page 74",
+      "options": [
+       "49 t - 4.9 t squared",
+       "9.8 t",
+       "49 - 9.8 t",
+       "49 + 9.8 t"
+      ],
+      "correct_index": 2,
+      "answer": "49 - 9.8 t",
+      "explanation": "مشتقة r = 49t - 4.9t².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "49 t - 4.9 t squared",
+        "reason": "نسيان الحد الأول"
+       },
+       {
+        "option_index": 1,
+        "option_text": "9.8 t",
+        "reason": "هذه دالة الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "49 + 9.8 t",
+        "reason": "إشارة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The maximum height in example 1 equals the area of the triangle under the velocity-time graph, which is:",
+      "source_pages": "page 75",
+      "options": [
+       "5 times 49 = 245 meter",
+       "half times 10 times 49 = 245 meter",
+       "10 times 9.8 meter",
+       "half times 5 times 49 = 122.5 meter"
+      ],
+      "correct_index": 3,
+      "answer": "half times 5 times 49 = 122.5 meter",
+      "explanation": "مساحة المثلث = نصف × القاعدة × الارتفاع.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5 times 49 = 245 meter",
+        "reason": "نسيان النصف"
+       },
+       {
+        "option_index": 1,
+        "option_text": "half times 10 times 49 = 245 meter",
+        "reason": "قاعدة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "10 times 9.8 meter",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the norm of the velocity when the acceleration vanishes equals:",
+      "source_pages": "page 76",
+      "options": [
+       "6 m/sec",
+       "3 m/sec",
+       "0",
+       "9 m/sec"
+      ],
+      "correct_index": 1,
+      "answer": "3 m/sec",
+      "explanation": "|v(2)| = |12 - 24 + 9| = 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6 m/sec",
+        "reason": "هذه قيمة العجلة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "السرعة لا تنعدم هنا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9 m/sec",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with a = 2 r + 5 and initial velocity 2 m/sec, v squared equals:",
+      "source_pages": "page 80",
+      "options": [
+       "2 r squared + 10 r",
+       "2 r squared + 5 r + 4",
+       "r squared + 5 r + 2",
+       "2 r squared + 10 r + 4"
+      ],
+      "correct_index": 3,
+      "answer": "2 r squared + 10 r + 4",
+      "explanation": "من تكامل a dr = تكامل v dv.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2 r squared + 10 r",
+        "reason": "معاملات خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2 r squared + 5 r + 4",
+        "reason": "نسيان الحد الأخير"
+       },
+       {
+        "option_index": 2,
+        "option_text": "r squared + 5 r + 2",
+        "reason": "نسيان الحد الثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Acceleration is the derivative of velocity with respect to time.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "a = dv/dt."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 1 the stone returns to the projection point at t = 10 sec.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "r = 0 عند t = 10."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If v is a function of position r, then a = v multiplied by ..............",
+      "source_pages": "page 72",
+      "options": [],
+      "answers": [
+       "dv/dr"
+      ],
+      "explanation": "قاعدة السلسلة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 2 the norm of the velocity when the acceleration vanishes equals .............. m/sec",
+      "source_pages": "page 76",
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "|v(2)|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Distinguish between displacement and distance, and explain how each is calculated by integration.",
+      "source_pages": "page 73",
+      "options": [],
+      "correct_answer": "الإزاحة كمية متجهة تعبر عن تغير الموضع، أي s(t) = r(t) - r(0)، وتقاس بالتكامل s = تكامل v dt من 0 إلى t. أما المسافة فهي كمية قياسية تمثل طول المسار الفعلي، وتقاس بالتكامل تكامل |v| dt على الفترة. ويختلف الناتجان إذا تغير اتجاه الحركة داخل الفترة، أي إذا تغيرت إشارة السرعة. أما إذا لم يتغير الاتجاه فإن المسافة تساوي مقدار الإزاحة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإزاحة كمية متجهة تعبر عن تغير الموضع، أي s(t) = r(t) - r(0)، وتقاس بالتكامل s = تكامل v dt من 0 إلى t. أما المسافة فهي كمية قياسية تمثل طول المسار الفعلي، وتقاس بالتكامل تكامل |v| dt على الفترة. ويختلف الناتجان إذا تغي"
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A particle moves with a = 40 e to the power minus r and initial velocity 8 m/sec. Find v squared in terms of r, r when v = 10 m/sec and the maximum velocity.",
+      "source_pages": "page 81",
+      "options": [],
+      "correct_answer": "نكامل a dr = v dv: تكامل 40 e^-r dr من 0 إلى r يساوي تكامل v dv من 8 إلى v. فيكون -40 (e^-r - 1) = نصف (v² - 64)، أي 40(1 - e^-r) = نصف (v² - 64)، ومنها v² = 144 - 80 e^-r. وعندما v = 10 يكون 100 = 144 - 80 e^-r أي 80 e^-r = 44 و e^r = 20/11 فيكون r = ln(20/11) متر. وبما أن e^-r موجبة دائما وتؤول إلى صفر عندما يكبر r فإن v² تقترب من 144، فالسرعة العظمى 12 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نكامل a dr = v dv: تكامل 40 e^-r dr من 0 إلى r يساوي تكامل v dv من 8 إلى v. فيكون -40 (e^-r - 1) = نصف (v² - 64)، أي 40(1 - e^-r) = نصف (v² - 64)، ومنها v² = 144 - 80 e^-r. وعندما v = 10 يكون 100 = 144 - 80 e^-r أي 80 e^"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the stone reaches its maximum height when:",
+      "source_pages": "page 74",
+      "options": [
+       "t = 10 sec",
+       "t = 8 sec",
+       "t = 2 sec",
+       "t = 5 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 5 sec",
+      "explanation": "من 49 - 9.8 t = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 10 sec",
+        "reason": "هذه لحظة ارتفاع 78.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 8 sec",
+        "reason": "هذه لحظة العودة للأرض"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 2 sec",
+        "reason": "هذه اللحظة الثانية لارتفاع 78.4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the velocity of the particle is:",
+      "source_pages": "page 76",
+      "options": [
+       "3 t squared - 12 t + 9",
+       "t cubed - 6 t squared + 9 t",
+       "6 t - 12",
+       "3 t squared - 6 t"
+      ],
+      "correct_index": 0,
+      "answer": "3 t squared - 12 t + 9",
+      "explanation": "مشتقة s.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "t cubed - 6 t squared + 9 t",
+        "reason": "هذه دالة الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6 t - 12",
+        "reason": "هذه العجلة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3 t squared - 6 t",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the distance covered from t = 0 to t = 2 equals:",
+      "source_pages": "page 76",
+      "options": [
+       "3 meter",
+       "9 meter",
+       "6 meter",
+       "2 meter"
+      ],
+      "correct_index": 2,
+      "answer": "6 meter",
+      "explanation": "من تكامل |v| على الفترتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 meter",
+        "reason": "هذه الإزاحة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "9 meter",
+        "reason": "هذه السرعة عند t=2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 meter",
+        "reason": "هذا الزمن"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the velocity when r = 1 equals:",
+      "source_pages": "page 80",
+      "options": [
+       "4 m/sec",
+       "16 m/sec",
+       "2 m/sec",
+       "6 m/sec"
+      ],
+      "correct_index": 0,
+      "answer": "4 m/sec",
+      "explanation": "v² = 2 + 10 + 4 = 16 إذن v = 4.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "16 m/sec",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2 m/sec",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6 m/sec",
+        "reason": "هذه v² لا v"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When velocity is a function of position, acceleration equals v dv/dr.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من قاعدة السلسلة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 2 the acceleration vanishes at t = 2 sec.",
+      "source_pages": "page 76",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "6t - 12 = 0."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The displacement of a particle equals its change of ..............",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "position"
+      ],
+      "explanation": "s = r(t) - r(0)."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 2 the distance covered from t = 0 to t = 2 equals .............. meter",
+      "source_pages": "page 76",
+      "options": [],
+      "answers": [
+       "6"
+      ],
+      "explanation": "تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Analyze the motion of a stone thrown vertically upwards where r = 49 t - 4.9 t squared, finding the maximum height and the two instants at which it is 78.4 meter high.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي 4.9t² - 49t + 78.4 = 0، وبالقسمة على 4.9 نحصل على t² - 10t + 16 = 0 أي (t - 2)(t - 8) = 0، فيكون t = 2 أو t = 8. عند t = 2 تكون السرعة 29.4 م/ث صعودا، وعند t = 8 تكون -29.4 م/ث هبوطا، ومقدار السرعة في الحالتين 29.4 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "السرعة هي v = 49 - 9.8 t. ويصل الحجر إلى أقصى ارتفاع عندما تنعدم السرعة، أي 49 - 9.8 t = 0 فيكون t = 5 ثوان، وأقصى ارتفاع r(5) = 49 × 5 - 4.9 × 25 = 122.5 متر. ويكون الحجر على ارتفاع 78.4 متر عندما 49t - 4.9t² = 78.4، أي"
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If s is a function of time, the velocity is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "v = s t",
+       "v = ds / dr",
+       "v = d2s / dt2",
+       "v = ds / dt"
+      ],
+      "correct_index": 3,
+      "answer": "v = ds / dt",
+      "explanation": "السرعة مشتقة الموضع بالنسبة للزمن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "v = s t",
+        "reason": "هذه العجلة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "v = ds / dr",
+        "reason": "الضرب في الزمن خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "v = d2s / dt2",
+        "reason": "المشتقة بالنسبة للموضع تعطي علاقة أخرى"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the maximum height equals:",
+      "source_pages": "page 74",
+      "options": [
+       "245 meter",
+       "78.4 meter",
+       "122.5 meter",
+       "49 meter"
+      ],
+      "correct_index": 2,
+      "answer": "122.5 meter",
+      "explanation": "r(5) = 49 × 5 - 4.9 × 25 = 122.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "245 meter",
+        "reason": "هذا ارتفاع آخر مذكور"
+       },
+       {
+        "option_index": 1,
+        "option_text": "78.4 meter",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "49 meter",
+        "reason": "الضعف خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the acceleration of the particle is:",
+      "source_pages": "page 76",
+      "options": [
+       "12 t - 6",
+       "6 t - 12",
+       "6 t + 12",
+       "3 t squared - 12 t + 9"
+      ],
+      "correct_index": 1,
+      "answer": "6 t - 12",
+      "explanation": "مشتقة السرعة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12 t - 6",
+        "reason": "مشتقة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6 t + 12",
+        "reason": "هذه السرعة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3 t squared - 12 t + 9",
+        "reason": "إشارة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the car example, the velocity is v = 3 t squared - 6 t. The car changes its direction of motion at:",
+      "source_pages": "page 77",
+      "options": [
+       "t = 0",
+       "t = 3.5 sec",
+       "t = 1 sec",
+       "t = 2 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 2 sec",
+      "explanation": "v = 3t(t - 2) فتتغير الإشارة عند t = 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 0",
+        "reason": "السرعة تنعدم هنا لكن لا تتغير الإشارة قبلها"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 3.5 sec",
+        "reason": "هذه نهاية الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 1 sec",
+        "reason": "حل خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r and initial velocity 8 m/sec, v squared equals:",
+      "source_pages": "page 81",
+      "options": [
+       "64 - 40 e to the power minus r",
+       "144 - 80 e to the power minus r",
+       "144 + 80 e to the power minus r",
+       "80 e to the power minus r"
+      ],
+      "correct_index": 1,
+      "answer": "144 - 80 e to the power minus r",
+      "explanation": "من التكامل مع الشرط الابتدائي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "64 - 40 e to the power minus r",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "144 + 80 e to the power minus r",
+        "reason": "إشارة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "80 e to the power minus r",
+        "reason": "نسيان الحد الثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Displacement is a scalar quantity while distance is a vector.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الإزاحة متجه والمسافة قياسية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 2 the distance from t = 0 to t = 2 equals the displacement because the direction does not change.",
+      "source_pages": "page 76",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الاتجاه يتغير عند t = 1 فالمسافة 6 والإزاحة مختلفة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The distance covered during an interval equals the integral of the .............. of velocity",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "norm"
+      ],
+      "explanation": "تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with v = (1/20)(400 - r squared) the acceleration at r = 15 equals ..............",
+      "source_pages": "page 79",
+      "options": [],
+      "answers": [
+       "-105/8"
+      ],
+      "explanation": "a = v dv/dr."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Analyze the motion of a particle where s = t cubed - 6 t squared + 9 t, finding the acceleration when the velocity vanishes and the norm of velocity when the acceleration vanishes.",
+      "source_pages": "page 76",
+      "options": [],
+      "correct_answer": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم العجلة عند 6t - 12 = 0 أي t = 2، وعندها تكون السرعة 12 - 24 + 9 = -3، فمقدار السرعة 3 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نشتق الموضع: v = 3t² - 12t + 9، ونشتق السرعة: a = 6t - 12. وتنعدم السرعة عند حل 3t² - 12t + 9 = 0 أي t² - 4t + 3 = 0 فيكون t = 1 أو t = 3. وعند t = 1 تكون العجلة 6 - 12 = -6 م/ث²، وعند t = 3 تكون 18 - 12 = 6 م/ث². وتنعدم"
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If v is a function of time, the acceleration is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "a = dr / dt",
+       "a = dv / dr",
+       "a = v / t",
+       "a = dv / dt"
+      ],
+      "correct_index": 3,
+      "answer": "a = dv / dt",
+      "explanation": "العجلة مشتقة السرعة بالنسبة للزمن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a = dr / dt",
+        "reason": "القسمة على الزمن خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a = dv / dr",
+        "reason": "هذه الصورة الثانية عند v بدلالة r"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a = v / t",
+        "reason": "هذه السرعة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the stone is at height 78.4 meter at:",
+      "source_pages": "page 74",
+      "options": [
+       "t = 10 sec",
+       "t = 1 sec and t = 9 sec",
+       "t = 5 sec only",
+       "t = 2 sec and t = 8 sec"
+      ],
+      "correct_index": 3,
+      "answer": "t = 2 sec and t = 8 sec",
+      "explanation": "من 4.9t² - 49t + 78.4 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 10 sec",
+        "reason": "هذه لحظة أقصى ارتفاع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 1 sec and t = 9 sec",
+        "reason": "هذه لحظة العودة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 5 sec only",
+        "reason": "حل خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the velocity vanishes at:",
+      "source_pages": "page 76",
+      "options": [
+       "t = 2 sec only",
+       "t = 0 and t = 3",
+       "t = 1 sec and t = 3 sec",
+       "t = 1 sec only"
+      ],
+      "correct_index": 2,
+      "answer": "t = 1 sec and t = 3 sec",
+      "explanation": "3t² - 12t + 9 = 0 إذن t = 1 أو 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 2 sec only",
+        "reason": "حل خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 0 and t = 3",
+        "reason": "هذه لحظة انعدام العجلة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "t = 1 sec only",
+        "reason": "ناقص حل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with v = (1/20)(400 - r squared), the value of dv/dr equals:",
+      "source_pages": "page 79",
+      "options": [
+       "-r / 10",
+       "(400 - r squared) / 20",
+       "-r / 200",
+       "-r / 20"
+      ],
+      "correct_index": 0,
+      "answer": "-r / 10",
+      "explanation": "مشتقة الدالة بالنسبة لـ r.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(400 - r squared) / 20",
+        "reason": "نسيان المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-r / 200",
+        "reason": "هذه الدالة نفسها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-r / 20",
+        "reason": "قسمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the maximum velocity of the particle equals:",
+      "source_pages": "page 81",
+      "options": [
+       "8 m/sec",
+       "10 m/sec",
+       "12 m/sec",
+       "144 m/sec"
+      ],
+      "correct_index": 2,
+      "answer": "12 m/sec",
+      "explanation": "عندما r تؤول إلى ما لا نهاية يكون v² = 144.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8 m/sec",
+        "reason": "هذه سرعة معطاة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "10 m/sec",
+        "reason": "هذه السرعة الابتدائية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "144 m/sec",
+        "reason": "هذه v² لا v"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The distance covered equals the integral of the norm of velocity.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "المسافة = تكامل |v|."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The velocity of a particle can be negative while its speed is positive.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "السرعة قياس جبري والسرعة المقدارية موجبة."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 1 the stone reaches the maximum height at t = .............. sec",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "49 - 9.8 t = 0."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with a = 2 r + 5 and initial velocity 2, v squared equals 2 r squared + 10 r + ..............",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "4"
+      ],
+      "explanation": "الحد الثابت من الشرط الابتدائي."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the difference between average velocity and average speed, and why they differ when the direction of motion changes.",
+      "source_pages": "page 77",
+      "options": [],
+      "correct_answer": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإن جزءا من المسار يقطع ذهابا ثم يعود، فتكون المسافة أكبر من مقدار الإزاحة، ومن ثم تختلف القيمتان. مثال الكتاب: سيارة سرعتها v = 3t² - 6t تتغير إشارتها عند t = 2، والسرعة المتوسطة المقدارية على الفترة [0, 3.5] تساوي 113 ÷ 28 أي نحو 4.04 م/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "متجه السرعة المتوسطة يساوي الإزاحة مقسومة على الزمن، أي V = Δr / Δt، وهو يعتمد على الإزاحة الكلية. أما السرعة المتوسطة المقدارية average speed فتساوي المسافة الكلية مقسومة على الزمن. فإذا تغير اتجاه الحركة داخل الفترة فإ"
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If v is a function of the displacement r, the acceleration is given by:",
+      "source_pages": "page 72",
+      "options": [
+       "a = v / r",
+       "a = v dv / dr",
+       "a = dv / dr",
+       "a = dv / dt only"
+      ],
+      "correct_index": 1,
+      "answer": "a = v dv / dr",
+      "explanation": "من قاعدة السلسلة a = v dv/dr.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a = v / r",
+        "reason": "الصيغة غير كاملة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a = dv / dr",
+        "reason": "القسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a = dv / dt only",
+        "reason": "نسيان العامل v"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-d1-l1-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-d1-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 1, the norm of the velocity at t = 2 sec equals:",
+      "source_pages": "page 74",
+      "options": [
+       "19.6 m/sec",
+       "29.4 m/sec",
+       "-29.4 m/sec",
+       "9.8 m/sec"
+      ],
+      "correct_index": 1,
+      "answer": "29.4 m/sec",
+      "explanation": "v = 49 - 19.6 = 29.4 والمقدار 29.4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "19.6 m/sec",
+        "reason": "هذه عجلة الجذب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-29.4 m/sec",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9.8 m/sec",
+        "reason": "هذا القياس الجبري عند الهبوط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2, the acceleration when the velocity vanishes at t = 1 sec equals:",
+      "source_pages": "page 76",
+      "options": [
+       "6 m/sec squared",
+       "0",
+       "12 m/sec squared",
+       "-6 m/sec squared"
+      ],
+      "correct_index": 3,
+      "answer": "-6 m/sec squared",
+      "explanation": "a = 6(1) - 12 = -6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6 m/sec squared",
+        "reason": "العجلة لا تنعدم هنا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "12 m/sec squared",
+        "reason": "هذه القيمة عند t = 3"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the acceleration when r = 15 equals:",
+      "source_pages": "page 79",
+      "options": [
+       "105 / 8",
+       "-105 / 8",
+       "-105",
+       "-15 / 8"
+      ],
+      "correct_index": 1,
+      "answer": "-105 / 8",
+      "explanation": "a = -(1/200) × 15 × (400 - 225) = -105/8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "105 / 8",
+        "reason": "إشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-105",
+        "reason": "حساب خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-15 / 8",
+        "reason": "نسيان القسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A particle moves such that v = 3 e to the power (t + 2). Its initial velocity equals:",
+      "source_pages": "page 82",
+      "options": [
+       "3 e",
+       "3",
+       "e squared",
+       "3 e squared"
+      ],
+      "correct_index": 3,
+      "answer": "3 e squared",
+      "explanation": "عند t = 0 تكون v = 3e².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 e",
+        "reason": "هذه قيمة e"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "نسيان الأس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e squared",
+        "reason": "حساب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The average velocity equals the slope of the secant on the position-time curve.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r the maximum velocity is 12 m/sec.",
+      "source_pages": "page 81",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "عندما r تؤول لما لا نهاية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 1 the maximum height equals .............. meter",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "122.5"
+      ],
+      "explanation": "r(5)."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the example with a = 40 e to the power minus r the maximum velocity equals .............. m/sec",
+      "source_pages": "page 81",
+      "options": [],
+      "answers": [
+       "12"
+      ],
+      "explanation": "عندما r تؤول لما لا نهاية."
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to find the acceleration when the velocity is given as a function of position, with the example v = (1/20)(400 - r squared) at r = 15.",
+      "source_pages": "page 79",
+      "options": [],
+      "correct_answer": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = -105/8 وحدة عجلة. والإشارة السالبة تعني أن العجلة في اتجاه معاكس لاتجاه زيادة الموضع.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نستخدم a = v dv/dr. فنشتق السرعة بالنسبة للموضع: dv/dr = -(1/10) r. ثم نضرب في السرعة: a = (1/20)(400 - r²) × (-(1/10) r) = -(1/200) r (400 - r²). وعند r = 15 يكون a = -(1/200) × 15 × (400 - 225) = -(1/200) × 15 × 175 = "
+     }
+    },
+    {
+     "question_id": "am3-d1-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-d1-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The displacement of a particle is:",
+      "source_pages": "page 73",
+      "options": [
+       "the velocity multiplied by time",
+       "a scalar quantity equal to the path length",
+       "a vector quantity equal to the change of position",
+       "always equal to the distance"
+      ],
+      "correct_index": 2,
+      "answer": "a vector quantity equal to the change of position",
+      "explanation": "الإزاحة متجه والمسافة قياسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the velocity multiplied by time",
+        "reason": "هذا تعريف المسافة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a scalar quantity equal to the path length",
+        "reason": "يتساويان فقط في الحركة في اتجاه واحد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "always equal to the distance",
+        "reason": "هذه صيغة خاصة"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4672 @@
+{
+ "id": "am3-u1-l1",
+ "unit": "u1",
+ "order": 1,
+ "type": "درس",
+ "title": "The Moment of a Force about a Point in 2D-Coordinate System",
+ "concept": "Statics · Unit 1 Lesson 1: عزم القوة حول نقطة في المستوى الإحداثي — التعريف MO = r × F، مركز العزم ومحوره، ذراع العزم L ونورم العزم، الإشارة الجبرية ووحدة القياس، نظرية العزم لفارينيون والنظرية العامة للعزوم، ونتائج تساوي العزوم حول نقطتين.",
+ "objectives": [
+  "يعرّف عزم القوة حول نقطة ويكتب علاقته المتجهة",
+  "يحدد مركز العزم ومحور العزم وذراع العزم",
+  "يحسب نورم العزم والقياس الجبري وإشارته",
+  "يستخدم نظرية العزم والنظرية العامة للعزوم في حل مسائل",
+  "يستنتج من تساوي العزوم حول نقطتين وضع خط عمل القوة أو المحصلة"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/applied-math-en/term1/am3-u1-l1.json",
+ "page_book": "10-19",
+ "source_pages": "book page 10-19",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 10,
+   "body": [
+    "درس النهاردة أول دروس الاستاتيكا في كتاب الرياضيات التطبيقية: Unit One — Lesson 1-1 «The moment of a force about a point in 2D-coordinate system»، صفحات ١٠–١٩.",
+    "هناخد: معنى عزم القوة، والعلاقة المتجهة MO = r × F، ومركز العزم ومحوره، وذراع العزم ونورم العزم، وإشارة العزم ووحدته، ثم نظرية العزم لفارينيون والنظرية العامة للعزوم، وأخيرا نتائج تساوي العزوم حول نقطتين.",
+    "الدرس مبني على شرح الكتاب وأمثلته وتمارينه 1-1، وكل سؤال هنا له رقم صفحة الكتاب اللي جه منها."
+   ]
+  },
+  {
+   "heading": "معنى عزم القوة والعلاقة المتجهة",
+   "page": 10,
+   "body": [
+    "القوة قد تؤثر على الجسم أثرا انتقاليا فيحرك مركزه، أو أثرا دورانيا فيدوّره حول نقطة. الأثر الدوراني يسمى عزم القوة حول النقطة، وهو يعتمد على مقدار القوة وعلى بعد خط عملها عن النقطة.",
+    "يعرّف الكتاب عزم القوة F حول النقطة O بأنه قدرة القوة على إدارة الجسم حول O، ويقاس بالعلاقة MO = r × F، حيث r متجه موضع أي نقطة A على خط عمل القوة بالنسبة إلى O.",
+    "النقطة O تسمى مركز العزم moment centre، والخط المار بـ O والعمودي على المستوى الذي يحوي F و O يسمى محور العزم moment axis.",
+    "العزم كمية متجهة، واتجاهه عمودي على المستوى الذي يحوي r و F، ويحدد بقاعدة اليد اليمنى للضرب الاتجاهي. ونلاحظ أن العزم لا يتغير باختيار النقطة A على خط العمل، لأن أي نقطة أخرى تعطي المتجه نفسه."
+   ]
+  },
+  {
+   "heading": "ذراع العزم ونورم العزم والإشارة الجبرية",
+   "page": 11,
+   "body": [
+    "من تعريف الضرب الاتجاهي MO = (||r|| ||F|| sin i) C، وبوضع ||F|| = F و ||r|| sin i = L نحصل على MO = (F L) C، حيث L طول القطعة العمودية من O على خط عمل القوة، ويسمى ذراع العزم moment arm.",
+    "القياس الجبري للعزم: إذا أدارت القوة الجسم عكس عقارب الساعة فالعزم موجب ويكون متجهه في اتجاه C، وإذا أدارته مع عقارب الساعة فالعزم سالب ويكون متجهه في اتجاه C-.",
+    "نورم العزم ||MO|| = F L، وهو مقدار لا إشارة له. ووحدة قياس العزم هي حاصل ضرب وحدة قوة في وحدة طول، مثل نيوتن.متر وداين.سم وكجم.ثقل.متر.",
+    "مثال الكتاب الأول: F = 3i + 4j تؤثر في A(-1, 3). المتجه r = (-1, 3)، والعزم حول الأصل = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة، والقياس الجبري -13، أي أن الدوران مع عقارب الساعة. وطول العمودي L = 13 ÷ 5 = 2.6 وحدة طول.",
+    "خاصية مهمة: عزم القوة حول أي نقطة على خط عملها يساوي صفرا، لأن ذراع العزم يصبح صفرا."
+   ]
+  },
+  {
+   "heading": "نظرية العزم لفارينيون",
+   "page": 12,
+   "body": [
+    "نظرية العزم (فارينيون): عزم القوة حول نقطة يساوي مجموع عزوم مركبات هذه القوة حول النقطة نفسها.",
+    "الإثبات: إذا كانت F = Fx i + Fy j تؤثر في النقطة A ومتجه موضعها r = (x, y)، فإن MO = r × F = (x Fy) k + (-y Fx) k، أي عزم المركبة الصادية زائد عزم المركبة السينية حول O.",
+    "تطبيق في مثال الكتاب الثاني: قوة 200 نيوتن تميل بزاوية 30 درجة وذراعها الأفقي 2 متر والرأسي نصف متر. بتحليلها إلى مركبتين F1 = 200 cos 30 = 100 جذر 3 و F2 = 200 sin 30 = 100، وبجمع العزمين مع عقارب الساعة نحصل على MO = -(200 جذر 3 + 50) نيوتن.متر.",
+    "الحل الثاني في الكتاب: نحسب ذراع العزم L = 2 cos 30 + نصف sin 30 = (جذر 3 + ربع) متر، ثم MO = -200 L، وهو الناتج نفسه. والطريقتان متكافئتان."
+   ]
+  },
+  {
+   "heading": "النظرية العامة للعزوم",
+   "page": 13,
+   "body": [
+    "النظرية العامة: المجموع الجبري لعزوم منظومة قوى تؤثر في نقطة واحدة حول أي نقطة في الفراغ يساوي عزم محصلة هذه القوى حول النقطة نفسها.",
+    "البرهان: إذا كانت F1 حتى Fn تؤثر في A وكان r = OA، فإن مجموع العزوم = r × F1 + r × F2 + ... + r × Fn = r × (F1 + ... + Fn) = r × R، وهو عزم المحصلة.",
+    "مثال الكتاب الثالث: F1 = (1, 2) و F2 = (1, 3) و F3 = (4, 4) تؤثر في A(-2, 1)، والمطلوب مجموع عزومها حول B(0, 2). المتجه r = (-2, -1)، فالعزوم -3 و -5 و -4 ومجموعها -12 k. ومحصلة القوى R = (6, 9) وعزمها حول B يساوي -12 k أيضا، وهو ما يثبت النظرية.",
+    "مثال الكتاب الرابع: مستطيل ABCD فيه AB = 6 سم و BC = 8 سم، وقوى 4 و 5 و 3 و 3 نيوتن تؤثر في اتجاهات AB و BE و DC و AD حيث E على BC و BE = 6 سم. مجموع العزوم حول E يساوي -24 + 6 + 18 = صفر، فمحصلة العزوم صفر، إذن المحصلة تمر بـ E."
+   ]
+  },
+  {
+   "heading": "نتائج تساوي العزوم حول نقطتين",
+   "page": 15,
+   "body": [
+    "من مثال الكتاب الخامس: F = -2i + 3j تؤثر في A(4, -3). عزمها حول B(3, 1) يساوي -5 k، وحول C(1, 4) يساوي -5 k، وحول D(-1, 2) يساوي +5 k.",
+    "الاستنتاج الأول: إذا تساوى عزم قوة حول نقطتين B و C فإن خط عمل القوة يوازي BC.",
+    "الاستنتاج الثاني: إذا كان عزم القوة حول B يساوي سالب عزمها حول D فإن خط عمل القوة ينصف القطعة BD.",
+    "التعميم على منظومة قوى مستوية: إذا تساوى مجموع العزوم حول A مع مجموع العزوم حول B فإن خط عمل المحصلة يوازي AB، وإذا تساوى المجموعان في المقدار وتعاكسا في الإشارة فإن خط عمل المحصلة يمر بمنتصف AB.",
+    "وإذا انعدم مجموع العزوم حول نقطة C فإن إما C تقع على خط عمل المحصلة، وإما أن المحصلة هي المتجه الصفري.",
+    "ملاحظة تطبيقية: في مثال الكتاب السادس كانت القوى (2, -1) و (5, 2) و (-3, 2) تؤثر في A(1, 1)، والمحصلة (4, 3). وكان العزم حول B(2, 1) يساوي -3 k، وحول C(6, 4) يساوي -3 k، فتساوى العزمان، إذن خط عمل المحصلة يوازي BC."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 19,
+   "body": [
+    "العزم = قدرة القوة على الإدارة حول نقطة، وعلاقته MO = r × F، وهو كمية متجهة اتجاهها بقاعدة اليد اليمنى.",
+    "مركز العزم هو النقطة، ومحور العزم هو العمودي على المستوى، وذراع العزم هو المسافة العمودية من النقطة إلى خط العمل، ونورم العزم = F × L.",
+    "عكس عقارب الساعة موجب ومع عقارب الساعة سالب، والوحدة قوة × طول مثل نيوتن.متر.",
+    "عزم القوة حول نقطة على خط عملها = صفر.",
+    "نظرية فارينيون: عزم القوة = مجموع عزوم مركباتها حول النقطة نفسها. والنظرية العامة: مجموع عزوم منظومة قوى متلاقية = عزم المحصلة حول النقطة نفسها.",
+    "تساوي العزمين حول نقطتين يعني توازي خط العمل مع القطعة بينهما، والتعاكس في الإشارة يعني تنصيفها، والانعدام يعني المرور بالنقطة أو محصلة صفرية.",
+    "واجب: حل تمارين 1-1 في الكتاب صفحات ١٧–١٩ للتأكد من إتقان الحساب الجبري والاتجاه."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "am3-u1-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What is the moment of a force about a point?",
+   "source_pages": "page 10",
+   "options": [
+    "The ability of the force to rotate the body about that point",
+    "The ability of the force to move the body in a straight line",
+    "The sum of the force and the distance",
+    "The weight of the body divided by its mass"
+   ],
+   "correct_index": 0,
+   "answer": "The ability of the force to rotate the body about that point",
+   "explanation": "الكتاب: العزم هو قدرة القوة على إدارة الجسم حول النقطة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "The ability of the force to move the body in a straight line",
+     "reason": "الوزن على الكتلة عجلة الجذب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "The sum of the force and the distance",
+     "reason": "هذا هو الأثر الانتقالي وليس الدوراني"
+    },
+    {
+     "option_index": 3,
+     "option_text": "The weight of the body divided by its mass",
+     "reason": "العزم حاصل ضرب لا مجموع"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The relation of the moment of a force F about point O is:",
+   "source_pages": "page 10",
+   "options": [
+    "MO = r - F",
+    "MO = r x F",
+    "MO = r + F",
+    "MO = F / r"
+   ],
+   "correct_index": 1,
+   "answer": "MO = r x F",
+   "explanation": "العلاقة المعطاة في الكتاب MO = r × F.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "MO = r - F",
+     "reason": "الطرح لا يعطي عزما"
+    },
+    {
+     "option_index": 2,
+     "option_text": "MO = r + F",
+     "reason": "العزم ضرب اتجاهي لا جمع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "MO = F / r",
+     "reason": "القسمة على r لا تعطي عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The point about which the moment is calculated is called the:",
+   "source_pages": "page 10",
+   "options": [
+    "resultant point",
+    "moment arm",
+    "moment centre",
+    "moment axis"
+   ],
+   "correct_index": 2,
+   "answer": "moment centre",
+   "explanation": "النقطة O تسمى مركز العزم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "resultant point",
+     "reason": "لا يوجد اسم resultant point"
+    },
+    {
+     "option_index": 1,
+     "option_text": "moment arm",
+     "reason": "ذراع العزم هو المسافة العمودية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "moment axis",
+     "reason": "محور العزم هو العمودي على المستوى"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The straight line passing through the point and perpendicular to the plane containing the force and the point is called the:",
+   "source_pages": "page 10",
+   "options": [
+    "line of action",
+    "resultant reaction",
+    "moment arm",
+    "moment axis"
+   ],
+   "correct_index": 3,
+   "answer": "moment axis",
+   "explanation": "تعريف محور العزم في الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "line of action",
+     "reason": "ذراع العزم طول"
+    },
+    {
+     "option_index": 1,
+     "option_text": "resultant reaction",
+     "reason": "خط العمل يمر بالقوة نفسها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "moment arm",
+     "reason": "هذا مفهوم في الاستاتيكا لكنه ليس محور العزم"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The moment of a force is a:",
+   "source_pages": "page 10",
+   "options": [
+    "vector quantity",
+    "dimensionless number",
+    "scalar quantity",
+    "unit vector only"
+   ],
+   "correct_index": 0,
+   "answer": "vector quantity",
+   "explanation": "الكتاب ينص أن العزم كمية متجهة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "dimensionless number",
+     "reason": "ليس متجه وحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "scalar quantity",
+     "reason": "له اتجاه ومقدار فهو متجه"
+    },
+    {
+     "option_index": 3,
+     "option_text": "unit vector only",
+     "reason": "له وحدة قياس"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The direction of the moment vector is determined by:",
+   "source_pages": "page 10",
+   "options": [
+    "the direction of the weight",
+    "the right-hand rule",
+    "the left-hand rule",
+    "the direction of the force only"
+   ],
+   "correct_index": 1,
+   "answer": "the right-hand rule",
+   "explanation": "الكتاب: وفق قاعدة اليد اليمنى للضرب الاتجاهي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the direction of the weight",
+     "reason": "الوزن ليس له علاقة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the left-hand rule",
+     "reason": "القاعدة المستخدمة هي اليد اليمنى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the direction of the force only",
+     "reason": "اتجاه القوة وحده لا يحدد اتجاه العزم"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The moment arm L of a force about a point is:",
+   "source_pages": "page 11",
+   "options": [
+    "the length of the force vector",
+    "the distance between two bodies",
+    "the perpendicular distance from the point to the line of action of the force",
+    "the distance between the two ends of the force"
+   ],
+   "correct_index": 2,
+   "answer": "the perpendicular distance from the point to the line of action of the force",
+   "explanation": "L هي طول القطعة العمودية من النقطة على خط عمل القوة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the length of the force vector",
+     "reason": "المسافة بين جسمين لا تحدد ذراعا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the distance between two bodies",
+     "reason": "هذا هو التعريف الصحيح لذراع العزم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the distance between the two ends of the force",
+     "reason": "طول متجه القوة هو المقدار F"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The norm of the moment of a force is given by:",
+   "source_pages": "page 11",
+   "options": [
+    "MO = F / L",
+    "MO = F + L",
+    "MO = L / F",
+    "MO = F L"
+   ],
+   "correct_index": 3,
+   "answer": "MO = F L",
+   "explanation": "نورم العزم = حاصل ضرب القوة في ذراع العزم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "MO = F / L",
+     "reason": "الجمع لا يعطي عزما"
+    },
+    {
+     "option_index": 1,
+     "option_text": "MO = F + L",
+     "reason": "القسمة معكوسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "MO = L / F",
+     "reason": "القسمة لا تعطي عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If a force rotates a body about a point in the anticlockwise direction, the algebraic measure of its moment is:",
+   "source_pages": "page 11",
+   "options": [
+    "positive",
+    "zero",
+    "undefined",
+    "negative"
+   ],
+   "correct_index": 0,
+   "answer": "positive",
+   "explanation": "عكس عقارب الساعة موجب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "zero",
+     "reason": "ليست صفرا لأن هناك دوران"
+    },
+    {
+     "option_index": 2,
+     "option_text": "undefined",
+     "reason": "العزم معرف دائما"
+    },
+    {
+     "option_index": 3,
+     "option_text": "negative",
+     "reason": "الإشارة السالبة للاتجاه المعاكس"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If a force rotates a body about a point in the clockwise direction, the algebraic measure of its moment is:",
+   "source_pages": "page 11",
+   "options": [
+    "always 1",
+    "negative",
+    "positive",
+    "zero"
+   ],
+   "correct_index": 1,
+   "answer": "negative",
+   "explanation": "مع عقارب الساعة سالب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "always 1",
+     "reason": "الموجب لعكس عقارب الساعة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "positive",
+     "reason": "ليست صفرا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "ليست 1"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The moment of a force about a point on its line of action equals:",
+   "source_pages": "page 11",
+   "options": [
+    "F L",
+    "the norm of the force",
+    "zero",
+    "the weight of the body"
+   ],
+   "correct_index": 2,
+   "answer": "zero",
+   "explanation": "ذراع العزم يساوي صفرا فالعزم صفر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "F L",
+     "reason": "F L تحتاج ذراعا غير صفرية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the norm of the force",
+     "reason": "ذراع العزم صفر هنا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the weight of the body",
+     "reason": "الوزن ليس عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The measuring unit of the moment of a force may be:",
+   "source_pages": "page 11",
+   "options": [
+    "Newton",
+    "meter",
+    "Newton per meter",
+    "Newton . meter"
+   ],
+   "correct_index": 3,
+   "answer": "Newton . meter",
+   "explanation": "وحدة العزم = وحدة قوة × وحدة طول.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Newton",
+     "reason": "النيوتن وحدة قوة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "meter",
+     "reason": "المتر وحدة طول"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Newton per meter",
+     "reason": "القسمة على الطول لا تعطي عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A force F = 3i + 4j acts at the point A (-1, 3). The moment of F about the origin is:",
+   "source_pages": "page 11",
+   "options": [
+    "-13 k",
+    "7 k",
+    "13 k",
+    "-7 k"
+   ],
+   "correct_index": 0,
+   "answer": "-13 k",
+   "explanation": "r = (-1, 3) و MO = r x F = (-1)(4) - (3)(3) = -13 k.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "7 k",
+     "reason": "هذا ناتج حساب خاطئ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "13 k",
+     "reason": "الإشارة خطأ فالناتج سالب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "-7 k",
+     "reason": "الإشارة والمقدار خطأ"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the previous example, the length of the perpendicular from O to the line of action of F is:",
+   "source_pages": "page 12",
+   "options": [
+    "1.3 length unit",
+    "2.6 length unit",
+    "5 length unit",
+    "13 length unit"
+   ],
+   "correct_index": 1,
+   "answer": "2.6 length unit",
+   "explanation": "L = 13 / 5 = 2.6 وحدة طول.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.3 length unit",
+     "reason": "13 هو مقدار العزم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5 length unit",
+     "reason": "1.3 نصف القيمة الصحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "13 length unit",
+     "reason": "5 هو مقدار القوة"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Varignon's theorem states that the moment of a force about a point equals:",
+   "source_pages": "page 12",
+   "options": [
+    "zero always",
+    "the product of the moments of its components",
+    "the sum of the moments of its components about the same point",
+    "the moment of the resultant of the components about another point"
+   ],
+   "correct_index": 2,
+   "answer": "the sum of the moments of its components about the same point",
+   "explanation": "نظرية العزم: عزم القوة يساوي مجموع عزوم مركباتها حول النقطة نفسها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "zero always",
+     "reason": "الضرب لا الجمع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the product of the moments of its components",
+     "reason": "النقطة نفسها لا نقطة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the moment of the resultant of the components about another point",
+     "reason": "ليست صفرا"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The algebraic sum of the moments of a system of forces acting at a point about any point equals:",
+   "source_pages": "page 13",
+   "options": [
+    "the sum of the magnitudes of the forces",
+    "zero always",
+    "the moment of one force only",
+    "the moment of the resultant of these forces about the same point"
+   ],
+   "correct_index": 3,
+   "answer": "the moment of the resultant of these forces about the same point",
+   "explanation": "نظرية العزم العامة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the sum of the magnitudes of the forces",
+     "reason": "مجموع المقادير ليس عزما"
+    },
+    {
+     "option_index": 1,
+     "option_text": "zero always",
+     "reason": "لا تكون صفرا إلا في حالات خاصة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the moment of one force only",
+     "reason": "لا تخص قوة واحدة"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the moment of a force about B equals its moment about C, then the line of action of the force is:",
+   "source_pages": "page 15",
+   "options": [
+    "parallel to BC",
+    "bisecting BC",
+    "passing through the midpoint of BC",
+    "perpendicular to BC"
+   ],
+   "correct_index": 0,
+   "answer": "parallel to BC",
+   "explanation": "الاستنتاج في الكتاب: خط العمل مواز لـ BC.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "bisecting BC",
+     "reason": "التعامد يعطي عزوم متعاكسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "passing through the midpoint of BC",
+     "reason": "التنصيف يحتاج عزومين متساويين ومتعاكسين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "perpendicular to BC",
+     "reason": "المرور بالمنتصف يحتاج التساوي والتعاكس"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the moment of a force about B equals the negative of its moment about D, then the line of action of the force:",
+   "source_pages": "page 15",
+   "options": [
+    "is parallel to BD",
+    "bisects BD",
+    "is perpendicular to BD",
+    "passes through B only"
+   ],
+   "correct_index": 1,
+   "answer": "bisects BD",
+   "explanation": "الاستنتاج: خط العمل ينصف BD.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "is parallel to BD",
+     "reason": "التوازي يحتاج تساويا في الإشارة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "is perpendicular to BD",
+     "reason": "التعامد ليس النتيجة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "passes through B only",
+     "reason": "لا يمر بـ B بالضرورة"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the sum of the moments of a system of coplanar forces about a point C vanishes, then:",
+   "source_pages": "page 16",
+   "options": [
+    "the body must be at rest",
+    "the resultant must be parallel to the plane",
+    "either C lies on the line of action of the resultant or the resultant is the zero vector",
+    "the forces must be equal"
+   ],
+   "correct_index": 2,
+   "answer": "either C lies on the line of action of the resultant or the resultant is the zero vector",
+   "explanation": "الملاحظة في الكتاب نصت على الحالتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the body must be at rest",
+     "reason": "هذا ليس الشرط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the resultant must be parallel to the plane",
+     "reason": "تساوي القوى ليس لازما"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the forces must be equal",
+     "reason": "السكون ليس نتيجة حتمية"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A force of magnitude 50 Newton acts at a perpendicular distance 8 cm from point A. The norm of its moment about A is:",
+   "source_pages": "page 17",
+   "options": [
+    "58 Newton . cm",
+    "6.25 Newton . cm",
+    "400 Newton",
+    "400 Newton . cm"
+   ],
+   "correct_index": 3,
+   "answer": "400 Newton . cm",
+   "explanation": "العزم = 50 × 8 = 400 نيوتن.سم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "58 Newton . cm",
+     "reason": "القسمة معكوسة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6.25 Newton . cm",
+     "reason": "الوحدة يجب أن تكون قوة × طول"
+    },
+    {
+     "option_index": 2,
+     "option_text": "400 Newton",
+     "reason": "الجمع لا يعطي عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A force F = 4j Newton acts at a point whose position vector is 5i meter. Its moment about the origin equals:",
+   "source_pages": "page 17",
+   "options": [
+    "20 k Newton . meter",
+    "-20 k Newton . meter",
+    "9 k Newton . meter",
+    "zero"
+   ],
+   "correct_index": 0,
+   "answer": "20 k Newton . meter",
+   "explanation": "5i × 4j = 20k.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "-20 k Newton . meter",
+     "reason": "الإشارة خطأ لأن الدوران موجب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9 k Newton . meter",
+     "reason": "الجمع لا يعطي عزما"
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "العزم لا ينعدم لأن ذراع العزم 5 متر"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A door is hinged at A. The moment of a force about A is greatest when the force is:",
+   "source_pages": "page 17",
+   "options": [
+    "inclined at 30 degrees at the hinge",
+    "perpendicular to the door and applied at the farthest point from A",
+    "parallel to the door",
+    "applied at the hinge"
+   ],
+   "correct_index": 1,
+   "answer": "perpendicular to the door and applied at the farthest point from A",
+   "explanation": "ذراع العزم أكبر ما يمكن عند التعامد وأبعد نقطة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "inclined at 30 degrees at the hinge",
+     "reason": "القوة عند المفصل ذراعها صفر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "parallel to the door",
+     "reason": "الزاوية الصغيرة تقلل ذراع العزم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "applied at the hinge",
+     "reason": "القوة الموازية للباب ذراعها صفر"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The algebraic measure of the moment in example 2 of the book equals:",
+   "source_pages": "page 13",
+   "options": [
+    "(200 root 3 + 50) Newton . meter",
+    "-50 Newton . meter",
+    "-(200 root 3 + 50) Newton . meter",
+    "-200 Newton . meter"
+   ],
+   "correct_index": 2,
+   "answer": "-(200 root 3 + 50) Newton . meter",
+   "explanation": "الناتج في الكتاب: -200 جذر 3 - 50.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(200 root 3 + 50) Newton . meter",
+     "reason": "هذا جزء من الناتج فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "-50 Newton . meter",
+     "reason": "الإشارة موجبة خطأ والدوران مع عقارب الساعة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "-200 Newton . meter",
+     "reason": "هذا جزء من الناتج فقط"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 4, the sum of the moments of the forces about point E equals:",
+   "source_pages": "page 15",
+   "options": [
+    "6 Newton . cm",
+    "48 Newton . cm",
+    "-24 Newton . cm",
+    "zero, so the resultant passes through E"
+   ],
+   "correct_index": 3,
+   "answer": "zero, so the resultant passes through E",
+   "explanation": "المجموع = -24 + 6 + 18 = صفر فالمحصلة تمر بـ E.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6 Newton . cm",
+     "reason": "هذا جزء من الحساب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "48 Newton . cm",
+     "reason": "هذا جزء من الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-24 Newton . cm",
+     "reason": "هذا جزء من الحساب"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the forces F1, F2, F3 act at the same point A and their resultant is R, then the sum of their moments about O equals:",
+   "source_pages": "page 13",
+   "options": [
+    "the moment of R about O",
+    "the sum of their magnitudes",
+    "zero",
+    "the moment of F1 about O only"
+   ],
+   "correct_index": 0,
+   "answer": "the moment of R about O",
+   "explanation": "هذا برهان نظرية العزم في الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the sum of their magnitudes",
+     "reason": "لا تخص F1 وحدها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero",
+     "reason": "لا تنعدم عموما"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the moment of F1 about O only",
+     "reason": "مجموع المقادير ليس عزما"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 3, the sum of the moments of the three forces about B equals:",
+   "source_pages": "page 14",
+   "options": [
+    "12 k",
+    "-12 k",
+    "-3 k",
+    "0"
+   ],
+   "correct_index": 1,
+   "answer": "-12 k",
+   "explanation": "المجموع -3 - 5 - 4 = -12 k.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "12 k",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-3 k",
+     "reason": "هذا عزم القوة الأولى فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "لا ينعدم المجموع"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The moment of a force about a point does not depend on:",
+   "source_pages": "page 11",
+   "options": [
+    "the direction of the force",
+    "the magnitude of the force",
+    "the position of the point of application along the line of action of the force",
+    "the perpendicular distance from the point to the line of action"
+   ],
+   "correct_index": 2,
+   "answer": "the position of the point of application along the line of action of the force",
+   "explanation": "العزم يعتمد على F و L فقط، وأي نقطة على خط العمل تعطي العزم نفسه.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the direction of the force",
+     "reason": "هذا هو العنصر الذي لا يؤثر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the magnitude of the force",
+     "reason": "المقدار يؤثر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the perpendicular distance from the point to the line of action",
+     "reason": "المسافة العمودية تؤثر"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A force F = -2i + 3j acts at A (4, -3). Its moment about B (3, 1) equals:",
+   "source_pages": "page 15",
+   "options": [
+    "11 k",
+    "5 k",
+    "-11 k",
+    "-5 k"
+   ],
+   "correct_index": 3,
+   "answer": "-5 k",
+   "explanation": "r = (1, -4) و r x F = 3 - 8 = -5 k.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "11 k",
+     "reason": "حساب خاطئ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5 k",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-11 k",
+     "reason": "حساب خاطئ"
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The moment of a force is a scalar quantity.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "العزم كمية متجهة."
+  },
+  {
+   "id": "am3-u1-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The moment of a force about any point on its line of action is zero.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ذراع العزم يساوي صفرا في هذه الحالة."
+  },
+  {
+   "id": "am3-u1-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "An anticlockwise rotation gives a positive algebraic measure of the moment.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الكتاب."
+  },
+  {
+   "id": "am3-u1-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The moment arm is the perpendicular distance from the point to the line of action of the force.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا تعريف L."
+  },
+  {
+   "id": "am3-u1-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The unit of the moment may be Newton . meter.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "وحدة قوة × وحدة طول."
+  },
+  {
+   "id": "am3-u1-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The sum of the moments of concurrent forces about a point equals the moment of their resultant about the same point.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نظرية العزم العامة."
+  },
+  {
+   "id": "am3-u1-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the sum of the moments of a system of forces about a point vanishes, the resultant must be the zero vector.",
+   "source_pages": "page 16",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قد تكون النقطة على خط عمل المحصلة."
+  },
+  {
+   "id": "am3-u1-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the moment of a force about B equals its moment about C, the line of action of the force is perpendicular to BC.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يكون موازيا لـ BC."
+  },
+  {
+   "id": "am3-u1-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A force of 20 Newton with a moment arm 3 meter produces a moment of 60 Newton . meter.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "20 × 3 = 60."
+  },
+  {
+   "id": "am3-u1-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The moment of a force increases when its moment arm decreases for the same force.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "العزم يتناسب طرديا مع ذراع العزم."
+  },
+  {
+   "id": "am3-u1-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the moment of a force about B equals the negative of its moment about D, the line of action bisects BD.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "استنتاج الكتاب."
+  },
+  {
+   "id": "am3-u1-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The resultant of the forces F1, F2, F3 acting at A in example 6 is 4i + 3j.",
+   "source_pages": "page 16",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "جمع المتجهات: 2+5-3=4 و -1+2+2=3."
+  },
+  {
+   "id": "am3-u1-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of a force about a point is given by MO = F x ..............",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "L"
+   ],
+   "explanation": "ذراع العزم L."
+  },
+  {
+   "id": "am3-u1-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A force of 60 Newton acts at a perpendicular distance 3 meter from O. The norm of its moment about O equals .............. Newton . meter",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "180"
+   ],
+   "explanation": "60 × 3 = 180."
+  },
+  {
+   "id": "am3-u1-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of the force 4j Newton acting at the point whose position vector is 5i meter about the origin equals .............. k Newton . meter",
+   "source_pages": "page 17",
+   "options": [],
+   "answers": [
+    "20"
+   ],
+   "explanation": "5i × 4j = 20k."
+  },
+  {
+   "id": "am3-u1-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of a force about a point on its line of action equals ..............",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "zero"
+   ],
+   "explanation": "الذراع صفر."
+  },
+  {
+   "id": "am3-u1-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of the force F = 6i + 8j acting at A (2, 1) about the origin equals .............. k",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "10"
+   ],
+   "explanation": "2 × 8 - 1 × 6 = 10."
+  },
+  {
+   "id": "am3-u1-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A clockwise rotation gives an algebraic measure of the moment that is ..............",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "negative"
+   ],
+   "explanation": "نص الكتاب."
+  },
+  {
+   "id": "am3-u1-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of the force F = 3i + 4j acting at A (-1, 3) about the origin equals .............. k",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "-13"
+   ],
+   "explanation": "(-1)(4) - (3)(3) = -13."
+  },
+  {
+   "id": "am3-u1-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "According to Varignon's theorem the moment of a force equals the sum of the moments of its .............. about the same point",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "components"
+   ],
+   "explanation": "نص النظرية."
+  },
+  {
+   "id": "am3-u1-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The measuring unit of the moment in the SI system is Newton . ..............",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "meter"
+   ],
+   "explanation": "وحدة قوة × وحدة طول."
+  },
+  {
+   "id": "am3-u1-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If the sum of the moments of a system of forces about A equals the sum about B, then the line of action of the resultant is .............. to AB",
+   "source_pages": "page 16",
+   "options": [],
+   "answers": [
+    "parallel"
+   ],
+   "explanation": "استنتاج الكتاب."
+  },
+  {
+   "id": "am3-u1-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The moment of the force F = i + 2j acting at A (0, 3) about B (0, 1) equals .............. k",
+   "source_pages": "page 14",
+   "options": [],
+   "answers": [
+    "-2"
+   ],
+   "explanation": "r = (0, 2) و 0×2 - 2×1 = -2."
+  },
+  {
+   "id": "am3-u1-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A force of 200 Newton acts at a moment arm 2.5 meter. The norm of its moment equals .............. Newton . meter",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "500"
+   ],
+   "explanation": "200 × 2.5 = 500."
+  },
+  {
+   "id": "am3-u1-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the moment of a force about a point and write its vector relation, explaining each symbol.",
+   "source_pages": "page 10",
+   "options": [],
+   "correct_answer": "العزم هو قدرة القوة على إدارة الجسم حول نقطة، ويقاس بالعلاقة MO = r × F حيث r متجه موضع أي نقطة على خط عمل القوة بالنسبة لمركز العزم O، و F متجه القوة. والنقطة O تسمى مركز العزم، والخط المار بها العمودي على المستوى الذي يحوي القوة و O يسمى محور العزم. والعزم كمية متجهة، واتجاهه بقاعدة اليد اليمنى، ومقداره يساوي حاصل ضرب القوة في ذراع العزم.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "العزم هو قدرة القوة على إدارة الجسم حول نقطة، ويقاس بالعلاقة MO = r × F حيث r متجه موضع أي نقطة على خط عمل القوة بالنسبة لمركز العزم O، و F متجه القوة. والنقطة O تسمى مركز العزم، والخط المار بها العمودي على المستوى الذي "
+  },
+  {
+   "id": "am3-u1-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the meaning of the moment arm and how the norm of the moment is calculated, then show when the moment vanishes.",
+   "source_pages": "page 11",
+   "options": [],
+   "correct_answer": "ذراع العزم L هو طول القطعة العمودية المسقطة من مركز العزم على خط عمل القوة، أي L = ||r|| sin i حيث i الزاوية بين r و F. ونورم العزم = F × L. ويلاحظ أن العزم ينعدم إذا مر خط عمل القوة بمركز العزم، لأن ذراع العزم يصبح صفرا، وكذلك إذا كانت القوة نفسها صفرا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "ذراع العزم L هو طول القطعة العمودية المسقطة من مركز العزم على خط عمل القوة، أي L = ||r|| sin i حيث i الزاوية بين r و F. ونورم العزم = F × L. ويلاحظ أن العزم ينعدم إذا مر خط عمل القوة بمركز العزم، لأن ذراع العزم يصبح صفرا"
+  },
+  {
+   "id": "am3-u1-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the sign convention of the algebraic measure of the moment and give the measuring units of the moment.",
+   "source_pages": "page 11",
+   "options": [],
+   "correct_answer": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب وحدة قوة في وحدة طول، مثل نيوتن.متر أو داين.سم أو كجم.ثقل.متر.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب و"
+  },
+  {
+   "id": "am3-u1-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State Varignon's theorem and prove the general theorem of moments for a system of forces acting at one point.",
+   "source_pages": "page 12",
+   "options": [],
+   "correct_answer": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى F1 حتى Fn تؤثر في النقطة A وكان r = OA فإن مجموع عزومها حول O يساوي r × F1 + r × F2 + ... + r × Fn = r × (F1 + ... + Fn) = r × R أي عزم المحصلة حول النقطة نفسها.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى"
+  },
+  {
+   "id": "am3-u1-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If the moment of a force about B equals its moment about C, what can you deduce about the line of action? And what if the two moments are equal and opposite?",
+   "source_pages": "page 15",
+   "options": [],
+   "correct_answer": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ينصف القطعة BD، لأن تساوي المقدارين وتعاكس الإشارتين يعني أن النقطة المنتصفة لها العزم نفسه من الجهتين. وهذا التعميم ينطبق على منظومة قوى مستوية وليس على قوة واحدة فقط.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ين"
+  },
+  {
+   "id": "am3-u1-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A force F = 3i + 4j acts at A (-1, 3). Find its moment about the origin and the perpendicular distance from the origin to its line of action, and explain the meaning of the sign.",
+   "source_pages": "page 11",
+   "options": [],
+   "correct_answer": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k- . وطول العمودي من الأصل على خط العمل L = 13 ÷ 5 = 2.6 وحدة طول، لأن مقدار القوة = جذر(9+16) = 5.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k-"
+  },
+  {
+   "id": "am3-u1-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how to use the theorem of moments to prove that the resultant of a system of forces passes through a given point.",
+   "source_pages": "page 15",
+   "options": [],
+   "correct_answer": "نحسب مجموع عزوم القوى حول النقطة المطلوبة جبريا. فإذا كان المجموع صفرا فإن عزم المحصلة حول تلك النقطة يساوي صفرا حسب النظرية العامة للعزوم، وهذا يعني أن خط عمل المحصلة يمر بتلك النقطة، أو أن المحصلة تساوي المتجه الصفري. مثال الكتاب: في المستطيل ABCD حيث AB = 6 و BC = 8 والقوى 4 و 5 و 3 و 3 نيوتن على AB و BE و DC و AD، كان مجموع العزوم حول E يساوي -24 + 6 + 18 = صفر، فاستنتجنا أن المحصلة تمر بـ E.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نحسب مجموع عزوم القوى حول النقطة المطلوبة جبريا. فإذا كان المجموع صفرا فإن عزم المحصلة حول تلك النقطة يساوي صفرا حسب النظرية العامة للعزوم، وهذا يعني أن خط عمل المحصلة يمر بتلك النقطة، أو أن المحصلة تساوي المتجه الصفري. "
+  },
+  {
+   "id": "am3-u1-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Two forces act at the same point. Explain how to find the sum of their moments about a point B using vectors, and how to check the result with the moment of the resultant.",
+   "source_pages": "page 14",
+   "options": [],
+   "correct_answer": "نوجد متجه الموضع r من B إلى نقطة تأثير القوى، ثم نحسب عزم كل قوة بالعلاقة M = r × F، أي في المستوى r_x F_y - r_y F_x، ونجمع العزمين جبريا. ثم نجمع القوتين جمعا اتجاهيا لنحصل على المحصلة R ونحسب عزمها r × R. ووفق النظرية العامة للعزوم يجب أن يتساوى الناتجان. مثال الكتاب: القوى (1,2) و (1,3) و (4,4) تؤثر في A(-2,1) و r بالنسبة لـ B(0,2) يساوي (-2,-1)، فكانت العزوم -3 و -5 و -4 ومجموعها -12، ومحصلة القوى (6,9) وعزمها -12 أيضا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نوجد متجه الموضع r من B إلى نقطة تأثير القوى، ثم نحسب عزم كل قوة بالعلاقة M = r × F، أي في المستوى r_x F_y - r_y F_x، ونجمع العزمين جبريا. ثم نجمع القوتين جمعا اتجاهيا لنحصل على المحصلة R ونحسب عزمها r × R. ووفق النظرية "
+  }
+ ],
+ "exams": [
+  {
+   "id": "am3-u1-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is the moment of a force about a point?",
+      "source_pages": "page 10",
+      "options": [
+       "The sum of the force and the distance",
+       "The weight of the body divided by its mass",
+       "The ability of the force to rotate the body about that point",
+       "The ability of the force to move the body in a straight line"
+      ],
+      "correct_index": 2,
+      "answer": "The ability of the force to rotate the body about that point",
+      "explanation": "الكتاب: العزم هو قدرة القوة على إدارة الجسم حول النقطة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "The sum of the force and the distance",
+        "reason": "هذا هو الأثر الانتقالي وليس الدوراني"
+       },
+       {
+        "option_index": 1,
+        "option_text": "The weight of the body divided by its mass",
+        "reason": "العزم حاصل ضرب لا مجموع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "The ability of the force to move the body in a straight line",
+        "reason": "الوزن على الكتلة عجلة الجذب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The moment arm L of a force about a point is:",
+      "source_pages": "page 11",
+      "options": [
+       "the distance between the two ends of the force",
+       "the length of the force vector",
+       "the distance between two bodies",
+       "the perpendicular distance from the point to the line of action of the force"
+      ],
+      "correct_index": 3,
+      "answer": "the perpendicular distance from the point to the line of action of the force",
+      "explanation": "L هي طول القطعة العمودية من النقطة على خط عمل القوة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the distance between the two ends of the force",
+        "reason": "طول متجه القوة هو المقدار F"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the length of the force vector",
+        "reason": "المسافة بين جسمين لا تحدد ذراعا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the distance between two bodies",
+        "reason": "هذا هو التعريف الصحيح لذراع العزم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A force F = 3i + 4j acts at the point A (-1, 3). The moment of F about the origin is:",
+      "source_pages": "page 11",
+      "options": [
+       "-13 k",
+       "7 k",
+       "13 k",
+       "-7 k"
+      ],
+      "correct_index": 0,
+      "answer": "-13 k",
+      "explanation": "r = (-1, 3) و MO = r x F = (-1)(4) - (3)(3) = -13 k.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "7 k",
+        "reason": "هذا ناتج حساب خاطئ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "13 k",
+        "reason": "الإشارة خطأ فالناتج سالب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-7 k",
+        "reason": "الإشارة والمقدار خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the sum of the moments of a system of coplanar forces about a point C vanishes, then:",
+      "source_pages": "page 16",
+      "options": [
+       "the body must be at rest",
+       "the resultant must be parallel to the plane",
+       "either C lies on the line of action of the resultant or the resultant is the zero vector",
+       "the forces must be equal"
+      ],
+      "correct_index": 2,
+      "answer": "either C lies on the line of action of the resultant or the resultant is the zero vector",
+      "explanation": "الملاحظة في الكتاب نصت على الحالتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the body must be at rest",
+        "reason": "هذا ليس الشرط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the resultant must be parallel to the plane",
+        "reason": "تساوي القوى ليس لازما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the forces must be equal",
+        "reason": "السكون ليس نتيجة حتمية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the forces F1, F2, F3 act at the same point A and their resultant is R, then the sum of their moments about O equals:",
+      "source_pages": "page 13",
+      "options": [
+       "the moment of R about O",
+       "the sum of their magnitudes",
+       "zero",
+       "the moment of F1 about O only"
+      ],
+      "correct_index": 0,
+      "answer": "the moment of R about O",
+      "explanation": "هذا برهان نظرية العزم في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the sum of their magnitudes",
+        "reason": "لا تخص F1 وحدها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "لا تنعدم عموما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the moment of F1 about O only",
+        "reason": "مجموع المقادير ليس عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "An anticlockwise rotation gives a positive algebraic measure of the moment.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force of 20 Newton with a moment arm 3 meter produces a moment of 60 Newton . meter.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "20 × 3 = 60."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force 4j Newton acting at the point whose position vector is 5i meter about the origin equals .............. k Newton . meter",
+      "source_pages": "page 17",
+      "options": [],
+      "answers": [
+       "20"
+      ],
+      "explanation": "5i × 4j = 20k."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The measuring unit of the moment in the SI system is Newton . ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "meter"
+      ],
+      "explanation": "وحدة قوة × وحدة طول."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the sign convention of the algebraic measure of the moment and give the measuring units of the moment.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب وحدة قوة في وحدة طول، مثل نيوتن.متر أو داين.سم أو كجم.ثقل.متر.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب و"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation of the moment of a force F about point O is:",
+      "source_pages": "page 10",
+      "options": [
+       "MO = r + F",
+       "MO = F / r",
+       "MO = r - F",
+       "MO = r x F"
+      ],
+      "correct_index": 3,
+      "answer": "MO = r x F",
+      "explanation": "العلاقة المعطاة في الكتاب MO = r × F.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "MO = r + F",
+        "reason": "العزم ضرب اتجاهي لا جمع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "MO = F / r",
+        "reason": "القسمة على r لا تعطي عزما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "MO = r - F",
+        "reason": "الطرح لا يعطي عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The norm of the moment of a force is given by:",
+      "source_pages": "page 11",
+      "options": [
+       "MO = L / F",
+       "MO = F L",
+       "MO = F / L",
+       "MO = F + L"
+      ],
+      "correct_index": 1,
+      "answer": "MO = F L",
+      "explanation": "نورم العزم = حاصل ضرب القوة في ذراع العزم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "MO = L / F",
+        "reason": "القسمة لا تعطي عزما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "MO = F / L",
+        "reason": "الجمع لا يعطي عزما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "MO = F + L",
+        "reason": "القسمة معكوسة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the previous example, the length of the perpendicular from O to the line of action of F is:",
+      "source_pages": "page 12",
+      "options": [
+       "1.3 length unit",
+       "2.6 length unit",
+       "5 length unit",
+       "13 length unit"
+      ],
+      "correct_index": 1,
+      "answer": "2.6 length unit",
+      "explanation": "L = 13 / 5 = 2.6 وحدة طول.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.3 length unit",
+        "reason": "13 هو مقدار العزم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5 length unit",
+        "reason": "1.3 نصف القيمة الصحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "13 length unit",
+        "reason": "5 هو مقدار القوة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A force of magnitude 50 Newton acts at a perpendicular distance 8 cm from point A. The norm of its moment about A is:",
+      "source_pages": "page 17",
+      "options": [
+       "58 Newton . cm",
+       "6.25 Newton . cm",
+       "400 Newton",
+       "400 Newton . cm"
+      ],
+      "correct_index": 3,
+      "answer": "400 Newton . cm",
+      "explanation": "العزم = 50 × 8 = 400 نيوتن.سم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "58 Newton . cm",
+        "reason": "القسمة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6.25 Newton . cm",
+        "reason": "الوحدة يجب أن تكون قوة × طول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "400 Newton",
+        "reason": "الجمع لا يعطي عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 3, the sum of the moments of the three forces about B equals:",
+      "source_pages": "page 14",
+      "options": [
+       "12 k",
+       "-12 k",
+       "-3 k",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "-12 k",
+      "explanation": "المجموع -3 - 5 - 4 = -12 k.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12 k",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-3 k",
+        "reason": "هذا عزم القوة الأولى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "لا ينعدم المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment arm is the perpendicular distance from the point to the line of action of the force.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا تعريف L."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force increases when its moment arm decreases for the same force.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "العزم يتناسب طرديا مع ذراع العزم."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of a force about a point on its line of action equals ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "zero"
+      ],
+      "explanation": "الذراع صفر."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the sum of the moments of a system of forces about A equals the sum about B, then the line of action of the resultant is .............. to AB",
+      "source_pages": "page 16",
+      "options": [],
+      "answers": [
+       "parallel"
+      ],
+      "explanation": "استنتاج الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State Varignon's theorem and prove the general theorem of moments for a system of forces acting at one point.",
+      "source_pages": "page 12",
+      "options": [],
+      "correct_answer": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى F1 حتى Fn تؤثر في النقطة A وكان r = OA فإن مجموع عزومها حول O يساوي r × F1 + r × F2 + ... + r × Fn = r × (F1 + ... + Fn) = r × R أي عزم المحصلة حول النقطة نفسها.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The point about which the moment is calculated is called the:",
+      "source_pages": "page 10",
+      "options": [
+       "moment arm",
+       "moment centre",
+       "moment axis",
+       "resultant point"
+      ],
+      "correct_index": 1,
+      "answer": "moment centre",
+      "explanation": "النقطة O تسمى مركز العزم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "moment arm",
+        "reason": "ذراع العزم هو المسافة العمودية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "moment axis",
+        "reason": "محور العزم هو العمودي على المستوى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "resultant point",
+        "reason": "لا يوجد اسم resultant point"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If a force rotates a body about a point in the anticlockwise direction, the algebraic measure of its moment is:",
+      "source_pages": "page 11",
+      "options": [
+       "negative",
+       "positive",
+       "zero",
+       "undefined"
+      ],
+      "correct_index": 1,
+      "answer": "positive",
+      "explanation": "عكس عقارب الساعة موجب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "negative",
+        "reason": "الإشارة السالبة للاتجاه المعاكس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "ليست صفرا لأن هناك دوران"
+       },
+       {
+        "option_index": 3,
+        "option_text": "undefined",
+        "reason": "العزم معرف دائما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Varignon's theorem states that the moment of a force about a point equals:",
+      "source_pages": "page 12",
+      "options": [
+       "zero always",
+       "the product of the moments of its components",
+       "the sum of the moments of its components about the same point",
+       "the moment of the resultant of the components about another point"
+      ],
+      "correct_index": 2,
+      "answer": "the sum of the moments of its components about the same point",
+      "explanation": "نظرية العزم: عزم القوة يساوي مجموع عزوم مركباتها حول النقطة نفسها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero always",
+        "reason": "الضرب لا الجمع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the product of the moments of its components",
+        "reason": "النقطة نفسها لا نقطة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the moment of the resultant of the components about another point",
+        "reason": "ليست صفرا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force F = 4j Newton acts at a point whose position vector is 5i meter. Its moment about the origin equals:",
+      "source_pages": "page 17",
+      "options": [
+       "20 k Newton . meter",
+       "-20 k Newton . meter",
+       "9 k Newton . meter",
+       "zero"
+      ],
+      "correct_index": 0,
+      "answer": "20 k Newton . meter",
+      "explanation": "5i × 4j = 20k.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "-20 k Newton . meter",
+        "reason": "الإشارة خطأ لأن الدوران موجب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9 k Newton . meter",
+        "reason": "الجمع لا يعطي عزما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "العزم لا ينعدم لأن ذراع العزم 5 متر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force about a point does not depend on:",
+      "source_pages": "page 11",
+      "options": [
+       "the direction of the force",
+       "the magnitude of the force",
+       "the position of the point of application along the line of action of the force",
+       "the perpendicular distance from the point to the line of action"
+      ],
+      "correct_index": 2,
+      "answer": "the position of the point of application along the line of action of the force",
+      "explanation": "العزم يعتمد على F و L فقط، وأي نقطة على خط العمل تعطي العزم نفسه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the direction of the force",
+        "reason": "هذا هو العنصر الذي لا يؤثر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the magnitude of the force",
+        "reason": "المقدار يؤثر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the perpendicular distance from the point to the line of action",
+        "reason": "المسافة العمودية تؤثر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The unit of the moment may be Newton . meter.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "وحدة قوة × وحدة طول."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the moment of a force about B equals the negative of its moment about D, the line of action bisects BD.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "استنتاج الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force F = 6i + 8j acting at A (2, 1) about the origin equals .............. k",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "10"
+      ],
+      "explanation": "2 × 8 - 1 × 6 = 10."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force F = i + 2j acting at A (0, 3) about B (0, 1) equals .............. k",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": [
+       "-2"
+      ],
+      "explanation": "r = (0, 2) و 0×2 - 2×1 = -2."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If the moment of a force about B equals its moment about C, what can you deduce about the line of action? And what if the two moments are equal and opposite?",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ينصف القطعة BD، لأن تساوي المقدارين وتعاكس الإشارتين يعني أن النقطة المنتصفة لها العزم نفسه من الجهتين. وهذا التعميم ينطبق على منظومة قوى مستوية وليس على قوة واحدة فقط.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ين"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The straight line passing through the point and perpendicular to the plane containing the force and the point is called the:",
+      "source_pages": "page 10",
+      "options": [
+       "line of action",
+       "resultant reaction",
+       "moment arm",
+       "moment axis"
+      ],
+      "correct_index": 3,
+      "answer": "moment axis",
+      "explanation": "تعريف محور العزم في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "line of action",
+        "reason": "ذراع العزم طول"
+       },
+       {
+        "option_index": 1,
+        "option_text": "resultant reaction",
+        "reason": "خط العمل يمر بالقوة نفسها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "moment arm",
+        "reason": "هذا مفهوم في الاستاتيكا لكنه ليس محور العزم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If a force rotates a body about a point in the clockwise direction, the algebraic measure of its moment is:",
+      "source_pages": "page 11",
+      "options": [
+       "always 1",
+       "negative",
+       "positive",
+       "zero"
+      ],
+      "correct_index": 1,
+      "answer": "negative",
+      "explanation": "مع عقارب الساعة سالب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "always 1",
+        "reason": "الموجب لعكس عقارب الساعة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "positive",
+        "reason": "ليست صفرا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The algebraic sum of the moments of a system of forces acting at a point about any point equals:",
+      "source_pages": "page 13",
+      "options": [
+       "the sum of the magnitudes of the forces",
+       "zero always",
+       "the moment of one force only",
+       "the moment of the resultant of these forces about the same point"
+      ],
+      "correct_index": 3,
+      "answer": "the moment of the resultant of these forces about the same point",
+      "explanation": "نظرية العزم العامة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the sum of the magnitudes of the forces",
+        "reason": "مجموع المقادير ليس عزما"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero always",
+        "reason": "لا تكون صفرا إلا في حالات خاصة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the moment of one force only",
+        "reason": "لا تخص قوة واحدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A door is hinged at A. The moment of a force about A is greatest when the force is:",
+      "source_pages": "page 17",
+      "options": [
+       "inclined at 30 degrees at the hinge",
+       "perpendicular to the door and applied at the farthest point from A",
+       "parallel to the door",
+       "applied at the hinge"
+      ],
+      "correct_index": 1,
+      "answer": "perpendicular to the door and applied at the farthest point from A",
+      "explanation": "ذراع العزم أكبر ما يمكن عند التعامد وأبعد نقطة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "inclined at 30 degrees at the hinge",
+        "reason": "القوة عند المفصل ذراعها صفر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "parallel to the door",
+        "reason": "الزاوية الصغيرة تقلل ذراع العزم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "applied at the hinge",
+        "reason": "القوة الموازية للباب ذراعها صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force F = -2i + 3j acts at A (4, -3). Its moment about B (3, 1) equals:",
+      "source_pages": "page 15",
+      "options": [
+       "11 k",
+       "5 k",
+       "-11 k",
+       "-5 k"
+      ],
+      "correct_index": 3,
+      "answer": "-5 k",
+      "explanation": "r = (1, -4) و r x F = 3 - 8 = -5 k.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11 k",
+        "reason": "حساب خاطئ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5 k",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-11 k",
+        "reason": "حساب خاطئ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The sum of the moments of concurrent forces about a point equals the moment of their resultant about the same point.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نظرية العزم العامة."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The resultant of the forces F1, F2, F3 acting at A in example 6 is 4i + 3j.",
+      "source_pages": "page 16",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "جمع المتجهات: 2+5-3=4 و -1+2+2=3."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A clockwise rotation gives an algebraic measure of the moment that is ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "negative"
+      ],
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A force of 200 Newton acts at a moment arm 2.5 meter. The norm of its moment equals .............. Newton . meter",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "500"
+      ],
+      "explanation": "200 × 2.5 = 500."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A force F = 3i + 4j acts at A (-1, 3). Find its moment about the origin and the perpendicular distance from the origin to its line of action, and explain the meaning of the sign.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k- . وطول العمودي من الأصل على خط العمل L = 13 ÷ 5 = 2.6 وحدة طول، لأن مقدار القوة = جذر(9+16) = 5.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The moment of a force is a:",
+      "source_pages": "page 10",
+      "options": [
+       "dimensionless number",
+       "scalar quantity",
+       "unit vector only",
+       "vector quantity"
+      ],
+      "correct_index": 3,
+      "answer": "vector quantity",
+      "explanation": "الكتاب ينص أن العزم كمية متجهة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "dimensionless number",
+        "reason": "ليس متجه وحدة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "scalar quantity",
+        "reason": "له اتجاه ومقدار فهو متجه"
+       },
+       {
+        "option_index": 2,
+        "option_text": "unit vector only",
+        "reason": "له وحدة قياس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The moment of a force about a point on its line of action equals:",
+      "source_pages": "page 11",
+      "options": [
+       "F L",
+       "the norm of the force",
+       "zero",
+       "the weight of the body"
+      ],
+      "correct_index": 2,
+      "answer": "zero",
+      "explanation": "ذراع العزم يساوي صفرا فالعزم صفر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "F L",
+        "reason": "F L تحتاج ذراعا غير صفرية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the norm of the force",
+        "reason": "ذراع العزم صفر هنا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the weight of the body",
+        "reason": "الوزن ليس عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the moment of a force about B equals its moment about C, then the line of action of the force is:",
+      "source_pages": "page 15",
+      "options": [
+       "parallel to BC",
+       "bisecting BC",
+       "passing through the midpoint of BC",
+       "perpendicular to BC"
+      ],
+      "correct_index": 0,
+      "answer": "parallel to BC",
+      "explanation": "الاستنتاج في الكتاب: خط العمل مواز لـ BC.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "bisecting BC",
+        "reason": "التعامد يعطي عزوم متعاكسة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "passing through the midpoint of BC",
+        "reason": "التنصيف يحتاج عزومين متساويين ومتعاكسين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "perpendicular to BC",
+        "reason": "المرور بالمنتصف يحتاج التساوي والتعاكس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The algebraic measure of the moment in example 2 of the book equals:",
+      "source_pages": "page 13",
+      "options": [
+       "(200 root 3 + 50) Newton . meter",
+       "-50 Newton . meter",
+       "-(200 root 3 + 50) Newton . meter",
+       "-200 Newton . meter"
+      ],
+      "correct_index": 2,
+      "answer": "-(200 root 3 + 50) Newton . meter",
+      "explanation": "الناتج في الكتاب: -200 جذر 3 - 50.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(200 root 3 + 50) Newton . meter",
+        "reason": "هذا جزء من الناتج فقط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "-50 Newton . meter",
+        "reason": "الإشارة موجبة خطأ والدوران مع عقارب الساعة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-200 Newton . meter",
+        "reason": "هذا جزء من الناتج فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force is a scalar quantity.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "العزم كمية متجهة."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the sum of the moments of a system of forces about a point vanishes, the resultant must be the zero vector.",
+      "source_pages": "page 16",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قد تكون النقطة على خط عمل المحصلة."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of a force about a point is given by MO = F x ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "L"
+      ],
+      "explanation": "ذراع العزم L."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force F = 3i + 4j acting at A (-1, 3) about the origin equals .............. k",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "-13"
+      ],
+      "explanation": "(-1)(4) - (3)(3) = -13."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the moment of a force about a point and write its vector relation, explaining each symbol.",
+      "source_pages": "page 10",
+      "options": [],
+      "correct_answer": "العزم هو قدرة القوة على إدارة الجسم حول نقطة، ويقاس بالعلاقة MO = r × F حيث r متجه موضع أي نقطة على خط عمل القوة بالنسبة لمركز العزم O، و F متجه القوة. والنقطة O تسمى مركز العزم، والخط المار بها العمودي على المستوى الذي يحوي القوة و O يسمى محور العزم. والعزم كمية متجهة، واتجاهه بقاعدة اليد اليمنى، ومقداره يساوي حاصل ضرب القوة في ذراع العزم.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "العزم هو قدرة القوة على إدارة الجسم حول نقطة، ويقاس بالعلاقة MO = r × F حيث r متجه موضع أي نقطة على خط عمل القوة بالنسبة لمركز العزم O، و F متجه القوة. والنقطة O تسمى مركز العزم، والخط المار بها العمودي على المستوى الذي "
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to use the theorem of moments to prove that the resultant of a system of forces passes through a given point.",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "نحسب مجموع عزوم القوى حول النقطة المطلوبة جبريا. فإذا كان المجموع صفرا فإن عزم المحصلة حول تلك النقطة يساوي صفرا حسب النظرية العامة للعزوم، وهذا يعني أن خط عمل المحصلة يمر بتلك النقطة، أو أن المحصلة تساوي المتجه الصفري. مثال الكتاب: في المستطيل ABCD حيث AB = 6 و BC = 8 والقوى 4 و 5 و 3 و 3 نيوتن على AB و BE و DC و AD، كان مجموع العزوم حول E يساوي -24 + 6 + 18 = صفر، فاستنتجنا أن المحصلة تمر بـ E.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نحسب مجموع عزوم القوى حول النقطة المطلوبة جبريا. فإذا كان المجموع صفرا فإن عزم المحصلة حول تلك النقطة يساوي صفرا حسب النظرية العامة للعزوم، وهذا يعني أن خط عمل المحصلة يمر بتلك النقطة، أو أن المحصلة تساوي المتجه الصفري. "
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The direction of the moment vector is determined by:",
+      "source_pages": "page 10",
+      "options": [
+       "the right-hand rule",
+       "the left-hand rule",
+       "the direction of the force only",
+       "the direction of the weight"
+      ],
+      "correct_index": 0,
+      "answer": "the right-hand rule",
+      "explanation": "الكتاب: وفق قاعدة اليد اليمنى للضرب الاتجاهي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the left-hand rule",
+        "reason": "القاعدة المستخدمة هي اليد اليمنى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the direction of the force only",
+        "reason": "اتجاه القوة وحده لا يحدد اتجاه العزم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the direction of the weight",
+        "reason": "الوزن ليس له علاقة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The measuring unit of the moment of a force may be:",
+      "source_pages": "page 11",
+      "options": [
+       "Newton",
+       "meter",
+       "Newton per meter",
+       "Newton . meter"
+      ],
+      "correct_index": 3,
+      "answer": "Newton . meter",
+      "explanation": "وحدة العزم = وحدة قوة × وحدة طول.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Newton",
+        "reason": "النيوتن وحدة قوة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "meter",
+        "reason": "المتر وحدة طول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Newton per meter",
+        "reason": "القسمة على الطول لا تعطي عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the moment of a force about B equals the negative of its moment about D, then the line of action of the force:",
+      "source_pages": "page 15",
+      "options": [
+       "is parallel to BD",
+       "bisects BD",
+       "is perpendicular to BD",
+       "passes through B only"
+      ],
+      "correct_index": 1,
+      "answer": "bisects BD",
+      "explanation": "الاستنتاج: خط العمل ينصف BD.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "is parallel to BD",
+        "reason": "التوازي يحتاج تساويا في الإشارة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "is perpendicular to BD",
+        "reason": "التعامد ليس النتيجة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "passes through B only",
+        "reason": "لا يمر بـ B بالضرورة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 4, the sum of the moments of the forces about point E equals:",
+      "source_pages": "page 15",
+      "options": [
+       "6 Newton . cm",
+       "48 Newton . cm",
+       "-24 Newton . cm",
+       "zero, so the resultant passes through E"
+      ],
+      "correct_index": 3,
+      "answer": "zero, so the resultant passes through E",
+      "explanation": "المجموع = -24 + 6 + 18 = صفر فالمحصلة تمر بـ E.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6 Newton . cm",
+        "reason": "هذا جزء من الحساب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "48 Newton . cm",
+        "reason": "هذا جزء من الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-24 Newton . cm",
+        "reason": "هذا جزء من الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force about any point on its line of action is zero.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ذراع العزم يساوي صفرا في هذه الحالة."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the moment of a force about B equals its moment about C, the line of action of the force is perpendicular to BC.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يكون موازيا لـ BC."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A force of 60 Newton acts at a perpendicular distance 3 meter from O. The norm of its moment about O equals .............. Newton . meter",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "180"
+      ],
+      "explanation": "60 × 3 = 180."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "According to Varignon's theorem the moment of a force equals the sum of the moments of its .............. about the same point",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "components"
+      ],
+      "explanation": "نص النظرية."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the meaning of the moment arm and how the norm of the moment is calculated, then show when the moment vanishes.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "ذراع العزم L هو طول القطعة العمودية المسقطة من مركز العزم على خط عمل القوة، أي L = ||r|| sin i حيث i الزاوية بين r و F. ونورم العزم = F × L. ويلاحظ أن العزم ينعدم إذا مر خط عمل القوة بمركز العزم، لأن ذراع العزم يصبح صفرا، وكذلك إذا كانت القوة نفسها صفرا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "ذراع العزم L هو طول القطعة العمودية المسقطة من مركز العزم على خط عمل القوة، أي L = ||r|| sin i حيث i الزاوية بين r و F. ونورم العزم = F × L. ويلاحظ أن العزم ينعدم إذا مر خط عمل القوة بمركز العزم، لأن ذراع العزم يصبح صفرا"
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Two forces act at the same point. Explain how to find the sum of their moments about a point B using vectors, and how to check the result with the moment of the resultant.",
+      "source_pages": "page 14",
+      "options": [],
+      "correct_answer": "نوجد متجه الموضع r من B إلى نقطة تأثير القوى، ثم نحسب عزم كل قوة بالعلاقة M = r × F، أي في المستوى r_x F_y - r_y F_x، ونجمع العزمين جبريا. ثم نجمع القوتين جمعا اتجاهيا لنحصل على المحصلة R ونحسب عزمها r × R. ووفق النظرية العامة للعزوم يجب أن يتساوى الناتجان. مثال الكتاب: القوى (1,2) و (1,3) و (4,4) تؤثر في A(-2,1) و r بالنسبة لـ B(0,2) يساوي (-2,-1)، فكانت العزوم -3 و -5 و -4 ومجموعها -12، ومحصلة القوى (6,9) وعزمها -12 أيضا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نوجد متجه الموضع r من B إلى نقطة تأثير القوى، ثم نحسب عزم كل قوة بالعلاقة M = r × F، أي في المستوى r_x F_y - r_y F_x، ونجمع العزمين جبريا. ثم نجمع القوتين جمعا اتجاهيا لنحصل على المحصلة R ونحسب عزمها r × R. ووفق النظرية "
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The moment arm L of a force about a point is:",
+      "source_pages": "page 11",
+      "options": [
+       "the distance between the two ends of the force",
+       "the length of the force vector",
+       "the distance between two bodies",
+       "the perpendicular distance from the point to the line of action of the force"
+      ],
+      "correct_index": 3,
+      "answer": "the perpendicular distance from the point to the line of action of the force",
+      "explanation": "L هي طول القطعة العمودية من النقطة على خط عمل القوة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the distance between the two ends of the force",
+        "reason": "طول متجه القوة هو المقدار F"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the length of the force vector",
+        "reason": "المسافة بين جسمين لا تحدد ذراعا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the distance between two bodies",
+        "reason": "هذا هو التعريف الصحيح لذراع العزم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A force F = 3i + 4j acts at the point A (-1, 3). The moment of F about the origin is:",
+      "source_pages": "page 11",
+      "options": [
+       "-13 k",
+       "7 k",
+       "13 k",
+       "-7 k"
+      ],
+      "correct_index": 0,
+      "answer": "-13 k",
+      "explanation": "r = (-1, 3) و MO = r x F = (-1)(4) - (3)(3) = -13 k.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "7 k",
+        "reason": "هذا ناتج حساب خاطئ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "13 k",
+        "reason": "الإشارة خطأ فالناتج سالب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "-7 k",
+        "reason": "الإشارة والمقدار خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the sum of the moments of a system of coplanar forces about a point C vanishes, then:",
+      "source_pages": "page 16",
+      "options": [
+       "the body must be at rest",
+       "the resultant must be parallel to the plane",
+       "either C lies on the line of action of the resultant or the resultant is the zero vector",
+       "the forces must be equal"
+      ],
+      "correct_index": 2,
+      "answer": "either C lies on the line of action of the resultant or the resultant is the zero vector",
+      "explanation": "الملاحظة في الكتاب نصت على الحالتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the body must be at rest",
+        "reason": "هذا ليس الشرط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the resultant must be parallel to the plane",
+        "reason": "تساوي القوى ليس لازما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the forces must be equal",
+        "reason": "السكون ليس نتيجة حتمية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the forces F1, F2, F3 act at the same point A and their resultant is R, then the sum of their moments about O equals:",
+      "source_pages": "page 13",
+      "options": [
+       "the moment of R about O",
+       "the sum of their magnitudes",
+       "zero",
+       "the moment of F1 about O only"
+      ],
+      "correct_index": 0,
+      "answer": "the moment of R about O",
+      "explanation": "هذا برهان نظرية العزم في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the sum of their magnitudes",
+        "reason": "لا تخص F1 وحدها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "لا تنعدم عموما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the moment of F1 about O only",
+        "reason": "مجموع المقادير ليس عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "An anticlockwise rotation gives a positive algebraic measure of the moment.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force of 20 Newton with a moment arm 3 meter produces a moment of 60 Newton . meter.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "20 × 3 = 60."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force 4j Newton acting at the point whose position vector is 5i meter about the origin equals .............. k Newton . meter",
+      "source_pages": "page 17",
+      "options": [],
+      "answers": [
+       "20"
+      ],
+      "explanation": "5i × 4j = 20k."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The measuring unit of the moment in the SI system is Newton . ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "meter"
+      ],
+      "explanation": "وحدة قوة × وحدة طول."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the sign convention of the algebraic measure of the moment and give the measuring units of the moment.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب وحدة قوة في وحدة طول، مثل نيوتن.متر أو داين.سم أو كجم.ثقل.متر.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا أدارت القوة الجسم حول النقطة عكس عقارب الساعة يكون القياس الجبري للعزم موجبا، ويكون متجه العزم في اتجاه المتجه C. وإذا أدارته مع عقارب الساعة يكون القياس سالباويكون المتجه في اتجاه C- . ووحدة قياس العزم هي حاصل ضرب و"
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is the moment of a force about a point?",
+      "source_pages": "page 10",
+      "options": [
+       "The sum of the force and the distance",
+       "The weight of the body divided by its mass",
+       "The ability of the force to rotate the body about that point",
+       "The ability of the force to move the body in a straight line"
+      ],
+      "correct_index": 2,
+      "answer": "The ability of the force to rotate the body about that point",
+      "explanation": "الكتاب: العزم هو قدرة القوة على إدارة الجسم حول النقطة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "The sum of the force and the distance",
+        "reason": "هذا هو الأثر الانتقالي وليس الدوراني"
+       },
+       {
+        "option_index": 1,
+        "option_text": "The weight of the body divided by its mass",
+        "reason": "العزم حاصل ضرب لا مجموع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "The ability of the force to move the body in a straight line",
+        "reason": "الوزن على الكتلة عجلة الجذب"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The norm of the moment of a force is given by:",
+      "source_pages": "page 11",
+      "options": [
+       "MO = L / F",
+       "MO = F L",
+       "MO = F / L",
+       "MO = F + L"
+      ],
+      "correct_index": 1,
+      "answer": "MO = F L",
+      "explanation": "نورم العزم = حاصل ضرب القوة في ذراع العزم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "MO = L / F",
+        "reason": "القسمة لا تعطي عزما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "MO = F / L",
+        "reason": "الجمع لا يعطي عزما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "MO = F + L",
+        "reason": "القسمة معكوسة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the previous example, the length of the perpendicular from O to the line of action of F is:",
+      "source_pages": "page 12",
+      "options": [
+       "1.3 length unit",
+       "2.6 length unit",
+       "5 length unit",
+       "13 length unit"
+      ],
+      "correct_index": 1,
+      "answer": "2.6 length unit",
+      "explanation": "L = 13 / 5 = 2.6 وحدة طول.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.3 length unit",
+        "reason": "13 هو مقدار العزم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5 length unit",
+        "reason": "1.3 نصف القيمة الصحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "13 length unit",
+        "reason": "5 هو مقدار القوة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A force of magnitude 50 Newton acts at a perpendicular distance 8 cm from point A. The norm of its moment about A is:",
+      "source_pages": "page 17",
+      "options": [
+       "58 Newton . cm",
+       "6.25 Newton . cm",
+       "400 Newton",
+       "400 Newton . cm"
+      ],
+      "correct_index": 3,
+      "answer": "400 Newton . cm",
+      "explanation": "العزم = 50 × 8 = 400 نيوتن.سم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "58 Newton . cm",
+        "reason": "القسمة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6.25 Newton . cm",
+        "reason": "الوحدة يجب أن تكون قوة × طول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "400 Newton",
+        "reason": "الجمع لا يعطي عزما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 3, the sum of the moments of the three forces about B equals:",
+      "source_pages": "page 14",
+      "options": [
+       "12 k",
+       "-12 k",
+       "-3 k",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "-12 k",
+      "explanation": "المجموع -3 - 5 - 4 = -12 k.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12 k",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-3 k",
+        "reason": "هذا عزم القوة الأولى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "لا ينعدم المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment arm is the perpendicular distance from the point to the line of action of the force.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا تعريف L."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force increases when its moment arm decreases for the same force.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "العزم يتناسب طرديا مع ذراع العزم."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of a force about a point on its line of action equals ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "zero"
+      ],
+      "explanation": "الذراع صفر."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the sum of the moments of a system of forces about A equals the sum about B, then the line of action of the resultant is .............. to AB",
+      "source_pages": "page 16",
+      "options": [],
+      "answers": [
+       "parallel"
+      ],
+      "explanation": "استنتاج الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State Varignon's theorem and prove the general theorem of moments for a system of forces acting at one point.",
+      "source_pages": "page 12",
+      "options": [],
+      "correct_answer": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى F1 حتى Fn تؤثر في النقطة A وكان r = OA فإن مجموع عزومها حول O يساوي r × F1 + r × F2 + ... + r × Fn = r × (F1 + ... + Fn) = r × R أي عزم المحصلة حول النقطة نفسها.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نظرية فارينيون: عزم القوة حول نقطة يساوي مجموع عزوم مركباتها حول النقطة نفسها، ويمكن إثباتها بكتابة F = Fx i + Fy j و r = (x, y) فيكون MO = (x Fy) k + (-y Fx) k أي مجموع عزمي المركبتين. أما النظرية العامة: إذا كانت القوى"
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation of the moment of a force F about point O is:",
+      "source_pages": "page 10",
+      "options": [
+       "MO = r + F",
+       "MO = F / r",
+       "MO = r - F",
+       "MO = r x F"
+      ],
+      "correct_index": 3,
+      "answer": "MO = r x F",
+      "explanation": "العلاقة المعطاة في الكتاب MO = r × F.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "MO = r + F",
+        "reason": "العزم ضرب اتجاهي لا جمع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "MO = F / r",
+        "reason": "القسمة على r لا تعطي عزما"
+       },
+       {
+        "option_index": 2,
+        "option_text": "MO = r - F",
+        "reason": "الطرح لا يعطي عزما"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If a force rotates a body about a point in the anticlockwise direction, the algebraic measure of its moment is:",
+      "source_pages": "page 11",
+      "options": [
+       "negative",
+       "positive",
+       "zero",
+       "undefined"
+      ],
+      "correct_index": 1,
+      "answer": "positive",
+      "explanation": "عكس عقارب الساعة موجب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "negative",
+        "reason": "الإشارة السالبة للاتجاه المعاكس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "ليست صفرا لأن هناك دوران"
+       },
+       {
+        "option_index": 3,
+        "option_text": "undefined",
+        "reason": "العزم معرف دائما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Varignon's theorem states that the moment of a force about a point equals:",
+      "source_pages": "page 12",
+      "options": [
+       "zero always",
+       "the product of the moments of its components",
+       "the sum of the moments of its components about the same point",
+       "the moment of the resultant of the components about another point"
+      ],
+      "correct_index": 2,
+      "answer": "the sum of the moments of its components about the same point",
+      "explanation": "نظرية العزم: عزم القوة يساوي مجموع عزوم مركباتها حول النقطة نفسها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "zero always",
+        "reason": "الضرب لا الجمع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the product of the moments of its components",
+        "reason": "النقطة نفسها لا نقطة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the moment of the resultant of the components about another point",
+        "reason": "ليست صفرا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force F = 4j Newton acts at a point whose position vector is 5i meter. Its moment about the origin equals:",
+      "source_pages": "page 17",
+      "options": [
+       "20 k Newton . meter",
+       "-20 k Newton . meter",
+       "9 k Newton . meter",
+       "zero"
+      ],
+      "correct_index": 0,
+      "answer": "20 k Newton . meter",
+      "explanation": "5i × 4j = 20k.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "-20 k Newton . meter",
+        "reason": "الإشارة خطأ لأن الدوران موجب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9 k Newton . meter",
+        "reason": "الجمع لا يعطي عزما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "العزم لا ينعدم لأن ذراع العزم 5 متر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The moment of a force about a point does not depend on:",
+      "source_pages": "page 11",
+      "options": [
+       "the direction of the force",
+       "the magnitude of the force",
+       "the position of the point of application along the line of action of the force",
+       "the perpendicular distance from the point to the line of action"
+      ],
+      "correct_index": 2,
+      "answer": "the position of the point of application along the line of action of the force",
+      "explanation": "العزم يعتمد على F و L فقط، وأي نقطة على خط العمل تعطي العزم نفسه.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the direction of the force",
+        "reason": "هذا هو العنصر الذي لا يؤثر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the magnitude of the force",
+        "reason": "المقدار يؤثر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the perpendicular distance from the point to the line of action",
+        "reason": "المسافة العمودية تؤثر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The unit of the moment may be Newton . meter.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "وحدة قوة × وحدة طول."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the moment of a force about B equals the negative of its moment about D, the line of action bisects BD.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "استنتاج الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force F = 6i + 8j acting at A (2, 1) about the origin equals .............. k",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "10"
+      ],
+      "explanation": "2 × 8 - 1 × 6 = 10."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The moment of the force F = i + 2j acting at A (0, 3) about B (0, 1) equals .............. k",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": [
+       "-2"
+      ],
+      "explanation": "r = (0, 2) و 0×2 - 2×1 = -2."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If the moment of a force about B equals its moment about C, what can you deduce about the line of action? And what if the two moments are equal and opposite?",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ينصف القطعة BD، لأن تساوي المقدارين وتعاكس الإشارتين يعني أن النقطة المنتصفة لها العزم نفسه من الجهتين. وهذا التعميم ينطبق على منظومة قوى مستوية وليس على قوة واحدة فقط.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا تساوى عزم القوة حول B مع عزمها حول C فإن خط عمل القوة يكون موازيا للقطعة BC، لأن العزمين متساويان في المقدار والإشارة فلا يكون هناك ميل يؤدي إلى اختلاف. وإذا كان عزمها حول B يساوي سالب عزمها حول D فإن خط عمل القوة ين"
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The point about which the moment is calculated is called the:",
+      "source_pages": "page 10",
+      "options": [
+       "moment arm",
+       "moment centre",
+       "moment axis",
+       "resultant point"
+      ],
+      "correct_index": 1,
+      "answer": "moment centre",
+      "explanation": "النقطة O تسمى مركز العزم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "moment arm",
+        "reason": "ذراع العزم هو المسافة العمودية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "moment axis",
+        "reason": "محور العزم هو العمودي على المستوى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "resultant point",
+        "reason": "لا يوجد اسم resultant point"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "am3-u1-l1-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "am3-u1-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If a force rotates a body about a point in the clockwise direction, the algebraic measure of its moment is:",
+      "source_pages": "page 11",
+      "options": [
+       "always 1",
+       "negative",
+       "positive",
+       "zero"
+      ],
+      "correct_index": 1,
+      "answer": "negative",
+      "explanation": "مع عقارب الساعة سالب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "always 1",
+        "reason": "الموجب لعكس عقارب الساعة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "positive",
+        "reason": "ليست صفرا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The algebraic sum of the moments of a system of forces acting at a point about any point equals:",
+      "source_pages": "page 13",
+      "options": [
+       "the sum of the magnitudes of the forces",
+       "zero always",
+       "the moment of one force only",
+       "the moment of the resultant of these forces about the same point"
+      ],
+      "correct_index": 3,
+      "answer": "the moment of the resultant of these forces about the same point",
+      "explanation": "نظرية العزم العامة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the sum of the magnitudes of the forces",
+        "reason": "مجموع المقادير ليس عزما"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero always",
+        "reason": "لا تكون صفرا إلا في حالات خاصة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the moment of one force only",
+        "reason": "لا تخص قوة واحدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A door is hinged at A. The moment of a force about A is greatest when the force is:",
+      "source_pages": "page 17",
+      "options": [
+       "inclined at 30 degrees at the hinge",
+       "perpendicular to the door and applied at the farthest point from A",
+       "parallel to the door",
+       "applied at the hinge"
+      ],
+      "correct_index": 1,
+      "answer": "perpendicular to the door and applied at the farthest point from A",
+      "explanation": "ذراع العزم أكبر ما يمكن عند التعامد وأبعد نقطة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "inclined at 30 degrees at the hinge",
+        "reason": "القوة عند المفصل ذراعها صفر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "parallel to the door",
+        "reason": "الزاوية الصغيرة تقلل ذراع العزم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "applied at the hinge",
+        "reason": "القوة الموازية للباب ذراعها صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A force F = -2i + 3j acts at A (4, -3). Its moment about B (3, 1) equals:",
+      "source_pages": "page 15",
+      "options": [
+       "11 k",
+       "5 k",
+       "-11 k",
+       "-5 k"
+      ],
+      "correct_index": 3,
+      "answer": "-5 k",
+      "explanation": "r = (1, -4) و r x F = 3 - 8 = -5 k.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11 k",
+        "reason": "حساب خاطئ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5 k",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-11 k",
+        "reason": "حساب خاطئ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The sum of the moments of concurrent forces about a point equals the moment of their resultant about the same point.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نظرية العزم العامة."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The resultant of the forces F1, F2, F3 acting at A in example 6 is 4i + 3j.",
+      "source_pages": "page 16",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "جمع المتجهات: 2+5-3=4 و -1+2+2=3."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A clockwise rotation gives an algebraic measure of the moment that is ..............",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "negative"
+      ],
+      "explanation": "نص الكتاب."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A force of 200 Newton acts at a moment arm 2.5 meter. The norm of its moment equals .............. Newton . meter",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "500"
+      ],
+      "explanation": "200 × 2.5 = 500."
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A force F = 3i + 4j acts at A (-1, 3). Find its moment about the origin and the perpendicular distance from the origin to its line of action, and explain the meaning of the sign.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k- . وطول العمودي من الأصل على خط العمل L = 13 ÷ 5 = 2.6 وحدة طول، لأن مقدار القوة = جذر(9+16) = 5.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "r = OA = (-1, 3)، و MO = r × F = (-1)(4) - (3)(3) = -13، أي -13 k. فنورم العزم 13 وحدة عزم، والقياس الجبري -13. والإشارة السالبة تعني أن القوة تدير الجسم حول نقطة الأصل في اتجاه عقارب الساعة، أي أن متجه العزم في اتجاه k-"
+     }
+    },
+    {
+     "question_id": "am3-u1-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "am3-u1-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The straight line passing through the point and perpendicular to the plane containing the force and the point is called the:",
+      "source_pages": "page 10",
+      "options": [
+       "line of action",
+       "resultant reaction",
+       "moment arm",
+       "moment axis"
+      ],
+      "correct_index": 3,
+      "answer": "moment axis",
+      "explanation": "تعريف محور العزم في الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "line of action",
+        "reason": "ذراع العزم طول"
+       },
+       {
+        "option_index": 1,
+        "option_text": "resultant reaction",
+        "reason": "خط العمل يمر بالقوة نفسها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "moment arm",
+        "reason": "هذا مفهوم في الاستاتيكا لكنه ليس محور العزم"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
