@@ -622,7 +622,8 @@
     ministry_assessment: 'تقييم رسمي من الوزارة — كتاب الأداءات والتقييمات',
     official_model_paper: 'نموذج رسمي منشور',
     published_monthly_model: 'نموذج شهري منشور',
-    training: 'نماذج تدريبية'
+    training: 'نماذج تدريبية',
+    generated_practice: 'تدريب مولَّد من شرح الدرس — مش من الوزارة'
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
 
