@@ -56,6 +56,9 @@ def stale(q):
             n += 1
             continue
         seen.add(k)
+        r = w.get('reason')
+        if not isinstance(r, str) or not r.strip():
+            n += 1
     return n
 
 
@@ -80,6 +83,7 @@ def repair(q):
     ci = q['correct_index']
     kept = []
     seen = set()
+    filled = 0
     for w in q.get('wrong_options') or []:
         i, t = w.get('option_index'), w.get('option_text')
         if not isinstance(t, str) or t not in opts:
@@ -89,6 +93,13 @@ def repair(q):
             continue                      # بيشاور على الصح أو مكرر
         if not isinstance(i, int) or i != k:
             w['option_index'] = k
+        r = w.get('reason')
+        if not isinstance(r, str) or not r.strip():
+            fresh = reason_for(q, t)
+            if fresh is None:
+                continue                  # مفيش شرح → البند يتشال
+            w['reason'] = fresh
+            filled += 1
         seen.add(k)
         kept.append(w)
     added = 0
@@ -103,13 +114,13 @@ def repair(q):
         added += 1
     kept.sort(key=lambda w: w['option_index'])
     q['wrong_options'] = kept
-    return added
+    return added, filled
 
 
 def main():
     fix_mode = '--fix' in sys.argv
     n_files = n_q = n_stale = 0
-    added_total = dropped_total = 0
+    added_total = dropped_total = filled_total = 0
     for path in files():
         with open(path, encoding='utf-8') as fh:
             doc = json.load(fh)
@@ -122,8 +133,9 @@ def main():
             n_stale += s
             if fix_mode:
                 before = len(q.get('wrong_options') or [])
-                added = repair(q)
+                added, filled = repair(q)
                 added_total += added
+                filled_total += filled
                 dropped_total += before + added - len(q['wrong_options'])
                 touched = True
         if touched:
@@ -134,7 +146,7 @@ def main():
         del doc
     print('بنود بايتة: %d في %d سؤال' % (n_stale, n_q))
     if fix_mode:
-        print('اتصلّح: %d ملف · اتضاف %d سبب · اتشال %d بند' % (n_files, added_total, dropped_total))
+        print('اتصلّح: %d ملف · اتضاف %d سبب · اتكتب %d سبب ناقص · اتشال %d بند' % (n_files, added_total, filled_total, dropped_total))
     left = 0
     for path in files():
         with open(path, encoding='utf-8') as fh:
