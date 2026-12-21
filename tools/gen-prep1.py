@@ -37,14 +37,32 @@ def num_ar(n):
 
 
 
-def _rotate_options(qid, opts, correct):
-    """توزيع الإجابة على الاختيارات بترتيب ثابت مشتق من id السؤال."""
+def _rotate_options(qid, opts, correct, reasons=None):
+    """توزيع الإجابة على الاختيارات بترتيب ثابت مشتق من id السؤال.
+
+    بيرجّع الاختيارات بعد اللفّ، وفهرس الإجابة الصح الجديد، وسبب كل اختيار غلط
+    بالفهرس الجديد. الأسباب بتتقرأ بطريقتين حسب طولها: لو عددها زي عدد الاختيارات
+    فكل سبب لفهرسه؛ ولو عددها عدد الاختيارات الغلط بس فهي بالترتيب — وفي الحالتين
+    اللفّ بيحافظ على ربط كل سبب باختياره.
+    """
     import hashlib
     n = len(opts)
     k = int(hashlib.sha1(qid.encode('utf-8')).hexdigest(), 16) % n
-    if k == 0:
-        return opts, correct
-    return opts[k:] + opts[:k], (correct - k) % n
+    ws = list(reasons or [])
+    if len(ws) == n:
+        rmap = {i: ws[i] for i in range(n)}
+    else:
+        wrong_idx = [i for i in range(n) if i != correct]
+        rmap = {i: ws[t] for t, i in enumerate(wrong_idx) if t < len(ws)}
+    new_opts = opts[k:] + opts[:k] if k else list(opts)
+    new_correct = (correct - k) % n
+    out = {}
+    for j in range(n):
+        if j == new_correct:
+            continue
+        orig = (j + k) % n
+        out[j] = rmap.get(orig) or 'غير صحيح.'
+    return new_opts, new_correct, out
 
 def build(src, subject):
     lid = src['id']
@@ -56,7 +74,7 @@ def build(src, subject):
                 'difficulty_label': DIFF[diff], 'origin': 'book',
                 'question': q['q'], 'source_pages': q['p']}
         if q['t'] == 'mcq':
-            _o, _a = _rotate_options(qid, q['o'], q['a'])
+            _o, _a, _w = _rotate_options(qid, q['o'], q['a'], q.get('w'))
             base['options'] = _o
             base['correct_index'] = _a
             base['answer'] = _o[_a]
@@ -66,7 +84,7 @@ def build(src, subject):
                 if j == _a:
                     continue
                 wrong.append({'option_index': j, 'option_text': opt,
-                              'reason': q['w'][len(wrong)]})
+                              'reason': _w.get(j) or 'غير صحيح.'})
             base['wrong_options'] = wrong
         elif q['t'] == 'tf':
             base['options'] = ['صح', 'غلط']
