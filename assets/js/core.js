@@ -112,14 +112,19 @@
       '</div>';
   };
 
-  DR.dots = function (lessonId, total) {
+  DR.dots = function (lessonId, total, max) {
     const S = DR.S;
     total = total || 5;
+    // max = أقصى عدد نقط يترسم (الباقي يتحسب في «+N») — عشان صف الأرقام ما يمدّش الصفحة
+    const shown = (max && total > max) ? Math.max(1, max - 1) : total;
     let out = '<div class="dots">';
-    for (let i = 1; i <= total; i++) {
+    for (let i = 1; i <= shown; i++) {
       const lv = S.level(lessonId, i);
       const cls = lv.passed ? 'on' : (S.isLevelUnlocked(lessonId, i) ? 'open' : '');
       out += '<span class="dot ' + cls + '" title="المستوى ' + i + '">' + (lv.passed ? '✓' : i) + '</span>';
+    }
+    if (shown < total) {
+      out += '<span class="dot more" title="' + total + ' مستوى">+' + (total - shown) + '</span>';
     }
     return out + '</div>';
   };

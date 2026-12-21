@@ -414,7 +414,7 @@
             '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
             '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات' +
             (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
-            '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
+            '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         (unit.extraLessons || []).forEach(function (l) {
           if (!l.ready) return;
@@ -423,7 +423,7 @@
             '<span class="lr-ico extra" style="--c:' + sub.color + '">➕</span>' +
             '<span class="lr-t"><b>' + esc(l.title) + ' <span class="type-tag">إضافي</span></b>' +
             '<span>' + (l.questionCount || l.questions.length) + ' سؤال · ' + lvls + ' امتحانات · مش جزء من المنهج</span></span>' +
-            '<span class="lr-dots">' + DR.dots(l.id, lvls) + '</span></a>';
+            '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         html += '</section>';
       });
@@ -750,8 +750,90 @@
 
   // نص عربي وإنجليزي مخلوط: نعزل كل مقطع عربي في <bdi dir="rtl"> عشان اتجاهه ما يقلبش الجملة
   const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u060C\u061B\u061F\u00AB\u00BB\u2026\u0660-\u0669.,!?():;'"\/\-\u2013\u2014]*[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]|[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  // النص بيتعرض زي ما هو مع عزل المقتبس «...» (FSI/PDI) — من غير تقسيمه لـ<bdi>
+  // لكل مقطع عربي، لأن التقسيم ده كان بيخلي علامات «» تقفز مكانها جوه السطر.
   function bidiHtml(p) {
-    return esc(p).replace(AR_RUN, function (m) { return '<bdi dir="rtl">' + m + '</bdi>'; });
+    return esc(p);
+  }
+
+  // النص المقتبس «...» بيتعزل كوحدة واحدة (FSI/PDI) عشان علاماته ما تقفزش
+  // لما السطر فيه حروف لاتينية أو رموز، وبعدها بنعلّم الكلمة المشروحة بخط أعرض.
+  const QUOTE = /\u2068([\s\S]*?)\u2069/g;
+  function isolateQuotes(s) {
+    return String(s == null ? '' : s).replace(/«([^»]{1,160})»/g, function (_, inner) {
+      return '\u2068«' + inner + '»\u2069';
+    });
+  }
+
+  // ---------- جداول الشرح: كلمة/معنى، غلط/صح، خطوة/إيه نعمله ----------
+  function tableKind(heading) {
+    const h = String(heading || '');
+    if (/مفردات|معاني|معنى المفردات/.test(h)) return 'vocab';
+    if (/أخطاء|اخطاء/.test(h)) return 'errors';
+    if (/^طريقة|طرق|خطوات/.test(h)) return 'steps';
+    return '';
+  }
+
+  function cell(raw) {
+    const html = bidiHtml(isolateQuotes(String(raw == null ? '' : raw).trim()))
+      .replace(QUOTE, '<b class="ex-term">\u2068$1\u2069</b>');
+    return html;
+  }
+
+  function buildTable(kind, body) {
+    const rows = [];
+    body.forEach(function (raw, i) {
+      const t = String(raw == null ? '' : raw).trim();
+      if (!t) return;
+      if (kind === 'vocab') {
+        const m = t.match(/^«([^»]{1,80})»\s*([\s\S]*)$/);
+        if (m) rows.push([cell('«' + m[1] + '»'), cell(m[2].replace(/^[،,.:]\s*/, ''))]);
+        else rows.push([cell(t), '']);
+        return;
+      }
+      if (kind === 'errors') {
+        const parts = t.split(/،?\s*و?الصواب\s*/);
+        if (parts.length >= 2) {
+          const wrong = parts[0].replace(/^و?غلط\s+(إننا\s+)?/, '').trim();
+          const right = parts.slice(1).join(' والصواب ').trim();
+          rows.push([cell(wrong || parts[0]), cell(right)]);
+        } else {
+          rows.push([cell(t.replace(/^و?غلط\s+(إننا\s+)?/, '')), '']);
+        }
+        return;
+      }
+      // steps: الخطوة الأولى عمود رقم، والتانية إيه اللي نعمله
+      rows.push([cell(String(i + 1)), cell(t)]);
+    });
+    return rows;
+  }
+
+  function renderTable(kind, heading, body) {
+    const rows = buildTable(kind, body);
+    const filled = rows.filter(function (r) { return r[1]; }).length;
+    // محتاجين صف واحد على الأقل فيه عمودين، وإلا نعرض القسم بنود عادية
+    if (rows.length < 2 || (kind !== 'steps' && filled < 1)) return '';
+    const heads = kind === 'vocab' ? ['الكلمة', 'معناها']
+      : kind === 'errors' ? ['الغلط', 'الصواب']
+        : ['الخطوة', 'إيه اللي نعمله'];
+    let out = '<div class="ex-table-wrap"><table class="ex-table ex-table--' + kind + '">' +
+      '<thead><tr><th>' + heads[0] + '</th><th>' + heads[1] + '</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      out += r[1]
+        ? '<tr><td class="k">' + r[0] + '</td><td class="v">' + r[1] + '</td></tr>'
+        : '<tr><td class="full" colspan="2">' + r[0] + '</td></tr>';
+    });
+    return out + '</tbody></table></div>';
+  }
+
+  // كل بند في الشرح عنصر لوحده: عنوان فرعي لو سطر قصير من غير نقطة، وإلا بند عادي
+  function exParagraph(p) {
+    const raw = String(p == null ? '' : p).trim();
+    if (!raw) return '';
+    const html = bidiHtml(isolateQuotes(raw)).replace(QUOTE, '<b class="ex-term">\u2068$1\u2069</b>');
+    const isSub = raw.length <= 46 && !/[.،:؛!؟]$/.test(raw) && raw.indexOf('«') < 0;
+    if (isSub) return '<p class="ex-sub" dir="auto">' + html + '</p>';
+    return '<p class="ex-item" dir="auto">' + html + '</p>';
   }
 
     const secs = l.explanation || [];
@@ -774,7 +856,12 @@
         '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
         (s.enrichment ? '<span class="ex-badge">ركن إثرائي</span>' : '') +
         (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + s.page + '</span>' : '') + '</div>' +
-        '<div class="ex-body">' + s.body.map(function (p) { return '<p dir="auto">' + bidiHtml(p) + '</p>'; }).join('') + '</div>' +
+        '<div class="ex-body">' +
+        (function () {
+          const kind = tableKind(s.heading);
+          const tbl = kind ? renderTable(kind, s.heading, s.body) : '';
+          return tbl || s.body.map(exParagraph).join('');
+        })() + '</div>' +
         '</section>';
     });
 
