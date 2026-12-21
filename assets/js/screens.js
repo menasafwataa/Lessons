@@ -401,7 +401,7 @@
             html += '<div class="lesson-row locked">' +
               '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
               '<span class="lr-t"><b>' + esc(l.title) + ' ' + typeTag + '</b>' +
-              '<span>' + (l.page ? 'صفحة ' + l.page + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
+              '<span>' + (l.page ? 'صفحة ' + DR.arNum(l.page) + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
               '<span class="soon-chip">قريبًا</span></div>';
             return;
           }
@@ -577,7 +577,7 @@
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
       '<h1>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
-      (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + ' في الكتاب</span>' : '') +
+      (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + ' في الكتاب</span>' : '') +
       (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
       '</div>' +
       '<div class="lh-prog">' + DR.dots(l.id, totalLevels) +
@@ -861,8 +861,8 @@
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
       '<h1>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
-      (l.page ? '<span class="meta-chip">📖 صفحة ' + l.page + (lastPage > l.page ? ' إلى ' + lastPage : '') + ' في الكتاب</span>' : '') +
-      '<span class="meta-chip">' + secs.length + ' قسم</span>' +
+      (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + (lastPage > l.page ? ' إلى ' + DR.arNum(lastPage) : '') + ' في الكتاب</span>' : '') +
+      '<span class="meta-chip">' + DR.plural(secs.length, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') + '</span>' +
       '</div></header>';
 
     secs.forEach(function (s, i) {
@@ -870,7 +870,7 @@
         '<div class="ex-h"><span class="ex-n">' + (i + 1) + '</span>' +
         '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
         (s.enrichment ? '<span class="ex-badge">ركن إثرائي</span>' : '') +
-        (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + s.page + '</span>' : '') + '</div>' +
+        (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + DR.arNum(s.page) + '</span>' : '') + '</div>' +
         '<div class="ex-body">' +
         (function () {
           const kind = tableKind(s.heading);
