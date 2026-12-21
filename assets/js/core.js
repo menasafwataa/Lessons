@@ -108,7 +108,7 @@
       'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" ' +
       'transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' +
       '</svg>' +
-      '<div class="ring-txt"><b>' + pct + '<span>%</span></b></div>' +
+      '<div class="ring-txt" dir="ltr"><b>' + pct + '<span>%</span></b></div>' +
       '</div>';
   };
 
