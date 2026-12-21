@@ -154,7 +154,7 @@
       '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + '</span></div>' +
       (isExam && Q.endsAt
-        ? '<span class="qt-timer" id="qTimer">' + remaining() + '</span>'
+        ? '<span class="qt-timer" id="qTimer">' + DR.arNum(remaining()) + '</span>'
         : '<span class="qt-score">' + (isExam
             ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100)
             : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'لسه بدأت')) + '</span>') +
@@ -286,7 +286,7 @@
     timerId = setInterval(function () {
       const el2 = document.getElementById('qTimer');
       if (!el2) { stopTimer(); return; }
-      el2.textContent = remaining();
+      el2.textContent = DR.arNum(remaining());
       if (Date.now() >= Q.endsAt) { stopTimer(); if (!beginEssayPhase()) finish(); }
     }, 1000);
   };
