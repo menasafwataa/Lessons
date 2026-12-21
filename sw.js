@@ -1,7 +1,7 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v36';
+const SHELL = 'drosi-shell-v37';
 const CONTENT = 'drosi-content-v2';
 
 const SHELL_FILES = [
