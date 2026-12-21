@@ -428,41 +428,49 @@
         html += '</section>';
       });
 
-      // امتحانات سابقة: بتظهر بس لو المادة عندها ملف، ومقسومة على نوع الورقة
+      // امتحانات سابقة: قسمين منفصلين — الأوراق الحقيقية في «امتحانات سابقة»،
+      // والتدريب المولَّد من شرح الدرس في قسم لوحده، عشان محدش يحسب المولَّد أرشيف وزارة.
       const past = (term && term.pastExams) || [];
-      if (past.length) {
-        const order = ['official_administered', 'ministry_assessment', 'official_model_paper', 'published_monthly_model', 'training', 'generated_practice'];
+      const pastReal = past.filter(function (e) { return e.paperClass !== 'generated_practice'; });
+      const pastGen = past.filter(function (e) { return e.paperClass === 'generated_practice'; });
+      function pastSection(list, title, icon, note) {
+        if (!list.length) return '';
+        const order = ['official_administered', 'ministry_assessment', 'official_model_paper', 'published_monthly_model', 'training'];
         const groups = {};
-        past.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
-        html += '<section class="unit past-exams">' +
-          '<div class="unit-h"><span class="u-n">📄</span><b>امتحانات سابقة</b>' +
-          '<span class="u-c">' + past.length + ' ورقة</span></div>';
+        list.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
+        let out = '<section class="unit past-exams">' +
+          '<div class="unit-h"><span class="u-n">' + icon + '</span><b>' + title + '</b>' +
+          '<span class="u-c">' + list.length + ' ورقة</span></div>' +
+          (note ? '<div class="past-note" style="padding:0 14px 8px">' + note + '</div>' : '');
         order.forEach(function (cls) {
-          const list = groups[cls];
-          if (!list || !list.length) return;
-          html += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
-            ' <span>' + list.length + '</span></div>';
-          list.forEach(function (e) {
-            const openable = !!((e.items && e.items.length) || (e.essayCount || 0) > 0);
-            const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
-            const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
-              ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') +
-              (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
-              (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
-              (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
-            html += openable
-              ? '<a class="lesson-row past-row" href="' + href + '">' +
-                '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
-                '<span class="lr-dots">' + DR.icon('play') + '</span></a>'
-              : '<div class="lesson-row past-row">' +
-                '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
-                '<span class="soon-chip">قريبًا</span></div>';
-          });
-          html += '</div>';
+          const group = groups[cls];
+          if (!group || !group.length) return;
+          out += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
+            ' <span>' + group.length + '</span></div>';
+          group.forEach(function (e) { out += pastRow(e); });
+          out += '</div>';
         });
-        html += '</section>';
+        return out + '</section>';
       }
-
+      function pastRow(e) {
+        const openable = !!((e.items && e.items.length) || (e.essayCount || 0) > 0);
+        const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
+        const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
+          ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') +
+          (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
+          (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
+          (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
+        return openable
+          ? '<a class="lesson-row past-row" href="' + href + '">' +
+            '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+            '<span class="lr-dots">' + DR.icon('play') + '</span></a>'
+          : '<div class="lesson-row past-row">' +
+            '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+            '<span class="soon-chip">قريبًا</span></div>';
+      }
+      html += pastSection(pastReal, 'امتحانات سابقة', '📄', '');
+      html += pastSection(pastGen, 'تدريب مولَّد من شرح الدرس — مش من الوزارة', '🧠',
+        'دي أسئلة مولَّدة من شرح الدرس نفسه، مش أوراق امتحانات رسمية، وملهاش علاقة بالوزارة.');
       // قسم الفيديوهات: ما بيظهرش خالص لو المادة ملهاش فيديوهات (ولا بيعطّل أي حاجة)
       if (videoLessons.length) {
         html += '<section class="unit vids-sec">' +
