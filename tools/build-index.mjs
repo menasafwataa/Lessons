@@ -47,7 +47,10 @@ const GRADE_META = {
   p6: { name: 'الصف السادس الابتدائي', stage: 'المرحلة الابتدائية', icon: '🎓', color: '#8b5cf6' },
   prep1: { name: 'الصف الأول الإعدادي', stage: 'المرحلة الإعدادية', icon: '📐', color: '#0891b2', order: 8 },
   prep2: { name: 'الصف الثاني الإعدادي', stage: 'المرحلة الإعدادية', icon: '📏', color: '#7c3aed', order: 9 },
-  prep3: { name: 'الصف الثالث الإعدادي', stage: 'المرحلة الإعدادية', icon: '🎓', color: '#db2777', order: 10 }
+  prep3: { name: 'الصف الثالث الإعدادي', stage: 'المرحلة الإعدادية', icon: '🎓', color: '#db2777', order: 10 },
+  sec1: { name: 'الصف الأول الثانوي', stage: 'المرحلة الثانوية', icon: '🔬', color: '#0d9488', order: 11 },
+  sec2: { name: 'الصف الثاني الثانوي', stage: 'المرحلة الثانوية', icon: '🧪', color: '#7c3aed', order: 12 },
+  sec3: { name: 'الصف الثالث الثانوي', stage: 'المرحلة الثانوية', icon: '🎓', color: '#b91c1c', order: 13 }
 };
 
 const SUBJECT_META = {
@@ -66,7 +69,29 @@ const SUBJECT_META = {
   discover: 'اكتشف',
   values: 'القيم واحترام الآخر',
   skills: 'المهارات',
-  it: 'تكنولوجيا المعلومات'
+  it: 'تكنولوجيا المعلومات',
+  'arabic-story': 'اللغة العربية — القصة',
+  'arabic-nahw': 'اللغة العربية — النحو والصرف',
+  'english-second-language': 'اللغة الإنجليزية — لغة ثانية',
+  'french-first': 'اللغة الفرنسية',
+  'french-first-story': 'اللغة الفرنسية — القصة',
+  'french-second': 'اللغة الفرنسية — لغة ثانية',
+  'integrated-science': 'العلوم المتكاملة',
+  'integrated-science-en': 'Integrated Science',
+  'pure-math-en': 'Pure Mathematics',
+  'general-math-en': 'General Mathematics',
+  'applied-math-en': 'Applied Mathematics',
+  'physics-en': 'Physics',
+  'chemistry-en': 'Chemistry',
+  'biology-en': 'Biology',
+  'statistics-en': 'Statistics',
+  history: 'التاريخ',
+  geography: 'جغرافيا التنمية',
+  'political-geography': 'الجغرافيا السياسية',
+  philosophy: 'الفلسفة والمنطق',
+  'psychology-sociology': 'علم النفس والاجتماع',
+  citizenship: 'المواطنة وحقوق الإنسان',
+  'national-education': 'التربية الوطنية'
 };
 
 const TERM_NAME = { 1: 'الفصل الدراسي الأول', 2: 'الفصل الدراسي الثاني' };
