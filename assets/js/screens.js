@@ -765,9 +765,10 @@
       '</div></header>';
 
     secs.forEach(function (s, i) {
-      html += '<section class="ex-sec">' +
+      html += '<section class="ex-sec' + (s.enrichment ? ' ex-sec--enrich' : '') + '">' +
         '<div class="ex-h"><span class="ex-n">' + (i + 1) + '</span>' +
         '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
+        (s.enrichment ? '<span class="ex-badge">ركن إثرائي</span>' : '') +
         (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + s.page + '</span>' : '') + '</div>' +
         '<div class="ex-body">' + s.body.map(function (p) { return '<p dir="auto">' + bidiHtml(p) + '</p>'; }).join('') + '</div>' +
         '</section>';
