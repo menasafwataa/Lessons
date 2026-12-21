@@ -59,6 +59,9 @@ def main():
     for f in files:
         p = json.load(open(f, encoding="utf-8"))
         path = p["subject_path"]
+        if not os.path.isdir(os.path.dirname(path)):
+            print("  ! مفيش مادة في المسار ده — مش هتتنقل:", p["id"], path)
+            continue
         if path not in cache:
             if os.path.exists(path):
                 cache[path] = json.load(open(path, encoding="utf-8"))
@@ -81,6 +84,7 @@ def main():
         refresh(d)
     if not dry:
         for path, d in cache.items():
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, indent=1)
                 f.write("\n")
