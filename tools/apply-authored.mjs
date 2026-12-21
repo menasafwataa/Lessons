@@ -39,7 +39,10 @@ for (const q of qs) {
 const lessonId = d.lesson || (qs[0] && String(qs[0].id).replace(/-q\d+$/, '')) || 'lesson';
 const nextId = () => `${lessonId}-q${String(++maxn).padStart(2, '0')}`;
 
-const DIFF = { 1: 'سهل جدًا', 2: 'سهل', 3: 'متوسط', 4: 'صعب', 5: 'صعب جدًا' };
+const FR = A.lang === 'fr';
+const DIFF = FR ? { 1: 'très facile', 2: 'facile', 3: 'moyen', 4: 'difficile', 5: 'très difficile' } : { 1: 'سهل جدًا', 2: 'سهل', 3: 'متوسط', 4: 'صعب', 5: 'صعب جدًا' };
+const TF_T = FR ? 'Vrai' : 'صح';
+const TF_F = FR ? 'Faux' : 'غلط';
 const added = { true_false: 0, fill: 0, open: 0 };
 const newQs = [];
 let i = 0;
@@ -47,10 +50,10 @@ for (const t of A.tf || []) {
   const diff = t.difficulty || [2, 3, 3, 4][i % 4];
   newQs.push({
     id: nextId(), type: 'true_false', difficulty: diff, difficulty_label: DIFF[diff], origin: 'book',
-    question: t.statement, options: ['صح', 'غلط'], correct_index: t.value ? 0 : 1,
-    answer: t.value ? 'صح' : 'خطأ',
-    explanation: t.value ? 'الجملة مطابقة لنص شرح الدرس.' : 'الجملة غلط — الصح: ' + t.fix,
-    source_pages: t.page ? 'صفحة الدرس ' + t.page : '', book_page: t.page || undefined, page_type: 'lesson'
+    question: t.statement, options: [TF_T, TF_F], correct_index: t.value ? 0 : 1,
+    answer: t.value ? TF_T : TF_F,
+    explanation: t.value ? (FR ? 'La phrase est conforme au texte de la leçon.' : 'الجملة مطابقة لنص شرح الدرس.') : (FR ? 'Phrase fausse — le correct : ' + t.fix : 'الجملة غلط — الصح: ' + t.fix),
+    source_pages: t.page ? (FR ? 'page de la leçon ' + t.page : 'صفحة الدرس ' + t.page) : '', book_page: t.page || undefined, page_type: 'lesson'
   });
   added.true_false++; i++;
 }
@@ -61,8 +64,8 @@ for (const f of A.fill || []) {
   newQs.push({
     id: nextId(), type: 'fill', difficulty: diff, difficulty_label: DIFF[diff], origin: 'book',
     question: f.question, options: [], answers, case_sensitive: false, answer: answers[0],
-    explanation: 'الإجابة من نص الدرس: ' + answers[0] + '.',
-    source_pages: f.page ? 'صفحة الدرس ' + f.page : '', book_page: f.page || undefined, page_type: 'lesson'
+    explanation: FR ? 'Réponse tirée du texte de la leçon : ' + answers[0] + '.' : 'الإجابة من نص الدرس: ' + answers[0] + '.',
+    source_pages: f.page ? (FR ? 'page de la leçon ' + f.page : 'صفحة الدرس ' + f.page) : '', book_page: f.page || undefined, page_type: 'lesson'
   });
   added.fill++; i++;
 }
@@ -72,7 +75,7 @@ for (const o of A.open || []) {
   newQs.push({
     id: nextId(), type: 'open', difficulty: diff, difficulty_label: DIFF[diff], origin: 'book',
     question: o.q, options: [], correct_answer: o.a, answer: o.a, explanation: '',
-    source_pages: o.p ? 'صفحة الدرس ' + o.p : '', book_page: o.p || undefined, page_type: 'lesson',
+    source_pages: o.p ? (FR ? 'page de la leçon ' + o.p : 'صفحة الدرس ' + o.p) : '', book_page: o.p || undefined, page_type: 'lesson',
     rubric: (o.r || []).map(c => (typeof c === 'string' ? { criterion: c, points: 1 } : c))
   });
   added.open++; i++;
