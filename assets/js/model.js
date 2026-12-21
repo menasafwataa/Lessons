@@ -623,6 +623,7 @@
     official_model_paper: 'نموذج رسمي منشور',
     published_monthly_model: 'نموذج شهري منشور',
     training: 'نماذج تدريبية',
+    ministry_weekly: 'كتاب الأداءات والتقييمات — تدريب أسبوعي',
     generated_practice: 'تدريب مولَّد من شرح الدرس — مش من الوزارة'
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };

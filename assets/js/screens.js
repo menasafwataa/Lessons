@@ -431,8 +431,11 @@
       // امتحانات سابقة: قسمين منفصلين — الأوراق الحقيقية في «امتحانات سابقة»،
       // والتدريب المولَّد من شرح الدرس في قسم لوحده، عشان محدش يحسب المولَّد أرشيف وزارة.
       const past = (term && term.pastExams) || [];
-      const pastReal = past.filter(function (e) { return e.paperClass !== 'generated_practice'; });
+      const pastReal = past.filter(function (e) {
+        return e.paperClass !== 'generated_practice' && e.paperClass !== 'ministry_weekly';
+      });
       const pastGen = past.filter(function (e) { return e.paperClass === 'generated_practice'; });
+      const pastWeekly = past.filter(function (e) { return e.paperClass === 'ministry_weekly'; });
       function pastSection(list, title, icon, note) {
         if (!list.length) return '';
         const order = ['official_administered', 'ministry_assessment', 'official_model_paper', 'published_monthly_model', 'training'];
@@ -469,6 +472,8 @@
             '<span class="soon-chip">قريبًا</span></div>';
       }
       html += pastSection(pastReal, 'امتحانات سابقة', '📄', '');
+      html += pastSection(pastWeekly, 'تدريبات الوزارة الأسبوعية', '📝',
+        'دي أوراق الأداءات والتقييمات الأسبوعية من كتاب الوزارة — تدريب، مش امتحانات سابقة.');
       html += pastSection(pastGen, 'تدريب مولَّد من شرح الدرس — مش من الوزارة', '🧠',
         'دي أسئلة مولَّدة من شرح الدرس نفسه، مش أوراق امتحانات رسمية، وملهاش علاقة بالوزارة.');
       // قسم الفيديوهات: ما بيظهرش خالص لو المادة ملهاش فيديوهات (ولا بيعطّل أي حاجة)
