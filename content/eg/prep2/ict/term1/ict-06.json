@@ -1,0 +1,4696 @@
+{
+ "id": "ict-06",
+ "order": 6,
+ "type": "درس",
+ "title": "تنسيق صفحات الويب",
+ "concept": "الوحدة الثانية · الدرس الثاني",
+ "objectives": [
+  "أناقش تنسيق صفحات الويب (CSS).",
+  "أكتب البنية الأساسية لـ CSS بشكل صحيح.",
+  "أعيد فوائد لغة CSS."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/prep2/ict/term1/ict-06.json",
+ "page_book": "59-66",
+ "source_pages": "59-66",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 59,
+   "body": [
+    "درسنا النهاردة «تنسيق صفحات الويب» (Web page Format).",
+    "سنتعرف على لغة CSS التي تُستخدم لتنسيق صفحات الويب، وعلى بنيتها الأساسية، وفوائدها.",
+    "سؤال الدرس: ما لغة CSS؟ وضّح ذلك."
+   ]
+  },
+  {
+   "heading": "ليه محتاجين لغة CSS؟",
+   "page": 59,
+   "body": [
+    "في الأعوام السابقة درسنا لغة HTML، وهي لغة تكويد تُستخدم لإنشاء صفحات الإنترنت الثابتة التي يتم عرضها باستخدام برامج مستعرضات الإنترنت.",
+    "صُممت HTML لوصف محتوى صفحة الويب، ولتنسيق صفحة الويب تم إضافة وسوم مثل <font> وسمات الألوان إلى لغة HTML.",
+    "فأصبح تطوير مواقع الويب الكبيرة مرهقًا وشاقًّا، حيث تُضاف تنسيقات الخطوط والألوان إلى كل صفحة، وأصبح تنسيق كل صفحة ويب عملية طويلة ومكلفة.",
+    "ولحل هذه المشكلة أنشأ اتحاد شبكة الويب العالمية (W3C) لغة CSS، حيث لم تعد هناك حاجة لإجراء التنسيقات من خلال إضافة وسوم داخل صفحة HTML."
+   ]
+  },
+  {
+   "heading": "يعني إيه لغة CSS؟ وفوائدها",
+   "page": 59,
+   "body": [
+    "لغة تنسيق صفحات الويب (CSS - Cascading Style Sheets): نستخدم لغة CSS لتنسيق مظهر صفحات الويب (مثل لون الخط، وحجم الخط، ولون صفحة الويب)، حيث إنها توفر الكثير من الجهد، إذ يُمكنها التحكم في تنسيق العديد من صفحات الويب في آن واحد.",
+    "١- توفير الوقت: يمكنك وضع كود التنسيق المطلوب في ملف CSS مستقل وتضمينه في أي عدد من صفحات HTML تزيد استخدامه فيها.",
+    "٢- سرعة التحميل: حين تضع كود التنسيق في ملف CSS وتضمّنه في صفحات الموقع فإن المتصفح يقوم بتحميل هذا الملف مرة واحدة فقط ويخزّن لديه، بعدها عند الدخول لأي صفحة مرتبطة بهذا الملف فإن المتصفح يستخدم النسخة التي قام بتخزينها سابقًا بدلًا من تحميل الملف في كل مرة.",
+    "٣- سهولة التعديل: بمجرد التعديل على كود التنسيق الموضوع في ملف CSS فإن كل صفحات الويب المرتبطة به سيتم تعديل تنسيقاتها تلقائيًّا.",
+    "٤- تحسين المظهر الجمالي: الصفحة أصبحت أكثر جاذبية ومنظمة بصريًّا. ٥- تحسين سهولة القراءة: اختيار الخطوط والألوان المناسبة يُسهّل قراءة المحتوى.",
+    "٦- فصل التصميم والتنسيق عن محتوى صفحة الويب: يُمكن تغيير شكل وتنسيق صفحة الويب وجميع صفحات الويب الأخرى عن طريق تعديل ملف CSS منفصل، بدون الحاجة إلى تغيير هيكل HTML لكل صفحة.",
+    "٧- بناء صفحات متجاوبة ومناسبة: بواسطة لغة CSS يمكنك جعل تصميم الشاشة متجاوبًا (Responsive) مع مختلف أحجام الشاشات (كمبيوتر - موبايل - تابلت - ...) التي يتم من خلالها مشاهدة الصفحات، لتظهر بشكل مناسب نسبةً لحجم الشاشة المفتوحة عليها."
+   ]
+  },
+  {
+   "heading": "البنية الأساسية لكود CSS",
+   "page": 60,
+   "body": [
+    "الصيغة العامة لكود CSS تكون كالآتي: Selector {Property: Value};",
+    "المحدد (Selector): يمثل عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات، مثل \"body\".",
+    "الخاصية (Property): تحدد ما الذي تريد تغييره (مثلًا: اللون، الحجم، المسافة...).",
+    "القيمة (Value): تحدد كيف تريد تغيير الخاصية."
+   ]
+  },
+  {
+   "heading": "طرق إضافة CSS لكود HTML والتنسيقات الخارجية",
+   "page": 61,
+   "body": [
+    "هناك ثلاث طرق لإدراج تنسيقات CSS وهي كالآتي: ١- تنسيقات مضمّنة Inline CSS: يُستخدم لتطبيق التنسيقات مباشرة على عناصر الصفحة. ٢- تنسيقات داخلية Internal CSS: يُستخدم لتنسيق الصفحات الفردية. ٣- تنسيقات خارجية External CSS: يُفضل استخدامه في مواقع الويب الكبيرة لتوحيد تصميم وتنسيق صفحاته.",
+    "وفي هذا الدرس نتناول التنسيقات الخارجية External CSS: يتم كتابة أكواد CSS في ملف منفصل بامتداد \".CSS\"، ويتم ربط ملف CSS بصفحة HTML باستخدام الوسم <link> داخل منطقة الـ head.",
+    "يتيح ملف CSS الخارجي تغيير مظهر جميع صفحات الويب الخاصة بالموقع عن طريق التغيير في ملف واحد فقط، والملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML.",
+    "الصيغة: <link href=\"fileName.css\" rel=\"stylesheet\">. الخاصية href: هي اسم ملف CSS ومسار الملف. الخاصية rel: تُستخدم داخل وسم <link> في ملفات HTML لتحديد نوع العلاقة بين ملف HTML وملف خارجي آخر، وغالبًا يكون هذا الملف هو ملف CSS.",
+    "rel=\"stylesheet\": تخبر المتصفح أن الملف المشار إليه في خاصية href هو ملف CSS يجب تحميله وتطبيقه على الصفحة."
+   ]
+  },
+  {
+   "heading": "مثال عملي: ملف HTML وملف CSS",
+   "page": 62,
+   "body": [
+    "المثال: إنشاء ملف HTML يتم من داخله استدعاء ملف CSS اسمه mystyle مخزّن معه في نفس المجلد.",
+    "أولًا: كود ملف HTML: <html><head><link rel=\"stylesheet\" href=\"mystyle.css\"></head><body><h1>هنا عنوان الصفحة</h1><p>هنا يظهر المحتوى</p></body></html>",
+    "ثانيًا: كود ملف CSS: body {background-color: lightblue;} و h1 {color: brown; font-size: 24px;}",
+    "لاحظ: العنصر body في ملف CSS يؤثر على منطقة الـ body في ملف HTML ويجعلها تظهر بلون أزرق فاتح. والعنصر h1 في ملف CSS يؤثر على عناوين صفحة الويب الرئيسية ويجعلها بلون بني وحجم 24 بكس.",
+    "ولاحظ في المثال الموحّد للصفحتين أن كود التنسيق المسؤول عن تنسيق الصفحتين مكتوب مرة واحدة في ملف CSS بدلًا من تكرار ذلك الكود في داخل كل صفحة HTML."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 66,
+   "body": [
+    "لغة HTML تُستخدم لوصف محتوى صفحة الويب، ولغة CSS تُستخدم لتنسيق مظهرها.",
+    "من فوائد CSS: توفير الوقت، وسرعة التحميل، وسهولة التعديل، وتحسين المظهر الجمالي وسهولة القراءة، وفصل التصميم والتنسيق عن المحتوى، وبناء صفحات متجاوبة مع أحجام الشاشات المختلفة.",
+    "البنية الأساسية لكود CSS: Selector {Property: Value}; فالمحدد يحدد العناصر، والخاصية تحدد ما نريد تغييره، والقيمة تحدد كيف نغيّره.",
+    "طرق إضافة CSS: Inline مضمّنة، وInternal داخلية، وExternal خارجية وهي المفضلة في المواقع الكبيرة.",
+    "ملف CSS الخارجي يُربط بصفحة HTML بوسم <link href=\"fileName.css\" rel=\"stylesheet\"> داخل منطقة الـ head، ولا يحتوي على أي وسم HTML."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ict-06-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما اللغة التي تُستخدم لتنسيق مظهر صفحات الويب؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "XML",
+    "FTP",
+    "HTML",
+    "CSS"
+   ],
+   "correct_index": 3,
+   "answer": "CSS",
+   "explanation": "CSS هي لغة تنسيق صفحات الويب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "XML",
+     "reason": "HTML تصف المحتوى."
+    },
+    {
+     "option_index": 1,
+     "option_text": "FTP",
+     "reason": "XML لتنظيم البيانات."
+    },
+    {
+     "option_index": 2,
+     "option_text": "HTML",
+     "reason": "FTP بروتوكول نقل ملفات."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الاختصار الصحيح للاسم الإنجليزي للغة CSS؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "Creative Style Software",
+    "Cascading Source Sheets",
+    "Cascading Style Sheets",
+    "Computer Style System"
+   ],
+   "correct_index": 2,
+   "answer": "Cascading Style Sheets",
+   "explanation": "CSS = Cascading Style Sheets.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Creative Style Software",
+     "reason": "الاسم ليس Computer Style System."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Cascading Source Sheets",
+     "reason": "ليس Creative Style Software."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Computer Style System",
+     "reason": "الشائع Sheets لا Source."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لماذا تم إنشاء لغة CSS؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "لإنشاء صفحات الإنترنت الثابتة",
+    "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+    "لتصميم هيكل الصفحة ومحتواها",
+    "لتشغيل برامج المستعرضات"
+   ],
+   "correct_index": 1,
+   "answer": "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+   "explanation": "أُنشئت CSS لحل مشكلة التنسيق المتكرر داخل كل صفحة HTML.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لإنشاء صفحات الإنترنت الثابتة",
+     "reason": "إنشاء الصفحات مهمة HTML."
+    },
+    {
+     "option_index": 2,
+     "option_text": "لتصميم هيكل الصفحة ومحتواها",
+     "reason": "الهيكل والمحتوى من HTML."
+    },
+    {
+     "option_index": 3,
+     "option_text": "لتشغيل برامج المستعرضات",
+     "reason": "المستعرض يعرض الصفحات ولا تُنشئه CSS."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الجهة التي أنشأت لغة CSS؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "مؤسسة البرمجيات الحرة",
+    "اتحاد شبكة الويب العالمية W3C",
+    "شركة جوجل",
+    "شركة مايكروسوفت"
+   ],
+   "correct_index": 1,
+   "answer": "اتحاد شبكة الويب العالمية W3C",
+   "explanation": "أنشأها اتحاد شبكة الويب العالمية W3C.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "مؤسسة البرمجيات الحرة",
+     "reason": "جوجل لم تُنشئ CSS."
+    },
+    {
+     "option_index": 2,
+     "option_text": "شركة جوجل",
+     "reason": "مايكروسوفت لم تُنشئها."
+    },
+    {
+     "option_index": 3,
+     "option_text": "شركة مايكروسوفت",
+     "reason": "مؤسسة البرمجيات الحرة ليست الجهة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة لغة HTML كما ورد في الدرس؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "تنسيق ألوان الخطوط",
+    "تخزين ملفات CSS",
+    "ضغط حجم الصور",
+    "وصف محتوى صفحة الويب"
+   ],
+   "correct_index": 3,
+   "answer": "وصف محتوى صفحة الويب",
+   "explanation": "صُممت HTML لوصف محتوى صفحة الويب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تنسيق ألوان الخطوط",
+     "reason": "تنسيق الألوان مهمة CSS."
+    },
+    {
+     "option_index": 1,
+     "option_text": "تخزين ملفات CSS",
+     "reason": "التخزين يخص ملفات CSS نفسها."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ضغط حجم الصور",
+     "reason": "ضغط الصور ليس وظيفتها."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي وسم أُضيف إلى HTML لتنسيق الصفحة قبل ظهور CSS؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "<body>",
+    "<head>",
+    "<font>",
+    "<link>"
+   ],
+   "correct_index": 2,
+   "answer": "<font>",
+   "explanation": "تم إضافة وسوم مثل <font> وسمات الألوان إلى HTML.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "<body>",
+     "reason": "link للربط بملف CSS."
+    },
+    {
+     "option_index": 1,
+     "option_text": "<head>",
+     "reason": "body منطقة المحتوى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "<link>",
+     "reason": "head منطقة الرأس."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي أصبح مرهقًا وشاقًّا في تطوير مواقع الويب الكبيرة قبل CSS؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "كتابة عناوين الصفحات",
+    "استخدام مستعرضات الإنترنت",
+    "إنشاء روابط بين الصفحات",
+    "كتابة تنسيقات الخطوط والألوان في كل صفحة"
+   ],
+   "correct_index": 3,
+   "answer": "كتابة تنسيقات الخطوط والألوان في كل صفحة",
+   "explanation": "إضافة التنسيقات لكل صفحة أصبحت عملية طويلة ومكلفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كتابة عناوين الصفحات",
+     "reason": "العناوين ليست المشكلة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "استخدام مستعرضات الإنترنت",
+     "reason": "المستعرضات ليست السبب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "إنشاء روابط بين الصفحات",
+     "reason": "الروابط ليست موضع الشكوى."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يمكن أن تُنسّق لغة CSS في صفحة الويب؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [
+    "لون الخط وحجم الخط ولون صفحة الويب",
+    "محتوى النصوص ومعانيها",
+    "عدد الزوار",
+    "سرعة الإنترنت"
+   ],
+   "correct_index": 0,
+   "answer": "لون الخط وحجم الخط ولون صفحة الويب",
+   "explanation": "CSS تنسّق المظهر: لون الخط وحجمه ولون الصفحة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "محتوى النصوص ومعانيها",
+     "reason": "المحتوى من اختصاص HTML."
+    },
+    {
+     "option_index": 2,
+     "option_text": "عدد الزوار",
+     "reason": "عدد الزوار لا تنسّقه CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "سرعة الإنترنت",
+     "reason": "سرعة الإنترنت خارج نطاقها."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما فائدة CSS في توفير الوقت؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "إلغاء استخدام المتصفح",
+    "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+    "إلغاء الحاجة إلى كتابة أي كود",
+    "تقليل عدد الصور في الصفحة"
+   ],
+   "correct_index": 1,
+   "answer": "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+   "explanation": "ملف CSS مستقل يمكن استخدامه في عدة صفحات.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "إلغاء استخدام المتصفح",
+     "reason": "لا تلغي كتابة الكود."
+    },
+    {
+     "option_index": 2,
+     "option_text": "إلغاء الحاجة إلى كتابة أي كود",
+     "reason": "لا علاقة لها بعدد الصور."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تقليل عدد الصور في الصفحة",
+     "reason": "المتصفح ضروري للعرض."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "كيف تسرّع CSS تحميل الصفحات؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+    "بضغط صور الموقع",
+    "بحذف نصوص الصفحة",
+    "بتقليل عدد الروابط"
+   ],
+   "correct_index": 0,
+   "answer": "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+   "explanation": "التحميل مرة واحدة والتخزين يسرّع الدخول للصفحات المرتبطة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "بضغط صور الموقع",
+     "reason": "ضغط الصور ليس وظيفتها."
+    },
+    {
+     "option_index": 2,
+     "option_text": "بحذف نصوص الصفحة",
+     "reason": "حذف النصوص ليس تنسيقًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "بتقليل عدد الروابط",
+     "reason": "عدد الروابط ليس موضعها."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يحدث عند التعديل على كود التنسيق في ملف CSS؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "يتغير محتوى النصوص",
+    "تتعدل تنسيقات كل صفحات الويب المرتبطة به تلقائيًّا",
+    "لا يتغير شيء حتى نعدل كل صفحة يدويًّا",
+    "تُحذف الصفحات المرتبطة"
+   ],
+   "correct_index": 1,
+   "answer": "تتعدل تنسيقات كل صفحات الويب المرتبطة به تلقائيًّا",
+   "explanation": "سهولة التعديل: كل الصفحات المرتبطة تتعدل تلقائيًّا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يتغير محتوى النصوص",
+     "reason": "التعديل اليدوي هو المشكلة التي حلها CSS."
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا يتغير شيء حتى نعدل كل صفحة يدويًّا",
+     "reason": "لا تُحذف الصفحات."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تُحذف الصفحات المرتبطة",
+     "reason": "CSS لا تغيّر المحتوى."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي فائدة من فوائد CSS تعني أن الصفحة أصبحت أكثر جاذبية ومنظمة بصريًّا؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "بناء صفحات متجاوبة",
+    "تحسين المظهر الجمالي",
+    "سرعة التحميل",
+    "توفير الوقت"
+   ],
+   "correct_index": 1,
+   "answer": "تحسين المظهر الجمالي",
+   "explanation": "تحسين المظهر الجمالي يعني جاذبية وتنظيمًا بصريًّا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "بناء صفحات متجاوبة",
+     "reason": "سرعة التحميل تخص الأداء."
+    },
+    {
+     "option_index": 2,
+     "option_text": "سرعة التحميل",
+     "reason": "توفير الوقت يخص إعادة الاستخدام."
+    },
+    {
+     "option_index": 3,
+     "option_text": "توفير الوقت",
+     "reason": "التجاوب يخص أحجام الشاشات."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يعني فصل التصميم والتنسيق عن محتوى صفحة الويب؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "كتابة المحتوى داخل ملف CSS",
+    "إلغاء استخدام HTML",
+    "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+    "حذف المحتوى من الصفحة"
+   ],
+   "correct_index": 2,
+   "answer": "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+   "explanation": "تعديل ملف CSS منفصل يغيّر الشكل دون تغيير هيكل HTML.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كتابة المحتوى داخل ملف CSS",
+     "reason": "المحتوى يبقى في HTML."
+    },
+    {
+     "option_index": 1,
+     "option_text": "إلغاء استخدام HTML",
+     "reason": "CSS لا تحمل المحتوى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "حذف المحتوى من الصفحة",
+     "reason": "HTML تبقى لبنية الصفحة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا تعني كلمة Responsive في تصميم صفحات الويب؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "أن يكون الموقع باللغة الإنجليزية",
+    "أن يحتوي الموقع على صور متحركة",
+    "أن يعمل بدون إنترنت",
+    "أن يتجاوب التصميم مع مختلف أحجام الشاشات"
+   ],
+   "correct_index": 3,
+   "answer": "أن يتجاوب التصميم مع مختلف أحجام الشاشات",
+   "explanation": "التصميم المتجاوب يتناسب مع أحجام الشاشات المختلفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أن يكون الموقع باللغة الإنجليزية",
+     "reason": "اللغة ليست معنى التجاوب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "أن يحتوي الموقع على صور متحركة",
+     "reason": "الصور المتحركة ليست المقصود."
+    },
+    {
+     "option_index": 2,
+     "option_text": "أن يعمل بدون إنترنت",
+     "reason": "العمل بدون إنترنت غير مرتبط."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي مما يلي من أحجام الشاشات التي ذُكرت في الدرس في تصميم متجاوب؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "طابعة - ماسح ضوئي",
+    "كاميرا - سماعة",
+    "راوتر - مودم",
+    "كمبيوتر - موبايل - تابلت"
+   ],
+   "correct_index": 3,
+   "answer": "كمبيوتر - موبايل - تابلت",
+   "explanation": "الدرس ذكر الكمبيوتر والموبايل والتابلت.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "طابعة - ماسح ضوئي",
+     "reason": "الطابعة ليست شاشة عرض."
+    },
+    {
+     "option_index": 1,
+     "option_text": "كاميرا - سماعة",
+     "reason": "السماعات ليست شاشات."
+    },
+    {
+     "option_index": 2,
+     "option_text": "راوتر - مودم",
+     "reason": "الراوتر والمودم أجهزة شبكة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الصيغة العامة لكود CSS؟",
+   "source_pages": "صفحة ٦٠",
+   "options": [
+    "Selector (Property = Value)",
+    "Selector {Property: Value};",
+    "Value {Selector: Property};",
+    "Property [Selector: Value]"
+   ],
+   "correct_index": 1,
+   "answer": "Selector {Property: Value};",
+   "explanation": "الصيغة: Selector {Property: Value};",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Selector (Property = Value)",
+     "reason": "ترتيب خاطئ للأجزاء."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Value {Selector: Property};",
+     "reason": "الأقواس والصيغة غير صحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Property [Selector: Value]",
+     "reason": "تُكتب الخاصية والقيمة داخل أقواس معقوفة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يمثل المحدد (Selector) في كود CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "قيمة اللون المطلوبة",
+    "حجم الخط",
+    "اسم ملف CSS",
+    "عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات"
+   ],
+   "correct_index": 3,
+   "answer": "عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات",
+   "explanation": "المحدد يحدد عنصر HTML أو مجموعة العناصر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "قيمة اللون المطلوبة",
+     "reason": "اللون قيمة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "حجم الخط",
+     "reason": "الحجم قيمة أيضًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "اسم ملف CSS",
+     "reason": "اسم الملف يكتب في href."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا تحدد الخاصية (Property) في كود CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "اسم المتصفح المستخدم",
+    "مسار ملف CSS",
+    "ما الذي تريد تغييره مثل اللون والحجم والمسافة",
+    "العنصر الذي ستطبق عليه التنسيقات"
+   ],
+   "correct_index": 2,
+   "answer": "ما الذي تريد تغييره مثل اللون والحجم والمسافة",
+   "explanation": "الخاصية تحدد ما نريد تغييره.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "اسم المتصفح المستخدم",
+     "reason": "العنصر يحدده المحدد."
+    },
+    {
+     "option_index": 1,
+     "option_text": "مسار ملف CSS",
+     "reason": "المتصفح ليس جزءًا من الكود."
+    },
+    {
+     "option_index": 3,
+     "option_text": "العنصر الذي ستطبق عليه التنسيقات",
+     "reason": "المسار في href."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا تحدد القيمة (Value) في كود CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "نوع الملف",
+    "اسم الوسم",
+    "كيف تريد تغيير الخاصية",
+    "عدد عناصر الصفحة"
+   ],
+   "correct_index": 2,
+   "answer": "كيف تريد تغيير الخاصية",
+   "explanation": "القيمة تحدد كيف نغيّر الخاصية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "نوع الملف",
+     "reason": "عدد العناصر ليس وظيفتها."
+    },
+    {
+     "option_index": 1,
+     "option_text": "اسم الوسم",
+     "reason": "نوع الملف يحدده الامتداد."
+    },
+    {
+     "option_index": 3,
+     "option_text": "عدد عناصر الصفحة",
+     "reason": "اسم الوسم يحدده المحدد."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي الطرق التالية من طرق إدراج تنسيقات CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "تنسيقات نصية ومرئية",
+    "تنسيقات مضمّنة وداخلية وخارجية",
+    "تنسيقات سريعة وبطيئة",
+    "تنسيقات محلية وعالمية فقط"
+   ],
+   "correct_index": 1,
+   "answer": "تنسيقات مضمّنة وداخلية وخارجية",
+   "explanation": "الطرق الثلاث: Inline وInternal وExternal.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تنسيقات نصية ومرئية",
+     "reason": "ليست تقسيمًا سرعة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تنسيقات سريعة وبطيئة",
+     "reason": "التقسيم الصحيح ثلاثي كما في الدرس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تنسيقات محلية وعالمية فقط",
+     "reason": "ليس تقسيمًا نصيًّا ومرئيًّا."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما استخدام تنسيقات Inline CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "توحيد تصميم مواقع الويب الكبيرة",
+    "ربط ملف خارجي بالصفحة",
+    "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+    "تنسيق الصفحات الفردية من داخل رأس الصفحة"
+   ],
+   "correct_index": 2,
+   "answer": "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+   "explanation": "Inline CSS تطبق التنسيقات مباشرة على عناصر الصفحة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "توحيد تصميم مواقع الويب الكبيرة",
+     "reason": "هذا وصف Internal."
+    },
+    {
+     "option_index": 1,
+     "option_text": "ربط ملف خارجي بالصفحة",
+     "reason": "هذا وصف External."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تنسيق الصفحات الفردية من داخل رأس الصفحة",
+     "reason": "الربط بملف خارجي هو External."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما استخدام تنسيقات Internal CSS؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "تحميل ملف CSS من الإنترنت",
+    "تنسيق الصفحات الفردية",
+    "تنسيق عنصر واحد مباشرة",
+    "توحيد تصميم جميع صفحات الموقع الكبير"
+   ],
+   "correct_index": 1,
+   "answer": "تنسيق الصفحات الفردية",
+   "explanation": "Internal CSS يُستخدم لتنسيق الصفحات الفردية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تحميل ملف CSS من الإنترنت",
+     "reason": "تنسيق عنصر واحد هو Inline."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تنسيق عنصر واحد مباشرة",
+     "reason": "توحيد الموقع الكبير هو External."
+    },
+    {
+     "option_index": 3,
+     "option_text": "توحيد تصميم جميع صفحات الموقع الكبير",
+     "reason": "التحميل من الإنترنت ليس المقصود."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي أنواع التنسيقات يُفضل استخدامه في مواقع الويب الكبيرة لتوحيد التصميم؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "التنسيق داخل كل وسم <font>",
+    "External CSS",
+    "Inline CSS",
+    "Internal CSS"
+   ],
+   "correct_index": 1,
+   "answer": "External CSS",
+   "explanation": "External CSS يُفضل في المواقع الكبيرة لتوحيد التصميم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "التنسيق داخل كل وسم <font>",
+     "reason": "Inline للتنسيق المباشر على عنصر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Inline CSS",
+     "reason": "Internal للصفحات الفردية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Internal CSS",
+     "reason": "وسم font طريقة قديمة مرهقة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أين يُكتب وسم <link> داخل ملف HTML؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "داخل منطقة الـ head",
+    "داخل منطقة الـ body",
+    "بعد وسم إغلاق html",
+    "داخل ملف CSS"
+   ],
+   "correct_index": 0,
+   "answer": "داخل منطقة الـ head",
+   "explanation": "يُكتب وسم link داخل منطقة head.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "داخل منطقة الـ body",
+     "reason": "ليس داخل body."
+    },
+    {
+     "option_index": 2,
+     "option_text": "بعد وسم إغلاق html",
+     "reason": "لا يوضع بعد إغلاق html."
+    },
+    {
+     "option_index": 3,
+     "option_text": "داخل ملف CSS",
+     "reason": "هو وسم HTML لا CSS."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ماذا تحدد الخاصية href داخل وسم <link>؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "نوع العلاقة بين الملفين",
+    "اسم ملف CSS ومسار الملف",
+    "حجم الخط",
+    "لون الخلفية"
+   ],
+   "correct_index": 1,
+   "answer": "اسم ملف CSS ومسار الملف",
+   "explanation": "href هي اسم ملف CSS ومسار الملف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "نوع العلاقة بين الملفين",
+     "reason": "حجم الخط خاصية CSS."
+    },
+    {
+     "option_index": 2,
+     "option_text": "حجم الخط",
+     "reason": "لون الخلفية خاصية CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "لون الخلفية",
+     "reason": "نوع العلاقة تحددها rel."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما وظيفة الخاصية rel داخل وسم <link>؟",
+   "source_pages": "صفحة ٦٢",
+   "options": [
+    "تحديد لون الصفحة",
+    "تحديد حجم الصفحة",
+    "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+    "تحديد مسار الملف"
+   ],
+   "correct_index": 2,
+   "answer": "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+   "explanation": "rel تحدد نوع العلاقة، وغالبًا يكون الملف ملف CSS.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تحديد لون الصفحة",
+     "reason": "المسار تحدده href."
+    },
+    {
+     "option_index": 1,
+     "option_text": "تحديد حجم الصفحة",
+     "reason": "اللون في CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تحديد مسار الملف",
+     "reason": "الحجم ليس من وظائف rel."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ماذا تخبر rel=\"stylesheet\" المتصفح؟",
+   "source_pages": "صفحة ٦٢",
+   "options": [
+    "أن الملف ملف HTML آخر",
+    "أن الصفحة جاهزة للطباعة",
+    "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+    "أن الصفحة تحتوي صورًا"
+   ],
+   "correct_index": 2,
+   "answer": "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+   "explanation": "stylesheet تخبر المتصفح أن الملف ملف CSS يُحمّل ويُطبق.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أن الملف ملف HTML آخر",
+     "reason": "الصور تُدرج بوسم img."
+    },
+    {
+     "option_index": 1,
+     "option_text": "أن الصفحة جاهزة للطباعة",
+     "reason": "الملف ليس HTML."
+    },
+    {
+     "option_index": 3,
+     "option_text": "أن الصفحة تحتوي صورًا",
+     "reason": "الطباعة ليست المقصودة."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي مما يلي صحيح بشأن محتوى ملف CSS الخارجي؟",
+   "source_pages": "صفحة ٦١",
+   "options": [
+    "يجب أن يحتوي على وسم html وbody",
+    "يجب أن يبدأ بوسم head",
+    "يجب أن يحتوي على نصوص الصفحة",
+    "لا ينبغي أن يحتوي على أي وسم HTML"
+   ],
+   "correct_index": 3,
+   "answer": "لا ينبغي أن يحتوي على أي وسم HTML",
+   "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يجب أن يحتوي على وسم html وbody",
+     "reason": "وجود وسوم HTML خطأ."
+    },
+    {
+     "option_index": 1,
+     "option_text": "يجب أن يبدأ بوسم head",
+     "reason": "لا يبدأ بوسم head."
+    },
+    {
+     "option_index": 2,
+     "option_text": "يجب أن يحتوي على نصوص الصفحة",
+     "reason": "نصوص الصفحة في ملف HTML."
+    }
+   ]
+  },
+  {
+   "id": "ict-06-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لغة HTML تُستخدم لوصف مظهر صفحات الويب فقط.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "HTML تصف محتوى صفحة الويب، والتنسيق مهمة CSS."
+  },
+  {
+   "id": "ict-06-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تم إنشاء لغة CSS لتسهيل تنسيق صفحات الويب وفصل التنسيق عن المحتوى.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا سبب إنشاء CSS كما ورد في الدرس."
+  },
+  {
+   "id": "ict-06-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "من فوائد CSS أنها تُستخدم لتصميم هيكل الصفحة ومحتواها.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "CSS للتنسيق والمظهر، أما الهيكل والمحتوى فمن HTML."
+  },
+  {
+   "id": "ict-06-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يمكن لملف CSS خارجي أن يُستخدم لتنسيق عدد كبير من صفحات HTML دفعة واحدة.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الملف الخارجي يتحكم في تنسيق العديد من الصفحات في آن واحد."
+  },
+  {
+   "id": "ict-06-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "وسم <font> لا يزال الطريقة المفضلة لتنسيق النصوص في صفحات HTML الحديثة.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ظهور CSS ألغى الحاجة للتنسيق بوسوم داخل الصفحة."
+  },
+  {
+   "id": "ict-06-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يتم إدراج ملف CSS خارجي في HTML باستخدام الوسم <link>.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الربط يتم بوسم link داخل منطقة head."
+  },
+  {
+   "id": "ict-06-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المتصفح يحمّل ملف CSS الخارجي مرة واحدة فقط ثم يستخدم النسخة المحفوظة.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذه فائدة سرعة التحميل."
+  },
+  {
+   "id": "ict-06-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الخاصية rel=\"stylesheet\" تُستخدم عند ربط ملف CSS بملف HTML.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "تخبر المتصفح أن الملف ملف CSS يجب تحميله وتطبيقه."
+  },
+  {
+   "id": "ict-06-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يمكن للملف الخارجي CSS أن يحتوي على وسم HTML بداخله.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML."
+  },
+  {
+   "id": "ict-06-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يمكن استخدام CSS لتغيير حجم الخط ولونه.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "لون الخط وحجمه من خصائص CSS."
+  },
+  {
+   "id": "ict-06-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تنسيقات Inline CSS تُستخدم لتطبيق التنسيقات على كامل صفحات الموقع.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "Inline تطبق التنسيقات مباشرة على عناصر الصفحة."
+  },
+  {
+   "id": "ict-06-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Internal CSS يُفضل استخدامه في المواقع الكبيرة لتوحيد التنسيق.",
+   "source_pages": "صفحة ٦٥",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المفضل في المواقع الكبيرة هو External CSS."
+  },
+  {
+   "id": "ict-06-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "تُستخدم لغة ……… لتنسيق مظهر صفحات الويب مثل لون الخط وحجمه ولون الصفحة.",
+   "source_pages": "صفحة ٥٩",
+   "options": [],
+   "answers": [
+    "CSS",
+    "الـ CSS",
+    "سي إس إس"
+   ],
+   "explanation": "CSS هي لغة تنسيق صفحات الويب."
+  },
+  {
+   "id": "ict-06-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "صُممت لغة HTML لوصف ……… صفحة الويب.",
+   "source_pages": "صفحة ٥٩",
+   "options": [],
+   "answers": [
+    "محتوى"
+   ],
+   "explanation": "HTML تصف محتوى صفحة الويب."
+  },
+  {
+   "id": "ict-06-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أنشأ اتحاد شبكة الويب العالمية (W3C) لغة ……… لحل مشكلة التنسيق المتكرر في صفحات HTML.",
+   "source_pages": "صفحة ٥٩",
+   "options": [],
+   "answers": [
+    "CSS"
+   ],
+   "explanation": "W3C أنشأ لغة CSS."
+  },
+  {
+   "id": "ict-06-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "يُكتب كود CSS في ملف منفصل بامتداد ……… .",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "answers": [
+    "css.",
+    ".css",
+    "css"
+   ],
+   "explanation": "امتداد ملف CSS هو .css"
+  },
+  {
+   "id": "ict-06-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "يتم ربط ملف CSS بصفحة HTML باستخدام الوسم ……… داخل منطقة الـ head.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "answers": [
+    "link",
+    "<link>"
+   ],
+   "explanation": "الوسم link يربط ملف CSS بالصفحة."
+  },
+  {
+   "id": "ict-06-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الخاصية ……… داخل وسم link تحدد اسم ملف CSS ومسار الملف.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "answers": [
+    "href"
+   ],
+   "explanation": "href تحدد اسم الملف ومساره."
+  },
+  {
+   "id": "ict-06-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الخاصية ……… داخل وسم link تحدد نوع العلاقة بين ملف HTML وملف خارجي آخر.",
+   "source_pages": "صفحة ٦٢",
+   "options": [],
+   "answers": [
+    "rel"
+   ],
+   "explanation": "rel تحدد نوع العلاقة بين الملفين."
+  },
+  {
+   "id": "ict-06-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الصيغة العامة لكود CSS هي: ……… {Property: Value};",
+   "source_pages": "صفحة ٦٠",
+   "options": [],
+   "answers": [
+    "Selector",
+    "المحدد"
+   ],
+   "explanation": "المحدد يكتب أولًا ثم الخاصية والقيمة."
+  },
+  {
+   "id": "ict-06-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في كود CSS يمثل ……… عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "answers": [
+    "المحدد",
+    "Selector"
+   ],
+   "explanation": "المحدد يحدد العناصر التي تُطبق عليها التنسيقات."
+  },
+  {
+   "id": "ict-06-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "تنسيقات ……… CSS تُطبق التنسيقات مباشرة على عناصر الصفحة.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "answers": [
+    "Inline",
+    "المضمّنة",
+    "المضمنة"
+   ],
+   "explanation": "Inline CSS للتطبيق المباشر على العناصر."
+  },
+  {
+   "id": "ict-06-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في المثال، العنصر body في ملف CSS يجعل منطقة body في ملف HTML تظهر بلون ……… فاتح.",
+   "source_pages": "صفحة ٦٢",
+   "options": [],
+   "answers": [
+    "أزرق"
+   ],
+   "explanation": "background-color: lightblue أي أزرق فاتح."
+  },
+  {
+   "id": "ict-06-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مصطلح Responsive في CSS يعني أن التصميم ……… مع مختلف أحجام الشاشات.",
+   "source_pages": "صفحة ٦٠",
+   "options": [],
+   "answers": [
+    "متجاوب",
+    "متجاوبًا"
+   ],
+   "explanation": "التصميم المتجاوب يتناسب مع حجم الشاشة."
+  },
+  {
+   "id": "ict-06-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ما لغة CSS؟ وضّح ذلك في سطرين.",
+   "source_pages": "صفحة ٥٩",
+   "options": [],
+   "correct_answer": "هي لغة تنسيق صفحات الويب (Cascading Style Sheets)، تُستخدم لتنسيق مظهر صفحات الويب مثل لون الخط وحجمه ولون صفحة الويب، وتوفر الكثير من الجهد إذ يمكنها التحكم في تنسيق العديد من صفحات الويب في آن واحد.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "تعريف الدرس للغة CSS."
+  },
+  {
+   "id": "ict-06-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "لماذا ظهرت الحاجة إلى لغة CSS بعد لغة HTML؟",
+   "source_pages": "صفحة ٥٩",
+   "options": [],
+   "correct_answer": "لأن HTML صُممت لوصف المحتوى، ولتنسيق الصفحة أُضيفت وسوم مثل <font> وسمات الألوان، فأصبح تطوير المواقع الكبيرة مرهقًا وشاقًّا لأن التنسيقات تُضاف إلى كل صفحة، وأصبح تنسيق كل صفحة عملية طويلة ومكلفة، فأنشأ اتحاد شبكة الويب العالمية W3C لغة CSS لحل هذه المشكلة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "سبب ظهور CSS."
+  },
+  {
+   "id": "ict-06-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر أربعًا من فوائد لغة CSS.",
+   "source_pages": "صفحة ٦٠",
+   "options": [],
+   "correct_answer": "توفير الوقت بإعادة استخدام ملف CSS في عدة صفحات، وسرعة التحميل لأن المتصفح يحمّل الملف مرة واحدة ويخزّنه، وسهولة التعديل فتتعدل كل الصفحات المرتبطة تلقائيًّا، وتحسين المظهر الجمالي وسهولة القراءة، بالإضافة إلى فصل التصميم والتنسيق عن المحتوى وبناء صفحات متجاوبة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "فوائد CSS في الدرس."
+  },
+  {
+   "id": "ict-06-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح البنية الأساسية لكود CSS مع توضيح وظيفة كل جزء.",
+   "source_pages": "صفحة ٦٠",
+   "options": [],
+   "correct_answer": "الصيغة: Selector {Property: Value}; فالمحدد Selector يمثل عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات مثل body، والخاصية Property تحدد ما تريد تغييره مثل اللون والحجم والمسافة، والقيمة Value تحدد كيف تريد تغيير الخاصية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "بنية كود CSS."
+  },
+  {
+   "id": "ict-06-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر طرق إضافة تنسيقات CSS إلى كود HTML، وبيّن الطريقة المفضلة في المواقع الكبيرة ولماذا.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "correct_answer": "تنسيقات مضمّنة Inline لتطبيق التنسيقات مباشرة على عناصر الصفحة، وتنسيقات داخلية Internal لتنسيق الصفحات الفردية، وتنسيقات خارجية External، وهي المفضلة في المواقع الكبيرة لتوحيد تصميم وتنسيق صفحاته.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الطرق الثلاث وأفضلها في المواقع الكبيرة."
+  },
+  {
+   "id": "ict-06-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "كيف تربط ملف CSS خارجيًا بصفحة HTML؟ اكتب الصيغة واشرح خصائصها.",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "correct_answer": "يُكتب وسم <link href=\"fileName.css\" rel=\"stylesheet\"> داخل منطقة head. الخاصية href هي اسم ملف CSS ومسار الملف، والخاصية rel تحدد نوع العلاقة بين ملف HTML وملف خارجي آخر وغالبًا يكون ملف CSS، وrel=\"stylesheet\" تخبر المتصفح أن الملف ملف CSS يجب تحميله وتطبيقه على الصفحة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "طريقة الربط وخصائص الوسم."
+  },
+  {
+   "id": "ict-06-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح المثال الوارد في الدرس لملف HTML يستدعي ملف CSS باسم mystyle، مع كتابة كود الملفين.",
+   "source_pages": "صفحة ٦٢",
+   "options": [],
+   "correct_answer": "كود HTML: <html><head><link rel=\"stylesheet\" href=\"mystyle.css\"></head><body><h1>هنا عنوان الصفحة</h1><p>هنا يظهر المحتوى</p></body></html> وكود CSS: body {background-color: lightblue;} و h1 {color: brown; font-size: 24px;} فيظهر الجسم بلون أزرق فاتح والعنوان بلون بني وحجم 24 بكس.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "مثال الدرس العملي."
+  },
+  {
+   "id": "ict-06-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "لماذا يُعد استخدام CSS أفضل من كتابة التنسيق داخل كل صفحة HTML؟",
+   "source_pages": "صفحة ٦١",
+   "options": [],
+   "correct_answer": "لأن كتابة التنسيق داخل كل صفحة HTML تعني تكرار نفس الكود في كل صفحة، فتصبح عملية طويلة ومكلفة. أما CSS فيسمح بكتابة كود التنسيق مرة واحدة في ملف واحد، فيتم تنسيق عدد كبير من الصفحات دفعة واحدة، وعند التعديل تتعدل كل الصفحات المرتبطة تلقائيًّا، مع توفير الوقت وسرعة التحميل.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "مقارنة بين التنسيق داخل كل صفحة واستخدام CSS."
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict-06-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict-06-q01",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما اللغة التي تُستخدم لتنسيق مظهر صفحات الويب؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "XML",
+       "FTP",
+       "HTML",
+       "CSS"
+      ],
+      "correct_index": 3,
+      "answer": "CSS",
+      "explanation": "CSS هي لغة تنسيق صفحات الويب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "XML",
+        "reason": "HTML تصف المحتوى."
+       },
+       {
+        "option_index": 1,
+        "option_text": "FTP",
+        "reason": "XML لتنظيم البيانات."
+       },
+       {
+        "option_index": 2,
+        "option_text": "HTML",
+        "reason": "FTP بروتوكول نقل ملفات."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q07",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي أصبح مرهقًا وشاقًّا في تطوير مواقع الويب الكبيرة قبل CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "كتابة عناوين الصفحات",
+       "استخدام مستعرضات الإنترنت",
+       "إنشاء روابط بين الصفحات",
+       "كتابة تنسيقات الخطوط والألوان في كل صفحة"
+      ],
+      "correct_index": 3,
+      "answer": "كتابة تنسيقات الخطوط والألوان في كل صفحة",
+      "explanation": "إضافة التنسيقات لكل صفحة أصبحت عملية طويلة ومكلفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كتابة عناوين الصفحات",
+        "reason": "العناوين ليست المشكلة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "استخدام مستعرضات الإنترنت",
+        "reason": "المستعرضات ليست السبب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "إنشاء روابط بين الصفحات",
+        "reason": "الروابط ليست موضع الشكوى."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q13",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يعني فصل التصميم والتنسيق عن محتوى صفحة الويب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "كتابة المحتوى داخل ملف CSS",
+       "إلغاء استخدام HTML",
+       "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+       "حذف المحتوى من الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+      "explanation": "تعديل ملف CSS منفصل يغيّر الشكل دون تغيير هيكل HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كتابة المحتوى داخل ملف CSS",
+        "reason": "المحتوى يبقى في HTML."
+       },
+       {
+        "option_index": 1,
+        "option_text": "إلغاء استخدام HTML",
+        "reason": "CSS لا تحمل المحتوى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "حذف المحتوى من الصفحة",
+        "reason": "HTML تبقى لبنية الصفحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q19",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا تحدد القيمة (Value) في كود CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "نوع الملف",
+       "اسم الوسم",
+       "كيف تريد تغيير الخاصية",
+       "عدد عناصر الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "كيف تريد تغيير الخاصية",
+      "explanation": "القيمة تحدد كيف نغيّر الخاصية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "نوع الملف",
+        "reason": "عدد العناصر ليس وظيفتها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "اسم الوسم",
+        "reason": "نوع الملف يحدده الامتداد."
+       },
+       {
+        "option_index": 3,
+        "option_text": "عدد عناصر الصفحة",
+        "reason": "اسم الوسم يحدده المحدد."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q25",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا تحدد الخاصية href داخل وسم <link>؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "نوع العلاقة بين الملفين",
+       "اسم ملف CSS ومسار الملف",
+       "حجم الخط",
+       "لون الخلفية"
+      ],
+      "correct_index": 1,
+      "answer": "اسم ملف CSS ومسار الملف",
+      "explanation": "href هي اسم ملف CSS ومسار الملف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "نوع العلاقة بين الملفين",
+        "reason": "حجم الخط خاصية CSS."
+       },
+       {
+        "option_index": 2,
+        "option_text": "حجم الخط",
+        "reason": "لون الخلفية خاصية CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لون الخلفية",
+        "reason": "نوع العلاقة تحددها rel."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q31",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من فوائد CSS أنها تُستخدم لتصميم هيكل الصفحة ومحتواها.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "CSS للتنسيق والمظهر، أما الهيكل والمحتوى فمن HTML."
+     }
+    },
+    {
+     "question_id": "ict-06-q37",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن للملف الخارجي CSS أن يحتوي على وسم HTML بداخله.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML."
+     }
+    },
+    {
+     "question_id": "ict-06-q43",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أنشأ اتحاد شبكة الويب العالمية (W3C) لغة ……… لحل مشكلة التنسيق المتكرر في صفحات HTML.",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "answers": [
+       "CSS"
+      ],
+      "explanation": "W3C أنشأ لغة CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q49",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في كود CSS يمثل ……… عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "المحدد",
+       "Selector"
+      ],
+      "explanation": "المحدد يحدد العناصر التي تُطبق عليها التنسيقات."
+     }
+    },
+    {
+     "question_id": "ict-06-q55",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر أربعًا من فوائد لغة CSS.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "correct_answer": "توفير الوقت بإعادة استخدام ملف CSS في عدة صفحات، وسرعة التحميل لأن المتصفح يحمّل الملف مرة واحدة ويخزّنه، وسهولة التعديل فتتعدل كل الصفحات المرتبطة تلقائيًّا، وتحسين المظهر الجمالي وسهولة القراءة، بالإضافة إلى فصل التصميم والتنسيق عن المحتوى وبناء صفحات متجاوبة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "فوائد CSS في الدرس."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict-06-q02",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الاختصار الصحيح للاسم الإنجليزي للغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "Creative Style Software",
+       "Cascading Source Sheets",
+       "Cascading Style Sheets",
+       "Computer Style System"
+      ],
+      "correct_index": 2,
+      "answer": "Cascading Style Sheets",
+      "explanation": "CSS = Cascading Style Sheets.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Creative Style Software",
+        "reason": "الاسم ليس Computer Style System."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Cascading Source Sheets",
+        "reason": "ليس Creative Style Software."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Computer Style System",
+        "reason": "الشائع Sheets لا Source."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q08",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يمكن أن تُنسّق لغة CSS في صفحة الويب؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "لون الخط وحجم الخط ولون صفحة الويب",
+       "محتوى النصوص ومعانيها",
+       "عدد الزوار",
+       "سرعة الإنترنت"
+      ],
+      "correct_index": 0,
+      "answer": "لون الخط وحجم الخط ولون صفحة الويب",
+      "explanation": "CSS تنسّق المظهر: لون الخط وحجمه ولون الصفحة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "محتوى النصوص ومعانيها",
+        "reason": "المحتوى من اختصاص HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "عدد الزوار",
+        "reason": "عدد الزوار لا تنسّقه CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "سرعة الإنترنت",
+        "reason": "سرعة الإنترنت خارج نطاقها."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q14",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا تعني كلمة Responsive في تصميم صفحات الويب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "أن يكون الموقع باللغة الإنجليزية",
+       "أن يحتوي الموقع على صور متحركة",
+       "أن يعمل بدون إنترنت",
+       "أن يتجاوب التصميم مع مختلف أحجام الشاشات"
+      ],
+      "correct_index": 3,
+      "answer": "أن يتجاوب التصميم مع مختلف أحجام الشاشات",
+      "explanation": "التصميم المتجاوب يتناسب مع أحجام الشاشات المختلفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن يكون الموقع باللغة الإنجليزية",
+        "reason": "اللغة ليست معنى التجاوب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن يحتوي الموقع على صور متحركة",
+        "reason": "الصور المتحركة ليست المقصود."
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن يعمل بدون إنترنت",
+        "reason": "العمل بدون إنترنت غير مرتبط."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q20",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي الطرق التالية من طرق إدراج تنسيقات CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "تنسيقات نصية ومرئية",
+       "تنسيقات مضمّنة وداخلية وخارجية",
+       "تنسيقات سريعة وبطيئة",
+       "تنسيقات محلية وعالمية فقط"
+      ],
+      "correct_index": 1,
+      "answer": "تنسيقات مضمّنة وداخلية وخارجية",
+      "explanation": "الطرق الثلاث: Inline وInternal وExternal.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تنسيقات نصية ومرئية",
+        "reason": "ليست تقسيمًا سرعة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تنسيقات سريعة وبطيئة",
+        "reason": "التقسيم الصحيح ثلاثي كما في الدرس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تنسيقات محلية وعالمية فقط",
+        "reason": "ليس تقسيمًا نصيًّا ومرئيًّا."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q26",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما وظيفة الخاصية rel داخل وسم <link>؟",
+      "source_pages": "صفحة ٦٢",
+      "options": [
+       "تحديد لون الصفحة",
+       "تحديد حجم الصفحة",
+       "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+       "تحديد مسار الملف"
+      ],
+      "correct_index": 2,
+      "answer": "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+      "explanation": "rel تحدد نوع العلاقة، وغالبًا يكون الملف ملف CSS.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تحديد لون الصفحة",
+        "reason": "المسار تحدده href."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تحديد حجم الصفحة",
+        "reason": "اللون في CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تحديد مسار الملف",
+        "reason": "الحجم ليس من وظائف rel."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q32",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن لملف CSS خارجي أن يُستخدم لتنسيق عدد كبير من صفحات HTML دفعة واحدة.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الملف الخارجي يتحكم في تنسيق العديد من الصفحات في آن واحد."
+     }
+    },
+    {
+     "question_id": "ict-06-q38",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن استخدام CSS لتغيير حجم الخط ولونه.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لون الخط وحجمه من خصائص CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q44",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يُكتب كود CSS في ملف منفصل بامتداد ……… .",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "css.",
+       ".css",
+       "css"
+      ],
+      "explanation": "امتداد ملف CSS هو .css"
+     }
+    },
+    {
+     "question_id": "ict-06-q50",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "تنسيقات ……… CSS تُطبق التنسيقات مباشرة على عناصر الصفحة.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "Inline",
+       "المضمّنة",
+       "المضمنة"
+      ],
+      "explanation": "Inline CSS للتطبيق المباشر على العناصر."
+     }
+    },
+    {
+     "question_id": "ict-06-q56",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح البنية الأساسية لكود CSS مع توضيح وظيفة كل جزء.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "correct_answer": "الصيغة: Selector {Property: Value}; فالمحدد Selector يمثل عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات مثل body، والخاصية Property تحدد ما تريد تغييره مثل اللون والحجم والمسافة، والقيمة Value تحدد كيف تريد تغيير الخاصية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "بنية كود CSS."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict-06-q03",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا تم إنشاء لغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "لإنشاء صفحات الإنترنت الثابتة",
+       "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+       "لتصميم هيكل الصفحة ومحتواها",
+       "لتشغيل برامج المستعرضات"
+      ],
+      "correct_index": 1,
+      "answer": "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+      "explanation": "أُنشئت CSS لحل مشكلة التنسيق المتكرر داخل كل صفحة HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لإنشاء صفحات الإنترنت الثابتة",
+        "reason": "إنشاء الصفحات مهمة HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "لتصميم هيكل الصفحة ومحتواها",
+        "reason": "الهيكل والمحتوى من HTML."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لتشغيل برامج المستعرضات",
+        "reason": "المستعرض يعرض الصفحات ولا تُنشئه CSS."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q09",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما فائدة CSS في توفير الوقت؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "إلغاء استخدام المتصفح",
+       "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+       "إلغاء الحاجة إلى كتابة أي كود",
+       "تقليل عدد الصور في الصفحة"
+      ],
+      "correct_index": 1,
+      "answer": "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+      "explanation": "ملف CSS مستقل يمكن استخدامه في عدة صفحات.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "إلغاء استخدام المتصفح",
+        "reason": "لا تلغي كتابة الكود."
+       },
+       {
+        "option_index": 2,
+        "option_text": "إلغاء الحاجة إلى كتابة أي كود",
+        "reason": "لا علاقة لها بعدد الصور."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تقليل عدد الصور في الصفحة",
+        "reason": "المتصفح ضروري للعرض."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q15",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي مما يلي من أحجام الشاشات التي ذُكرت في الدرس في تصميم متجاوب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "طابعة - ماسح ضوئي",
+       "كاميرا - سماعة",
+       "راوتر - مودم",
+       "كمبيوتر - موبايل - تابلت"
+      ],
+      "correct_index": 3,
+      "answer": "كمبيوتر - موبايل - تابلت",
+      "explanation": "الدرس ذكر الكمبيوتر والموبايل والتابلت.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "طابعة - ماسح ضوئي",
+        "reason": "الطابعة ليست شاشة عرض."
+       },
+       {
+        "option_index": 1,
+        "option_text": "كاميرا - سماعة",
+        "reason": "السماعات ليست شاشات."
+       },
+       {
+        "option_index": 2,
+        "option_text": "راوتر - مودم",
+        "reason": "الراوتر والمودم أجهزة شبكة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q21",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما استخدام تنسيقات Inline CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "توحيد تصميم مواقع الويب الكبيرة",
+       "ربط ملف خارجي بالصفحة",
+       "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+       "تنسيق الصفحات الفردية من داخل رأس الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+      "explanation": "Inline CSS تطبق التنسيقات مباشرة على عناصر الصفحة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "توحيد تصميم مواقع الويب الكبيرة",
+        "reason": "هذا وصف Internal."
+       },
+       {
+        "option_index": 1,
+        "option_text": "ربط ملف خارجي بالصفحة",
+        "reason": "هذا وصف External."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تنسيق الصفحات الفردية من داخل رأس الصفحة",
+        "reason": "الربط بملف خارجي هو External."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q27",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا تخبر rel=\"stylesheet\" المتصفح؟",
+      "source_pages": "صفحة ٦٢",
+      "options": [
+       "أن الملف ملف HTML آخر",
+       "أن الصفحة جاهزة للطباعة",
+       "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+       "أن الصفحة تحتوي صورًا"
+      ],
+      "correct_index": 2,
+      "answer": "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+      "explanation": "stylesheet تخبر المتصفح أن الملف ملف CSS يُحمّل ويُطبق.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن الملف ملف HTML آخر",
+        "reason": "الصور تُدرج بوسم img."
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن الصفحة جاهزة للطباعة",
+        "reason": "الملف ليس HTML."
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن الصفحة تحتوي صورًا",
+        "reason": "الطباعة ليست المقصودة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q33",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "وسم <font> لا يزال الطريقة المفضلة لتنسيق النصوص في صفحات HTML الحديثة.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ظهور CSS ألغى الحاجة للتنسيق بوسوم داخل الصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q39",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تنسيقات Inline CSS تُستخدم لتطبيق التنسيقات على كامل صفحات الموقع.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "Inline تطبق التنسيقات مباشرة على عناصر الصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q45",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يتم ربط ملف CSS بصفحة HTML باستخدام الوسم ……… داخل منطقة الـ head.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "link",
+       "<link>"
+      ],
+      "explanation": "الوسم link يربط ملف CSS بالصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q51",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال، العنصر body في ملف CSS يجعل منطقة body في ملف HTML تظهر بلون ……… فاتح.",
+      "source_pages": "صفحة ٦٢",
+      "options": [],
+      "answers": [
+       "أزرق"
+      ],
+      "explanation": "background-color: lightblue أي أزرق فاتح."
+     }
+    },
+    {
+     "question_id": "ict-06-q57",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر طرق إضافة تنسيقات CSS إلى كود HTML، وبيّن الطريقة المفضلة في المواقع الكبيرة ولماذا.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "correct_answer": "تنسيقات مضمّنة Inline لتطبيق التنسيقات مباشرة على عناصر الصفحة، وتنسيقات داخلية Internal لتنسيق الصفحات الفردية، وتنسيقات خارجية External، وهي المفضلة في المواقع الكبيرة لتوحيد تصميم وتنسيق صفحاته.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الطرق الثلاث وأفضلها في المواقع الكبيرة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict-06-q04",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الجهة التي أنشأت لغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "مؤسسة البرمجيات الحرة",
+       "اتحاد شبكة الويب العالمية W3C",
+       "شركة جوجل",
+       "شركة مايكروسوفت"
+      ],
+      "correct_index": 1,
+      "answer": "اتحاد شبكة الويب العالمية W3C",
+      "explanation": "أنشأها اتحاد شبكة الويب العالمية W3C.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مؤسسة البرمجيات الحرة",
+        "reason": "جوجل لم تُنشئ CSS."
+       },
+       {
+        "option_index": 2,
+        "option_text": "شركة جوجل",
+        "reason": "مايكروسوفت لم تُنشئها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "شركة مايكروسوفت",
+        "reason": "مؤسسة البرمجيات الحرة ليست الجهة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q10",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "كيف تسرّع CSS تحميل الصفحات؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+       "بضغط صور الموقع",
+       "بحذف نصوص الصفحة",
+       "بتقليل عدد الروابط"
+      ],
+      "correct_index": 0,
+      "answer": "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+      "explanation": "التحميل مرة واحدة والتخزين يسرّع الدخول للصفحات المرتبطة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بضغط صور الموقع",
+        "reason": "ضغط الصور ليس وظيفتها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "بحذف نصوص الصفحة",
+        "reason": "حذف النصوص ليس تنسيقًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "بتقليل عدد الروابط",
+        "reason": "عدد الروابط ليس موضعها."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q16",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الصيغة العامة لكود CSS؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "Selector (Property = Value)",
+       "Selector {Property: Value};",
+       "Value {Selector: Property};",
+       "Property [Selector: Value]"
+      ],
+      "correct_index": 1,
+      "answer": "Selector {Property: Value};",
+      "explanation": "الصيغة: Selector {Property: Value};",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Selector (Property = Value)",
+        "reason": "ترتيب خاطئ للأجزاء."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Value {Selector: Property};",
+        "reason": "الأقواس والصيغة غير صحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Property [Selector: Value]",
+        "reason": "تُكتب الخاصية والقيمة داخل أقواس معقوفة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q22",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما استخدام تنسيقات Internal CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "تحميل ملف CSS من الإنترنت",
+       "تنسيق الصفحات الفردية",
+       "تنسيق عنصر واحد مباشرة",
+       "توحيد تصميم جميع صفحات الموقع الكبير"
+      ],
+      "correct_index": 1,
+      "answer": "تنسيق الصفحات الفردية",
+      "explanation": "Internal CSS يُستخدم لتنسيق الصفحات الفردية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تحميل ملف CSS من الإنترنت",
+        "reason": "تنسيق عنصر واحد هو Inline."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تنسيق عنصر واحد مباشرة",
+        "reason": "توحيد الموقع الكبير هو External."
+       },
+       {
+        "option_index": 3,
+        "option_text": "توحيد تصميم جميع صفحات الموقع الكبير",
+        "reason": "التحميل من الإنترنت ليس المقصود."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q28",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي مما يلي صحيح بشأن محتوى ملف CSS الخارجي؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "يجب أن يحتوي على وسم html وbody",
+       "يجب أن يبدأ بوسم head",
+       "يجب أن يحتوي على نصوص الصفحة",
+       "لا ينبغي أن يحتوي على أي وسم HTML"
+      ],
+      "correct_index": 3,
+      "answer": "لا ينبغي أن يحتوي على أي وسم HTML",
+      "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يجب أن يحتوي على وسم html وbody",
+        "reason": "وجود وسوم HTML خطأ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "يجب أن يبدأ بوسم head",
+        "reason": "لا يبدأ بوسم head."
+       },
+       {
+        "option_index": 2,
+        "option_text": "يجب أن يحتوي على نصوص الصفحة",
+        "reason": "نصوص الصفحة في ملف HTML."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q34",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يتم إدراج ملف CSS خارجي في HTML باستخدام الوسم <link>.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الربط يتم بوسم link داخل منطقة head."
+     }
+    },
+    {
+     "question_id": "ict-06-q40",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Internal CSS يُفضل استخدامه في المواقع الكبيرة لتوحيد التنسيق.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المفضل في المواقع الكبيرة هو External CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q46",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الخاصية ……… داخل وسم link تحدد اسم ملف CSS ومسار الملف.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "href"
+      ],
+      "explanation": "href تحدد اسم الملف ومساره."
+     }
+    },
+    {
+     "question_id": "ict-06-q52",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مصطلح Responsive في CSS يعني أن التصميم ……… مع مختلف أحجام الشاشات.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "answers": [
+       "متجاوب",
+       "متجاوبًا"
+      ],
+      "explanation": "التصميم المتجاوب يتناسب مع حجم الشاشة."
+     }
+    },
+    {
+     "question_id": "ict-06-q58",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "كيف تربط ملف CSS خارجيًا بصفحة HTML؟ اكتب الصيغة واشرح خصائصها.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "correct_answer": "يُكتب وسم <link href=\"fileName.css\" rel=\"stylesheet\"> داخل منطقة head. الخاصية href هي اسم ملف CSS ومسار الملف، والخاصية rel تحدد نوع العلاقة بين ملف HTML وملف خارجي آخر وغالبًا يكون ملف CSS، وrel=\"stylesheet\" تخبر المتصفح أن الملف ملف CSS يجب تحميله وتطبيقه على الصفحة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "طريقة الربط وخصائص الوسم."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict-06-q05",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة لغة HTML كما ورد في الدرس؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "تنسيق ألوان الخطوط",
+       "تخزين ملفات CSS",
+       "ضغط حجم الصور",
+       "وصف محتوى صفحة الويب"
+      ],
+      "correct_index": 3,
+      "answer": "وصف محتوى صفحة الويب",
+      "explanation": "صُممت HTML لوصف محتوى صفحة الويب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تنسيق ألوان الخطوط",
+        "reason": "تنسيق الألوان مهمة CSS."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تخزين ملفات CSS",
+        "reason": "التخزين يخص ملفات CSS نفسها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ضغط حجم الصور",
+        "reason": "ضغط الصور ليس وظيفتها."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q11",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يحدث عند التعديل على كود التنسيق في ملف CSS؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "يتغير محتوى النصوص",
+       "تتعدل تنسيقات كل صفحات الويب المرتبطة به تلقائيًّا",
+       "لا يتغير شيء حتى نعدل كل صفحة يدويًّا",
+       "تُحذف الصفحات المرتبطة"
+      ],
+      "correct_index": 1,
+      "answer": "تتعدل تنسيقات كل صفحات الويب المرتبطة به تلقائيًّا",
+      "explanation": "سهولة التعديل: كل الصفحات المرتبطة تتعدل تلقائيًّا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يتغير محتوى النصوص",
+        "reason": "التعديل اليدوي هو المشكلة التي حلها CSS."
+       },
+       {
+        "option_index": 2,
+        "option_text": "لا يتغير شيء حتى نعدل كل صفحة يدويًّا",
+        "reason": "لا تُحذف الصفحات."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تُحذف الصفحات المرتبطة",
+        "reason": "CSS لا تغيّر المحتوى."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q17",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يمثل المحدد (Selector) في كود CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "قيمة اللون المطلوبة",
+       "حجم الخط",
+       "اسم ملف CSS",
+       "عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات"
+      ],
+      "correct_index": 3,
+      "answer": "عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات",
+      "explanation": "المحدد يحدد عنصر HTML أو مجموعة العناصر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "قيمة اللون المطلوبة",
+        "reason": "اللون قيمة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "حجم الخط",
+        "reason": "الحجم قيمة أيضًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "اسم ملف CSS",
+        "reason": "اسم الملف يكتب في href."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q23",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي أنواع التنسيقات يُفضل استخدامه في مواقع الويب الكبيرة لتوحيد التصميم؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "التنسيق داخل كل وسم <font>",
+       "External CSS",
+       "Inline CSS",
+       "Internal CSS"
+      ],
+      "correct_index": 1,
+      "answer": "External CSS",
+      "explanation": "External CSS يُفضل في المواقع الكبيرة لتوحيد التصميم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "التنسيق داخل كل وسم <font>",
+        "reason": "Inline للتنسيق المباشر على عنصر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Inline CSS",
+        "reason": "Internal للصفحات الفردية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Internal CSS",
+        "reason": "وسم font طريقة قديمة مرهقة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q29",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لغة HTML تُستخدم لوصف مظهر صفحات الويب فقط.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "HTML تصف محتوى صفحة الويب، والتنسيق مهمة CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q35",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتصفح يحمّل ملف CSS الخارجي مرة واحدة فقط ثم يستخدم النسخة المحفوظة.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه فائدة سرعة التحميل."
+     }
+    },
+    {
+     "question_id": "ict-06-q41",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "تُستخدم لغة ……… لتنسيق مظهر صفحات الويب مثل لون الخط وحجمه ولون الصفحة.",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "answers": [
+       "CSS",
+       "الـ CSS",
+       "سي إس إس"
+      ],
+      "explanation": "CSS هي لغة تنسيق صفحات الويب."
+     }
+    },
+    {
+     "question_id": "ict-06-q47",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الخاصية ……… داخل وسم link تحدد نوع العلاقة بين ملف HTML وملف خارجي آخر.",
+      "source_pages": "صفحة ٦٢",
+      "options": [],
+      "answers": [
+       "rel"
+      ],
+      "explanation": "rel تحدد نوع العلاقة بين الملفين."
+     }
+    },
+    {
+     "question_id": "ict-06-q53",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ما لغة CSS؟ وضّح ذلك في سطرين.",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "correct_answer": "هي لغة تنسيق صفحات الويب (Cascading Style Sheets)، تُستخدم لتنسيق مظهر صفحات الويب مثل لون الخط وحجمه ولون صفحة الويب، وتوفر الكثير من الجهد إذ يمكنها التحكم في تنسيق العديد من صفحات الويب في آن واحد.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "تعريف الدرس للغة CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q59",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح المثال الوارد في الدرس لملف HTML يستدعي ملف CSS باسم mystyle، مع كتابة كود الملفين.",
+      "source_pages": "صفحة ٦٢",
+      "options": [],
+      "correct_answer": "كود HTML: <html><head><link rel=\"stylesheet\" href=\"mystyle.css\"></head><body><h1>هنا عنوان الصفحة</h1><p>هنا يظهر المحتوى</p></body></html> وكود CSS: body {background-color: lightblue;} و h1 {color: brown; font-size: 24px;} فيظهر الجسم بلون أزرق فاتح والعنوان بلون بني وحجم 24 بكس.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "مثال الدرس العملي."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict-06-q06",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي وسم أُضيف إلى HTML لتنسيق الصفحة قبل ظهور CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "<body>",
+       "<head>",
+       "<font>",
+       "<link>"
+      ],
+      "correct_index": 2,
+      "answer": "<font>",
+      "explanation": "تم إضافة وسوم مثل <font> وسمات الألوان إلى HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "<body>",
+        "reason": "link للربط بملف CSS."
+       },
+       {
+        "option_index": 1,
+        "option_text": "<head>",
+        "reason": "body منطقة المحتوى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "<link>",
+        "reason": "head منطقة الرأس."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q12",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي فائدة من فوائد CSS تعني أن الصفحة أصبحت أكثر جاذبية ومنظمة بصريًّا؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "بناء صفحات متجاوبة",
+       "تحسين المظهر الجمالي",
+       "سرعة التحميل",
+       "توفير الوقت"
+      ],
+      "correct_index": 1,
+      "answer": "تحسين المظهر الجمالي",
+      "explanation": "تحسين المظهر الجمالي يعني جاذبية وتنظيمًا بصريًّا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "بناء صفحات متجاوبة",
+        "reason": "سرعة التحميل تخص الأداء."
+       },
+       {
+        "option_index": 2,
+        "option_text": "سرعة التحميل",
+        "reason": "توفير الوقت يخص إعادة الاستخدام."
+       },
+       {
+        "option_index": 3,
+        "option_text": "توفير الوقت",
+        "reason": "التجاوب يخص أحجام الشاشات."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q18",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا تحدد الخاصية (Property) في كود CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "اسم المتصفح المستخدم",
+       "مسار ملف CSS",
+       "ما الذي تريد تغييره مثل اللون والحجم والمسافة",
+       "العنصر الذي ستطبق عليه التنسيقات"
+      ],
+      "correct_index": 2,
+      "answer": "ما الذي تريد تغييره مثل اللون والحجم والمسافة",
+      "explanation": "الخاصية تحدد ما نريد تغييره.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "اسم المتصفح المستخدم",
+        "reason": "العنصر يحدده المحدد."
+       },
+       {
+        "option_index": 1,
+        "option_text": "مسار ملف CSS",
+        "reason": "المتصفح ليس جزءًا من الكود."
+       },
+       {
+        "option_index": 3,
+        "option_text": "العنصر الذي ستطبق عليه التنسيقات",
+        "reason": "المسار في href."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q24",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أين يُكتب وسم <link> داخل ملف HTML؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "داخل منطقة الـ head",
+       "داخل منطقة الـ body",
+       "بعد وسم إغلاق html",
+       "داخل ملف CSS"
+      ],
+      "correct_index": 0,
+      "answer": "داخل منطقة الـ head",
+      "explanation": "يُكتب وسم link داخل منطقة head.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "داخل منطقة الـ body",
+        "reason": "ليس داخل body."
+       },
+       {
+        "option_index": 2,
+        "option_text": "بعد وسم إغلاق html",
+        "reason": "لا يوضع بعد إغلاق html."
+       },
+       {
+        "option_index": 3,
+        "option_text": "داخل ملف CSS",
+        "reason": "هو وسم HTML لا CSS."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q30",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تم إنشاء لغة CSS لتسهيل تنسيق صفحات الويب وفصل التنسيق عن المحتوى.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا سبب إنشاء CSS كما ورد في الدرس."
+     }
+    },
+    {
+     "question_id": "ict-06-q36",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الخاصية rel=\"stylesheet\" تُستخدم عند ربط ملف CSS بملف HTML.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تخبر المتصفح أن الملف ملف CSS يجب تحميله وتطبيقه."
+     }
+    },
+    {
+     "question_id": "ict-06-q42",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "صُممت لغة HTML لوصف ……… صفحة الويب.",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "answers": [
+       "محتوى"
+      ],
+      "explanation": "HTML تصف محتوى صفحة الويب."
+     }
+    },
+    {
+     "question_id": "ict-06-q48",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الصيغة العامة لكود CSS هي: ……… {Property: Value};",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "answers": [
+       "Selector",
+       "المحدد"
+      ],
+      "explanation": "المحدد يكتب أولًا ثم الخاصية والقيمة."
+     }
+    },
+    {
+     "question_id": "ict-06-q54",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "لماذا ظهرت الحاجة إلى لغة CSS بعد لغة HTML؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "correct_answer": "لأن HTML صُممت لوصف المحتوى، ولتنسيق الصفحة أُضيفت وسوم مثل <font> وسمات الألوان، فأصبح تطوير المواقع الكبيرة مرهقًا وشاقًّا لأن التنسيقات تُضاف إلى كل صفحة، وأصبح تنسيق كل صفحة عملية طويلة ومكلفة، فأنشأ اتحاد شبكة الويب العالمية W3C لغة CSS لحل هذه المشكلة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "سبب ظهور CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q60",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "لماذا يُعد استخدام CSS أفضل من كتابة التنسيق داخل كل صفحة HTML؟",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "correct_answer": "لأن كتابة التنسيق داخل كل صفحة HTML تعني تكرار نفس الكود في كل صفحة، فتصبح عملية طويلة ومكلفة. أما CSS فيسمح بكتابة كود التنسيق مرة واحدة في ملف واحد، فيتم تنسيق عدد كبير من الصفحات دفعة واحدة، وعند التعديل تتعدل كل الصفحات المرتبطة تلقائيًّا، مع توفير الوقت وسرعة التحميل.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "مقارنة بين التنسيق داخل كل صفحة واستخدام CSS."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "ict-06-q07",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي أصبح مرهقًا وشاقًّا في تطوير مواقع الويب الكبيرة قبل CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "كتابة عناوين الصفحات",
+       "استخدام مستعرضات الإنترنت",
+       "إنشاء روابط بين الصفحات",
+       "كتابة تنسيقات الخطوط والألوان في كل صفحة"
+      ],
+      "correct_index": 3,
+      "answer": "كتابة تنسيقات الخطوط والألوان في كل صفحة",
+      "explanation": "إضافة التنسيقات لكل صفحة أصبحت عملية طويلة ومكلفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كتابة عناوين الصفحات",
+        "reason": "العناوين ليست المشكلة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "استخدام مستعرضات الإنترنت",
+        "reason": "المستعرضات ليست السبب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "إنشاء روابط بين الصفحات",
+        "reason": "الروابط ليست موضع الشكوى."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q13",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يعني فصل التصميم والتنسيق عن محتوى صفحة الويب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "كتابة المحتوى داخل ملف CSS",
+       "إلغاء استخدام HTML",
+       "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+       "حذف المحتوى من الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "يمكن تغيير الشكل والتنسيق بتعديل ملف CSS منفصل دون تغيير هيكل HTML",
+      "explanation": "تعديل ملف CSS منفصل يغيّر الشكل دون تغيير هيكل HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كتابة المحتوى داخل ملف CSS",
+        "reason": "المحتوى يبقى في HTML."
+       },
+       {
+        "option_index": 1,
+        "option_text": "إلغاء استخدام HTML",
+        "reason": "CSS لا تحمل المحتوى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "حذف المحتوى من الصفحة",
+        "reason": "HTML تبقى لبنية الصفحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q19",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا تحدد القيمة (Value) في كود CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "نوع الملف",
+       "اسم الوسم",
+       "كيف تريد تغيير الخاصية",
+       "عدد عناصر الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "كيف تريد تغيير الخاصية",
+      "explanation": "القيمة تحدد كيف نغيّر الخاصية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "نوع الملف",
+        "reason": "عدد العناصر ليس وظيفتها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "اسم الوسم",
+        "reason": "نوع الملف يحدده الامتداد."
+       },
+       {
+        "option_index": 3,
+        "option_text": "عدد عناصر الصفحة",
+        "reason": "اسم الوسم يحدده المحدد."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q25",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا تحدد الخاصية href داخل وسم <link>؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "نوع العلاقة بين الملفين",
+       "اسم ملف CSS ومسار الملف",
+       "حجم الخط",
+       "لون الخلفية"
+      ],
+      "correct_index": 1,
+      "answer": "اسم ملف CSS ومسار الملف",
+      "explanation": "href هي اسم ملف CSS ومسار الملف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "نوع العلاقة بين الملفين",
+        "reason": "حجم الخط خاصية CSS."
+       },
+       {
+        "option_index": 2,
+        "option_text": "حجم الخط",
+        "reason": "لون الخلفية خاصية CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لون الخلفية",
+        "reason": "نوع العلاقة تحددها rel."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q31",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من فوائد CSS أنها تُستخدم لتصميم هيكل الصفحة ومحتواها.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "CSS للتنسيق والمظهر، أما الهيكل والمحتوى فمن HTML."
+     }
+    },
+    {
+     "question_id": "ict-06-q37",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن للملف الخارجي CSS أن يحتوي على وسم HTML بداخله.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML."
+     }
+    },
+    {
+     "question_id": "ict-06-q43",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أنشأ اتحاد شبكة الويب العالمية (W3C) لغة ……… لحل مشكلة التنسيق المتكرر في صفحات HTML.",
+      "source_pages": "صفحة ٥٩",
+      "options": [],
+      "answers": [
+       "CSS"
+      ],
+      "explanation": "W3C أنشأ لغة CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q49",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في كود CSS يمثل ……… عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "المحدد",
+       "Selector"
+      ],
+      "explanation": "المحدد يحدد العناصر التي تُطبق عليها التنسيقات."
+     }
+    },
+    {
+     "question_id": "ict-06-q55",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر أربعًا من فوائد لغة CSS.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "correct_answer": "توفير الوقت بإعادة استخدام ملف CSS في عدة صفحات، وسرعة التحميل لأن المتصفح يحمّل الملف مرة واحدة ويخزّنه، وسهولة التعديل فتتعدل كل الصفحات المرتبطة تلقائيًّا، وتحسين المظهر الجمالي وسهولة القراءة، بالإضافة إلى فصل التصميم والتنسيق عن المحتوى وبناء صفحات متجاوبة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "فوائد CSS في الدرس."
+     }
+    },
+    {
+     "question_id": "ict-06-q01",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما اللغة التي تُستخدم لتنسيق مظهر صفحات الويب؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "XML",
+       "FTP",
+       "HTML",
+       "CSS"
+      ],
+      "correct_index": 3,
+      "answer": "CSS",
+      "explanation": "CSS هي لغة تنسيق صفحات الويب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "XML",
+        "reason": "HTML تصف المحتوى."
+       },
+       {
+        "option_index": 1,
+        "option_text": "FTP",
+        "reason": "XML لتنظيم البيانات."
+       },
+       {
+        "option_index": 2,
+        "option_text": "HTML",
+        "reason": "FTP بروتوكول نقل ملفات."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "ict-06-q08",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يمكن أن تُنسّق لغة CSS في صفحة الويب؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "لون الخط وحجم الخط ولون صفحة الويب",
+       "محتوى النصوص ومعانيها",
+       "عدد الزوار",
+       "سرعة الإنترنت"
+      ],
+      "correct_index": 0,
+      "answer": "لون الخط وحجم الخط ولون صفحة الويب",
+      "explanation": "CSS تنسّق المظهر: لون الخط وحجمه ولون الصفحة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "محتوى النصوص ومعانيها",
+        "reason": "المحتوى من اختصاص HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "عدد الزوار",
+        "reason": "عدد الزوار لا تنسّقه CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "سرعة الإنترنت",
+        "reason": "سرعة الإنترنت خارج نطاقها."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q14",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا تعني كلمة Responsive في تصميم صفحات الويب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "أن يكون الموقع باللغة الإنجليزية",
+       "أن يحتوي الموقع على صور متحركة",
+       "أن يعمل بدون إنترنت",
+       "أن يتجاوب التصميم مع مختلف أحجام الشاشات"
+      ],
+      "correct_index": 3,
+      "answer": "أن يتجاوب التصميم مع مختلف أحجام الشاشات",
+      "explanation": "التصميم المتجاوب يتناسب مع أحجام الشاشات المختلفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن يكون الموقع باللغة الإنجليزية",
+        "reason": "اللغة ليست معنى التجاوب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن يحتوي الموقع على صور متحركة",
+        "reason": "الصور المتحركة ليست المقصود."
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن يعمل بدون إنترنت",
+        "reason": "العمل بدون إنترنت غير مرتبط."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q20",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي الطرق التالية من طرق إدراج تنسيقات CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "تنسيقات نصية ومرئية",
+       "تنسيقات مضمّنة وداخلية وخارجية",
+       "تنسيقات سريعة وبطيئة",
+       "تنسيقات محلية وعالمية فقط"
+      ],
+      "correct_index": 1,
+      "answer": "تنسيقات مضمّنة وداخلية وخارجية",
+      "explanation": "الطرق الثلاث: Inline وInternal وExternal.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تنسيقات نصية ومرئية",
+        "reason": "ليست تقسيمًا سرعة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تنسيقات سريعة وبطيئة",
+        "reason": "التقسيم الصحيح ثلاثي كما في الدرس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تنسيقات محلية وعالمية فقط",
+        "reason": "ليس تقسيمًا نصيًّا ومرئيًّا."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q26",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما وظيفة الخاصية rel داخل وسم <link>؟",
+      "source_pages": "صفحة ٦٢",
+      "options": [
+       "تحديد لون الصفحة",
+       "تحديد حجم الصفحة",
+       "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+       "تحديد مسار الملف"
+      ],
+      "correct_index": 2,
+      "answer": "تحديد نوع العلاقة بين ملف HTML وملف خارجي آخر",
+      "explanation": "rel تحدد نوع العلاقة، وغالبًا يكون الملف ملف CSS.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تحديد لون الصفحة",
+        "reason": "المسار تحدده href."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تحديد حجم الصفحة",
+        "reason": "اللون في CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تحديد مسار الملف",
+        "reason": "الحجم ليس من وظائف rel."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q32",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن لملف CSS خارجي أن يُستخدم لتنسيق عدد كبير من صفحات HTML دفعة واحدة.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الملف الخارجي يتحكم في تنسيق العديد من الصفحات في آن واحد."
+     }
+    },
+    {
+     "question_id": "ict-06-q38",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن استخدام CSS لتغيير حجم الخط ولونه.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لون الخط وحجمه من خصائص CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q44",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يُكتب كود CSS في ملف منفصل بامتداد ……… .",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "css.",
+       ".css",
+       "css"
+      ],
+      "explanation": "امتداد ملف CSS هو .css"
+     }
+    },
+    {
+     "question_id": "ict-06-q50",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "تنسيقات ……… CSS تُطبق التنسيقات مباشرة على عناصر الصفحة.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "Inline",
+       "المضمّنة",
+       "المضمنة"
+      ],
+      "explanation": "Inline CSS للتطبيق المباشر على العناصر."
+     }
+    },
+    {
+     "question_id": "ict-06-q56",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح البنية الأساسية لكود CSS مع توضيح وظيفة كل جزء.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "correct_answer": "الصيغة: Selector {Property: Value}; فالمحدد Selector يمثل عنصر HTML أو مجموعة العناصر التي ستطبق عليها التنسيقات مثل body، والخاصية Property تحدد ما تريد تغييره مثل اللون والحجم والمسافة، والقيمة Value تحدد كيف تريد تغيير الخاصية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "بنية كود CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q02",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الاختصار الصحيح للاسم الإنجليزي للغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "Creative Style Software",
+       "Cascading Source Sheets",
+       "Cascading Style Sheets",
+       "Computer Style System"
+      ],
+      "correct_index": 2,
+      "answer": "Cascading Style Sheets",
+      "explanation": "CSS = Cascading Style Sheets.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Creative Style Software",
+        "reason": "الاسم ليس Computer Style System."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Cascading Source Sheets",
+        "reason": "ليس Creative Style Software."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Computer Style System",
+        "reason": "الشائع Sheets لا Source."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "ict-06-q09",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما فائدة CSS في توفير الوقت؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "إلغاء استخدام المتصفح",
+       "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+       "إلغاء الحاجة إلى كتابة أي كود",
+       "تقليل عدد الصور في الصفحة"
+      ],
+      "correct_index": 1,
+      "answer": "وضع كود التنسيق في ملف مستقل وتضمينه في أي عدد من صفحات HTML",
+      "explanation": "ملف CSS مستقل يمكن استخدامه في عدة صفحات.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "إلغاء استخدام المتصفح",
+        "reason": "لا تلغي كتابة الكود."
+       },
+       {
+        "option_index": 2,
+        "option_text": "إلغاء الحاجة إلى كتابة أي كود",
+        "reason": "لا علاقة لها بعدد الصور."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تقليل عدد الصور في الصفحة",
+        "reason": "المتصفح ضروري للعرض."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q15",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي مما يلي من أحجام الشاشات التي ذُكرت في الدرس في تصميم متجاوب؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "طابعة - ماسح ضوئي",
+       "كاميرا - سماعة",
+       "راوتر - مودم",
+       "كمبيوتر - موبايل - تابلت"
+      ],
+      "correct_index": 3,
+      "answer": "كمبيوتر - موبايل - تابلت",
+      "explanation": "الدرس ذكر الكمبيوتر والموبايل والتابلت.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "طابعة - ماسح ضوئي",
+        "reason": "الطابعة ليست شاشة عرض."
+       },
+       {
+        "option_index": 1,
+        "option_text": "كاميرا - سماعة",
+        "reason": "السماعات ليست شاشات."
+       },
+       {
+        "option_index": 2,
+        "option_text": "راوتر - مودم",
+        "reason": "الراوتر والمودم أجهزة شبكة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q21",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما استخدام تنسيقات Inline CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "توحيد تصميم مواقع الويب الكبيرة",
+       "ربط ملف خارجي بالصفحة",
+       "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+       "تنسيق الصفحات الفردية من داخل رأس الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "تطبيق التنسيقات مباشرة على عناصر الصفحة",
+      "explanation": "Inline CSS تطبق التنسيقات مباشرة على عناصر الصفحة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "توحيد تصميم مواقع الويب الكبيرة",
+        "reason": "هذا وصف Internal."
+       },
+       {
+        "option_index": 1,
+        "option_text": "ربط ملف خارجي بالصفحة",
+        "reason": "هذا وصف External."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تنسيق الصفحات الفردية من داخل رأس الصفحة",
+        "reason": "الربط بملف خارجي هو External."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q27",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ماذا تخبر rel=\"stylesheet\" المتصفح؟",
+      "source_pages": "صفحة ٦٢",
+      "options": [
+       "أن الملف ملف HTML آخر",
+       "أن الصفحة جاهزة للطباعة",
+       "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+       "أن الصفحة تحتوي صورًا"
+      ],
+      "correct_index": 2,
+      "answer": "أن الملف المشار إليه في href هو ملف CSS يجب تحميله وتطبيقه على الصفحة",
+      "explanation": "stylesheet تخبر المتصفح أن الملف ملف CSS يُحمّل ويُطبق.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن الملف ملف HTML آخر",
+        "reason": "الصور تُدرج بوسم img."
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن الصفحة جاهزة للطباعة",
+        "reason": "الملف ليس HTML."
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن الصفحة تحتوي صورًا",
+        "reason": "الطباعة ليست المقصودة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q33",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "وسم <font> لا يزال الطريقة المفضلة لتنسيق النصوص في صفحات HTML الحديثة.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ظهور CSS ألغى الحاجة للتنسيق بوسوم داخل الصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q39",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تنسيقات Inline CSS تُستخدم لتطبيق التنسيقات على كامل صفحات الموقع.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "Inline تطبق التنسيقات مباشرة على عناصر الصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q45",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يتم ربط ملف CSS بصفحة HTML باستخدام الوسم ……… داخل منطقة الـ head.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "link",
+       "<link>"
+      ],
+      "explanation": "الوسم link يربط ملف CSS بالصفحة."
+     }
+    },
+    {
+     "question_id": "ict-06-q51",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال، العنصر body في ملف CSS يجعل منطقة body في ملف HTML تظهر بلون ……… فاتح.",
+      "source_pages": "صفحة ٦٢",
+      "options": [],
+      "answers": [
+       "أزرق"
+      ],
+      "explanation": "background-color: lightblue أي أزرق فاتح."
+     }
+    },
+    {
+     "question_id": "ict-06-q57",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر طرق إضافة تنسيقات CSS إلى كود HTML، وبيّن الطريقة المفضلة في المواقع الكبيرة ولماذا.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "correct_answer": "تنسيقات مضمّنة Inline لتطبيق التنسيقات مباشرة على عناصر الصفحة، وتنسيقات داخلية Internal لتنسيق الصفحات الفردية، وتنسيقات خارجية External، وهي المفضلة في المواقع الكبيرة لتوحيد تصميم وتنسيق صفحاته.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الطرق الثلاث وأفضلها في المواقع الكبيرة."
+     }
+    },
+    {
+     "question_id": "ict-06-q03",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا تم إنشاء لغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "لإنشاء صفحات الإنترنت الثابتة",
+       "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+       "لتصميم هيكل الصفحة ومحتواها",
+       "لتشغيل برامج المستعرضات"
+      ],
+      "correct_index": 1,
+      "answer": "لحل مشكلة إضافة التنسيقات داخل كل صفحة HTML",
+      "explanation": "أُنشئت CSS لحل مشكلة التنسيق المتكرر داخل كل صفحة HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لإنشاء صفحات الإنترنت الثابتة",
+        "reason": "إنشاء الصفحات مهمة HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "لتصميم هيكل الصفحة ومحتواها",
+        "reason": "الهيكل والمحتوى من HTML."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لتشغيل برامج المستعرضات",
+        "reason": "المستعرض يعرض الصفحات ولا تُنشئه CSS."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict-06-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "ict-06-q10",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "كيف تسرّع CSS تحميل الصفحات؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+       "بضغط صور الموقع",
+       "بحذف نصوص الصفحة",
+       "بتقليل عدد الروابط"
+      ],
+      "correct_index": 0,
+      "answer": "المتصفح يحمّل ملف CSS مرة واحدة ويخزّنه ثم يستخدم النسخة المخزّنة",
+      "explanation": "التحميل مرة واحدة والتخزين يسرّع الدخول للصفحات المرتبطة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "بضغط صور الموقع",
+        "reason": "ضغط الصور ليس وظيفتها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "بحذف نصوص الصفحة",
+        "reason": "حذف النصوص ليس تنسيقًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "بتقليل عدد الروابط",
+        "reason": "عدد الروابط ليس موضعها."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q16",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الصيغة العامة لكود CSS؟",
+      "source_pages": "صفحة ٦٠",
+      "options": [
+       "Selector (Property = Value)",
+       "Selector {Property: Value};",
+       "Value {Selector: Property};",
+       "Property [Selector: Value]"
+      ],
+      "correct_index": 1,
+      "answer": "Selector {Property: Value};",
+      "explanation": "الصيغة: Selector {Property: Value};",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Selector (Property = Value)",
+        "reason": "ترتيب خاطئ للأجزاء."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Value {Selector: Property};",
+        "reason": "الأقواس والصيغة غير صحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Property [Selector: Value]",
+        "reason": "تُكتب الخاصية والقيمة داخل أقواس معقوفة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q22",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما استخدام تنسيقات Internal CSS؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "تحميل ملف CSS من الإنترنت",
+       "تنسيق الصفحات الفردية",
+       "تنسيق عنصر واحد مباشرة",
+       "توحيد تصميم جميع صفحات الموقع الكبير"
+      ],
+      "correct_index": 1,
+      "answer": "تنسيق الصفحات الفردية",
+      "explanation": "Internal CSS يُستخدم لتنسيق الصفحات الفردية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تحميل ملف CSS من الإنترنت",
+        "reason": "تنسيق عنصر واحد هو Inline."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تنسيق عنصر واحد مباشرة",
+        "reason": "توحيد الموقع الكبير هو External."
+       },
+       {
+        "option_index": 3,
+        "option_text": "توحيد تصميم جميع صفحات الموقع الكبير",
+        "reason": "التحميل من الإنترنت ليس المقصود."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q28",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي مما يلي صحيح بشأن محتوى ملف CSS الخارجي؟",
+      "source_pages": "صفحة ٦١",
+      "options": [
+       "يجب أن يحتوي على وسم html وbody",
+       "يجب أن يبدأ بوسم head",
+       "يجب أن يحتوي على نصوص الصفحة",
+       "لا ينبغي أن يحتوي على أي وسم HTML"
+      ],
+      "correct_index": 3,
+      "answer": "لا ينبغي أن يحتوي على أي وسم HTML",
+      "explanation": "الملف الخارجي CSS لا ينبغي أن يحتوي على أي وسم HTML.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يجب أن يحتوي على وسم html وbody",
+        "reason": "وجود وسوم HTML خطأ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "يجب أن يبدأ بوسم head",
+        "reason": "لا يبدأ بوسم head."
+       },
+       {
+        "option_index": 2,
+        "option_text": "يجب أن يحتوي على نصوص الصفحة",
+        "reason": "نصوص الصفحة في ملف HTML."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict-06-q34",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يتم إدراج ملف CSS خارجي في HTML باستخدام الوسم <link>.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الربط يتم بوسم link داخل منطقة head."
+     }
+    },
+    {
+     "question_id": "ict-06-q40",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Internal CSS يُفضل استخدامه في المواقع الكبيرة لتوحيد التنسيق.",
+      "source_pages": "صفحة ٦٥",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المفضل في المواقع الكبيرة هو External CSS."
+     }
+    },
+    {
+     "question_id": "ict-06-q46",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الخاصية ……… داخل وسم link تحدد اسم ملف CSS ومسار الملف.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "answers": [
+       "href"
+      ],
+      "explanation": "href تحدد اسم الملف ومساره."
+     }
+    },
+    {
+     "question_id": "ict-06-q52",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مصطلح Responsive في CSS يعني أن التصميم ……… مع مختلف أحجام الشاشات.",
+      "source_pages": "صفحة ٦٠",
+      "options": [],
+      "answers": [
+       "متجاوب",
+       "متجاوبًا"
+      ],
+      "explanation": "التصميم المتجاوب يتناسب مع حجم الشاشة."
+     }
+    },
+    {
+     "question_id": "ict-06-q58",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "كيف تربط ملف CSS خارجيًا بصفحة HTML؟ اكتب الصيغة واشرح خصائصها.",
+      "source_pages": "صفحة ٦١",
+      "options": [],
+      "correct_answer": "يُكتب وسم <link href=\"fileName.css\" rel=\"stylesheet\"> داخل منطقة head. الخاصية href هي اسم ملف CSS ومسار الملف، والخاصية rel تحدد نوع العلاقة بين ملف HTML وملف خارجي آخر وغالبًا يكون ملف CSS، وrel=\"stylesheet\" تخبر المتصفح أن الملف ملف CSS يجب تحميله وتطبيقه على الصفحة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "طريقة الربط وخصائص الوسم."
+     }
+    },
+    {
+     "question_id": "ict-06-q04",
+     "score": 10,
+     "question": {
+      "id": "ict-06-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الجهة التي أنشأت لغة CSS؟",
+      "source_pages": "صفحة ٥٩",
+      "options": [
+       "مؤسسة البرمجيات الحرة",
+       "اتحاد شبكة الويب العالمية W3C",
+       "شركة جوجل",
+       "شركة مايكروسوفت"
+      ],
+      "correct_index": 1,
+      "answer": "اتحاد شبكة الويب العالمية W3C",
+      "explanation": "أنشأها اتحاد شبكة الويب العالمية W3C.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مؤسسة البرمجيات الحرة",
+        "reason": "جوجل لم تُنشئ CSS."
+       },
+       {
+        "option_index": 2,
+        "option_text": "شركة جوجل",
+        "reason": "مايكروسوفت لم تُنشئها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "شركة مايكروسوفت",
+        "reason": "مؤسسة البرمجيات الحرة ليست الجهة."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
