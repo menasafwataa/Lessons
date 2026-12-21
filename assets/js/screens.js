@@ -458,17 +458,21 @@
       function pastRow(e) {
         const openable = !!((e.items && e.items.length) || (e.essayCount || 0) > 0);
         const href = '#/pastexam/' + sub.id + '/' + term.id + '/' + e.id;
+        // المولَّد بيتسمّى «تدريب» في الواجهة، مش «امتحان» — عشان الطالب ما يحسبهوش ورقة وزارة.
+        const isGen = e.paperClass === 'generated_practice';
+        const shownTitle = isGen ? String(e.title || '').replace(/امتحان/g, 'تدريب') : e.title;
+        const genChip = isGen ? '<span class="past-essay-chip">تدريب مش امتحان</span>' : '';
         const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
-          ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') +
+          ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') + genChip +
           (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
           (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
           (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
         return openable
           ? '<a class="lesson-row past-row" href="' + href + '">' +
-            '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+            '<span class="lr-t"><b>' + esc(shownTitle) + '</b>' + meta + '</span>' +
             '<span class="lr-dots">' + DR.icon('play') + '</span></a>'
           : '<div class="lesson-row past-row">' +
-            '<span class="lr-t"><b>' + esc(e.title) + '</b>' + meta + '</span>' +
+            '<span class="lr-t"><b>' + esc(shownTitle) + '</b>' + meta + '</span>' +
             '<span class="soon-chip">قريبًا</span></div>';
       }
       html += pastSection(pastReal, 'امتحانات سابقة', '📄', '');
