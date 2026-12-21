@@ -38,6 +38,10 @@ def subject_of(head):
         return "ict"
     if "الفرنسية" in h:
         return "french"
+    if "العربية" in h:
+        return "arabic"
+    if "نجليزية" in h or "نجليزية" in h:
+        return "english"
     return None
 
 
@@ -77,7 +81,16 @@ def main():
             "source_url": BASE + name, "question_count": count_questions(txt),
             "verified_header": head[:200],
         })
-    out.sort(key=lambda e: (e["grade"], e["subject"], e["year"]))
+    trans = json.load(open("/tmp/transcribed.json"))
+    for e in out:
+        where = trans.get(e["source_url"])
+        e["transcribed_in"] = where
+        e["status"] = "transcribed" if where else "pending"
+    out.sort(key=lambda e: (e["status"] != "pending", e["grade"], e["subject"], e["year"]))
+    pending = [e for e in out if e["status"] == "pending"]
+    print("pending", len(pending), "transcribed", len(out) - len(pending))
+    for e in pending:
+        print("PENDING", e["grade"], e["subject"], e["year"], e["source_url"].split("/")[-1])
     doc = {
         "format_version": "1.0",
         "note": "أرشيف أوراق حقيقية من منصة أبناؤنا في الخارج (وزارة التربية والتعليم). كل مدخل هنا اتفتح الـPDF بتاعه واتقرأ عنوانه من جوه الورقة، فالمادة والصف مؤكدين من الورقة نفسها مش من كود الرابط. question_count محسوب من ترقيم الأسئلة في الورقة.",
