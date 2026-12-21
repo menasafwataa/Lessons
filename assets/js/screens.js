@@ -501,6 +501,21 @@
     return html;
   };
 
+  /* عنوان الدرس ما يتقطعش بنقط: ٣ سطور كاملة، ولو لسه طويل الخط يصغّر درجة */
+  function fitLessonTitles() {
+    const list = document.querySelectorAll('.lesson-row .lr-t b');
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i];
+      b.classList.remove('fit-2', 'fit-3');
+      const lh = parseFloat(getComputedStyle(b).lineHeight) || 20;
+      if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-2');
+      if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-3');
+    }
+  }
+
+  DR.after.subject = function () { fitLessonTitles(); };
+  DR.after.home = function () { fitLessonTitles(); };
+
   DR.actions['retry-term'] = function (el) {
     const subId = el.getAttribute('data-sub');
     const termId = el.getAttribute('data-term');
