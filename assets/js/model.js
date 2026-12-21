@@ -14,11 +14,11 @@
   const C = window.CURRICULUM;
   const ST = window.STRUCTURE;
   const URL_INDEX = 'content/index.json';
-  const KEY_INDEX = 'drosi.index.v4';
-  const KEY_TERM = 'drosi.term.v4:';
-  const KEY_PAST = 'drosi.past.v4:';
+  const KEY_INDEX = 'drosi.index.v5';
+  const KEY_TERM = 'drosi.term.v5:';
+  const KEY_PAST = 'drosi.past.v5:';
   const FORMAT = '4.0';
-  const OLD_KEYS = /^drosi\.(index|term)\.v[123]/;   // صيغ قديمة من نسخ البرنامج القديمة
+  const OLD_KEYS = /^drosi\.(index|term|past)\.v[1-4]/;   // أي محتوى محفوظ بصيغة قديمة بيتمسح
 
   // بنمسح أي محتوى محفوظ بالصيغة القديمة عشان ميتعارضش مع الفهرس الجديد
   function purgeOldContent() {

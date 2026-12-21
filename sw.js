@@ -1,8 +1,8 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v23';
-const CONTENT = 'drosi-content-v1';
+const SHELL = 'drosi-shell-v24';
+const CONTENT = 'drosi-content-v2';
 
 const SHELL_FILES = [
   './',
@@ -44,6 +44,15 @@ self.addEventListener('activate', function (e) {
       return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== CONTENT; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
+      .then(function () {
+        // الصفحات المفتوحة بالفعل بتشتغل بقشرة قديمة: بنعمل لها reload مرة واحدة
+        // عشان تاخد النسخة الجديدة كلها (HTML + JS + CSS) من غير ما الطالب يدوس حاجة.
+        return self.clients.matchAll({ type: 'window' }).then(function (list) {
+          list.forEach(function (c) {
+            try { c.navigate(c.url).catch(function () {}); } catch (err) {}
+          });
+        });
+      })
   );
 });
 

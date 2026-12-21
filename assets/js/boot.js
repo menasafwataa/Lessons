@@ -36,17 +36,6 @@
   }
 
 
-  function showUpdateBar() {
-    if (document.getElementById('sw-update-bar')) return;
-    const bar = document.createElement('div');
-    bar.id = 'sw-update-bar';
-    bar.className = 'sw-update-bar';
-    bar.innerHTML = '<span>فيه نسخة جديدة من البرنامج</span>' +
-      '<button class="btn btn-sm btn-primary" type="button">تحديث</button>';
-    bar.querySelector('button').addEventListener('click', function () { location.reload(); });
-    document.body.appendChild(bar);
-  }
-
   function boot() {
     applyBrand();
     DR.showBoot();
@@ -59,16 +48,33 @@
       })
       .catch(function (err) { DR.showError(err); });
 
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      // مفيش reload تلقائي: بنقول للطالب إن فيه نسخة جديدة وهو يقرر.
-      // الـreload التلقائي كان بيعمل دورات تحديث والصفحة بتفضل تشتغل من غير ما الطالب ياخد باله.
+    if (!window.__ANDROID_APP__ && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      // التحديث بيوصل لوحده: أول ما نسخة جديدة من الـservice worker تاخد مكان القديمة،
+      // الصفحة بتعمل reload مرة واحدة تلقائيًا. من غير كده كانت الصفحة بتفضل شغالة
+      // بقشرة قديمة (JS/CSS) مع محتوى جديد، وشاشة المادة كانت تطلع فاضية لحد ما الطالب يدوس «تحديث».
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (!DR._swNotice) { DR._swNotice = true; showUpdateBar(); }
+        if (reloading) return;
+        reloading = true;
+        if (!hadController) return;            // أول تثبيت: الصفحة اللي مفتوحة جديدة أصلاً
+        let last = 0;
+        try { last = Number(sessionStorage.getItem('drosi.sw.reloadAt') || 0); } catch (e) {}
+        if (last && Date.now() - last < 15000) return;   // حماية من دورات reload
+        try { sessionStorage.setItem('drosi.sw.reloadAt', String(Date.now())); } catch (e) {}
+        location.reload();
       });
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         reg.update().catch(function () {});
         if (reg.waiting) reg.waiting.postMessage({ type: 'skip-waiting' });
       }).catch(function () { /* مش مشكلة */ });
+      // لو الصفحة فاضلة مفتوحة فترة وبعدين رجعها الطالب: نشوف لو فيه نسخة جديدة
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (reg) reg.update().catch(function () {});
+        }).catch(function () {});
+      });
     }
   }
 
