@@ -337,12 +337,12 @@
       '<div class="pad">' +
       '<section class="subj-hero" style="--c:' + sub.color + '">' +
       '<span class="sh-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub, 30) + '</span>' +
-      '<div class="sh-t"><b>' + esc(sub.name) + '</b>' +
-      '<span>' + (sub.ready
-        ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
-        : 'المنهج بيتجهّز') + '</span></div>' +
+      '<div class="sh-t"><b>' + esc(sub.name) + '</b></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
-      '</section>';
+      '</section>' +
+      '<div class="subj-stats">' + (sub.ready
+        ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
+        : 'المنهج بيتجهّز') + '</div>';
 
     if (!sub.ready) {
       const readyInGrade = grade.subjects.filter(s => s.ready);
