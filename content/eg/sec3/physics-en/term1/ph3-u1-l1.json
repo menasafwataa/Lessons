@@ -1,0 +1,3384 @@
+{
+ "id": "ph3-u1-l1",
+ "unit": "u1",
+ "order": 1,
+ "type": "درس",
+ "title": "Chapter 1 : Electric Current and Ohm's Law",
+ "concept": "Unit 1 Chapter 1 (فيزياء إنجليزي): شدة التيار وفرق الجهد والقوة الدافعة، المقاومة والمقاومة النوعية، قانون أوم، التوالي والتوازي، قانون أوم للدائرة المغلقة، وقانونا كيرشوف.",
+ "objectives": [
+  "يعرّف شدة التيار وفرق الجهد والقوة الدافعة بوحداتها",
+  "يحسب المقاومة من الطول ومساحة المقطع والمقاومة النوعية",
+  "يطبق قانون أوم والتوالي والتوازي",
+  "يستخدم قانون أوم للدائرة المغلقة وفرق جهد المصدر",
+  "يطبق قانوني كيرشوف في الدوائر المركبة"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/physics-en/term1/ph3-u1-l1.json",
+ "page_book": "8-29",
+ "source_pages": "book page 8-29",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 8,
+   "body": [
+    "النهاردة أول درس في الفيزياء (إنجليزي): Unit 1 — Chapter 1 «Electric Current and Ohm's Law»، صفحات ٨–٢٩.",
+    "هناخد شدة التيار وفرق الجهد والقوة الدافعة، والمقاومة والمقاومة النوعية والتوصيلية، وقانون أوم، والتوصيل على التوالي والتوازي، وقانون أوم للدائرة المغلقة، ثم قانوني كيرشوف وتطبيقاتهما.",
+    "الكتاب مصوّر، وكل ما في الدرس ده مأخوذ من صفحات الكتاب اللي قريتها بالعين، وكل سؤال مكتوب عليه رقم صفحة الكتاب."
+   ]
+  },
+  {
+   "heading": "Electric current, potential difference and emf",
+   "page": 8,
+   "body": [
+    "شدة التيار الكهربائي I هي معدل مرور الشحنة في مادة موصلة، وتعطى بالعلاقة I = Q/t حيث Q كمية الكهربية بالكولوم و t الزمن بالثانية، وتقاس بالأمبير، والأمبير = كولوم/ثانية.",
+    "وفرق الجهد بين نقطتين V = W/Q حيث W الشغل المبذول بالجول، ويقاس بالفولت، والفولت = جول/كولوم.",
+    "والقوة الدافعة الكهربية للمصدر هي الشغل الكلي المبذول لنقل وحدة الشحنة (كولوم واحد) خلال الدائرة كلها خارج المصدر وداخله، ووحدتها الفولت.",
+    "والمقاومة R هي معارضة الموصل لمرور التيار، وتقاس بالأوم، وتعتمد على طول الموصل ومساحة مقطعه ونوع مادته عند ثبات درجة الحرارة: R = ρe ℓ / A.",
+    "والتوصيلية الكهربية σ هي مقلوب المقاومة النوعية: σ = 1/ρe، ووحدتها أوم أس سالب واحد في متر أس سالب واحد.",
+    "وقانون أوم: شدة التيار في موصل تتناسب طرديا مع فرق الجهد بين طرفيه عند ثبات درجة الحرارة، أي V = I R.",
+    "واتجاه التيار الاصطلاحي من القطب الموجب إلى السالب خارج المصدر في دائرة مغلقة، وهو عكس اتجاه حركة الإلكترونات."
+   ]
+  },
+  {
+   "heading": "Connecting resistors : series and parallel",
+   "page": 9,
+   "body": [
+    "نوصل المقاومات على التوالي للحصول على مقاومة أكبر من مجموعة مقاومات. وفي التوالي يكون التيار واحدا في كل المقاومات، وفرق الجهد الكلي يساوي مجموع فروق الجهد: V = V1 + V2 + V3.",
+    "ومن V = IR لكل مقاومة نحصل على I R' = I R1 + I R2 + I R3، أي R' = R1 + R2 + R3، وإذا كانت N مقاومة متساوية فإن R' = N R. ويلاحظ أن أكبر مقاومة في المجموعة تحدد المقاومة الكلية.",
+    "ونوصل المقاومات على التوازي للحصول على مقاومة صغيرة من مجموعة مقاومات كبيرة. وفي التوازي يكون فرق الجهد واحدا على كل الأفرع، والتيار الكلي مجموع تيارات الأفرع: I = I1 + I2 + I3.",
+    "ومن I = V/R لكل فرع نحصل على V/R' = V/R1 + V/R2 + V/R3، أي 1/R' = 1/R1 + 1/R2 + 1/R3. ولمقاومتين: R' = R1R2/(R1 + R2). ولـ N مقاومة متساوية: R' = R/N.",
+    "وفي التوازي يتحدد التيار الكلي بأصغر مقاومة، ويشبه ذلك مرور الماء في الأنابيب."
+   ]
+  },
+  {
+   "heading": "Ohm's law for a closed circuit",
+   "page": 13,
+   "body": [
+    "القوة الدافعة للمصدر هي الشغل الكلي لنقل شحنة كولوم واحد داخل الخلية وخارجها. فإذا رمزنا للقوة الدافعة بـ VB والتيار بـ I والمقاومة الخارجية بـ R والمقاومة الداخلية للخلية بـ r فإن VB = I R + I r، أي VB = I (R + r).",
+    "ومنها I = VB/(R + r)، أي أن شدة التيار في دائرة مغلقة تساوي القوة الدافعة الكلية مقسومة على المقاومة الكلية (الخارجية والداخلية).",
+    "وفرق الجهد بين طرفي المصدر V = VB - I r. فكلما زادت المقاومة الخارجية قل التيار وزاد فرق الجهد بين الطرفين.",
+    "وعندما ينعدم التيار يصبح فرق الجهد بين الطرفين مساويا للقوة الدافعة، ولذلك تعرف القوة الدافعة بأنها فرق الجهد بين قطبي المصدر عند انعدام التيار."
+   ]
+  },
+  {
+   "heading": "Worked examples : series and parallel",
+   "page": 14,
+   "body": [
+    "مثال ١: ثلاث مقاومات 25 و 70 و 85 أوم على التوالي مع بطارية 45 فولت مقاومتها الداخلية مهملة. المقاومة الكلية = 25 + 70 + 85 = 180 أوم، والتيار = 45/180 = 0,25 أمبير، وهو نفسه في كل المقاومات. وفروق الجهد: 0,25 × 25 = 6,25 فولت، و0,25 × 70 = 17,5 فولت، و0,25 × 85 = 21,25 فولت.",
+    "مثال ٢: نفس المقاومات على التوازي مع نفس البطارية. فرق الجهد 45 فولت على كل مقاومة، والتيارات 45/25 = 1,8 أمبير و 45/70 = 0,643 أمبير و 45/85 = 0,529 أمبير. والمقاومة المكافئة 15,14 أوم، والتيار الكلي 2,972 أمبير، وهو مجموع تيارات الأفرع.",
+    "مثال ٣: مقاومتان A = 3 أوم و B = 6 أوم على التوازي، ومجموعتهما على التوالي مع C = 7 أوم وبطارية 18 فولت. المقاومة المكافئة لـ A و B تساوي 3 × 6 / 9 = 2 أوم، والمقاومة الكلية 2 + 7 = 9 أوم، والتيار الكلي 18/9 = 2 أمبير. وفرق الجهد على المجموعة AB يساوي 2 × 2 = 4 فولت، فتكون شدة التيار في A = 4/3 = 1,333 أمبير وفي B = 4/6 = 0,667 أمبير.",
+    "مثال ٤: خلية قوتها الدافعة 2 فولت ومقاومتها الداخلية 0,1 أوم موصلة بدائرة مقاومتها الخارجية 3,9 أوم. التيار = 2/(3,9 + 0,1) = 0,5 أمبير."
+   ]
+  },
+  {
+   "heading": "Kirchhoff's laws",
+   "page": 18,
+   "body": [
+    "بعض الدوائر أعقد من أن تحل بقانون أوم وحده، فتحتاج قانوني كيرشوف.",
+    "القانون الأول (قانون التيار) يقوم على حفظ الشحنة: مجموع التيارات الداخلة إلى نقطة يساوي مجموع التيارات الخارجة منها، أي ΣI الداخلة = ΣI الخارجة، أو أن المجموع الجبري للتيارات عند النقطة يساوي صفرا: ΣI = 0. ومثال الكتاب: عند نقطة تدخلها 4 و 5 و 2 أمبير ويخرج منها 8 أمبير، يكون التيار المجهول 3 أمبير خارجا من النقطة.",
+    "والقانون الثاني (قانون الجهد) يقوم على حفظ الطاقة: المجموع الجبري للقوى الدافعة في أي مسار مغلق يساوي المجموع الجبري لفروق الجهد في ذلك المسار، أي ΣVB = ΣIR.",
+    "وقواعد التطبيق: نفرض اتجاهات للتيارات في الأفرع، فإن خرجت القيمة موجبة كان الاتجاه صحيحا وإن خرجت سالبة كان التيار في الاتجاه المضاد. ونطبق قانون النقطة على أكبر عدد من النقاط، ونأخذ اتجاها موجبا لكل مسار مغلق، وتكون القوة الدافعة موجبة إذا كانت من القطب الموجب إلى السالب في اتجاه المسار.",
+    "مثال الكتاب الأول: I1 + I2 = I3، ومن المسار (abdea): 6 = 7I1 + 5I2، ومن المسار (cdefc): 2 = 5I1 + 8I2، وبالحل I2 = -0,516 أمبير و I1 = 1,226 أمبير و I3 = 0,71 أمبير، وفرق الجهد بين a و b يساوي 6 - 1,226 × 2 = 3,55 فولت.",
+    "مثال الكتاب الثاني: بطاريات 15 و 10 و 3 فولت ومقاومات داخلية 1 و 0,5 و 0,1 أوم، وبالحل I2 = 8 أمبير و I1 = 2 أمبير و I3 = 6 أمبير، وكل الاتجاهات المفروضة صحيحة لأن كل القيم موجبة.",
+    "مثال الكتاب الثالث: بطارية 20 فولت (r = 1 أوم) وبطارية 30 فولت (r = 2 أوم) وبطارية 15 فولت (r = 0) ومقاومة 5 أوم. النتيجة I1 = -2,35 أمبير و I2 = -3,82 أمبير و I3 = 1,46 أمبير. فبطارية 20 فولت في حالة شحن وفرق الجهد بين طرفيها 20 + 2,35 × 1 = 22,35 فولت، وبطارية 30 فولت في حالة تفريغ وفرق الجهد بين طرفيها 30 - 3,82 × 2 = 22,36 فولت، وفرق الجهد على المقاومة 5 أوم يساوي 7,3 فولت."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 29,
+   "body": [
+    "I = Q/t بالأمبير، و V = W/Q بالفولت، والقوة الدافعة هي الشغل الكلي لنقل وحدة الشحنة داخل المصدر وخارجه.",
+    "المقاومة R = ρe ℓ/A، والتوصيلية σ = 1/ρe، وقانون أوم V = I R عند ثبات درجة الحرارة.",
+    "التوالي: نفس التيار، R' = R1 + R2 + R3، ولـ N مقاومة متساوية R' = N R، وأكبر مقاومة تحدد الكلية.",
+    "التوازي: نفس فرق الجهد، 1/R' = 1/R1 + 1/R2 + 1/R3، ولمقاومتين R' = R1R2/(R1+R2)، ولـ N متساوية R' = R/N، وأصغر مقاومة تحدد التيار الكلي.",
+    "الدائرة المغلقة: I = VB/(R + r)، وفرق جهد المصدر V = VB - I r، وعند انعدام التيار V = VB.",
+    "قانون كيرشوف الأول: ΣI الداخلة = ΣI الخارجة (حفظ الشحنة). والثاني: ΣVB = ΣIR في مسار مغلق (حفظ الطاقة). الإشارة السالبة تعني أن الاتجاه الفعلي عكس المفروض.",
+    "واجب: أسئلة وتدريبات الفصل الأول في الكتاب صفحات ٢٦–٢٩."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ph3-u1-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The electric current intensity is given by :",
+   "source_pages": "page 8",
+   "options": [
+    "I = Q / t",
+    "I = t / Q",
+    "I = Q × t",
+    "I = W / Q"
+   ],
+   "correct_index": 0,
+   "answer": "I = Q / t",
+   "explanation": "Current is charge per unit time.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "I = t / Q",
+     "reason": "Inverted ratio"
+    },
+    {
+     "option_index": 2,
+     "option_text": "I = Q × t",
+     "reason": "Product not ratio"
+    },
+    {
+     "option_index": 3,
+     "option_text": "I = W / Q",
+     "reason": "That is voltage"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The potential difference between two points is given by :",
+   "source_pages": "page 8",
+   "options": [
+    "V = Q t",
+    "V = W / Q",
+    "V = Q / W",
+    "V = I R / t"
+   ],
+   "correct_index": 1,
+   "answer": "V = W / Q",
+   "explanation": "Voltage is work per unit charge.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "V = Q t",
+     "reason": "Inverted"
+    },
+    {
+     "option_index": 2,
+     "option_text": "V = Q / W",
+     "reason": "Wrong formula"
+    },
+    {
+     "option_index": 3,
+     "option_text": "V = I R / t",
+     "reason": "Wrong formula"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The unit of the potential difference, the volt, equals :",
+   "source_pages": "page 8",
+   "options": [
+    "joule per second",
+    "newton per coulomb",
+    "joule per coulomb",
+    "coulomb per second"
+   ],
+   "correct_index": 2,
+   "answer": "joule per coulomb",
+   "explanation": "V = J/C.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "joule per second",
+     "reason": "Wrong unit"
+    },
+    {
+     "option_index": 1,
+     "option_text": "newton per coulomb",
+     "reason": "That is the ampere"
+    },
+    {
+     "option_index": 3,
+     "option_text": "coulomb per second",
+     "reason": "That is the watt"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The resistance of a conductor at constant temperature is given by :",
+   "source_pages": "page 8",
+   "options": [
+    "R = rho × length × area",
+    "R = rho × area / length",
+    "R = length / (rho × area)",
+    "R = rho × length / area"
+   ],
+   "correct_index": 3,
+   "answer": "R = rho × length / area",
+   "explanation": "R = rho l / A.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R = rho × length × area",
+     "reason": "Product wrong"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R = rho × area / length",
+     "reason": "Inverted"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R = length / (rho × area)",
+     "reason": "Area and length swapped"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The electrical conductivity sigma is :",
+   "source_pages": "page 8",
+   "options": [
+    "the reciprocal of the resistivity",
+    "the resistivity multiplied by the area",
+    "the resistance divided by the length",
+    "the reciprocal of the resistance"
+   ],
+   "correct_index": 0,
+   "answer": "the reciprocal of the resistivity",
+   "explanation": "sigma = 1/rho.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the resistivity multiplied by the area",
+     "reason": "That is not conductivity"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the resistance divided by the length",
+     "reason": "That is conductance per length"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the reciprocal of the resistance",
+     "reason": "That is resistivity itself"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Ohm's law states that at constant temperature the current is :",
+   "source_pages": "page 8",
+   "options": [
+    "inversely proportional to the potential difference",
+    "directly proportional to the potential difference",
+    "independent of the potential difference",
+    "proportional to the square of the potential difference"
+   ],
+   "correct_index": 1,
+   "answer": "directly proportional to the potential difference",
+   "explanation": "V = IR.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "inversely proportional to the potential difference",
+     "reason": "Inverse relation"
+    },
+    {
+     "option_index": 2,
+     "option_text": "independent of the potential difference",
+     "reason": "Not independent"
+    },
+    {
+     "option_index": 3,
+     "option_text": "proportional to the square of the potential difference",
+     "reason": "Not squared"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The conventional direction of the electric current outside the source is :",
+   "source_pages": "page 8",
+   "options": [
+    "from the negative terminal to the positive inside the wire",
+    "from the negative terminal to the positive terminal",
+    "from the positive terminal to the negative terminal",
+    "the same as the motion of electrons"
+   ],
+   "correct_index": 2,
+   "answer": "from the positive terminal to the negative terminal",
+   "explanation": "Opposite to electrons.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "from the negative terminal to the positive inside the wire",
+     "reason": "Inside the source it is different"
+    },
+    {
+     "option_index": 1,
+     "option_text": "from the negative terminal to the positive terminal",
+     "reason": "That is the electron flow"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the same as the motion of electrons",
+     "reason": "Electrons are opposite"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Resistors are connected in series to :",
+   "source_pages": "page 9",
+   "options": [
+    "obtain a smaller resistance",
+    "keep the current constant",
+    "make the voltage zero",
+    "obtain a higher resistance"
+   ],
+   "correct_index": 3,
+   "answer": "obtain a higher resistance",
+   "explanation": "Series adds resistances.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "obtain a smaller resistance",
+     "reason": "Not the purpose"
+    },
+    {
+     "option_index": 1,
+     "option_text": "keep the current constant",
+     "reason": "Not the purpose"
+    },
+    {
+     "option_index": 2,
+     "option_text": "make the voltage zero",
+     "reason": "That is parallel"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a series connection, the equivalent resistance equals :",
+   "source_pages": "page 9",
+   "options": [
+    "the sum of the resistances",
+    "the reciprocal of the sum",
+    "the product of the resistances",
+    "the smallest resistance"
+   ],
+   "correct_index": 0,
+   "answer": "the sum of the resistances",
+   "explanation": "R' = R1 + R2 + R3.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the reciprocal of the sum",
+     "reason": "That is parallel"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the product of the resistances",
+     "reason": "Not the sum"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the smallest resistance",
+     "reason": "That is parallel"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For N equal resistances R connected in series, the equivalent resistance is :",
+   "source_pages": "page 9",
+   "options": [
+    "R to the power N",
+    "N R",
+    "R / N",
+    "R + N"
+   ],
+   "correct_index": 1,
+   "answer": "N R",
+   "explanation": "Formula 1-2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R to the power N",
+     "reason": "That is parallel"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R / N",
+     "reason": "Wrong"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R + N",
+     "reason": "Wrong"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a series connection, the resistance that determines the total resistance is :",
+   "source_pages": "page 9",
+   "options": [
+    "the average resistance",
+    "any of them",
+    "the largest resistance",
+    "the smallest resistance"
+   ],
+   "correct_index": 2,
+   "answer": "the largest resistance",
+   "explanation": "Book note on page 9.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the average resistance",
+     "reason": "Not the average"
+    },
+    {
+     "option_index": 1,
+     "option_text": "any of them",
+     "reason": "Only one matters"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the smallest resistance",
+     "reason": "That is parallel"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Resistors are connected in parallel to :",
+   "source_pages": "page 11",
+   "options": [
+    "obtain a higher resistance",
+    "increase the voltage",
+    "store charge",
+    "obtain a small resistance from a group of large ones"
+   ],
+   "correct_index": 3,
+   "answer": "obtain a small resistance from a group of large ones",
+   "explanation": "Purpose of parallel.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "obtain a higher resistance",
+     "reason": "Not the purpose"
+    },
+    {
+     "option_index": 1,
+     "option_text": "increase the voltage",
+     "reason": "Not the purpose"
+    },
+    {
+     "option_index": 2,
+     "option_text": "store charge",
+     "reason": "That is series"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a parallel connection, the reciprocal of the equivalent resistance equals :",
+   "source_pages": "page 12",
+   "options": [
+    "the sum of the reciprocals of the resistances",
+    "the sum of the resistances",
+    "the product of the resistances",
+    "the smallest resistance"
+   ],
+   "correct_index": 0,
+   "answer": "the sum of the reciprocals of the resistances",
+   "explanation": "1/R' = sum 1/R.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the sum of the resistances",
+     "reason": "That is series"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the product of the resistances",
+     "reason": "Not the rule"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the smallest resistance",
+     "reason": "Not the rule"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For two resistors in parallel, the equivalent resistance is :",
+   "source_pages": "page 12",
+   "options": [
+    "R1 R2",
+    "R1 R2 / (R1 + R2)",
+    "R1 + R2",
+    "(R1 + R2) / R1 R2"
+   ],
+   "correct_index": 1,
+   "answer": "R1 R2 / (R1 + R2)",
+   "explanation": "Formula 1-4.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R1 R2",
+     "reason": "Not the rule"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R1 + R2",
+     "reason": "That is series"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(R1 + R2) / R1 R2",
+     "reason": "Inverted"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For N equal resistances R in parallel, the equivalent resistance is :",
+   "source_pages": "page 12",
+   "options": [
+    "R N / 2",
+    "R",
+    "R / N",
+    "N R"
+   ],
+   "correct_index": 2,
+   "answer": "R / N",
+   "explanation": "Formula 1-5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R N / 2",
+     "reason": "Wrong"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R",
+     "reason": "Wrong"
+    },
+    {
+     "option_index": 3,
+     "option_text": "N R",
+     "reason": "That is series"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a parallel connection, the total current is determined by :",
+   "source_pages": "page 11",
+   "options": [
+    "the average resistance",
+    "the internal resistance",
+    "the largest resistance",
+    "the smallest resistance"
+   ],
+   "correct_index": 3,
+   "answer": "the smallest resistance",
+   "explanation": "Book note page 11.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the average resistance",
+     "reason": "Not the average"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the internal resistance",
+     "reason": "Not the rule"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the largest resistance",
+     "reason": "That is series"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Ohm's law for a closed circuit is :",
+   "source_pages": "page 13",
+   "options": [
+    "I = VB / (R + r)",
+    "I = VB × (R + r)",
+    "I = R / VB",
+    "I = VB / R"
+   ],
+   "correct_index": 0,
+   "answer": "I = VB / (R + r)",
+   "explanation": "Formula 1-6.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "I = VB × (R + r)",
+     "reason": "Product not ratio"
+    },
+    {
+     "option_index": 2,
+     "option_text": "I = R / VB",
+     "reason": "Inverted"
+    },
+    {
+     "option_index": 3,
+     "option_text": "I = VB / R",
+     "reason": "Neglects internal resistance"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The relation between the emf and the voltage across a source is :",
+   "source_pages": "page 13",
+   "options": [
+    "V = VB + I r",
+    "V = VB - I r",
+    "V = I r - VB",
+    "V = VB"
+   ],
+   "correct_index": 1,
+   "answer": "V = VB - I r",
+   "explanation": "Terminal voltage.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "V = VB + I r",
+     "reason": "Only when charging with reversed current sign convention"
+    },
+    {
+     "option_index": 2,
+     "option_text": "V = I r - VB",
+     "reason": "Wrong"
+    },
+    {
+     "option_index": 3,
+     "option_text": "V = VB",
+     "reason": "Only when I = 0"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "When the current in the circuit vanishes, the voltage across the source equals :",
+   "source_pages": "page 13",
+   "options": [
+    "twice the emf",
+    "zero",
+    "the emf of the source",
+    "the internal resistance"
+   ],
+   "correct_index": 2,
+   "answer": "the emf of the source",
+   "explanation": "Definition of emf.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "twice the emf",
+     "reason": "Wrong"
+    },
+    {
+     "option_index": 1,
+     "option_text": "zero",
+     "reason": "That is when short circuited"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the internal resistance",
+     "reason": "Wrong unit"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the first example, three resistors 25, 70 and 85 ohm in series have an equivalent resistance of :",
+   "source_pages": "page 14",
+   "options": [
+    "15.14 ohm",
+    "170 ohm",
+    "60 ohm",
+    "180 ohm"
+   ],
+   "correct_index": 3,
+   "answer": "180 ohm",
+   "explanation": "25 + 70 + 85.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "15.14 ohm",
+     "reason": "That is the parallel value"
+    },
+    {
+     "option_index": 1,
+     "option_text": "170 ohm",
+     "reason": "Arithmetic slip"
+    },
+    {
+     "option_index": 2,
+     "option_text": "60 ohm",
+     "reason": "Average"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the current in the circuit with a 45 V battery is :",
+   "source_pages": "page 14",
+   "options": [
+    "0.25 A",
+    "1.8 A",
+    "2.97 A",
+    "0.75 A"
+   ],
+   "correct_index": 0,
+   "answer": "0.25 A",
+   "explanation": "45 / 180.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1.8 A",
+     "reason": "That is one branch in parallel"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.97 A",
+     "reason": "That is the parallel total"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.75 A",
+     "reason": "Wrong division"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the potential difference across the 70 ohm resistor is :",
+   "source_pages": "page 14",
+   "options": [
+    "6.25 V",
+    "17.5 V",
+    "21.25 V",
+    "45 V"
+   ],
+   "correct_index": 1,
+   "answer": "17.5 V",
+   "explanation": "0.25 × 70.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6.25 V",
+     "reason": "That is across 25 ohm"
+    },
+    {
+     "option_index": 2,
+     "option_text": "21.25 V",
+     "reason": "That is across 85 ohm"
+    },
+    {
+     "option_index": 3,
+     "option_text": "45 V",
+     "reason": "That is the total"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "When the same three resistors are connected in parallel, the equivalent resistance is :",
+   "source_pages": "page 15",
+   "options": [
+    "60 ohm",
+    "2.97 ohm",
+    "15.14 ohm",
+    "180 ohm"
+   ],
+   "correct_index": 2,
+   "answer": "15.14 ohm",
+   "explanation": "Reciprocal sum.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "60 ohm",
+     "reason": "That is the current"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.97 ohm",
+     "reason": "That is series"
+    },
+    {
+     "option_index": 3,
+     "option_text": "180 ohm",
+     "reason": "Wrong"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that parallel example, the current in the 25 ohm resistor is :",
+   "source_pages": "page 15",
+   "options": [
+    "0.643 A",
+    "0.529 A",
+    "2.972 A",
+    "1.8 A"
+   ],
+   "correct_index": 3,
+   "answer": "1.8 A",
+   "explanation": "45 / 25.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.643 A",
+     "reason": "That is in 85 ohm"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.529 A",
+     "reason": "That is the total"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.972 A",
+     "reason": "That is in 70 ohm"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the third example, the equivalent resistance of 3 ohm and 6 ohm in parallel is :",
+   "source_pages": "page 16",
+   "options": [
+    "2 ohm",
+    "9 ohm",
+    "4.5 ohm",
+    "18 ohm"
+   ],
+   "correct_index": 0,
+   "answer": "2 ohm",
+   "explanation": "3 × 6 / 9.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "9 ohm",
+     "reason": "Average"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4.5 ohm",
+     "reason": "Product"
+    },
+    {
+     "option_index": 3,
+     "option_text": "18 ohm",
+     "reason": "That is the series value"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the total current from the 18 V battery is :",
+   "source_pages": "page 17",
+   "options": [
+    "1.33 A",
+    "2 A",
+    "9 A",
+    "4 A"
+   ],
+   "correct_index": 1,
+   "answer": "2 A",
+   "explanation": "18 / 9.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.33 A",
+     "reason": "One branch current"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9 A",
+     "reason": "Resistance value"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4 A",
+     "reason": "Voltage across AB"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In that example, the current through the 3 ohm resistor is :",
+   "source_pages": "page 17",
+   "options": [
+    "4 A",
+    "0.667 A",
+    "1.333 A",
+    "2 A"
+   ],
+   "correct_index": 2,
+   "answer": "1.333 A",
+   "explanation": "4 / 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4 A",
+     "reason": "That is the voltage"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.667 A",
+     "reason": "That is the 6 ohm branch"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 A",
+     "reason": "That is the total"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the fourth example, a cell of emf 2 V and internal resistance 0.1 ohm with external resistance 3.9 ohm gives a current of :",
+   "source_pages": "page 17",
+   "options": [
+    "0.51 A",
+    "20 A",
+    "0.05 A",
+    "0.5 A"
+   ],
+   "correct_index": 3,
+   "answer": "0.5 A",
+   "explanation": "2 / 4.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.51 A",
+     "reason": "Using 3.9 only gives 0.513"
+    },
+    {
+     "option_index": 1,
+     "option_text": "20 A",
+     "reason": "Forgot the division"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.05 A",
+     "reason": "Decimal slip"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The ampere equals one coulomb per second.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "I = Q/t."
+  },
+  {
+   "id": "ph3-u1-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The emf of a source is the total work done to transfer a unit charge through the whole circuit including the source itself.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "Book definition."
+  },
+  {
+   "id": "ph3-u1-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The conventional current direction is the same as the direction of motion of free electrons.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "It is opposite."
+  },
+  {
+   "id": "ph3-u1-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The resistance of a conductor depends on its length, cross sectional area and material at constant temperature.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "R = rho l / A."
+  },
+  {
+   "id": "ph3-u1-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In a series connection the current is the same through all the resistors.",
+   "source_pages": "page 9",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "One path."
+  },
+  {
+   "id": "ph3-u1-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In a parallel connection the potential difference is the same across all the branches.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "Same terminals."
+  },
+  {
+   "id": "ph3-u1-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The equivalent resistance of a parallel group is always smaller than the smallest resistance in the group.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "Because of the reciprocal sum."
+  },
+  {
+   "id": "ph3-u1-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The internal resistance of a cell increases the current in the circuit.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "It reduces the current."
+  },
+  {
+   "id": "ph3-u1-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The terminal voltage of a source equals its emf when no current flows.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "V = VB - Ir with I = 0."
+  },
+  {
+   "id": "ph3-u1-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the first example the total voltage 45 V is shared between the three series resistors in proportion to their resistances.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "V = IR with the same I."
+  },
+  {
+   "id": "ph3-u1-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Kirchhoff's first law is based on the conservation of energy.",
+   "source_pages": "page 18",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "It is based on conservation of charge."
+  },
+  {
+   "id": "ph3-u1-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Kirchhoff's second law states that the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential differences in that loop.",
+   "source_pages": "page 19",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "Sum VB = sum IR."
+  },
+  {
+   "id": "ph3-u1-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The current intensity is I = Q / ..............",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "t"
+   ],
+   "explanation": "Definition of current."
+  },
+  {
+   "id": "ph3-u1-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The potential difference is V = W / ..............",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "Q"
+   ],
+   "explanation": "Definition of voltage."
+  },
+  {
+   "id": "ph3-u1-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The resistance is R = rho multiplied by the length divided by the ..............",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "cross sectional area"
+   ],
+   "explanation": "R = rho l / A."
+  },
+  {
+   "id": "ph3-u1-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Ohm's law is written V = ..............",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "I R"
+   ],
+   "explanation": "Ohm's law."
+  },
+  {
+   "id": "ph3-u1-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In a series connection the equivalent resistance is R = R1 + R2 + ..............",
+   "source_pages": "page 9",
+   "options": [],
+   "answers": [
+    "R3"
+   ],
+   "explanation": "Formula 1-1."
+  },
+  {
+   "id": "ph3-u1-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For N equal resistances in series the equivalent resistance is R = ..............",
+   "source_pages": "page 9",
+   "options": [],
+   "answers": [
+    "N R"
+   ],
+   "explanation": "Formula 1-2."
+  },
+  {
+   "id": "ph3-u1-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For two resistors in parallel R = R1 R2 divided by ..............",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "R1 + R2"
+   ],
+   "explanation": "Formula 1-4."
+  },
+  {
+   "id": "ph3-u1-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Ohm's law for a closed circuit is I = VB / (R + ..............)",
+   "source_pages": "page 13",
+   "options": [],
+   "answers": [
+    "r"
+   ],
+   "explanation": "Formula 1-6."
+  },
+  {
+   "id": "ph3-u1-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the first example the equivalent resistance of the series group is .............. ohm",
+   "source_pages": "page 14",
+   "options": [],
+   "answers": [
+    "180"
+   ],
+   "explanation": "25 + 70 + 85."
+  },
+  {
+   "id": "ph3-u1-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the parallel case of the same resistors the equivalent resistance is .............. ohm",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": [
+    "15.14"
+   ],
+   "explanation": "Reciprocal sum."
+  },
+  {
+   "id": "ph3-u1-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the third example the current through the 6 ohm resistor is .............. A",
+   "source_pages": "page 17",
+   "options": [],
+   "answers": [
+    "0.667"
+   ],
+   "explanation": "4 / 6."
+  },
+  {
+   "id": "ph3-u1-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Kirchhoff's first law is written as the sum of the currents at a node = ..............",
+   "source_pages": "page 18",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "Algebraic sum zero."
+  },
+  {
+   "id": "ph3-u1-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the electric current intensity, the potential difference and the emf, and give the unit of each.",
+   "source_pages": "page 8",
+   "options": [],
+   "correct_answer": "شدة التيار الكهربائي هي معدل مرور الشحنة عبر مقطع من الموصل، وتساوي Q/t، ووحدتها الأمبير أي كولوم لكل ثانية. وفرق الجهد بين نقطتين هو الشغل المبذول لنقل وحدة الشحنة بين النقطتين، ويساوي W/Q، ووحدته الفولت أي جول لكل كولوم. والقوة الدافعة الكهربية للمصدر هي الشغل الكلي المبذول لنقل وحدة الشحنة خلال الدائرة كلها خارج المصدر وداخله، ووحدتها الفولت. ولذلك فإن فرق الجهد عبر طرفي المصدر يساوي قوته الدافعة عندما ينعدم التيار.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "شدة التيار الكهربائي هي معدل مرور الشحنة عبر مقطع من الموصل، وتساوي Q/t، ووحدتها الأمبير أي كولوم لكل ثانية. وفرق الجهد بين نقطتين هو الشغل المبذول لنقل وحدة الشحنة بين النقطتين، ويساوي W/Q، ووحدته الفولت أي جول لكل كولو"
+  },
+  {
+   "id": "ph3-u1-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the factors that determine the resistance of a conductor and define the resistivity and the conductivity.",
+   "source_pages": "page 8",
+   "options": [],
+   "correct_answer": "مقاومة موصل تعتمد على طوله وعلى مساحة مقطعه وعلى نوع مادته عند ثبات درجة الحرارة، وتعطى بالعلاقة R = rho l / A حيث l الطول بالمتر و A مساحة المقطع بالمتر المربع. والمقاومة النوعية rho هي مقاومة موصل طوله متر ومساحة مقطعه متر مربع، ووحدتها أوم.متر. والتوصيلية الكهربية sigma هي مقلوب المقاومة النوعية، أي sigma = 1/rho، ووحدتها أوم أس سالب واحد في متر أس سالب واحد. فكلما زادت المقاومة النوعية قل التوصيل، والعكس.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "مقاومة موصل تعتمد على طوله وعلى مساحة مقطعه وعلى نوع مادته عند ثبات درجة الحرارة، وتعطى بالعلاقة R = rho l / A حيث l الطول بالمتر و A مساحة المقطع بالمتر المربع. والمقاومة النوعية rho هي مقاومة موصل طوله متر ومساحة مقطعه"
+  },
+  {
+   "id": "ph3-u1-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the equivalent resistance of three resistors connected in series is R1 + R2 + R3.",
+   "source_pages": "page 9",
+   "options": [],
+   "correct_answer": "في التوصيل على التوالي يمر نفس التيار I في المقاومات الثلاث، وفرق الجهد الكلي يساوي مجموع فروق الجهد: V = V1 + V2 + V3. وبتطبيق قانون أوم على كل مقاومة: V1 = I R1 و V2 = I R2 و V3 = I R3. وبالتعويض: I R = I R1 + I R2 + I R3، وبالقسمة على I نحصل على R = R1 + R2 + R3. ويلاحظ أن أكبر مقاومة في المجموعة تحدد المقاومة الكلية، ولذلك يستخدم التوالي للحصول على مقاومة أكبر.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في التوصيل على التوالي يمر نفس التيار I في المقاومات الثلاث، وفرق الجهد الكلي يساوي مجموع فروق الجهد: V = V1 + V2 + V3. وبتطبيق قانون أوم على كل مقاومة: V1 = I R1 و V2 = I R2 و V3 = I R3. وبالتعويض: I R = I R1 + I R2 + I"
+  },
+  {
+   "id": "ph3-u1-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the reciprocal of the equivalent resistance of three resistors in parallel equals the sum of the reciprocals.",
+   "source_pages": "page 12",
+   "options": [],
+   "correct_answer": "في التوصيل على التوازي يكون فرق الجهد V واحدا عبر المقاومات الثلاث، والتيار الكلي يساوي مجموع تيارات الأفرع: I = I1 + I2 + I3. ومن قانون أوم: I1 = V/R1 و I2 = V/R2 و I3 = V/R3، والتيار الكلي I = V/R. وبالتعويض: V/R = V/R1 + V/R2 + V/R3، وبالقسمة على V نحصل على 1/R = 1/R1 + 1/R2 + 1/R3. ولذلك تكون المقاومة المكافئة أصغر من أصغر مقاومة، والتيار الكلي يتحدد بأصغر مقاومة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في التوصيل على التوازي يكون فرق الجهد V واحدا عبر المقاومات الثلاث، والتيار الكلي يساوي مجموع تيارات الأفرع: I = I1 + I2 + I3. ومن قانون أوم: I1 = V/R1 و I2 = V/R2 و I3 = V/R3، والتيار الكلي I = V/R. وبالتعويض: V/R = V/R"
+  },
+  {
+   "id": "ph3-u1-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain Ohm's law for a closed circuit and the relation between the emf and the terminal voltage.",
+   "source_pages": "page 13",
+   "options": [],
+   "correct_answer": "في دائرة مغلقة يبذل المصدر شغلا لنقل الشحنة خارج الدائرة وداخلها، فيكون VB = I R + I r حيث R المقاومة الخارجية و r المقاومة الداخلية. ومنها I = VB/(R + r)، أي أن شدة التيار في دائرة مغلقة تساوي القوة الدافعة الكلية مقسومة على المقاومة الكلية (الخارجية والداخلية). وفرق الجهد بين طرفي المصدر V = VB - I r، فهو أقل من القوة الدافعة بسبب الهبوط في المقاومة الداخلية. وعندما يقل التيار بزيادة المقاومة الخارجية يقترب فرق الجهد من القوة الدافعة، وعندما ينعدم التيار يتساويان، ولذلك تعرف القوة الدافعة بأنها فرق الجهد بين القطبين عند انعدام التيار.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في دائرة مغلقة يبذل المصدر شغلا لنقل الشحنة خارج الدائرة وداخلها، فيكون VB = I R + I r حيث R المقاومة الخارجية و r المقاومة الداخلية. ومنها I = VB/(R + r)، أي أن شدة التيار في دائرة مغلقة تساوي القوة الدافعة الكلية مقسوم"
+  },
+  {
+   "id": "ph3-u1-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve the first two examples: three resistors 25, 70 and 85 ohm with a 45 V battery of negligible internal resistance, first in series then in parallel.",
+   "source_pages": "page 15",
+   "options": [],
+   "correct_answer": "في التوالي: المقاومة المكافئة = 25 + 70 + 85 = 180 أوم، والتيار = 45/180 = 0,25 أمبير، وهو نفسه في كل المقاومات. وفروق الجهد: 0,25 × 25 = 6,25 فولت، و0,25 × 70 = 17,5 فولت، و0,25 × 85 = 21,25 فولت، ومجموعها 45 فولت. وفي التوازي: فرق الجهد 45 فولت على كل مقاومة، فتكون التيارات 45/25 = 1,8 أمبير، و45/70 = 0,643 أمبير، و45/85 = 0,529 أمبير. والمقاومة المكافئة من 1/R = 1/25 + 1/70 + 1/85 تساوي 15,14 أوم، والتيار الكلي 45/15,14 = 2,972 أمبير، وهو أيضا مجموع تيارات الأفرع.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في التوالي: المقاومة المكافئة = 25 + 70 + 85 = 180 أوم، والتيار = 45/180 = 0,25 أمبير، وهو نفسه في كل المقاومات. وفروق الجهد: 0,25 × 25 = 6,25 فولت، و0,25 × 70 = 17,5 فولت، و0,25 × 85 = 21,25 فولت، ومجموعها 45 فولت. وفي "
+  },
+  {
+   "id": "ph3-u1-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State Kirchhoff's two laws and explain the guidelines for applying them.",
+   "source_pages": "page 19",
+   "options": [],
+   "correct_answer": "القانون الأول (قانون التيار) يقوم على حفظ الشحنة، وينص على أن مجموع التيارات الداخلة إلى نقطة يساوي مجموع التيارات الخارجة منها، أي مجموع I الداخلة = مجموع I الخارجة، أو أن المجموع الجبري للتيارات عند النقطة يساوي صفرا. والقانون الثاني (قانون الجهد) يقوم على حفظ الطاقة، وينص على أن المجموع الجبري للقوى الدافعة في أي مسار مغلق يساوي المجموع الجبري لفروق الجهد في ذلك المسار، أي مجموع VB = مجموع I R. وعند التحليل نفرض اتجاهات للتيارات في الأفرع، فإن خرجت القيمة موجبة كان الاتجاه المفروض صحيحا، وإن خرجت سالبة كان التيار الفعلي في الاتجاه المضاد. ونطبق قانون النقطة على أكبر عدد من النقاط، ونختار اتجاها موجبا لكل مسار مغلق، ونعتبر القوة الدافعة موجبة إذا كانت من القطب الموجب إلى السالب في اتجاه المسار.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "القانون الأول (قانون التيار) يقوم على حفظ الشحنة، وينص على أن مجموع التيارات الداخلة إلى نقطة يساوي مجموع التيارات الخارجة منها، أي مجموع I الداخلة = مجموع I الخارجة، أو أن المجموع الجبري للتيارات عند النقطة يساوي صفرا. "
+  },
+  {
+   "id": "ph3-u1-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how to find the terminal voltage of a battery that is being charged, using the third Kirchhoff example.",
+   "source_pages": "page 23",
+   "options": [],
+   "correct_answer": "في مثال الكتاب الثالث تنتج القيم I1 = -2,35 أمبير و I2 = -3,82 أمبير، والإشارتان السالبتان تعنيان أن الاتجاهين الفعليين معاكسان للاتجاه المفروض. وبذلك تكون بطارية 20 فولت في حالة شحن، أي أن التيار يدخل إليها في الاتجاه المضاد لقوتها الدافعة، فيكون فرق الجهد بين طرفيها أكبر من قوتها الدافعة ويساوي VB + I r = 20 + 2,35 × 1 = 22,35 فولت. وأما بطارية 30 فولت فهي في حالة تفريغ، والتيار يخرج منها في اتجاه قوتها الدافعة، فيكون فرق الجهد بين طرفيها أقل من قوتها الدافعة ويساوي VB - I r = 30 - 3,82 × 2 = 22,36 فولت. والتيار في الفرع الرئيسي I3 = 1,46 أمبير، وفرق الجهد على المقاومة 5 أوم يساوي 5 × 1,46 = 7,3 فولت.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "في مثال الكتاب الثالث تنتج القيم I1 = -2,35 أمبير و I2 = -3,82 أمبير، والإشارتان السالبتان تعنيان أن الاتجاهين الفعليين معاكسان للاتجاه المفروض. وبذلك تكون بطارية 20 فولت في حالة شحن، أي أن التيار يدخل إليها في الاتجاه ا"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ph3-u1-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The electric current intensity is given by :",
+      "source_pages": "page 8",
+      "options": [
+       "I = Q / t",
+       "I = t / Q",
+       "I = Q × t",
+       "I = W / Q"
+      ],
+      "correct_index": 0,
+      "answer": "I = Q / t",
+      "explanation": "Current is charge per unit time.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "I = t / Q",
+        "reason": "Inverted ratio"
+       },
+       {
+        "option_index": 2,
+        "option_text": "I = Q × t",
+        "reason": "Product not ratio"
+       },
+       {
+        "option_index": 3,
+        "option_text": "I = W / Q",
+        "reason": "That is voltage"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The conventional direction of the electric current outside the source is :",
+      "source_pages": "page 8",
+      "options": [
+       "from the negative terminal to the positive inside the wire",
+       "from the negative terminal to the positive terminal",
+       "from the positive terminal to the negative terminal",
+       "the same as the motion of electrons"
+      ],
+      "correct_index": 2,
+      "answer": "from the positive terminal to the negative terminal",
+      "explanation": "Opposite to electrons.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "from the negative terminal to the positive inside the wire",
+        "reason": "Inside the source it is different"
+       },
+       {
+        "option_index": 1,
+        "option_text": "from the negative terminal to the positive terminal",
+        "reason": "That is the electron flow"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the same as the motion of electrons",
+        "reason": "Electrons are opposite"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a parallel connection, the reciprocal of the equivalent resistance equals :",
+      "source_pages": "page 12",
+      "options": [
+       "the sum of the reciprocals of the resistances",
+       "the sum of the resistances",
+       "the product of the resistances",
+       "the smallest resistance"
+      ],
+      "correct_index": 0,
+      "answer": "the sum of the reciprocals of the resistances",
+      "explanation": "1/R' = sum 1/R.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the sum of the resistances",
+        "reason": "That is series"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the product of the resistances",
+        "reason": "Not the rule"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the smallest resistance",
+        "reason": "Not the rule"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "When the current in the circuit vanishes, the voltage across the source equals :",
+      "source_pages": "page 13",
+      "options": [
+       "twice the emf",
+       "zero",
+       "the emf of the source",
+       "the internal resistance"
+      ],
+      "correct_index": 2,
+      "answer": "the emf of the source",
+      "explanation": "Definition of emf.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "twice the emf",
+        "reason": "Wrong"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero",
+        "reason": "That is when short circuited"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the internal resistance",
+        "reason": "Wrong unit"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the third example, the equivalent resistance of 3 ohm and 6 ohm in parallel is :",
+      "source_pages": "page 16",
+      "options": [
+       "2 ohm",
+       "9 ohm",
+       "4.5 ohm",
+       "18 ohm"
+      ],
+      "correct_index": 0,
+      "answer": "2 ohm",
+      "explanation": "3 × 6 / 9.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "9 ohm",
+        "reason": "Average"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4.5 ohm",
+        "reason": "Product"
+       },
+       {
+        "option_index": 3,
+        "option_text": "18 ohm",
+        "reason": "That is the series value"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The conventional current direction is the same as the direction of motion of free electrons.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "It is opposite."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The terminal voltage of a source equals its emf when no current flows.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "V = VB - Ir with I = 0."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The resistance is R = rho multiplied by the length divided by the ..............",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "cross sectional area"
+      ],
+      "explanation": "R = rho l / A."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the first example the equivalent resistance of the series group is .............. ohm",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": [
+       "180"
+      ],
+      "explanation": "25 + 70 + 85."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the equivalent resistance of three resistors connected in series is R1 + R2 + R3.",
+      "source_pages": "page 9",
+      "options": [],
+      "correct_answer": "في التوصيل على التوالي يمر نفس التيار I في المقاومات الثلاث، وفرق الجهد الكلي يساوي مجموع فروق الجهد: V = V1 + V2 + V3. وبتطبيق قانون أوم على كل مقاومة: V1 = I R1 و V2 = I R2 و V3 = I R3. وبالتعويض: I R = I R1 + I R2 + I R3، وبالقسمة على I نحصل على R = R1 + R2 + R3. ويلاحظ أن أكبر مقاومة في المجموعة تحدد المقاومة الكلية، ولذلك يستخدم التوالي للحصول على مقاومة أكبر.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في التوصيل على التوالي يمر نفس التيار I في المقاومات الثلاث، وفرق الجهد الكلي يساوي مجموع فروق الجهد: V = V1 + V2 + V3. وبتطبيق قانون أوم على كل مقاومة: V1 = I R1 و V2 = I R2 و V3 = I R3. وبالتعويض: I R = I R1 + I R2 + I"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The potential difference between two points is given by :",
+      "source_pages": "page 8",
+      "options": [
+       "V = Q t",
+       "V = W / Q",
+       "V = Q / W",
+       "V = I R / t"
+      ],
+      "correct_index": 1,
+      "answer": "V = W / Q",
+      "explanation": "Voltage is work per unit charge.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "V = Q t",
+        "reason": "Inverted"
+       },
+       {
+        "option_index": 2,
+        "option_text": "V = Q / W",
+        "reason": "Wrong formula"
+       },
+       {
+        "option_index": 3,
+        "option_text": "V = I R / t",
+        "reason": "Wrong formula"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Resistors are connected in series to :",
+      "source_pages": "page 9",
+      "options": [
+       "obtain a smaller resistance",
+       "keep the current constant",
+       "make the voltage zero",
+       "obtain a higher resistance"
+      ],
+      "correct_index": 3,
+      "answer": "obtain a higher resistance",
+      "explanation": "Series adds resistances.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "obtain a smaller resistance",
+        "reason": "Not the purpose"
+       },
+       {
+        "option_index": 1,
+        "option_text": "keep the current constant",
+        "reason": "Not the purpose"
+       },
+       {
+        "option_index": 2,
+        "option_text": "make the voltage zero",
+        "reason": "That is parallel"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For two resistors in parallel, the equivalent resistance is :",
+      "source_pages": "page 12",
+      "options": [
+       "R1 R2",
+       "R1 R2 / (R1 + R2)",
+       "R1 + R2",
+       "(R1 + R2) / R1 R2"
+      ],
+      "correct_index": 1,
+      "answer": "R1 R2 / (R1 + R2)",
+      "explanation": "Formula 1-4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R1 R2",
+        "reason": "Not the rule"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R1 + R2",
+        "reason": "That is series"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(R1 + R2) / R1 R2",
+        "reason": "Inverted"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the first example, three resistors 25, 70 and 85 ohm in series have an equivalent resistance of :",
+      "source_pages": "page 14",
+      "options": [
+       "15.14 ohm",
+       "170 ohm",
+       "60 ohm",
+       "180 ohm"
+      ],
+      "correct_index": 3,
+      "answer": "180 ohm",
+      "explanation": "25 + 70 + 85.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "15.14 ohm",
+        "reason": "That is the parallel value"
+       },
+       {
+        "option_index": 1,
+        "option_text": "170 ohm",
+        "reason": "Arithmetic slip"
+       },
+       {
+        "option_index": 2,
+        "option_text": "60 ohm",
+        "reason": "Average"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the total current from the 18 V battery is :",
+      "source_pages": "page 17",
+      "options": [
+       "1.33 A",
+       "2 A",
+       "9 A",
+       "4 A"
+      ],
+      "correct_index": 1,
+      "answer": "2 A",
+      "explanation": "18 / 9.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.33 A",
+        "reason": "One branch current"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9 A",
+        "reason": "Resistance value"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4 A",
+        "reason": "Voltage across AB"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The resistance of a conductor depends on its length, cross sectional area and material at constant temperature.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "R = rho l / A."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the first example the total voltage 45 V is shared between the three series resistors in proportion to their resistances.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "V = IR with the same I."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Ohm's law is written V = ..............",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "I R"
+      ],
+      "explanation": "Ohm's law."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the parallel case of the same resistors the equivalent resistance is .............. ohm",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": [
+       "15.14"
+      ],
+      "explanation": "Reciprocal sum."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the reciprocal of the equivalent resistance of three resistors in parallel equals the sum of the reciprocals.",
+      "source_pages": "page 12",
+      "options": [],
+      "correct_answer": "في التوصيل على التوازي يكون فرق الجهد V واحدا عبر المقاومات الثلاث، والتيار الكلي يساوي مجموع تيارات الأفرع: I = I1 + I2 + I3. ومن قانون أوم: I1 = V/R1 و I2 = V/R2 و I3 = V/R3، والتيار الكلي I = V/R. وبالتعويض: V/R = V/R1 + V/R2 + V/R3، وبالقسمة على V نحصل على 1/R = 1/R1 + 1/R2 + 1/R3. ولذلك تكون المقاومة المكافئة أصغر من أصغر مقاومة، والتيار الكلي يتحدد بأصغر مقاومة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في التوصيل على التوازي يكون فرق الجهد V واحدا عبر المقاومات الثلاث، والتيار الكلي يساوي مجموع تيارات الأفرع: I = I1 + I2 + I3. ومن قانون أوم: I1 = V/R1 و I2 = V/R2 و I3 = V/R3، والتيار الكلي I = V/R. وبالتعويض: V/R = V/R"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The unit of the potential difference, the volt, equals :",
+      "source_pages": "page 8",
+      "options": [
+       "joule per second",
+       "newton per coulomb",
+       "joule per coulomb",
+       "coulomb per second"
+      ],
+      "correct_index": 2,
+      "answer": "joule per coulomb",
+      "explanation": "V = J/C.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "joule per second",
+        "reason": "Wrong unit"
+       },
+       {
+        "option_index": 1,
+        "option_text": "newton per coulomb",
+        "reason": "That is the ampere"
+       },
+       {
+        "option_index": 3,
+        "option_text": "coulomb per second",
+        "reason": "That is the watt"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a series connection, the equivalent resistance equals :",
+      "source_pages": "page 9",
+      "options": [
+       "the sum of the resistances",
+       "the reciprocal of the sum",
+       "the product of the resistances",
+       "the smallest resistance"
+      ],
+      "correct_index": 0,
+      "answer": "the sum of the resistances",
+      "explanation": "R' = R1 + R2 + R3.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the reciprocal of the sum",
+        "reason": "That is parallel"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the product of the resistances",
+        "reason": "Not the sum"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the smallest resistance",
+        "reason": "That is parallel"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For N equal resistances R in parallel, the equivalent resistance is :",
+      "source_pages": "page 12",
+      "options": [
+       "R N / 2",
+       "R",
+       "R / N",
+       "N R"
+      ],
+      "correct_index": 2,
+      "answer": "R / N",
+      "explanation": "Formula 1-5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R N / 2",
+        "reason": "Wrong"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R",
+        "reason": "Wrong"
+       },
+       {
+        "option_index": 3,
+        "option_text": "N R",
+        "reason": "That is series"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the current in the circuit with a 45 V battery is :",
+      "source_pages": "page 14",
+      "options": [
+       "0.25 A",
+       "1.8 A",
+       "2.97 A",
+       "0.75 A"
+      ],
+      "correct_index": 0,
+      "answer": "0.25 A",
+      "explanation": "45 / 180.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1.8 A",
+        "reason": "That is one branch in parallel"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.97 A",
+        "reason": "That is the parallel total"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.75 A",
+        "reason": "Wrong division"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the current through the 3 ohm resistor is :",
+      "source_pages": "page 17",
+      "options": [
+       "4 A",
+       "0.667 A",
+       "1.333 A",
+       "2 A"
+      ],
+      "correct_index": 2,
+      "answer": "1.333 A",
+      "explanation": "4 / 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4 A",
+        "reason": "That is the voltage"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.667 A",
+        "reason": "That is the 6 ohm branch"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 A",
+        "reason": "That is the total"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In a series connection the current is the same through all the resistors.",
+      "source_pages": "page 9",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "One path."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Kirchhoff's first law is based on the conservation of energy.",
+      "source_pages": "page 18",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "It is based on conservation of charge."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In a series connection the equivalent resistance is R = R1 + R2 + ..............",
+      "source_pages": "page 9",
+      "options": [],
+      "answers": [
+       "R3"
+      ],
+      "explanation": "Formula 1-1."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the third example the current through the 6 ohm resistor is .............. A",
+      "source_pages": "page 17",
+      "options": [],
+      "answers": [
+       "0.667"
+      ],
+      "explanation": "4 / 6."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain Ohm's law for a closed circuit and the relation between the emf and the terminal voltage.",
+      "source_pages": "page 13",
+      "options": [],
+      "correct_answer": "في دائرة مغلقة يبذل المصدر شغلا لنقل الشحنة خارج الدائرة وداخلها، فيكون VB = I R + I r حيث R المقاومة الخارجية و r المقاومة الداخلية. ومنها I = VB/(R + r)، أي أن شدة التيار في دائرة مغلقة تساوي القوة الدافعة الكلية مقسومة على المقاومة الكلية (الخارجية والداخلية). وفرق الجهد بين طرفي المصدر V = VB - I r، فهو أقل من القوة الدافعة بسبب الهبوط في المقاومة الداخلية. وعندما يقل التيار بزيادة المقاومة الخارجية يقترب فرق الجهد من القوة الدافعة، وعندما ينعدم التيار يتساويان، ولذلك تعرف القوة الدافعة بأنها فرق الجهد بين القطبين عند انعدام التيار.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في دائرة مغلقة يبذل المصدر شغلا لنقل الشحنة خارج الدائرة وداخلها، فيكون VB = I R + I r حيث R المقاومة الخارجية و r المقاومة الداخلية. ومنها I = VB/(R + r)، أي أن شدة التيار في دائرة مغلقة تساوي القوة الدافعة الكلية مقسوم"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The resistance of a conductor at constant temperature is given by :",
+      "source_pages": "page 8",
+      "options": [
+       "R = rho × length × area",
+       "R = rho × area / length",
+       "R = length / (rho × area)",
+       "R = rho × length / area"
+      ],
+      "correct_index": 3,
+      "answer": "R = rho × length / area",
+      "explanation": "R = rho l / A.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R = rho × length × area",
+        "reason": "Product wrong"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R = rho × area / length",
+        "reason": "Inverted"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R = length / (rho × area)",
+        "reason": "Area and length swapped"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For N equal resistances R connected in series, the equivalent resistance is :",
+      "source_pages": "page 9",
+      "options": [
+       "R to the power N",
+       "N R",
+       "R / N",
+       "R + N"
+      ],
+      "correct_index": 1,
+      "answer": "N R",
+      "explanation": "Formula 1-2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R to the power N",
+        "reason": "That is parallel"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R / N",
+        "reason": "Wrong"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R + N",
+        "reason": "Wrong"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a parallel connection, the total current is determined by :",
+      "source_pages": "page 11",
+      "options": [
+       "the average resistance",
+       "the internal resistance",
+       "the largest resistance",
+       "the smallest resistance"
+      ],
+      "correct_index": 3,
+      "answer": "the smallest resistance",
+      "explanation": "Book note page 11.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the average resistance",
+        "reason": "Not the average"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the internal resistance",
+        "reason": "Not the rule"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the largest resistance",
+        "reason": "That is series"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that example, the potential difference across the 70 ohm resistor is :",
+      "source_pages": "page 14",
+      "options": [
+       "6.25 V",
+       "17.5 V",
+       "21.25 V",
+       "45 V"
+      ],
+      "correct_index": 1,
+      "answer": "17.5 V",
+      "explanation": "0.25 × 70.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6.25 V",
+        "reason": "That is across 25 ohm"
+       },
+       {
+        "option_index": 2,
+        "option_text": "21.25 V",
+        "reason": "That is across 85 ohm"
+       },
+       {
+        "option_index": 3,
+        "option_text": "45 V",
+        "reason": "That is the total"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the fourth example, a cell of emf 2 V and internal resistance 0.1 ohm with external resistance 3.9 ohm gives a current of :",
+      "source_pages": "page 17",
+      "options": [
+       "0.51 A",
+       "20 A",
+       "0.05 A",
+       "0.5 A"
+      ],
+      "correct_index": 3,
+      "answer": "0.5 A",
+      "explanation": "2 / 4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.51 A",
+        "reason": "Using 3.9 only gives 0.513"
+       },
+       {
+        "option_index": 1,
+        "option_text": "20 A",
+        "reason": "Forgot the division"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.05 A",
+        "reason": "Decimal slip"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In a parallel connection the potential difference is the same across all the branches.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "Same terminals."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Kirchhoff's second law states that the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential differences in that loop.",
+      "source_pages": "page 19",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "Sum VB = sum IR."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For N equal resistances in series the equivalent resistance is R = ..............",
+      "source_pages": "page 9",
+      "options": [],
+      "answers": [
+       "N R"
+      ],
+      "explanation": "Formula 1-2."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Kirchhoff's first law is written as the sum of the currents at a node = ..............",
+      "source_pages": "page 18",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "Algebraic sum zero."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve the first two examples: three resistors 25, 70 and 85 ohm with a 45 V battery of negligible internal resistance, first in series then in parallel.",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "في التوالي: المقاومة المكافئة = 25 + 70 + 85 = 180 أوم، والتيار = 45/180 = 0,25 أمبير، وهو نفسه في كل المقاومات. وفروق الجهد: 0,25 × 25 = 6,25 فولت، و0,25 × 70 = 17,5 فولت، و0,25 × 85 = 21,25 فولت، ومجموعها 45 فولت. وفي التوازي: فرق الجهد 45 فولت على كل مقاومة، فتكون التيارات 45/25 = 1,8 أمبير، و45/70 = 0,643 أمبير، و45/85 = 0,529 أمبير. والمقاومة المكافئة من 1/R = 1/25 + 1/70 + 1/85 تساوي 15,14 أوم، والتيار الكلي 45/15,14 = 2,972 أمبير، وهو أيضا مجموع تيارات الأفرع.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في التوالي: المقاومة المكافئة = 25 + 70 + 85 = 180 أوم، والتيار = 45/180 = 0,25 أمبير، وهو نفسه في كل المقاومات. وفروق الجهد: 0,25 × 25 = 6,25 فولت، و0,25 × 70 = 17,5 فولت، و0,25 × 85 = 21,25 فولت، ومجموعها 45 فولت. وفي "
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The electrical conductivity sigma is :",
+      "source_pages": "page 8",
+      "options": [
+       "the reciprocal of the resistivity",
+       "the resistivity multiplied by the area",
+       "the resistance divided by the length",
+       "the reciprocal of the resistance"
+      ],
+      "correct_index": 0,
+      "answer": "the reciprocal of the resistivity",
+      "explanation": "sigma = 1/rho.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the resistivity multiplied by the area",
+        "reason": "That is not conductivity"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the resistance divided by the length",
+        "reason": "That is conductance per length"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the reciprocal of the resistance",
+        "reason": "That is resistivity itself"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a series connection, the resistance that determines the total resistance is :",
+      "source_pages": "page 9",
+      "options": [
+       "the average resistance",
+       "any of them",
+       "the largest resistance",
+       "the smallest resistance"
+      ],
+      "correct_index": 2,
+      "answer": "the largest resistance",
+      "explanation": "Book note on page 9.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the average resistance",
+        "reason": "Not the average"
+       },
+       {
+        "option_index": 1,
+        "option_text": "any of them",
+        "reason": "Only one matters"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the smallest resistance",
+        "reason": "That is parallel"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Ohm's law for a closed circuit is :",
+      "source_pages": "page 13",
+      "options": [
+       "I = VB / (R + r)",
+       "I = VB × (R + r)",
+       "I = R / VB",
+       "I = VB / R"
+      ],
+      "correct_index": 0,
+      "answer": "I = VB / (R + r)",
+      "explanation": "Formula 1-6.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "I = VB × (R + r)",
+        "reason": "Product not ratio"
+       },
+       {
+        "option_index": 2,
+        "option_text": "I = R / VB",
+        "reason": "Inverted"
+       },
+       {
+        "option_index": 3,
+        "option_text": "I = VB / R",
+        "reason": "Neglects internal resistance"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When the same three resistors are connected in parallel, the equivalent resistance is :",
+      "source_pages": "page 15",
+      "options": [
+       "60 ohm",
+       "2.97 ohm",
+       "15.14 ohm",
+       "180 ohm"
+      ],
+      "correct_index": 2,
+      "answer": "15.14 ohm",
+      "explanation": "Reciprocal sum.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "60 ohm",
+        "reason": "That is the current"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2.97 ohm",
+        "reason": "That is series"
+       },
+       {
+        "option_index": 3,
+        "option_text": "180 ohm",
+        "reason": "Wrong"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The ampere equals one coulomb per second.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "I = Q/t."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The equivalent resistance of a parallel group is always smaller than the smallest resistance in the group.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "Because of the reciprocal sum."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The current intensity is I = Q / ..............",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "t"
+      ],
+      "explanation": "Definition of current."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For two resistors in parallel R = R1 R2 divided by ..............",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "R1 + R2"
+      ],
+      "explanation": "Formula 1-4."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the electric current intensity, the potential difference and the emf, and give the unit of each.",
+      "source_pages": "page 8",
+      "options": [],
+      "correct_answer": "شدة التيار الكهربائي هي معدل مرور الشحنة عبر مقطع من الموصل، وتساوي Q/t، ووحدتها الأمبير أي كولوم لكل ثانية. وفرق الجهد بين نقطتين هو الشغل المبذول لنقل وحدة الشحنة بين النقطتين، ويساوي W/Q، ووحدته الفولت أي جول لكل كولوم. والقوة الدافعة الكهربية للمصدر هي الشغل الكلي المبذول لنقل وحدة الشحنة خلال الدائرة كلها خارج المصدر وداخله، ووحدتها الفولت. ولذلك فإن فرق الجهد عبر طرفي المصدر يساوي قوته الدافعة عندما ينعدم التيار.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "شدة التيار الكهربائي هي معدل مرور الشحنة عبر مقطع من الموصل، وتساوي Q/t، ووحدتها الأمبير أي كولوم لكل ثانية. وفرق الجهد بين نقطتين هو الشغل المبذول لنقل وحدة الشحنة بين النقطتين، ويساوي W/Q، ووحدته الفولت أي جول لكل كولو"
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State Kirchhoff's two laws and explain the guidelines for applying them.",
+      "source_pages": "page 19",
+      "options": [],
+      "correct_answer": "القانون الأول (قانون التيار) يقوم على حفظ الشحنة، وينص على أن مجموع التيارات الداخلة إلى نقطة يساوي مجموع التيارات الخارجة منها، أي مجموع I الداخلة = مجموع I الخارجة، أو أن المجموع الجبري للتيارات عند النقطة يساوي صفرا. والقانون الثاني (قانون الجهد) يقوم على حفظ الطاقة، وينص على أن المجموع الجبري للقوى الدافعة في أي مسار مغلق يساوي المجموع الجبري لفروق الجهد في ذلك المسار، أي مجموع VB = مجموع I R. وعند التحليل نفرض اتجاهات للتيارات في الأفرع، فإن خرجت القيمة موجبة كان الاتجاه المفروض صحيحا، وإن خرجت سالبة كان التيار الفعلي في الاتجاه المضاد. ونطبق قانون النقطة على أكبر عدد من النقاط، ونختار اتجاها موجبا لكل مسار مغلق، ونعتبر القوة الدافعة موجبة إذا كانت من القطب الموجب إلى السالب في اتجاه المسار.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "القانون الأول (قانون التيار) يقوم على حفظ الشحنة، وينص على أن مجموع التيارات الداخلة إلى نقطة يساوي مجموع التيارات الخارجة منها، أي مجموع I الداخلة = مجموع I الخارجة، أو أن المجموع الجبري للتيارات عند النقطة يساوي صفرا. "
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u1-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u1-l1-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Ohm's law states that at constant temperature the current is :",
+      "source_pages": "page 8",
+      "options": [
+       "inversely proportional to the potential difference",
+       "directly proportional to the potential difference",
+       "independent of the potential difference",
+       "proportional to the square of the potential difference"
+      ],
+      "correct_index": 1,
+      "answer": "directly proportional to the potential difference",
+      "explanation": "V = IR.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "inversely proportional to the potential difference",
+        "reason": "Inverse relation"
+       },
+       {
+        "option_index": 2,
+        "option_text": "independent of the potential difference",
+        "reason": "Not independent"
+       },
+       {
+        "option_index": 3,
+        "option_text": "proportional to the square of the potential difference",
+        "reason": "Not squared"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Resistors are connected in parallel to :",
+      "source_pages": "page 11",
+      "options": [
+       "obtain a higher resistance",
+       "increase the voltage",
+       "store charge",
+       "obtain a small resistance from a group of large ones"
+      ],
+      "correct_index": 3,
+      "answer": "obtain a small resistance from a group of large ones",
+      "explanation": "Purpose of parallel.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "obtain a higher resistance",
+        "reason": "Not the purpose"
+       },
+       {
+        "option_index": 1,
+        "option_text": "increase the voltage",
+        "reason": "Not the purpose"
+       },
+       {
+        "option_index": 2,
+        "option_text": "store charge",
+        "reason": "That is series"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation between the emf and the voltage across a source is :",
+      "source_pages": "page 13",
+      "options": [
+       "V = VB + I r",
+       "V = VB - I r",
+       "V = I r - VB",
+       "V = VB"
+      ],
+      "correct_index": 1,
+      "answer": "V = VB - I r",
+      "explanation": "Terminal voltage.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "V = VB + I r",
+        "reason": "Only when charging with reversed current sign convention"
+       },
+       {
+        "option_index": 2,
+        "option_text": "V = I r - VB",
+        "reason": "Wrong"
+       },
+       {
+        "option_index": 3,
+        "option_text": "V = VB",
+        "reason": "Only when I = 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In that parallel example, the current in the 25 ohm resistor is :",
+      "source_pages": "page 15",
+      "options": [
+       "0.643 A",
+       "0.529 A",
+       "2.972 A",
+       "1.8 A"
+      ],
+      "correct_index": 3,
+      "answer": "1.8 A",
+      "explanation": "45 / 25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.643 A",
+        "reason": "That is in 85 ohm"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.529 A",
+        "reason": "That is the total"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.972 A",
+        "reason": "That is in 70 ohm"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The emf of a source is the total work done to transfer a unit charge through the whole circuit including the source itself.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "Book definition."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The internal resistance of a cell increases the current in the circuit.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "It reduces the current."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The potential difference is V = W / ..............",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "Q"
+      ],
+      "explanation": "Definition of voltage."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Ohm's law for a closed circuit is I = VB / (R + ..............)",
+      "source_pages": "page 13",
+      "options": [],
+      "answers": [
+       "r"
+      ],
+      "explanation": "Formula 1-6."
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the factors that determine the resistance of a conductor and define the resistivity and the conductivity.",
+      "source_pages": "page 8",
+      "options": [],
+      "correct_answer": "مقاومة موصل تعتمد على طوله وعلى مساحة مقطعه وعلى نوع مادته عند ثبات درجة الحرارة، وتعطى بالعلاقة R = rho l / A حيث l الطول بالمتر و A مساحة المقطع بالمتر المربع. والمقاومة النوعية rho هي مقاومة موصل طوله متر ومساحة مقطعه متر مربع، ووحدتها أوم.متر. والتوصيلية الكهربية sigma هي مقلوب المقاومة النوعية، أي sigma = 1/rho، ووحدتها أوم أس سالب واحد في متر أس سالب واحد. فكلما زادت المقاومة النوعية قل التوصيل، والعكس.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "مقاومة موصل تعتمد على طوله وعلى مساحة مقطعه وعلى نوع مادته عند ثبات درجة الحرارة، وتعطى بالعلاقة R = rho l / A حيث l الطول بالمتر و A مساحة المقطع بالمتر المربع. والمقاومة النوعية rho هي مقاومة موصل طوله متر ومساحة مقطعه"
+     }
+    },
+    {
+     "question_id": "ph3-u1-l1-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to find the terminal voltage of a battery that is being charged, using the third Kirchhoff example.",
+      "source_pages": "page 23",
+      "options": [],
+      "correct_answer": "في مثال الكتاب الثالث تنتج القيم I1 = -2,35 أمبير و I2 = -3,82 أمبير، والإشارتان السالبتان تعنيان أن الاتجاهين الفعليين معاكسان للاتجاه المفروض. وبذلك تكون بطارية 20 فولت في حالة شحن، أي أن التيار يدخل إليها في الاتجاه المضاد لقوتها الدافعة، فيكون فرق الجهد بين طرفيها أكبر من قوتها الدافعة ويساوي VB + I r = 20 + 2,35 × 1 = 22,35 فولت. وأما بطارية 30 فولت فهي في حالة تفريغ، والتيار يخرج منها في اتجاه قوتها الدافعة، فيكون فرق الجهد بين طرفيها أقل من قوتها الدافعة ويساوي VB - I r = 30 - 3,82 × 2 = 22,36 فولت. والتيار في الفرع الرئيسي I3 = 1,46 أمبير، وفرق الجهد على المقاومة 5 أوم يساوي 5 × 1,46 = 7,3 فولت.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "في مثال الكتاب الثالث تنتج القيم I1 = -2,35 أمبير و I2 = -3,82 أمبير، والإشارتان السالبتان تعنيان أن الاتجاهين الفعليين معاكسان للاتجاه المفروض. وبذلك تكون بطارية 20 فولت في حالة شحن، أي أن التيار يدخل إليها في الاتجاه ا"
+     }
+    }
+   ]
+  }
+ ]
+}

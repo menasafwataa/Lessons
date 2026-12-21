@@ -1,0 +1,3551 @@
+{
+ "id": "ph3-u2-l6",
+ "unit": "u2",
+ "order": 6,
+ "type": "درس",
+ "title": "Chapter 8 : Modern Electronics — Digital Electronics and Logic Gates",
+ "concept": "Unit 2 Chapter 8 (فيزياء إنجليزي): الإلكترونيات التناظرية والرقمية، الترميز الثنائي وأوزان ٢، محوّل تماثلي-رقمي ADC ومحوّل رقمي-تماثلي DAC، الضوضاء الكهربية وأسبابها، مزايا الرقمية والكمبيوتر والبكسل والذاكرة RAM والقرص الصلب، والبوابات المنطقية NOT وAND وOR برموزها وجداول حقيقتها وتمثيلها بمفاتيح.",
+ "objectives": [],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/physics-en/term1/ph3-u2-l6.json",
+ "page_book": "188-196",
+ "source_pages": "book page 188-196",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 188,
+   "body": [
+    "آخر جزء في الفصل الثامن، وهو الجزء اللي بيشرح إزاي الترانزستور والدايود اللي عرفناهم بقوا أجهزة كمبيوتر وموبايلات: الإلكترونيات الرقمية والبوابات المنطقية (ص١٨٨–١٩٢).",
+    "هنبدأ بالسؤال: إيه الفرق بين الإلكترونيات التناظرية والرقمية؟ وبعدها إزاي بنحوّل الإشارة من تناظري لرقمي وبالعكس، وليه بنعمل كده أصلاً (الضوضاء). وبعدها هنشوف ليه الرقمية انتصرت، وإزاي الكمبيوتر بيخزّن الصور والأرقام والحروف ثنائيًا (ص١٨٨–١٨٩).",
+    "وفي الآخر هناخد البوابات المنطقية التلاتة اللي في الكتاب: NOT وAND وOR، برموزها وجداول حقيقتها وتمثيلها بمفاتيح كهربية، وهنعرف إن كل عمليات الكمبيوتر مبنية على البوابات دي، وإن البوابات نفسها بتتنفذ بالترانزستورات (ص١٨٩–١٩٢).",
+    "وفي آخر الفصل في «In a Nutshell» ملخّص لكل الفصل، وبعده تدريبات محلولة هنستخدمها كتطبيق على القوانين اللي اتعلمناها (ص١٩٣–١٩٥).",
+    "وليه الجزء ده مهم في نهاية الفصل؟ لأن كل اللي اتعلمناه قبله (الدايود والترانزستور) ليه هدف واحد: نتحكم في التيار بمفتاح كهربي، ومن المفتاح ده نبني بوابة منطقية، ومن البوابات نبني كمبيوتر. يعني الدرس ده هو الجسر بين الفيزياء والتكنولوجيا اللي بنستخدمها كل يوم (ص١٨٨–١٨٩)."
+   ]
+  },
+  {
+   "heading": "الإلكترونيات التناظرية والرقمية والنظام الثنائي",
+   "page": 188,
+   "body": [
+    "كل الأنظمة الإلكترونية بتتعامل مع كميات طبيعية وبتتحولها لإشارات كهربية. المايكروفون بيحوّل الصوت لإشارة كهربية، وكاميرا الفيديو بتحوّل الصورة لإشارات كهربية. وفي التليفزيون، الصورة (الفيديو) والصوت بيتحولوا لإشارات كهربية، وبعدها لموجات كهرومغناطيسية، وده كله بيحصل عند المرسل. وعند المستقبل، الموجة الكهرومغناطيسية بتتحول تاني لإشارات كهربية (فيديو وصوت) (ص١٨٨).",
+    "الإلكترونيات اللي بتتعامل مع الكميات الطبيعية دي اسمها إلكترونيات تناظرية (analog electronics). لكن اتطور فرع جديد اسمه الإلكترونيات الرقمية (digital electronics). وفي الحالة دي، الإشارة الكهربية مش بتُنقل باستمرار (كل القيم مسموح بها)، لكن بتُشفّر بحيث تكون الإشارة في صورة واحدة من قيمتين محتملتين تمثّلان حالتين: ٠ أو ١ (ص١٨٨).",
+    "فلو عايزين نمثّل الرقم ٣، ممكن نكتبه 11₂، والرمز السفلي ٢ معناه النظام الثنائي (مش أحد عشر). وبالفعل: 3 = 1×2⁰ + 1×2¹. وزي ما بنعبّر عن ١٧ في النظام العشري كده: 17 = 7×10⁰ + 1×10¹ (ص١٨٨).",
+    "وبالمثل في النظام الثنائي بنستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … وبكده كل رقم ورمز وحرف بيتشفّر بكود ثنائي (binary code). يعني الحروف والصور والأصوات كلها في الآخر بتتحول لأصفار وآحاد (ص١٨٨).",
+    "وخد بالك من سلسلة التليفزيون كاملة: الصورة والصوت بيتحولوا لإشارات كهربية عند المرسل، وبعدها لموجات كهرومغناطيسية، وعند المستقبل الموجة بترجع إشارة كهربية تاني. يعني الإشارة الكهربية هي اللغة اللي كل الأجهزة بتتكلمها، سواء كانت تناظرية أو رقمية (ص١٨٨).",
+    "وليه النظام الثنائي بالذات؟ لأن تمثيل قيمتين بس أسهل بكتير من تمثيل كل القيم: مفتاح كهربي مقفول أو مفتوح، جهد عالي أو منخفض، مغنطة في اتجاه أو عكسه. وكل ما الحالات تقل، كل ما التمييز بينها يبقى أوضح وأأمن من الخطأ (ص١٨٨–١٨٩)."
+   ]
+  },
+  {
+   "heading": "ADC وDAC والضوضاء الكهربية",
+   "page": 188,
+   "body": [
+    "الكميات التناظرية ممكن تتشفّر بمحوّل تماثلي-رقمي (analog-to-digital converter - ADC). وعند المستقبل، الكميات الرقمية بتتفك شفرتها لكميات تناظرية باستخدام محوّل رقمي-تماثلي (digital-to-analog converter - DAC) (ص١٨٨).",
+    "طب ليه بنعمل كل ده؟ لأن في الطبيعة إشارات غير مرغوبة اسمها الضوضاء الكهربية (electrical noise). والضوضاء سببها الحركة العشوائية للإلكترونات. والإلكترونات جسيمات مشحونة، فلما بتتحرك عشوائيًا بتعمل تيارات صغيرة متغيرة عشوائيًا، والتيارات دي بتتداخل مع الإشارات الحاملة للمعلومات وبتشوّشها (ص١٨٨).",
+    "ونلاحظ ده في المحطات الراديوية الضعيفة حيث الضوضاء بتظهر كوشوشة (هسيس)، وفي محطات التليفزيون الضعيفة أو مع هوائي سيئ بتظهر كنقط (ملح وفلفل). والضوضاء الكهربية بتشوّه الإشارات المفيدة وصعب التخلص منها (ص١٨٨).",
+    "ومكان المحوّلين في السلسلة مهم: ADC عند الإرسال قبل نقل الإشارة، وDAC عند المستقبل بعد استقبالها، ولو عكسنا المكانين الشفرة مش هتتفك صح (ص١٨٨).",
+    "ولاحظ إن الضوضاء مش عيب في جهاز معيّن نتصلحه، لكنها موجودة في الطبيعة بسبب حركة الإلكترونات نفسها، وعشان كده صعب التخلص منها. والحل مش إننا نمنعها، لكن نختار طريقة تشفير الإشارة اللي الضوضاء متأثرش عليها (ص١٨٨–١٨٩)."
+   ]
+  },
+  {
+   "heading": "ليه الرقمية أفضل: الكمبيوتر والبكسل والذاكرة",
+   "page": 189,
+   "body": [
+    "في الإلكترونيات الرقمية، المعلومة مش في القيمة المطلقة للإشارة (اللي ممكن تكون ملوّثة بالضوضاء)، لكن في الكود المكوّن من ٠ و١. فمش مهم لو القيمة المقابلة للصفر أو للواحد عليها شوية ضوضاء، اللي مهم هو الحالة (٠ أو ١). وده أهم ميزة للإلكترونيات الرقمية (ص١٨٩).",
+    "وعشان كده الرقمية انتشرت في حياتنا الحديثة بشكل واسع: التليفون المحمول (الخلوي)، والتليفزيون الرقمي بالساتل، والأقراص المدمجة CDs (ص١٨٩).",
+    "واللي زوّد أهمية الإلكترونيات الرقمية هو ظهور الكمبيوتر. كل حاجة بتُدخل للكمبيوتر، سواء أرقام أو حروف، لازم تتحول لكود ثنائي. وحتى الصور بتتقسم لعناصر صغيرة، كل عنصر اسمه بكسل (pixel = picture element)، ولازم تتشفّر هي كمان (ص١٨٩).",
+    "والكمبيوتر بيعمل كل العمليات الحسابية والمنطقية باستخدام الجبر الثنائي (البولياني)، وبيخزّن المعلومات بالكود الثنائي مؤقتًا في ذاكرة الوصول العشوائي RAM، أو بشكل دائم في القرص الصلب، عن طريق مغنطة في اتجاه للصفر وفي الاتجاه المعاكس للواحد (ص١٨٩).",
+    "والفكرة الجوهرية هنا: الإشارة التناظرية لو اتلوّثت بضوضاء، مفيش طريقة نعرف القيمة الأصلية، لأن كل قيمة ممكنة ومفيش مرجع نميّز بيه. لكن في الرقمية عندنا قيمتين بس (٠ و١)، فأي قيمة قريبة من الصفر بنقراها صفر، وأي قيمة قريبة من الواحد بنقراها واحد، والضوضاء الصغيرة مش بتغيّر القراءة (ص١٨٩).",
+    "وعشان كده الكمبيوتر محتاج يشفّر كل حاجة: الأرقام والحروف والصور. والصورة بتتقسم لبكسلات، وكل بكسل بيتحوّل لكود ثنائي، وعدد البكسلات هو اللي بيحدد تفاصيل الصورة. والعمليات الحسابية والمنطقية بتتعمل بالجبر الثنائي، والتخزين بيكون في RAM مؤقتًا أو في القرص الصلب دائمًا بالمغنطة في اتجاهين (ص١٨٩)."
+   ]
+  },
+  {
+   "heading": "البوابة المنطقية NOT (العاكس)",
+   "page": 189,
+   "body": [
+    "تطبيقات الإلكترونيات الحديثة، زي دواير الكمبيوتر وأنظمة الاتصالات الحديثة، بتعتمد على دواير رقمية اسمها البوابات المنطقية (logic gates). والدواير دي بتعمل عمليات منطقية زي العكس (NOT)، والاجتماع أو التلازم (AND)، والاختيارية (OR)، ومبنية على الجبر البولياني (الثنائي) (ص١٨٩–١٩٠).",
+    "بوابة العاكس NOT (شكل ٨-١٨) ليها دخل واحد وخرج واحد، وجدول حقيقتها: لو الدخل ١ يبقى الخرج ٠، ولو الدخل ٠ يبقى الخرج ١ (ص١٩٠).",
+    "ورمزها (شكل ٨-١٨أ) مثلث وفي آخره دايرة صغيرة، والدايرة دي هي علامة العكس. وحالاتها (شكل ٨-١٨ب) بتوضّح إن الدخل العالي (١) بيطلع خرج منخفض (٠)، والدخل المنخفض (٠) بيطلع خرج عالي (١) (ص١٨٩–١٩٠).",
+    "وفيه رسم مكافئ للبوابة (شكل ٨-١٨ج): بطارية ومقاومة ولمبة ومفتاح. لما المفتاح يكون مقفول (ON) اللمبة بتكون مطفية (OFF)، والعكس صحيح. وده بالظبط معنى العكس: حالة الدخل بتعكس حالة الخرج (ص١٨٩).",
+    "والبوابة NOT هي أبسط البوابات وأولها، ووظيفتها هي العكس: أي حالة على الدخل بتتحول لعكسها على الخرج. والدايرة الصغيرة في آخر رمز المثلث هي اللي بتقول لنا إن الخرج معكوس، ولو شيلناها بقى الرمز مجرد مثلث مش عاكس (ص١٨٩–١٩٠).",
+    "والرسم المكافئ بالمفتاح واللمبة بيوضّح الفكرة بشكل ملموس: لما المفتاح مقفول التيار بيمر واللمبة بتنوّر، وفي الحالة دي لو اعتبرنا المفتاح هو الدخل (١) فالخرج (اللمبة) هو ٠ لأنها مطفية. وده بالظبط معنى إن الخرج عكس الدخل (ص١٨٩)."
+   ]
+  },
+  {
+   "heading": "البوابتان AND وOR",
+   "page": 190,
+   "body": [
+    "بوابة AND (شكل ٨-١٩) ليها دخلين أو أكثر وخرج واحد، وجدول حقيقتها: 00 ← 0، و01 ← 0، و10 ← 0، و11 ← 1. يعني مفيش خرج (١) إلا لو كل الدخلين (١)، أي لازم شرطين أو أكثر يتحققوا عشان نحصل على خرج (١) (ص١٩٠–١٩١).",
+    "والرسم المكافئ لبوابة AND (شكل ٨-١٩ج) هو مفتاحين على التوالي (series)، ولازم الاتنين يكونوا مقفولين في نفس الوقت عشان التيار يمر واللمبة تنوّر (ص١٩١).",
+    "أما بوابة OR (شكل ٨-٢٠) فليها دخلين أو أكثر وخرج واحد، وشرط واحد (١) ممكن يكون كافي للحصول على خرج (١). وجدول حقيقتها: 00 ← 0، و01 ← 1، و10 ← 1، و11 ← 1 (ص١٩١).",
+    "والرسم المكافئ لبوابة OR (شكل ٨-٢٠ج) هو مفتاحين على التوازي (parallel)، ومفتاح واحد بس محتاج يكون مقفول عشان اللمبة تنوّر. والرموز في الأشكال ٨-١٩أ و٨-٢٠أ بتوضّح شكل كل بوابة، والأشكال ٨-١٩ب و٨-٢٠ب بتوضّح حالات الدخل والخرج بجهد عالي (١) وجهد منخفض (٠) (ص١٩١).",
+    "وكل العمليات اللي بيعملها الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات دي ممكن تتنفذ بالترانزستورات (ص١٩٢). وفي ملخّص الفصل، الترانزستور ممكن يُستخدم كمفتاح في البوابات المنطقية زي العاكس (NOT) وAND وOR (ص١٩٤).",
+    "والفرق بين AND وOR في الشرط: AND عايزة كل الشروط تتحقق (زي ما تحتاج مفتاحين مقفولين على التوالي عشان اللمبة تنوّر)، وOR كفاية شرط واحد يتحقق (زي مفتاحين على التوازي، أي واحد فيهم مقفول ينوّر اللمبة). وده اللي بيخلّي جدول الحقيقة بتاع كل بوابة مختلف في حالة الدخل ٠١ و١٠ (ص١٩٠–١٩١).",
+    "وفي جدول AND الخرج بيبقى ١ في حالة واحدة بس من أربعة (11)، وفي جدول OR الخرج بيبقى ١ في تلات حالات من أربعة (01، 10، 11)، وفي NOT الخرج معكوس في الحالتين. وكل العمليات المنطقية اللي بيعملها الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات دي بتتنفذ بالترانزستورات اللي بتشتغل كمفاتيح كهربية سريعة جدًا (ص١٩٢)."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 196,
+   "body": [
+    "الإلكترونيات التناظرية بتتعامل مع الكميات الطبيعية بعد تحويلها لإشارات كهربية متصلة، والإلكترونيات الرقمية بتشفّر الإشارة في قيمتين فقط ٠ و١. والرقم ٣ يتكتب 11₂ لأن 3 = 1×2⁰ + 1×2¹، والنظام الثنائي بيستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … (ص١٨٨).",
+    "التحويل بيحصل بمحوّل تماثلي-رقمي ADC عند الإرسال، ومحوّل رقمي-تماثلي DAC عند الاستقبال. والسبب في كل ده هو الضوضاء الكهربية الناتجة عن الحركة العشوائية للإلكترونات، واللي بتعمل تيارات صغيرة عشوائية تشوّش الإشارة المفيدة، وبتظهر كوشوشة في الراديو ونقط في التليفزيون (ص١٨٨).",
+    "ميزة الرقمية إن المعلومة في الكود (٠ أو ١) مش في القيمة المطلقة للإشارة، فالضوضاء المضافة على القيمة مش بتغيّر الحالة. وعشان كده انتشرت في المحمول والتليفزيون الرقمي والأقراص المدمجة، ومع الكمبيوتر اللي بيحوّل كل حاجة (أرقام وحروف وصور مقسّمة لبكسلات) لكود ثنائي، وبيعمل العمليات بالجبر الثنائي، وبيخزّن في RAM مؤقتًا أو في القرص الصلب بالمغنطة في اتجاهين (ص١٨٩).",
+    "البوابات المنطقية دواير رقمية بتعمل عمليات منطقية مبنية على الجبر البولياني: NOT للعكس وليها دخل واحد وخرج واحد (١←٠ و٠←١)، وAND للاجتماع وليها دخلين أو أكثر وخرج واحد ومفيش خرج إلا لو كل الدخلين ١ (00←0، 01←0، 10←0، 11←1) ومكافئها مفتاحين على التوالي، وOR للاختيارية وشرط واحد كافي للخرج ١ (00←0، 01←1، 10←1، 11←1) ومكافئها مفتاحين على التوازي (ص١٨٩–١٩٢).",
+    "وكل عمليات الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات بتتنفذ بالترانزستورات، والترانزستور نفسه بيُستخدم كمفتاح في البوابات (ص١٩٢–١٩٤). وفي تدريبات الفصل تطبيقات على القوانين: α_e = ٠.٩٩ معناها β_e = ٩٩، ودايود مقاومته الأمامية ١٠٠ أوم وجهد ٥ فولت بيدي تيار ٥٠ مللي أمبير والتيار العكسي صفر (ص١٩٥).",
+    "وفي تدريبات الفصل تطبيق كامل على قوانين الترانزستور والدايود: لو α_e = ٠.٩٩ يبقى β_e = ٠.٩٩/٠.٠١ = ٩٩، ولو تيار القاعدة ١٠٠ ميكروأمبير يبقى تيار المجمّع ٩٩ × ١٠⁻⁴ أمبير. ولو إشارة القاعدة ٢٠٠ ميكروأمبير وتيار المجمّع ١٠ مللي أمبير يبقى α_e = ٠.٩٨ وβ_e = ٥٠. ودايود مقاومته الأمامية ١٠٠ أوم وجهد ٥ فولت بيدي تيار ٥٠ مللي أمبير، وعند عكس الجهد لـ −٥ فولت التيار صفر لأن مقاومته العكسية لانهائية (ص١٩٥).",
+    "وخلاصة الفصل في «In a Nutshell» بتربط كل حاجة: البلورة المعدنية فيها أيونات موجبة وسحابة إلكترونات حرة، والسيليكون النقي روابط تساهمية بدون إلكترونات حرة عند الحرارة المنخفضة، وزيادة الحرارة أو الضوء بتكسر الروابط فتظهر إلكترونات وفجوات، والتشويب بيزيدهم ويخلّي المادة n أو p، وشبه الموصل ليه حاملان للتيار (إلكترونات وفجوات) بينما المعدن ليه حامل واحد، وشبه الموصل حساس للبيئة فيُستخدم حساسًا للضوء والحرارة والضغط والرطوبة والتلوث والإشعاع، والدايود بيُستخدم في التقويم، والترانزستور مكبر ومفتاح، والإلكترونيات الرقمية بتتغلب على الضوضاء بالترميز الثنائي (ص١٩٣–١٩٤)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ph3-u2-l6-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The branch of electronics that deals with natural quantities converted into electrical signals is called:",
+   "source_pages": "page 188",
+   "options": [
+    "analog electronics",
+    "digital electronics",
+    "logic electronics",
+    "binary electronics"
+   ],
+   "correct_index": 0,
+   "answer": "analog electronics",
+   "explanation": "الإلكترونيات اللي بتتعامل مع الكميات الطبيعية اسمها إلكترونيات تناظرية (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "digital electronics",
+     "reason": "الرقمية بتشفّر الإشارة في ٠ و١ مش بتتعامل مع القيمة الطبيعية المستمرة (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "logic electronics",
+     "reason": "الثنائية وصف للكود مش اسم الفرع (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "binary electronics",
+     "reason": "المنطقية اسم للبوابات مش للفرع اللي بيحوّل الكميات الطبيعية (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In digital electronics the electrical signal is:",
+   "source_pages": "page 188",
+   "options": [
+    "always equal to the absolute value of the quantity",
+    "coded in terms of one of two possible values representing two states 0 or 1",
+    "transmitted continuously with all values allowed",
+    "transmitted only as electromagnetic waves"
+   ],
+   "correct_index": 1,
+   "answer": "coded in terms of one of two possible values representing two states 0 or 1",
+   "explanation": "الإشارة الرقمية بتُشفّر في واحدة من قيمتين محتملتين تمثّلان حالتين ٠ أو ١ (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "always equal to the absolute value of the quantity",
+     "reason": "الرقمية بتعتمد على الكود مش على القيمة المطلقة (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "transmitted continuously with all values allowed",
+     "reason": "الاستمرار وكل القيم مسموح بها ده وصف التناظرية (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "transmitted only as electromagnetic waves",
+     "reason": "الإشارة الكهربية بتُنقل في الأسلاك، والتحويل لموجات بيحصل عند الإرسال اللاسلكي (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The number 3 written in the binary system is:",
+   "source_pages": "page 188",
+   "options": [
+    "101₂",
+    "12₂",
+    "11₂",
+    "3₂"
+   ],
+   "correct_index": 2,
+   "answer": "11₂",
+   "explanation": "الرقم ٣ يتكتب 11₂، والرمز السفلي ٢ معناه النظام الثنائي مش أحد عشر (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "101₂",
+     "reason": "101₂ = 1×2⁰ + 0×2¹ + 1×2² = 5 مش 3 (ص١٨٨)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "12₂",
+     "reason": "12₂ غير صحيح لأن الرمز ٢ مش موجود في النظام الثنائي (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3₂",
+     "reason": "الرقم ٣ مفيش في النظام الثنائي كرمز مفرد (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The expression 3 = 1×2⁰ + 1×2¹ shows that:",
+   "source_pages": "page 188",
+   "options": [
+    "the number 3 is written 11 in the decimal system",
+    "the number 3 has no binary representation",
+    "the binary system uses weights 10⁰, 10¹, 10² …",
+    "the binary system uses weights 2⁰, 2¹, 2² …"
+   ],
+   "correct_index": 3,
+   "answer": "the binary system uses weights 2⁰, 2¹, 2² …",
+   "explanation": "في النظام الثنائي بنستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the number 3 is written 11 in the decimal system",
+     "reason": "١١ في العشري معناها أحد عشر مش ٣ (ص١٨٨)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the number 3 has no binary representation",
+     "reason": "الرقم ٣ ليه تمثيل ثنائي هو 11₂ (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the binary system uses weights 10⁰, 10¹, 10² …",
+     "reason": "أوزان ١٠ أس هي النظام العشري مش الثنائي (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The number 17 in the decimal system may be expressed as:",
+   "source_pages": "page 188",
+   "options": [
+    "7×10⁰ + 1×10¹",
+    "1×10⁰ + 7×10¹",
+    "7×2⁰ + 1×2¹",
+    "1×2⁰ + 7×2¹"
+   ],
+   "correct_index": 0,
+   "answer": "7×10⁰ + 1×10¹",
+   "explanation": "17 = 7×10⁰ + 1×10¹ (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1×10⁰ + 7×10¹",
+     "reason": "1×10⁰ + 7×10¹ = 71 مش 17 (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "7×2⁰ + 1×2¹",
+     "reason": "أوزان ٢ أس خاصة بالنظام الثنائي مش العشري (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1×2⁰ + 7×2¹",
+     "reason": "التمثيل بأوزان ٢ أس مش تمثيل عشري (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Analog quantities may be encoded by:",
+   "source_pages": "page 188",
+   "options": [
+    "a logic gate",
+    "an analog to digital converter (ADC)",
+    "a transistor switch",
+    "a digital to analog converter (DAC)"
+   ],
+   "correct_index": 1,
+   "answer": "an analog to digital converter (ADC)",
+   "explanation": "الكميات التناظرية بتتشفّر بمحوّل تماثلي-رقمي ADC (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a logic gate",
+     "reason": "البوابة المنطقية بتعمل عملية منطقية مش تحويل إشارة (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a transistor switch",
+     "reason": "مفتاح الترانزستور بيمرر أو يقطع التيار مش بيشفّر (ص١٨٧)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a digital to analog converter (DAC)",
+     "reason": "DAC بيفك شفرة الرقمي لتناظري عند المستقبل (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "At the receiver, digital quantities are decoded into analog quantities using:",
+   "source_pages": "page 188",
+   "options": [
+    "a RAM",
+    "an ADC",
+    "a DAC",
+    "a pixel"
+   ],
+   "correct_index": 2,
+   "answer": "a DAC",
+   "explanation": "عند المستقبل الكميات الرقمية بتتفك شفرتها لتناظرية بمحوّل رقمي-تماثلي DAC (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a RAM",
+     "reason": "RAM ذاكرة تخزين مش محوّل إشارة (ص١٨٩)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "an ADC",
+     "reason": "ADC بيعمل العكس: تناظري لرقمي عند الإرسال (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a pixel",
+     "reason": "البكسل عنصر صورة مش محوّل (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Electrical noise is caused by:",
+   "source_pages": "page 188",
+   "options": [
+    "the binary coding of the signal",
+    "the use of logic gates",
+    "the constant concentration of electrons in metals",
+    "the random motion of electrons"
+   ],
+   "correct_index": 3,
+   "answer": "the random motion of electrons",
+   "explanation": "الضوضاء سببها الحركة العشوائية للإلكترونات اللي بتعمل تيارات صغيرة متغيرة عشوائيًا (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the binary coding of the signal",
+     "reason": "الترميز الثنائي هو الحل مش السبب (ص١٨٩)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the use of logic gates",
+     "reason": "البوابات المنطقية مالهاش علاقة بسرعة الضوضاء (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the constant concentration of electrons in metals",
+     "reason": "ثبات تركيز الإلكترونات في المعادن مش سبب الضوضاء (ص١٩٣)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a weak radio station, electrical noise appears as:",
+   "source_pages": "page 188",
+   "options": [
+    "a hiss",
+    "spots (salt and pepper)",
+    "a sharp image",
+    "a binary code"
+   ],
+   "correct_index": 0,
+   "answer": "a hiss",
+   "explanation": "في المحطات الراديوية الضعيفة الضوضاء بتظهر كوشوشة (هسيس) (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "spots (salt and pepper)",
+     "reason": "النقط (ملح وفلفل) بتظهر في التليفزيون الضعيف مش في الراديو (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a sharp image",
+     "reason": "الضوضاء بتشوّه الصورة مش بتخليها حادة (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a binary code",
+     "reason": "الكود الثنائي مش شكل ظهور الضوضاء (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In weak TV stations or with a bad antenna, electrical noise appears as:",
+   "source_pages": "page 188",
+   "options": [
+    "a truth table",
+    "spots (salt and pepper)",
+    "a hiss",
+    "a steady voltage"
+   ],
+   "correct_index": 1,
+   "answer": "spots (salt and pepper)",
+   "explanation": "في التليفزيون الضعيف أو مع هوائي سيئ الضوضاء بتظهر كنقط (ملح وفلفل) (ص١٨٨).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a truth table",
+     "reason": "الضوضاء إشارة متغيرة عشوائيًا مش جهد ثابت (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a hiss",
+     "reason": "الوشوشة بتظهر في الراديو الضعيف (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a steady voltage",
+     "reason": "جدول الحقيقة خاص بالبوابات المنطقية (ص١٩٠)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The main advantage of digital electronics is that:",
+   "source_pages": "page 189",
+   "options": [
+    "no converters are needed",
+    "the signal never needs a receiver",
+    "the information lies in the code 0 or 1, not in the absolute value of the signal",
+    "the signal is transmitted continuously without coding"
+   ],
+   "correct_index": 2,
+   "answer": "the information lies in the code 0 or 1, not in the absolute value of the signal",
+   "explanation": "المعلومة في الكود (٠ أو ١) مش في القيمة المطلقة اللي ممكن تتلوّث بالضوضاء، وده أهم ميزة (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "no converters are needed",
+     "reason": "المحوّلات ADC وDAC مطلوبة في الرقمية (ص١٨٨)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the signal never needs a receiver",
+     "reason": "المستقبل مطلوب في أي نظام اتصال (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the signal is transmitted continuously without coding",
+     "reason": "الاستمرار بدون تشفير هو التناظرية (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Which of the following shows the spread of digital electronics in modern life?",
+   "source_pages": "page 189",
+   "options": [
+    "the moving coil galvanometer",
+    "the step-up transformer",
+    "eddy currents in metal blocks",
+    "cellular telephony, digital satellite TV and CDs"
+   ],
+   "correct_index": 3,
+   "answer": "cellular telephony, digital satellite TV and CDs",
+   "explanation": "الرقمية انتشرت في المحمول والتليفزيون الرقمي بالساتل والأقراص المدمجة (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the moving coil galvanometer",
+     "reason": "الجلفانومتر جهاز قياس تناظري مش مثال على الرقمية (ص١٩٧)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the step-up transformer",
+     "reason": "المحوّل الكهربي جهاز كهربي مش تطبيق رقمي (ص١٩٧)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "eddy currents in metal blocks",
+     "reason": "تيارات إيدي ظاهرة كهرومغناطيسية مش تطبيق رقمي (ص١٩٧)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Everything entered into the computer, whether numbers or letters, must be:",
+   "source_pages": "page 189",
+   "options": [
+    "transformed into a binary code",
+    "stored as an analog voltage only",
+    "divided into logic gates",
+    "converted into electromagnetic waves"
+   ],
+   "correct_index": 0,
+   "answer": "transformed into a binary code",
+   "explanation": "كل حاجة بتُدخل للكمبيوتر لازم تتحول لكود ثنائي (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "stored as an analog voltage only",
+     "reason": "الكمبيوتر بيخزّن بالكود الثنائي مش بجهد تناظري فقط (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "divided into logic gates",
+     "reason": "البوابات بتنفّذ العمليات مش بتقسم البيانات (ص١٨٩)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "converted into electromagnetic waves",
+     "reason": "التحويل لموجات كهرومغناطيسية بيحصل في الإرسال اللاسلكي مش داخل الكمبيوتر (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Each small element into which an image is divided in the computer is called:",
+   "source_pages": "page 189",
+   "options": [
+    "a converter",
+    "a pixel (picture element)",
+    "a byte",
+    "a logic gate"
+   ],
+   "correct_index": 1,
+   "answer": "a pixel (picture element)",
+   "explanation": "الصور بتتقسم لعناصر صغيرة كل عنصر اسمه بكسل (picture element) ولازم يتشفّر (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a converter",
+     "reason": "المحوّل بيغيّر شكل الإشارة مش عنصر صورة (ص١٨٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a byte",
+     "reason": "البايت وحدة بيانات مش عنصر صورة (ص١٨٩)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a logic gate",
+     "reason": "البوابة المنطقية دايرة مش عنصر صورة (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The computer performs all arithmetic and logic operations using:",
+   "source_pages": "page 189",
+   "options": [
+    "analog voltages",
+    "the decimal system only",
+    "binary (Boolean) algebra",
+    "electromagnetic waves"
+   ],
+   "correct_index": 2,
+   "answer": "binary (Boolean) algebra",
+   "explanation": "الكمبيوتر بيعمل كل العمليات الحسابية والمنطقية بالجبر الثنائي (البولياني) (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "analog voltages",
+     "reason": "الجهد التناظري مش أساس العمليات الرقمية (ص١٨٩)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the decimal system only",
+     "reason": "النظام العشري مش أساس عمليات الكمبيوتر (ص١٨٩)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "electromagnetic waves",
+     "reason": "الموجات الكهرومغناطيسية وسيلة نقل مش أساس العمليات (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The computer stores information temporarily in:",
+   "source_pages": "page 189",
+   "options": [
+    "the logic gate",
+    "the hard disk",
+    "the pixel",
+    "the RAM (Random Access Memory)"
+   ],
+   "correct_index": 3,
+   "answer": "the RAM (Random Access Memory)",
+   "explanation": "التخزين المؤقت في ذاكرة الوصول العشوائي RAM، والتخزين الدائم في القرص الصلب (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the logic gate",
+     "reason": "البوابة المنطقية دايرة تنفيذ مش تخزين (ص١٨٩)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the hard disk",
+     "reason": "القرص الصلب تخزين دائم مش مؤقت (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the pixel",
+     "reason": "البكسل عنصر صورة مش ذاكرة (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "On the hard disk, information is stored in binary code by:",
+   "source_pages": "page 189",
+   "options": [
+    "magnetizing in one direction for 0 and in the opposite direction for 1",
+    "changing the colour of the surface",
+    "dividing it into pixels",
+    "using an ADC"
+   ],
+   "correct_index": 0,
+   "answer": "magnetizing in one direction for 0 and in the opposite direction for 1",
+   "explanation": "القرص الصلب بيخزّن بالمغنطة في اتجاه للصفر وفي الاتجاه المعاكس للواحد (ص١٨٩).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "changing the colour of the surface",
+     "reason": "تقسيم الصور لبكسلات خاص بالصور مش بالتخزين (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "dividing it into pixels",
+     "reason": "ADC محوّل إشارة مش وسيلة تخزين (ص١٨٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "using an ADC",
+     "reason": "اللون مش طريقة التخزين المغناطيسي (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Logic gates are digital circuits that perform:",
+   "source_pages": "page 189",
+   "options": [
+    "the storage of images only",
+    "logic operations such as NOT, AND and OR",
+    "the conversion of AC to DC only",
+    "the amplification of sound only"
+   ],
+   "correct_index": 1,
+   "answer": "logic operations such as NOT, AND and OR",
+   "explanation": "البوابات المنطقية دواير رقمية بتعمل عمليات منطقية زي NOT وAND وOR ومبنية على الجبر البولياني (ص١٨٩–١٩٠).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the storage of images only",
+     "reason": "تخزين الصور وظيفة الذاكرة مش البوابات (ص١٨٩)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the conversion of AC to DC only",
+     "reason": "تقويم التيار وظيفة الدايود في التقويم مش البوابات (ص١٩٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the amplification of sound only",
+     "reason": "تكبير الصوت وظيفة مكبر الترانزستور مش البوابات (ص١٨٦)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The NOT gate (inverter) has:",
+   "source_pages": "page 190",
+   "options": [
+    "two inputs and two outputs",
+    "one input and two outputs",
+    "one input and one output",
+    "two inputs and one output"
+   ],
+   "correct_index": 2,
+   "answer": "one input and one output",
+   "explanation": "بوابة NOT ليها دخل واحد وخرج واحد (ص١٩٠).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "two inputs and two outputs",
+     "reason": "البوابة مش ليها خرجين (ص١٩٠)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "one input and two outputs",
+     "reason": "البوابة مش ليها خرجين (ص١٩٠)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "two inputs and one output",
+     "reason": "دخلين وخرج واحد وصف بوابة AND وOR (ص١٩٠)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The truth table of the NOT gate is:",
+   "source_pages": "page 190",
+   "options": [
+    "input 1 → output 0, and input 0 → output 0",
+    "input 1 → output 1, and input 0 → output 0",
+    "input 1 → output 1, and input 0 → output 1",
+    "input 1 → output 0, and input 0 → output 1"
+   ],
+   "correct_index": 3,
+   "answer": "input 1 → output 0, and input 0 → output 1",
+   "explanation": "جدول حقيقة العاكس: الدخل ١ يطلع ٠ والدخل ٠ يطلع ١ (ص١٩٠).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "input 1 → output 0, and input 0 → output 0",
+     "reason": "الخرج ٠ في الحالتين مش عكس (ص١٩٠)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "input 1 → output 1, and input 0 → output 0",
+     "reason": "الخرج ١ في الحالتين مش عكس (ص١٩٠)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "input 1 → output 1, and input 0 → output 1",
+     "reason": "ده جدول يخلّي الخرج مساوي للدخل، وده مش العكس (ص١٩٠)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The AND gate has two inputs or more and one output, and its output is 1 only when:",
+   "source_pages": "page 190",
+   "options": [
+    "both inputs are 1",
+    "the inputs are different",
+    "at least one input is 1",
+    "both inputs are 0"
+   ],
+   "correct_index": 0,
+   "answer": "both inputs are 1",
+   "explanation": "مفيش خرج ١ إلا لو كل الدخلين ١، يعني لازم شرطين أو أكثر يتحققوا (ص١٩٠–١٩١).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the inputs are different",
+     "reason": "اختلاف الدخلين بيدي خرج صفر في AND (ص١٩٠)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "at least one input is 1",
+     "reason": "ده شرط بوابة OR مش AND (ص١٩١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "both inputs are 0",
+     "reason": "لو الدخلين صفر يبقى الخرج صفر (ص١٩٠)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The truth table of the AND gate is:",
+   "source_pages": "page 190",
+   "options": [
+    "00 → 1, 01 → 1, 10 → 1, 11 → 0",
+    "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+    "00 → 1, 01 → 0, 10 → 0, 11 → 0",
+    "00 → 0, 01 → 1, 10 → 1, 11 → 1"
+   ],
+   "correct_index": 1,
+   "answer": "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+   "explanation": "جدول حقيقة AND: 00←0 و01←0 و10←0 و11←1 (ص١٩٠).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "00 → 1, 01 → 1, 10 → 1, 11 → 0",
+     "reason": "ده جدول بوابة OR (ص١٩١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "00 → 1, 01 → 0, 10 → 0, 11 → 0",
+     "reason": "ده عكس جدول AND (ص١٩٠)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+     "reason": "ده عكس جدول OR (ص١٩١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The AND gate can be represented by:",
+   "source_pages": "page 191",
+   "options": [
+    "one switch only",
+    "a battery without a switch",
+    "two switches in series",
+    "two switches in parallel"
+   ],
+   "correct_index": 2,
+   "answer": "two switches in series",
+   "explanation": "AND بمثابة مفتاحين على التوالي، ولازم الاتنين مقفولين في نفس الوقت عشان التيار يمر (ص١٩١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "one switch only",
+     "reason": "بطارية بدون مفتاح مش تمثيل بوابة (ص١٨٩)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "a battery without a switch",
+     "reason": "التوازي تمثيل بوابة OR مش AND (ص١٩١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "two switches in parallel",
+     "reason": "مفتاح واحد تمثيل العاكس NOT (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the OR gate:",
+   "source_pages": "page 191",
+   "options": [
+    "both inputs must be 1 to have an output 1",
+    "the output is always 0",
+    "the output is the opposite of the input",
+    "one condition (1) may suffice to have an output (1)"
+   ],
+   "correct_index": 3,
+   "answer": "one condition (1) may suffice to have an output (1)",
+   "explanation": "في بوابة OR شرط واحد (١) ممكن يكون كافي للحصول على خرج (١) (ص١٩١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "both inputs must be 1 to have an output 1",
+     "reason": "الخرج بيكون ١ في تلات حالات من أربعة (ص١٩١)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the output is always 0",
+     "reason": "عكس الدخل هو وظيفة NOT (ص١٩٠)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the output is the opposite of the input",
+     "reason": "ده شرط بوابة AND مش OR (ص١٩٠)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The truth table of the OR gate is:",
+   "source_pages": "page 191",
+   "options": [
+    "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+    "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+    "00 → 1, 01 → 0, 10 → 0, 11 → 1",
+    "00 → 0, 01 → 0, 10 → 1, 11 → 0"
+   ],
+   "correct_index": 0,
+   "answer": "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+   "explanation": "جدول حقيقة OR: 00←0 و01←1 و10←1 و11←1 (ص١٩١).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+     "reason": "ده جدول بوابة AND (ص١٩٠)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "00 → 1, 01 → 0, 10 → 0, 11 → 1",
+     "reason": "ده مش جدول OR (ص١٩١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "00 → 0, 01 → 0, 10 → 1, 11 → 0",
+     "reason": "ده مش جدول OR (ص١٩١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The OR gate can be represented by:",
+   "source_pages": "page 191",
+   "options": [
+    "a diode in reverse bias",
+    "two switches in parallel",
+    "two switches in series",
+    "a switch with no lamp"
+   ],
+   "correct_index": 1,
+   "answer": "two switches in parallel",
+   "explanation": "OR بمثابة مفتاحين على التوازي، ومفتاح واحد بس محتاج يكون مقفول عشان اللمبة تنوّر (ص١٩١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a diode in reverse bias",
+     "reason": "الدايود المنحاز عكسيًا مفتاح مفتوح مش تمثيل بوابة OR (ص١٨٣)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "two switches in series",
+     "reason": "التوالي تمثيل بوابة AND (ص١٩١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a switch with no lamp",
+     "reason": "لازم لمبة لتوضيح حالة الخرج (ص١٨٩)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "All operations performed by the computer are based on:",
+   "source_pages": "page 192",
+   "options": [
+    "converters only",
+    "diodes in reverse bias only",
+    "logic gates, and these gates can be implemented by transistors",
+    "logic gates, and these gates can only be implemented by lamps"
+   ],
+   "correct_index": 2,
+   "answer": "logic gates, and these gates can be implemented by transistors",
+   "explanation": "كل عمليات الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات ممكن تتنفذ بالترانزستورات (ص١٩٢).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "converters only",
+     "reason": "الدايود العكسي مفتاح مفتوح ومش أساس البوابات (ص١٨٣)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "diodes in reverse bias only",
+     "reason": "البوابات بتتنفذ بترانزستورات مش بلمبات بس (ص١٩٢)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "logic gates, and these gates can only be implemented by lamps",
+     "reason": "المحوّلات بتغيّر شكل الإشارة مش بتنفّذ العمليات المنطقية (ص١٨٨)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A transistor with α_e = 0.99 has a current gain β_e equal to:",
+   "source_pages": "page 195",
+   "options": [
+    "0.99",
+    "1.99",
+    "9.9",
+    "99"
+   ],
+   "correct_index": 3,
+   "answer": "99",
+   "explanation": "β_e = α_e/(1 − α_e) = ٠.٩٩/٠.٠١ = ٩٩، وده حل التدريب ٣ في الكتاب (ص١٩٥).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.99",
+     "reason": "٠.٩٩ دي قيمة α_e نفسها مش β_e (ص١٩٥)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.99",
+     "reason": "٩.٩ مش ناتج العلاقة (ص١٩٥)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9.9",
+     "reason": "١.٩٩ مش ناتج العلاقة (ص١٩٥)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Analog electronics deals with signals transmitted continuously, where all values are allowed.",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "في التناظرية الإشارة بتُنقل باستمرار وكل القيم مسموح بها (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the binary system the number 3 is written as 11₂.",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "٣ = 1×2⁰ + 1×2¹ فبتتكتب 11₂ (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The binary system uses the weights 10⁰, 10¹, 10² …",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الثنائي بيستخدم أوزان 2⁰, 2¹, 2² …، وأوزان ١٠ أس للنظام العشري (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "At the receiver, the ADC decodes digital quantities into analog quantities.",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "اللي بيفك الشفرة عند المستقبل هو DAC، والـADC بيشفّر التناظري عند الإرسال (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Electrical noise is caused by the random motion of electrons.",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الحركة العشوائية للإلكترونات بتعمل تيارات صغيرة متغيرة عشوائيًا = الضوضاء (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Electrical noise is easy to get rid of.",
+   "source_pages": "page 188",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الضوضاء بتشوّه الإشارات المفيدة وصعب التخلص منها (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In digital electronics the information lies in the absolute value of the signal.",
+   "source_pages": "page 189",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المعلومة في الكود (٠ أو ١) مش في القيمة المطلقة للإشارة (ص١٨٩)."
+  },
+  {
+   "id": "ph3-u2-l6-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Images are divided in the computer into small elements called pixels.",
+   "source_pages": "page 189",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "كل عنصر صورة اسمه بكسل (picture element) ولازم يتشفّر (ص١٨٩)."
+  },
+  {
+   "id": "ph3-u2-l6-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The RAM stores information permanently in the computer.",
+   "source_pages": "page 189",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "RAM تخزين مؤقت، والتخزين الدائم في القرص الصلب (ص١٨٩)."
+  },
+  {
+   "id": "ph3-u2-l6-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The NOT gate has one input and one output.",
+   "source_pages": "page 190",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "العاكس ليه دخل واحد وخرج واحد (ص١٩٠)."
+  },
+  {
+   "id": "ph3-u2-l6-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The output of an AND gate is 1 when at least one input is 1.",
+   "source_pages": "page 190",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "AND مفيش خرج ١ إلا لو كل الدخلين ١، والشرط الواحد كافي في OR (ص١٩٠–١٩١)."
+  },
+  {
+   "id": "ph3-u2-l6-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The OR gate can be represented by two switches in parallel.",
+   "source_pages": "page 191",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "OR بمثابة مفتاحين على التوازي، ومفتاح واحد مقفول كافي لتنوير اللمبة (ص١٩١)."
+  },
+  {
+   "id": "ph3-u2-l6-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The electronics that deals with natural quantities converted into electrical signals is called .............. electronics.",
+   "source_pages": "page 188",
+   "options": [],
+   "answers": [
+    "analog",
+    "analogue",
+    "تناظرية",
+    "التناظرية"
+   ],
+   "explanation": "الفرع ده اسمه إلكترونيات تناظرية (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the binary system the number 3 is written as ..............",
+   "source_pages": "page 188",
+   "options": [],
+   "answers": [
+    "11₂",
+    "11",
+    "11 with subscript 2"
+   ],
+   "explanation": "3 = 1×2⁰ + 1×2¹ فبتتكتب 11₂ (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Analog quantities may be encoded by an .............. converter.",
+   "source_pages": "page 188",
+   "options": [],
+   "answers": [
+    "analog to digital",
+    "analog-to-digital",
+    "ADC",
+    "analog to digital (ADC)"
+   ],
+   "explanation": "محوّل تماثلي-رقمي ADC (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "At the receiver, digital quantities are decoded into analog quantities using a .............. converter.",
+   "source_pages": "page 188",
+   "options": [],
+   "answers": [
+    "digital to analog",
+    "digital-to-analog",
+    "DAC",
+    "digital to analog (DAC)"
+   ],
+   "explanation": "محوّل رقمي-تماثلي DAC (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Electrical noise is caused by the random motion of ..............",
+   "source_pages": "page 188",
+   "options": [],
+   "answers": [
+    "electrons",
+    "الإلكترونات"
+   ],
+   "explanation": "الضوضاء سببها الحركة العشوائية للإلكترونات (ص١٨٨)."
+  },
+  {
+   "id": "ph3-u2-l6-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Each small element into which an image is divided in the computer is called a ..............",
+   "source_pages": "page 189",
+   "options": [],
+   "answers": [
+    "pixel",
+    "picture element",
+    "بكسل"
+   ],
+   "explanation": "العنصر اسمه بكسل (picture element) (ص١٨٩)."
+  },
+  {
+   "id": "ph3-u2-l6-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The computer stores information temporarily in the ..............",
+   "source_pages": "page 189",
+   "options": [],
+   "answers": [
+    "RAM",
+    "Random Access Memory",
+    "random access memory"
+   ],
+   "explanation": "التخزين المؤقت في ذاكرة الوصول العشوائي RAM (ص١٨٩)."
+  },
+  {
+   "id": "ph3-u2-l6-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The gate that has one input and one output and inverts the input is the .............. gate.",
+   "source_pages": "page 190",
+   "options": [],
+   "answers": [
+    "NOT",
+    "inverter",
+    "NOT gate",
+    "العاكس"
+   ],
+   "explanation": "بوابة NOT (العاكس) ليها دخل واحد وخرج واحد وبتعكس الدخل (ص١٩٠)."
+  },
+  {
+   "id": "ph3-u2-l6-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The gate whose output is 1 only when both inputs are 1 is the .............. gate.",
+   "source_pages": "page 190",
+   "options": [],
+   "answers": [
+    "AND"
+   ],
+   "explanation": "AND مفيش خرج ١ إلا لو كل الدخلين ١ (ص١٩٠)."
+  },
+  {
+   "id": "ph3-u2-l6-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The AND gate can be represented by two switches connected in ..............",
+   "source_pages": "page 191",
+   "options": [],
+   "answers": [
+    "series",
+    "التوالي",
+    "على التوالي"
+   ],
+   "explanation": "AND بمثابة مفتاحين على التوالي (ص١٩١)."
+  },
+  {
+   "id": "ph3-u2-l6-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The OR gate can be represented by two switches connected in ..............",
+   "source_pages": "page 191",
+   "options": [],
+   "answers": [
+    "parallel",
+    "التوازي",
+    "على التوازي"
+   ],
+   "explanation": "OR بمثابة مفتاحين على التوازي (ص١٩١)."
+  },
+  {
+   "id": "ph3-u2-l6-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Logic gates can be implemented by ..............",
+   "source_pages": "page 192",
+   "options": [],
+   "answers": [
+    "transistors",
+    "الترانزستورات"
+   ],
+   "explanation": "البوابات ممكن تتنفذ بالترانزستورات (ص١٩٢)."
+  },
+  {
+   "id": "ph3-u2-l6-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Compare analog electronics and digital electronics.",
+   "source_pages": "page 188",
+   "options": [],
+   "correct_answer": "الإلكترونيات التناظرية بتتعامل مع الكميات الطبيعية بعد تحويلها لإشارات كهربية، والإشارة فيها بتُنقل باستمرار وكل القيم مسموح بها، زي المايكروفون اللي بيحوّل الصوت لإشارة كهربية وكاميرا الفيديو اللي بتحوّل الصورة لإشارة. أما الإلكترونيات الرقمية فالإشارة فيها مش بتُنقل باستمرار، لكن بتُشفّر بحيث تكون في صورة واحدة من قيمتين محتملتين تمثّلان حالتين ٠ أو ١، وكل رقم ورمز وحرف بيتشفّر بكود ثنائي.",
+   "rubric": [
+    {
+     "criterion": "يصف الإشارة التناظرية كإشارة مستمرة بكل القيم",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر أمثلة على التحويل من كميات طبيعية لإشارات",
+     "points": 1
+    },
+    {
+     "criterion": "يصف الإشارة الرقمية كقيمتين ٠ و١",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر التشفير الثنائي",
+     "points": 1
+    }
+   ],
+   "explanation": "مقارنة التناظري والرقمي في ص١٨٨."
+  },
+  {
+   "id": "ph3-u2-l6-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the binary system using the number 3 as an example.",
+   "source_pages": "page 188",
+   "options": [],
+   "correct_answer": "في النظام الثنائي الإشارة بتُشفّر في قيمتين ٠ و١، وبنستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … فالرقم ٣ بيتكتب 11₂، والرمز السفلي ٢ معناه النظام الثنائي مش أحد عشر، لأن 3 = 1×2⁰ + 1×2¹. وزي ما بنعبّر عن ١٧ في العشري كده: 17 = 7×10⁰ + 1×10¹. وبكده كل رقم ورمز وحرف بيتشفّر بكود ثنائي.",
+   "rubric": [
+    {
+     "criterion": "يذكر القيمتين ٠ و١",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر أوزان 2⁰ و2¹ و2²",
+     "points": 1
+    },
+    {
+     "criterion": "يفك 11₂ إلى 1×2⁰ + 1×2¹ = 3",
+     "points": 1
+    },
+    {
+     "criterion": "يقارن بأوزان النظام العشري",
+     "points": 1
+    }
+   ],
+   "explanation": "النظام الثنائي في ص١٨٨."
+  },
+  {
+   "id": "ph3-u2-l6-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain what electrical noise is, its cause, and how it appears in radio and TV reception.",
+   "source_pages": "page 188",
+   "options": [],
+   "correct_answer": "الضوضاء الكهربية إشارات غير مرغوبة موجودة في الطبيعة، وسببها الحركة العشوائية للإلكترونات. وبما إن الإلكترونات جسيمات مشحونة، فحركتها العشوائية بتعمل تيارات صغيرة متغيرة عشوائيًا، والتيارات دي بتتداخل مع الإشارات الحاملة للمعلومات وبتشوّشها. وفي المحطات الراديوية الضعيفة بتظهر كوشوشة (هسيس)، وفي محطات التليفزيون الضعيفة أو مع هوائي سيئ بتظهر كنقط (ملح وفلفل). والضوضاء بتشوّه الإشارات المفيدة وصعب التخلص منها.",
+   "rubric": [
+    {
+     "criterion": "يعرّف الضوضاء كإشارات غير مرغوبة",
+     "points": 2
+    },
+    {
+     "criterion": "يربطها بالحركة العشوائية للإلكترونات",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر التيارات العشوائية وتشويشها للإشارة",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر شكلها في الراديو والتليفزيون",
+     "points": 1
+    }
+   ],
+   "explanation": "الضوضاء في ص١٨٨."
+  },
+  {
+   "id": "ph3-u2-l6-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why is digital electronics better than analog electronics in the presence of noise?",
+   "source_pages": "page 189",
+   "options": [],
+   "correct_answer": "لأن المعلومة في الإلكترونيات الرقمية مش في القيمة المطلقة للإشارة اللي ممكن تكون ملوّثة بالضوضاء، لكن في الكود المكوّن من ٠ و١. فمش مهم لو القيمة المقابلة للصفر أو للواحد عليها شوية ضوضاء، اللي مهم هو الحالة (٠ أو ١). وعشان كده الرقمية انتشرت في المحمول والتليفزيون الرقمي بالساتل والأقراص المدمجة، وده أهم ميزة للإلكترونيات الرقمية.",
+   "rubric": [
+    {
+     "criterion": "يذكر أن المعلومة في الكود لا في القيمة المطلقة",
+     "points": 2
+    },
+    {
+     "criterion": "يوضّح أن الضوضاء على القيمة لا تغيّر الحالة",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر انتشار الرقمية كدليل",
+     "points": 1
+    }
+   ],
+   "explanation": "ميزة الرقمية في ص١٨٩."
+  },
+  {
+   "id": "ph3-u2-l6-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how the computer uses binary code for data, images, operations and storage.",
+   "source_pages": "page 189",
+   "options": [],
+   "correct_answer": "كل حاجة بتُدخل للكمبيوتر، سواء أرقام أو حروف، لازم تتحول لكود ثنائي. والصور بتتقسم لعناصر صغيرة كل عنصر اسمه بكسل (picture element) ولازم يتشفّر هو كمان. والكمبيوتر بيعمل كل العمليات الحسابية والمنطقية باستخدام الجبر الثنائي (البولياني). وبيخزّن المعلومات بالكود الثنائي مؤقتًا في ذاكرة الوصول العشوائي RAM أو بشكل دائم في القرص الصلب، عن طريق مغنطة في اتجاه للصفر وفي الاتجاه المعاكس للواحد.",
+   "rubric": [
+    {
+     "criterion": "يذكر تحويل الأرقام والحروف لكود ثنائي",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر البكسل وتشفير الصور",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر الجبر الثنائي للعمليات",
+     "points": 1
+    },
+    {
+     "criterion": "يفرّق بين RAM والقرص الصلب وطريقة المغنطة",
+     "points": 1
+    }
+   ],
+   "explanation": "استخدام الكمبيوتر للكود الثنائي في ص١٨٩."
+  },
+  {
+   "id": "ph3-u2-l6-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the NOT gate: its inputs and outputs, symbol, truth table and equivalent drawing.",
+   "source_pages": "page 190",
+   "options": [],
+   "correct_answer": "بوابة NOT (العاكس) ليها دخل واحد وخرج واحد، ورمزها مثلث وفي آخره دايرة صغيرة تمثّل العكس. وجدول حقيقتها: لو الدخل ١ يبقى الخرج ٠، ولو الدخل ٠ يبقى الخرج ١، أي إن الدخل العالي بيطلع خرج منخفض والعكس. والرسم المكافئ ليها بطارية ومقاومة ولمبة ومفتاح: لما المفتاح يكون مقفول (ON) اللمبة بتكون مطفية (OFF) والعكس صحيح.",
+   "rubric": [
+    {
+     "criterion": "يذكر دخل واحد وخرج واحد",
+     "points": 2
+    },
+    {
+     "criterion": "يصف الرمز وعلامة العكس",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر جدول الحقيقة كاملًا",
+     "points": 1
+    },
+    {
+     "criterion": "يشرح الرسم المكافئ بالمفتاح واللمبة",
+     "points": 1
+    }
+   ],
+   "explanation": "بوابة NOT في ص١٨٩–١٩٠."
+  },
+  {
+   "id": "ph3-u2-l6-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the AND gate: its truth table, the condition for output 1, and its equivalent drawing.",
+   "source_pages": "page 190",
+   "options": [],
+   "correct_answer": "بوابة AND ليها دخلين أو أكثر وخرج واحد، وجدول حقيقتها: 00 ← 0، و01 ← 0، و10 ← 0، و11 ← 1. يعني مفيش خرج (١) إلا لو كل الدخلين (١)، أي لازم شرطين أو أكثر يتحققوا عشان يبقى فيه خرج (١). وتمثيلها المكافئ مفتاحين على التوالي، ولازم الاتنين يكونوا مقفولين في نفس الوقت عشان التيار يمر واللمبة تنوّر.",
+   "rubric": [
+    {
+     "criterion": "يذكر دخلين أو أكثر وخرج واحد",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر جدول الحقيقة كاملًا",
+     "points": 1
+    },
+    {
+     "criterion": "يحدد شرط الخرج ١",
+     "points": 1
+    },
+    {
+     "criterion": "يشرح التمثيل بمفتاحين على التوالي",
+     "points": 1
+    }
+   ],
+   "explanation": "بوابة AND في ص١٩٠–١٩١."
+  },
+  {
+   "id": "ph3-u2-l6-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the OR gate: its truth table, the condition for output 1, and its equivalent drawing.",
+   "source_pages": "page 191",
+   "options": [],
+   "correct_answer": "بوابة OR ليها دخلين أو أكثر وخرج واحد، وشرط واحد (١) ممكن يكون كافي للحصول على خرج (١). وجدول حقيقتها: 00 ← 0، و01 ← 1، و10 ← 1، و11 ← 1. وتمثيلها المكافئ مفتاحين على التوازي، ومفتاح واحد بس محتاج يكون مقفول عشان اللمبة تنوّر. وكل عمليات الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات بتتنفذ بالترانزستورات.",
+   "rubric": [
+    {
+     "criterion": "يذكر دخلين أو أكثر وخرج واحد",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر جدول الحقيقة كاملًا",
+     "points": 1
+    },
+    {
+     "criterion": "يحدد أن شرطًا واحدًا كافٍ",
+     "points": 1
+    },
+    {
+     "criterion": "يشرح التمثيل بمفتاحين على التوازي",
+     "points": 1
+    }
+   ],
+   "explanation": "بوابة OR في ص١٩١–١٩٢."
+  }
+ ],
+ "exams": [
+  {
+   "id": "ph3-u2-l6-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The branch of electronics that deals with natural quantities converted into electrical signals is called:",
+      "source_pages": "page 188",
+      "options": [
+       "analog electronics",
+       "digital electronics",
+       "logic electronics",
+       "binary electronics"
+      ],
+      "correct_index": 0,
+      "answer": "analog electronics",
+      "explanation": "الإلكترونيات اللي بتتعامل مع الكميات الطبيعية اسمها إلكترونيات تناظرية (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "digital electronics",
+        "reason": "الرقمية بتشفّر الإشارة في ٠ و١ مش بتتعامل مع القيمة الطبيعية المستمرة (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "logic electronics",
+        "reason": "الثنائية وصف للكود مش اسم الفرع (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "binary electronics",
+        "reason": "المنطقية اسم للبوابات مش للفرع اللي بيحوّل الكميات الطبيعية (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "At the receiver, digital quantities are decoded into analog quantities using:",
+      "source_pages": "page 188",
+      "options": [
+       "a RAM",
+       "an ADC",
+       "a DAC",
+       "a pixel"
+      ],
+      "correct_index": 2,
+      "answer": "a DAC",
+      "explanation": "عند المستقبل الكميات الرقمية بتتفك شفرتها لتناظرية بمحوّل رقمي-تماثلي DAC (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a RAM",
+        "reason": "RAM ذاكرة تخزين مش محوّل إشارة (ص١٨٩)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "an ADC",
+        "reason": "ADC بيعمل العكس: تناظري لرقمي عند الإرسال (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a pixel",
+        "reason": "البكسل عنصر صورة مش محوّل (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Everything entered into the computer, whether numbers or letters, must be:",
+      "source_pages": "page 189",
+      "options": [
+       "transformed into a binary code",
+       "stored as an analog voltage only",
+       "divided into logic gates",
+       "converted into electromagnetic waves"
+      ],
+      "correct_index": 0,
+      "answer": "transformed into a binary code",
+      "explanation": "كل حاجة بتُدخل للكمبيوتر لازم تتحول لكود ثنائي (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "stored as an analog voltage only",
+        "reason": "الكمبيوتر بيخزّن بالكود الثنائي مش بجهد تناظري فقط (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "divided into logic gates",
+        "reason": "البوابات بتنفّذ العمليات مش بتقسم البيانات (ص١٨٩)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "converted into electromagnetic waves",
+        "reason": "التحويل لموجات كهرومغناطيسية بيحصل في الإرسال اللاسلكي مش داخل الكمبيوتر (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The NOT gate (inverter) has:",
+      "source_pages": "page 190",
+      "options": [
+       "two inputs and two outputs",
+       "one input and two outputs",
+       "one input and one output",
+       "two inputs and one output"
+      ],
+      "correct_index": 2,
+      "answer": "one input and one output",
+      "explanation": "بوابة NOT ليها دخل واحد وخرج واحد (ص١٩٠).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "two inputs and two outputs",
+        "reason": "البوابة مش ليها خرجين (ص١٩٠)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "one input and two outputs",
+        "reason": "البوابة مش ليها خرجين (ص١٩٠)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "two inputs and one output",
+        "reason": "دخلين وخرج واحد وصف بوابة AND وOR (ص١٩٠)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The truth table of the OR gate is:",
+      "source_pages": "page 191",
+      "options": [
+       "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+       "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+       "00 → 1, 01 → 0, 10 → 0, 11 → 1",
+       "00 → 0, 01 → 0, 10 → 1, 11 → 0"
+      ],
+      "correct_index": 0,
+      "answer": "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+      "explanation": "جدول حقيقة OR: 00←0 و01←1 و10←1 و11←1 (ص١٩١).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+        "reason": "ده جدول بوابة AND (ص١٩٠)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "00 → 1, 01 → 0, 10 → 0, 11 → 1",
+        "reason": "ده مش جدول OR (ص١٩١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "00 → 0, 01 → 0, 10 → 1, 11 → 0",
+        "reason": "ده مش جدول OR (ص١٩١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The binary system uses the weights 10⁰, 10¹, 10² …",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الثنائي بيستخدم أوزان 2⁰, 2¹, 2² …، وأوزان ١٠ أس للنظام العشري (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The RAM stores information permanently in the computer.",
+      "source_pages": "page 189",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "RAM تخزين مؤقت، والتخزين الدائم في القرص الصلب (ص١٨٩)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Analog quantities may be encoded by an .............. converter.",
+      "source_pages": "page 188",
+      "options": [],
+      "answers": [
+       "analog to digital",
+       "analog-to-digital",
+       "ADC",
+       "analog to digital (ADC)"
+      ],
+      "explanation": "محوّل تماثلي-رقمي ADC (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The gate whose output is 1 only when both inputs are 1 is the .............. gate.",
+      "source_pages": "page 190",
+      "options": [],
+      "answers": [
+       "AND"
+      ],
+      "explanation": "AND مفيش خرج ١ إلا لو كل الدخلين ١ (ص١٩٠)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain what electrical noise is, its cause, and how it appears in radio and TV reception.",
+      "source_pages": "page 188",
+      "options": [],
+      "correct_answer": "الضوضاء الكهربية إشارات غير مرغوبة موجودة في الطبيعة، وسببها الحركة العشوائية للإلكترونات. وبما إن الإلكترونات جسيمات مشحونة، فحركتها العشوائية بتعمل تيارات صغيرة متغيرة عشوائيًا، والتيارات دي بتتداخل مع الإشارات الحاملة للمعلومات وبتشوّشها. وفي المحطات الراديوية الضعيفة بتظهر كوشوشة (هسيس)، وفي محطات التليفزيون الضعيفة أو مع هوائي سيئ بتظهر كنقط (ملح وفلفل). والضوضاء بتشوّه الإشارات المفيدة وصعب التخلص منها.",
+      "rubric": [
+       {
+        "criterion": "يعرّف الضوضاء كإشارات غير مرغوبة",
+        "points": 2
+       },
+       {
+        "criterion": "يربطها بالحركة العشوائية للإلكترونات",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر التيارات العشوائية وتشويشها للإشارة",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر شكلها في الراديو والتليفزيون",
+        "points": 1
+       }
+      ],
+      "explanation": "الضوضاء في ص١٨٨."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In digital electronics the electrical signal is:",
+      "source_pages": "page 188",
+      "options": [
+       "always equal to the absolute value of the quantity",
+       "coded in terms of one of two possible values representing two states 0 or 1",
+       "transmitted continuously with all values allowed",
+       "transmitted only as electromagnetic waves"
+      ],
+      "correct_index": 1,
+      "answer": "coded in terms of one of two possible values representing two states 0 or 1",
+      "explanation": "الإشارة الرقمية بتُشفّر في واحدة من قيمتين محتملتين تمثّلان حالتين ٠ أو ١ (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "always equal to the absolute value of the quantity",
+        "reason": "الرقمية بتعتمد على الكود مش على القيمة المطلقة (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "transmitted continuously with all values allowed",
+        "reason": "الاستمرار وكل القيم مسموح بها ده وصف التناظرية (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "transmitted only as electromagnetic waves",
+        "reason": "الإشارة الكهربية بتُنقل في الأسلاك، والتحويل لموجات بيحصل عند الإرسال اللاسلكي (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Electrical noise is caused by:",
+      "source_pages": "page 188",
+      "options": [
+       "the binary coding of the signal",
+       "the use of logic gates",
+       "the constant concentration of electrons in metals",
+       "the random motion of electrons"
+      ],
+      "correct_index": 3,
+      "answer": "the random motion of electrons",
+      "explanation": "الضوضاء سببها الحركة العشوائية للإلكترونات اللي بتعمل تيارات صغيرة متغيرة عشوائيًا (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the binary coding of the signal",
+        "reason": "الترميز الثنائي هو الحل مش السبب (ص١٨٩)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the use of logic gates",
+        "reason": "البوابات المنطقية مالهاش علاقة بسرعة الضوضاء (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the constant concentration of electrons in metals",
+        "reason": "ثبات تركيز الإلكترونات في المعادن مش سبب الضوضاء (ص١٩٣)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Each small element into which an image is divided in the computer is called:",
+      "source_pages": "page 189",
+      "options": [
+       "a converter",
+       "a pixel (picture element)",
+       "a byte",
+       "a logic gate"
+      ],
+      "correct_index": 1,
+      "answer": "a pixel (picture element)",
+      "explanation": "الصور بتتقسم لعناصر صغيرة كل عنصر اسمه بكسل (picture element) ولازم يتشفّر (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a converter",
+        "reason": "المحوّل بيغيّر شكل الإشارة مش عنصر صورة (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a byte",
+        "reason": "البايت وحدة بيانات مش عنصر صورة (ص١٨٩)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a logic gate",
+        "reason": "البوابة المنطقية دايرة مش عنصر صورة (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The truth table of the NOT gate is:",
+      "source_pages": "page 190",
+      "options": [
+       "input 1 → output 0, and input 0 → output 0",
+       "input 1 → output 1, and input 0 → output 0",
+       "input 1 → output 1, and input 0 → output 1",
+       "input 1 → output 0, and input 0 → output 1"
+      ],
+      "correct_index": 3,
+      "answer": "input 1 → output 0, and input 0 → output 1",
+      "explanation": "جدول حقيقة العاكس: الدخل ١ يطلع ٠ والدخل ٠ يطلع ١ (ص١٩٠).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "input 1 → output 0, and input 0 → output 0",
+        "reason": "الخرج ٠ في الحالتين مش عكس (ص١٩٠)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "input 1 → output 1, and input 0 → output 0",
+        "reason": "الخرج ١ في الحالتين مش عكس (ص١٩٠)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "input 1 → output 1, and input 0 → output 1",
+        "reason": "ده جدول يخلّي الخرج مساوي للدخل، وده مش العكس (ص١٩٠)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The OR gate can be represented by:",
+      "source_pages": "page 191",
+      "options": [
+       "a diode in reverse bias",
+       "two switches in parallel",
+       "two switches in series",
+       "a switch with no lamp"
+      ],
+      "correct_index": 1,
+      "answer": "two switches in parallel",
+      "explanation": "OR بمثابة مفتاحين على التوازي، ومفتاح واحد بس محتاج يكون مقفول عشان اللمبة تنوّر (ص١٩١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a diode in reverse bias",
+        "reason": "الدايود المنحاز عكسيًا مفتاح مفتوح مش تمثيل بوابة OR (ص١٨٣)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "two switches in series",
+        "reason": "التوالي تمثيل بوابة AND (ص١٩١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a switch with no lamp",
+        "reason": "لازم لمبة لتوضيح حالة الخرج (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "At the receiver, the ADC decodes digital quantities into analog quantities.",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "اللي بيفك الشفرة عند المستقبل هو DAC، والـADC بيشفّر التناظري عند الإرسال (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The NOT gate has one input and one output.",
+      "source_pages": "page 190",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "العاكس ليه دخل واحد وخرج واحد (ص١٩٠)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "At the receiver, digital quantities are decoded into analog quantities using a .............. converter.",
+      "source_pages": "page 188",
+      "options": [],
+      "answers": [
+       "digital to analog",
+       "digital-to-analog",
+       "DAC",
+       "digital to analog (DAC)"
+      ],
+      "explanation": "محوّل رقمي-تماثلي DAC (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The AND gate can be represented by two switches connected in ..............",
+      "source_pages": "page 191",
+      "options": [],
+      "answers": [
+       "series",
+       "التوالي",
+       "على التوالي"
+      ],
+      "explanation": "AND بمثابة مفتاحين على التوالي (ص١٩١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why is digital electronics better than analog electronics in the presence of noise?",
+      "source_pages": "page 189",
+      "options": [],
+      "correct_answer": "لأن المعلومة في الإلكترونيات الرقمية مش في القيمة المطلقة للإشارة اللي ممكن تكون ملوّثة بالضوضاء، لكن في الكود المكوّن من ٠ و١. فمش مهم لو القيمة المقابلة للصفر أو للواحد عليها شوية ضوضاء، اللي مهم هو الحالة (٠ أو ١). وعشان كده الرقمية انتشرت في المحمول والتليفزيون الرقمي بالساتل والأقراص المدمجة، وده أهم ميزة للإلكترونيات الرقمية.",
+      "rubric": [
+       {
+        "criterion": "يذكر أن المعلومة في الكود لا في القيمة المطلقة",
+        "points": 2
+       },
+       {
+        "criterion": "يوضّح أن الضوضاء على القيمة لا تغيّر الحالة",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر انتشار الرقمية كدليل",
+        "points": 1
+       }
+      ],
+      "explanation": "ميزة الرقمية في ص١٨٩."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The number 3 written in the binary system is:",
+      "source_pages": "page 188",
+      "options": [
+       "101₂",
+       "12₂",
+       "11₂",
+       "3₂"
+      ],
+      "correct_index": 2,
+      "answer": "11₂",
+      "explanation": "الرقم ٣ يتكتب 11₂، والرمز السفلي ٢ معناه النظام الثنائي مش أحد عشر (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "101₂",
+        "reason": "101₂ = 1×2⁰ + 0×2¹ + 1×2² = 5 مش 3 (ص١٨٨)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "12₂",
+        "reason": "12₂ غير صحيح لأن الرمز ٢ مش موجود في النظام الثنائي (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3₂",
+        "reason": "الرقم ٣ مفيش في النظام الثنائي كرمز مفرد (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a weak radio station, electrical noise appears as:",
+      "source_pages": "page 188",
+      "options": [
+       "a hiss",
+       "spots (salt and pepper)",
+       "a sharp image",
+       "a binary code"
+      ],
+      "correct_index": 0,
+      "answer": "a hiss",
+      "explanation": "في المحطات الراديوية الضعيفة الضوضاء بتظهر كوشوشة (هسيس) (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "spots (salt and pepper)",
+        "reason": "النقط (ملح وفلفل) بتظهر في التليفزيون الضعيف مش في الراديو (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a sharp image",
+        "reason": "الضوضاء بتشوّه الصورة مش بتخليها حادة (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a binary code",
+        "reason": "الكود الثنائي مش شكل ظهور الضوضاء (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The computer performs all arithmetic and logic operations using:",
+      "source_pages": "page 189",
+      "options": [
+       "analog voltages",
+       "the decimal system only",
+       "binary (Boolean) algebra",
+       "electromagnetic waves"
+      ],
+      "correct_index": 2,
+      "answer": "binary (Boolean) algebra",
+      "explanation": "الكمبيوتر بيعمل كل العمليات الحسابية والمنطقية بالجبر الثنائي (البولياني) (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "analog voltages",
+        "reason": "الجهد التناظري مش أساس العمليات الرقمية (ص١٨٩)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the decimal system only",
+        "reason": "النظام العشري مش أساس عمليات الكمبيوتر (ص١٨٩)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "electromagnetic waves",
+        "reason": "الموجات الكهرومغناطيسية وسيلة نقل مش أساس العمليات (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The AND gate has two inputs or more and one output, and its output is 1 only when:",
+      "source_pages": "page 190",
+      "options": [
+       "both inputs are 1",
+       "the inputs are different",
+       "at least one input is 1",
+       "both inputs are 0"
+      ],
+      "correct_index": 0,
+      "answer": "both inputs are 1",
+      "explanation": "مفيش خرج ١ إلا لو كل الدخلين ١، يعني لازم شرطين أو أكثر يتحققوا (ص١٩٠–١٩١).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the inputs are different",
+        "reason": "اختلاف الدخلين بيدي خرج صفر في AND (ص١٩٠)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "at least one input is 1",
+        "reason": "ده شرط بوابة OR مش AND (ص١٩١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "both inputs are 0",
+        "reason": "لو الدخلين صفر يبقى الخرج صفر (ص١٩٠)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "All operations performed by the computer are based on:",
+      "source_pages": "page 192",
+      "options": [
+       "converters only",
+       "diodes in reverse bias only",
+       "logic gates, and these gates can be implemented by transistors",
+       "logic gates, and these gates can only be implemented by lamps"
+      ],
+      "correct_index": 2,
+      "answer": "logic gates, and these gates can be implemented by transistors",
+      "explanation": "كل عمليات الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات ممكن تتنفذ بالترانزستورات (ص١٩٢).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "converters only",
+        "reason": "الدايود العكسي مفتاح مفتوح ومش أساس البوابات (ص١٨٣)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "diodes in reverse bias only",
+        "reason": "البوابات بتتنفذ بترانزستورات مش بلمبات بس (ص١٩٢)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "logic gates, and these gates can only be implemented by lamps",
+        "reason": "المحوّلات بتغيّر شكل الإشارة مش بتنفّذ العمليات المنطقية (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Electrical noise is caused by the random motion of electrons.",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الحركة العشوائية للإلكترونات بتعمل تيارات صغيرة متغيرة عشوائيًا = الضوضاء (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The output of an AND gate is 1 when at least one input is 1.",
+      "source_pages": "page 190",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "AND مفيش خرج ١ إلا لو كل الدخلين ١، والشرط الواحد كافي في OR (ص١٩٠–١٩١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Electrical noise is caused by the random motion of ..............",
+      "source_pages": "page 188",
+      "options": [],
+      "answers": [
+       "electrons",
+       "الإلكترونات"
+      ],
+      "explanation": "الضوضاء سببها الحركة العشوائية للإلكترونات (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The OR gate can be represented by two switches connected in ..............",
+      "source_pages": "page 191",
+      "options": [],
+      "answers": [
+       "parallel",
+       "التوازي",
+       "على التوازي"
+      ],
+      "explanation": "OR بمثابة مفتاحين على التوازي (ص١٩١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how the computer uses binary code for data, images, operations and storage.",
+      "source_pages": "page 189",
+      "options": [],
+      "correct_answer": "كل حاجة بتُدخل للكمبيوتر، سواء أرقام أو حروف، لازم تتحول لكود ثنائي. والصور بتتقسم لعناصر صغيرة كل عنصر اسمه بكسل (picture element) ولازم يتشفّر هو كمان. والكمبيوتر بيعمل كل العمليات الحسابية والمنطقية باستخدام الجبر الثنائي (البولياني). وبيخزّن المعلومات بالكود الثنائي مؤقتًا في ذاكرة الوصول العشوائي RAM أو بشكل دائم في القرص الصلب، عن طريق مغنطة في اتجاه للصفر وفي الاتجاه المعاكس للواحد.",
+      "rubric": [
+       {
+        "criterion": "يذكر تحويل الأرقام والحروف لكود ثنائي",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر البكسل وتشفير الصور",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر الجبر الثنائي للعمليات",
+        "points": 1
+       },
+       {
+        "criterion": "يفرّق بين RAM والقرص الصلب وطريقة المغنطة",
+        "points": 1
+       }
+      ],
+      "explanation": "استخدام الكمبيوتر للكود الثنائي في ص١٨٩."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The expression 3 = 1×2⁰ + 1×2¹ shows that:",
+      "source_pages": "page 188",
+      "options": [
+       "the number 3 is written 11 in the decimal system",
+       "the number 3 has no binary representation",
+       "the binary system uses weights 10⁰, 10¹, 10² …",
+       "the binary system uses weights 2⁰, 2¹, 2² …"
+      ],
+      "correct_index": 3,
+      "answer": "the binary system uses weights 2⁰, 2¹, 2² …",
+      "explanation": "في النظام الثنائي بنستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the number 3 is written 11 in the decimal system",
+        "reason": "١١ في العشري معناها أحد عشر مش ٣ (ص١٨٨)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the number 3 has no binary representation",
+        "reason": "الرقم ٣ ليه تمثيل ثنائي هو 11₂ (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the binary system uses weights 10⁰, 10¹, 10² …",
+        "reason": "أوزان ١٠ أس هي النظام العشري مش الثنائي (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In weak TV stations or with a bad antenna, electrical noise appears as:",
+      "source_pages": "page 188",
+      "options": [
+       "a truth table",
+       "spots (salt and pepper)",
+       "a hiss",
+       "a steady voltage"
+      ],
+      "correct_index": 1,
+      "answer": "spots (salt and pepper)",
+      "explanation": "في التليفزيون الضعيف أو مع هوائي سيئ الضوضاء بتظهر كنقط (ملح وفلفل) (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a truth table",
+        "reason": "الضوضاء إشارة متغيرة عشوائيًا مش جهد ثابت (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a hiss",
+        "reason": "الوشوشة بتظهر في الراديو الضعيف (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a steady voltage",
+        "reason": "جدول الحقيقة خاص بالبوابات المنطقية (ص١٩٠)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The computer stores information temporarily in:",
+      "source_pages": "page 189",
+      "options": [
+       "the logic gate",
+       "the hard disk",
+       "the pixel",
+       "the RAM (Random Access Memory)"
+      ],
+      "correct_index": 3,
+      "answer": "the RAM (Random Access Memory)",
+      "explanation": "التخزين المؤقت في ذاكرة الوصول العشوائي RAM، والتخزين الدائم في القرص الصلب (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the logic gate",
+        "reason": "البوابة المنطقية دايرة تنفيذ مش تخزين (ص١٨٩)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the hard disk",
+        "reason": "القرص الصلب تخزين دائم مش مؤقت (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the pixel",
+        "reason": "البكسل عنصر صورة مش ذاكرة (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The truth table of the AND gate is:",
+      "source_pages": "page 190",
+      "options": [
+       "00 → 1, 01 → 1, 10 → 1, 11 → 0",
+       "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+       "00 → 1, 01 → 0, 10 → 0, 11 → 0",
+       "00 → 0, 01 → 1, 10 → 1, 11 → 1"
+      ],
+      "correct_index": 1,
+      "answer": "00 → 0, 01 → 0, 10 → 0, 11 → 1",
+      "explanation": "جدول حقيقة AND: 00←0 و01←0 و10←0 و11←1 (ص١٩٠).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "00 → 1, 01 → 1, 10 → 1, 11 → 0",
+        "reason": "ده جدول بوابة OR (ص١٩١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "00 → 1, 01 → 0, 10 → 0, 11 → 0",
+        "reason": "ده عكس جدول AND (ص١٩٠)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "00 → 0, 01 → 1, 10 → 1, 11 → 1",
+        "reason": "ده عكس جدول OR (ص١٩١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A transistor with α_e = 0.99 has a current gain β_e equal to:",
+      "source_pages": "page 195",
+      "options": [
+       "0.99",
+       "1.99",
+       "9.9",
+       "99"
+      ],
+      "correct_index": 3,
+      "answer": "99",
+      "explanation": "β_e = α_e/(1 − α_e) = ٠.٩٩/٠.٠١ = ٩٩، وده حل التدريب ٣ في الكتاب (ص١٩٥).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.99",
+        "reason": "٠.٩٩ دي قيمة α_e نفسها مش β_e (ص١٩٥)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.99",
+        "reason": "٩.٩ مش ناتج العلاقة (ص١٩٥)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9.9",
+        "reason": "١.٩٩ مش ناتج العلاقة (ص١٩٥)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Electrical noise is easy to get rid of.",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الضوضاء بتشوّه الإشارات المفيدة وصعب التخلص منها (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The OR gate can be represented by two switches in parallel.",
+      "source_pages": "page 191",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "OR بمثابة مفتاحين على التوازي، ومفتاح واحد مقفول كافي لتنوير اللمبة (ص١٩١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Each small element into which an image is divided in the computer is called a ..............",
+      "source_pages": "page 189",
+      "options": [],
+      "answers": [
+       "pixel",
+       "picture element",
+       "بكسل"
+      ],
+      "explanation": "العنصر اسمه بكسل (picture element) (ص١٨٩)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Logic gates can be implemented by ..............",
+      "source_pages": "page 192",
+      "options": [],
+      "answers": [
+       "transistors",
+       "الترانزستورات"
+      ],
+      "explanation": "البوابات ممكن تتنفذ بالترانزستورات (ص١٩٢)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the NOT gate: its inputs and outputs, symbol, truth table and equivalent drawing.",
+      "source_pages": "page 190",
+      "options": [],
+      "correct_answer": "بوابة NOT (العاكس) ليها دخل واحد وخرج واحد، ورمزها مثلث وفي آخره دايرة صغيرة تمثّل العكس. وجدول حقيقتها: لو الدخل ١ يبقى الخرج ٠، ولو الدخل ٠ يبقى الخرج ١، أي إن الدخل العالي بيطلع خرج منخفض والعكس. والرسم المكافئ ليها بطارية ومقاومة ولمبة ومفتاح: لما المفتاح يكون مقفول (ON) اللمبة بتكون مطفية (OFF) والعكس صحيح.",
+      "rubric": [
+       {
+        "criterion": "يذكر دخل واحد وخرج واحد",
+        "points": 2
+       },
+       {
+        "criterion": "يصف الرمز وعلامة العكس",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر جدول الحقيقة كاملًا",
+        "points": 1
+       },
+       {
+        "criterion": "يشرح الرسم المكافئ بالمفتاح واللمبة",
+        "points": 1
+       }
+      ],
+      "explanation": "بوابة NOT في ص١٨٩–١٩٠."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The number 17 in the decimal system may be expressed as:",
+      "source_pages": "page 188",
+      "options": [
+       "7×10⁰ + 1×10¹",
+       "1×10⁰ + 7×10¹",
+       "7×2⁰ + 1×2¹",
+       "1×2⁰ + 7×2¹"
+      ],
+      "correct_index": 0,
+      "answer": "7×10⁰ + 1×10¹",
+      "explanation": "17 = 7×10⁰ + 1×10¹ (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1×10⁰ + 7×10¹",
+        "reason": "1×10⁰ + 7×10¹ = 71 مش 17 (ص١٨٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "7×2⁰ + 1×2¹",
+        "reason": "أوزان ٢ أس خاصة بالنظام الثنائي مش العشري (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1×2⁰ + 7×2¹",
+        "reason": "التمثيل بأوزان ٢ أس مش تمثيل عشري (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The main advantage of digital electronics is that:",
+      "source_pages": "page 189",
+      "options": [
+       "no converters are needed",
+       "the signal never needs a receiver",
+       "the information lies in the code 0 or 1, not in the absolute value of the signal",
+       "the signal is transmitted continuously without coding"
+      ],
+      "correct_index": 2,
+      "answer": "the information lies in the code 0 or 1, not in the absolute value of the signal",
+      "explanation": "المعلومة في الكود (٠ أو ١) مش في القيمة المطلقة اللي ممكن تتلوّث بالضوضاء، وده أهم ميزة (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "no converters are needed",
+        "reason": "المحوّلات ADC وDAC مطلوبة في الرقمية (ص١٨٨)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the signal never needs a receiver",
+        "reason": "المستقبل مطلوب في أي نظام اتصال (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the signal is transmitted continuously without coding",
+        "reason": "الاستمرار بدون تشفير هو التناظرية (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "On the hard disk, information is stored in binary code by:",
+      "source_pages": "page 189",
+      "options": [
+       "magnetizing in one direction for 0 and in the opposite direction for 1",
+       "changing the colour of the surface",
+       "dividing it into pixels",
+       "using an ADC"
+      ],
+      "correct_index": 0,
+      "answer": "magnetizing in one direction for 0 and in the opposite direction for 1",
+      "explanation": "القرص الصلب بيخزّن بالمغنطة في اتجاه للصفر وفي الاتجاه المعاكس للواحد (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "changing the colour of the surface",
+        "reason": "تقسيم الصور لبكسلات خاص بالصور مش بالتخزين (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "dividing it into pixels",
+        "reason": "ADC محوّل إشارة مش وسيلة تخزين (ص١٨٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "using an ADC",
+        "reason": "اللون مش طريقة التخزين المغناطيسي (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The AND gate can be represented by:",
+      "source_pages": "page 191",
+      "options": [
+       "one switch only",
+       "a battery without a switch",
+       "two switches in series",
+       "two switches in parallel"
+      ],
+      "correct_index": 2,
+      "answer": "two switches in series",
+      "explanation": "AND بمثابة مفتاحين على التوالي، ولازم الاتنين مقفولين في نفس الوقت عشان التيار يمر (ص١٩١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "one switch only",
+        "reason": "بطارية بدون مفتاح مش تمثيل بوابة (ص١٨٩)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a battery without a switch",
+        "reason": "التوازي تمثيل بوابة OR مش AND (ص١٩١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "two switches in parallel",
+        "reason": "مفتاح واحد تمثيل العاكس NOT (ص١٨٩)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Analog electronics deals with signals transmitted continuously, where all values are allowed.",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "في التناظرية الإشارة بتُنقل باستمرار وكل القيم مسموح بها (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In digital electronics the information lies in the absolute value of the signal.",
+      "source_pages": "page 189",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المعلومة في الكود (٠ أو ١) مش في القيمة المطلقة للإشارة (ص١٨٩)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The electronics that deals with natural quantities converted into electrical signals is called .............. electronics.",
+      "source_pages": "page 188",
+      "options": [],
+      "answers": [
+       "analog",
+       "analogue",
+       "تناظرية",
+       "التناظرية"
+      ],
+      "explanation": "الفرع ده اسمه إلكترونيات تناظرية (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The computer stores information temporarily in the ..............",
+      "source_pages": "page 189",
+      "options": [],
+      "answers": [
+       "RAM",
+       "Random Access Memory",
+       "random access memory"
+      ],
+      "explanation": "التخزين المؤقت في ذاكرة الوصول العشوائي RAM (ص١٨٩)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Compare analog electronics and digital electronics.",
+      "source_pages": "page 188",
+      "options": [],
+      "correct_answer": "الإلكترونيات التناظرية بتتعامل مع الكميات الطبيعية بعد تحويلها لإشارات كهربية، والإشارة فيها بتُنقل باستمرار وكل القيم مسموح بها، زي المايكروفون اللي بيحوّل الصوت لإشارة كهربية وكاميرا الفيديو اللي بتحوّل الصورة لإشارة. أما الإلكترونيات الرقمية فالإشارة فيها مش بتُنقل باستمرار، لكن بتُشفّر بحيث تكون في صورة واحدة من قيمتين محتملتين تمثّلان حالتين ٠ أو ١، وكل رقم ورمز وحرف بيتشفّر بكود ثنائي.",
+      "rubric": [
+       {
+        "criterion": "يصف الإشارة التناظرية كإشارة مستمرة بكل القيم",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر أمثلة على التحويل من كميات طبيعية لإشارات",
+        "points": 1
+       },
+       {
+        "criterion": "يصف الإشارة الرقمية كقيمتين ٠ و١",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر التشفير الثنائي",
+        "points": 1
+       }
+      ],
+      "explanation": "مقارنة التناظري والرقمي في ص١٨٨."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the AND gate: its truth table, the condition for output 1, and its equivalent drawing.",
+      "source_pages": "page 190",
+      "options": [],
+      "correct_answer": "بوابة AND ليها دخلين أو أكثر وخرج واحد، وجدول حقيقتها: 00 ← 0، و01 ← 0، و10 ← 0، و11 ← 1. يعني مفيش خرج (١) إلا لو كل الدخلين (١)، أي لازم شرطين أو أكثر يتحققوا عشان يبقى فيه خرج (١). وتمثيلها المكافئ مفتاحين على التوالي، ولازم الاتنين يكونوا مقفولين في نفس الوقت عشان التيار يمر واللمبة تنوّر.",
+      "rubric": [
+       {
+        "criterion": "يذكر دخلين أو أكثر وخرج واحد",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر جدول الحقيقة كاملًا",
+        "points": 1
+       },
+       {
+        "criterion": "يحدد شرط الخرج ١",
+        "points": 1
+       },
+       {
+        "criterion": "يشرح التمثيل بمفتاحين على التوالي",
+        "points": 1
+       }
+      ],
+      "explanation": "بوابة AND في ص١٩٠–١٩١."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l6-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l6-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Analog quantities may be encoded by:",
+      "source_pages": "page 188",
+      "options": [
+       "a logic gate",
+       "an analog to digital converter (ADC)",
+       "a transistor switch",
+       "a digital to analog converter (DAC)"
+      ],
+      "correct_index": 1,
+      "answer": "an analog to digital converter (ADC)",
+      "explanation": "الكميات التناظرية بتتشفّر بمحوّل تماثلي-رقمي ADC (ص١٨٨).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a logic gate",
+        "reason": "البوابة المنطقية بتعمل عملية منطقية مش تحويل إشارة (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a transistor switch",
+        "reason": "مفتاح الترانزستور بيمرر أو يقطع التيار مش بيشفّر (ص١٨٧)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a digital to analog converter (DAC)",
+        "reason": "DAC بيفك شفرة الرقمي لتناظري عند المستقبل (ص١٨٨)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Which of the following shows the spread of digital electronics in modern life?",
+      "source_pages": "page 189",
+      "options": [
+       "the moving coil galvanometer",
+       "the step-up transformer",
+       "eddy currents in metal blocks",
+       "cellular telephony, digital satellite TV and CDs"
+      ],
+      "correct_index": 3,
+      "answer": "cellular telephony, digital satellite TV and CDs",
+      "explanation": "الرقمية انتشرت في المحمول والتليفزيون الرقمي بالساتل والأقراص المدمجة (ص١٨٩).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the moving coil galvanometer",
+        "reason": "الجلفانومتر جهاز قياس تناظري مش مثال على الرقمية (ص١٩٧)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the step-up transformer",
+        "reason": "المحوّل الكهربي جهاز كهربي مش تطبيق رقمي (ص١٩٧)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "eddy currents in metal blocks",
+        "reason": "تيارات إيدي ظاهرة كهرومغناطيسية مش تطبيق رقمي (ص١٩٧)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Logic gates are digital circuits that perform:",
+      "source_pages": "page 189",
+      "options": [
+       "the storage of images only",
+       "logic operations such as NOT, AND and OR",
+       "the conversion of AC to DC only",
+       "the amplification of sound only"
+      ],
+      "correct_index": 1,
+      "answer": "logic operations such as NOT, AND and OR",
+      "explanation": "البوابات المنطقية دواير رقمية بتعمل عمليات منطقية زي NOT وAND وOR ومبنية على الجبر البولياني (ص١٨٩–١٩٠).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the storage of images only",
+        "reason": "تخزين الصور وظيفة الذاكرة مش البوابات (ص١٨٩)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the conversion of AC to DC only",
+        "reason": "تقويم التيار وظيفة الدايود في التقويم مش البوابات (ص١٩٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the amplification of sound only",
+        "reason": "تكبير الصوت وظيفة مكبر الترانزستور مش البوابات (ص١٨٦)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the OR gate:",
+      "source_pages": "page 191",
+      "options": [
+       "both inputs must be 1 to have an output 1",
+       "the output is always 0",
+       "the output is the opposite of the input",
+       "one condition (1) may suffice to have an output (1)"
+      ],
+      "correct_index": 3,
+      "answer": "one condition (1) may suffice to have an output (1)",
+      "explanation": "في بوابة OR شرط واحد (١) ممكن يكون كافي للحصول على خرج (١) (ص١٩١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "both inputs must be 1 to have an output 1",
+        "reason": "الخرج بيكون ١ في تلات حالات من أربعة (ص١٩١)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the output is always 0",
+        "reason": "عكس الدخل هو وظيفة NOT (ص١٩٠)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the output is the opposite of the input",
+        "reason": "ده شرط بوابة AND مش OR (ص١٩٠)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the binary system the number 3 is written as 11₂.",
+      "source_pages": "page 188",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "٣ = 1×2⁰ + 1×2¹ فبتتكتب 11₂ (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Images are divided in the computer into small elements called pixels.",
+      "source_pages": "page 189",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "كل عنصر صورة اسمه بكسل (picture element) ولازم يتشفّر (ص١٨٩)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the binary system the number 3 is written as ..............",
+      "source_pages": "page 188",
+      "options": [],
+      "answers": [
+       "11₂",
+       "11",
+       "11 with subscript 2"
+      ],
+      "explanation": "3 = 1×2⁰ + 1×2¹ فبتتكتب 11₂ (ص١٨٨)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The gate that has one input and one output and inverts the input is the .............. gate.",
+      "source_pages": "page 190",
+      "options": [],
+      "answers": [
+       "NOT",
+       "inverter",
+       "NOT gate",
+       "العاكس"
+      ],
+      "explanation": "بوابة NOT (العاكس) ليها دخل واحد وخرج واحد وبتعكس الدخل (ص١٩٠)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the binary system using the number 3 as an example.",
+      "source_pages": "page 188",
+      "options": [],
+      "correct_answer": "في النظام الثنائي الإشارة بتُشفّر في قيمتين ٠ و١، وبنستخدم أوزان 2⁰, 2¹, 2² … بدل 10⁰, 10¹, 10² … فالرقم ٣ بيتكتب 11₂، والرمز السفلي ٢ معناه النظام الثنائي مش أحد عشر، لأن 3 = 1×2⁰ + 1×2¹. وزي ما بنعبّر عن ١٧ في العشري كده: 17 = 7×10⁰ + 1×10¹. وبكده كل رقم ورمز وحرف بيتشفّر بكود ثنائي.",
+      "rubric": [
+       {
+        "criterion": "يذكر القيمتين ٠ و١",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر أوزان 2⁰ و2¹ و2²",
+        "points": 1
+       },
+       {
+        "criterion": "يفك 11₂ إلى 1×2⁰ + 1×2¹ = 3",
+        "points": 1
+       },
+       {
+        "criterion": "يقارن بأوزان النظام العشري",
+        "points": 1
+       }
+      ],
+      "explanation": "النظام الثنائي في ص١٨٨."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l6-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the OR gate: its truth table, the condition for output 1, and its equivalent drawing.",
+      "source_pages": "page 191",
+      "options": [],
+      "correct_answer": "بوابة OR ليها دخلين أو أكثر وخرج واحد، وشرط واحد (١) ممكن يكون كافي للحصول على خرج (١). وجدول حقيقتها: 00 ← 0، و01 ← 1، و10 ← 1، و11 ← 1. وتمثيلها المكافئ مفتاحين على التوازي، ومفتاح واحد بس محتاج يكون مقفول عشان اللمبة تنوّر. وكل عمليات الكمبيوتر مبنية على البوابات دي وغيرها، والبوابات بتتنفذ بالترانزستورات.",
+      "rubric": [
+       {
+        "criterion": "يذكر دخلين أو أكثر وخرج واحد",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر جدول الحقيقة كاملًا",
+        "points": 1
+       },
+       {
+        "criterion": "يحدد أن شرطًا واحدًا كافٍ",
+        "points": 1
+       },
+       {
+        "criterion": "يشرح التمثيل بمفتاحين على التوازي",
+        "points": 1
+       }
+      ],
+      "explanation": "بوابة OR في ص١٩١–١٩٢."
+     }
+    }
+   ]
+  }
+ ]
+}

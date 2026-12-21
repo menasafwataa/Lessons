@@ -1,0 +1,3536 @@
+{
+ "id": "ph3-u2-l5",
+ "unit": "u2",
+ "order": 5,
+ "type": "درس",
+ "title": "Chapter 8 : Modern Electronics — pn Junction, Diode and Transistor",
+ "concept": "Unit 2 Chapter 8 (فيزياء إنجليزي): وصلة pn ومنطقة الانتقال والمجال الكهربي الداخلي والتيار الانتقالي وتيار الانسياب، الانحياز الأمامي والعكسي وخصيصة التيار-الجهد والدايود كمفتاح ورمز الدايود، الضبط الإلكتروني والفاراكتور، الترانزستور BJT بأنواعه pnp وnpn وأطرافه الثلاثة، تيارات الترانزستور وثابتا التوزيع والتكبير والعلاقة بينهما، والترانزستور كمكبر ومفتاح وعاكس.",
+ "objectives": [],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/physics-en/term1/ph3-u2-l5.json",
+ "page_book": "181-187",
+ "source_pages": "book page 181-187",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 181,
+   "body": [
+    "النهاردة بنكمّل الفصل الثامن، وبعد ما عرفنا إزاي نعمل نوعين من أشباه الموصلات (النوع السالب n والنوع الموجب p) بالتشويب، هنشوف إيه اللي بيحصل لما نحطهم جنب بعض. المنطقة اللي بتتكوّن بينهم هي وصلة pn، وهي أساس الدايود، والدايود أساس حاجات كتير في الإلكترونيات (ص١٨١).",
+    "وبعد وصلة pn هنشوف الترانزستور، وهو الجهاز اللي غيّر الإلكترونيات كلها: بيشتغل مكبّر للتيار والقدرة، وبيشتغل مفتاح كمان، وده اللي بيخلّيه أساس أجهزة الكمبيوتر والاتصالات (ص١٨٤).",
+    "الترتيب: وصلة pn ومنطقة الانتقال، بعدها الانحياز الأمامي والعكسي، بعدها الدايود وخصيصة التيار-الجهد والضبط الإلكتروني، بعدها الترانزستور وتركيبه، وبعدها تياراته وثوابته، وأخيرًا الترانزستور كمكبر ومفتاح (ص١٨١–١٨٧).",
+    "وليه الفصل ده مهم؟ لأن كل الإلكترونيات الحديثة، من الدايود اللي بيحوّل التيار المتردد لمستمر، لأجهزة الاستقبال، للترانزستور اللي جوّا أي معالج، مبنية على نفس الفكرة: نتحكم في مرور التيار في وصلة pn بجهد خارجي (ص١٨١–١٨٤)."
+   ]
+  },
+  {
+   "heading": "وصلة pn ومنطقة الانتقال",
+   "page": 181,
+   "body": [
+    "وصلة pn بتتكوّن من منطقة من النوع السالب n ومنطقة من النوع الموجب p (شكل ٨-٨). والاسم pn معناه منطقة p ومنطقة n، ومش معناه موجب وسالب. ومهم نعرف إن المنطقتين مش منطقتين متلزقتين ببعض، لكن مادة من النوع n بيتحول جزء منها لنوع p أو العكس (ص١٨١).",
+    "والفجوات في منطقة p تركيزها عالي، وفي منطقة n تركيزها منخفض، فبعض الفجوات بينتشر من منطقة p لمنطقة n. وبالمثل الإلكترونات في منطقة n تركيزها عالي، فبعضها بينتشر من منطقة n لمنطقة p (ص١٨١).",
+    "وبما إن كل منطقة متعادلة (مجموع الشحنة الموجبة بيساوي السالبة)، فانتقال بعض الإلكترونات من منطقة n بيكشف عدد مساوي من أيونات المانح الموجبة، وانتقال بعض الفجوات من منطقة p بيكشف عدد مساوي من أيونات الآخذ السالبة (ص١٨١).",
+    "والنتيجة إن بتبقى منطقة في النص مكوّنة من أيونات موجبة على ناحية وأيونات سالبة على الناحية التانية، ومفيش فيها إلكترونات ولا فجوات. والمنطقة دي اسمها منطقة الانتقال أو منطقة النفاد (transition / depletion region) (ص١٨١، شكل ٨-٩ب).",
+    "وفي المنطقة دي بيتكوّن مجال كهربي اتجاهه من الأيونات الموجبة للأيونات السالبة. والمجال ده بيعمل تيار انسياب (drift current) في اتجاه معاكس لتيار الانتشار (diffusion current). وعند الاتزان، التيار الأمامي بيتوازن مع تيار عكسي فبيبقى التيار الكلي صفر (شكل ٨-٩) (ص١٨١).",
+    "وليه الوصلة بتوصل لحالة اتزان؟ لأن أي زيادة في الانتشار بتزيد الشحنة المكشوفة، فبيزيد المجال الداخلي، فبيزيد التيار الانتقالي المعاكس، لحد ما التيارين يتساووا. يعني الوصلة بتنظّم نفسها بنفسها، والحالة النهائية ثابتة مش متغيرة (ص١٨١).",
+    "ولاحظ الفرق بين نوعي التيار: تيار الانتشار سببه اختلاف التركيز (حاملات بتتحرك من المنطقة المزدحمة للمنطقة الأقل)، وتيار الانسياب سببه المجال الكهربي (حاملات بتتحرك بقوة المجال). الأول بيكبر لما الفرق في التركيز يكبر، والتاني بيكبر لما المجال يقوى، والاتزان هو تساويهم (ص١٨١)."
+   ]
+  },
+  {
+   "heading": "الانحياز الأمامي والعكسي",
+   "page": 182,
+   "body": [
+    "لو طبّقنا فرق جهد خارجي بحيث منطقة p تتوصل بالطرف الموجب للبطارية ومنطقة n بالطرف السالب، فالمجال الناتج عن البطارية بيكون معاكس للمجال الداخلي في منطقة الانتقال، فبيضعّفه. ولو عكسنا البطارية، فالمجالين بيساعدوا بعض (ص١٨٢).",
+    "وفي الحالة الأولى (الانحياز الأمامي / forward bias) بيمر تيار كلي، وفي الحالة التانية (الانحياز العكسي / reverse bias) التيار بيكون تقريبًا صفر (شكل ٨-١٢). وعشان كده فعل وصلة pn زي المفتاح: مقفول في الاتجاه الأمامي (موصّل) ومفتوح في الاتجاه العكسي (غير موصّل) (شكل ٨-١٣) (ص١٨٢).",
+    "وممكن نتأكد إن الدايود شغال باستخدام جهاز قياس المقاومة (أوميتر)، لأن الدايود لازم تكون مقاومته صغيرة في الاتجاه الأمامي وكبيرة في الاتجاه العكسي (ص١٨٢).",
+    "وممكن نتخيل الموضوع كده: المجال الداخلي بيعمل حاجز بيمنع التيار، والانحياز الأمامي بيخفّض الحاجز ده فيعدّي التيار، والانحياز العكسي بيرفع الحاجز فيمنع التيار تقريبًا. وده اللي بيخلّي الوصلة مفتاح بيتحكم فيه بجهد صغير، مش مفتاح ميكانيكي (ص١٨٢).",
+    "والفرق بين التيارين مش بسيط: في الاتجاه الأمامي التيار بيكبر بسرعة كبيرة مع زيادة الجهد، وفي الاتجاه العكسي بيفضل تقريبًا صفر، وده اللي بيظهر في خصيصة التيار-الجهد (شكل ٨-١٢) كخط صاعد حاد في ناحية والتيار تقريبًا ملزوق في الصفر في الناحية التانية (ص١٨٢)."
+   ]
+  },
+  {
+   "heading": "الدايود وخصيصة التيار-الجهد والضبط الإلكتروني",
+   "page": 183,
+   "body": [
+    "رمز الدايود (شكل ٨-١٣أ) بيوضّح طرفين: الكاثود (cathode) والأنود (anode). والشكل ٨-١٣ب بيوضّح إن الدايود في الانحياز الأمامي بيعمل عمل مفتاح مقفول، والشكل ٨-١٣ج بيوضّح إنه في الانحياز العكسي بيعمل عمل مفتاح مفتوح (ص١٨٣).",
+    "وخصيصة التيار-الجهد للدايود (شكل ٨-١٢) بتوضّح إن التيار بيكبر بسرعة مع زيادة الجهد في الاتجاه الأمامي، وإنه بيفضل تقريبًا صفر في الاتجاه العكسي (ص١٨٢).",
+    "ومن التطبيقات الجميلة للانحياز العكسي الضبط الإلكتروني (electronic tuning): عشان نضبط تليفزيون أو راديو على محطة معيّنة، محتاجين نضبط قيمة مكثف عشان نضبط تردد المستقبل على تردد المحطة، والحالة دي اسمها الرنين (resonance). وفي أجهزة الاستقبال الحديثة، المكثف بيتستبدل بدايود pn منحاز عكسيًا (ص١٨٤).",
+    "وعرض منطقة الانتقال بيكبر كل ما الانحياز العكسي يزيد (شكل ٨-١٤)، وزيادة العرض دي معناها زيادة الشحنة الأيونية الثابتة على ناحيتي منطقة الانتقال مع جهد العكس، وده بيعمل عمل المكثف. فبنقدر نغيّر قيمة المكثف بالتحكم في جهد العكس، والعملية دي اسمها الضبط الإلكتروني، والجهاز اسمه فاراكتور (varactor) (ص١٨٤).",
+    "وإزاي الفاراكتور بيشتغل مكثف؟ المكثف في أبسط صورة لوحين موصلين بينهم عازل، والسعة بتعتمد على مساحة اللوحين والمسافة بينهم ونوع العازل. في الدايود المنحاز عكسيًا، ناحيتي منطقة الانتقال (الأيونات الموجبة والأيونات السالبة) بيعملوا عمل اللوحين، ومنطقة الانتقال نفسها (اللي مفيش فيها حاملات حرة) بتعمل عمل العازل. فبما إن عرض المنطقة بيتحكم فيه بجهد العكس، فبنقدر نغيّر السعة كهربيًا بدون أي حركة ميكانيكية (ص١٨٤).",
+    "وده أوضح من المكثف المتغير الميكانيكي القديم: مفيش أجزاء متحركة، والضبط بيحصل بجهد، وأسرع وأدق. وعشان كده الضبط الإلكتروني بقى هو الأساس في أجهزة الاستقبال الحديثة (ص١٨٤)."
+   ]
+  },
+  {
+   "heading": "الترانزستور وتركيبه",
+   "page": 184,
+   "body": [
+    "الترانزستور اتُخترع سنة ١٩٥٥ بفضل جون باردين ووليام شوكلي ووالتر براتين (ص١٨٤).",
+    "وفيه أنواع مختلفة من الترانزستورات، والكتاب بيكتفى بنوع BJT (الترانزستور ثنائي القطبية الوصلي) من نوعي pnp وnpn، ومعناه إن النوع بيتكوّن من منطقة p بعدها n بعدها p، أو منطقة n بعدها p بعدها n (شكل ٨-١٥) (ص١٨٤).",
+    "والمنطقة الأولى اسمها الباعث (Emitter - E)، والأخيرة اسمها المجمّع (Collector - C)، والوسطى اسمها القاعدة (Base - B)، وسُمك القاعدة صغير جدًا (ص١٨٤).",
+    "والترانزستور ممكن يتوصل في الدواير الإلكترونية بطرق كتير، منها إن القاعدة تكون مشتركة. وفي حالة ترانزستور npn، أول وصلة pn (الباعث-القاعدة) بتكون منحازة أماميًا، والوصلة التانية (المجمّع-القاعدة) بتكون منحازة عكسيًا (ص١٨٤).",
+    "وليه ترتيب المناطق مهم؟ لأن كل منطقة ليها شغلانة: الباعث بيبعث الحاملات (في npn بيبعث إلكترونات)، والقاعدة منطقة رقيقة الحاملات بتعدي فيها، والمجمّع بيلمّ الحاملات دي. وسمك القاعدة الصغير هو اللي بيخلّي أغلب الحاملات تعدي للمجمّع بدل ما تتحد في القاعدة، وده سرّ إن الترانزستور بيكبّر (ص١٨٤–١٨٥).",
+    "ولاحظ إن نوع الترانزستور (pnp أو npn) بيحدد نوع الحاملات اللي شغالة: في npn الإلكترونات هي الأساس، وفي pnp الفجوات، لكن القواعد والعلاقات الرياضية واحدة في النوعين (ص١٨٤)."
+   ]
+  },
+  {
+   "heading": "تيارات الترانزستور وثوابته: المكبر والمفتاح",
+   "page": 185,
+   "body": [
+    "في حالة npn، الإلكترونات الحرة بتتحرر من الباعث (نوع n) للقاعدة (نوع p)، وفيها بتنتشر شوية لحد ما يلتقطها المجمّع (نوع n). وبما إن الإلكترونات بتنتشر في قاعدة مليانة فجوات، فعملية إعادة الاتحاد اللي بتحصل في القاعدة بتستهلك نسبة من الإلكترونات دي (ص١٨٥).",
+    "وعشان كده، لو تيار الباعث I_E، فتيار المجمّع I_C أقل منه، والتيار I_B بيمر في دايرة القاعدة، وبالتالي: I_E = I_C + I_B (ص١٨٥).",
+    "والثابت α_e اسمه ثابت التوزيع ويمثّل النسبة I_C/I_E، وقيمته قريبة من الواحد لأن عرض القاعدة صغير جدًا فبتستهلك نسبة صغيرة بس من الإلكترونات في ملء الفجوات الموجبة. والثابت β_e اسمه تكبير التيار ويمثّل النسبة I_C/I_B وقيمته كبيرة جدًا (ص١٨٥).",
+    "والعلاقة بين الثابتين: I_C = α_e I_E وI_B = (1 − α_e) I_E، وبالتالي β_e = I_C/I_B = α_e I_E / ((1 − α_e) I_E) يعني β_e = α_e/(1 − α_e)، ومنها α_e = β_e/(1 + β_e) (ص١٨٥).",
+    "والترانزستور كمكبر (amplifier): بيتوصل بحيث الباعث يكون مشترك، وبيُستخدم كمكبّر للتيار والقدرة، يعني لو حطينا إشارة كهربية صغيرة زي خرج مايكروفون في تيار القاعدة، تأثيرها بيظهر مكبّرًا في تيار المجمّع، واللي اسمه فعل الترانزستور (transistor action) (ص١٨٦).",
+    "والترانزستور كمفتاح: بيتوصل برضه والباعث مشترك، وفي دايرة المجمّع: V_CC = V_CE + I_C R_C، حيث V_CC جهد البطارية، وV_CE فرق الجهد بين المجمّع والباعث، وI_C تيار المجمّع، وR_C مقاومة موجودة في الدايرة (ص١٨٦).",
+    "ولما تيار المجمّع I_C يزيد، فرق الجهد I_C R_C على طرفي المقاومة بيزيد، وقيمة V_CE بتقل لحد ما توصل لأقل قيمة ليها (حوالي ٠.٢ فولت). ولو اعتبرنا القاعدة هي الدخل V_in والمجمّع هو الخرج V_out والباعث مشترك (متوصل بالأرضي)، وكان جهد القاعدة موجبًا وكبيرًا، فتيار المجمّع بيكون كبير، وبما إن I_C R_C كبير، فجهد الخرج V_CE بيكون صغير، والترانزستور هنا بيعمل عمل مفتاح مقفول (ص١٨٧).",
+    "ولو جهد القاعدة موجب وصغير أو سالب، تيار المجمّع بيتوقف والترانزستور بيعمل عمل مفتاح مفتوح. لكن قيمة I_C R_C بتكون صفر أو صغيرة جدًا، فجهد الخرج V_CE بيكون كبيرًا، ويكاد يساوي V_CC (ص١٨٧).",
+    "ومن الكلام ده واضح إن الترانزستور في الحالة دي جهاز يقدر يعمل عمل مفتاح بيوصّل التيار أو مبيوصّلوش، وكمان بيعمل عمل عاكس (inverter) حيث جهد الخرج V_CE بيكون صغير لما الدخل V_in كبير، وكبير لما الدخل صغير (ص١٨٧).",
+    "تعالى نطبّق الأرقام: لو α_e = ٠.٩٨، يبقى β_e = α_e/(1 − α_e) = ٠.٩٨/٠.٠٢ = ٤٩. يعني تيار قاعدة صغير جدًا بيعمل تيار مجمّع أكبر منه ٤٩ مرة، وده معنى التكبير (ص١٨٥).",
+    "ولو تيار الباعث ١٠ مللي أمبير وα_e = ٠.٩٨، يبقى تيار المجمّع I_C = ٠.٩٨ × ١٠ = ٩.٨ مللي أمبير، وتيار القاعدة I_B = ١٠ − ٩.٨ = ٠.٢ مللي أمبير، وبالتحقق β_e = ٩.٨/٠.٢ = ٤٩، وده مطابق للعلاقة (ص١٨٥).",
+    "ولاحظ إن α_e قريب من الواحد معناه إن نسبة صغيرة بس من حاملات الباعث بتضيع في القاعدة، وده مطلوب عشان الترانزستور يوصّل أكبر تيار ممكن للمجمّع. وكل ما القاعدة تبقى أرق، كل ما α_e تقرب من الواحد وβ_e تكبر (ص١٨٥)."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 187,
+   "body": [
+    "وصلة pn بتتكوّن من منطقة n ومنطقة p، والاسم معناه p وn مش موجب وسالب، والمنطقتين مش ملزوقتين لكن مادة n بيتحول جزء منها لـ p أو العكس (ص١٨١).",
+    "الفجوات بتنتشر من p لـ n والإلكترونات من n لـ p، فبيتكشف عدد مساوي من الأيونات الموجبة والسالبة وبتتكوّن منطقة انتقال (نفاد) مفيش فيها إلكترونات ولا فجوات، وفيها مجال كهربي من الموجب للسالب بيعمل تيار انسياب معاكس لتيار الانتشار، وعند الاتزان التيار الكلي صفر (ص١٨١).",
+    "الانحياز الأمامي: p بالطرف الموجب وn بالسالبة فالمجال الخارجي بيضعّف الداخلي وبيمر تيار. الانحياز العكسي: المجالين بيساعدوا بعض والتيار تقريبًا صفر. فوصلة pn زي مفتاح مقفول أماميًا ومفتوح عكسيًا، ومقاومته صغيرة أماميًا وكبيرة عكسيًا (ص١٨٢).",
+    "الدايود ليه أنود وكاثود، وفي الانحياز العكسي عرض منطقة الانتقال بيكبر مع جهد العكس فبيعمل عمل مكثف متغير بالجهد، واللي اسمه الضبط الإلكتروني والجهاز فاراكتور (ص١٨٣–١٨٤).",
+    "الترانزستور BJT نوعين pnp وnpn، وأطرافه الباعث E والمجمّع C والقاعدة B وسمك القاعدة صغير جدًا، واتُخترع سنة ١٩٥٥ بفضل باردين وشوكلي وبراتين (ص١٨٤).",
+    "تيارات الترانزستور: I_E = I_C + I_B، وثابت التوزيع α_e = I_C/I_E قريب من الواحد، وتكبير التيار β_e = I_C/I_B كبير، والعلاقة بينهم β_e = α_e/(1 − α_e) وα_e = β_e/(1 + β_e) (ص١٨٥).",
+    "الترانزستور بيعمل مكبّر للتيار والقدرة لما الباعث يكون مشترك، وبيعمل مفتاح: في دايرة المجمّع V_CC = V_CE + I_C R_C، ولما الدخل كبير الخرج V_CE صغير (مفتاح مقفول) ولما الدخل صغير أو سالب الخرج كبير ويكاد يساوي V_CC (مفتاح مفتوح)، فهو كمان عاكس (ص١٨٦–١٨٧).",
+    "وليه الترانزستور مفتاح أفضل من مفتاح ميكانيكي؟ لأنه بيفتح ويقفل بجهد كهربي بسرعة كبيرة جدًا وبدون أجزاء متحركة، وده اللي خلّاه أساس الدواير الرقمية وأجهزة الكمبيوتر (ص١٨٦–١٨٧).",
+    "وجمّع الصورة: الترانزستور في دايرة واحدة ممكن يشتغل مكبر (إشارة صغيرة على القاعدة بتظهر كبيرة في المجمّع) أو مفتاح (القاعدة بتتحكم في توصيل أو قطع تيار المجمّع) أو عاكس (دخل كبير بيطلع خرج صغير والعكس)، والفرق بين الاستخدامات هو طريقة التشغيل ونقطة العمل، مش التركيب (ص١٨٦–١٨٧)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ph3-u2-l5-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The name of the pn junction refers to:",
+   "source_pages": "page 181",
+   "options": [
+    "the p region and the n region",
+    "the positive and negative terminals of a battery",
+    "the positive and negative ions inside the transition region",
+    "the anode and the cathode of a diode"
+   ],
+   "correct_index": 0,
+   "answer": "the p region and the n region",
+   "explanation": "اسم وصلة pn معناه منطقة p ومنطقة n، ومش معناه موجب وسالب (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the positive and negative terminals of a battery",
+     "reason": "الأيونات الموجبة والسالبة موجودة في منطقة الانتقال لكن الاسم مش منها (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the positive and negative ions inside the transition region",
+     "reason": "الأنود والكاثود طرفا الدايود ومش معنى اسم وصلة pn (ص١٨٣)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the anode and the cathode of a diode",
+     "reason": "موجب وسالب دي أطراف البطارية مش معنى اسم الوصلة (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "How are the two regions of a pn junction formed?",
+   "source_pages": "page 181",
+   "options": [
+    "Two identical n-type regions are joined with a wire",
+    "Part of an n-type material is converted into p-type, or vice versa",
+    "Two separate pieces of n and p materials are glued together",
+    "A metal is deposited on an insulator"
+   ],
+   "correct_index": 1,
+   "answer": "Part of an n-type material is converted into p-type, or vice versa",
+   "explanation": "المنطقتين مش منطقتين متلزقتين، لكن مادة من النوع n بيتحول جزء منها لنوع p أو العكس (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Two identical n-type regions are joined with a wire",
+     "reason": "منطقتين من نفس النوع مش وصلة pn (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Two separate pieces of n and p materials are glued together",
+     "reason": "الكتاب بينفي إنهم منطقتين متلزقتين ببعض (ص١٨١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A metal is deposited on an insulator",
+     "reason": "ترسيب معدن على عازل مش طريقة تكوين وصلة pn (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Because the hole concentration is high in the p region and low in the n region:",
+   "source_pages": "page 181",
+   "options": [
+    "holes move only under an external battery",
+    "holes stay fixed in the p region",
+    "some holes diffuse from the p region to the n region",
+    "some holes diffuse from the n region to the p region"
+   ],
+   "correct_index": 2,
+   "answer": "some holes diffuse from the p region to the n region",
+   "explanation": "تركيز الفجوات عالي في منطقة p ومنخفض في n، فبعضها بينتشر من p لـ n (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "holes move only under an external battery",
+     "reason": "الفجوات بتنتشر فعلاً مش ثابتة (ص١٨١)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "holes stay fixed in the p region",
+     "reason": "الانتشار بيحصل بدون بطارية خارجية (ص١٨١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "some holes diffuse from the n region to the p region",
+     "reason": "الانتشار بيكون من التركيز العالي للمنخفض، يعني من p لـ n مش العكس (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "When some electrons leave the n region by diffusion, what is uncovered there?",
+   "source_pages": "page 181",
+   "options": [
+    "Nothing, the region stays as it is",
+    "An equal number of negative acceptor ions",
+    "An equal number of holes",
+    "An equal number of positive donor ions"
+   ],
+   "correct_index": 3,
+   "answer": "An equal number of positive donor ions",
+   "explanation": "انتقال الإلكترونات من منطقة n بيكشف عدد مساوي من أيونات المانح الموجبة (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Nothing, the region stays as it is",
+     "reason": "المنطقة بتتغير فعلاً وبتتكشف فيها أيونات (ص١٨١)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "An equal number of negative acceptor ions",
+     "reason": "الفجوات مش اللي بتتكشف في منطقة n (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "An equal number of holes",
+     "reason": "الأيونات السالبة (الآخذ) بتتكشف في منطقة p عند انتقال الفجوات (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The transition (depletion) region of a pn junction is a region that:",
+   "source_pages": "page 181",
+   "options": [
+    "contains positive ions on one side and negative ions on the other, with no electrons or holes",
+    "contains only free electrons",
+    "contains only holes",
+    "contains equal numbers of electrons and holes"
+   ],
+   "correct_index": 0,
+   "answer": "contains positive ions on one side and negative ions on the other, with no electrons or holes",
+   "explanation": "منطقة الانتقال فيها أيونات موجبة على ناحية وسالبة على الناحية التانية، ومفيش فيها إلكترونات ولا فجوات (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "contains only free electrons",
+     "reason": "مفيش فيها إلكترونات حرة (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "contains only holes",
+     "reason": "مفيش فيها فجوات (ص١٨١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "contains equal numbers of electrons and holes",
+     "reason": "مفيش فيها إلكترونات ولا فجوات أصلاً (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The direction of the electric field set up in the transition region is:",
+   "source_pages": "page 181",
+   "options": [
+    "from the negative ions to the positive ions",
+    "from the positive ions to the negative ions",
+    "parallel to the junction surface",
+    "zero everywhere inside the region"
+   ],
+   "correct_index": 1,
+   "answer": "from the positive ions to the negative ions",
+   "explanation": "المجال الكهربي في منطقة الانتقال اتجاهه من الأيونات الموجبة للأيونات السالبة (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "from the negative ions to the positive ions",
+     "reason": "المجال بيتجه من الموجب للسالب مش العكس (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "parallel to the junction surface",
+     "reason": "المجال عمودي على الوصلة مش موازي ليها (ص١٨١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero everywhere inside the region",
+     "reason": "المجال مش صفر، هو اللي بيعمل التيار الانتقالي (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The drift current caused by the field of the transition region:",
+   "source_pages": "page 181",
+   "options": [
+    "has the same direction as the diffusion current",
+    "does not exist in a pn junction",
+    "has a direction opposite to the diffusion current",
+    "increases the diffusion of holes only"
+   ],
+   "correct_index": 2,
+   "answer": "has a direction opposite to the diffusion current",
+   "explanation": "المجال بيعمل تيار انسياب في اتجاه معاكس لتيار الانتشار (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "has the same direction as the diffusion current",
+     "reason": "التيارين متعاكسان مش في نفس الاتجاه (ص١٨١)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "does not exist in a pn junction",
+     "reason": "التيار الانتقالي موجود، وهو أساس اتزان الوصلة (ص١٨١)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "increases the diffusion of holes only",
+     "reason": "التيار الانتقالي بيأثر على الإلكترونات والفجوات (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "At equilibrium, the net current through a pn junction is:",
+   "source_pages": "page 181",
+   "options": [
+    "maximum in the reverse direction",
+    "equal to the diffusion current only",
+    "maximum in the forward direction",
+    "zero, because the forward current balances the reverse current"
+   ],
+   "correct_index": 3,
+   "answer": "zero, because the forward current balances the reverse current",
+   "explanation": "عند الاتزان التيار الأمامي بيتوازن مع التيار العكسي فبيبقى التيار الكلي صفر (ص١٨١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "maximum in the reverse direction",
+     "reason": "التيار مش أقصى في الاتجاه العكسي عند الاتزان (ص١٨١)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "equal to the diffusion current only",
+     "reason": "التيار الكلي صفر، مش تيار الانتشار لوحده (ص١٨١)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "maximum in the forward direction",
+     "reason": "التيار مش أقصى في الاتجاه الأمامي عند الاتزان (ص١٨١)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In forward bias, the p region is connected to:",
+   "source_pages": "page 182",
+   "options": [
+    "the positive terminal of the battery",
+    "the negative terminal of the battery",
+    "the ground only",
+    "nothing, the junction is left open"
+   ],
+   "correct_index": 0,
+   "answer": "the positive terminal of the battery",
+   "explanation": "الانحياز الأمامي: منطقة p بالطرف الموجب للبطارية ومنطقة n بالطرف السالب (ص١٨٢).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the negative terminal of the battery",
+     "reason": "الطرف السالب لمطقة p هو الانحياز العكسي (ص١٨٢)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the ground only",
+     "reason": "الأرضي مش تعريف الانحياز الأمامي (ص١٨٢)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "nothing, the junction is left open",
+     "reason": "الوصلة لازم تتوصل ببطارية في الانحياز الأمامي (ص١٨٢)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In forward bias, the field of the battery:",
+   "source_pages": "page 182",
+   "options": [
+    "has no effect on the internal field",
+    "opposes the internal field of the transition region and weakens it",
+    "reverses the direction of the diffusion current only",
+    "adds to the internal field and strengthens it"
+   ],
+   "correct_index": 1,
+   "answer": "opposes the internal field of the transition region and weakens it",
+   "explanation": "في الانحياز الأمامي مجال البطارية معاكس للمجال الداخلي فبيضعّفه، ولو عكسنا البطارية فالمجالين بيساعدوا بعض (ص١٨٢).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "has no effect on the internal field",
+     "reason": "مجال البطارية بيأثر فعلاً على المجال الداخلي (ص١٨٢)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "reverses the direction of the diffusion current only",
+     "reason": "الأثر الأساسي هو إضعاف المجال الداخلي ومرور تيار (ص١٨٢)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "adds to the internal field and strengthens it",
+     "reason": "التقوية بتحصل في الانحياز العكسي مش الأمامي (ص١٨٢)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The current through a reverse biased pn junction is:",
+   "source_pages": "page 182",
+   "options": [
+    "equal to the forward current",
+    "equal to the diffusion current",
+    "almost zero",
+    "very large"
+   ],
+   "correct_index": 2,
+   "answer": "almost zero",
+   "explanation": "في الانحياز العكسي التيار بيكون تقريبًا صفر (ص١٨٢).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "equal to the forward current",
+     "reason": "التيار العكسي تقريبًا صفر مش مساوي لتيار الانتشار (ص١٨٢)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "equal to the diffusion current",
+     "reason": "التيار العكسي مش مساوي للتيار الأمامي (ص١٨٢)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "very large",
+     "reason": "التيار العكسي صغير جدًا مش كبير (ص١٨٢)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The action of the pn junction is like a switch that is:",
+   "source_pages": "page 182",
+   "options": [
+    "open in the forward direction and closed in the reverse direction",
+    "closed in both directions",
+    "open in both directions",
+    "closed in the forward direction and open in the reverse direction"
+   ],
+   "correct_index": 3,
+   "answer": "closed in the forward direction and open in the reverse direction",
+   "explanation": "وصلة pn زي المفتاح: مقفول أماميًا (موصّل) ومفتوح عكسيًا (غير موصّل) (ص١٨٢، شكل ٨-١٣).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "open in the forward direction and closed in the reverse direction",
+     "reason": "الاتجاه الأمامي هو الموصّل مش المفتوح (ص١٨٢)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "closed in both directions",
+     "reason": "الوصلة مش موصّلة في الاتجاهين (ص١٨٢)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "open in both directions",
+     "reason": "الوصلة مش مفتوحة في الاتجاهين، بتوصّل أماميًا (ص١٨٢)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "An ohmmeter is used to check a pn diode because the diode should have:",
+   "source_pages": "page 182",
+   "options": [
+    "a small resistance in the forward direction and a large resistance in the reverse direction",
+    "a small resistance in both directions",
+    "zero resistance in the reverse direction",
+    "a large resistance in both directions"
+   ],
+   "correct_index": 0,
+   "answer": "a small resistance in the forward direction and a large resistance in the reverse direction",
+   "explanation": "الدايود لازم تكون مقاومته صغيرة في الاتجاه الأمامي وكبيرة في الاتجاه العكسي، وده اللي بنتأكد بيه إنه شغال (ص١٨٢).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a small resistance in both directions",
+     "reason": "المقاومة صغيرة في الاتجاه الأمامي بس مش في الاتجاهين (ص١٨٢)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero resistance in the reverse direction",
+     "reason": "المقاومة العكسية كبيرة مش صفر (ص١٨٢)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a large resistance in both directions",
+     "reason": "المقاومة كبيرة في الاتجاه العكسي بس مش في الاتجاهين (ص١٨٢)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The two terminals shown in the symbol of the diode are:",
+   "source_pages": "page 183",
+   "options": [
+    "the base and the collector",
+    "the cathode and the anode",
+    "the emitter and the base",
+    "the anode and the grid"
+   ],
+   "correct_index": 1,
+   "answer": "the cathode and the anode",
+   "explanation": "رمز الدايود بيوضّح طرفين: الكاثود والأنود (شكل ٨-١٣أ، ص١٨٣).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the base and the collector",
+     "reason": "القاعدة والمجمّع أطراف ترانزستور مش دايود (ص١٨٣)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the emitter and the base",
+     "reason": "الباعث والقاعدة أطراف ترانزستور (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the anode and the grid",
+     "reason": "الشبكة (grid) مش من طرفي الدايود (ص١٨٣)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "To tune a TV or radio receiver to a certain station, we adjust a capacitor so that:",
+   "source_pages": "page 184",
+   "options": [
+    "the receiver voltage equals the station voltage",
+    "the receiver current is zero",
+    "the receiver frequency equals the station frequency (resonance)",
+    "the receiver resistance equals the station resistance"
+   ],
+   "correct_index": 2,
+   "answer": "the receiver frequency equals the station frequency (resonance)",
+   "explanation": "بنضبط قيمة مكثف عشان نضبط تردد المستقبل على تردد المحطة، والحالة دي اسمها الرنين (ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the receiver voltage equals the station voltage",
+     "reason": "التيار مش صفر عند الضبط، الضبط بالرنين (ص١٨٤)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the receiver current is zero",
+     "reason": "الضبط بالتردد مش بالمقاومة (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the receiver resistance equals the station resistance",
+     "reason": "الضبط بالتردد مش بالجهد (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In modern receivers the tuning capacitor is replaced by:",
+   "source_pages": "page 184",
+   "options": [
+    "a coil only",
+    "a forward biased pn diode",
+    "a resistor",
+    "a reverse biased pn diode"
+   ],
+   "correct_index": 3,
+   "answer": "a reverse biased pn diode",
+   "explanation": "في أجهزة الاستقبال الحديثة المكثف بيتستبدل بدايود pn منحاز عكسيًا، والجهاز اسمه فاراكتور (ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a coil only",
+     "reason": "الملف لوحده مش هو البديل المذكور (ص١٨٤)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "a forward biased pn diode",
+     "reason": "الدايود المنحاز أماميًا بيمرر تيار ومش بيعمل عمل مكثف متغير (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a resistor",
+     "reason": "المقاومة مش بديل المكثف في الضبط الإلكتروني (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "As the reverse bias of a pn junction increases, the width of the transition region:",
+   "source_pages": "page 184",
+   "options": [
+    "increases",
+    "decreases",
+    "stays constant",
+    "becomes zero"
+   ],
+   "correct_index": 0,
+   "answer": "increases",
+   "explanation": "عرض منطقة الانتقال بيكبر كل ما الانحياز العكسي يزيد (شكل ٨-١٤، ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "decreases",
+     "reason": "العرض بيكبر مع زيادة جهد العكس مش بيقل (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "stays constant",
+     "reason": "العرض بيتغير مع جهد العكس مش ثابت (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "becomes zero",
+     "reason": "العرض مش بيوصل صفر بزيادة جهد العكس (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The varactor acts as a capacitor because increasing the reverse voltage:",
+   "source_pages": "page 184",
+   "options": [
+    "converts the diode into a resistor",
+    "increases the fixed ionic charge on both sides of the transition region",
+    "decreases the number of ions in the region",
+    "removes the electric field of the region"
+   ],
+   "correct_index": 1,
+   "answer": "increases the fixed ionic charge on both sides of the transition region",
+   "explanation": "زيادة عرض منطقة الانتقال معناها زيادة الشحنة الأيونية الثابتة على ناحيتيها مع جهد العكس، وده عمل المكثف (ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "converts the diode into a resistor",
+     "reason": "الدايود بيفضل دايود، مش بيتحول لمقاومة (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "decreases the number of ions in the region",
+     "reason": "الشحنة الأيونية الثابتة بتزيد مش بتقل (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "removes the electric field of the region",
+     "reason": "المجال الداخلي بيقوى مع جهد العكس مش بيتشال (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The BJT transistor has two types, which are:",
+   "source_pages": "page 184",
+   "options": [
+    "np and pn only",
+    "pnp and nnn",
+    "pnp and npn",
+    "ppn and nnp"
+   ],
+   "correct_index": 2,
+   "answer": "pnp and npn",
+   "explanation": "الترانزستور BJT من نوعي pnp وnpn: منطقة p بعدها n بعدها p، أو n بعدها p بعدها n (شكل ٨-١٥، ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "np and pn only",
+     "reason": "nnn مش نوع ترانزستور (ص١٨٤)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "pnp and nnn",
+     "reason": "ppn وnnp مش من أنواع BJT المذكورة (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ppn and nnp",
+     "reason": "pn لوحده وصلة ثنائية مش ترانزستور بثلاث مناطق (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In a transistor, the first, middle and last regions are called respectively:",
+   "source_pages": "page 184",
+   "options": [
+    "collector, base, emitter",
+    "base, emitter, collector",
+    "emitter, collector, base",
+    "emitter, base, collector"
+   ],
+   "correct_index": 3,
+   "answer": "emitter, base, collector",
+   "explanation": "المنطقة الأولى الباعث E، والأخيرة المجمّع C، والوسطى القاعدة B (ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "collector, base, emitter",
+     "reason": "المجمّع هو المنطقة الأخيرة مش الأولى (ص١٨٤)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "base, emitter, collector",
+     "reason": "القاعدة هي الوسطى مش الأولى (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "emitter, collector, base",
+     "reason": "القاعدة وسطية مش أخيرة (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The thickness of the base region in a transistor is:",
+   "source_pages": "page 184",
+   "options": [
+    "very small",
+    "equal to the collector",
+    "very large",
+    "equal to the emitter"
+   ],
+   "correct_index": 0,
+   "answer": "very small",
+   "explanation": "سُمك القاعدة صغير جدًا، وده اللي بيخلّي α_e قريب من الواحد (ص١٨٤–١٨٥).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "equal to the collector",
+     "reason": "سمكها مش مساوي للمجمّع (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "very large",
+     "reason": "سمكها مش مساوي للباعث (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "equal to the emitter",
+     "reason": "القاعدة رقيقة جدًا مش سميكة (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In an npn transistor, the two junctions are biased so that:",
+   "source_pages": "page 184",
+   "options": [
+    "both junctions are reverse biased",
+    "emitter-base is forward biased and collector-base is reverse biased",
+    "emitter-base is reverse biased and collector-base is forward biased",
+    "both junctions are forward biased"
+   ],
+   "correct_index": 1,
+   "answer": "emitter-base is forward biased and collector-base is reverse biased",
+   "explanation": "في npn أول وصلة (الباعث-القاعدة) منحازة أماميًا، والتانية (المجمّع-القاعدة) منحازة عكسيًا (ص١٨٤).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "both junctions are reverse biased",
+     "reason": "الوصلة التانية عكسية (ص١٨٤)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "emitter-base is reverse biased and collector-base is forward biased",
+     "reason": "العكس هو الصحيح: الباعث-القاعدة أمامي (ص١٨٤)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "both junctions are forward biased",
+     "reason": "الوصلة التانية عكسية مش أمامية (ص١٨٤)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The relation between the transistor currents is:",
+   "source_pages": "page 185",
+   "options": [
+    "I_C = I_E + I_B",
+    "I_E = I_C − I_B",
+    "I_E = I_C + I_B",
+    "I_B = I_C + I_E"
+   ],
+   "correct_index": 2,
+   "answer": "I_E = I_C + I_B",
+   "explanation": "تيار الباعث بيساوي تيار المجمّع زائد تيار القاعدة: I_E = I_C + I_B (ص١٨٥).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "I_C = I_E + I_B",
+     "reason": "الإجابة الصحيحة هي: I_E = I_C + I_B"
+    },
+    {
+     "option_index": 1,
+     "option_text": "I_E = I_C − I_B",
+     "reason": "I_E = I_C + I_B بالجمع مش بالطرح (ص١٨٥)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "I_B = I_C + I_E",
+     "reason": "القاعدة هي الفرق مش المجموع (ص١٨٥)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The distribution constant α_e equals I_C/I_E and its value is:",
+   "source_pages": "page 185",
+   "options": [
+    "close to zero, because the base is very thin",
+    "exactly one in all transistors",
+    "much greater than one",
+    "close to one, because the base is very thin"
+   ],
+   "correct_index": 3,
+   "answer": "close to one, because the base is very thin",
+   "explanation": "α_e = I_C/I_E وقيمته قريبة من الواحد لأن عرض القاعدة صغير جدًا (ص١٨٥).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "close to zero, because the base is very thin",
+     "reason": "α_e أقل من الواحد فعليًا مش مساوي له بالضبط (ص١٨٥)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "exactly one in all transistors",
+     "reason": "α_e أقل من الواحد مش أكبر منه (ص١٨٥)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "much greater than one",
+     "reason": "α_e قريب من الواحد مش من الصفر (ص١٨٥)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The current gain constant β_e equals:",
+   "source_pages": "page 185",
+   "options": [
+    "I_C/I_B",
+    "I_E/I_C",
+    "I_B/I_C",
+    "I_E/I_B"
+   ],
+   "correct_index": 0,
+   "answer": "I_C/I_B",
+   "explanation": "β_e = I_C/I_B وقيمته كبيرة جدًا (ص١٨٥).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "I_E/I_C",
+     "reason": "I_E/I_C ده مقلوب ثابت التوزيع (ص١٨٥)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "I_B/I_C",
+     "reason": "I_B/I_C مقلوب تكبير التيار (ص١٨٥)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "I_E/I_B",
+     "reason": "I_E/I_B مش تعريف β_e (ص١٨٥)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which relation between α_e and β_e is correct?",
+   "source_pages": "page 185",
+   "options": [
+    "β_e = α_e + 1",
+    "β_e = α_e/(1 − α_e)",
+    "β_e = (1 − α_e)/α_e",
+    "β_e = 1 − α_e"
+   ],
+   "correct_index": 1,
+   "answer": "β_e = α_e/(1 − α_e)",
+   "explanation": "من I_C = α_e I_E وI_B = (1 − α_e) I_E ينتج β_e = α_e/(1 − α_e) (ص١٨٥).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "β_e = α_e + 1",
+     "reason": "β_e كبير جدًا مش α_e + 1 (ص١٨٥)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "β_e = (1 − α_e)/α_e",
+     "reason": "المقلوب هو α_e = β_e/(1 + β_e) مش الشكل ده (ص١٨٥)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "β_e = 1 − α_e",
+     "reason": "β_e كبير جدًا مش 1 − α_e (ص١٨٥)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "When the transistor is used as an amplifier, the emitter is connected as:",
+   "source_pages": "page 186",
+   "options": [
+    "open, and the signal is applied to the collector only",
+    "common, and the signal is applied to the emitter only",
+    "common, and a small signal in the base current appears amplified in the collector current",
+    "short circuited to the collector"
+   ],
+   "correct_index": 2,
+   "answer": "common, and a small signal in the base current appears amplified in the collector current",
+   "explanation": "الترانزستور كمكبر بيتوصل والباعث مشترك، وإشارة صغيرة في تيار القاعدة تأثيرها بيظهر مكبّرًا في تيار المجمّع (ص١٨٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "open, and the signal is applied to the collector only",
+     "reason": "الإشارة بتُدخل على القاعدة مش على الباعث (ص١٨٦)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "common, and the signal is applied to the emitter only",
+     "reason": "الباعث مشترك مش مفتوح (ص١٨٦)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "short circuited to the collector",
+     "reason": "الباعث مش متوصل قصرًا بالمجمّع (ص١٨٦)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the collector circuit of a transistor used as a switch, the voltage relation is:",
+   "source_pages": "page 186",
+   "options": [
+    "V_CC = V_CE − I_C R_C",
+    "V_CE = V_CC + I_C R_C",
+    "V_CC = I_C R_C − V_CE",
+    "V_CC = V_CE + I_C R_C"
+   ],
+   "correct_index": 3,
+   "answer": "V_CC = V_CE + I_C R_C",
+   "explanation": "في دايرة المجمّع: V_CC = V_CE + I_C R_C (ص١٨٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "V_CC = V_CE − I_C R_C",
+     "reason": "الإشارة بالسالب مش موجودة في العلاقة (ص١٨٦)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "V_CE = V_CC + I_C R_C",
+     "reason": "V_CE أصغر من V_CC بمقدار I_C R_C (ص١٨٦)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "V_CC = I_C R_C − V_CE",
+     "reason": "العلاقة بالجمع مش بالطرح (ص١٨٦)"
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The name pn junction means the positive and negative regions.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الاسم معناه منطقة p ومنطقة n، ومش معناه موجب وسالب (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The two regions of a pn junction are formed by converting part of one type of material into the other.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "مادة من النوع n بيتحول جزء منها لنوع p أو العكس، مش منطقتين متلزقتين (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Holes diffuse from the n region to the p region because their concentration is higher in the n region.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "تركيز الفجوات أعلى في منطقة p، فبتنتشر من p لـ n (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The transition region contains no electrons and no holes.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "منطقة الانتقال فيها أيونات بس، ومفيش فيها إلكترونات ولا فجوات (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The electric field in the transition region is directed from the negative ions to the positive ions.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المجال اتجاهه من الأيونات الموجبة للأيونات السالبة (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "At equilibrium the net current through the pn junction is zero.",
+   "source_pages": "page 181",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "التيار الأمامي بيتوازن مع العكسي فبيبقى التيار الكلي صفر (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In reverse bias the field of the battery and the internal field of the junction aid each other.",
+   "source_pages": "page 182",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "لو عكسنا البطارية فالمجالين بيساعدوا بعض، والتيار تقريبًا صفر (ص١٨٢)."
+  },
+  {
+   "id": "ph3-u2-l5-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A forward biased diode acts as a closed switch.",
+   "source_pages": "page 183",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الدايود أماميًا بيعمل عمل مفتاح مقفول (شكل ٨-١٣ب، ص١٨٣)."
+  },
+  {
+   "id": "ph3-u2-l5-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A good diode has a large resistance in the forward direction.",
+   "source_pages": "page 182",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الدايود مقاومته صغيرة أماميًا وكبيرة عكسيًا (ص١٨٢)."
+  },
+  {
+   "id": "ph3-u2-l5-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Increasing the reverse bias decreases the width of the transition region.",
+   "source_pages": "page 184",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "عرض منطقة الانتقال بيكبر مع زيادة الانحياز العكسي (شكل ٨-١٤، ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In an npn transistor the collector-base junction is reverse biased.",
+   "source_pages": "page 184",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "في npn الوصلة التانية (المجمّع-القاعدة) منحازة عكسيًا (ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A transistor can act as an inverter, giving a small output when the input is large.",
+   "source_pages": "page 187",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الترانزستور بيعمل عمل عاكس: الخرج V_CE صغير لما الدخل كبير (ص١٨٧)."
+  },
+  {
+   "id": "ph3-u2-l5-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The region between the p and n regions that contains positive ions on one side and negative ions on the other, with no electrons or holes, is called the .............. region.",
+   "source_pages": "page 181",
+   "options": [],
+   "answers": [
+    "transition",
+    "depletion",
+    "transition region",
+    "منطقة الانتقال",
+    "النفاد"
+   ],
+   "explanation": "المنطقة دي اسمها منطقة الانتقال أو النفاد (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "At equilibrium, the net current through a pn junction is ..............",
+   "source_pages": "page 181",
+   "options": [],
+   "answers": [
+    "zero",
+    "صفر"
+   ],
+   "explanation": "عند الاتزان التيار الكلي صفر (ص١٨١)."
+  },
+  {
+   "id": "ph3-u2-l5-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "When the p region is connected to the positive terminal of the battery, the junction is said to be .............. biased.",
+   "source_pages": "page 182",
+   "options": [],
+   "answers": [
+    "forward",
+    "أماميًا",
+    "أمامي",
+    "forward biased"
+   ],
+   "explanation": "الحالة دي هي الانحياز الأمامي (ص١٨٢)."
+  },
+  {
+   "id": "ph3-u2-l5-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A reverse biased pn junction has a .............. resistance.",
+   "source_pages": "page 182",
+   "options": [],
+   "answers": [
+    "large",
+    "big",
+    "كبيرة",
+    "كبير"
+   ],
+   "explanation": "مقاومة الدايود كبيرة في الاتجاه العكسي (ص١٨٢)."
+  },
+  {
+   "id": "ph3-u2-l5-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The symbol of the diode shows two terminals: the anode and the ..............",
+   "source_pages": "page 183",
+   "options": [],
+   "answers": [
+    "cathode",
+    "الكاثود"
+   ],
+   "explanation": "رمز الدايود بيوضّح الأنود والكاثود (شكل ٨-١٣أ، ص١٨٣)."
+  },
+  {
+   "id": "ph3-u2-l5-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The reverse biased pn diode used for electronic tuning is called a ..............",
+   "source_pages": "page 184",
+   "options": [],
+   "answers": [
+    "varactor",
+    "فاراكتور"
+   ],
+   "explanation": "الجهاز اسمه فاراكتور (ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The bipolar junction transistor has two types: pnp and ..............",
+   "source_pages": "page 184",
+   "options": [],
+   "answers": [
+    "npn"
+   ],
+   "explanation": "نوعا BJT هما pnp وnpn (ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The first region of a transistor is called the ..............",
+   "source_pages": "page 184",
+   "options": [],
+   "answers": [
+    "emitter",
+    "الباعث"
+   ],
+   "explanation": "المنطقة الأولى اسمها الباعث (Emitter - E) (ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The middle region of a transistor is called the ..............",
+   "source_pages": "page 184",
+   "options": [],
+   "answers": [
+    "base",
+    "القاعدة"
+   ],
+   "explanation": "المنطقة الوسطى اسمها القاعدة (Base - B) (ص١٨٤)."
+  },
+  {
+   "id": "ph3-u2-l5-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The relation between the transistor currents is I_E = I_C + ..............",
+   "source_pages": "page 185",
+   "options": [],
+   "answers": [
+    "I_B",
+    "IB",
+    "I B"
+   ],
+   "explanation": "I_E = I_C + I_B (ص١٨٥)."
+  },
+  {
+   "id": "ph3-u2-l5-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The current gain of a transistor is β_e = ..............",
+   "source_pages": "page 185",
+   "options": [],
+   "answers": [
+    "I_C/I_B",
+    "IC/IB"
+   ],
+   "explanation": "β_e = I_C/I_B (ص١٨٥)."
+  },
+  {
+   "id": "ph3-u2-l5-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "When the transistor acts as a closed switch, V_CE reaches its lowest value of about .............. volt.",
+   "source_pages": "page 187",
+   "options": [],
+   "answers": [
+    "0.2",
+    "٠.٢",
+    "0.2 V",
+    "0.2 volt"
+   ],
+   "explanation": "أقل قيمة لـ V_CE حوالي ٠.٢ فولت (ص١٨٧)."
+  },
+  {
+   "id": "ph3-u2-l5-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how the transition region is formed in a pn junction, and why it contains no electrons or holes.",
+   "source_pages": "page 181",
+   "options": [],
+   "correct_answer": "الفجوات في منطقة p تركيزها عالي وفي منطقة n منخفض، فبعضها بينتشر من p لـ n، والإلكترونات في منطقة n تركيزها عالي فبعضها بينتشر من n لـ p. وبما إن كل منطقة متعادلة، فانتقال بعض الإلكترونات من n بيكشف عدد مساوي من أيونات المانح الموجبة، وانتقال بعض الفجوات من p بيكشف عدد مساوي من أيونات الآخذ السالبة. فالنتيجة منطقة في النص فيها أيونات موجبة على ناحية وسالبة على الناحية التانية، ومفيش فيها إلكترونات ولا فجوات، لأن الإلكترونات اللي دخلت اتحدت مع الفجوات وبقت جزء من الأيونات الثابتة، واللي فضل في المنطقة شحنة أيونية ثابتة بس.",
+   "rubric": [
+    {
+     "criterion": "يذكر انتشار الفجوات من p لـ n والإلكترونات من n لـ p",
+     "points": 2
+    },
+    {
+     "criterion": "يربط التعادل الكهربي بكشف أيونات المانح والآخذ",
+     "points": 1
+    },
+    {
+     "criterion": "يصف منطقة الانتقال كأيونات موجبة وسالبة بدون حاملات حرة",
+     "points": 1
+    }
+   ],
+   "explanation": "تكوين منطقة الانتقال في ص١٨١."
+  },
+  {
+   "id": "ph3-u2-l5-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Compare the forward bias and the reverse bias of a pn junction in terms of the fields and the current.",
+   "source_pages": "page 182",
+   "options": [],
+   "correct_answer": "في الانحياز الأمامي، منطقة p تتوصل بالطرف الموجب للبطارية ومنطقة n بالطرف السالب، فمجال البطارية معاكس للمجال الداخلي في منطقة الانتقال وبيضعّفه، وبيمر تيار كلي. وفي الانحياز العكسي بنعكس البطارية، فالمجالين بيساعدوا بعض والمجال الداخلي بيقوى، والتيار بيكون تقريبًا صفر.",
+   "rubric": [
+    {
+     "criterion": "يحدد توصيل القطبين في الانحياز الأمامي",
+     "points": 2
+    },
+    {
+     "criterion": "يقارن اتجاه مجال البطارية بالمجال الداخلي في الحالتين",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر مرور التيار أماميًا وانعدامه تقريبًا عكسيًا",
+     "points": 1
+    }
+   ],
+   "explanation": "الانحياز الأمامي والعكسي في ص١٨٢."
+  },
+  {
+   "id": "ph3-u2-l5-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why is the action of a pn junction like a switch, and how can you check that a diode is working?",
+   "source_pages": "page 182",
+   "options": [],
+   "correct_answer": "الوصلة بتوصّل التيار في الاتجاه الأمامي (مفتاح مقفول) وتمنعه تقريبًا في الاتجاه العكسي (مفتاح مفتوح)، فسلوكها زي المفتاح. وللتأكد إن الدايود شغال بنستخدم جهاز قياس المقاومة (أوميتر): لازم تكون مقاومته صغيرة في الاتجاه الأمامي وكبيرة في الاتجاه العكسي.",
+   "rubric": [
+    {
+     "criterion": "يشبّه الوصلة بمفتاح مقفول أماميًا ومفتوح عكسيًا",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر استخدام الأوميتر",
+     "points": 1
+    },
+    {
+     "criterion": "يحدد المقاومة الصغيرة أماميًا والكبيرة عكسيًا",
+     "points": 1
+    }
+   ],
+   "explanation": "المفتاح والفحص بالأوميتر في ص١٨٢–١٨٣."
+  },
+  {
+   "id": "ph3-u2-l5-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain electronic tuning using a varactor.",
+   "source_pages": "page 184",
+   "options": [],
+   "correct_answer": "عشان نضبط تليفزيون أو راديو على محطة معيّنة بنضبط قيمة مكثف عشان تردد المستقبل يساوي تردد المحطة، والحالة دي اسمها الرنين. وفي أجهزة الاستقبال الحديثة بيتستبدل المكثف بدايود pn منحاز عكسيًا. وعرض منطقة الانتقال بيكبر مع زيادة جهد العكس، وزيادة العرض معناها زيادة الشحنة الأيونية الثابتة على ناحيتي المنطقة، وده بيعمل عمل المكثف. فبنغيّر قيمة المكثف بالتحكم في جهد العكس، والعملية اسمها الضبط الإلكتروني والجهاز اسمه فاراكتور.",
+   "rubric": [
+    {
+     "criterion": "يشرح فكرة الرنين وضبط التردد",
+     "points": 2
+    },
+    {
+     "criterion": "يربط عرض منطقة الانتقال بجهد العكس",
+     "points": 1
+    },
+    {
+     "criterion": "يفسّر عمل المكثف بالشحنة الأيونية الثابتة",
+     "points": 1
+    },
+    {
+     "criterion": "يسمّي الجهاز فاراكتور",
+     "points": 1
+    }
+   ],
+   "explanation": "الضبط الإلكتروني في ص١٨٤."
+  },
+  {
+   "id": "ph3-u2-l5-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the structure of a bipolar junction transistor and the biasing of its two junctions in an npn transistor.",
+   "source_pages": "page 184",
+   "options": [],
+   "correct_answer": "الترانزستور BJT بيتكوّن من ثلاث مناطق: نوع pnp (منطقة p بعدها n بعدها p) أو npn (منطقة n بعدها p بعدها n). المنطقة الأولى الباعث E، والأخيرة المجمّع C، والوسطى القاعدة B، وسمك القاعدة صغير جدًا. وفي حالة npn، أول وصلة pn (الباعث-القاعدة) بتكون منحازة أماميًا، والوصلة التانية (المجمّع-القاعدة) منحازة عكسيًا.",
+   "rubric": [
+    {
+     "criterion": "يذكر النوعين pnp وnpn بترتيب المناطق",
+     "points": 2
+    },
+    {
+     "criterion": "يسمّي الأطراف الثلاثة",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر أن القاعدة رقيقة",
+     "points": 1
+    },
+    {
+     "criterion": "يحدد انحياز الوصلتين في npn",
+     "points": 1
+    }
+   ],
+   "explanation": "تركيب الترانزستور في ص١٨٤."
+  },
+  {
+   "id": "ph3-u2-l5-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Derive the relation between α_e and β_e of a transistor and explain why α_e is close to one.",
+   "source_pages": "page 185",
+   "options": [],
+   "correct_answer": "تيار الباعث بيساوي مجموع تيار المجمّع وتيار القاعدة: I_E = I_C + I_B. وثابت التوزيع α_e = I_C/I_E، وتكبير التيار β_e = I_C/I_B. ومن I_C = α_e I_E وI_B = (1 − α_e) I_E، يبقى β_e = I_C/I_B = α_e I_E / ((1 − α_e) I_E) = α_e/(1 − α_e)، ومنها α_e = β_e/(1 + β_e). وα_e قريب من الواحد لأن عرض القاعدة صغير جدًا، فنسبة صغيرة بس من إلكترونات الباعث بتتستهلك في إعادة الاتحاد مع فجوات القاعدة، وأغلبها بيوصل للمجمّع.",
+   "rubric": [
+    {
+     "criterion": "يبدأ من I_E = I_C + I_B",
+     "points": 2
+    },
+    {
+     "criterion": "يعرّف α_e وβ_e",
+     "points": 1
+    },
+    {
+     "criterion": "يستنتج β_e = α_e/(1 − α_e)",
+     "points": 1
+    },
+    {
+     "criterion": "يفسّر قرب α_e من الواحد برقة القاعدة",
+     "points": 1
+    }
+   ],
+   "explanation": "تيارات الترانزستور والثوابت في ص١٨٥."
+  },
+  {
+   "id": "ph3-u2-l5-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how a transistor works as an amplifier.",
+   "source_pages": "page 186",
+   "options": [],
+   "correct_answer": "بيتوصل الترانزستور والباعث مشترك، وبيُستخدم كمكبّر للتيار والقدرة. لما بنحط إشارة كهربية صغيرة زي خرج مايكروفون في تيار القاعدة، تأثيرها بيظهر مكبّرًا في تيار المجمّع، واللي اسمه فعل الترانزستور (transistor action). وده لأن تيار المجمّع بيعتمد على تيار القاعدة بمعامل التكبير β_e اللي قيمته كبيرة جدًا.",
+   "rubric": [
+    {
+     "criterion": "يذكر أن الباعث مشترك",
+     "points": 2
+    },
+    {
+     "criterion": "يحدد الإشارة الصغيرة في تيار القاعدة",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر ظهورها مكبّرة في تيار المجمّع",
+     "points": 1
+    },
+    {
+     "criterion": "يسمّي فعل الترانزستور",
+     "points": 1
+    }
+   ],
+   "explanation": "الترانزستور كمكبر في ص١٨٦."
+  },
+  {
+   "id": "ph3-u2-l5-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how a transistor works as a switch and as an inverter.",
+   "source_pages": "page 187",
+   "options": [],
+   "correct_answer": "في دايرة المجمّع V_CC = V_CE + I_C R_C. لو الدخل على القاعدة V_in موجب وكبير، تيار المجمّع I_C بيكون كبير، ففرق الجهد I_C R_C على المقاومة كبير، وبالتالي V_CE بيكون صغير (حوالي ٠.٢ فولت) والترانزستور بيعمل عمل مفتاح مقفول. ولو جهد القاعدة موجب وصغير أو سالب، تيار المجمّع بيتوقف، فـ I_C R_C صفر أو صغير جدًا، وV_CE بيكون كبير ويكاد يساوي V_CC، والترانزستور بيعمل عمل مفتاح مفتوح. وبكده الخرج V_CE صغير لما الدخل كبير وكبير لما الدخل صغير، فالترانزستور بيعمل عمل عاكس.",
+   "rubric": [
+    {
+     "criterion": "يستخدم V_CC = V_CE + I_C R_C",
+     "points": 2
+    },
+    {
+     "criterion": "يفسّر حالة المفتاح المقفول بدخل كبير وخرج صغير",
+     "points": 1
+    },
+    {
+     "criterion": "يفسّر حالة المفتاح المفتوح بدخل صغير أو سالب",
+     "points": 1
+    },
+    {
+     "criterion": "يستنتج سلوك العاكس",
+     "points": 1
+    }
+   ],
+   "explanation": "الترانزستور كمفتاح وعاكس في ص١٨٦–١٨٧."
+  }
+ ],
+ "exams": [
+  {
+   "id": "ph3-u2-l5-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The name of the pn junction refers to:",
+      "source_pages": "page 181",
+      "options": [
+       "the p region and the n region",
+       "the positive and negative terminals of a battery",
+       "the positive and negative ions inside the transition region",
+       "the anode and the cathode of a diode"
+      ],
+      "correct_index": 0,
+      "answer": "the p region and the n region",
+      "explanation": "اسم وصلة pn معناه منطقة p ومنطقة n، ومش معناه موجب وسالب (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the positive and negative terminals of a battery",
+        "reason": "الأيونات الموجبة والسالبة موجودة في منطقة الانتقال لكن الاسم مش منها (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the positive and negative ions inside the transition region",
+        "reason": "الأنود والكاثود طرفا الدايود ومش معنى اسم وصلة pn (ص١٨٣)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the anode and the cathode of a diode",
+        "reason": "موجب وسالب دي أطراف البطارية مش معنى اسم الوصلة (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The drift current caused by the field of the transition region:",
+      "source_pages": "page 181",
+      "options": [
+       "has the same direction as the diffusion current",
+       "does not exist in a pn junction",
+       "has a direction opposite to the diffusion current",
+       "increases the diffusion of holes only"
+      ],
+      "correct_index": 2,
+      "answer": "has a direction opposite to the diffusion current",
+      "explanation": "المجال بيعمل تيار انسياب في اتجاه معاكس لتيار الانتشار (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "has the same direction as the diffusion current",
+        "reason": "التيارين متعاكسان مش في نفس الاتجاه (ص١٨١)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "does not exist in a pn junction",
+        "reason": "التيار الانتقالي موجود، وهو أساس اتزان الوصلة (ص١٨١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "increases the diffusion of holes only",
+        "reason": "التيار الانتقالي بيأثر على الإلكترونات والفجوات (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "An ohmmeter is used to check a pn diode because the diode should have:",
+      "source_pages": "page 182",
+      "options": [
+       "a small resistance in the forward direction and a large resistance in the reverse direction",
+       "a small resistance in both directions",
+       "zero resistance in the reverse direction",
+       "a large resistance in both directions"
+      ],
+      "correct_index": 0,
+      "answer": "a small resistance in the forward direction and a large resistance in the reverse direction",
+      "explanation": "الدايود لازم تكون مقاومته صغيرة في الاتجاه الأمامي وكبيرة في الاتجاه العكسي، وده اللي بنتأكد بيه إنه شغال (ص١٨٢).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a small resistance in both directions",
+        "reason": "المقاومة صغيرة في الاتجاه الأمامي بس مش في الاتجاهين (ص١٨٢)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero resistance in the reverse direction",
+        "reason": "المقاومة العكسية كبيرة مش صفر (ص١٨٢)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a large resistance in both directions",
+        "reason": "المقاومة كبيرة في الاتجاه العكسي بس مش في الاتجاهين (ص١٨٢)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The BJT transistor has two types, which are:",
+      "source_pages": "page 184",
+      "options": [
+       "np and pn only",
+       "pnp and nnn",
+       "pnp and npn",
+       "ppn and nnp"
+      ],
+      "correct_index": 2,
+      "answer": "pnp and npn",
+      "explanation": "الترانزستور BJT من نوعي pnp وnpn: منطقة p بعدها n بعدها p، أو n بعدها p بعدها n (شكل ٨-١٥، ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "np and pn only",
+        "reason": "nnn مش نوع ترانزستور (ص١٨٤)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "pnp and nnn",
+        "reason": "ppn وnnp مش من أنواع BJT المذكورة (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ppn and nnp",
+        "reason": "pn لوحده وصلة ثنائية مش ترانزستور بثلاث مناطق (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The current gain constant β_e equals:",
+      "source_pages": "page 185",
+      "options": [
+       "I_C/I_B",
+       "I_E/I_C",
+       "I_B/I_C",
+       "I_E/I_B"
+      ],
+      "correct_index": 0,
+      "answer": "I_C/I_B",
+      "explanation": "β_e = I_C/I_B وقيمته كبيرة جدًا (ص١٨٥).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "I_E/I_C",
+        "reason": "I_E/I_C ده مقلوب ثابت التوزيع (ص١٨٥)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "I_B/I_C",
+        "reason": "I_B/I_C مقلوب تكبير التيار (ص١٨٥)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "I_E/I_B",
+        "reason": "I_E/I_B مش تعريف β_e (ص١٨٥)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Holes diffuse from the n region to the p region because their concentration is higher in the n region.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "تركيز الفجوات أعلى في منطقة p، فبتنتشر من p لـ n (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A good diode has a large resistance in the forward direction.",
+      "source_pages": "page 182",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الدايود مقاومته صغيرة أماميًا وكبيرة عكسيًا (ص١٨٢)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "When the p region is connected to the positive terminal of the battery, the junction is said to be .............. biased.",
+      "source_pages": "page 182",
+      "options": [],
+      "answers": [
+       "forward",
+       "أماميًا",
+       "أمامي",
+       "forward biased"
+      ],
+      "explanation": "الحالة دي هي الانحياز الأمامي (ص١٨٢)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The middle region of a transistor is called the ..............",
+      "source_pages": "page 184",
+      "options": [],
+      "answers": [
+       "base",
+       "القاعدة"
+      ],
+      "explanation": "المنطقة الوسطى اسمها القاعدة (Base - B) (ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why is the action of a pn junction like a switch, and how can you check that a diode is working?",
+      "source_pages": "page 182",
+      "options": [],
+      "correct_answer": "الوصلة بتوصّل التيار في الاتجاه الأمامي (مفتاح مقفول) وتمنعه تقريبًا في الاتجاه العكسي (مفتاح مفتوح)، فسلوكها زي المفتاح. وللتأكد إن الدايود شغال بنستخدم جهاز قياس المقاومة (أوميتر): لازم تكون مقاومته صغيرة في الاتجاه الأمامي وكبيرة في الاتجاه العكسي.",
+      "rubric": [
+       {
+        "criterion": "يشبّه الوصلة بمفتاح مقفول أماميًا ومفتوح عكسيًا",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر استخدام الأوميتر",
+        "points": 1
+       },
+       {
+        "criterion": "يحدد المقاومة الصغيرة أماميًا والكبيرة عكسيًا",
+        "points": 1
+       }
+      ],
+      "explanation": "المفتاح والفحص بالأوميتر في ص١٨٢–١٨٣."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "How are the two regions of a pn junction formed?",
+      "source_pages": "page 181",
+      "options": [
+       "Two identical n-type regions are joined with a wire",
+       "Part of an n-type material is converted into p-type, or vice versa",
+       "Two separate pieces of n and p materials are glued together",
+       "A metal is deposited on an insulator"
+      ],
+      "correct_index": 1,
+      "answer": "Part of an n-type material is converted into p-type, or vice versa",
+      "explanation": "المنطقتين مش منطقتين متلزقتين، لكن مادة من النوع n بيتحول جزء منها لنوع p أو العكس (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Two identical n-type regions are joined with a wire",
+        "reason": "منطقتين من نفس النوع مش وصلة pn (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Two separate pieces of n and p materials are glued together",
+        "reason": "الكتاب بينفي إنهم منطقتين متلزقتين ببعض (ص١٨١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "A metal is deposited on an insulator",
+        "reason": "ترسيب معدن على عازل مش طريقة تكوين وصلة pn (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "At equilibrium, the net current through a pn junction is:",
+      "source_pages": "page 181",
+      "options": [
+       "maximum in the reverse direction",
+       "equal to the diffusion current only",
+       "maximum in the forward direction",
+       "zero, because the forward current balances the reverse current"
+      ],
+      "correct_index": 3,
+      "answer": "zero, because the forward current balances the reverse current",
+      "explanation": "عند الاتزان التيار الأمامي بيتوازن مع التيار العكسي فبيبقى التيار الكلي صفر (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "maximum in the reverse direction",
+        "reason": "التيار مش أقصى في الاتجاه العكسي عند الاتزان (ص١٨١)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "equal to the diffusion current only",
+        "reason": "التيار الكلي صفر، مش تيار الانتشار لوحده (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "maximum in the forward direction",
+        "reason": "التيار مش أقصى في الاتجاه الأمامي عند الاتزان (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The two terminals shown in the symbol of the diode are:",
+      "source_pages": "page 183",
+      "options": [
+       "the base and the collector",
+       "the cathode and the anode",
+       "the emitter and the base",
+       "the anode and the grid"
+      ],
+      "correct_index": 1,
+      "answer": "the cathode and the anode",
+      "explanation": "رمز الدايود بيوضّح طرفين: الكاثود والأنود (شكل ٨-١٣أ، ص١٨٣).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the base and the collector",
+        "reason": "القاعدة والمجمّع أطراف ترانزستور مش دايود (ص١٨٣)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the emitter and the base",
+        "reason": "الباعث والقاعدة أطراف ترانزستور (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the anode and the grid",
+        "reason": "الشبكة (grid) مش من طرفي الدايود (ص١٨٣)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In a transistor, the first, middle and last regions are called respectively:",
+      "source_pages": "page 184",
+      "options": [
+       "collector, base, emitter",
+       "base, emitter, collector",
+       "emitter, collector, base",
+       "emitter, base, collector"
+      ],
+      "correct_index": 3,
+      "answer": "emitter, base, collector",
+      "explanation": "المنطقة الأولى الباعث E، والأخيرة المجمّع C، والوسطى القاعدة B (ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "collector, base, emitter",
+        "reason": "المجمّع هو المنطقة الأخيرة مش الأولى (ص١٨٤)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "base, emitter, collector",
+        "reason": "القاعدة هي الوسطى مش الأولى (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "emitter, collector, base",
+        "reason": "القاعدة وسطية مش أخيرة (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which relation between α_e and β_e is correct?",
+      "source_pages": "page 185",
+      "options": [
+       "β_e = α_e + 1",
+       "β_e = α_e/(1 − α_e)",
+       "β_e = (1 − α_e)/α_e",
+       "β_e = 1 − α_e"
+      ],
+      "correct_index": 1,
+      "answer": "β_e = α_e/(1 − α_e)",
+      "explanation": "من I_C = α_e I_E وI_B = (1 − α_e) I_E ينتج β_e = α_e/(1 − α_e) (ص١٨٥).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "β_e = α_e + 1",
+        "reason": "β_e كبير جدًا مش α_e + 1 (ص١٨٥)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "β_e = (1 − α_e)/α_e",
+        "reason": "المقلوب هو α_e = β_e/(1 + β_e) مش الشكل ده (ص١٨٥)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "β_e = 1 − α_e",
+        "reason": "β_e كبير جدًا مش 1 − α_e (ص١٨٥)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The transition region contains no electrons and no holes.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "منطقة الانتقال فيها أيونات بس، ومفيش فيها إلكترونات ولا فجوات (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Increasing the reverse bias decreases the width of the transition region.",
+      "source_pages": "page 184",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "عرض منطقة الانتقال بيكبر مع زيادة الانحياز العكسي (شكل ٨-١٤، ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A reverse biased pn junction has a .............. resistance.",
+      "source_pages": "page 182",
+      "options": [],
+      "answers": [
+       "large",
+       "big",
+       "كبيرة",
+       "كبير"
+      ],
+      "explanation": "مقاومة الدايود كبيرة في الاتجاه العكسي (ص١٨٢)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The relation between the transistor currents is I_E = I_C + ..............",
+      "source_pages": "page 185",
+      "options": [],
+      "answers": [
+       "I_B",
+       "IB",
+       "I B"
+      ],
+      "explanation": "I_E = I_C + I_B (ص١٨٥)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain electronic tuning using a varactor.",
+      "source_pages": "page 184",
+      "options": [],
+      "correct_answer": "عشان نضبط تليفزيون أو راديو على محطة معيّنة بنضبط قيمة مكثف عشان تردد المستقبل يساوي تردد المحطة، والحالة دي اسمها الرنين. وفي أجهزة الاستقبال الحديثة بيتستبدل المكثف بدايود pn منحاز عكسيًا. وعرض منطقة الانتقال بيكبر مع زيادة جهد العكس، وزيادة العرض معناها زيادة الشحنة الأيونية الثابتة على ناحيتي المنطقة، وده بيعمل عمل المكثف. فبنغيّر قيمة المكثف بالتحكم في جهد العكس، والعملية اسمها الضبط الإلكتروني والجهاز اسمه فاراكتور.",
+      "rubric": [
+       {
+        "criterion": "يشرح فكرة الرنين وضبط التردد",
+        "points": 2
+       },
+       {
+        "criterion": "يربط عرض منطقة الانتقال بجهد العكس",
+        "points": 1
+       },
+       {
+        "criterion": "يفسّر عمل المكثف بالشحنة الأيونية الثابتة",
+        "points": 1
+       },
+       {
+        "criterion": "يسمّي الجهاز فاراكتور",
+        "points": 1
+       }
+      ],
+      "explanation": "الضبط الإلكتروني في ص١٨٤."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Because the hole concentration is high in the p region and low in the n region:",
+      "source_pages": "page 181",
+      "options": [
+       "holes move only under an external battery",
+       "holes stay fixed in the p region",
+       "some holes diffuse from the p region to the n region",
+       "some holes diffuse from the n region to the p region"
+      ],
+      "correct_index": 2,
+      "answer": "some holes diffuse from the p region to the n region",
+      "explanation": "تركيز الفجوات عالي في منطقة p ومنخفض في n، فبعضها بينتشر من p لـ n (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "holes move only under an external battery",
+        "reason": "الفجوات بتنتشر فعلاً مش ثابتة (ص١٨١)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "holes stay fixed in the p region",
+        "reason": "الانتشار بيحصل بدون بطارية خارجية (ص١٨١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "some holes diffuse from the n region to the p region",
+        "reason": "الانتشار بيكون من التركيز العالي للمنخفض، يعني من p لـ n مش العكس (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In forward bias, the p region is connected to:",
+      "source_pages": "page 182",
+      "options": [
+       "the positive terminal of the battery",
+       "the negative terminal of the battery",
+       "the ground only",
+       "nothing, the junction is left open"
+      ],
+      "correct_index": 0,
+      "answer": "the positive terminal of the battery",
+      "explanation": "الانحياز الأمامي: منطقة p بالطرف الموجب للبطارية ومنطقة n بالطرف السالب (ص١٨٢).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the negative terminal of the battery",
+        "reason": "الطرف السالب لمطقة p هو الانحياز العكسي (ص١٨٢)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the ground only",
+        "reason": "الأرضي مش تعريف الانحياز الأمامي (ص١٨٢)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "nothing, the junction is left open",
+        "reason": "الوصلة لازم تتوصل ببطارية في الانحياز الأمامي (ص١٨٢)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "To tune a TV or radio receiver to a certain station, we adjust a capacitor so that:",
+      "source_pages": "page 184",
+      "options": [
+       "the receiver voltage equals the station voltage",
+       "the receiver current is zero",
+       "the receiver frequency equals the station frequency (resonance)",
+       "the receiver resistance equals the station resistance"
+      ],
+      "correct_index": 2,
+      "answer": "the receiver frequency equals the station frequency (resonance)",
+      "explanation": "بنضبط قيمة مكثف عشان نضبط تردد المستقبل على تردد المحطة، والحالة دي اسمها الرنين (ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the receiver voltage equals the station voltage",
+        "reason": "التيار مش صفر عند الضبط، الضبط بالرنين (ص١٨٤)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the receiver current is zero",
+        "reason": "الضبط بالتردد مش بالمقاومة (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the receiver resistance equals the station resistance",
+        "reason": "الضبط بالتردد مش بالجهد (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The thickness of the base region in a transistor is:",
+      "source_pages": "page 184",
+      "options": [
+       "very small",
+       "equal to the collector",
+       "very large",
+       "equal to the emitter"
+      ],
+      "correct_index": 0,
+      "answer": "very small",
+      "explanation": "سُمك القاعدة صغير جدًا، وده اللي بيخلّي α_e قريب من الواحد (ص١٨٤–١٨٥).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "equal to the collector",
+        "reason": "سمكها مش مساوي للمجمّع (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "very large",
+        "reason": "سمكها مش مساوي للباعث (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "equal to the emitter",
+        "reason": "القاعدة رقيقة جدًا مش سميكة (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When the transistor is used as an amplifier, the emitter is connected as:",
+      "source_pages": "page 186",
+      "options": [
+       "open, and the signal is applied to the collector only",
+       "common, and the signal is applied to the emitter only",
+       "common, and a small signal in the base current appears amplified in the collector current",
+       "short circuited to the collector"
+      ],
+      "correct_index": 2,
+      "answer": "common, and a small signal in the base current appears amplified in the collector current",
+      "explanation": "الترانزستور كمكبر بيتوصل والباعث مشترك، وإشارة صغيرة في تيار القاعدة تأثيرها بيظهر مكبّرًا في تيار المجمّع (ص١٨٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "open, and the signal is applied to the collector only",
+        "reason": "الإشارة بتُدخل على القاعدة مش على الباعث (ص١٨٦)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "common, and the signal is applied to the emitter only",
+        "reason": "الباعث مشترك مش مفتوح (ص١٨٦)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "short circuited to the collector",
+        "reason": "الباعث مش متوصل قصرًا بالمجمّع (ص١٨٦)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The electric field in the transition region is directed from the negative ions to the positive ions.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المجال اتجاهه من الأيونات الموجبة للأيونات السالبة (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In an npn transistor the collector-base junction is reverse biased.",
+      "source_pages": "page 184",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "في npn الوصلة التانية (المجمّع-القاعدة) منحازة عكسيًا (ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The symbol of the diode shows two terminals: the anode and the ..............",
+      "source_pages": "page 183",
+      "options": [],
+      "answers": [
+       "cathode",
+       "الكاثود"
+      ],
+      "explanation": "رمز الدايود بيوضّح الأنود والكاثود (شكل ٨-١٣أ، ص١٨٣)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The current gain of a transistor is β_e = ..............",
+      "source_pages": "page 185",
+      "options": [],
+      "answers": [
+       "I_C/I_B",
+       "IC/IB"
+      ],
+      "explanation": "β_e = I_C/I_B (ص١٨٥)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the structure of a bipolar junction transistor and the biasing of its two junctions in an npn transistor.",
+      "source_pages": "page 184",
+      "options": [],
+      "correct_answer": "الترانزستور BJT بيتكوّن من ثلاث مناطق: نوع pnp (منطقة p بعدها n بعدها p) أو npn (منطقة n بعدها p بعدها n). المنطقة الأولى الباعث E، والأخيرة المجمّع C، والوسطى القاعدة B، وسمك القاعدة صغير جدًا. وفي حالة npn، أول وصلة pn (الباعث-القاعدة) بتكون منحازة أماميًا، والوصلة التانية (المجمّع-القاعدة) منحازة عكسيًا.",
+      "rubric": [
+       {
+        "criterion": "يذكر النوعين pnp وnpn بترتيب المناطق",
+        "points": 2
+       },
+       {
+        "criterion": "يسمّي الأطراف الثلاثة",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر أن القاعدة رقيقة",
+        "points": 1
+       },
+       {
+        "criterion": "يحدد انحياز الوصلتين في npn",
+        "points": 1
+       }
+      ],
+      "explanation": "تركيب الترانزستور في ص١٨٤."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "When some electrons leave the n region by diffusion, what is uncovered there?",
+      "source_pages": "page 181",
+      "options": [
+       "Nothing, the region stays as it is",
+       "An equal number of negative acceptor ions",
+       "An equal number of holes",
+       "An equal number of positive donor ions"
+      ],
+      "correct_index": 3,
+      "answer": "An equal number of positive donor ions",
+      "explanation": "انتقال الإلكترونات من منطقة n بيكشف عدد مساوي من أيونات المانح الموجبة (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Nothing, the region stays as it is",
+        "reason": "المنطقة بتتغير فعلاً وبتتكشف فيها أيونات (ص١٨١)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "An equal number of negative acceptor ions",
+        "reason": "الفجوات مش اللي بتتكشف في منطقة n (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "An equal number of holes",
+        "reason": "الأيونات السالبة (الآخذ) بتتكشف في منطقة p عند انتقال الفجوات (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In forward bias, the field of the battery:",
+      "source_pages": "page 182",
+      "options": [
+       "has no effect on the internal field",
+       "opposes the internal field of the transition region and weakens it",
+       "reverses the direction of the diffusion current only",
+       "adds to the internal field and strengthens it"
+      ],
+      "correct_index": 1,
+      "answer": "opposes the internal field of the transition region and weakens it",
+      "explanation": "في الانحياز الأمامي مجال البطارية معاكس للمجال الداخلي فبيضعّفه، ولو عكسنا البطارية فالمجالين بيساعدوا بعض (ص١٨٢).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "has no effect on the internal field",
+        "reason": "مجال البطارية بيأثر فعلاً على المجال الداخلي (ص١٨٢)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "reverses the direction of the diffusion current only",
+        "reason": "الأثر الأساسي هو إضعاف المجال الداخلي ومرور تيار (ص١٨٢)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "adds to the internal field and strengthens it",
+        "reason": "التقوية بتحصل في الانحياز العكسي مش الأمامي (ص١٨٢)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In modern receivers the tuning capacitor is replaced by:",
+      "source_pages": "page 184",
+      "options": [
+       "a coil only",
+       "a forward biased pn diode",
+       "a resistor",
+       "a reverse biased pn diode"
+      ],
+      "correct_index": 3,
+      "answer": "a reverse biased pn diode",
+      "explanation": "في أجهزة الاستقبال الحديثة المكثف بيتستبدل بدايود pn منحاز عكسيًا، والجهاز اسمه فاراكتور (ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a coil only",
+        "reason": "الملف لوحده مش هو البديل المذكور (ص١٨٤)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a forward biased pn diode",
+        "reason": "الدايود المنحاز أماميًا بيمرر تيار ومش بيعمل عمل مكثف متغير (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a resistor",
+        "reason": "المقاومة مش بديل المكثف في الضبط الإلكتروني (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In an npn transistor, the two junctions are biased so that:",
+      "source_pages": "page 184",
+      "options": [
+       "both junctions are reverse biased",
+       "emitter-base is forward biased and collector-base is reverse biased",
+       "emitter-base is reverse biased and collector-base is forward biased",
+       "both junctions are forward biased"
+      ],
+      "correct_index": 1,
+      "answer": "emitter-base is forward biased and collector-base is reverse biased",
+      "explanation": "في npn أول وصلة (الباعث-القاعدة) منحازة أماميًا، والتانية (المجمّع-القاعدة) منحازة عكسيًا (ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "both junctions are reverse biased",
+        "reason": "الوصلة التانية عكسية (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "emitter-base is reverse biased and collector-base is forward biased",
+        "reason": "العكس هو الصحيح: الباعث-القاعدة أمامي (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "both junctions are forward biased",
+        "reason": "الوصلة التانية عكسية مش أمامية (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the collector circuit of a transistor used as a switch, the voltage relation is:",
+      "source_pages": "page 186",
+      "options": [
+       "V_CC = V_CE − I_C R_C",
+       "V_CE = V_CC + I_C R_C",
+       "V_CC = I_C R_C − V_CE",
+       "V_CC = V_CE + I_C R_C"
+      ],
+      "correct_index": 3,
+      "answer": "V_CC = V_CE + I_C R_C",
+      "explanation": "في دايرة المجمّع: V_CC = V_CE + I_C R_C (ص١٨٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "V_CC = V_CE − I_C R_C",
+        "reason": "الإشارة بالسالب مش موجودة في العلاقة (ص١٨٦)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "V_CE = V_CC + I_C R_C",
+        "reason": "V_CE أصغر من V_CC بمقدار I_C R_C (ص١٨٦)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "V_CC = I_C R_C − V_CE",
+        "reason": "العلاقة بالجمع مش بالطرح (ص١٨٦)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "At equilibrium the net current through the pn junction is zero.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التيار الأمامي بيتوازن مع العكسي فبيبقى التيار الكلي صفر (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A transistor can act as an inverter, giving a small output when the input is large.",
+      "source_pages": "page 187",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الترانزستور بيعمل عمل عاكس: الخرج V_CE صغير لما الدخل كبير (ص١٨٧)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The reverse biased pn diode used for electronic tuning is called a ..............",
+      "source_pages": "page 184",
+      "options": [],
+      "answers": [
+       "varactor",
+       "فاراكتور"
+      ],
+      "explanation": "الجهاز اسمه فاراكتور (ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "When the transistor acts as a closed switch, V_CE reaches its lowest value of about .............. volt.",
+      "source_pages": "page 187",
+      "options": [],
+      "answers": [
+       "0.2",
+       "٠.٢",
+       "0.2 V",
+       "0.2 volt"
+      ],
+      "explanation": "أقل قيمة لـ V_CE حوالي ٠.٢ فولت (ص١٨٧)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Derive the relation between α_e and β_e of a transistor and explain why α_e is close to one.",
+      "source_pages": "page 185",
+      "options": [],
+      "correct_answer": "تيار الباعث بيساوي مجموع تيار المجمّع وتيار القاعدة: I_E = I_C + I_B. وثابت التوزيع α_e = I_C/I_E، وتكبير التيار β_e = I_C/I_B. ومن I_C = α_e I_E وI_B = (1 − α_e) I_E، يبقى β_e = I_C/I_B = α_e I_E / ((1 − α_e) I_E) = α_e/(1 − α_e)، ومنها α_e = β_e/(1 + β_e). وα_e قريب من الواحد لأن عرض القاعدة صغير جدًا، فنسبة صغيرة بس من إلكترونات الباعث بتتستهلك في إعادة الاتحاد مع فجوات القاعدة، وأغلبها بيوصل للمجمّع.",
+      "rubric": [
+       {
+        "criterion": "يبدأ من I_E = I_C + I_B",
+        "points": 2
+       },
+       {
+        "criterion": "يعرّف α_e وβ_e",
+        "points": 1
+       },
+       {
+        "criterion": "يستنتج β_e = α_e/(1 − α_e)",
+        "points": 1
+       },
+       {
+        "criterion": "يفسّر قرب α_e من الواحد برقة القاعدة",
+        "points": 1
+       }
+      ],
+      "explanation": "تيارات الترانزستور والثوابت في ص١٨٥."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The transition (depletion) region of a pn junction is a region that:",
+      "source_pages": "page 181",
+      "options": [
+       "contains positive ions on one side and negative ions on the other, with no electrons or holes",
+       "contains only free electrons",
+       "contains only holes",
+       "contains equal numbers of electrons and holes"
+      ],
+      "correct_index": 0,
+      "answer": "contains positive ions on one side and negative ions on the other, with no electrons or holes",
+      "explanation": "منطقة الانتقال فيها أيونات موجبة على ناحية وسالبة على الناحية التانية، ومفيش فيها إلكترونات ولا فجوات (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "contains only free electrons",
+        "reason": "مفيش فيها إلكترونات حرة (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "contains only holes",
+        "reason": "مفيش فيها فجوات (ص١٨١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "contains equal numbers of electrons and holes",
+        "reason": "مفيش فيها إلكترونات ولا فجوات أصلاً (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The current through a reverse biased pn junction is:",
+      "source_pages": "page 182",
+      "options": [
+       "equal to the forward current",
+       "equal to the diffusion current",
+       "almost zero",
+       "very large"
+      ],
+      "correct_index": 2,
+      "answer": "almost zero",
+      "explanation": "في الانحياز العكسي التيار بيكون تقريبًا صفر (ص١٨٢).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "equal to the forward current",
+        "reason": "التيار العكسي تقريبًا صفر مش مساوي لتيار الانتشار (ص١٨٢)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "equal to the diffusion current",
+        "reason": "التيار العكسي مش مساوي للتيار الأمامي (ص١٨٢)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "very large",
+        "reason": "التيار العكسي صغير جدًا مش كبير (ص١٨٢)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "As the reverse bias of a pn junction increases, the width of the transition region:",
+      "source_pages": "page 184",
+      "options": [
+       "increases",
+       "decreases",
+       "stays constant",
+       "becomes zero"
+      ],
+      "correct_index": 0,
+      "answer": "increases",
+      "explanation": "عرض منطقة الانتقال بيكبر كل ما الانحياز العكسي يزيد (شكل ٨-١٤، ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "decreases",
+        "reason": "العرض بيكبر مع زيادة جهد العكس مش بيقل (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "stays constant",
+        "reason": "العرض بيتغير مع جهد العكس مش ثابت (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "becomes zero",
+        "reason": "العرض مش بيوصل صفر بزيادة جهد العكس (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The relation between the transistor currents is:",
+      "source_pages": "page 185",
+      "options": [
+       "I_C = I_E + I_B",
+       "I_E = I_C − I_B",
+       "I_E = I_C + I_B",
+       "I_B = I_C + I_E"
+      ],
+      "correct_index": 2,
+      "answer": "I_E = I_C + I_B",
+      "explanation": "تيار الباعث بيساوي تيار المجمّع زائد تيار القاعدة: I_E = I_C + I_B (ص١٨٥).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "I_C = I_E + I_B",
+        "reason": "الإجابة الصحيحة هي: I_E = I_C + I_B"
+       },
+       {
+        "option_index": 1,
+        "option_text": "I_E = I_C − I_B",
+        "reason": "I_E = I_C + I_B بالجمع مش بالطرح (ص١٨٥)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "I_B = I_C + I_E",
+        "reason": "القاعدة هي الفرق مش المجموع (ص١٨٥)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The name pn junction means the positive and negative regions.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الاسم معناه منطقة p ومنطقة n، ومش معناه موجب وسالب (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In reverse bias the field of the battery and the internal field of the junction aid each other.",
+      "source_pages": "page 182",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لو عكسنا البطارية فالمجالين بيساعدوا بعض، والتيار تقريبًا صفر (ص١٨٢)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The region between the p and n regions that contains positive ions on one side and negative ions on the other, with no electrons or holes, is called the .............. region.",
+      "source_pages": "page 181",
+      "options": [],
+      "answers": [
+       "transition",
+       "depletion",
+       "transition region",
+       "منطقة الانتقال",
+       "النفاد"
+      ],
+      "explanation": "المنطقة دي اسمها منطقة الانتقال أو النفاد (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The bipolar junction transistor has two types: pnp and ..............",
+      "source_pages": "page 184",
+      "options": [],
+      "answers": [
+       "npn"
+      ],
+      "explanation": "نوعا BJT هما pnp وnpn (ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how the transition region is formed in a pn junction, and why it contains no electrons or holes.",
+      "source_pages": "page 181",
+      "options": [],
+      "correct_answer": "الفجوات في منطقة p تركيزها عالي وفي منطقة n منخفض، فبعضها بينتشر من p لـ n، والإلكترونات في منطقة n تركيزها عالي فبعضها بينتشر من n لـ p. وبما إن كل منطقة متعادلة، فانتقال بعض الإلكترونات من n بيكشف عدد مساوي من أيونات المانح الموجبة، وانتقال بعض الفجوات من p بيكشف عدد مساوي من أيونات الآخذ السالبة. فالنتيجة منطقة في النص فيها أيونات موجبة على ناحية وسالبة على الناحية التانية، ومفيش فيها إلكترونات ولا فجوات، لأن الإلكترونات اللي دخلت اتحدت مع الفجوات وبقت جزء من الأيونات الثابتة، واللي فضل في المنطقة شحنة أيونية ثابتة بس.",
+      "rubric": [
+       {
+        "criterion": "يذكر انتشار الفجوات من p لـ n والإلكترونات من n لـ p",
+        "points": 2
+       },
+       {
+        "criterion": "يربط التعادل الكهربي بكشف أيونات المانح والآخذ",
+        "points": 1
+       },
+       {
+        "criterion": "يصف منطقة الانتقال كأيونات موجبة وسالبة بدون حاملات حرة",
+        "points": 1
+       }
+      ],
+      "explanation": "تكوين منطقة الانتقال في ص١٨١."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how a transistor works as an amplifier.",
+      "source_pages": "page 186",
+      "options": [],
+      "correct_answer": "بيتوصل الترانزستور والباعث مشترك، وبيُستخدم كمكبّر للتيار والقدرة. لما بنحط إشارة كهربية صغيرة زي خرج مايكروفون في تيار القاعدة، تأثيرها بيظهر مكبّرًا في تيار المجمّع، واللي اسمه فعل الترانزستور (transistor action). وده لأن تيار المجمّع بيعتمد على تيار القاعدة بمعامل التكبير β_e اللي قيمته كبيرة جدًا.",
+      "rubric": [
+       {
+        "criterion": "يذكر أن الباعث مشترك",
+        "points": 2
+       },
+       {
+        "criterion": "يحدد الإشارة الصغيرة في تيار القاعدة",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر ظهورها مكبّرة في تيار المجمّع",
+        "points": 1
+       },
+       {
+        "criterion": "يسمّي فعل الترانزستور",
+        "points": 1
+       }
+      ],
+      "explanation": "الترانزستور كمكبر في ص١٨٦."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ph3-u2-l5-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ph3-u2-l5-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The direction of the electric field set up in the transition region is:",
+      "source_pages": "page 181",
+      "options": [
+       "from the negative ions to the positive ions",
+       "from the positive ions to the negative ions",
+       "parallel to the junction surface",
+       "zero everywhere inside the region"
+      ],
+      "correct_index": 1,
+      "answer": "from the positive ions to the negative ions",
+      "explanation": "المجال الكهربي في منطقة الانتقال اتجاهه من الأيونات الموجبة للأيونات السالبة (ص١٨١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "from the negative ions to the positive ions",
+        "reason": "المجال بيتجه من الموجب للسالب مش العكس (ص١٨١)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "parallel to the junction surface",
+        "reason": "المجال عمودي على الوصلة مش موازي ليها (ص١٨١)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero everywhere inside the region",
+        "reason": "المجال مش صفر، هو اللي بيعمل التيار الانتقالي (ص١٨١)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The action of the pn junction is like a switch that is:",
+      "source_pages": "page 182",
+      "options": [
+       "open in the forward direction and closed in the reverse direction",
+       "closed in both directions",
+       "open in both directions",
+       "closed in the forward direction and open in the reverse direction"
+      ],
+      "correct_index": 3,
+      "answer": "closed in the forward direction and open in the reverse direction",
+      "explanation": "وصلة pn زي المفتاح: مقفول أماميًا (موصّل) ومفتوح عكسيًا (غير موصّل) (ص١٨٢، شكل ٨-١٣).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "open in the forward direction and closed in the reverse direction",
+        "reason": "الاتجاه الأمامي هو الموصّل مش المفتوح (ص١٨٢)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "closed in both directions",
+        "reason": "الوصلة مش موصّلة في الاتجاهين (ص١٨٢)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "open in both directions",
+        "reason": "الوصلة مش مفتوحة في الاتجاهين، بتوصّل أماميًا (ص١٨٢)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The varactor acts as a capacitor because increasing the reverse voltage:",
+      "source_pages": "page 184",
+      "options": [
+       "converts the diode into a resistor",
+       "increases the fixed ionic charge on both sides of the transition region",
+       "decreases the number of ions in the region",
+       "removes the electric field of the region"
+      ],
+      "correct_index": 1,
+      "answer": "increases the fixed ionic charge on both sides of the transition region",
+      "explanation": "زيادة عرض منطقة الانتقال معناها زيادة الشحنة الأيونية الثابتة على ناحيتيها مع جهد العكس، وده عمل المكثف (ص١٨٤).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "converts the diode into a resistor",
+        "reason": "الدايود بيفضل دايود، مش بيتحول لمقاومة (ص١٨٤)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "decreases the number of ions in the region",
+        "reason": "الشحنة الأيونية الثابتة بتزيد مش بتقل (ص١٨٤)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "removes the electric field of the region",
+        "reason": "المجال الداخلي بيقوى مع جهد العكس مش بيتشال (ص١٨٤)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The distribution constant α_e equals I_C/I_E and its value is:",
+      "source_pages": "page 185",
+      "options": [
+       "close to zero, because the base is very thin",
+       "exactly one in all transistors",
+       "much greater than one",
+       "close to one, because the base is very thin"
+      ],
+      "correct_index": 3,
+      "answer": "close to one, because the base is very thin",
+      "explanation": "α_e = I_C/I_E وقيمته قريبة من الواحد لأن عرض القاعدة صغير جدًا (ص١٨٥).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "close to zero, because the base is very thin",
+        "reason": "α_e أقل من الواحد فعليًا مش مساوي له بالضبط (ص١٨٥)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "exactly one in all transistors",
+        "reason": "α_e أقل من الواحد مش أكبر منه (ص١٨٥)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "much greater than one",
+        "reason": "α_e قريب من الواحد مش من الصفر (ص١٨٥)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The two regions of a pn junction are formed by converting part of one type of material into the other.",
+      "source_pages": "page 181",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "مادة من النوع n بيتحول جزء منها لنوع p أو العكس، مش منطقتين متلزقتين (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A forward biased diode acts as a closed switch.",
+      "source_pages": "page 183",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الدايود أماميًا بيعمل عمل مفتاح مقفول (شكل ٨-١٣ب، ص١٨٣)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "At equilibrium, the net current through a pn junction is ..............",
+      "source_pages": "page 181",
+      "options": [],
+      "answers": [
+       "zero",
+       "صفر"
+      ],
+      "explanation": "عند الاتزان التيار الكلي صفر (ص١٨١)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The first region of a transistor is called the ..............",
+      "source_pages": "page 184",
+      "options": [],
+      "answers": [
+       "emitter",
+       "الباعث"
+      ],
+      "explanation": "المنطقة الأولى اسمها الباعث (Emitter - E) (ص١٨٤)."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Compare the forward bias and the reverse bias of a pn junction in terms of the fields and the current.",
+      "source_pages": "page 182",
+      "options": [],
+      "correct_answer": "في الانحياز الأمامي، منطقة p تتوصل بالطرف الموجب للبطارية ومنطقة n بالطرف السالب، فمجال البطارية معاكس للمجال الداخلي في منطقة الانتقال وبيضعّفه، وبيمر تيار كلي. وفي الانحياز العكسي بنعكس البطارية، فالمجالين بيساعدوا بعض والمجال الداخلي بيقوى، والتيار بيكون تقريبًا صفر.",
+      "rubric": [
+       {
+        "criterion": "يحدد توصيل القطبين في الانحياز الأمامي",
+        "points": 2
+       },
+       {
+        "criterion": "يقارن اتجاه مجال البطارية بالمجال الداخلي في الحالتين",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر مرور التيار أماميًا وانعدامه تقريبًا عكسيًا",
+        "points": 1
+       }
+      ],
+      "explanation": "الانحياز الأمامي والعكسي في ص١٨٢."
+     }
+    },
+    {
+     "question_id": "ph3-u2-l5-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how a transistor works as a switch and as an inverter.",
+      "source_pages": "page 187",
+      "options": [],
+      "correct_answer": "في دايرة المجمّع V_CC = V_CE + I_C R_C. لو الدخل على القاعدة V_in موجب وكبير، تيار المجمّع I_C بيكون كبير، ففرق الجهد I_C R_C على المقاومة كبير، وبالتالي V_CE بيكون صغير (حوالي ٠.٢ فولت) والترانزستور بيعمل عمل مفتاح مقفول. ولو جهد القاعدة موجب وصغير أو سالب، تيار المجمّع بيتوقف، فـ I_C R_C صفر أو صغير جدًا، وV_CE بيكون كبير ويكاد يساوي V_CC، والترانزستور بيعمل عمل مفتاح مفتوح. وبكده الخرج V_CE صغير لما الدخل كبير وكبير لما الدخل صغير، فالترانزستور بيعمل عمل عاكس.",
+      "rubric": [
+       {
+        "criterion": "يستخدم V_CC = V_CE + I_C R_C",
+        "points": 2
+       },
+       {
+        "criterion": "يفسّر حالة المفتاح المقفول بدخل كبير وخرج صغير",
+        "points": 1
+       },
+       {
+        "criterion": "يفسّر حالة المفتاح المفتوح بدخل صغير أو سالب",
+        "points": 1
+       },
+       {
+        "criterion": "يستنتج سلوك العاكس",
+        "points": 1
+       }
+      ],
+      "explanation": "الترانزستور كمفتاح وعاكس في ص١٨٦–١٨٧."
+     }
+    }
+   ]
+  }
+ ]
+}
