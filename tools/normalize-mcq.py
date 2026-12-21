@@ -3,7 +3,7 @@
 
 المشكلة: دروس كثيرة الإجابة الصحيحة فيها دايمًا أول اختيار، فالطالب يجاوب من غير ما يقرأ.
 
-الحل: في الملفات «المنحطة» فقط (كل أسئلة الاختيار فيها في نفس المكان)، نلفّ اختيارات
+الحل: في الملفات «المنحطة» فقط (أكتر من 70% من إجاباتها في اختيار واحد)، نلفّ اختيارات
 كل سؤال بمقدار ثابت مشتق من hash الـ id — فالتشغيل بيدي نفس النتيجة كل مرة.
 بنظبط correct_index و wrong_options.option_index. مفيش تغيير في نص أي سؤال أو إجابة.
 
@@ -67,19 +67,24 @@ def rotate(q, salt=0):
     return True
 
 
-SKEW = 0.5  # نسبة الإجابات في الاختيار الأول اللي بعدها بنعيد توزيع الدرس
+SKEW = 0.7  # نسبة الإجابات المسموح بيها في أي اختيار واحد؛ فوقها الدرس بيتعاد توزيعه
 
 
 def inspect(path, doc):
     """(عدد الأسئلة, عدد اختيار من متعدد, محتاج إعادة توزيع؟, أخطاء, تحذيرات)"""
     rel = os.path.relpath(path, ROOT)
     mc = [q for q in (doc.get('questions') or []) if is_mcq(q)]
-    first = sum(1 for q in mc if q['correct_index'] == 0)
-    deg = len(mc) >= 3 and first / len(mc) >= SKEW
+    counts = {}
+    for q in mc:
+        counts[q['correct_index']] = counts.get(q['correct_index'], 0) + 1
+    top = max(counts, key=counts.get) if counts else 0
+    top_n = counts.get(top, 0)
+    deg = len(mc) >= 3 and top_n / len(mc) > SKEW
     errs = []
     warns = []
     if deg:
-        errs.append('الإجابات متكدسة في الاختيار الأول: %s (%d من %d)' % (rel, first, len(mc)))
+        errs.append('الإجابات متكدسة في اختيار واحد (أكتر من %d%%): %s (%d من %d في الاختيار %d)'
+                    % (int(SKEW * 100), rel, top_n, len(mc), top))
     byid = {}
     for q in mc:
         byid[q['id']] = q
@@ -137,7 +142,7 @@ def main():
     before = survey()
     print('ملفات %d · أسئلة %d · اختيار من متعدد %d' % (before['files'], before['q'], before['mcq']))
     print('توزيع الإجابات: %s' % before['dist'])
-    print('دروس كل إجاباتها في نفس المكان: %d' % before['deg'])
+    print('دروس فيها تكدس (أكتر من 70%% في اختيار واحد): %d' % before['deg'])
     print('تحذيرات قديمة (نص wrong_options مش مطابق للاختيار): %d' % before['warns'])
 
     if mode == '--fix':
@@ -180,8 +185,12 @@ def main():
                 with open(path, encoding='utf-8') as fh:
                     doc = json.load(fh)
                 mc = [q for q in (doc.get('questions') or []) if is_mcq(q)]
-                if len(mc) >= 3 and sum(1 for q in mc if q['correct_index'] == 0) / len(mc) >= SKEW:
-                    remaining.append(path)
+                if len(mc) >= 3:
+                    c = {}
+                    for q in mc:
+                        c[q['correct_index']] = c.get(q['correct_index'], 0) + 1
+                    if max(c.values()) / len(mc) > SKEW:
+                        remaining.append(path)
                 del doc
             if not remaining:
                 break
@@ -202,7 +211,7 @@ def main():
     shares = {i: round(100.0 * after['dist'].get(i, 0) / max(after['mcq'], 1), 1) for i in range(4)}
     print('بعد: أسئلة %d · اختيار من متعدد %d · توزيع %s · نسب %s'
           % (after['q'], after['mcq'], after['dist'], shares))
-    print('دروس كل إجاباتها في نفس المكان بعد: %d' % after['deg'])
+    print('دروس فيها تكدس بعد: %d' % after['deg'])
     print('تحذيرات قديمة بعد: %d' % after['warns'])
 
     problems = list(after['errs'])
@@ -219,7 +228,7 @@ def main():
         for p in problems[:20]:
             print('  -', p)
         sys.exit(1)
-    print('سليم: مفيش درس كل إجاباته في نفس المكان، التوزيع متقارب، كل correct_index على الإجابة الصح، وعدد الأسئلة زي ما هو.')
+    print('سليم: مفيش درس فيه أكتر من 70% من الإجابات في اختيار واحد، التوزيع متقارب، كل correct_index على الإجابة الصح، وعدد الأسئلة زي ما هو.')
 
 
 if __name__ == '__main__':
