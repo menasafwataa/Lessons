@@ -1,0 +1,4714 @@
+{
+ "id": "st-u5-l3",
+ "unit": "u5",
+ "order": 16,
+ "type": "درس",
+ "title": "Estimation and Confidence Intervals — التقدير وفترات الثقة",
+ "concept": "Unit 5 · 5-3 Estimation and Confidence Intervals: المعلمة والتقدير بنقطة وبفترة، مستوى الثقة والقيمة الحرجة Z(α/2)، خطأ التقدير وفترة ثقة متوسط المجتمع",
+ "objectives": [
+  "يعرف المعلمة والإحصاء والتقدير.",
+  "يفرق بين التقدير بنقطة والتقدير بفترة.",
+  "يعرف فترة الثقة ومستوى الثقة ويحسبهما من α.",
+  "يوجد القيمة الحرجة Z(α/2) من جدول المساحات.",
+  "يحسب خطأ التقدير E = (σ/√n) × Z(α/2).",
+  "يبني فترة الثقة لمتوسط المجتمع ]X̄ - E, X̄ + E[.",
+  "يفسر فترة الثقة تفسيرًا صحيحًا.",
+  "يجد حجم العينة أو σ أو X̄ من معطيات فترة الثقة."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/statistics-en/term1/st-u5-l3.json",
+ "page_book": "136-141",
+ "source_pages": "page 136-141",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 136,
+   "body": [
+    "الدرس 5-3 Estimation and Confidence Intervals من صفحة ١٣٦، وهو آخر درس في الوحدة الخامسة وآخر درس في المنهج.",
+    "بعد ما اتعلمنا التوزيع الطبيعي والقياسي، هنا بنستخدمهم في التقدير: بدل ما نعرف متوسط المجتمع μ بالضبط، بنقدّره من عينة، وبعدها بنحدد فترة بنسبة ثقة معينة يُتوقع أن يقع فيها μ.",
+    "هناخد: المعلمة والتقدير بنقطة وبفترة، ومستوى الثقة والقيمة الحرجة، وخطأ التقدير، وفترة الثقة لمتوسط المجتمع، وأمثلة ١ إلى ٣ وتدريبات 5-3."
+   ]
+  },
+  {
+   "heading": "المعلمة والتقدير ونوعاه",
+   "page": 136,
+   "body": [
+    "Parameter: قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة، مثل متوسط المجتمع μ الذي يُقدَّر بمتوسط العينة X̄.",
+    "Estimation: إحصاء يعتمد على قيم العينة ويعكس قيمة قريبة من معلمة المجتمع ككل وتوزيعه، وله طريقتان.",
+    "أ) Point estimate: قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة في المجتمع، مثل الوسط الحسابي للعينة X̄ الذي يُستخدم لتقدير متوسط المجتمع μ.",
+    "ب) Interval Estimation: إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة أو باحتمال معين، وتسمى هذه الفترة فترة الثقة."
+   ]
+  },
+  {
+   "heading": "فترة الثقة ومستوى الثقة وتفسيرها",
+   "page": 136,
+   "body": [
+    "Confidence Interval: فترة من القيم تُستخدم في الإحصاء لتقدير قيمة معلمة مجهولة في المجتمع.",
+    "تفسير فترة الثقة: فترة ثقة 95% تعني أنه إذا تكررت تجربة بنفس الحجم ١٠٠ مرة فإننا واثقون أن تقدير المعلمة يقع داخل فترة الثقة في ٩٥ مرة من ١٠٠.",
+    "level of confidence: هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية لمعلمة المجتمع تحت الدراسة، وقيمته تساوي (1 - α) حيث α هو الخطأ في التقدير.",
+    "أمثلة: إذا كان α = 0.05 فإن مستوى الثقة = 1 - 0.05 = 0.95 أي 95%، وإذا كان α = 0.01 فإن مستوى الثقة = 1 - 0.01 = 0.99 أي 99%."
+   ]
+  },
+  {
+   "heading": "القيمة الحرجة Z(α/2) ومثال ١",
+   "page": 137,
+   "body": [
+    "Critical value: لإيجاد القيمة الحرجة Z(α/2) نحسب المساحة 1 - α/2، ومن جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نحصل على قيمة Z(α/2).",
+    "مثال ١: إيجاد القيمة الحرجة Z(α/2) المقابلة لمستوى ثقة 95% باستخدام التوزيع الطبيعي القياسي.",
+    "بما أن مستوى الثقة 95% فإن 1 - α = 0.95، إذن 1 - α/2 = 0.95 + 0.05/2 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475.",
+    "وبالبحث عن القيمة 0.475 في جدول المساحات نجد Z(α/2) = 1.96.",
+    "ملاحظة: عند إيجاد فترة الثقة نكتفي بمستوى ثقة 95% الذي يقابله القيمة الحرجة Z(α/2) = 1.96 من جدول المساحات."
+   ]
+  },
+  {
+   "heading": "خطأ التقدير وفترة الثقة لمتوسط المجتمع",
+   "page": 138,
+   "body": [
+    "Estimation Error: عندما تُستخدم عينة لتقدير متوسط المجتمع فإن الخطأ في التقدير يرمز له E، وعند مستوى ثقة 1 - α يُحدد بالعلاقة E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة.",
+    "Confidence interval for mean population μ: إذا أُخذت عينة عشوائية حجمها n من مجتمع يتبع توزيعًا طبيعيًا متوسطه μ وتباينه σ² فإن μ ∈ ]X̄ - E, X̄ + E[ حيث E = (σ/√n) × Z(α/2) عند مستوى الثقة (1 - α)، و X̄ الوسط الحسابي للعينة، و E خطأ التقدير، والحدان X̄ - E و X̄ + E يسميان الحد الأدنى والحد الأعلى لفترة الثقة.",
+    "Remarks: إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار الانحراف المعياري للمجتمع σ هو الانحراف المعياري للعينة.",
+    "خطوات إيجاد فترة الثقة لمتوسط المجتمع: (١) نوجد القيمة الحرجة Z(α/2) المقابلة لمستوى ثقة 95% وهي 1.96، (٢) نوجد خطأ التقدير E = (σ/√n) × Z(α/2)، (٣) نوجد فترة الثقة ]X̄ - E, X̄ + E[."
+   ]
+  },
+  {
+   "heading": "أمثلة ٢ و٣ وتطبيقات تدريبات 5-3",
+   "page": 138,
+   "body": [
+    "مثال ٢: دراسة على عينة من الإناث عن معدل النبض، حجم العينة 49 والانحراف المعياري للمجتمع σ = 12.5 والوسط الحسابي للعينة X̄ = 76.5 بمستوى ثقة 95%.",
+    "القيمة الحرجة Z(α/2) = 1.96، وخطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5، وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[.",
+    "التفسير: عند اختيار ١٠٠ عينة عشوائية بنفس الحجم (n = 49) وحساب فترة الثقة لكل عينة نتوقع أن تحتوي ٩٥ فترة منها على القيمة الحقيقية لمتوسط المجتمع μ.",
+    "Try to solve 2: n = 64 و σ = 3.6 و X̄ = 18.4 بمستوى ثقة 95%: E = (3.6/8) × 1.96 = 0.882، وفترة الثقة ]17.518, 19.282[.",
+    "مثال ٣: حجم العينة 49، والوسط الحسابي للعينة 60، وتباينها 144، ومستوى الثقة 95%: σ = √144 = 12، و E = (12/7) × 1.96 = 3.36، وفترة الثقة ]56.64, 63.36[.",
+    "وتدريبات 5-3 في صفحتي ١٤٠ و١٤١: في الاختيار من متعدد نستخدم n = ((σ × 1.96)/E)² أو σ = (E × √n)/1.96 أو X̄ = الحد الأعلى - E، وفي الأسئلة المقالية نبني فترة الثقة لكل عينة بالخطوات الثلاث."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 141,
+   "body": [
+    "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة، والتقدير إحصاء من العينة يعكسها، وله نوعان: تقدير بنقطة وتقدير بفترة.",
+    "مستوى الثقة = 1 - α، وعند 95% تكون القيمة الحرجة Z(α/2) = 1.96 لأن P(0 < Z < 1.96) = 0.475.",
+    "خطأ التقدير E = (σ/√n) × Z(α/2)، وفترة الثقة لمتوسط المجتمع ]X̄ - E, X̄ + E[.",
+    "وتفسير 95% أن ٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على μ، وكلما زاد حجم العينة صغر خطأ التقدير وضاقت الفترة، كما في مثال ٢ و٣ وتدريبات 5-3 في صفحات ١٤٠ و١٤١."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "st-u5-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما المعلمة Parameter؟",
+   "source_pages": "page 136",
+   "options": [
+    "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة",
+    "متوسط العينة دائمًا",
+    "انحراف العينة المعياري",
+    "إحصاء يُحسب من العينة"
+   ],
+   "correct_index": 0,
+   "answer": "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة",
+   "explanation": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة مثل متوسط المجتمع μ.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "متوسط العينة دائمًا",
+     "reason": "الإحصاء يُحسب من العينة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "انحراف العينة المعياري",
+     "reason": "متوسط العينة إحصاء لا معلمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "إحصاء يُحسب من العينة",
+     "reason": "انحراف العينة إحصاء"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التقدير بنقطة Point estimate هو",
+   "source_pages": "page 136",
+   "options": [
+    "خطأ التقدير",
+    "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة",
+    "فترة يُتوقع أن تقع فيها المعلمة",
+    "نسبة مئوية للثقة"
+   ],
+   "correct_index": 1,
+   "answer": "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة",
+   "explanation": "التقدير بنقطة قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة، مثل X̄ لتقدير μ.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "خطأ التقدير",
+     "reason": "الفترة هي التقدير بفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "فترة يُتوقع أن تقع فيها المعلمة",
+     "reason": "النسبة المئوية هي مستوى الثقة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نسبة مئوية للثقة",
+     "reason": "خطأ التقدير E كمية أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التقدير بفترة Interval Estimation هو",
+   "source_pages": "page 136",
+   "options": [
+    "حساب متوسط العينة",
+    "حساب الانحراف المعياري",
+    "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+    "قيمة واحدة من العينة"
+   ],
+   "correct_index": 2,
+   "answer": "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+   "explanation": "التقدير بفترة إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة أو احتمال معين، وتسمى فترة الثقة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حساب متوسط العينة",
+     "reason": "المتوسط إحصاء من العينة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "حساب الانحراف المعياري",
+     "reason": "الانحراف المعياري مقياس تشتت"
+    },
+    {
+     "option_index": 3,
+     "option_text": "قيمة واحدة من العينة",
+     "reason": "القيمة الواحدة هي التقدير بنقطة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مستوى الثقة يساوي",
+   "source_pages": "page 136",
+   "options": [
+    "α",
+    "1 + α",
+    "α/2",
+    "1 - α"
+   ],
+   "correct_index": 3,
+   "answer": "1 - α",
+   "explanation": "مستوى الثقة = (1 - α) حيث α هو الخطأ في التقدير.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "α",
+     "reason": "1 + α أكبر من الواحد"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 + α",
+     "reason": "α/2 مساحة الذيل الواحد"
+    },
+    {
+     "option_index": 2,
+     "option_text": "α/2",
+     "reason": "α هو نسبة الخطأ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان α = 0.05 فإن مستوى الثقة يساوي",
+   "source_pages": "page 136",
+   "options": [
+    "95%",
+    "5%",
+    "90%",
+    "99%"
+   ],
+   "correct_index": 0,
+   "answer": "95%",
+   "explanation": "مستوى الثقة = 1 - 0.05 = 0.95 أي 95%.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5%",
+     "reason": "99% تخص α = 0.01"
+    },
+    {
+     "option_index": 2,
+     "option_text": "90%",
+     "reason": "5% هي نسبة الخطأ α"
+    },
+    {
+     "option_index": 3,
+     "option_text": "99%",
+     "reason": "90% تخص α = 0.10"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان α = 0.01 فإن مستوى الثقة يساوي",
+   "source_pages": "page 136",
+   "options": [
+    "1%",
+    "99%",
+    "95%",
+    "90%"
+   ],
+   "correct_index": 1,
+   "answer": "99%",
+   "explanation": "مستوى الثقة = 1 - 0.01 = 0.99 أي 99%.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1%",
+     "reason": "1% هي نسبة الخطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "95%",
+     "reason": "95% تخص α = 0.05"
+    },
+    {
+     "option_index": 3,
+     "option_text": "90%",
+     "reason": "90% تخص α = 0.10"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "القيمة الحرجة Z(α/2) المقابلة لمستوى ثقة 95% تساوي",
+   "source_pages": "page 137",
+   "options": [
+    "1.00",
+    "1.64",
+    "1.96",
+    "2.58"
+   ],
+   "correct_index": 2,
+   "answer": "1.96",
+   "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.00",
+     "reason": "2.58 تخص 99%"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.64",
+     "reason": "1.00 تعطي مساحة 0.3413"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2.58",
+     "reason": "1.64 تخص مستوى ثقة 90%"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لإيجاد القيمة الحرجة Z(α/2) عند مستوى ثقة 95% نبحث في جدول المساحات عن",
+   "source_pages": "page 137",
+   "options": [
+    "0.025",
+    "0.95",
+    "0.05",
+    "0.475"
+   ],
+   "correct_index": 3,
+   "answer": "0.475",
+   "explanation": "1 - α/2 = 0.975، والمساحة بين 0 و Z(α/2) تساوي 0.975 - 0.5 = 0.475.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.025",
+     "reason": "0.05 هو α"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.95",
+     "reason": "0.95 هو مستوى الثقة كاملًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.05",
+     "reason": "0.025 هي مساحة الذيل الواحد"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قانون خطأ التقدير E هو",
+   "source_pages": "page 138",
+   "options": [
+    "E = (σ/√n) × Z(α/2)",
+    "E = X̄ - μ",
+    "E = σ × √n × Z(α/2)",
+    "E = (√n/σ) × Z(α/2)"
+   ],
+   "correct_index": 0,
+   "answer": "E = (σ/√n) × Z(α/2)",
+   "explanation": "E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "E = X̄ - μ",
+     "reason": "القسمة على σ خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "E = σ × √n × Z(α/2)",
+     "reason": "الضرب في √n خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "E = (√n/σ) × Z(α/2)",
+     "reason": "X̄ - μ ليست صيغة خطأ التقدير"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تفسير فترة ثقة 95% أن",
+   "source_pages": "page 136",
+   "options": [
+    "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+    "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+    "الفترة تحتوي ٩٥ مشاهدة",
+    "٩٥% من بيانات المجتمع داخل الفترة"
+   ],
+   "correct_index": 1,
+   "answer": "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+   "explanation": "إذا تكررت التجربة بنفس الحجم ١٠٠ مرة فإن ٩٥ فترة منها يُتوقع أن تحتوي القيمة الحقيقية للمعلمة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+     "reason": "العكس هو الصحيح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الفترة تحتوي ٩٥ مشاهدة",
+     "reason": "الفترة ليست عن نسبة البيانات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "٩٥% من بيانات المجتمع داخل الفترة",
+     "reason": "الفترة عن المعلمة لا عن عدد المشاهدات"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 49 وانحراف المجتمع 12.5 ووسطها 76.5 بمستوى ثقة 95%. خطأ التقدير يساوي",
+   "source_pages": "page 139",
+   "options": [
+    "0.5",
+    "1.96",
+    "3.5",
+    "12.5"
+   ],
+   "correct_index": 2,
+   "answer": "3.5",
+   "explanation": "E = (12.5/7) × 1.96 = 1.786 × 1.96 = 3.5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.5",
+     "reason": "1.96 هي القيمة الحرجة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.96",
+     "reason": "12.5 هو الانحراف المعياري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "12.5",
+     "reason": "0.5 لا يوافق الحساب"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال السابق، فترة الثقة لمتوسط المجتمع هي",
+   "source_pages": "page 139",
+   "options": [
+    "]74.5, 78.5[",
+    "]75, 78[",
+    "]70, 83[",
+    "]73, 80["
+   ],
+   "correct_index": 3,
+   "answer": "]73, 80[",
+   "explanation": "]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]74.5, 78.5[",
+     "reason": "لم نطرح E صحيحًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]75, 78[",
+     "reason": "الفترة أضيق من اللازم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]70, 83[",
+     "reason": "الفترة أوسع من اللازم"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. خطأ التقدير يساوي",
+   "source_pages": "page 139",
+   "options": [
+    "0.882",
+    "1.96",
+    "0.8820 فقط بالتقريب الخطأ",
+    "3.6"
+   ],
+   "correct_index": 0,
+   "answer": "0.882",
+   "explanation": "E = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1.96",
+     "reason": "1.96 هي القيمة الحرجة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8820 فقط بالتقريب الخطأ",
+     "reason": "3.6 هو الانحراف المعياري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3.6",
+     "reason": "القيمة نفسها بلا تقريب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. فترة الثقة هي",
+   "source_pages": "page 139",
+   "options": [
+    "]18.4, 19.282[",
+    "]17.518, 19.282[",
+    "]17.5, 19.3[",
+    "]16.44, 20.36["
+   ],
+   "correct_index": 1,
+   "answer": "]17.518, 19.282[",
+   "explanation": "]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]18.4, 19.282[",
+     "reason": "الفترة أوسع من اللازم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]17.5, 19.3[",
+     "reason": "الحد الأدنى خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]16.44, 20.36[",
+     "reason": "تقريب غير دقيق"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. خطأ التقدير يساوي",
+   "source_pages": "page 139",
+   "options": [
+    "1.96",
+    "1.71",
+    "3.36",
+    "12"
+   ],
+   "correct_index": 2,
+   "answer": "3.36",
+   "explanation": "σ = √144 = 12 و E = (12/7) × 1.96 = 3.36.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.96",
+     "reason": "1.71 هو 12/7 بلا ضرب في 1.96"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.71",
+     "reason": "12 هو الانحراف المعياري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "12",
+     "reason": "1.96 هي القيمة الحرجة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. فترة الثقة هي",
+   "source_pages": "page 139",
+   "options": [
+    "]57, 63[",
+    "]58.29, 61.71[",
+    "]48, 72[",
+    "]56.64, 63.36["
+   ],
+   "correct_index": 3,
+   "answer": "]56.64, 63.36[",
+   "explanation": "]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]57, 63[",
+     "reason": "استخدم σ بدل E"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]58.29, 61.71[",
+     "reason": "استخدم 1.71 بدل 3.36"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]48, 72[",
+     "reason": "تقريب غير دقيق"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة وسطها 13 وانحرافها 12 وخطأ التقدير 2.352 بمستوى ثقة 95%. حجم العينة يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "100",
+    "50",
+    "25",
+    "36"
+   ],
+   "correct_index": 0,
+   "answer": "100",
+   "explanation": "n = ((σ × 1.96)/E)² = ((12 × 1.96)/2.352)² = (10)² = 100.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "50",
+     "reason": "36 تعطي E = 3.92"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25",
+     "reason": "25 تعطي E = 4.7"
+    },
+    {
+     "option_index": 3,
+     "option_text": "36",
+     "reason": "50 تعطي E = 3.33"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عينة حجمها 225 وخطأ التقدير 0.784 بمستوى ثقة 95%. الانحراف المعياري يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "25",
+    "6",
+    "36",
+    "5"
+   ],
+   "correct_index": 1,
+   "answer": "6",
+   "explanation": "σ = (E × √n)/1.96 = (0.784 × 15)/1.96 = 11.76/1.96 = 6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "25",
+     "reason": "25 تعطي E = 3.27"
+    },
+    {
+     "option_index": 2,
+     "option_text": "36",
+     "reason": "5 تعطي E = 0.653"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "36 تعطي E = 4.7"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان الحد الأعلى لفترة ثقة 95% لمتوسط عينة 7.25 وخطأ التقدير 1.25 فإن متوسط العينة يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "8",
+    "5",
+    "6",
+    "7"
+   ],
+   "correct_index": 2,
+   "answer": "6",
+   "explanation": "X̄ = الحد الأعلى - E = 7.25 - 1.25 = 6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8",
+     "reason": "5 تعطي حدًا أعلى 6.25"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "7 تعطي حدًا أعلى 8.25"
+    },
+    {
+     "option_index": 3,
+     "option_text": "7",
+     "reason": "8 تعطي حدًا أعلى 9.25"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت فترة الثقة لمتوسط عينة ]9.3, 10.7[ فإن متوسط العينة يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "11",
+    "8",
+    "9",
+    "10"
+   ],
+   "correct_index": 3,
+   "answer": "10",
+   "explanation": "متوسط العينة هو منتصف الفترة = (9.3 + 10.7)/2 = 10.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "11",
+     "reason": "9 ليس منتصف الفترة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "8",
+     "reason": "11 ليس منتصف الفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9",
+     "reason": "8 ليس منتصف الفترة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 بمستوى ثقة 95% فإن حجم العينة يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "64",
+    "49",
+    "225",
+    "30"
+   ],
+   "correct_index": 0,
+   "answer": "64",
+   "explanation": "E = (10.98 - 9.02)/2 = 0.98، و n = ((4 × 1.96)/0.98)² = (8)² = 64.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "49",
+     "reason": "225 تعطي E = 0.52"
+    },
+    {
+     "option_index": 2,
+     "option_text": "225",
+     "reason": "30 تعطي E = 1.43"
+    },
+    {
+     "option_index": 3,
+     "option_text": "30",
+     "reason": "49 تعطي E = 1.12"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان الحد الأدنى لفترة ثقة 95% هو 23.04 ومتوسط العينة 25 وحجمها 625 فإن الانحراف المعياري يساوي",
+   "source_pages": "page 140",
+   "options": [
+    "10",
+    "25",
+    "26",
+    "5"
+   ],
+   "correct_index": 1,
+   "answer": "25",
+   "explanation": "E = 25 - 23.04 = 1.96، و σ = (E × √n)/1.96 = (1.96 × 25)/1.96 = 25.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10",
+     "reason": "26 لا يوافق الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "26",
+     "reason": "5 تعطي E = 0.392"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "10 تعطي E = 0.784"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بمستوى ثقة 95% كان متوسط عينة من ١٠٠ شخص (50 ± 2) كجم. حجم العينة المطلوب لتقليل الخطأ إلى ١ كجم بنفس مستوى الثقة يساوي",
+   "source_pages": "page 141",
+   "options": [
+    "300",
+    "200",
+    "400",
+    "250"
+   ],
+   "correct_index": 2,
+   "answer": "400",
+   "explanation": "الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يضرب حجم العينة في ٤، إذن n = 100 × 4 = 400.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "300",
+     "reason": "200 تضاعف الحجم فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "200",
+     "reason": "250 لا يوافق النسبة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "250",
+     "reason": "300 لا يوافق النسبة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عينة من ٥٠ طالبًا متوسطها 75 وانحرافها 10 بمستوى ثقة 95%. فترة الثقة لمتوسط المجتمع هي",
+   "source_pages": "page 141",
+   "options": [
+    "]74.5, 75.5[",
+    "]73, 77[",
+    "]70, 80[",
+    "]72.23, 77.77["
+   ],
+   "correct_index": 3,
+   "answer": "]72.23, 77.77[",
+   "explanation": "E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، والفترة ]72.23, 77.77[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]74.5, 75.5[",
+     "reason": "استخدم σ بدل E"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]73, 77[",
+     "reason": "الفترة أضيق من اللازم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]70, 80[",
+     "reason": "الفترة أضيق بكثير"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم الأسبوعية 38 وانحرافها 4 بمستوى ثقة 95%. فترة الثقة هي",
+   "source_pages": "page 141",
+   "options": [
+    "]37.216, 38.784[",
+    "]37.2, 38.8[",
+    "]34, 42[",
+    "]36, 40["
+   ],
+   "correct_index": 0,
+   "answer": "]37.216, 38.784[",
+   "explanation": "E = (4/10) × 1.96 = 0.784، والفترة ]37.216, 38.784[.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "]37.2, 38.8[",
+     "reason": "تقريب غير دقيق"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]34, 42[",
+     "reason": "استخدم σ بدل E"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]36, 40[",
+     "reason": "الفترة أوسع من اللازم"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عينة من ٤٩ طالبًا متوسطهم 72 وانحرافهم 6 بمستوى ثقة 95%. خطأ التقدير يساوي",
+   "source_pages": "page 141",
+   "options": [
+    "6",
+    "1.68",
+    "1.96",
+    "0.857"
+   ],
+   "correct_index": 1,
+   "answer": "1.68",
+   "explanation": "E = (6/7) × 1.96 = 1.68.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "6 هو الانحراف المعياري"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.96",
+     "reason": "0.857 هو 6/7 بلا ضرب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.857",
+     "reason": "1.96 هي القيمة الحرجة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "متوسط ساعات النوم في عينة من ٤٠٠ شخص 7.2 ساعة وانحرافها 1.1 ساعة. فترة الثقة 95% هي",
+   "source_pages": "page 141",
+   "options": [
+    "]7.1, 7.3[",
+    "]6.1, 8.3[",
+    "]7.092, 7.308[",
+    "]7.2, 7.308["
+   ],
+   "correct_index": 2,
+   "answer": "]7.092, 7.308[",
+   "explanation": "E = (1.1/20) × 1.96 = 0.1078، والفترة ]7.092, 7.308[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]7.1, 7.3[",
+     "reason": "استخدم σ بدل E"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]6.1, 8.3[",
+     "reason": "تقريب غير دقيق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]7.2, 7.308[",
+     "reason": "الحد الأدنى خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عينة من ١٥ شركة متوسط أرباحها السنوية 250000 جنيه وانحرافها 3000 جنيه بمستوى ثقة 95%. خطأ التقدير يساوي تقريبًا",
+   "source_pages": "page 141",
+   "options": [
+    "774.6",
+    "1960",
+    "3000",
+    "1518"
+   ],
+   "correct_index": 3,
+   "answer": "1518",
+   "explanation": "E = (3000/√15) × 1.96 = (3000/3.873) × 1.96 ≈ 774.6 × 1.96 ≈ 1518.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "774.6",
+     "reason": "3000 هو الانحراف المعياري"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1960",
+     "reason": "774.6 هو σ/√n بلا ضرب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3000",
+     "reason": "1960 لا يوافق الحساب"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة.",
+   "source_pages": "page 136",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة مثل μ."
+  },
+  {
+   "id": "st-u5-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التقدير بنقطة يعطي فترة من القيم.",
+   "source_pages": "page 136",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التقدير بنقطة يعطي قيمة واحدة، أما الفترة فهي التقدير بفترة."
+  },
+  {
+   "id": "st-u5-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مستوى الثقة = 1 - α.",
+   "source_pages": "page 136",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "مستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية للمعلمة ويساوي 1 - α."
+  },
+  {
+   "id": "st-u5-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "القيمة الحرجة Z(α/2) عند مستوى ثقة 95% تساوي 1.96.",
+   "source_pages": "page 137",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96."
+  },
+  {
+   "id": "st-u5-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عند مستوى ثقة 95% نبحث في جدول المساحات عن القيمة 0.95.",
+   "source_pages": "page 137",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "نبحث عن 0.475 لأن 1 - α/2 = 0.975 والمساحة بين 0 و Z هي 0.475."
+  },
+  {
+   "id": "st-u5-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "خطأ التقدير E = (σ/√n) × Z(α/2).",
+   "source_pages": "page 138",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذه هي علاقة خطأ التقدير عند مستوى ثقة 1 - α."
+  },
+  {
+   "id": "st-u5-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "فترة الثقة لمتوسط المجتمع هي ]X̄ - E, X̄ + E[.",
+   "source_pages": "page 138",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الحدان X̄ - E و X̄ + E هما الحد الأدنى والحد الأعلى لفترة الثقة."
+  },
+  {
+   "id": "st-u5-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كلما زاد حجم العينة زاد خطأ التقدير.",
+   "source_pages": "page 138",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "E = (σ/√n) × Z(α/2) والخطأ يتناسب عكسيًا مع √n، فزيادة n تقلل الخطأ."
+  },
+  {
+   "id": "st-u5-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٢ كان خطأ التقدير 3.5.",
+   "source_pages": "page 139",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "E = (12.5/7) × 1.96 = 3.5."
+  },
+  {
+   "id": "st-u5-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٢ كانت فترة الثقة ]73, 80[.",
+   "source_pages": "page 139",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[."
+  },
+  {
+   "id": "st-u5-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٣ كان الانحراف المعياري 144.",
+   "source_pages": "page 139",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "144 هي التباين، والانحراف المعياري σ = √144 = 12."
+  },
+  {
+   "id": "st-u5-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار الانحراف المعياري للعينة بديلًا عن σ.",
+   "source_pages": "page 138",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ملاحظات الكتاب: إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار σ هو الانحراف المعياري للعينة."
+  },
+  {
+   "id": "st-u5-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مستوى الثقة يساوي ______.",
+   "source_pages": "page 136",
+   "options": [],
+   "answers": [
+    "1 - α",
+    "1-α",
+    "واحد ناقص ألفا"
+   ],
+   "explanation": "مستوى الثقة = (1 - α) حيث α نسبة الخطأ."
+  },
+  {
+   "id": "st-u5-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "القيمة الحرجة Z(α/2) عند مستوى ثقة 95% تساوي ______.",
+   "source_pages": "page 137",
+   "options": [],
+   "answers": [
+    "1.96",
+    "1,96"
+   ],
+   "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول 1.96."
+  },
+  {
+   "id": "st-u5-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المساحة التي نبحث عنها في الجدول لإيجاد Z(α/2) عند مستوى ثقة 95% تساوي ______.",
+   "source_pages": "page 137",
+   "options": [],
+   "answers": [
+    "0.475",
+    "0,475"
+   ],
+   "explanation": "1 - α/2 = 0.975 والمساحة بين 0 و Z تساوي 0.475."
+  },
+  {
+   "id": "st-u5-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "خطأ التقدير E = ______.",
+   "source_pages": "page 138",
+   "options": [],
+   "answers": [
+    "(σ/√n) × Z(α/2)",
+    "σ/√n × 1.96",
+    "(σ/√n)*1.96"
+   ],
+   "explanation": "E = (σ/√n) × Z(α/2) عند مستوى الثقة 1 - α."
+  },
+  {
+   "id": "st-u5-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٢ كان خطأ التقدير ______.",
+   "source_pages": "page 139",
+   "options": [],
+   "answers": [
+    "3.5",
+    "٣٫٥"
+   ],
+   "explanation": "(12.5/7) × 1.96 = 3.5."
+  },
+  {
+   "id": "st-u5-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٣ كان الانحراف المعياري ______.",
+   "source_pages": "page 139",
+   "options": [],
+   "answers": [
+    "12",
+    "١٢"
+   ],
+   "explanation": "σ = √144 = 12."
+  },
+  {
+   "id": "st-u5-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٣ كانت فترة الثقة ______.",
+   "source_pages": "page 139",
+   "options": [],
+   "answers": [
+    "]56.64, 63.36[",
+    "56.64, 63.36",
+    "]56.64 ، 63.36["
+   ],
+   "explanation": "]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[."
+  },
+  {
+   "id": "st-u5-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "عينة حجمها 225 وخطأ التقدير 0.784 بمستوى ثقة 95%: الانحراف المعياري يساوي ______.",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": [
+    "6",
+    "٦"
+   ],
+   "explanation": "σ = (0.784 × 15)/1.96 = 6."
+  },
+  {
+   "id": "st-u5-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت فترة الثقة ]9.3, 10.7[ فإن متوسط العينة يساوي ______.",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": [
+    "10",
+    "١٠"
+   ],
+   "explanation": "متوسط العينة منتصف الفترة = 10."
+  },
+  {
+   "id": "st-u5-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 فإن حجم العينة يساوي ______.",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": [
+    "64",
+    "٦٤"
+   ],
+   "explanation": "E = 0.98 و n = ((4 × 1.96)/0.98)² = 64."
+  },
+  {
+   "id": "st-u5-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "لتقليل خطأ التقدير من ٢ إلى ١ كجم مع ثبات مستوى الثقة يُضرب حجم العينة في ______.",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": [
+    "4",
+    "أربعة",
+    "٤"
+   ],
+   "explanation": "الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يضرب n في 4."
+  },
+  {
+   "id": "st-u5-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم 38 وانحرافها 4: خطأ التقدير عند ثقة 95% يساوي ______.",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": [
+    "0.784",
+    "0,784"
+   ],
+   "explanation": "E = (4/10) × 1.96 = 0.784."
+  },
+  {
+   "id": "st-u5-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the parameter, the point estimate and the interval estimation.",
+   "source_pages": "page 136",
+   "options": [],
+   "correct_answer": "المعلمة Parameter قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة، مثل متوسط المجتمع μ الذي يُقدَّر بمتوسط العينة X̄. والتقدير بنقطة Point estimate قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة في المجتمع، مثل الوسط الحسابي للعينة X̄ لتقدير μ. والتقدير بفترة Interval Estimation إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة أو باحتمال معين، وتسمى هذه الفترة فترة الثقة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "المعلمة Parameter قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة، مثل متوسط المجتمع μ الذي يُقدَّر بمتوسط العينة X̄. والتقدير بنقطة Point estimate قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة في المجتمع، مث"
+  },
+  {
+   "id": "st-u5-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the confidence interval, the level of confidence, and explain the meaning of a 95% confidence interval.",
+   "source_pages": "page 136",
+   "options": [],
+   "correct_answer": "فترة الثقة فترة من القيم تُستخدم في الإحصاء لتقدير قيمة معلمة مجهولة في المجتمع. ومستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية لمعلمة المجتمع تحت الدراسة وقيمته (1 - α) حيث α الخطأ في التقدير، فإذا كان α = 0.05 كان مستوى الثقة 0.95 أي 95%. وتفسير فترة ثقة 95% أنه إذا تكررت تجربة بنفس الحجم ١٠٠ مرة فإننا واثقون أن تقدير المعلمة يقع داخل فترة الثقة في ٩٥ مرة من ١٠٠.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "فترة الثقة فترة من القيم تُستخدم في الإحصاء لتقدير قيمة معلمة مجهولة في المجتمع. ومستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية لمعلمة المجتمع تحت الدراسة وقيمته (1 - α) حيث α الخطأ في التقدير، فإذا كان α = 0"
+  },
+  {
+   "id": "st-u5-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the critical value Z(α/2) for a 95% confidence level using the standard normal distribution table.",
+   "source_pages": "page 137",
+   "options": [],
+   "correct_answer": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96."
+  },
+  {
+   "id": "st-u5-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Write the rule of the estimation error and the confidence interval for the population mean, and state the steps followed.",
+   "source_pages": "page 138",
+   "options": [],
+   "correct_answer": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ حيث X̄ وسط العينة و E خطأ التقدير. والخطوات: نوجد القيمة الحرجة Z(α/2) المقابلة لمستوى 95% وهي 1.96، ثم نوجد خطأ التقدير E، ثم نوجد فترة الثقة ]X̄ - E, X̄ + E[.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ ح"
+  },
+  {
+   "id": "st-u5-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A sample of 49 females has mean pulse 76.5 and population standard deviation 12.5. Using a 95% confidence level, find the estimation error, the confidence interval, and interpret it.",
+   "source_pages": "page 138-139",
+   "options": [],
+   "correct_answer": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائية بنفس الحجم n = 49 وحساب فترة الثقة لكل عينة نتوقع أن تحتوي ٩٥ فترة منها على القيمة الحقيقية لمتوسط المجتمع μ.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائ"
+  },
+  {
+   "id": "st-u5-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A sample of 64 has mean 18.4 and population standard deviation 3.6. Using a 95% confidence level, find the estimation error and the confidence interval.",
+   "source_pages": "page 139",
+   "options": [],
+   "correct_answer": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[."
+  },
+  {
+   "id": "st-u5-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A sample of size 49 has mean 60 and variance 144. Using a 95% confidence level, find the estimation error and the confidence interval.",
+   "source_pages": "page 139",
+   "options": [],
+   "correct_answer": "الانحراف المعياري σ = √144 = 12، و Z(α/2) = 1.96، إذن E = (12/√49) × 1.96 = (12/7) × 1.96 = 3.36. وفترة الثقة ]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الانحراف المعياري σ = √144 = 12، و Z(α/2) = 1.96، إذن E = (12/√49) × 1.96 = (12/7) × 1.96 = 3.36. وفترة الثقة ]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[."
+  },
+  {
+   "id": "st-u5-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A sample of 50 students has mean score 75 and standard deviation 10. Find the 95% confidence interval for the population mean, and explain what happens to the error if the sample size is increased.",
+   "source_pages": "page 141",
+   "options": [],
+   "correct_answer": "Z(α/2) = 1.96 و X̄ = 75 و σ = 10 و n = 50. إذن E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، وفترة الثقة ]75 - 2.77, 75 + 2.77[ = ]72.23, 77.77[. وإذا زاد حجم العينة فإن √n يزيد فيقل خطأ التقدير E = (σ/√n) × Z(α/2) وتضيق فترة الثقة مع ثبات مستوى الثقة، لأن الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يحتاج إلى أربعة أمثال حجم العينة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "Z(α/2) = 1.96 و X̄ = 75 و σ = 10 و n = 50. إذن E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، وفترة الثقة ]75 - 2.77, 75 + 2.77[ = ]72.23, 77.77[. وإذا زاد حجم العينة فإن √n يزيد فيقل خطأ التقدير E = (σ/√n) × Z(α/2) وتضيق ف"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st-u5-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما المعلمة Parameter؟",
+      "source_pages": "page 136",
+      "options": [
+       "متوسط العينة دائمًا",
+       "انحراف العينة المعياري",
+       "إحصاء يُحسب من العينة",
+       "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة"
+      ],
+      "correct_index": 3,
+      "answer": "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة",
+      "explanation": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة مثل متوسط المجتمع μ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متوسط العينة دائمًا",
+        "reason": "الإحصاء يُحسب من العينة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "انحراف العينة المعياري",
+        "reason": "متوسط العينة إحصاء لا معلمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "إحصاء يُحسب من العينة",
+        "reason": "انحراف العينة إحصاء"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "القيمة الحرجة Z(α/2) المقابلة لمستوى ثقة 95% تساوي",
+      "source_pages": "page 137",
+      "options": [
+       "2.58",
+       "1.00",
+       "1.64",
+       "1.96"
+      ],
+      "correct_index": 3,
+      "answer": "1.96",
+      "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.58",
+        "reason": "1.64 تخص مستوى ثقة 90%"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.00",
+        "reason": "2.58 تخص 99%"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.64",
+        "reason": "1.00 تعطي مساحة 0.3413"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 139",
+      "options": [
+       "0.882",
+       "1.96",
+       "0.8820 فقط بالتقريب الخطأ",
+       "3.6"
+      ],
+      "correct_index": 0,
+      "answer": "0.882",
+      "explanation": "E = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1.96",
+        "reason": "1.96 هي القيمة الحرجة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8820 فقط بالتقريب الخطأ",
+        "reason": "3.6 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3.6",
+        "reason": "القيمة نفسها بلا تقريب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان الحد الأعلى لفترة ثقة 95% لمتوسط عينة 7.25 وخطأ التقدير 1.25 فإن متوسط العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "8",
+       "5",
+       "6",
+       "7"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "X̄ = الحد الأعلى - E = 7.25 - 1.25 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8",
+        "reason": "5 تعطي حدًا أعلى 6.25"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "7 تعطي حدًا أعلى 8.25"
+       },
+       {
+        "option_index": 3,
+        "option_text": "7",
+        "reason": "8 تعطي حدًا أعلى 9.25"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم الأسبوعية 38 وانحرافها 4 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 141",
+      "options": [
+       "]37.216, 38.784[",
+       "]37.2, 38.8[",
+       "]34, 42[",
+       "]36, 40["
+      ],
+      "correct_index": 0,
+      "answer": "]37.216, 38.784[",
+      "explanation": "E = (4/10) × 1.96 = 0.784، والفترة ]37.216, 38.784[.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "]37.2, 38.8[",
+        "reason": "تقريب غير دقيق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]34, 42[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]36, 40[",
+        "reason": "الفترة أوسع من اللازم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مستوى الثقة = 1 - α.",
+      "source_pages": "page 136",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "مستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية للمعلمة ويساوي 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كان خطأ التقدير 3.5.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "E = (12.5/7) × 1.96 = 3.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التي نبحث عنها في الجدول لإيجاد Z(α/2) عند مستوى ثقة 95% تساوي ______.",
+      "source_pages": "page 137",
+      "options": [],
+      "answers": [
+       "0.475",
+       "0,475"
+      ],
+      "explanation": "1 - α/2 = 0.975 والمساحة بين 0 و Z تساوي 0.475."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.3, 10.7[ فإن متوسط العينة يساوي ______.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": [
+       "10",
+       "١٠"
+      ],
+      "explanation": "متوسط العينة منتصف الفترة = 10."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the critical value Z(α/2) for a 95% confidence level using the standard normal distribution table.",
+      "source_pages": "page 137",
+      "options": [],
+      "correct_answer": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التقدير بنقطة Point estimate هو",
+      "source_pages": "page 136",
+      "options": [
+       "فترة يُتوقع أن تقع فيها المعلمة",
+       "نسبة مئوية للثقة",
+       "خطأ التقدير",
+       "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة"
+      ],
+      "correct_index": 3,
+      "answer": "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة",
+      "explanation": "التقدير بنقطة قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة، مثل X̄ لتقدير μ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "فترة يُتوقع أن تقع فيها المعلمة",
+        "reason": "النسبة المئوية هي مستوى الثقة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "نسبة مئوية للثقة",
+        "reason": "خطأ التقدير E كمية أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "خطأ التقدير",
+        "reason": "الفترة هي التقدير بفترة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لإيجاد القيمة الحرجة Z(α/2) عند مستوى ثقة 95% نبحث في جدول المساحات عن",
+      "source_pages": "page 137",
+      "options": [
+       "0.475",
+       "0.025",
+       "0.95",
+       "0.05"
+      ],
+      "correct_index": 0,
+      "answer": "0.475",
+      "explanation": "1 - α/2 = 0.975، والمساحة بين 0 و Z(α/2) تساوي 0.975 - 0.5 = 0.475.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.025",
+        "reason": "0.05 هو α"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.95",
+        "reason": "0.95 هو مستوى الثقة كاملًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.05",
+        "reason": "0.025 هي مساحة الذيل الواحد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 139",
+      "options": [
+       "]18.4, 19.282[",
+       "]17.518, 19.282[",
+       "]17.5, 19.3[",
+       "]16.44, 20.36["
+      ],
+      "correct_index": 1,
+      "answer": "]17.518, 19.282[",
+      "explanation": "]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]18.4, 19.282[",
+        "reason": "الفترة أوسع من اللازم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]17.5, 19.3[",
+        "reason": "الحد الأدنى خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]16.44, 20.36[",
+        "reason": "تقريب غير دقيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة لمتوسط عينة ]9.3, 10.7[ فإن متوسط العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "11",
+       "8",
+       "9",
+       "10"
+      ],
+      "correct_index": 3,
+      "answer": "10",
+      "explanation": "متوسط العينة هو منتصف الفترة = (9.3 + 10.7)/2 = 10.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11",
+        "reason": "9 ليس منتصف الفترة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "11 ليس منتصف الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9",
+        "reason": "8 ليس منتصف الفترة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ٤٩ طالبًا متوسطهم 72 وانحرافهم 6 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 141",
+      "options": [
+       "6",
+       "1.68",
+       "1.96",
+       "0.857"
+      ],
+      "correct_index": 1,
+      "answer": "1.68",
+      "explanation": "E = (6/7) × 1.96 = 1.68.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "6 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.96",
+        "reason": "0.857 هو 6/7 بلا ضرب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.857",
+        "reason": "1.96 هي القيمة الحرجة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "القيمة الحرجة Z(α/2) عند مستوى ثقة 95% تساوي 1.96.",
+      "source_pages": "page 137",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كانت فترة الثقة ]73, 80[.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "خطأ التقدير E = ______.",
+      "source_pages": "page 138",
+      "options": [],
+      "answers": [
+       "(σ/√n) × Z(α/2)",
+       "σ/√n × 1.96",
+       "(σ/√n)*1.96"
+      ],
+      "explanation": "E = (σ/√n) × Z(α/2) عند مستوى الثقة 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 فإن حجم العينة يساوي ______.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": [
+       "64",
+       "٦٤"
+      ],
+      "explanation": "E = 0.98 و n = ((4 × 1.96)/0.98)² = 64."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Write the rule of the estimation error and the confidence interval for the population mean, and state the steps followed.",
+      "source_pages": "page 138",
+      "options": [],
+      "correct_answer": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ حيث X̄ وسط العينة و E خطأ التقدير. والخطوات: نوجد القيمة الحرجة Z(α/2) المقابلة لمستوى 95% وهي 1.96، ثم نوجد خطأ التقدير E، ثم نوجد فترة الثقة ]X̄ - E, X̄ + E[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ ح"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التقدير بفترة Interval Estimation هو",
+      "source_pages": "page 136",
+      "options": [
+       "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+       "قيمة واحدة من العينة",
+       "حساب متوسط العينة",
+       "حساب الانحراف المعياري"
+      ],
+      "correct_index": 0,
+      "answer": "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+      "explanation": "التقدير بفترة إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة أو احتمال معين، وتسمى فترة الثقة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قيمة واحدة من العينة",
+        "reason": "القيمة الواحدة هي التقدير بنقطة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "حساب متوسط العينة",
+        "reason": "المتوسط إحصاء من العينة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حساب الانحراف المعياري",
+        "reason": "الانحراف المعياري مقياس تشتت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قانون خطأ التقدير E هو",
+      "source_pages": "page 138",
+      "options": [
+       "E = (σ/√n) × Z(α/2)",
+       "E = X̄ - μ",
+       "E = σ × √n × Z(α/2)",
+       "E = (√n/σ) × Z(α/2)"
+      ],
+      "correct_index": 0,
+      "answer": "E = (σ/√n) × Z(α/2)",
+      "explanation": "E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "E = X̄ - μ",
+        "reason": "القسمة على σ خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "E = σ × √n × Z(α/2)",
+        "reason": "الضرب في √n خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "E = (√n/σ) × Z(α/2)",
+        "reason": "X̄ - μ ليست صيغة خطأ التقدير"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 139",
+      "options": [
+       "1.96",
+       "1.71",
+       "3.36",
+       "12"
+      ],
+      "correct_index": 2,
+      "answer": "3.36",
+      "explanation": "σ = √144 = 12 و E = (12/7) × 1.96 = 3.36.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.96",
+        "reason": "1.71 هو 12/7 بلا ضرب في 1.96"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.71",
+        "reason": "12 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "1.96 هي القيمة الحرجة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 بمستوى ثقة 95% فإن حجم العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "64",
+       "49",
+       "225",
+       "30"
+      ],
+      "correct_index": 0,
+      "answer": "64",
+      "explanation": "E = (10.98 - 9.02)/2 = 0.98، و n = ((4 × 1.96)/0.98)² = (8)² = 64.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "49",
+        "reason": "225 تعطي E = 0.52"
+       },
+       {
+        "option_index": 2,
+        "option_text": "225",
+        "reason": "30 تعطي E = 1.43"
+       },
+       {
+        "option_index": 3,
+        "option_text": "30",
+        "reason": "49 تعطي E = 1.12"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "متوسط ساعات النوم في عينة من ٤٠٠ شخص 7.2 ساعة وانحرافها 1.1 ساعة. فترة الثقة 95% هي",
+      "source_pages": "page 141",
+      "options": [
+       "]7.1, 7.3[",
+       "]6.1, 8.3[",
+       "]7.092, 7.308[",
+       "]7.2, 7.308["
+      ],
+      "correct_index": 2,
+      "answer": "]7.092, 7.308[",
+      "explanation": "E = (1.1/20) × 1.96 = 0.1078، والفترة ]7.092, 7.308[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]7.1, 7.3[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]6.1, 8.3[",
+        "reason": "تقريب غير دقيق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]7.2, 7.308[",
+        "reason": "الحد الأدنى خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عند مستوى ثقة 95% نبحث في جدول المساحات عن القيمة 0.95.",
+      "source_pages": "page 137",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "نبحث عن 0.475 لأن 1 - α/2 = 0.975 والمساحة بين 0 و Z هي 0.475."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان الانحراف المعياري 144.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "144 هي التباين، والانحراف المعياري σ = √144 = 12."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢ كان خطأ التقدير ______.",
+      "source_pages": "page 139",
+      "options": [],
+      "answers": [
+       "3.5",
+       "٣٫٥"
+      ],
+      "explanation": "(12.5/7) × 1.96 = 3.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "لتقليل خطأ التقدير من ٢ إلى ١ كجم مع ثبات مستوى الثقة يُضرب حجم العينة في ______.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": [
+       "4",
+       "أربعة",
+       "٤"
+      ],
+      "explanation": "الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يضرب n في 4."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of 49 females has mean pulse 76.5 and population standard deviation 12.5. Using a 95% confidence level, find the estimation error, the confidence interval, and interpret it.",
+      "source_pages": "page 138-139",
+      "options": [],
+      "correct_answer": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائية بنفس الحجم n = 49 وحساب فترة الثقة لكل عينة نتوقع أن تحتوي ٩٥ فترة منها على القيمة الحقيقية لمتوسط المجتمع μ.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مستوى الثقة يساوي",
+      "source_pages": "page 136",
+      "options": [
+       "1 - α",
+       "α",
+       "1 + α",
+       "α/2"
+      ],
+      "correct_index": 0,
+      "answer": "1 - α",
+      "explanation": "مستوى الثقة = (1 - α) حيث α هو الخطأ في التقدير.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "α",
+        "reason": "1 + α أكبر من الواحد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 + α",
+        "reason": "α/2 مساحة الذيل الواحد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "α/2",
+        "reason": "α هو نسبة الخطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تفسير فترة ثقة 95% أن",
+      "source_pages": "page 136",
+      "options": [
+       "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+       "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+       "الفترة تحتوي ٩٥ مشاهدة",
+       "٩٥% من بيانات المجتمع داخل الفترة"
+      ],
+      "correct_index": 1,
+      "answer": "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+      "explanation": "إذا تكررت التجربة بنفس الحجم ١٠٠ مرة فإن ٩٥ فترة منها يُتوقع أن تحتوي القيمة الحقيقية للمعلمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+        "reason": "العكس هو الصحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الفترة تحتوي ٩٥ مشاهدة",
+        "reason": "الفترة ليست عن نسبة البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "٩٥% من بيانات المجتمع داخل الفترة",
+        "reason": "الفترة عن المعلمة لا عن عدد المشاهدات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 139",
+      "options": [
+       "]57, 63[",
+       "]58.29, 61.71[",
+       "]48, 72[",
+       "]56.64, 63.36["
+      ],
+      "correct_index": 3,
+      "answer": "]56.64, 63.36[",
+      "explanation": "]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]57, 63[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]58.29, 61.71[",
+        "reason": "استخدم 1.71 بدل 3.36"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]48, 72[",
+        "reason": "تقريب غير دقيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان الحد الأدنى لفترة ثقة 95% هو 23.04 ومتوسط العينة 25 وحجمها 625 فإن الانحراف المعياري يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "10",
+       "25",
+       "26",
+       "5"
+      ],
+      "correct_index": 1,
+      "answer": "25",
+      "explanation": "E = 25 - 23.04 = 1.96، و σ = (E × √n)/1.96 = (1.96 × 25)/1.96 = 25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10",
+        "reason": "26 لا يوافق الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "26",
+        "reason": "5 تعطي E = 0.392"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "10 تعطي E = 0.784"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ١٥ شركة متوسط أرباحها السنوية 250000 جنيه وانحرافها 3000 جنيه بمستوى ثقة 95%. خطأ التقدير يساوي تقريبًا",
+      "source_pages": "page 141",
+      "options": [
+       "774.6",
+       "1960",
+       "3000",
+       "1518"
+      ],
+      "correct_index": 3,
+      "answer": "1518",
+      "explanation": "E = (3000/√15) × 1.96 = (3000/3.873) × 1.96 ≈ 774.6 × 1.96 ≈ 1518.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "774.6",
+        "reason": "3000 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1960",
+        "reason": "774.6 هو σ/√n بلا ضرب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3000",
+        "reason": "1960 لا يوافق الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "خطأ التقدير E = (σ/√n) × Z(α/2).",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه هي علاقة خطأ التقدير عند مستوى ثقة 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار الانحراف المعياري للعينة بديلًا عن σ.",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ملاحظات الكتاب: إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار σ هو الانحراف المعياري للعينة."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣ كان الانحراف المعياري ______.",
+      "source_pages": "page 139",
+      "options": [],
+      "answers": [
+       "12",
+       "١٢"
+      ],
+      "explanation": "σ = √144 = 12."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم 38 وانحرافها 4: خطأ التقدير عند ثقة 95% يساوي ______.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": [
+       "0.784",
+       "0,784"
+      ],
+      "explanation": "E = (4/10) × 1.96 = 0.784."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of 64 has mean 18.4 and population standard deviation 3.6. Using a 95% confidence level, find the estimation error and the confidence interval.",
+      "source_pages": "page 139",
+      "options": [],
+      "correct_answer": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان α = 0.05 فإن مستوى الثقة يساوي",
+      "source_pages": "page 136",
+      "options": [
+       "99%",
+       "95%",
+       "5%",
+       "90%"
+      ],
+      "correct_index": 1,
+      "answer": "95%",
+      "explanation": "مستوى الثقة = 1 - 0.05 = 0.95 أي 95%.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "99%",
+        "reason": "90% تخص α = 0.10"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5%",
+        "reason": "99% تخص α = 0.01"
+       },
+       {
+        "option_index": 3,
+        "option_text": "90%",
+        "reason": "5% هي نسبة الخطأ α"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 49 وانحراف المجتمع 12.5 ووسطها 76.5 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 139",
+      "options": [
+       "0.5",
+       "1.96",
+       "3.5",
+       "12.5"
+      ],
+      "correct_index": 2,
+      "answer": "3.5",
+      "explanation": "E = (12.5/7) × 1.96 = 1.786 × 1.96 = 3.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "1.96 هي القيمة الحرجة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.96",
+        "reason": "12.5 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12.5",
+        "reason": "0.5 لا يوافق الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة وسطها 13 وانحرافها 12 وخطأ التقدير 2.352 بمستوى ثقة 95%. حجم العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "100",
+       "50",
+       "25",
+       "36"
+      ],
+      "correct_index": 0,
+      "answer": "100",
+      "explanation": "n = ((σ × 1.96)/E)² = ((12 × 1.96)/2.352)² = (10)² = 100.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "50",
+        "reason": "36 تعطي E = 3.92"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25",
+        "reason": "25 تعطي E = 4.7"
+       },
+       {
+        "option_index": 3,
+        "option_text": "36",
+        "reason": "50 تعطي E = 3.33"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بمستوى ثقة 95% كان متوسط عينة من ١٠٠ شخص (50 ± 2) كجم. حجم العينة المطلوب لتقليل الخطأ إلى ١ كجم بنفس مستوى الثقة يساوي",
+      "source_pages": "page 141",
+      "options": [
+       "300",
+       "200",
+       "400",
+       "250"
+      ],
+      "correct_index": 2,
+      "answer": "400",
+      "explanation": "الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يضرب حجم العينة في ٤، إذن n = 100 × 4 = 400.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "300",
+        "reason": "200 تضاعف الحجم فقط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "250 لا يوافق النسبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "250",
+        "reason": "300 لا يوافق النسبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة.",
+      "source_pages": "page 136",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة مثل μ."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "فترة الثقة لمتوسط المجتمع هي ]X̄ - E, X̄ + E[.",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الحدان X̄ - E و X̄ + E هما الحد الأدنى والحد الأعلى لفترة الثقة."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مستوى الثقة يساوي ______.",
+      "source_pages": "page 136",
+      "options": [],
+      "answers": [
+       "1 - α",
+       "1-α",
+       "واحد ناقص ألفا"
+      ],
+      "explanation": "مستوى الثقة = (1 - α) حيث α نسبة الخطأ."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣ كانت فترة الثقة ______.",
+      "source_pages": "page 139",
+      "options": [],
+      "answers": [
+       "]56.64, 63.36[",
+       "56.64, 63.36",
+       "]56.64 ، 63.36["
+      ],
+      "explanation": "]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the parameter, the point estimate and the interval estimation.",
+      "source_pages": "page 136",
+      "options": [],
+      "correct_answer": "المعلمة Parameter قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة، مثل متوسط المجتمع μ الذي يُقدَّر بمتوسط العينة X̄. والتقدير بنقطة Point estimate قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة في المجتمع، مثل الوسط الحسابي للعينة X̄ لتقدير μ. والتقدير بفترة Interval Estimation إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة أو باحتمال معين، وتسمى هذه الفترة فترة الثقة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "المعلمة Parameter قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة، مثل متوسط المجتمع μ الذي يُقدَّر بمتوسط العينة X̄. والتقدير بنقطة Point estimate قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة في المجتمع، مث"
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of size 49 has mean 60 and variance 144. Using a 95% confidence level, find the estimation error and the confidence interval.",
+      "source_pages": "page 139",
+      "options": [],
+      "correct_answer": "الانحراف المعياري σ = √144 = 12، و Z(α/2) = 1.96، إذن E = (12/√49) × 1.96 = (12/7) × 1.96 = 3.36. وفترة الثقة ]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الانحراف المعياري σ = √144 = 12، و Z(α/2) = 1.96، إذن E = (12/√49) × 1.96 = (12/7) × 1.96 = 3.36. وفترة الثقة ]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان α = 0.01 فإن مستوى الثقة يساوي",
+      "source_pages": "page 136",
+      "options": [
+       "95%",
+       "90%",
+       "1%",
+       "99%"
+      ],
+      "correct_index": 3,
+      "answer": "99%",
+      "explanation": "مستوى الثقة = 1 - 0.01 = 0.99 أي 99%.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "95%",
+        "reason": "95% تخص α = 0.05"
+       },
+       {
+        "option_index": 1,
+        "option_text": "90%",
+        "reason": "90% تخص α = 0.10"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1%",
+        "reason": "1% هي نسبة الخطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال السابق، فترة الثقة لمتوسط المجتمع هي",
+      "source_pages": "page 139",
+      "options": [
+       "]74.5, 78.5[",
+       "]75, 78[",
+       "]70, 83[",
+       "]73, 80["
+      ],
+      "correct_index": 3,
+      "answer": "]73, 80[",
+      "explanation": "]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]74.5, 78.5[",
+        "reason": "لم نطرح E صحيحًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]75, 78[",
+        "reason": "الفترة أضيق من اللازم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]70, 83[",
+        "reason": "الفترة أوسع من اللازم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 225 وخطأ التقدير 0.784 بمستوى ثقة 95%. الانحراف المعياري يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "25",
+       "6",
+       "36",
+       "5"
+      ],
+      "correct_index": 1,
+      "answer": "6",
+      "explanation": "σ = (E × √n)/1.96 = (0.784 × 15)/1.96 = 11.76/1.96 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "25",
+        "reason": "25 تعطي E = 3.27"
+       },
+       {
+        "option_index": 2,
+        "option_text": "36",
+        "reason": "5 تعطي E = 0.653"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "36 تعطي E = 4.7"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ٥٠ طالبًا متوسطها 75 وانحرافها 10 بمستوى ثقة 95%. فترة الثقة لمتوسط المجتمع هي",
+      "source_pages": "page 141",
+      "options": [
+       "]74.5, 75.5[",
+       "]73, 77[",
+       "]70, 80[",
+       "]72.23, 77.77["
+      ],
+      "correct_index": 3,
+      "answer": "]72.23, 77.77[",
+      "explanation": "E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، والفترة ]72.23, 77.77[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]74.5, 75.5[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]73, 77[",
+        "reason": "الفترة أضيق من اللازم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]70, 80[",
+        "reason": "الفترة أضيق بكثير"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التقدير بنقطة يعطي فترة من القيم.",
+      "source_pages": "page 136",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التقدير بنقطة يعطي قيمة واحدة، أما الفترة فهي التقدير بفترة."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كلما زاد حجم العينة زاد خطأ التقدير.",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "E = (σ/√n) × Z(α/2) والخطأ يتناسب عكسيًا مع √n، فزيادة n تقلل الخطأ."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "القيمة الحرجة Z(α/2) عند مستوى ثقة 95% تساوي ______.",
+      "source_pages": "page 137",
+      "options": [],
+      "answers": [
+       "1.96",
+       "1,96"
+      ],
+      "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول 1.96."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "عينة حجمها 225 وخطأ التقدير 0.784 بمستوى ثقة 95%: الانحراف المعياري يساوي ______.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": [
+       "6",
+       "٦"
+      ],
+      "explanation": "σ = (0.784 × 15)/1.96 = 6."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the confidence interval, the level of confidence, and explain the meaning of a 95% confidence interval.",
+      "source_pages": "page 136",
+      "options": [],
+      "correct_answer": "فترة الثقة فترة من القيم تُستخدم في الإحصاء لتقدير قيمة معلمة مجهولة في المجتمع. ومستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية لمعلمة المجتمع تحت الدراسة وقيمته (1 - α) حيث α الخطأ في التقدير، فإذا كان α = 0.05 كان مستوى الثقة 0.95 أي 95%. وتفسير فترة ثقة 95% أنه إذا تكررت تجربة بنفس الحجم ١٠٠ مرة فإننا واثقون أن تقدير المعلمة يقع داخل فترة الثقة في ٩٥ مرة من ١٠٠.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "فترة الثقة فترة من القيم تُستخدم في الإحصاء لتقدير قيمة معلمة مجهولة في المجتمع. ومستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية لمعلمة المجتمع تحت الدراسة وقيمته (1 - α) حيث α الخطأ في التقدير، فإذا كان α = 0"
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of 50 students has mean score 75 and standard deviation 10. Find the 95% confidence interval for the population mean, and explain what happens to the error if the sample size is increased.",
+      "source_pages": "page 141",
+      "options": [],
+      "correct_answer": "Z(α/2) = 1.96 و X̄ = 75 و σ = 10 و n = 50. إذن E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، وفترة الثقة ]75 - 2.77, 75 + 2.77[ = ]72.23, 77.77[. وإذا زاد حجم العينة فإن √n يزيد فيقل خطأ التقدير E = (σ/√n) × Z(α/2) وتضيق فترة الثقة مع ثبات مستوى الثقة، لأن الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يحتاج إلى أربعة أمثال حجم العينة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "Z(α/2) = 1.96 و X̄ = 75 و σ = 10 و n = 50. إذن E = (10/√50) × 1.96 = 1.4142 × 1.96 ≈ 2.77، وفترة الثقة ]75 - 2.77, 75 + 2.77[ = ]72.23, 77.77[. وإذا زاد حجم العينة فإن √n يزيد فيقل خطأ التقدير E = (σ/√n) × Z(α/2) وتضيق ف"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "القيمة الحرجة Z(α/2) المقابلة لمستوى ثقة 95% تساوي",
+      "source_pages": "page 137",
+      "options": [
+       "2.58",
+       "1.00",
+       "1.64",
+       "1.96"
+      ],
+      "correct_index": 3,
+      "answer": "1.96",
+      "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.58",
+        "reason": "1.64 تخص مستوى ثقة 90%"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.00",
+        "reason": "2.58 تخص 99%"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.64",
+        "reason": "1.00 تعطي مساحة 0.3413"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 139",
+      "options": [
+       "0.882",
+       "1.96",
+       "0.8820 فقط بالتقريب الخطأ",
+       "3.6"
+      ],
+      "correct_index": 0,
+      "answer": "0.882",
+      "explanation": "E = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1.96",
+        "reason": "1.96 هي القيمة الحرجة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8820 فقط بالتقريب الخطأ",
+        "reason": "3.6 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3.6",
+        "reason": "القيمة نفسها بلا تقريب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان الحد الأعلى لفترة ثقة 95% لمتوسط عينة 7.25 وخطأ التقدير 1.25 فإن متوسط العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "8",
+       "5",
+       "6",
+       "7"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "X̄ = الحد الأعلى - E = 7.25 - 1.25 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8",
+        "reason": "5 تعطي حدًا أعلى 6.25"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "7 تعطي حدًا أعلى 8.25"
+       },
+       {
+        "option_index": 3,
+        "option_text": "7",
+        "reason": "8 تعطي حدًا أعلى 9.25"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم الأسبوعية 38 وانحرافها 4 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 141",
+      "options": [
+       "]37.216, 38.784[",
+       "]37.2, 38.8[",
+       "]34, 42[",
+       "]36, 40["
+      ],
+      "correct_index": 0,
+      "answer": "]37.216, 38.784[",
+      "explanation": "E = (4/10) × 1.96 = 0.784، والفترة ]37.216, 38.784[.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "]37.2, 38.8[",
+        "reason": "تقريب غير دقيق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]34, 42[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]36, 40[",
+        "reason": "الفترة أوسع من اللازم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مستوى الثقة = 1 - α.",
+      "source_pages": "page 136",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "مستوى الثقة هو احتمال أن تحتوي فترة الثقة القيمة الحقيقية للمعلمة ويساوي 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كان خطأ التقدير 3.5.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "E = (12.5/7) × 1.96 = 3.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التي نبحث عنها في الجدول لإيجاد Z(α/2) عند مستوى ثقة 95% تساوي ______.",
+      "source_pages": "page 137",
+      "options": [],
+      "answers": [
+       "0.475",
+       "0,475"
+      ],
+      "explanation": "1 - α/2 = 0.975 والمساحة بين 0 و Z تساوي 0.475."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.3, 10.7[ فإن متوسط العينة يساوي ______.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": [
+       "10",
+       "١٠"
+      ],
+      "explanation": "متوسط العينة منتصف الفترة = 10."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the critical value Z(α/2) for a 95% confidence level using the standard normal distribution table.",
+      "source_pages": "page 137",
+      "options": [],
+      "correct_answer": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "بما أن مستوى الثقة 95% فإن 1 - α = 0.95 و α = 0.05، إذن 1 - α/2 = 0.95 + 0.025 = 0.975، أي P(0 < Z < Z(α/2)) = 0.475. وبالبحث عن القيمة 0.475 في جدول المساحات تحت منحنى التوزيع الطبيعي القياسي نجد Z(α/2) = 1.96."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما المعلمة Parameter؟",
+      "source_pages": "page 136",
+      "options": [
+       "متوسط العينة دائمًا",
+       "انحراف العينة المعياري",
+       "إحصاء يُحسب من العينة",
+       "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة"
+      ],
+      "correct_index": 3,
+      "answer": "قيمة عددية ثابتة تميز المجتمع وغالبًا مجهولة",
+      "explanation": "المعلمة قيمة عددية ثابتة تميز المجتمع وغالبًا تكون مجهولة مثل متوسط المجتمع μ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متوسط العينة دائمًا",
+        "reason": "الإحصاء يُحسب من العينة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "انحراف العينة المعياري",
+        "reason": "متوسط العينة إحصاء لا معلمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "إحصاء يُحسب من العينة",
+        "reason": "انحراف العينة إحصاء"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لإيجاد القيمة الحرجة Z(α/2) عند مستوى ثقة 95% نبحث في جدول المساحات عن",
+      "source_pages": "page 137",
+      "options": [
+       "0.475",
+       "0.025",
+       "0.95",
+       "0.05"
+      ],
+      "correct_index": 0,
+      "answer": "0.475",
+      "explanation": "1 - α/2 = 0.975، والمساحة بين 0 و Z(α/2) تساوي 0.975 - 0.5 = 0.475.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.025",
+        "reason": "0.05 هو α"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.95",
+        "reason": "0.95 هو مستوى الثقة كاملًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.05",
+        "reason": "0.025 هي مساحة الذيل الواحد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 64 وانحراف المجتمع 3.6 ووسطها 18.4 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 139",
+      "options": [
+       "]18.4, 19.282[",
+       "]17.518, 19.282[",
+       "]17.5, 19.3[",
+       "]16.44, 20.36["
+      ],
+      "correct_index": 1,
+      "answer": "]17.518, 19.282[",
+      "explanation": "]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]18.4, 19.282[",
+        "reason": "الفترة أوسع من اللازم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]17.5, 19.3[",
+        "reason": "الحد الأدنى خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]16.44, 20.36[",
+        "reason": "تقريب غير دقيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة لمتوسط عينة ]9.3, 10.7[ فإن متوسط العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "11",
+       "8",
+       "9",
+       "10"
+      ],
+      "correct_index": 3,
+      "answer": "10",
+      "explanation": "متوسط العينة هو منتصف الفترة = (9.3 + 10.7)/2 = 10.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11",
+        "reason": "9 ليس منتصف الفترة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "11 ليس منتصف الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "9",
+        "reason": "8 ليس منتصف الفترة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ٤٩ طالبًا متوسطهم 72 وانحرافهم 6 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 141",
+      "options": [
+       "6",
+       "1.68",
+       "1.96",
+       "0.857"
+      ],
+      "correct_index": 1,
+      "answer": "1.68",
+      "explanation": "E = (6/7) × 1.96 = 1.68.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "6 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.96",
+        "reason": "0.857 هو 6/7 بلا ضرب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.857",
+        "reason": "1.96 هي القيمة الحرجة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "القيمة الحرجة Z(α/2) عند مستوى ثقة 95% تساوي 1.96.",
+      "source_pages": "page 137",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(0 < Z < Z(α/2)) = 0.475 ومن الجدول Z(α/2) = 1.96."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كانت فترة الثقة ]73, 80[.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "خطأ التقدير E = ______.",
+      "source_pages": "page 138",
+      "options": [],
+      "answers": [
+       "(σ/√n) × Z(α/2)",
+       "σ/√n × 1.96",
+       "(σ/√n)*1.96"
+      ],
+      "explanation": "E = (σ/√n) × Z(α/2) عند مستوى الثقة 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 فإن حجم العينة يساوي ______.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": [
+       "64",
+       "٦٤"
+      ],
+      "explanation": "E = 0.98 و n = ((4 × 1.96)/0.98)² = 64."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Write the rule of the estimation error and the confidence interval for the population mean, and state the steps followed.",
+      "source_pages": "page 138",
+      "options": [],
+      "correct_answer": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ حيث X̄ وسط العينة و E خطأ التقدير. والخطوات: نوجد القيمة الحرجة Z(α/2) المقابلة لمستوى 95% وهي 1.96، ثم نوجد خطأ التقدير E، ثم نوجد فترة الثقة ]X̄ - E, X̄ + E[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "خطأ التقدير E عند مستوى ثقة 1 - α يساوي E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة. وإذا أُخذت عينة عشوائية حجمها n من مجتمع طبيعي متوسطه μ وتباينه σ² فإن فترة الثقة لمتوسط المجتمع μ هي ]X̄ - E, X̄ + E[ ح"
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التقدير بنقطة Point estimate هو",
+      "source_pages": "page 136",
+      "options": [
+       "فترة يُتوقع أن تقع فيها المعلمة",
+       "نسبة مئوية للثقة",
+       "خطأ التقدير",
+       "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة"
+      ],
+      "correct_index": 3,
+      "answer": "قيمة واحدة تُحسب من العينة لتقدير معلمة مجهولة",
+      "explanation": "التقدير بنقطة قيمة واحدة تُحسب من العينة وتُستخدم لتقدير معلمة مجهولة، مثل X̄ لتقدير μ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "فترة يُتوقع أن تقع فيها المعلمة",
+        "reason": "النسبة المئوية هي مستوى الثقة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "نسبة مئوية للثقة",
+        "reason": "خطأ التقدير E كمية أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "خطأ التقدير",
+        "reason": "الفترة هي التقدير بفترة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قانون خطأ التقدير E هو",
+      "source_pages": "page 138",
+      "options": [
+       "E = (σ/√n) × Z(α/2)",
+       "E = X̄ - μ",
+       "E = σ × √n × Z(α/2)",
+       "E = (√n/σ) × Z(α/2)"
+      ],
+      "correct_index": 0,
+      "answer": "E = (σ/√n) × Z(α/2)",
+      "explanation": "E = (σ/√n) × Z(α/2) حيث σ الانحراف المعياري و n حجم العينة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "E = X̄ - μ",
+        "reason": "القسمة على σ خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "E = σ × √n × Z(α/2)",
+        "reason": "الضرب في √n خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "E = (√n/σ) × Z(α/2)",
+        "reason": "X̄ - μ ليست صيغة خطأ التقدير"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. خطأ التقدير يساوي",
+      "source_pages": "page 139",
+      "options": [
+       "1.96",
+       "1.71",
+       "3.36",
+       "12"
+      ],
+      "correct_index": 2,
+      "answer": "3.36",
+      "explanation": "σ = √144 = 12 و E = (12/7) × 1.96 = 3.36.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.96",
+        "reason": "1.71 هو 12/7 بلا ضرب في 1.96"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.71",
+        "reason": "12 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "1.96 هي القيمة الحرجة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت فترة الثقة ]9.02, 10.98[ والانحراف المعياري 4 بمستوى ثقة 95% فإن حجم العينة يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "64",
+       "49",
+       "225",
+       "30"
+      ],
+      "correct_index": 0,
+      "answer": "64",
+      "explanation": "E = (10.98 - 9.02)/2 = 0.98، و n = ((4 × 1.96)/0.98)² = (8)² = 64.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "49",
+        "reason": "225 تعطي E = 0.52"
+       },
+       {
+        "option_index": 2,
+        "option_text": "225",
+        "reason": "30 تعطي E = 1.43"
+       },
+       {
+        "option_index": 3,
+        "option_text": "30",
+        "reason": "49 تعطي E = 1.12"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "متوسط ساعات النوم في عينة من ٤٠٠ شخص 7.2 ساعة وانحرافها 1.1 ساعة. فترة الثقة 95% هي",
+      "source_pages": "page 141",
+      "options": [
+       "]7.1, 7.3[",
+       "]6.1, 8.3[",
+       "]7.092, 7.308[",
+       "]7.2, 7.308["
+      ],
+      "correct_index": 2,
+      "answer": "]7.092, 7.308[",
+      "explanation": "E = (1.1/20) × 1.96 = 0.1078، والفترة ]7.092, 7.308[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]7.1, 7.3[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]6.1, 8.3[",
+        "reason": "تقريب غير دقيق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]7.2, 7.308[",
+        "reason": "الحد الأدنى خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عند مستوى ثقة 95% نبحث في جدول المساحات عن القيمة 0.95.",
+      "source_pages": "page 137",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "نبحث عن 0.475 لأن 1 - α/2 = 0.975 والمساحة بين 0 و Z هي 0.475."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان الانحراف المعياري 144.",
+      "source_pages": "page 139",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "144 هي التباين، والانحراف المعياري σ = √144 = 12."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢ كان خطأ التقدير ______.",
+      "source_pages": "page 139",
+      "options": [],
+      "answers": [
+       "3.5",
+       "٣٫٥"
+      ],
+      "explanation": "(12.5/7) × 1.96 = 3.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "لتقليل خطأ التقدير من ٢ إلى ١ كجم مع ثبات مستوى الثقة يُضرب حجم العينة في ______.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": [
+       "4",
+       "أربعة",
+       "٤"
+      ],
+      "explanation": "الخطأ يتناسب عكسيًا مع √n، فتقليل الخطأ إلى النصف يضرب n في 4."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of 49 females has mean pulse 76.5 and population standard deviation 12.5. Using a 95% confidence level, find the estimation error, the confidence interval, and interpret it.",
+      "source_pages": "page 138-139",
+      "options": [],
+      "correct_answer": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائية بنفس الحجم n = 49 وحساب فترة الثقة لكل عينة نتوقع أن تحتوي ٩٥ فترة منها على القيمة الحقيقية لمتوسط المجتمع μ.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "القيمة الحرجة عند 95% هي Z(α/2) = 1.96، و X̄ = 76.5 و σ = 12.5 و n = 49. إذن خطأ التقدير E = (12.5/√49) × 1.96 = (12.5/7) × 1.96 = 3.5. وفترة الثقة ]76.5 - 3.5, 76.5 + 3.5[ = ]73, 80[. والتفسير: عند اختيار ١٠٠ عينة عشوائ"
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التقدير بفترة Interval Estimation هو",
+      "source_pages": "page 136",
+      "options": [
+       "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+       "قيمة واحدة من العينة",
+       "حساب متوسط العينة",
+       "حساب الانحراف المعياري"
+      ],
+      "correct_index": 0,
+      "answer": "إيجاد فترة يُتوقع أن تقع فيها معلمة المجتمع بنسبة معينة",
+      "explanation": "التقدير بفترة إيجاد فترة محددة يُتوقع أن تقع فيها معلمة المجتمع بنسبة أو احتمال معين، وتسمى فترة الثقة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قيمة واحدة من العينة",
+        "reason": "القيمة الواحدة هي التقدير بنقطة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "حساب متوسط العينة",
+        "reason": "المتوسط إحصاء من العينة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حساب الانحراف المعياري",
+        "reason": "الانحراف المعياري مقياس تشتت"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l3-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u5-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تفسير فترة ثقة 95% أن",
+      "source_pages": "page 136",
+      "options": [
+       "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+       "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+       "الفترة تحتوي ٩٥ مشاهدة",
+       "٩٥% من بيانات المجتمع داخل الفترة"
+      ],
+      "correct_index": 1,
+      "answer": "٩٥ عينة من ١٠٠ بنفس الحجم يُتوقع أن تحتوي فترتها على معلمة المجتمع",
+      "explanation": "إذا تكررت التجربة بنفس الحجم ١٠٠ مرة فإن ٩٥ فترة منها يُتوقع أن تحتوي القيمة الحقيقية للمعلمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "احتمال أن تكون المعلمة خارج الفترة ٩٥%",
+        "reason": "العكس هو الصحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الفترة تحتوي ٩٥ مشاهدة",
+        "reason": "الفترة ليست عن نسبة البيانات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "٩٥% من بيانات المجتمع داخل الفترة",
+        "reason": "الفترة عن المعلمة لا عن عدد المشاهدات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عينة حجمها 49 ووسطها 60 وتباينها 144 بمستوى ثقة 95%. فترة الثقة هي",
+      "source_pages": "page 139",
+      "options": [
+       "]57, 63[",
+       "]58.29, 61.71[",
+       "]48, 72[",
+       "]56.64, 63.36["
+      ],
+      "correct_index": 3,
+      "answer": "]56.64, 63.36[",
+      "explanation": "]60 - 3.36, 60 + 3.36[ = ]56.64, 63.36[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]57, 63[",
+        "reason": "استخدم σ بدل E"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]58.29, 61.71[",
+        "reason": "استخدم 1.71 بدل 3.36"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]48, 72[",
+        "reason": "تقريب غير دقيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان الحد الأدنى لفترة ثقة 95% هو 23.04 ومتوسط العينة 25 وحجمها 625 فإن الانحراف المعياري يساوي",
+      "source_pages": "page 140",
+      "options": [
+       "10",
+       "25",
+       "26",
+       "5"
+      ],
+      "correct_index": 1,
+      "answer": "25",
+      "explanation": "E = 25 - 23.04 = 1.96، و σ = (E × √n)/1.96 = (1.96 × 25)/1.96 = 25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10",
+        "reason": "26 لا يوافق الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "26",
+        "reason": "5 تعطي E = 0.392"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "10 تعطي E = 0.784"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عينة من ١٥ شركة متوسط أرباحها السنوية 250000 جنيه وانحرافها 3000 جنيه بمستوى ثقة 95%. خطأ التقدير يساوي تقريبًا",
+      "source_pages": "page 141",
+      "options": [
+       "774.6",
+       "1960",
+       "3000",
+       "1518"
+      ],
+      "correct_index": 3,
+      "answer": "1518",
+      "explanation": "E = (3000/√15) × 1.96 = (3000/3.873) × 1.96 ≈ 774.6 × 1.96 ≈ 1518.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "774.6",
+        "reason": "3000 هو الانحراف المعياري"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1960",
+        "reason": "774.6 هو σ/√n بلا ضرب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3000",
+        "reason": "1960 لا يوافق الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "خطأ التقدير E = (σ/√n) × Z(α/2).",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه هي علاقة خطأ التقدير عند مستوى ثقة 1 - α."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار الانحراف المعياري للعينة بديلًا عن σ.",
+      "source_pages": "page 138",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ملاحظات الكتاب: إذا كان حجم العينة أكبر من ٣٠ و σ غير معلوم يمكن اعتبار σ هو الانحراف المعياري للعينة."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣ كان الانحراف المعياري ______.",
+      "source_pages": "page 139",
+      "options": [],
+      "answers": [
+       "12",
+       "١٢"
+      ],
+      "explanation": "σ = √144 = 12."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "عينة من ١٠٠ موظف متوسط ساعات عملهم 38 وانحرافها 4: خطأ التقدير عند ثقة 95% يساوي ______.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": [
+       "0.784",
+       "0,784"
+      ],
+      "explanation": "E = (4/10) × 1.96 = 0.784."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A sample of 64 has mean 18.4 and population standard deviation 3.6. Using a 95% confidence level, find the estimation error and the confidence interval.",
+      "source_pages": "page 139",
+      "options": [],
+      "correct_answer": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "Z(α/2) = 1.96 و X̄ = 18.4 و σ = 3.6 و n = 64. إذن E = (3.6/√64) × 1.96 = (3.6/8) × 1.96 = 0.45 × 1.96 = 0.882. وفترة الثقة ]18.4 - 0.882, 18.4 + 0.882[ = ]17.518, 19.282[."
+     }
+    },
+    {
+     "question_id": "st-u5-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مستوى الثقة يساوي",
+      "source_pages": "page 136",
+      "options": [
+       "1 - α",
+       "α",
+       "1 + α",
+       "α/2"
+      ],
+      "correct_index": 0,
+      "answer": "1 - α",
+      "explanation": "مستوى الثقة = (1 - α) حيث α هو الخطأ في التقدير.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "α",
+        "reason": "1 + α أكبر من الواحد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 + α",
+        "reason": "α/2 مساحة الذيل الواحد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "α/2",
+        "reason": "α هو نسبة الخطأ"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

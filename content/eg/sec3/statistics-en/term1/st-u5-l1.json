@@ -1,0 +1,4729 @@
+{
+ "id": "st-u5-l1",
+ "unit": "u5",
+ "order": 14,
+ "type": "درس",
+ "title": "Normal distribution — التوزيع الطبيعي والتوزيع الطبيعي القياسي",
+ "concept": "Unit 5 · 5-1 Normal distribution: المنحنى الطبيعي وخواصه، المساحات 68.26% و95.44% و99.74%، التوزيع الطبيعي القياسي Z، وجدول المساحات وإيجاد μ و σ",
+ "objectives": [
+  "يعرف التوزيع الطبيعي والمتغير العشوائي الطبيعي والمنحنى الطبيعي.",
+  "يذكر خواص المنحنى الطبيعي والمساحات الثلاث 68.26% و95.44% و99.74%.",
+  "يحسب احتمال متغير طبيعي بالمقارنة مع σ و 2σ و 3σ.",
+  "يعرف التوزيع الطبيعي القياسي ويحول X إلى Z.",
+  "يستخدم جدول المساحات تحت المنحنى القياسي في الفترات المختلفة.",
+  "يحسب احتمالات في فترات تبدأ أو تنتهي بقيم سالبة.",
+  "يجد قيمة k أو μ أو σ من احتمال معطى."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/statistics-en/term1/st-u5-l1.json",
+ "page_book": "116-129",
+ "source_pages": "page 116-129",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 116,
+   "body": [
+    "بندخل الوحدة الخامسة Normal distribution من صفحة ١١٦، ودرسها الأول 5-1 التوزيع الطبيعي.",
+    "التوزيع الطبيعي أهم توزيعات المتغير المتصل: منحناه على شكل جرس، ومتماثل حول المتوسط، ومساحته الكلية ١، وبيتعرف تمامًا من المتوسط μ والانحراف المعياري σ.",
+    "هناخد: خواص المنحنى والمساحات الثلاث، وتحويل أي متغير طبيعي إلى المتغير القياسي Z، واستخدام جدول المساحات، وإيجاد k أو μ أو σ من احتمال معطى."
+   ]
+  },
+  {
+   "heading": "التوزيع الطبيعي والمتغير الطبيعي والمنحنى",
+   "page": 116,
+   "body": [
+    "التوزيع الطبيعي من أهم توزيعات الاحتمال المتصلة، وقيمه يمكن أن تأخذ أي قيمة داخل فترة من الأعداد الحقيقية، مثل أطوال البالغين وأوزان الأطفال عند الولادة ودرجات الذكاء.",
+    "يمكن وصف التوزيع الطبيعي بمعادلة رياضية تحدد منحناه، وتتحدد هذه المعادلة تمامًا بمعرفة التوقع (المتوسط) μ والانحراف المعياري σ.",
+    "المنحنى على شكل جرس، ومتماثل حول الخط المستقيم x = μ، وطرفاه يقتربان من المحور الأفقي ويمتدان إلى ما لا نهاية.",
+    "Normal random variable: يقال إن المتغير العشوائي المتصل x متغير طبيعي إذا كان مداه الفترة ]-∞, ∞[ ودالة كثافته الاحتمالية يمثلها منحنى على شكل جرس، ويسمى منحنى دالة الكثافة المنحنى الطبيعي أو منحنى جاوس Gauss curve، وتتحدد قيمته بمعرفة المتوسط μ والانحراف المعياري σ."
+   ]
+  },
+  {
+   "heading": "خواص المنحنى الطبيعي والمساحات الثلاث ومثال ١",
+   "page": 117,
+   "body": [
+    "خواص المنحنى الطبيعي: له قمة واحدة وطرفاه يمتدان إلى -∞ و ∞، ومتماثل حول x = μ، والمساحة الكلية تحت المنحنى وفوق محور السينات تساوي 1، ونصف المساحة على كل جانب من المتوسط يساوي 0.5.",
+    "والمساحات التقريبية: من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية، ومن μ - 2σ إلى μ + 2σ تساوي 95.44%، ومن μ - 3σ إلى μ + 3σ تساوي 99.74%. ويلزم أن يكون عدد البيانات كبيرًا حتى يقترب التوزيع من الطبيعي.",
+    "مثال ١: أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم، والطالب مختار عشوائيًا.",
+    "أ) P(x > 172) = P(x > μ + 3σ): المساحة من μ - 3σ إلى μ + 3σ = 0.9974، ومن μ إلى μ + 3σ = 0.4987، إذن المساحة على يمين μ + 3σ = 0.5 - 0.4987 = 0.0013.",
+    "ب) P(x < 156) = P(x < μ - σ): المساحة من μ - σ إلى μ + σ = 0.6826، ومن μ إلى μ - σ = 0.3413، إذن المساحة على يسار μ - σ = 0.5 - 0.3413 = 0.1587.",
+    "ج) P(156 < x < 168) = P(μ - σ < x < μ + 2σ) = 0.6826/2 + 0.9544/2 = 0.3408 + 0.4772 = 0.818."
+   ]
+  },
+  {
+   "heading": "التوزيع الطبيعي القياسي وتحويل X إلى Z",
+   "page": 118,
+   "body": [
+    "لأن حساب الاحتمال في التوزيع الطبيعي يحتاج أطوال الفترات كمضاعفات للانحراف المعياري، كان المناسب تحويل التوزيعات الطبيعية إلى التوزيع الطبيعي القياسي بتحويل قيم x إلى قيم قياسية z بدلالة المتوسط μ والانحراف المعياري σ، حيث μ = 0 و σ = 1.",
+    "التعريف: إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1.",
+    "خواص دالة كثافة التوزيع الطبيعي القياسي: المنحنى يقع فوق المحور الأفقي، ومتماثل حول المحور الرأسي، وطرفاه يمتدان إلى ما لا نهاية دون أن يقتربا من المحور الأفقي، والمساحة تحت المنحنى وفوق المحور الأفقي = 1، والمحور الرأسي يقسم المساحة إلى منطقتين مساحة كل منهما 0.5، والمساحة بين أي فترة ]a, b[ تُحسب من الجداول."
+   ]
+  },
+  {
+   "heading": "استخدام جدول المساحات تحت المنحنى القياسي",
+   "page": 119,
+   "body": [
+    "للتحويل من X إلى Z نستخدم Z = (X - μ)/σ، ومن جدول التوزيع الطبيعي القياسي الملحق بآخر الكتاب نوجد المساحة المطلوبة.",
+    "الجدول يعطي المساحة بين 0 و K حيث K ≥ 0، أي P(0 ≤ Z ≤ K). أمثلة من الكتاب: P(0 ≤ Z ≤ 0.05) = 0.0199 بالبحث في الصف 0.0 والعمود 0.05، و P(0 ≤ Z ≤ 0.4) = 0.1554، و P(0 ≤ Z ≤ 0.63) = 0.2357، و P(0 ≤ Z ≤ 2.57) = 0.4949.",
+    "قيم مباشرة أخرى: P(0 ≤ Z ≤ 0.3) = 0.1179، و P(0 < Z ≤ 0.64) = 0.2389، و P(0 ≤ Z ≤ 1.7) = 0.4554، و P(0 ≤ Z < 2.45) = 0.4929.",
+    "ومن التماثل: P(Z ≥ 1.4) = 0.5 - P(0 ≤ Z ≤ 1.4) = 0.5 - 0.4192 = 0.0808، و P(Z ≤ 0.95) = 0.5 + P(0 ≤ Z ≤ 0.95) = 0.5 + 0.3289 = 0.8289."
+   ]
+  },
+  {
+   "heading": "حساب الاحتمالات في فترات مختلفة وأمثلة ٢ إلى ٥",
+   "page": 121,
+   "body": [
+    "من التماثل: P(-K ≤ Z ≤ 0) = P(0 ≤ Z ≤ K)، مثل P(-1.25 ≤ Z ≤ 0) = 0.3944 و P(-2.24 ≤ Z ≤ 0) = 0.4875.",
+    "و P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6) = 0.5 - 0.4452 = 0.0548، و P(Z ≥ -2.32) = 0.5 + 0.4898 = 0.9898، و P(-K ≤ Z ≤ K) = 2 × P(0 ≤ Z ≤ K)، مثل P(-1.4 ≤ Z ≤ 1.4) = 2 × 0.4192 = 0.8384.",
+    "لأي فترة [C, E]: P(-C ≤ Z ≤ E) = P(0 ≤ Z ≤ C) + P(0 ≤ Z ≤ E)، و P(C ≤ Z ≤ E) = P(0 ≤ Z ≤ E) - P(0 ≤ Z ≤ C).",
+    "أمثلة: P(-0.7 ≤ Z ≤ 2.4) = 0.2580 + 0.4918 = 0.7498، و P(-1.62 < Z ≤ 0.44) = 0.4474 + 0.1700 = 0.6174، و P(0.4 ≤ Z < 1.6) = 0.4452 - 0.1554 = 0.2898، و P(-1.4 < Z < -0.34) = 0.4192 - 0.1331 = 0.2861.",
+    "مثال ٢: P(Z ≥ 1.64) = 0.5 - 0.4495 = 0.0505، و P(0.48 ≤ Z ≤ 2.1) = 0.4821 - 0.1844 = 0.2977.",
+    "مثال ٣: P(Z ≤ -0.56) = 0.5 - 0.2123 = 0.2877، و P(Z ≥ -1.06) = 0.5 + 0.3554 = 0.8554، و P(-1.2 ≤ Z ≤ 2.48) = 0.3849 + 0.4934 = 0.8783، و P(-2.2 ≤ Z ≤ -0.46) = 0.4861 - 0.1772 = 0.3089.",
+    "مثال ٤: P(X > μ - 1.5σ) = P(Z > -1.5) = 0.4332 + 0.5 = 0.9332، و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.3085، و P(μ - 1.96σ < X < μ + 1.96σ) = P(-1.96 < Z < 1.96) = 0.95.",
+    "مثال ٥: إذا كان P(Z ≥ K) = 0.1056 فإن P(0 ≤ Z ≤ K) = 0.3944 و K = 1.25، وإذا كان P(Z ≤ K) = 0.1151 فإن K = -1.2، وإذا كان P(-0.44 ≤ Z ≤ K) = 0.5588 فإن P(0 ≤ Z ≤ K) = 0.3888 و K = 1.22، وإذا كان P(K ≤ Z ≤ 2.1) = 0.2906 فإن P(0 ≤ Z ≤ K) = 0.4821 - 0.2906 = 0.1915 و K = 0.5."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 129,
+   "body": [
+    "المنحنى الطبيعي جرسي ومتماثل حول x = μ، ومساحته الكلية 1، والمساحات بين μ ± σ و μ ± 2σ و μ ± 3σ هي 68.26% و 95.44% و 99.74%.",
+    "المتغير القياسي z = (x - μ)/σ يحول أي توزيع طبيعي إلى التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1.",
+    "وجدول المساحات يعطي P(0 ≤ Z ≤ K)، وبالتماثل نحسب المساحات على يسار الصفر، والفترات كاملة بجمع أو طرح مساحتين.",
+    "ومثال ٦ يبين إيجاد σ أو μ من احتمال معطى: P(X ≥ 180) = 0.0062 مع μ = 165 تعطي σ = 6، و P(X > 35) = 0.8643 مع σ = 5 تعطي μ = 40.5، و P(X ≤ 170) = 0.0228 مع σ = 7 تعطي μ = 184، وتدريبات 5-1 في صفحات ١٢٧ إلى ١٢٩."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "st-u5-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما شكل منحنى التوزيع الطبيعي؟",
+   "source_pages": "page 116",
+   "options": [
+    "على شكل جرس",
+    "على شكل حرف U",
+    "مستطيل",
+    "خط مستقيم أفقي"
+   ],
+   "correct_index": 0,
+   "answer": "على شكل جرس",
+   "explanation": "منحنى التوزيع الطبيعي على شكل جرس، ومتماثل حول الخط x = μ، وطرفاه يمتدان إلى ما لا نهاية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "على شكل حرف U",
+     "reason": "الخط الأفقي هو محور السينات لا المنحنى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مستطيل",
+     "reason": "حرف U منحنى تربيعي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "خط مستقيم أفقي",
+     "reason": "المستطيل هو التوزيع المنتظم"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "حول أي خط يتماثل منحنى التوزيع الطبيعي؟",
+   "source_pages": "page 116",
+   "options": [
+    "x = σ",
+    "x = μ",
+    "y = 0",
+    "x = 0 دائمًا"
+   ],
+   "correct_index": 1,
+   "answer": "x = μ",
+   "explanation": "المنحنى الطبيعي متماثل حول الخط المستقيم x = μ حيث μ المتوسط.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x = σ",
+     "reason": "x = 0 محور التماثل في التوزيع القياسي فقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "y = 0",
+     "reason": "σ الانحراف المعياري لا محور التماثل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "x = 0 دائمًا",
+     "reason": "y = 0 هو المحور الأفقي"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - σ و μ + σ تساوي",
+   "source_pages": "page 117",
+   "options": [
+    "99.74%",
+    "50%",
+    "68.26%",
+    "95.44%"
+   ],
+   "correct_index": 2,
+   "answer": "68.26%",
+   "explanation": "من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "99.74%",
+     "reason": "50% نصف المساحة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "50%",
+     "reason": "95.44% هي مساحة μ ± 2σ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "95.44%",
+     "reason": "99.74% هي مساحة μ ± 3σ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 2σ و μ + 2σ تساوي",
+   "source_pages": "page 117",
+   "options": [
+    "99.74%",
+    "47.72%",
+    "68.26%",
+    "95.44%"
+   ],
+   "correct_index": 3,
+   "answer": "95.44%",
+   "explanation": "من μ - 2σ إلى μ + 2σ تساوي 95.44% من المساحة الكلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "99.74%",
+     "reason": "47.72% هي نصف مساحة μ ± 2σ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "47.72%",
+     "reason": "68.26% هي مساحة μ ± σ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "68.26%",
+     "reason": "99.74% هي مساحة μ ± 3σ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 3σ و μ + 3σ تساوي",
+   "source_pages": "page 117",
+   "options": [
+    "99.74%",
+    "68.26%",
+    "95.44%",
+    "100%"
+   ],
+   "correct_index": 0,
+   "answer": "99.74%",
+   "explanation": "من μ - 3σ إلى μ + 3σ تساوي 99.74% من المساحة الكلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "68.26%",
+     "reason": "95.44% هي مساحة μ ± 2σ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "95.44%",
+     "reason": "68.26% هي مساحة μ ± σ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "100%",
+     "reason": "100% ليست القيمة التقريبية في الجدول"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون طول الطالب أكبر من 172 سم يساوي",
+   "source_pages": "page 117",
+   "options": [
+    "0.1587",
+    "0.0013",
+    "0.0026",
+    "0.0228"
+   ],
+   "correct_index": 1,
+   "answer": "0.0013",
+   "explanation": "172 = μ + 3σ، والمساحة على يمين μ + 3σ = 0.5 - 0.9974/2 = 0.5 - 0.4987 = 0.0013.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.1587",
+     "reason": "0.1587 هو P(x < μ - σ)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.0026",
+     "reason": "0.0026 هو ضعف الناتج"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.0228",
+     "reason": "0.0228 هو مساحة أصغر من σ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون طول الطالب أقل من 156 سم يساوي",
+   "source_pages": "page 118",
+   "options": [
+    "0.3413",
+    "0.818",
+    "0.1587",
+    "0.0013"
+   ],
+   "correct_index": 2,
+   "answer": "0.1587",
+   "explanation": "156 = μ - σ، والمساحة على يسار μ - σ = 0.5 - 0.6826/2 = 0.5 - 0.3413 = 0.1587.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3413",
+     "reason": "0.3413 هي المساحة بين μ و μ - σ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.818",
+     "reason": "0.818 هو P(156 < x < 168)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.0013",
+     "reason": "0.0013 هو P(x > μ + 3σ)"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون الطول بين 156 سم و168 سم يساوي",
+   "source_pages": "page 118",
+   "options": [
+    "0.6826",
+    "0.9544",
+    "0.1587",
+    "0.818"
+   ],
+   "correct_index": 3,
+   "answer": "0.818",
+   "explanation": "P(μ - σ < x < μ + 2σ) = 0.6826/2 + 0.9544/2 = 0.3408 + 0.4772 = 0.818.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.6826",
+     "reason": "0.9544 هي مساحة μ ± 2σ كاملة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.9544",
+     "reason": "0.1587 هو P(x < μ - σ)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.1587",
+     "reason": "0.6826 هي مساحة μ ± σ فقط"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². احتمال أن يكون الوزن أكبر من 72 كجم يساوي",
+   "source_pages": "page 118",
+   "options": [
+    "0.1587",
+    "0.0228",
+    "0.3413",
+    "0.6826"
+   ],
+   "correct_index": 0,
+   "answer": "0.1587",
+   "explanation": "σ = √16 = 4، و 72 = μ + σ، إذن P(x > 72) = 0.5 - 0.3413 = 0.1587.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.0228",
+     "reason": "0.3413 هي المساحة بين μ و μ + σ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.3413",
+     "reason": "0.0228 هي مساحة أبعد من 2σ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.6826",
+     "reason": "0.6826 هي مساحة μ ± σ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². النسبة المئوية للطلاب الذين أوزانهم بين 64 كجم و72 كجم تساوي",
+   "source_pages": "page 118",
+   "options": [
+    "99.74%",
+    "68.26%",
+    "95.44%",
+    "34.13%"
+   ],
+   "correct_index": 1,
+   "answer": "68.26%",
+   "explanation": "64 = μ - σ و 72 = μ + σ، والمساحة بينهما 68.26%.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "99.74%",
+     "reason": "34.13% نصف المساحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "95.44%",
+     "reason": "99.74% هي مساحة μ ± 3σ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "34.13%",
+     "reason": "95.44% هي مساحة μ ± 2σ"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². إذا كان عدد الطلاب ٢٠٠٠ فإن عدد من أوزانهم أكثر من 64 كجم يساوي تقريبًا",
+   "source_pages": "page 118",
+   "options": [
+    "317",
+    "1587",
+    "1683",
+    "341"
+   ],
+   "correct_index": 2,
+   "answer": "1683",
+   "explanation": "P(x > 64) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "317",
+     "reason": "1587 هو عدد من أوزانهم أقل من 64"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1587",
+     "reason": "341 هو عدد من بين 68 و72"
+    },
+    {
+     "option_index": 3,
+     "option_text": "341",
+     "reason": "317 لا يوافق الحساب"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما علاقة التحويل من المتغير الطبيعي X إلى المتغير القياسي Z؟",
+   "source_pages": "page 118",
+   "options": [
+    "z = (x - σ)/μ",
+    "z = (x + μ)/σ",
+    "z = x - μ",
+    "z = (x - μ)/σ"
+   ],
+   "correct_index": 3,
+   "answer": "z = (x - μ)/σ",
+   "explanation": "z = (x - μ)/σ حيث μ المتوسط و σ الانحراف المعياري.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z = (x - σ)/μ",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "z = (x + μ)/σ",
+     "reason": "لم نقسم على σ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z = x - μ",
+     "reason": "البسط والمقام مقلوبان"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما متوسط التوزيع الطبيعي القياسي وانحرافه المعياري؟",
+   "source_pages": "page 118",
+   "options": [
+    "μ = 0 و σ = 1",
+    "μ = 1 و σ = 0",
+    "μ = 1 و σ = 1",
+    "μ = 0 و σ = 0"
+   ],
+   "correct_index": 0,
+   "answer": "μ = 0 و σ = 1",
+   "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "μ = 1 و σ = 0",
+     "reason": "القيم مقلوبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "μ = 1 و σ = 1",
+     "reason": "المتوسط ليس ١"
+    },
+    {
+     "option_index": 3,
+     "option_text": "μ = 0 و σ = 0",
+     "reason": "الانحراف المعياري لا يكون صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من جدول المساحات، P(0 ≤ Z ≤ 0.05) تساوي",
+   "source_pages": "page 119",
+   "options": [
+    "0.0500",
+    "0.0199",
+    "0.1990",
+    "0.0050"
+   ],
+   "correct_index": 1,
+   "answer": "0.0199",
+   "explanation": "بالبحث في الصف 0.0 والعمود 0.05 نجد 0.0199.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.0500",
+     "reason": "0.1990 خطأ في موضع العلامة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.1990",
+     "reason": "0.0050 هو قيمة z لا المساحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.0050",
+     "reason": "0.0500 ليست قيمة الجدول"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(Z ≥ 1.4) تساوي",
+   "source_pages": "page 120",
+   "options": [
+    "0.9192",
+    "0.5",
+    "0.0808",
+    "0.4192"
+   ],
+   "correct_index": 2,
+   "answer": "0.0808",
+   "explanation": "P(Z ≥ 1.4) = 0.5 - P(0 ≤ Z ≤ 1.4) = 0.5 - 0.4192 = 0.0808.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9192",
+     "reason": "0.9192 هو المتمم"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "0.5 هي مساحة نصف المنحنى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.4192",
+     "reason": "0.4192 هي المساحة من 0 إلى 1.4"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(Z ≤ 0.95) تساوي",
+   "source_pages": "page 120",
+   "options": [
+    "0.3289",
+    "0.1711",
+    "0.5",
+    "0.8289"
+   ],
+   "correct_index": 3,
+   "answer": "0.8289",
+   "explanation": "P(Z ≤ 0.95) = 0.5 + P(0 ≤ Z ≤ 0.95) = 0.5 + 0.3289 = 0.8289.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3289",
+     "reason": "0.1711 هو المتمم"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.1711",
+     "reason": "0.5 هي نصف المساحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "0.3289 هي المساحة من 0 إلى 0.95"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(-1.25 ≤ Z ≤ 0) تساوي",
+   "source_pages": "page 120",
+   "options": [
+    "0.3944",
+    "0.1056",
+    "0.8944",
+    "0.7888"
+   ],
+   "correct_index": 0,
+   "answer": "0.3944",
+   "explanation": "من التماثل P(-1.25 ≤ Z ≤ 0) = P(0 ≤ Z ≤ 1.25) = 0.3944.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.1056",
+     "reason": "0.8944 = 0.5 + 0.3944"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8944",
+     "reason": "0.7888 هو ضعف المساحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.7888",
+     "reason": "0.1056 هو المتمم"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(Z ≤ -1.6) تساوي",
+   "source_pages": "page 120",
+   "options": [
+    "0.1587",
+    "0.0548",
+    "0.4452",
+    "0.9452"
+   ],
+   "correct_index": 1,
+   "answer": "0.0548",
+   "explanation": "P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6) = 0.5 - 0.4452 = 0.0548.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.1587",
+     "reason": "0.4452 هي المساحة من 0 إلى 1.6"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.4452",
+     "reason": "0.9452 هو المتمم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.9452",
+     "reason": "0.1587 هي مساحة z = 1"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(-1.4 ≤ Z ≤ 1.4) تساوي",
+   "source_pages": "page 120",
+   "options": [
+    "0.4192",
+    "0.5808",
+    "0.8384",
+    "0.6826"
+   ],
+   "correct_index": 2,
+   "answer": "0.8384",
+   "explanation": "P(-K ≤ Z ≤ K) = 2 × P(0 ≤ Z ≤ K) = 2 × 0.4192 = 0.8384.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4192",
+     "reason": "0.5808 هو المتمم"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5808",
+     "reason": "0.4192 نصف المساحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.6826",
+     "reason": "0.6826 مساحة μ ± σ في التوزيع الطبيعي"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(-0.7 ≤ Z ≤ 2.4) تساوي",
+   "source_pages": "page 121",
+   "options": [
+    "0.2580",
+    "0.4918",
+    "0.2338",
+    "0.7498"
+   ],
+   "correct_index": 3,
+   "answer": "0.7498",
+   "explanation": "P(-0.7 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.4) = 0.2580 + 0.4918 = 0.7498.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.2580",
+     "reason": "0.4918 هي المساحة من 0 إلى 2.4"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.4918",
+     "reason": "0.2338 هو الفرق"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.2338",
+     "reason": "0.2580 هي المساحة من -0.7 إلى 0"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(0.4 ≤ Z < 1.6) تساوي",
+   "source_pages": "page 121",
+   "options": [
+    "0.2898",
+    "0.6006",
+    "0.4452",
+    "0.1554"
+   ],
+   "correct_index": 0,
+   "answer": "0.2898",
+   "explanation": "P(0.4 ≤ Z < 1.6) = P(0 ≤ Z < 1.6) - P(0 ≤ Z ≤ 0.4) = 0.4452 - 0.1554 = 0.2898.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.6006",
+     "reason": "0.1554 هي المساحة من 0 إلى 0.4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.4452",
+     "reason": "0.4452 هي المساحة من 0 إلى 1.6"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.1554",
+     "reason": "0.6006 هو المجموع"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(Z ≤ -0.56) تساوي",
+   "source_pages": "page 122",
+   "options": [
+    "0.7123",
+    "0.2877",
+    "0.4246",
+    "0.2123"
+   ],
+   "correct_index": 1,
+   "answer": "0.2877",
+   "explanation": "P(Z ≤ -0.56) = 0.5 - P(0 ≤ Z ≤ 0.56) = 0.5 - 0.2123 = 0.2877.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.7123",
+     "reason": "0.7123 هو المتمم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.4246",
+     "reason": "0.2123 هي المساحة من 0 إلى 0.56"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.2123",
+     "reason": "0.4246 هو ضعف المساحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(-2.2 ≤ Z ≤ -0.46) تساوي",
+   "source_pages": "page 123",
+   "options": [
+    "0.4861",
+    "0.1772",
+    "0.3089",
+    "0.6633"
+   ],
+   "correct_index": 2,
+   "answer": "0.3089",
+   "explanation": "P(-2.2 ≤ Z ≤ 0) - P(-0.46 ≤ Z ≤ 0) = 0.4861 - 0.1772 = 0.3089.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4861",
+     "reason": "0.1772 هي المساحة من -0.46 إلى 0"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.1772",
+     "reason": "0.4861 هي المساحة من -2.2 إلى 0"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.6633",
+     "reason": "0.6633 هو المجموع"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان X متغيرًا طبيعيًا متوسطه μ وانحرافه σ فإن P(X > μ - 1.5σ) تساوي",
+   "source_pages": "page 123",
+   "options": [
+    "0.0668",
+    "0.8664",
+    "0.4332",
+    "0.9332"
+   ],
+   "correct_index": 3,
+   "answer": "0.9332",
+   "explanation": "P(Z > -1.5) = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.0668",
+     "reason": "0.4332 هي المساحة من 0 إلى 1.5"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.8664",
+     "reason": "0.0668 هو المتمم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.4332",
+     "reason": "0.8664 هو ضعف المساحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(μ - 1.96σ < X < μ + 1.96σ) تساوي",
+   "source_pages": "page 123",
+   "options": [
+    "0.95",
+    "0.475",
+    "0.99",
+    "0.68"
+   ],
+   "correct_index": 0,
+   "answer": "0.95",
+   "explanation": "P(-1.96 < Z < 1.96) = 2 × 0.475 = 0.95.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.475",
+     "reason": "0.99 تخص 2.58σ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.99",
+     "reason": "0.68 تخص σ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.68",
+     "reason": "0.475 نصف المساحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(Z ≥ K) = 0.1056 فإن قيمة K تساوي",
+   "source_pages": "page 124",
+   "options": [
+    "0.3944",
+    "1.25",
+    "-1.25",
+    "1.05"
+   ],
+   "correct_index": 1,
+   "answer": "1.25",
+   "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1056 = 0.3944، ومن الجدول K = 1.25.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3944",
+     "reason": "-1.25 تعطي مساحة على اليسار"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-1.25",
+     "reason": "1.05 لا يوافق 0.3944"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.05",
+     "reason": "0.3944 هي المساحة لا القيمة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن الانحراف المعياري σ يساوي",
+   "source_pages": "page 125",
+   "options": [
+    "8",
+    "4",
+    "6",
+    "5"
+   ],
+   "correct_index": 2,
+   "answer": "6",
+   "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 إذن K = 2.5، و σ = (180 - 165)/2.5 = 6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8",
+     "reason": "4 يعطي 175 لا 180"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "5 يعطي 177.5"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "8 يعطي 185"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن المتوسط μ يساوي",
+   "source_pages": "page 126",
+   "options": [
+    "29.5",
+    "35",
+    "45.5",
+    "40.5"
+   ],
+   "correct_index": 3,
+   "answer": "40.5",
+   "explanation": "P(K < Z ≤ 0) = 0.8643 - 0.5 = 0.3643 إذن K = -1.1، و (35 - μ)/5 = -1.1 تعطي μ = 35 + 5.5 = 40.5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "29.5",
+     "reason": "35 لا يحقق الاحتمال المعطى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "35",
+     "reason": "45.5 لا يوافق الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "45.5",
+     "reason": "29.5 إشارة معكوسة"
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "منحنى التوزيع الطبيعي متماثل حول الخط x = μ.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "المنحنى الطبيعي متماثل حول الخط المستقيم x = μ وله قمة واحدة."
+  },
+  {
+   "id": "st-u5-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المساحة الكلية تحت منحنى التوزيع الطبيعي وفوق محور السينات تساوي 1.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "المساحة الكلية تحت المنحنى تساوي 1، والمحور الرأسي عند μ يقسمها إلى منطقتين مساحة كل منهما 0.5."
+  },
+  {
+   "id": "st-u5-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المساحة بين μ - 2σ و μ + 2σ تساوي 68.26% من المساحة الكلية.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المساحة بين μ ± 2σ تساوي 95.44%، أما 68.26% فهي مساحة μ ± σ."
+  },
+  {
+   "id": "st-u5-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١ كان P(x > 172) = 0.0013.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "172 = μ + 3σ والمساحة على يمينه = 0.5 - 0.4987 = 0.0013."
+  },
+  {
+   "id": "st-u5-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١ كان P(x < 156) = 0.3413.",
+   "source_pages": "page 118",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(x < 156) = 0.5 - 0.3413 = 0.1587، و0.3413 هي المساحة بين μ و μ - σ فقط."
+  },
+  {
+   "id": "st-u5-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما صفر وواحد.",
+   "source_pages": "page 118",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "التوزيع الطبيعي القياسي متوسطه μ = 0 وانحرافه المعياري σ = 1."
+  },
+  {
+   "id": "st-u5-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التحويل إلى المتغير القياسي هو z = (x - μ)/σ.",
+   "source_pages": "page 118",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذه هي علاقة التحويل من المتغير الطبيعي X إلى المتغير القياسي Z."
+  },
+  {
+   "id": "st-u5-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "جدول المساحات يعطي مباشرة P(0 ≤ Z ≤ K) حيث K ≥ 0.",
+   "source_pages": "page 120",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الجدول يعطي المساحة التقريبية بين 0 و K حيث K ≥ 0."
+  },
+  {
+   "id": "st-u5-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(-1.4 ≤ Z ≤ 1.4) = 0.4192.",
+   "source_pages": "page 120",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(-1.4 ≤ Z ≤ 1.4) = 2 × 0.4192 = 0.8384، و0.4192 هي المساحة من 0 إلى 1.4 فقط."
+  },
+  {
+   "id": "st-u5-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6).",
+   "source_pages": "page 120",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من التماثل P(Z ≤ -1.6) = 0.5 - 0.4452 = 0.0548."
+  },
+  {
+   "id": "st-u5-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن σ = 6.",
+   "source_pages": "page 125",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(0 ≤ Z ≤ K) = 0.4938 إذن K = 2.5 و σ = 15/2.5 = 6."
+  },
+  {
+   "id": "st-u5-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن μ = 29.5.",
+   "source_pages": "page 126",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "K = -1.1 و (35 - μ)/5 = -1.1 تعطي μ = 40.5 وليس 29.5."
+  },
+  {
+   "id": "st-u5-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - σ و μ + σ تساوي ______ %.",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": [
+    "68.26",
+    "68.26%",
+    "68,26"
+   ],
+   "explanation": "من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية."
+  },
+  {
+   "id": "st-u5-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 2σ و μ + 2σ تساوي ______ %.",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": [
+    "95.44",
+    "95.44%",
+    "95,44"
+   ],
+   "explanation": "من μ - 2σ إلى μ + 2σ تساوي 95.44%."
+  },
+  {
+   "id": "st-u5-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 3σ و μ + 3σ تساوي ______ %.",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": [
+    "99.74",
+    "99.74%",
+    "99,74"
+   ],
+   "explanation": "من μ - 3σ إلى μ + 3σ تساوي 99.74%."
+  },
+  {
+   "id": "st-u5-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "العلاقة التي تحول X إلى المتغير القياسي هي z = ______.",
+   "source_pages": "page 118",
+   "options": [],
+   "answers": [
+    "(x - μ)/σ",
+    "(x-μ)/σ",
+    "x-μ على σ"
+   ],
+   "explanation": "z = (x - μ)/σ حيث μ المتوسط و σ الانحراف المعياري."
+  },
+  {
+   "id": "st-u5-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما ______ وواحد.",
+   "source_pages": "page 118",
+   "options": [],
+   "answers": [
+    "صفر",
+    "0",
+    "zero"
+   ],
+   "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1."
+  },
+  {
+   "id": "st-u5-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المساحة الكلية تحت منحنى التوزيع الطبيعي القياسي تساوي ______.",
+   "source_pages": "page 118",
+   "options": [],
+   "answers": [
+    "1",
+    "واحد"
+   ],
+   "explanation": "مساحة المنطقة تحت المنحنى وفوق المحور الأفقي = 1."
+  },
+  {
+   "id": "st-u5-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(0 ≤ Z ≤ K) = 0.3554 فإن K = ______.",
+   "source_pages": "page 127",
+   "options": [],
+   "answers": [
+    "1.06",
+    "1,06"
+   ],
+   "explanation": "من جدول المساحات نجد أن المساحة 0.3554 تقابل K = 1.06."
+  },
+  {
+   "id": "st-u5-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(Z ≤ -0.56) فإن المساحة تساوي ______.",
+   "source_pages": "page 122",
+   "options": [],
+   "answers": [
+    "0.2877",
+    "0,2877"
+   ],
+   "explanation": "0.5 - 0.2123 = 0.2877."
+  },
+  {
+   "id": "st-u5-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(X ≤ 90) = 0.0668 و μ = 102 فإن σ = ______.",
+   "source_pages": "page 128",
+   "options": [],
+   "answers": [
+    "8",
+    "٨"
+   ],
+   "explanation": "P(0 ≤ Z ≤ K) = 0.4332 إذن K = 1.5 و σ = (102 - 90)/1.5 = 8."
+  },
+  {
+   "id": "st-u5-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(X ≥ 48) = 0.0228 و σ = 4 فإن μ = ______.",
+   "source_pages": "page 128",
+   "options": [],
+   "answers": [
+    "56",
+    "٥٦"
+   ],
+   "explanation": "P(0 ≤ Z ≤ K) = 0.4772 إذن K = 2 و μ = 48 + 2 × 4 = 56."
+  },
+  {
+   "id": "st-u5-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(X ≤ 170) = 0.0228 و σ = 7 فإن μ = ______.",
+   "source_pages": "page 126",
+   "options": [],
+   "answers": [
+    "184",
+    "١٨٤"
+   ],
+   "explanation": "P(K ≤ Z ≤ 0) = 0.4772 إذن K = -2 و (170 - μ)/7 = -2 تعطي μ = 184."
+  },
+  {
+   "id": "st-u5-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان P(Z ≤ K) = 0.1151 فإن K = ______.",
+   "source_pages": "page 124",
+   "options": [],
+   "answers": [
+    "-1.2",
+    "-1,2",
+    "−1.2"
+   ],
+   "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1151 = 0.3849 إذن K = -1.2."
+  },
+  {
+   "id": "st-u5-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the normal random variable and the normal curve, and state the main properties of the normal curve.",
+   "source_pages": "page 116-117",
+   "options": [],
+   "correct_answer": "يقال إن المتغير العشوائي المتصل x متغير طبيعي إذا كان مداه الفترة ]-∞, ∞[ ودالة كثافته الاحتمالية يمثلها منحنى على شكل جرس، ويسمى هذا المنحنى المنحنى الطبيعي أو منحنى جاوس، ويتحدد بمعرفة المتوسط μ والانحراف المعياري σ. ومن خواص المنحنى: له قمة واحدة وطرفاه يمتدان إلى -∞ و ∞، ومتماثل حول الخط x = μ، والمساحة الكلية تحت المنحنى وفوق محور السينات تساوي 1، والمساحة بين μ - σ و μ + σ تساوي 68.26%، وبين μ - 2σ و μ + 2σ تساوي 95.44%، وبين μ - 3σ و μ + 3σ تساوي 99.74%.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "يقال إن المتغير العشوائي المتصل x متغير طبيعي إذا كان مداه الفترة ]-∞, ∞[ ودالة كثافته الاحتمالية يمثلها منحنى على شكل جرس، ويسمى هذا المنحنى المنحنى الطبيعي أو منحنى جاوس، ويتحدد بمعرفة المتوسط μ والانحراف المعياري σ. و"
+  },
+  {
+   "id": "st-u5-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If the lengths of students follow a normal distribution with mean 160 cm and standard deviation 4 cm, find the probability that a student is taller than 172 cm, shorter than 156 cm, and between 156 cm and 168 cm.",
+   "source_pages": "page 117-118",
+   "options": [],
+   "correct_answer": "μ = 160 و σ = 4. أ) P(x > 172) = P(x > μ + 3σ)، والمساحة من μ - 3σ إلى μ + 3σ = 0.9974، ومن μ إلى μ + 3σ = 0.4987، إذن المساحة على اليمين = 0.5 - 0.4987 = 0.0013. ب) P(x < 156) = P(x < μ - σ)، والمساحة من μ إلى μ - σ = 0.6826 ÷ 2 = 0.3413، إذن المساحة على اليسار = 0.5 - 0.3413 = 0.1587. ج) P(156 < x < 168) = P(μ - σ < x < μ + 2σ) = 0.3408 + 0.4772 = 0.818.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "μ = 160 و σ = 4. أ) P(x > 172) = P(x > μ + 3σ)، والمساحة من μ - 3σ إلى μ + 3σ = 0.9974، ومن μ إلى μ + 3σ = 0.4987، إذن المساحة على اليمين = 0.5 - 0.4987 = 0.0013. ب) P(x < 156) = P(x < μ - σ)، والمساحة من μ إلى μ - σ = 0"
+  },
+  {
+   "id": "st-u5-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "The weights of students follow a normal distribution with mean 68 kg and variance 16 kg². Find the probability that a weight is greater than 72 kg, the percentage of weights between 64 kg and 72 kg, and the number of students heavier than 64 kg out of 2000.",
+   "source_pages": "page 118",
+   "options": [],
+   "correct_answer": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683 طالبًا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683"
+  },
+  {
+   "id": "st-u5-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the standard normal distribution and the relation used to convert a normal variable into it, then state its properties.",
+   "source_pages": "page 118",
+   "options": [],
+   "correct_answer": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حول المحور الرأسي، وطرفاه يمتدان إلى ما لا نهاية دون أن يقتربا من المحور الأفقي، والمساحة تحت المنحنى وفوق المحور الأفقي = 1، والمحور الرأسي يقسم المساحة إلى منطقتين مساحة كل منهما 0.5، والمساحة بين أي فترة تُحسب من جدول المساحات.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حو"
+  },
+  {
+   "id": "st-u5-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If Z is a standard normal variable, find P(Z ≥ 1.64), P(0.48 ≤ Z ≤ 2.1) and P(-1.2 ≤ Z ≤ 2.48).",
+   "source_pages": "page 122-123",
+   "options": [],
+   "correct_answer": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4934 = 0.8783.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4"
+  },
+  {
+   "id": "st-u5-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If X is a normal variable with mean μ and standard deviation σ, find P(X > μ - 1.5σ) and P(X < μ - 0.5σ).",
+   "source_pages": "page 123",
+   "options": [],
+   "correct_answer": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085."
+  },
+  {
+   "id": "st-u5-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If P(X ≥ 180) = 0.0062 with μ = 165, and P(X > 35) = 0.8643 with σ = 5, find σ in the first case and μ in the second.",
+   "source_pages": "page 125-126",
+   "options": [],
+   "correct_answer": "الحالة الأولى: P(Z ≥ K) = 0.0062 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 ومن الجدول K = 2.5، وبالتالي (180 - 165)/σ = 2.5 و σ = 15/2.5 = 6. الحالة الثانية: P(Z > K) = 0.8643 وهي أكبر من 0.5 إذن K سالب، و P(K < Z ≤ 0) = 0.8643 - 0.5 = 0.3643 ومن الجدول K = -1.1، وبالتالي (35 - μ)/5 = -1.1 و 35 - μ = -5.5 و μ = 40.5.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الحالة الأولى: P(Z ≥ K) = 0.0062 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 ومن الجدول K = 2.5، وبالتالي (180 - 165)/σ = 2.5 و σ = 15/2.5 = 6. الحالة الثانية: P(Z > K) = 0.8643 وهي أكبر من 0.5 إذن K سالب، و P(K <"
+  },
+  {
+   "id": "st-u5-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If Z is a standard normal variable, find k if P(Z ≥ K) = 0.0281, and if X is normal with mean 48 and standard deviation 5, find P(43 < X < 59) and K if P(X > K) = 0.1841.",
+   "source_pages": "page 129",
+   "options": [],
+   "correct_answer": "أولًا P(Z ≥ K) = 0.0281 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0281 = 0.4719 ومن الجدول K = 1.91. ثانيًا X متوسطه 48 وانحرافه 5: P(43 < X < 59) = P((43 - 48)/5 < Z < (59 - 48)/5) = P(-1 < Z < 2.2) = 0.3413 + 0.4861 = 0.8274. و P(X > K) = 0.1841 إذن P(0 ≤ Z ≤ K1) = 0.5 - 0.1841 = 0.3159 ومن الجدول K1 = 0.9، وبالتالي K = 48 + 0.9 × 5 = 52.5.",
+   "rubric": [
+    {
+     "criterion": "K = 1.91",
+     "points": 2
+    },
+    {
+     "criterion": "P(43 < X < 59) = 0.8274",
+     "points": 1
+    },
+    {
+     "criterion": "K = 52.5",
+     "points": 1
+    }
+   ],
+   "explanation": "K = 1.91 من مساحة 0.4719، و P(43 < X < 59) = 0.8274، و K = 52.5."
+  }
+ ],
+ "exams": [
+  {
+   "id": "st-u5-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما شكل منحنى التوزيع الطبيعي؟",
+      "source_pages": "page 116",
+      "options": [
+       "على شكل جرس",
+       "على شكل حرف U",
+       "مستطيل",
+       "خط مستقيم أفقي"
+      ],
+      "correct_index": 0,
+      "answer": "على شكل جرس",
+      "explanation": "منحنى التوزيع الطبيعي على شكل جرس، ومتماثل حول الخط x = μ، وطرفاه يمتدان إلى ما لا نهاية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "على شكل حرف U",
+        "reason": "الخط الأفقي هو محور السينات لا المنحنى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مستطيل",
+        "reason": "حرف U منحنى تربيعي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "خط مستقيم أفقي",
+        "reason": "المستطيل هو التوزيع المنتظم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون طول الطالب أقل من 156 سم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.1587",
+       "0.0013",
+       "0.3413",
+       "0.818"
+      ],
+      "correct_index": 0,
+      "answer": "0.1587",
+      "explanation": "156 = μ - σ، والمساحة على يسار μ - σ = 0.5 - 0.6826/2 = 0.5 - 0.3413 = 0.1587.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.0013",
+        "reason": "0.0013 هو P(x > μ + 3σ)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.3413",
+        "reason": "0.3413 هي المساحة بين μ و μ - σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.818",
+        "reason": "0.818 هو P(156 < x < 168)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما متوسط التوزيع الطبيعي القياسي وانحرافه المعياري؟",
+      "source_pages": "page 118",
+      "options": [
+       "μ = 0 و σ = 1",
+       "μ = 1 و σ = 0",
+       "μ = 1 و σ = 1",
+       "μ = 0 و σ = 0"
+      ],
+      "correct_index": 0,
+      "answer": "μ = 0 و σ = 1",
+      "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "μ = 1 و σ = 0",
+        "reason": "القيم مقلوبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = 1 و σ = 1",
+        "reason": "المتوسط ليس ١"
+       },
+       {
+        "option_index": 3,
+        "option_text": "μ = 0 و σ = 0",
+        "reason": "الانحراف المعياري لا يكون صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(-1.4 ≤ Z ≤ 1.4) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.4192",
+       "0.5808",
+       "0.8384",
+       "0.6826"
+      ],
+      "correct_index": 2,
+      "answer": "0.8384",
+      "explanation": "P(-K ≤ Z ≤ K) = 2 × P(0 ≤ Z ≤ K) = 2 × 0.4192 = 0.8384.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.4192",
+        "reason": "0.5808 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.5808",
+        "reason": "0.4192 نصف المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6826",
+        "reason": "0.6826 مساحة μ ± σ في التوزيع الطبيعي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(μ - 1.96σ < X < μ + 1.96σ) تساوي",
+      "source_pages": "page 123",
+      "options": [
+       "0.95",
+       "0.475",
+       "0.99",
+       "0.68"
+      ],
+      "correct_index": 0,
+      "answer": "0.95",
+      "explanation": "P(-1.96 < Z < 1.96) = 2 × 0.475 = 0.95.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.475",
+        "reason": "0.99 تخص 2.58σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.99",
+        "reason": "0.68 تخص σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.68",
+        "reason": "0.475 نصف المساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المساحة بين μ - 2σ و μ + 2σ تساوي 68.26% من المساحة الكلية.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المساحة بين μ ± 2σ تساوي 95.44%، أما 68.26% فهي مساحة μ ± σ."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(-1.4 ≤ Z ≤ 1.4) = 0.4192.",
+      "source_pages": "page 120",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(-1.4 ≤ Z ≤ 1.4) = 2 × 0.4192 = 0.8384، و0.4192 هي المساحة من 0 إلى 1.4 فقط."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 3σ و μ + 3σ تساوي ______ %.",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": [
+       "99.74",
+       "99.74%",
+       "99,74"
+      ],
+      "explanation": "من μ - 3σ إلى μ + 3σ تساوي 99.74%."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≤ 90) = 0.0668 و μ = 102 فإن σ = ______.",
+      "source_pages": "page 128",
+      "options": [],
+      "answers": [
+       "8",
+       "٨"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4332 إذن K = 1.5 و σ = (102 - 90)/1.5 = 8."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "The weights of students follow a normal distribution with mean 68 kg and variance 16 kg². Find the probability that a weight is greater than 72 kg, the percentage of weights between 64 kg and 72 kg, and the number of students heavier than 64 kg out of 2000.",
+      "source_pages": "page 118",
+      "options": [],
+      "correct_answer": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683 طالبًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "حول أي خط يتماثل منحنى التوزيع الطبيعي؟",
+      "source_pages": "page 116",
+      "options": [
+       "y = 0",
+       "x = 0 دائمًا",
+       "x = σ",
+       "x = μ"
+      ],
+      "correct_index": 3,
+      "answer": "x = μ",
+      "explanation": "المنحنى الطبيعي متماثل حول الخط المستقيم x = μ حيث μ المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y = 0",
+        "reason": "σ الانحراف المعياري لا محور التماثل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "x = 0 دائمًا",
+        "reason": "y = 0 هو المحور الأفقي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = σ",
+        "reason": "x = 0 محور التماثل في التوزيع القياسي فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون الطول بين 156 سم و168 سم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.1587",
+       "0.818",
+       "0.6826",
+       "0.9544"
+      ],
+      "correct_index": 1,
+      "answer": "0.818",
+      "explanation": "P(μ - σ < x < μ + 2σ) = 0.6826/2 + 0.9544/2 = 0.3408 + 0.4772 = 0.818.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.1587",
+        "reason": "0.6826 هي مساحة μ ± σ فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.6826",
+        "reason": "0.9544 هي مساحة μ ± 2σ كاملة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9544",
+        "reason": "0.1587 هو P(x < μ - σ)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من جدول المساحات، P(0 ≤ Z ≤ 0.05) تساوي",
+      "source_pages": "page 119",
+      "options": [
+       "0.0500",
+       "0.0199",
+       "0.1990",
+       "0.0050"
+      ],
+      "correct_index": 1,
+      "answer": "0.0199",
+      "explanation": "بالبحث في الصف 0.0 والعمود 0.05 نجد 0.0199.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0500",
+        "reason": "0.1990 خطأ في موضع العلامة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1990",
+        "reason": "0.0050 هو قيمة z لا المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.0050",
+        "reason": "0.0500 ليست قيمة الجدول"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(-0.7 ≤ Z ≤ 2.4) تساوي",
+      "source_pages": "page 121",
+      "options": [
+       "0.2580",
+       "0.4918",
+       "0.2338",
+       "0.7498"
+      ],
+      "correct_index": 3,
+      "answer": "0.7498",
+      "explanation": "P(-0.7 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.4) = 0.2580 + 0.4918 = 0.7498.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.2580",
+        "reason": "0.4918 هي المساحة من 0 إلى 2.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.4918",
+        "reason": "0.2338 هو الفرق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.2338",
+        "reason": "0.2580 هي المساحة من -0.7 إلى 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(Z ≥ K) = 0.1056 فإن قيمة K تساوي",
+      "source_pages": "page 124",
+      "options": [
+       "0.3944",
+       "1.25",
+       "-1.25",
+       "1.05"
+      ],
+      "correct_index": 1,
+      "answer": "1.25",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1056 = 0.3944، ومن الجدول K = 1.25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3944",
+        "reason": "-1.25 تعطي مساحة على اليسار"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-1.25",
+        "reason": "1.05 لا يوافق 0.3944"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.05",
+        "reason": "0.3944 هي المساحة لا القيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان P(x > 172) = 0.0013.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "172 = μ + 3σ والمساحة على يمينه = 0.5 - 0.4987 = 0.0013."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6).",
+      "source_pages": "page 120",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من التماثل P(Z ≤ -1.6) = 0.5 - 0.4452 = 0.0548."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "العلاقة التي تحول X إلى المتغير القياسي هي z = ______.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "(x - μ)/σ",
+       "(x-μ)/σ",
+       "x-μ على σ"
+      ],
+      "explanation": "z = (x - μ)/σ حيث μ المتوسط و σ الانحراف المعياري."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 48) = 0.0228 و σ = 4 فإن μ = ______.",
+      "source_pages": "page 128",
+      "options": [],
+      "answers": [
+       "56",
+       "٥٦"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4772 إذن K = 2 و μ = 48 + 2 × 4 = 56."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the standard normal distribution and the relation used to convert a normal variable into it, then state its properties.",
+      "source_pages": "page 118",
+      "options": [],
+      "correct_answer": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حول المحور الرأسي، وطرفاه يمتدان إلى ما لا نهاية دون أن يقتربا من المحور الأفقي، والمساحة تحت المنحنى وفوق المحور الأفقي = 1، والمحور الرأسي يقسم المساحة إلى منطقتين مساحة كل منهما 0.5، والمساحة بين أي فترة تُحسب من جدول المساحات.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حو"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - σ و μ + σ تساوي",
+      "source_pages": "page 117",
+      "options": [
+       "68.26%",
+       "95.44%",
+       "99.74%",
+       "50%"
+      ],
+      "correct_index": 0,
+      "answer": "68.26%",
+      "explanation": "من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "95.44%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "99.74%",
+        "reason": "50% نصف المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "50%",
+        "reason": "95.44% هي مساحة μ ± 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². احتمال أن يكون الوزن أكبر من 72 كجم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.6826",
+       "0.1587",
+       "0.0228",
+       "0.3413"
+      ],
+      "correct_index": 1,
+      "answer": "0.1587",
+      "explanation": "σ = √16 = 4، و 72 = μ + σ، إذن P(x > 72) = 0.5 - 0.3413 = 0.1587.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.6826",
+        "reason": "0.6826 هي مساحة μ ± σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.0228",
+        "reason": "0.3413 هي المساحة بين μ و μ + σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.3413",
+        "reason": "0.0228 هي مساحة أبعد من 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(Z ≥ 1.4) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.9192",
+       "0.5",
+       "0.0808",
+       "0.4192"
+      ],
+      "correct_index": 2,
+      "answer": "0.0808",
+      "explanation": "P(Z ≥ 1.4) = 0.5 - P(0 ≤ Z ≤ 1.4) = 0.5 - 0.4192 = 0.0808.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9192",
+        "reason": "0.9192 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.5",
+        "reason": "0.5 هي مساحة نصف المنحنى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4192",
+        "reason": "0.4192 هي المساحة من 0 إلى 1.4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(0.4 ≤ Z < 1.6) تساوي",
+      "source_pages": "page 121",
+      "options": [
+       "0.2898",
+       "0.6006",
+       "0.4452",
+       "0.1554"
+      ],
+      "correct_index": 0,
+      "answer": "0.2898",
+      "explanation": "P(0.4 ≤ Z < 1.6) = P(0 ≤ Z < 1.6) - P(0 ≤ Z ≤ 0.4) = 0.4452 - 0.1554 = 0.2898.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.6006",
+        "reason": "0.1554 هي المساحة من 0 إلى 0.4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4452",
+        "reason": "0.4452 هي المساحة من 0 إلى 1.6"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.1554",
+        "reason": "0.6006 هو المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن الانحراف المعياري σ يساوي",
+      "source_pages": "page 125",
+      "options": [
+       "8",
+       "4",
+       "6",
+       "5"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 إذن K = 2.5، و σ = (180 - 165)/2.5 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8",
+        "reason": "4 يعطي 175 لا 180"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "5 يعطي 177.5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "8 يعطي 185"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان P(x < 156) = 0.3413.",
+      "source_pages": "page 118",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(x < 156) = 0.5 - 0.3413 = 0.1587، و0.3413 هي المساحة بين μ و μ - σ فقط."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن σ = 6.",
+      "source_pages": "page 125",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4938 إذن K = 2.5 و σ = 15/2.5 = 6."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما ______ وواحد.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "صفر",
+       "0",
+       "zero"
+      ],
+      "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≤ 170) = 0.0228 و σ = 7 فإن μ = ______.",
+      "source_pages": "page 126",
+      "options": [],
+      "answers": [
+       "184",
+       "١٨٤"
+      ],
+      "explanation": "P(K ≤ Z ≤ 0) = 0.4772 إذن K = -2 و (170 - μ)/7 = -2 تعطي μ = 184."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If Z is a standard normal variable, find P(Z ≥ 1.64), P(0.48 ≤ Z ≤ 2.1) and P(-1.2 ≤ Z ≤ 2.48).",
+      "source_pages": "page 122-123",
+      "options": [],
+      "correct_answer": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4934 = 0.8783.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 2σ و μ + 2σ تساوي",
+      "source_pages": "page 117",
+      "options": [
+       "47.72%",
+       "68.26%",
+       "95.44%",
+       "99.74%"
+      ],
+      "correct_index": 2,
+      "answer": "95.44%",
+      "explanation": "من μ - 2σ إلى μ + 2σ تساوي 95.44% من المساحة الكلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "47.72%",
+        "reason": "68.26% هي مساحة μ ± σ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "68.26%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "99.74%",
+        "reason": "47.72% هي نصف مساحة μ ± 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². النسبة المئوية للطلاب الذين أوزانهم بين 64 كجم و72 كجم تساوي",
+      "source_pages": "page 118",
+      "options": [
+       "99.74%",
+       "68.26%",
+       "95.44%",
+       "34.13%"
+      ],
+      "correct_index": 1,
+      "answer": "68.26%",
+      "explanation": "64 = μ - σ و 72 = μ + σ، والمساحة بينهما 68.26%.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "99.74%",
+        "reason": "34.13% نصف المساحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "95.44%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "34.13%",
+        "reason": "95.44% هي مساحة μ ± 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(Z ≤ 0.95) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.3289",
+       "0.1711",
+       "0.5",
+       "0.8289"
+      ],
+      "correct_index": 3,
+      "answer": "0.8289",
+      "explanation": "P(Z ≤ 0.95) = 0.5 + P(0 ≤ Z ≤ 0.95) = 0.5 + 0.3289 = 0.8289.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3289",
+        "reason": "0.1711 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.1711",
+        "reason": "0.5 هي نصف المساحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "0.3289 هي المساحة من 0 إلى 0.95"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(Z ≤ -0.56) تساوي",
+      "source_pages": "page 122",
+      "options": [
+       "0.7123",
+       "0.2877",
+       "0.4246",
+       "0.2123"
+      ],
+      "correct_index": 1,
+      "answer": "0.2877",
+      "explanation": "P(Z ≤ -0.56) = 0.5 - P(0 ≤ Z ≤ 0.56) = 0.5 - 0.2123 = 0.2877.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.7123",
+        "reason": "0.7123 هو المتمم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4246",
+        "reason": "0.2123 هي المساحة من 0 إلى 0.56"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2123",
+        "reason": "0.4246 هو ضعف المساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن المتوسط μ يساوي",
+      "source_pages": "page 126",
+      "options": [
+       "29.5",
+       "35",
+       "45.5",
+       "40.5"
+      ],
+      "correct_index": 3,
+      "answer": "40.5",
+      "explanation": "P(K < Z ≤ 0) = 0.8643 - 0.5 = 0.3643 إذن K = -1.1، و (35 - μ)/5 = -1.1 تعطي μ = 35 + 5.5 = 40.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "29.5",
+        "reason": "35 لا يحقق الاحتمال المعطى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "35",
+        "reason": "45.5 لا يوافق الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "45.5",
+        "reason": "29.5 إشارة معكوسة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما صفر وواحد.",
+      "source_pages": "page 118",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التوزيع الطبيعي القياسي متوسطه μ = 0 وانحرافه المعياري σ = 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن μ = 29.5.",
+      "source_pages": "page 126",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "K = -1.1 و (35 - μ)/5 = -1.1 تعطي μ = 40.5 وليس 29.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة الكلية تحت منحنى التوزيع الطبيعي القياسي تساوي ______.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "مساحة المنطقة تحت المنحنى وفوق المحور الأفقي = 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(Z ≤ K) = 0.1151 فإن K = ______.",
+      "source_pages": "page 124",
+      "options": [],
+      "answers": [
+       "-1.2",
+       "-1,2",
+       "−1.2"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1151 = 0.3849 إذن K = -1.2."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If X is a normal variable with mean μ and standard deviation σ, find P(X > μ - 1.5σ) and P(X < μ - 0.5σ).",
+      "source_pages": "page 123",
+      "options": [],
+      "correct_answer": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 3σ و μ + 3σ تساوي",
+      "source_pages": "page 117",
+      "options": [
+       "99.74%",
+       "68.26%",
+       "95.44%",
+       "100%"
+      ],
+      "correct_index": 0,
+      "answer": "99.74%",
+      "explanation": "من μ - 3σ إلى μ + 3σ تساوي 99.74% من المساحة الكلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "68.26%",
+        "reason": "95.44% هي مساحة μ ± 2σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "95.44%",
+        "reason": "68.26% هي مساحة μ ± σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "100%",
+        "reason": "100% ليست القيمة التقريبية في الجدول"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². إذا كان عدد الطلاب ٢٠٠٠ فإن عدد من أوزانهم أكثر من 64 كجم يساوي تقريبًا",
+      "source_pages": "page 118",
+      "options": [
+       "317",
+       "1587",
+       "1683",
+       "341"
+      ],
+      "correct_index": 2,
+      "answer": "1683",
+      "explanation": "P(x > 64) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "317",
+        "reason": "1587 هو عدد من أوزانهم أقل من 64"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1587",
+        "reason": "341 هو عدد من بين 68 و72"
+       },
+       {
+        "option_index": 3,
+        "option_text": "341",
+        "reason": "317 لا يوافق الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(-1.25 ≤ Z ≤ 0) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.3944",
+       "0.1056",
+       "0.8944",
+       "0.7888"
+      ],
+      "correct_index": 0,
+      "answer": "0.3944",
+      "explanation": "من التماثل P(-1.25 ≤ Z ≤ 0) = P(0 ≤ Z ≤ 1.25) = 0.3944.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.1056",
+        "reason": "0.8944 = 0.5 + 0.3944"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8944",
+        "reason": "0.7888 هو ضعف المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.7888",
+        "reason": "0.1056 هو المتمم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(-2.2 ≤ Z ≤ -0.46) تساوي",
+      "source_pages": "page 123",
+      "options": [
+       "0.4861",
+       "0.1772",
+       "0.3089",
+       "0.6633"
+      ],
+      "correct_index": 2,
+      "answer": "0.3089",
+      "explanation": "P(-2.2 ≤ Z ≤ 0) - P(-0.46 ≤ Z ≤ 0) = 0.4861 - 0.1772 = 0.3089.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.4861",
+        "reason": "0.1772 هي المساحة من -0.46 إلى 0"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.1772",
+        "reason": "0.4861 هي المساحة من -2.2 إلى 0"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6633",
+        "reason": "0.6633 هو المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "منحنى التوزيع الطبيعي متماثل حول الخط x = μ.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "المنحنى الطبيعي متماثل حول الخط المستقيم x = μ وله قمة واحدة."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التحويل إلى المتغير القياسي هو z = (x - μ)/σ.",
+      "source_pages": "page 118",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه هي علاقة التحويل من المتغير الطبيعي X إلى المتغير القياسي Z."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - σ و μ + σ تساوي ______ %.",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": [
+       "68.26",
+       "68.26%",
+       "68,26"
+      ],
+      "explanation": "من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(0 ≤ Z ≤ K) = 0.3554 فإن K = ______.",
+      "source_pages": "page 127",
+      "options": [],
+      "answers": [
+       "1.06",
+       "1,06"
+      ],
+      "explanation": "من جدول المساحات نجد أن المساحة 0.3554 تقابل K = 1.06."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the normal random variable and the normal curve, and state the main properties of the normal curve.",
+      "source_pages": "page 116-117",
+      "options": [],
+      "correct_answer": "يقال إن المتغير العشوائي المتصل x متغير طبيعي إذا كان مداه الفترة ]-∞, ∞[ ودالة كثافته الاحتمالية يمثلها منحنى على شكل جرس، ويسمى هذا المنحنى المنحنى الطبيعي أو منحنى جاوس، ويتحدد بمعرفة المتوسط μ والانحراف المعياري σ. ومن خواص المنحنى: له قمة واحدة وطرفاه يمتدان إلى -∞ و ∞، ومتماثل حول الخط x = μ، والمساحة الكلية تحت المنحنى وفوق محور السينات تساوي 1، والمساحة بين μ - σ و μ + σ تساوي 68.26%، وبين μ - 2σ و μ + 2σ تساوي 95.44%، وبين μ - 3σ و μ + 3σ تساوي 99.74%.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "يقال إن المتغير العشوائي المتصل x متغير طبيعي إذا كان مداه الفترة ]-∞, ∞[ ودالة كثافته الاحتمالية يمثلها منحنى على شكل جرس، ويسمى هذا المنحنى المنحنى الطبيعي أو منحنى جاوس، ويتحدد بمعرفة المتوسط μ والانحراف المعياري σ. و"
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If P(X ≥ 180) = 0.0062 with μ = 165, and P(X > 35) = 0.8643 with σ = 5, find σ in the first case and μ in the second.",
+      "source_pages": "page 125-126",
+      "options": [],
+      "correct_answer": "الحالة الأولى: P(Z ≥ K) = 0.0062 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 ومن الجدول K = 2.5، وبالتالي (180 - 165)/σ = 2.5 و σ = 15/2.5 = 6. الحالة الثانية: P(Z > K) = 0.8643 وهي أكبر من 0.5 إذن K سالب، و P(K < Z ≤ 0) = 0.8643 - 0.5 = 0.3643 ومن الجدول K = -1.1، وبالتالي (35 - μ)/5 = -1.1 و 35 - μ = -5.5 و μ = 40.5.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الحالة الأولى: P(Z ≥ K) = 0.0062 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 ومن الجدول K = 2.5، وبالتالي (180 - 165)/σ = 2.5 و σ = 15/2.5 = 6. الحالة الثانية: P(Z > K) = 0.8643 وهي أكبر من 0.5 إذن K سالب، و P(K <"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون طول الطالب أكبر من 172 سم يساوي",
+      "source_pages": "page 117",
+      "options": [
+       "0.0026",
+       "0.0228",
+       "0.1587",
+       "0.0013"
+      ],
+      "correct_index": 3,
+      "answer": "0.0013",
+      "explanation": "172 = μ + 3σ، والمساحة على يمين μ + 3σ = 0.5 - 0.9974/2 = 0.5 - 0.4987 = 0.0013.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0026",
+        "reason": "0.0026 هو ضعف الناتج"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.0228",
+        "reason": "0.0228 هو مساحة أصغر من σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1587",
+        "reason": "0.1587 هو P(x < μ - σ)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما علاقة التحويل من المتغير الطبيعي X إلى المتغير القياسي Z؟",
+      "source_pages": "page 118",
+      "options": [
+       "z = (x - σ)/μ",
+       "z = (x + μ)/σ",
+       "z = x - μ",
+       "z = (x - μ)/σ"
+      ],
+      "correct_index": 3,
+      "answer": "z = (x - μ)/σ",
+      "explanation": "z = (x - μ)/σ حيث μ المتوسط و σ الانحراف المعياري.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "z = (x - σ)/μ",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "z = (x + μ)/σ",
+        "reason": "لم نقسم على σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z = x - μ",
+        "reason": "البسط والمقام مقلوبان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(Z ≤ -1.6) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.1587",
+       "0.0548",
+       "0.4452",
+       "0.9452"
+      ],
+      "correct_index": 1,
+      "answer": "0.0548",
+      "explanation": "P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6) = 0.5 - 0.4452 = 0.0548.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.1587",
+        "reason": "0.4452 هي المساحة من 0 إلى 1.6"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4452",
+        "reason": "0.9452 هو المتمم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9452",
+        "reason": "0.1587 هي مساحة z = 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان X متغيرًا طبيعيًا متوسطه μ وانحرافه σ فإن P(X > μ - 1.5σ) تساوي",
+      "source_pages": "page 123",
+      "options": [
+       "0.0668",
+       "0.8664",
+       "0.4332",
+       "0.9332"
+      ],
+      "correct_index": 3,
+      "answer": "0.9332",
+      "explanation": "P(Z > -1.5) = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0668",
+        "reason": "0.4332 هي المساحة من 0 إلى 1.5"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.8664",
+        "reason": "0.0668 هو المتمم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4332",
+        "reason": "0.8664 هو ضعف المساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المساحة الكلية تحت منحنى التوزيع الطبيعي وفوق محور السينات تساوي 1.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "المساحة الكلية تحت المنحنى تساوي 1، والمحور الرأسي عند μ يقسمها إلى منطقتين مساحة كل منهما 0.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "جدول المساحات يعطي مباشرة P(0 ≤ Z ≤ K) حيث K ≥ 0.",
+      "source_pages": "page 120",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الجدول يعطي المساحة التقريبية بين 0 و K حيث K ≥ 0."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 2σ و μ + 2σ تساوي ______ %.",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": [
+       "95.44",
+       "95.44%",
+       "95,44"
+      ],
+      "explanation": "من μ - 2σ إلى μ + 2σ تساوي 95.44%."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(Z ≤ -0.56) فإن المساحة تساوي ______.",
+      "source_pages": "page 122",
+      "options": [],
+      "answers": [
+       "0.2877",
+       "0,2877"
+      ],
+      "explanation": "0.5 - 0.2123 = 0.2877."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If the lengths of students follow a normal distribution with mean 160 cm and standard deviation 4 cm, find the probability that a student is taller than 172 cm, shorter than 156 cm, and between 156 cm and 168 cm.",
+      "source_pages": "page 117-118",
+      "options": [],
+      "correct_answer": "μ = 160 و σ = 4. أ) P(x > 172) = P(x > μ + 3σ)، والمساحة من μ - 3σ إلى μ + 3σ = 0.9974، ومن μ إلى μ + 3σ = 0.4987، إذن المساحة على اليمين = 0.5 - 0.4987 = 0.0013. ب) P(x < 156) = P(x < μ - σ)، والمساحة من μ إلى μ - σ = 0.6826 ÷ 2 = 0.3413، إذن المساحة على اليسار = 0.5 - 0.3413 = 0.1587. ج) P(156 < x < 168) = P(μ - σ < x < μ + 2σ) = 0.3408 + 0.4772 = 0.818.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "μ = 160 و σ = 4. أ) P(x > 172) = P(x > μ + 3σ)، والمساحة من μ - 3σ إلى μ + 3σ = 0.9974، ومن μ إلى μ + 3σ = 0.4987، إذن المساحة على اليمين = 0.5 - 0.4987 = 0.0013. ب) P(x < 156) = P(x < μ - σ)، والمساحة من μ إلى μ - σ = 0"
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If Z is a standard normal variable, find k if P(Z ≥ K) = 0.0281, and if X is normal with mean 48 and standard deviation 5, find P(43 < X < 59) and K if P(X > K) = 0.1841.",
+      "source_pages": "page 129",
+      "options": [],
+      "correct_answer": "أولًا P(Z ≥ K) = 0.0281 و K موجب، إذن P(0 ≤ Z ≤ K) = 0.5 - 0.0281 = 0.4719 ومن الجدول K = 1.91. ثانيًا X متوسطه 48 وانحرافه 5: P(43 < X < 59) = P((43 - 48)/5 < Z < (59 - 48)/5) = P(-1 < Z < 2.2) = 0.3413 + 0.4861 = 0.8274. و P(X > K) = 0.1841 إذن P(0 ≤ Z ≤ K1) = 0.5 - 0.1841 = 0.3159 ومن الجدول K1 = 0.9، وبالتالي K = 48 + 0.9 × 5 = 52.5.",
+      "rubric": [
+       {
+        "criterion": "K = 1.91",
+        "points": 2
+       },
+       {
+        "criterion": "P(43 < X < 59) = 0.8274",
+        "points": 1
+       },
+       {
+        "criterion": "K = 52.5",
+        "points": 1
+       }
+      ],
+      "explanation": "K = 1.91 من مساحة 0.4719، و P(43 < X < 59) = 0.8274، و K = 52.5."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون طول الطالب أقل من 156 سم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.1587",
+       "0.0013",
+       "0.3413",
+       "0.818"
+      ],
+      "correct_index": 0,
+      "answer": "0.1587",
+      "explanation": "156 = μ - σ، والمساحة على يسار μ - σ = 0.5 - 0.6826/2 = 0.5 - 0.3413 = 0.1587.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.0013",
+        "reason": "0.0013 هو P(x > μ + 3σ)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.3413",
+        "reason": "0.3413 هي المساحة بين μ و μ - σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.818",
+        "reason": "0.818 هو P(156 < x < 168)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما متوسط التوزيع الطبيعي القياسي وانحرافه المعياري؟",
+      "source_pages": "page 118",
+      "options": [
+       "μ = 0 و σ = 1",
+       "μ = 1 و σ = 0",
+       "μ = 1 و σ = 1",
+       "μ = 0 و σ = 0"
+      ],
+      "correct_index": 0,
+      "answer": "μ = 0 و σ = 1",
+      "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "μ = 1 و σ = 0",
+        "reason": "القيم مقلوبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = 1 و σ = 1",
+        "reason": "المتوسط ليس ١"
+       },
+       {
+        "option_index": 3,
+        "option_text": "μ = 0 و σ = 0",
+        "reason": "الانحراف المعياري لا يكون صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(-1.4 ≤ Z ≤ 1.4) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.4192",
+       "0.5808",
+       "0.8384",
+       "0.6826"
+      ],
+      "correct_index": 2,
+      "answer": "0.8384",
+      "explanation": "P(-K ≤ Z ≤ K) = 2 × P(0 ≤ Z ≤ K) = 2 × 0.4192 = 0.8384.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.4192",
+        "reason": "0.5808 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.5808",
+        "reason": "0.4192 نصف المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6826",
+        "reason": "0.6826 مساحة μ ± σ في التوزيع الطبيعي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(μ - 1.96σ < X < μ + 1.96σ) تساوي",
+      "source_pages": "page 123",
+      "options": [
+       "0.95",
+       "0.475",
+       "0.99",
+       "0.68"
+      ],
+      "correct_index": 0,
+      "answer": "0.95",
+      "explanation": "P(-1.96 < Z < 1.96) = 2 × 0.475 = 0.95.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.475",
+        "reason": "0.99 تخص 2.58σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.99",
+        "reason": "0.68 تخص σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.68",
+        "reason": "0.475 نصف المساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المساحة بين μ - 2σ و μ + 2σ تساوي 68.26% من المساحة الكلية.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المساحة بين μ ± 2σ تساوي 95.44%، أما 68.26% فهي مساحة μ ± σ."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(-1.4 ≤ Z ≤ 1.4) = 0.4192.",
+      "source_pages": "page 120",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(-1.4 ≤ Z ≤ 1.4) = 2 × 0.4192 = 0.8384، و0.4192 هي المساحة من 0 إلى 1.4 فقط."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 3σ و μ + 3σ تساوي ______ %.",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": [
+       "99.74",
+       "99.74%",
+       "99,74"
+      ],
+      "explanation": "من μ - 3σ إلى μ + 3σ تساوي 99.74%."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≤ 90) = 0.0668 و μ = 102 فإن σ = ______.",
+      "source_pages": "page 128",
+      "options": [],
+      "answers": [
+       "8",
+       "٨"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4332 إذن K = 1.5 و σ = (102 - 90)/1.5 = 8."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "The weights of students follow a normal distribution with mean 68 kg and variance 16 kg². Find the probability that a weight is greater than 72 kg, the percentage of weights between 64 kg and 72 kg, and the number of students heavier than 64 kg out of 2000.",
+      "source_pages": "page 118",
+      "options": [],
+      "correct_answer": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683 طالبًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "σ = √16 = 4. أ) P(x > 72) = P(x > μ + σ) = 0.5 - 0.3413 = 0.1587. ب) P(64 < x < 72) = P(μ - σ < x < μ + σ) = 0.6826، أي 68.26% من الطلاب. ج) P(x > 64) = P(x > μ - σ) = 0.5 + 0.3413 = 0.8413، والعدد = 2000 × 0.8413 ≈ 1683"
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما شكل منحنى التوزيع الطبيعي؟",
+      "source_pages": "page 116",
+      "options": [
+       "على شكل جرس",
+       "على شكل حرف U",
+       "مستطيل",
+       "خط مستقيم أفقي"
+      ],
+      "correct_index": 0,
+      "answer": "على شكل جرس",
+      "explanation": "منحنى التوزيع الطبيعي على شكل جرس، ومتماثل حول الخط x = μ، وطرفاه يمتدان إلى ما لا نهاية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "على شكل حرف U",
+        "reason": "الخط الأفقي هو محور السينات لا المنحنى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مستطيل",
+        "reason": "حرف U منحنى تربيعي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "خط مستقيم أفقي",
+        "reason": "المستطيل هو التوزيع المنتظم"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أطوال طلاب مدرسة تتبع توزيعًا طبيعيًا متوسطه 160 سم وانحرافه المعياري 4 سم. احتمال أن يكون الطول بين 156 سم و168 سم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.1587",
+       "0.818",
+       "0.6826",
+       "0.9544"
+      ],
+      "correct_index": 1,
+      "answer": "0.818",
+      "explanation": "P(μ - σ < x < μ + 2σ) = 0.6826/2 + 0.9544/2 = 0.3408 + 0.4772 = 0.818.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.1587",
+        "reason": "0.6826 هي مساحة μ ± σ فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.6826",
+        "reason": "0.9544 هي مساحة μ ± 2σ كاملة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9544",
+        "reason": "0.1587 هو P(x < μ - σ)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من جدول المساحات، P(0 ≤ Z ≤ 0.05) تساوي",
+      "source_pages": "page 119",
+      "options": [
+       "0.0500",
+       "0.0199",
+       "0.1990",
+       "0.0050"
+      ],
+      "correct_index": 1,
+      "answer": "0.0199",
+      "explanation": "بالبحث في الصف 0.0 والعمود 0.05 نجد 0.0199.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0500",
+        "reason": "0.1990 خطأ في موضع العلامة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1990",
+        "reason": "0.0050 هو قيمة z لا المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.0050",
+        "reason": "0.0500 ليست قيمة الجدول"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(-0.7 ≤ Z ≤ 2.4) تساوي",
+      "source_pages": "page 121",
+      "options": [
+       "0.2580",
+       "0.4918",
+       "0.2338",
+       "0.7498"
+      ],
+      "correct_index": 3,
+      "answer": "0.7498",
+      "explanation": "P(-0.7 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.4) = 0.2580 + 0.4918 = 0.7498.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.2580",
+        "reason": "0.4918 هي المساحة من 0 إلى 2.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.4918",
+        "reason": "0.2338 هو الفرق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.2338",
+        "reason": "0.2580 هي المساحة من -0.7 إلى 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(Z ≥ K) = 0.1056 فإن قيمة K تساوي",
+      "source_pages": "page 124",
+      "options": [
+       "0.3944",
+       "1.25",
+       "-1.25",
+       "1.05"
+      ],
+      "correct_index": 1,
+      "answer": "1.25",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1056 = 0.3944، ومن الجدول K = 1.25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3944",
+        "reason": "-1.25 تعطي مساحة على اليسار"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-1.25",
+        "reason": "1.05 لا يوافق 0.3944"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.05",
+        "reason": "0.3944 هي المساحة لا القيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان P(x > 172) = 0.0013.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "172 = μ + 3σ والمساحة على يمينه = 0.5 - 0.4987 = 0.0013."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(Z ≤ -1.6) = 0.5 - P(0 ≤ Z ≤ 1.6).",
+      "source_pages": "page 120",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من التماثل P(Z ≤ -1.6) = 0.5 - 0.4452 = 0.0548."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "العلاقة التي تحول X إلى المتغير القياسي هي z = ______.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "(x - μ)/σ",
+       "(x-μ)/σ",
+       "x-μ على σ"
+      ],
+      "explanation": "z = (x - μ)/σ حيث μ المتوسط و σ الانحراف المعياري."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 48) = 0.0228 و σ = 4 فإن μ = ______.",
+      "source_pages": "page 128",
+      "options": [],
+      "answers": [
+       "56",
+       "٥٦"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4772 إذن K = 2 و μ = 48 + 2 × 4 = 56."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the standard normal distribution and the relation used to convert a normal variable into it, then state its properties.",
+      "source_pages": "page 118",
+      "options": [],
+      "correct_answer": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حول المحور الرأسي، وطرفاه يمتدان إلى ما لا نهاية دون أن يقتربا من المحور الأفقي، والمساحة تحت المنحنى وفوق المحور الأفقي = 1، والمحور الرأسي يقسم المساحة إلى منطقتين مساحة كل منهما 0.5، والمساحة بين أي فترة تُحسب من جدول المساحات.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا كان توزيع المتغير العشوائي x هو التوزيع الطبيعي بمتوسط μ وانحراف معياري σ فإن z = (x - μ)/σ هو التوزيع الطبيعي القياسي الذي متوسطه صفر وانحرافه المعياري 1. وخواص دالة كثافته: المنحنى يقع فوق المحور الأفقي، ومتماثل حو"
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "حول أي خط يتماثل منحنى التوزيع الطبيعي؟",
+      "source_pages": "page 116",
+      "options": [
+       "y = 0",
+       "x = 0 دائمًا",
+       "x = σ",
+       "x = μ"
+      ],
+      "correct_index": 3,
+      "answer": "x = μ",
+      "explanation": "المنحنى الطبيعي متماثل حول الخط المستقيم x = μ حيث μ المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y = 0",
+        "reason": "σ الانحراف المعياري لا محور التماثل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "x = 0 دائمًا",
+        "reason": "y = 0 هو المحور الأفقي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = σ",
+        "reason": "x = 0 محور التماثل في التوزيع القياسي فقط"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². احتمال أن يكون الوزن أكبر من 72 كجم يساوي",
+      "source_pages": "page 118",
+      "options": [
+       "0.6826",
+       "0.1587",
+       "0.0228",
+       "0.3413"
+      ],
+      "correct_index": 1,
+      "answer": "0.1587",
+      "explanation": "σ = √16 = 4، و 72 = μ + σ، إذن P(x > 72) = 0.5 - 0.3413 = 0.1587.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.6826",
+        "reason": "0.6826 هي مساحة μ ± σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.0228",
+        "reason": "0.3413 هي المساحة بين μ و μ + σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.3413",
+        "reason": "0.0228 هي مساحة أبعد من 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(Z ≥ 1.4) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.9192",
+       "0.5",
+       "0.0808",
+       "0.4192"
+      ],
+      "correct_index": 2,
+      "answer": "0.0808",
+      "explanation": "P(Z ≥ 1.4) = 0.5 - P(0 ≤ Z ≤ 1.4) = 0.5 - 0.4192 = 0.0808.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9192",
+        "reason": "0.9192 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.5",
+        "reason": "0.5 هي مساحة نصف المنحنى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4192",
+        "reason": "0.4192 هي المساحة من 0 إلى 1.4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(0.4 ≤ Z < 1.6) تساوي",
+      "source_pages": "page 121",
+      "options": [
+       "0.2898",
+       "0.6006",
+       "0.4452",
+       "0.1554"
+      ],
+      "correct_index": 0,
+      "answer": "0.2898",
+      "explanation": "P(0.4 ≤ Z < 1.6) = P(0 ≤ Z < 1.6) - P(0 ≤ Z ≤ 0.4) = 0.4452 - 0.1554 = 0.2898.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.6006",
+        "reason": "0.1554 هي المساحة من 0 إلى 0.4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4452",
+        "reason": "0.4452 هي المساحة من 0 إلى 1.6"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.1554",
+        "reason": "0.6006 هو المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن الانحراف المعياري σ يساوي",
+      "source_pages": "page 125",
+      "options": [
+       "8",
+       "4",
+       "6",
+       "5"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.0062 = 0.4938 إذن K = 2.5، و σ = (180 - 165)/2.5 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8",
+        "reason": "4 يعطي 175 لا 180"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "5 يعطي 177.5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "8 يعطي 185"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان P(x < 156) = 0.3413.",
+      "source_pages": "page 118",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(x < 156) = 0.5 - 0.3413 = 0.1587، و0.3413 هي المساحة بين μ و μ - σ فقط."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X ≥ 180) = 0.0062 و μ = 165 فإن σ = 6.",
+      "source_pages": "page 125",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(0 ≤ Z ≤ K) = 0.4938 إذن K = 2.5 و σ = 15/2.5 = 6."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما ______ وواحد.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "صفر",
+       "0",
+       "zero"
+      ],
+      "explanation": "التوزيع الطبيعي القياسي متوسطه صفر وانحرافه المعياري 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(X ≤ 170) = 0.0228 و σ = 7 فإن μ = ______.",
+      "source_pages": "page 126",
+      "options": [],
+      "answers": [
+       "184",
+       "١٨٤"
+      ],
+      "explanation": "P(K ≤ Z ≤ 0) = 0.4772 إذن K = -2 و (170 - μ)/7 = -2 تعطي μ = 184."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If Z is a standard normal variable, find P(Z ≥ 1.64), P(0.48 ≤ Z ≤ 2.1) and P(-1.2 ≤ Z ≤ 2.48).",
+      "source_pages": "page 122-123",
+      "options": [],
+      "correct_answer": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4934 = 0.8783.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "P(Z ≥ 1.64) = P(Z ≥ 0) - P(0 ≤ Z ≤ 1.64) = 0.5 - 0.4495 = 0.0505. و P(0.48 ≤ Z ≤ 2.1) = P(0 ≤ Z ≤ 2.1) - P(0 ≤ Z ≤ 0.48) = 0.4821 - 0.1844 = 0.2977. و P(-1.2 ≤ Z ≤ 2.48) = P(-1.2 ≤ Z ≤ 0) + P(0 ≤ Z ≤ 2.48) = 0.3849 + 0.4"
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - σ و μ + σ تساوي",
+      "source_pages": "page 117",
+      "options": [
+       "68.26%",
+       "95.44%",
+       "99.74%",
+       "50%"
+      ],
+      "correct_index": 0,
+      "answer": "68.26%",
+      "explanation": "من μ - σ إلى μ + σ تساوي 68.26% من المساحة الكلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "95.44%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "99.74%",
+        "reason": "50% نصف المساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "50%",
+        "reason": "95.44% هي مساحة μ ± 2σ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u5-l1-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u5-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أوزان طلاب كلية تتبع توزيعًا طبيعيًا متوسطه 68 كجم وتباينه 16 كجم². النسبة المئوية للطلاب الذين أوزانهم بين 64 كجم و72 كجم تساوي",
+      "source_pages": "page 118",
+      "options": [
+       "99.74%",
+       "68.26%",
+       "95.44%",
+       "34.13%"
+      ],
+      "correct_index": 1,
+      "answer": "68.26%",
+      "explanation": "64 = μ - σ و 72 = μ + σ، والمساحة بينهما 68.26%.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "99.74%",
+        "reason": "34.13% نصف المساحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "95.44%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "34.13%",
+        "reason": "95.44% هي مساحة μ ± 2σ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(Z ≤ 0.95) تساوي",
+      "source_pages": "page 120",
+      "options": [
+       "0.3289",
+       "0.1711",
+       "0.5",
+       "0.8289"
+      ],
+      "correct_index": 3,
+      "answer": "0.8289",
+      "explanation": "P(Z ≤ 0.95) = 0.5 + P(0 ≤ Z ≤ 0.95) = 0.5 + 0.3289 = 0.8289.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3289",
+        "reason": "0.1711 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.1711",
+        "reason": "0.5 هي نصف المساحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "0.3289 هي المساحة من 0 إلى 0.95"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(Z ≤ -0.56) تساوي",
+      "source_pages": "page 122",
+      "options": [
+       "0.7123",
+       "0.2877",
+       "0.4246",
+       "0.2123"
+      ],
+      "correct_index": 1,
+      "answer": "0.2877",
+      "explanation": "P(Z ≤ -0.56) = 0.5 - P(0 ≤ Z ≤ 0.56) = 0.5 - 0.2123 = 0.2877.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.7123",
+        "reason": "0.7123 هو المتمم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4246",
+        "reason": "0.2123 هي المساحة من 0 إلى 0.56"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2123",
+        "reason": "0.4246 هو ضعف المساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن المتوسط μ يساوي",
+      "source_pages": "page 126",
+      "options": [
+       "29.5",
+       "35",
+       "45.5",
+       "40.5"
+      ],
+      "correct_index": 3,
+      "answer": "40.5",
+      "explanation": "P(K < Z ≤ 0) = 0.8643 - 0.5 = 0.3643 إذن K = -1.1، و (35 - μ)/5 = -1.1 تعطي μ = 35 + 5.5 = 40.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "29.5",
+        "reason": "35 لا يحقق الاحتمال المعطى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "35",
+        "reason": "45.5 لا يوافق الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "45.5",
+        "reason": "29.5 إشارة معكوسة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتوسط والانحراف المعياري للتوزيع الطبيعي القياسي هما صفر وواحد.",
+      "source_pages": "page 118",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التوزيع الطبيعي القياسي متوسطه μ = 0 وانحرافه المعياري σ = 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(X > 35) = 0.8643 و σ = 5 فإن μ = 29.5.",
+      "source_pages": "page 126",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "K = -1.1 و (35 - μ)/5 = -1.1 تعطي μ = 40.5 وليس 29.5."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المساحة الكلية تحت منحنى التوزيع الطبيعي القياسي تساوي ______.",
+      "source_pages": "page 118",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "مساحة المنطقة تحت المنحنى وفوق المحور الأفقي = 1."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان P(Z ≤ K) = 0.1151 فإن K = ______.",
+      "source_pages": "page 124",
+      "options": [],
+      "answers": [
+       "-1.2",
+       "-1,2",
+       "−1.2"
+      ],
+      "explanation": "P(0 ≤ Z ≤ K) = 0.5 - 0.1151 = 0.3849 إذن K = -1.2."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If X is a normal variable with mean μ and standard deviation σ, find P(X > μ - 1.5σ) and P(X < μ - 0.5σ).",
+      "source_pages": "page 123",
+      "options": [],
+      "correct_answer": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "نحول إلى المتغير القياسي: P(X > μ - 1.5σ) = P(Z > -1.5) = P(-1.5 < Z < 0) + 0.5 = P(0 < Z < 1.5) + 0.5 = 0.4332 + 0.5 = 0.9332. و P(X < μ - 0.5σ) = P(Z < -0.5) = 0.5 - P(0 < Z < 0.5) = 0.5 - 0.1915 = 0.3085."
+     }
+    },
+    {
+     "question_id": "st-u5-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u5-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المساحة التقريبية تحت المنحنى الطبيعي بين μ - 2σ و μ + 2σ تساوي",
+      "source_pages": "page 117",
+      "options": [
+       "47.72%",
+       "68.26%",
+       "95.44%",
+       "99.74%"
+      ],
+      "correct_index": 2,
+      "answer": "95.44%",
+      "explanation": "من μ - 2σ إلى μ + 2σ تساوي 95.44% من المساحة الكلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "47.72%",
+        "reason": "68.26% هي مساحة μ ± σ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "68.26%",
+        "reason": "99.74% هي مساحة μ ± 3σ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "99.74%",
+        "reason": "47.72% هي نصف مساحة μ ± 2σ"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

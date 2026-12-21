@@ -1,0 +1,4773 @@
+{
+ "id": "st-u3-l3",
+ "unit": "u3",
+ "order": 8,
+ "type": "درس",
+ "title": "Conditional Probability — الاحتمال الشرطي",
+ "concept": "Unit 3 · 3-2 Conditional Probability: قانون الاحتمال الشرطي وخصائصه والعلاقة بين P(A|B) و P(B|A)",
+ "objectives": [
+  "يميز بين الأحداث المتنافية وغير المتنافية ويستخدم صيغ كل منهما.",
+  "يعرف الاحتمال الشرطي ويكتب قانونه.",
+  "يحسب الاحتمال الشرطي من فضاء عينة مصغر.",
+  "يستخدم خصائص الاحتمال الشرطي والعلاقات بين الاحتمالات.",
+  "يحل مسائل معطياتها احتمالات مشروطة."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/statistics-en/term1/st-u3-l3.json",
+ "page_book": "68-70",
+ "source_pages": "page 68-70",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 68,
+   "body": [
+    "الدرس ده 3-2 Conditional Probability، من صفحة ٦٨ إلى ٧٠، وهو امتداد لدرس حساب الاحتمال.",
+    "هنراجع الأول الفرق بين الأحداث المتنافية وغير المتنافية وصيغ كل حالة، وبعدها ناخد فكرة الاحتمال الشرطي: احتمال وقوع حدث A بشرط إن حدث B وقع فعلًا، وقانونه وخصائصه، وبعدها أمثلة محلولة."
+   ]
+  },
+  {
+   "heading": "مراجعة: متنافية وغير متنافية",
+   "page": 68,
+   "body": [
+    "الأحداث المتنافية هي الأحداث التي لا يمكن أن تقع في الوقت نفسه، لأنه عند وقوع أحدها يمتنع وقوع الآخر، أي أنه لا توجد عناصر مشتركة بينها؛ والحدثان المتنافيان تقاطعهما مجموعة خالية z، ومن ثم P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B).",
+    "والأحداث غير المتنافية هي التي إذا وقع أحدها لا يمنع وقوع الآخر (بينهما عناصر مشتركة)، وفي هذه الحالة: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)؛ و P(A′) = 1 − P(A)؛ و P(A − B) = P(A) − P(A ∩ B)؛ و P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)؛ و P(A′ ∩ B) = P(B − A) = P(B) − P(A ∩ B)."
+   ]
+  },
+  {
+   "heading": "فكرة الاحتمال الشرطي: مثال النرد",
+   "page": 69,
+   "body": [
+    "لو A و B حدثان من فضاء العينة S، فأحيانًا تتوفر معلومة أن حدثًا مثل B قد وقع، وفي هذه الحالة قد يؤثر وقوع B في احتمال وقوع A. واحتمال وقوع A بشرط وقوع B بيتحسب من العلاقة بين نتائج A ونتائج B.",
+    "مثال تمهيدي: في تجربة إلقاء حجر نرد منتظم مرة واحدة فضاء العينة S = {1, 2, 3, 4, 5, 6}. والحدث A = {1, 2, 3} هو حدث ظهور عدد أقل من 4، و P(A) = 3 ÷ 6 = 1/2. والحدث B = {2, 4, 6} هو حدث ظهور عدد زوجي. والسؤال: ما احتمال وقوع A إذا عرفنا أن B قد وقع؟ أي ما احتمال الحصول على عدد زوجي أقل من 4؟",
+    "نلاحظ أن الشرط المعطى يصغّر فضاء العينة إلى المجموعة B = {2, 4, 6}، والحدث المطابق لظهور عدد زوجي أقل من 4 هو A ∩ B = {2}، والاحتمال المطلوب = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3. والمثال يوضح إن احتمالات بعض الأحداث بتختلف باختلاف فضاء العينة."
+   ]
+  },
+  {
+   "heading": "قانون الاحتمال الشرطي",
+   "page": 69,
+   "body": [
+    "إذا كان S فضاء عينة تجربة عشوائية و A و B حدثين من هذا الفضاء، فإن احتمال وقوع الحدث A بشرط وقوع الحدث B يرمز له P(A | B) ويقرأ: احتمال وقوع A بشرط وقوع B، ويُحدد من العلاقة: P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0.",
+    "والشرط P(B) > 0 ضروري لأن القسمة على صفر غير ممكنة، أي لا معنى للاحتمال الشرطي بحدث مستحيل."
+   ]
+  },
+  {
+   "heading": "خصائص الاحتمال الشرطي وملاحظاته",
+   "page": 69,
+   "body": [
+    "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B).",
+    "وملاحظات مهمة: P(A | B) ≠ P(B | A) أي أن الاحتمال الشرطي ليس متماثلًا؛ و P(A′ | B) = 1 − P(A | B)؛ و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0؛ و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+    "وفي المسائل: الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. يعني P(A | B) يكون A هو المطلوب و B هو الشرط."
+   ]
+  },
+  {
+   "heading": "أمثلة محلولة",
+   "page": 70,
+   "body": [
+    "مثال ١٤: ألقي حجر نرد منتظم مرة واحدة. احسب احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي. الحل: S = {1, 2, 3, 4, 5, 6} و A = {2} و B = {2, 4, 6}، فـ P(B) = 3/6 = 1/2 و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3.",
+    "مثال ١٥: إذا كان A و B حدثين من فضاء العينة حيث P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8: فأولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = P(A − B) ÷ P(A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+    "ولاحظ أن P(A | B) = 0.6 بينما P(B | A) = 0.8، وهو ما يؤكد أن P(A | B) ≠ P(B | A)."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 70,
+   "body": [
+    "الأحداث المتنافية لا تقع معًا فتقاطعها z و P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B)؛ وغير المتنافية لها عناصر مشتركة فتصبح P(A ∪ B) = P(A) + P(B) − P(A ∩ B)، ومعها P(A′) = 1 − P(A)، و P(A − B) = P(A) − P(A ∩ B)، و P(A ∩ B′) = P(A) − P(A ∩ B)، و P(A′ ∩ B) = P(B) − P(A ∩ B).",
+    "والاحتمال الشرطي P(A | B) هو احتمال وقوع A بشرط وقوع B، وقانونه P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0؛ والشرط يصغّر فضاء العينة إلى B، ولهذا في مثال النرد كانت P(A | B) = 1/3 بدلًا من P(A) = 1/2.",
+    "وخصائصه: 0 ≤ P(A | B) ≤ 1، و P(S | B) = 1، وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). وملاحظاته: P(A | B) ≠ P(B | A)، و P(A′ | B) = 1 − P(A | B)، و P(A ∩ B) = P(A | B) × P(B) = P(B | A) × P(A).",
+    "وفي مثال ١٤ كان احتمال ظهور 2 بشرط الزوجي = 1/3؛ وفي مثال ١٥ كانت P(A ∩ B) = 0.36 و P(A ∪ B) = 0.69 و P(A | B) = 0.6 و P(B′ | A) = 0.2. وفي المسائل: المطلوب هو الحدث الذي بعد «ما احتمال»، والشرط هو الحدث الذي بعد «بشرط أن/إذا عُلم أن»."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "st-u3-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما شرط تنافي الحدثين A و B؟",
+   "source_pages": "page 68",
+   "options": [
+    "أن يكون تقاطعهما مجموعة خالية",
+    "أن يكونا متساويين",
+    "أن يكون أحدهما جزءًا من الآخر",
+    "أن يكون اتحادهما فضاء العينة"
+   ],
+   "correct_index": 0,
+   "answer": "أن يكون تقاطعهما مجموعة خالية",
+   "explanation": "الحدثان المتنافيان لا يشتركان في أي عنصر وتقاطعهما المجموعة الخالية z.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "أن يكونا متساويين",
+     "reason": "الاحتواء لا يعني التنافي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أن يكون أحدهما جزءًا من الآخر",
+     "reason": "الاتحاد لا يشترط التنافي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أن يكون اتحادهما فضاء العينة",
+     "reason": "التساوي ليس تنافيًا"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان A و B متنافيين فما P(A ∪ B)؟",
+   "source_pages": "page 68",
+   "options": [
+    "P(A) × P(B)",
+    "P(A) + P(B)",
+    "P(A) + P(B) − P(A ∩ B)",
+    "P(A) − P(B)"
+   ],
+   "correct_index": 1,
+   "answer": "P(A) + P(B)",
+   "explanation": "لأن P(A ∩ B) = 0 في حالة التنافي تصبح P(A ∪ B) = P(A) + P(B).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A) × P(B)",
+     "reason": "هذه الصيغة العامة وتؤول لهذه"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) + P(B) − P(A ∩ B)",
+     "reason": "الطرح غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A) − P(B)",
+     "reason": "الضرب غير صحيح"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما صيغة P(A ∩ B′)؟",
+   "source_pages": "page 68",
+   "options": [
+    "P(A) + P(B)",
+    "P(B) − P(A ∩ B)",
+    "P(A) − P(A ∩ B)",
+    "P(A) × P(B)"
+   ],
+   "correct_index": 2,
+   "answer": "P(A) − P(A ∩ B)",
+   "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A) + P(B)",
+     "reason": "الضرب غير صحيح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(B) − P(A ∩ B)",
+     "reason": "هذه صيغة P(A′ ∩ B)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A) × P(B)",
+     "reason": "الجمع غير صحيح"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما صيغة P(A′ ∩ B)؟",
+   "source_pages": "page 68",
+   "options": [
+    "P(A) + P(B)",
+    "P(B) × P(A)",
+    "P(A) − P(A ∩ B)",
+    "P(B) − P(A ∩ B)"
+   ],
+   "correct_index": 3,
+   "answer": "P(B) − P(A ∩ B)",
+   "explanation": "P(A′ ∩ B) = P(B − A) = P(B) − P(A ∩ B).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A) + P(B)",
+     "reason": "الضرب غير صحيح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(B) × P(A)",
+     "reason": "هذه صيغة P(A ∩ B′)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) − P(A ∩ B)",
+     "reason": "الجمع غير صحيح"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما رمز احتمال وقوع A بشرط وقوع B؟",
+   "source_pages": "page 69",
+   "options": [
+    "P(A | B)",
+    "P(A ∩ B)",
+    "P(A ∪ B)",
+    "P(B | A)"
+   ],
+   "correct_index": 0,
+   "answer": "P(A | B)",
+   "explanation": "يرمز للاحتمال الشرطي بـ P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A ∩ B)",
+     "reason": "هذا الاتحاد"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A ∪ B)",
+     "reason": "هذا الاحتمال المعاكس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(B | A)",
+     "reason": "هذا التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قانون الاحتمال الشرطي؟",
+   "source_pages": "page 69",
+   "options": [
+    "P(A | B) = P(A) + P(B)",
+    "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+    "P(A | B) = P(B) ÷ P(A ∩ B)",
+    "P(A | B) = P(A) × P(B)"
+   ],
+   "correct_index": 1,
+   "answer": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+   "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A | B) = P(A) + P(B)",
+     "reason": "الضرب غير صحيح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A | B) = P(B) ÷ P(A ∩ B)",
+     "reason": "الجمع غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A | B) = P(A) × P(B)",
+     "reason": "القسمة معكوسة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لماذا يشترط أن يكون P(B) > 0 في قانون الاحتمال الشرطي؟",
+   "source_pages": "page 69",
+   "options": [
+    "لأن A يجب أن يكون مستحيلًا",
+    "لأن الاحتمال لا يزيد على 1",
+    "لأن القسمة على صفر غير ممكنة",
+    "لأن B يجب أن يكون حدثًا مؤكدًا"
+   ],
+   "correct_index": 2,
+   "answer": "لأن القسمة على صفر غير ممكنة",
+   "explanation": "القانون يتضمن القسمة على P(B)، والقسمة على صفر غير ممكنة، فلا معنى للاحتمال الشرطي بحدث احتماله صفر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لأن A يجب أن يكون مستحيلًا",
+     "reason": "B لا يجب أن يكون مؤكدًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "لأن الاحتمال لا يزيد على 1",
+     "reason": "A ليس مستحيلًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لأن B يجب أن يكون حدثًا مؤكدًا",
+     "reason": "هذا قيد على قيمة الاحتمال لا سبب الشرط"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي، ما P(A) حيث A = {1, 2, 3}؟",
+   "source_pages": "page 69",
+   "options": [
+    "3/3",
+    "1/3",
+    "1/6",
+    "1/2"
+   ],
+   "correct_index": 3,
+   "answer": "1/2",
+   "explanation": "P(A) = n(A) ÷ n(S) = 3 ÷ 6 = 1/2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/3",
+     "reason": "3/3 تساوي 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/3",
+     "reason": "1/6 هو P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/6",
+     "reason": "1/3 هو P(A | B)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي، ماذا يحدث لفضاء العينة عند العلم بوقوع B؟",
+   "source_pages": "page 69",
+   "options": [
+    "يصغر إلى المجموعة B = {2, 4, 6}",
+    "يبقى كما هو",
+    "يصبح المجموعة الخالية",
+    "يصبح A نفسه"
+   ],
+   "correct_index": 0,
+   "answer": "يصغر إلى المجموعة B = {2, 4, 6}",
+   "explanation": "الشرط المعطى يصغر فضاء العينة إلى المجموعة B = {2, 4, 6}، ويصبح الحدث المطلوب A ∩ B = {2}.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "يبقى كما هو",
+     "reason": "الفضاء ليس خاليًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يصبح المجموعة الخالية",
+     "reason": "A ليست فضاء العينة الجديد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "يصبح A نفسه",
+     "reason": "الشرط يغير الفضاء"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي، ما P(A | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "1/6"
+   ],
+   "correct_index": 1,
+   "answer": "1/3",
+   "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2/3",
+     "reason": "1/6 هو P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "2/3 غير صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "1/2 هو P(A)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما مدى الاحتمال الشرطي P(A | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "من 0 إلى 100",
+    "من −1 إلى 1",
+    "من 0 إلى 1",
+    "أكبر من 1"
+   ],
+   "correct_index": 2,
+   "answer": "من 0 إلى 1",
+   "explanation": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "من 0 إلى 100",
+     "reason": "الاحتمال لا يكون سالبًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "من −1 إلى 1",
+     "reason": "لا يزيد على 1"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أكبر من 1",
+     "reason": "ليس نسبة مئوية بالضرورة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة P(S | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "0",
+    "P(B)",
+    "P(A ∩ B)",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "القسمة تعطي 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(B)",
+     "reason": "ليست P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A ∩ B)",
+     "reason": "الصفر للمستحيل"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان A1 ∩ A2 = z فما P((A1 ∪ A2) | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "P(A1 | B) + P(A2 | B)",
+    "P(A1 | B) × P(A2 | B)",
+    "P(A1 | B) − P(A2 | B)",
+    "P(B)"
+   ],
+   "correct_index": 0,
+   "answer": "P(A1 | B) + P(A2 | B)",
+   "explanation": "إذا كان A1 و A2 متنافيين فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A1 | B) × P(A2 | B)",
+     "reason": "الضرب غير صحيح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A1 | B) − P(A2 | B)",
+     "reason": "الطرح غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(B)",
+     "reason": "P(B) ليست الناتج"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما العلاقة بين P(A | B) و P(B | A)؟",
+   "source_pages": "page 69",
+   "options": [
+    "متساويان دائمًا",
+    "مختلفان في العادة",
+    "أحدهما دائمًا صفر",
+    "لا يمكن حسابهما"
+   ],
+   "correct_index": 1,
+   "answer": "مختلفان في العادة",
+   "explanation": "من الملاحظات أن P(A | B) ≠ P(B | A)، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "متساويان دائمًا",
+     "reason": "التساوي ليس لازمًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أحدهما دائمًا صفر",
+     "reason": "ليسا صفرًا دائمًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لا يمكن حسابهما",
+     "reason": "يمكن حسابهما"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما صيغة P(A′ | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "1 + P(A | B)",
+    "P(A | B)",
+    "1 − P(A | B)",
+    "P(B) − P(A)"
+   ],
+   "correct_index": 2,
+   "answer": "1 − P(A | B)",
+   "explanation": "P(A′ | B) = 1 − P(A | B).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1 + P(A | B)",
+     "reason": "المكمل ليس مساويًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(A | B)",
+     "reason": "الجمع غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(B) − P(A)",
+     "reason": "الصيغة غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما صيغة P(A ∩ B) باستخدام الاحتمال الشرطي؟",
+   "source_pages": "page 69",
+   "options": [
+    "P(A | B) + P(B)",
+    "P(A | B) ÷ P(B)",
+    "P(A) − P(B)",
+    "P(A | B) × P(B)"
+   ],
+   "correct_index": 3,
+   "answer": "P(A | B) × P(B)",
+   "explanation": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، وكذلك P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A | B) + P(B)",
+     "reason": "الجمع غير صحيح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(A | B) ÷ P(B)",
+     "reason": "القسمة غير صحيحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) − P(B)",
+     "reason": "الطرح غير صحيح"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المسألة، أي حدث يكون شرطيًا في العبارة «احتمال A بشرط أن B»؟",
+   "source_pages": "page 70",
+   "options": [
+    "الحدث B",
+    "كليهما",
+    "لا أحدهما",
+    "الحدث A"
+   ],
+   "correct_index": 0,
+   "answer": "الحدث B",
+   "explanation": "الحدث الذي بعد «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي، والحدث الذي بعد «ما احتمال» هو المطلوب، فـ P(A | B) مطلوبها A وشرطها B.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "كليهما",
+     "reason": "A هو المطلوب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا أحدهما",
+     "reason": "الشرط حدث واحد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "الحدث A",
+     "reason": "التحديد واضح"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ١٤، ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي؟",
+   "source_pages": "page 70",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "1/6"
+   ],
+   "correct_index": 1,
+   "answer": "1/3",
+   "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3 حيث A = {2} و B = {2, 4, 6}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2/3",
+     "reason": "1/6 هو P(A)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "2/3 غير صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "1/2 هو P(B)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.45 و P(B | A) = 0.8 فما P(A ∩ B)؟",
+   "source_pages": "page 70",
+   "options": [
+    "0.45",
+    "0.2",
+    "0.36",
+    "0.8"
+   ],
+   "correct_index": 2,
+   "answer": "0.36",
+   "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.45",
+     "reason": "0.45 هي P(A)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.2",
+     "reason": "0.2 هي P(B′ | A)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.8",
+     "reason": "0.8 هي P(B | A)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.45 و P(B) = 0.6 و P(A ∩ B) = 0.36 فما P(A ∪ B)؟",
+   "source_pages": "page 70",
+   "options": [
+    "0.24",
+    "0.36",
+    "1.05",
+    "0.69"
+   ],
+   "correct_index": 3,
+   "answer": "0.69",
+   "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.24",
+     "reason": "1.05 أكبر من 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.36",
+     "reason": "0.36 هو التقاطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.05",
+     "reason": "0.24 نتيجة طرح خاطئة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A ∩ B) = 0.36 و P(B) = 0.6 فما P(A | B)؟",
+   "source_pages": "page 70",
+   "options": [
+    "0.6",
+    "0.36",
+    "0.8",
+    "0.2"
+   ],
+   "correct_index": 0,
+   "answer": "0.6",
+   "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.36",
+     "reason": "0.36 هو التقاطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "0.8 هي P(B | A)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.2",
+     "reason": "0.2 هي P(B′ | A)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.45 و P(A ∩ B) = 0.36 فما P(B′ | A)؟",
+   "source_pages": "page 70",
+   "options": [
+    "0.36",
+    "0.2",
+    "0.8",
+    "0.6"
+   ],
+   "correct_index": 1,
+   "answer": "0.2",
+   "explanation": "P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.36",
+     "reason": "0.8 هي P(B | A)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "0.6 هي P(A | B)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.6",
+     "reason": "0.36 هو التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.5 و P(B) = 0.4 و P(A ∩ B) = 0.2 فما P(A | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "0.8",
+    "0.4",
+    "0.5",
+    "0.2"
+   ],
+   "correct_index": 2,
+   "answer": "0.5",
+   "explanation": "P(A | B) = 0.2 ÷ 0.4 = 0.5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.8",
+     "reason": "0.4 هي P(B)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.4",
+     "reason": "0.2 هو التقاطع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.2",
+     "reason": "0.8 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.5 و P(B) = 0.4 و P(A ∩ B) = 0.2 فما P(A ∪ B)؟",
+   "source_pages": "page 68",
+   "options": [
+    "0.9",
+    "0.2",
+    "0.5",
+    "0.7"
+   ],
+   "correct_index": 3,
+   "answer": "0.7",
+   "explanation": "P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9",
+     "reason": "0.2 هو التقاطع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.2",
+     "reason": "0.5 هي P(A)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "0.9 نتيجة عدم طرح التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(B | A) = 0.5 و P(A) = 0.4 فما P(A ∩ B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "0.2",
+    "0.9",
+    "0.1",
+    "0.5"
+   ],
+   "correct_index": 0,
+   "answer": "0.2",
+   "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.5 × 0.4 = 0.2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.9",
+     "reason": "0.9 نتيجة جمع خاطئة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.1",
+     "reason": "0.1 غير صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "0.5 هي P(B | A)"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الفرق بين P(A) و P(A | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "لا فرق بينهما",
+    "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+    "P(A | B) دائمًا أكبر",
+    "P(A) دائمًا أكبر"
+   ],
+   "correct_index": 1,
+   "answer": "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+   "explanation": "P(A) احتمال غير شرطي يعتمد على الفضاء S، أما P(A | B) فاحتمال بشرط وقوع B، ويصغر فيه فضاء العينة إلى B؛ وفي المثال التمهيدي كانت P(A) = 1/2 و P(A | B) = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لا فرق بينهما",
+     "reason": "الفرق موجود"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A | B) دائمًا أكبر",
+     "reason": "ليس دائمًا أكبر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A) دائمًا أكبر",
+     "reason": "ليس دائمًا أكبر"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A | B) = 0.25 فما P(A′ | B)؟",
+   "source_pages": "page 69",
+   "options": [
+    "0.5",
+    "0.25",
+    "0.75",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "0.75",
+   "explanation": "P(A′ | B) = 1 − P(A | B) = 1 − 0.25 = 0.75.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.5",
+     "reason": "0.25 هي P(A | B)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.25",
+     "reason": "1 هو احتمال الحدث المؤكد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "0.5 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان P(A) = 0.6 و P(A ∩ B) = 0.3 فما P(A ∩ B′)؟",
+   "source_pages": "page 68",
+   "options": [
+    "0.9",
+    "0.2",
+    "0.6",
+    "0.3"
+   ],
+   "correct_index": 3,
+   "answer": "0.3",
+   "explanation": "P(A ∩ B′) = P(A) − P(A ∩ B) = 0.6 − 0.3 = 0.3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9",
+     "reason": "0.6 هي P(A)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.2",
+     "reason": "0.9 نتيجة جمع خاطئة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.6",
+     "reason": "0.2 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الحدثان المتنافيان لا يشتركان في أي عنصر وتقاطعهما المجموعة الخالية.",
+   "source_pages": "page 68",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الأحداث المتنافية هي التي لا يمكن أن تقع معًا، فلا عناصر مشتركة بينها وتقاطعها z."
+  },
+  {
+   "id": "st-u3-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان A و B غير متنافيين فإن P(A ∪ B) = P(A) + P(B) مباشرة.",
+   "source_pages": "page 68",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "في حالة عدم التنافي يجب طرح التقاطع: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+  },
+  {
+   "id": "st-u3-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A ∩ B′) = P(A) − P(A ∩ B).",
+   "source_pages": "page 68",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B."
+  },
+  {
+   "id": "st-u3-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الاحتمال الشرطي P(A | B) يساوي P(A ∩ B) ÷ P(B) بشرط P(B) > 0.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قانون الاحتمال الشرطي: P(A | B) = P(A ∩ B) ÷ P(B) حيث P(B) > 0."
+  },
+  {
+   "id": "st-u3-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الشرط في الاحتمال الشرطي يوسّع فضاء العينة.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الشرط المعطى يصغر فضاء العينة إلى مجموعة الحدث الشرطي، كما في مثال النرد حيث صار الفضاء B = {2, 4, 6}."
+  },
+  {
+   "id": "st-u3-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A | B) = P(B | A) دائمًا.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(A | B) ≠ P(B | A) في العادة، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8."
+  },
+  {
+   "id": "st-u3-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A′ | B) = 1 − P(A | B).",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ملاحظات الاحتمال الشرطي أن P(A′ | B) = 1 − P(A | B)."
+  },
+  {
+   "id": "st-u3-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من الملاحظات أن P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، وكذلك P(A ∩ B) = P(B | A) × P(A)."
+  },
+  {
+   "id": "st-u3-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في المثال التمهيدي كان P(A | B) = 1/2.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3، أما 1/2 فهي P(A) قبل الشرط."
+  },
+  {
+   "id": "st-u3-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+   "source_pages": "page 70",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3 كما في مثال ١٤."
+  },
+  {
+   "id": "st-u3-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١٥ كان P(A ∩ B) = 0.36.",
+   "source_pages": "page 70",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36."
+  },
+  {
+   "id": "st-u3-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(S | B) = 0.",
+   "source_pages": "page 69",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1، وليس صفرًا."
+  },
+  {
+   "id": "st-u3-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الحدثان المتنافيان تقاطعهما ______.",
+   "source_pages": "page 68",
+   "options": [],
+   "answers": [
+    "z",
+    "∅",
+    "المجموعة الخالية",
+    "فاي"
+   ],
+   "explanation": "الأحداث المتنافية لا تشترك في أي عنصر وتقاطعها المجموعة الخالية z."
+  },
+  {
+   "id": "st-u3-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A | B) = P(A ∩ B) ÷ ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "P(B)",
+    "p(b)"
+   ],
+   "explanation": "قانون الاحتمال الشرطي P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0."
+  },
+  {
+   "id": "st-u3-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "يرمز لاحتمال وقوع A بشرط وقوع B بالرمز ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "P(A | B)",
+    "P(A|B)",
+    "p(a|b)"
+   ],
+   "explanation": "الرمز P(A | B) يقرأ احتمال وقوع A بشرط وقوع B."
+  },
+  {
+   "id": "st-u3-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في المثال التمهيدي، P(A) = ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "1/2",
+    "0.5"
+   ],
+   "explanation": "P(A) = 3 ÷ 6 = 1/2 حيث A = {1, 2, 3}."
+  },
+  {
+   "id": "st-u3-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في المثال التمهيدي، P(A | B) = ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+  },
+  {
+   "id": "st-u3-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(S | B) = ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "1",
+    "واحد"
+   ],
+   "explanation": "P(S | B) = P(B) ÷ P(B) = 1."
+  },
+  {
+   "id": "st-u3-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A′ | B) = 1 − ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "P(A | B)",
+    "P(A|B)",
+    "p(a|b)"
+   ],
+   "explanation": "P(A′ | B) = 1 − P(A | B)."
+  },
+  {
+   "id": "st-u3-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A ∩ B) = P(A | B) × ______.",
+   "source_pages": "page 69",
+   "options": [],
+   "answers": [
+    "P(B)",
+    "p(b)"
+   ],
+   "explanation": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0."
+  },
+  {
+   "id": "st-u3-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١٤، احتمال ظهور 2 بشرط الزوجي = ______.",
+   "source_pages": "page 70",
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+  },
+  {
+   "id": "st-u3-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١٥، P(A ∩ B) = ______.",
+   "source_pages": "page 70",
+   "options": [],
+   "answers": [
+    "0.36",
+    "0,36"
+   ],
+   "explanation": "P(A ∩ B) = 0.8 × 0.45 = 0.36."
+  },
+  {
+   "id": "st-u3-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١٥، P(A ∪ B) = ______.",
+   "source_pages": "page 70",
+   "options": [],
+   "answers": [
+    "0.69",
+    "0,69"
+   ],
+   "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69."
+  },
+  {
+   "id": "st-u3-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١٥، P(A | B) = ______.",
+   "source_pages": "page 70",
+   "options": [],
+   "answers": [
+    "0.6",
+    "0,6"
+   ],
+   "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6."
+  },
+  {
+   "id": "st-u3-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the conditional probability and write its rule with the condition on P(B).",
+   "source_pages": "page 69",
+   "options": [],
+   "correct_answer": "إذا كان S فضاء عينة تجربة عشوائية و A و B حدثين منه، فإن احتمال وقوع الحدث A بشرط وقوع الحدث B يرمز له P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B، ويحدد من العلاقة P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0. والشرط ضروري لأن القسمة على صفر غير ممكنة، فلا معنى لاحتمال شرطي بحدث احتماله صفر.",
+   "rubric": [
+    {
+     "criterion": "تعريف الاحتمال الشرطي",
+     "points": 2
+    },
+    {
+     "criterion": "القانون P(A | B) = P(A ∩ B) ÷ P(B)",
+     "points": 1
+    },
+    {
+     "criterion": "شرط P(B) > 0",
+     "points": 1
+    }
+   ],
+   "explanation": "إذا كان S فضاء عينة تجربة عشوائية و A و B حدثين منه، فإن احتمال وقوع الحدث A بشرط وقوع الحدث B يرمز له P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B، ويحدد من العلاقة P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0. والشرط ضروري "
+  },
+  {
+   "id": "st-u3-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the introductory example of the die and show how the condition changes the sample space.",
+   "source_pages": "page 69",
+   "options": [],
+   "correct_answer": "في تجربة إلقاء حجر نرد منتظم مرة واحدة S = {1,2,3,4,5,6}، والحدث A = {1,2,3} ظهور عدد أقل من 4 و P(A) = 3/6 = 1/2، والحدث B = {2,4,6} ظهور عدد زوجي. وعند العلم بوقوع B يصغر فضاء العينة إلى المجموعة B = {2,4,6}، والحدث المطابق لظهور عدد زوجي أقل من 4 هو A ∩ B = {2}، فيكون الاحتمال المطلوب P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3. فالمثال يوضح أن احتمالات بعض الأحداث تختلف باختلاف فضاء العينة.",
+   "rubric": [
+    {
+     "criterion": "فضاء العينة والحدثان",
+     "points": 2
+    },
+    {
+     "criterion": "تصغير الفضاء إلى B",
+     "points": 1
+    },
+    {
+     "criterion": "P(A | B) = 1/3",
+     "points": 1
+    }
+   ],
+   "explanation": "في تجربة إلقاء حجر نرد منتظم مرة واحدة S = {1,2,3,4,5,6}، والحدث A = {1,2,3} ظهور عدد أقل من 4 و P(A) = 3/6 = 1/2، والحدث B = {2,4,6} ظهور عدد زوجي. وعند العلم بوقوع B يصغر فضاء العينة إلى المجموعة B = {2,4,6}، والحدث ال"
+  },
+  {
+   "id": "st-u3-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the properties of the conditional probability and the important relations.",
+   "source_pages": "page 69",
+   "options": [],
+   "correct_answer": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ | B) = 1 − P(A | B)؛ و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0؛ و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+   "rubric": [
+    {
+     "criterion": "المدى والاحتمال الشرطي للمؤكد",
+     "points": 2
+    },
+    {
+     "criterion": "قاعدة الجمع للحدثين المتنافيين شرطيًا",
+     "points": 1
+    },
+    {
+     "criterion": "P(A|B) ≠ P(B|A) و P(A′|B) و P(A ∩ B)",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ |"
+  },
+  {
+   "id": "st-u3-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve example 14: a regular die is rolled once; find the probability of appearing the number 2 given that the number appeared is even.",
+   "source_pages": "page 70",
+   "options": [],
+   "correct_answer": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+   "rubric": [
+    {
+     "criterion": "تحديد A و B",
+     "points": 2
+    },
+    {
+     "criterion": "P(B) = 1/2 و P(A ∩ B) = 1/6",
+     "points": 1
+    },
+    {
+     "criterion": "P(A | B) = 1/3",
+     "points": 1
+    }
+   ],
+   "explanation": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يسا"
+  },
+  {
+   "id": "st-u3-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If P(A) = 0.45, P(B) = 0.6 and P(B | A) = 0.8, find P(A ∩ B), P(A ∪ B), P(A | B) and P(B′ | A).",
+   "source_pages": "page 70",
+   "options": [],
+   "correct_answer": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2. ونلاحظ أن P(A | B) = 0.6 بينما P(B | A) = 0.8 فليسا متساويين.",
+   "rubric": [
+    {
+     "criterion": "P(A ∩ B) = 0.36",
+     "points": 2
+    },
+    {
+     "criterion": "P(A ∪ B) = 0.69",
+     "points": 1
+    },
+    {
+     "criterion": "P(A | B) = 0.6 و P(B′ | A) = 0.2",
+     "points": 1
+    }
+   ],
+   "explanation": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P"
+  },
+  {
+   "id": "st-u3-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how to determine which event is the condition in a word problem.",
+   "source_pages": "page 70",
+   "options": [],
+   "correct_answer": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون A = {2} هو المطلوب و B = {2,4,6} هو الشرط، فنحسب P(A | B) لا P(B | A).",
+   "rubric": [
+    {
+     "criterion": "المطلوب بعد «ما احتمال»",
+     "points": 2
+    },
+    {
+     "criterion": "الشرط بعد «بشرط أن / إذا علم أن»",
+     "points": 1
+    },
+    {
+     "criterion": "التمييز بين P(A|B) و P(B|A)",
+     "points": 1
+    }
+   ],
+   "explanation": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون"
+  },
+  {
+   "id": "st-u3-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Distinguish between mutually exclusive and non-mutually exclusive events and write the rules for each.",
+   "source_pages": "page 68",
+   "options": [],
+   "correct_answer": "الأحداث المتنافية لا يمكن أن تقع في الوقت نفسه لأن وقوع أحدها يمنع وقوع الآخر، ولا عناصر مشتركة بينها وتقاطعها z، ومن ثم P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B). أما الأحداث غير المتنافية فبينها عناصر مشتركة ووقوع أحدهما لا يمنع الآخر، وفيها P(A ∪ B) = P(A) + P(B) − P(A ∩ B)، و P(A′) = 1 − P(A)، و P(A − B) = P(A) − P(A ∩ B)، و P(A ∩ B′) = P(A) − P(A ∩ B)، و P(A′ ∩ B) = P(B) − P(A ∩ B).",
+   "rubric": [
+    {
+     "criterion": "المتنافية: تقاطع خالٍ والجمع المباشر",
+     "points": 2
+    },
+    {
+     "criterion": "غير المتنافية: طرح التقاطع",
+     "points": 1
+    },
+    {
+     "criterion": "صيغ الفرق والمكمل",
+     "points": 1
+    }
+   ],
+   "explanation": "الأحداث المتنافية لا يمكن أن تقع في الوقت نفسه لأن وقوع أحدها يمنع وقوع الآخر، ولا عناصر مشتركة بينها وتقاطعها z، ومن ثم P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B). أما الأحداث غير المتنافية فبينها عناصر مشتركة ووقوع أحدهما ل"
+  },
+  {
+   "id": "st-u3-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2, find P(A | B) and P(A ∪ B).",
+   "source_pages": "page 69-70",
+   "options": [],
+   "correct_answer": "P(A | B) = P(A ∩ B) ÷ P(B) = 0.2 ÷ 0.4 = 0.5. و P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7.",
+   "rubric": [
+    {
+     "criterion": "P(A | B) = 0.5",
+     "points": 2
+    },
+    {
+     "criterion": "P(A ∪ B) = 0.7",
+     "points": 1
+    },
+    {
+     "criterion": "استخدام قانوني الاحتمال الشرطي والاتحاد",
+     "points": 1
+    }
+   ],
+   "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) = 0.2 ÷ 0.4 = 0.5. و P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7."
+  }
+ ],
+ "exams": [
+  {
+   "id": "st-u3-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما شرط تنافي الحدثين A و B؟",
+      "source_pages": "page 68",
+      "options": [
+       "أن يكون أحدهما جزءًا من الآخر",
+       "أن يكون اتحادهما فضاء العينة",
+       "أن يكون تقاطعهما مجموعة خالية",
+       "أن يكونا متساويين"
+      ],
+      "correct_index": 2,
+      "answer": "أن يكون تقاطعهما مجموعة خالية",
+      "explanation": "الحدثان المتنافيان لا يشتركان في أي عنصر وتقاطعهما المجموعة الخالية z.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن يكون أحدهما جزءًا من الآخر",
+        "reason": "الاتحاد لا يشترط التنافي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن يكون اتحادهما فضاء العينة",
+        "reason": "التساوي ليس تنافيًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن يكونا متساويين",
+        "reason": "الاحتواء لا يعني التنافي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا يشترط أن يكون P(B) > 0 في قانون الاحتمال الشرطي؟",
+      "source_pages": "page 69",
+      "options": [
+       "لأن الاحتمال لا يزيد على 1",
+       "لأن القسمة على صفر غير ممكنة",
+       "لأن B يجب أن يكون حدثًا مؤكدًا",
+       "لأن A يجب أن يكون مستحيلًا"
+      ],
+      "correct_index": 1,
+      "answer": "لأن القسمة على صفر غير ممكنة",
+      "explanation": "القانون يتضمن القسمة على P(B)، والقسمة على صفر غير ممكنة، فلا معنى للاحتمال الشرطي بحدث احتماله صفر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لأن الاحتمال لا يزيد على 1",
+        "reason": "A ليس مستحيلًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لأن B يجب أن يكون حدثًا مؤكدًا",
+        "reason": "هذا قيد على قيمة الاحتمال لا سبب الشرط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لأن A يجب أن يكون مستحيلًا",
+        "reason": "B لا يجب أن يكون مؤكدًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A1 ∩ A2 = z فما P((A1 ∪ A2) | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A1 | B) + P(A2 | B)",
+       "P(A1 | B) × P(A2 | B)",
+       "P(A1 | B) − P(A2 | B)",
+       "P(B)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A1 | B) + P(A2 | B)",
+      "explanation": "إذا كان A1 و A2 متنافيين فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A1 | B) × P(A2 | B)",
+        "reason": "الضرب غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A1 | B) − P(A2 | B)",
+        "reason": "الطرح غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B)",
+        "reason": "P(B) ليست الناتج"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(B | A) = 0.8 فما P(A ∩ B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.45",
+       "0.2",
+       "0.36",
+       "0.8"
+      ],
+      "correct_index": 2,
+      "answer": "0.36",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.45",
+        "reason": "0.45 هي P(A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.2 هي P(B′ | A)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 هي P(B | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(B | A) = 0.5 و P(A) = 0.4 فما P(A ∩ B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0.2",
+       "0.9",
+       "0.1",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.5 × 0.4 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.9",
+        "reason": "0.9 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "0.1 غير صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "0.5 هي P(B | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A ∩ B′) = P(A) − P(A ∩ B).",
+      "source_pages": "page 68",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال التمهيدي كان P(A | B) = 1/2.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3، أما 1/2 فهي P(A) قبل الشرط."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يرمز لاحتمال وقوع A بشرط وقوع B بالرمز ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "P(A | B)",
+       "P(A|B)",
+       "p(a|b)"
+      ],
+      "explanation": "الرمز P(A | B) يقرأ احتمال وقوع A بشرط وقوع B."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٤، احتمال ظهور 2 بشرط الزوجي = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the properties of the conditional probability and the important relations.",
+      "source_pages": "page 69",
+      "options": [],
+      "correct_answer": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ | B) = 1 − P(A | B)؛ و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0؛ و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+      "rubric": [
+       {
+        "criterion": "المدى والاحتمال الشرطي للمؤكد",
+        "points": 2
+       },
+       {
+        "criterion": "قاعدة الجمع للحدثين المتنافيين شرطيًا",
+        "points": 1
+       },
+       {
+        "criterion": "P(A|B) ≠ P(B|A) و P(A′|B) و P(A ∩ B)",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ |"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A و B متنافيين فما P(A ∪ B)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(A) + P(B)",
+       "P(A) + P(B) − P(A ∩ B)",
+       "P(A) − P(B)",
+       "P(A) × P(B)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A) + P(B)",
+      "explanation": "لأن P(A ∩ B) = 0 في حالة التنافي تصبح P(A ∪ B) = P(A) + P(B).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A) + P(B) − P(A ∩ B)",
+        "reason": "الطرح غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) − P(B)",
+        "reason": "الضرب غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) × P(B)",
+        "reason": "هذه الصيغة العامة وتؤول لهذه"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ما P(A) حيث A = {1, 2, 3}؟",
+      "source_pages": "page 69",
+      "options": [
+       "1/3",
+       "1/6",
+       "1/2",
+       "3/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/2",
+      "explanation": "P(A) = n(A) ÷ n(S) = 3 ÷ 6 = 1/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/3",
+        "reason": "1/6 هو P(A ∩ B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/6",
+        "reason": "1/3 هو P(A | B)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/3",
+        "reason": "3/3 تساوي 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما العلاقة بين P(A | B) و P(B | A)؟",
+      "source_pages": "page 69",
+      "options": [
+       "متساويان دائمًا",
+       "مختلفان في العادة",
+       "أحدهما دائمًا صفر",
+       "لا يمكن حسابهما"
+      ],
+      "correct_index": 1,
+      "answer": "مختلفان في العادة",
+      "explanation": "من الملاحظات أن P(A | B) ≠ P(B | A)، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متساويان دائمًا",
+        "reason": "التساوي ليس لازمًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أحدهما دائمًا صفر",
+        "reason": "ليسا صفرًا دائمًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا يمكن حسابهما",
+        "reason": "يمكن حسابهما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(B) = 0.6 و P(A ∩ B) = 0.36 فما P(A ∪ B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.24",
+       "0.36",
+       "1.05",
+       "0.69"
+      ],
+      "correct_index": 3,
+      "answer": "0.69",
+      "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.24",
+        "reason": "1.05 أكبر من 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "0.36 هو التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.05",
+        "reason": "0.24 نتيجة طرح خاطئة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الفرق بين P(A) و P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "لا فرق بينهما",
+       "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+       "P(A | B) دائمًا أكبر",
+       "P(A) دائمًا أكبر"
+      ],
+      "correct_index": 1,
+      "answer": "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+      "explanation": "P(A) احتمال غير شرطي يعتمد على الفضاء S، أما P(A | B) فاحتمال بشرط وقوع B، ويصغر فيه فضاء العينة إلى B؛ وفي المثال التمهيدي كانت P(A) = 1/2 و P(A | B) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لا فرق بينهما",
+        "reason": "الفرق موجود"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A | B) دائمًا أكبر",
+        "reason": "ليس دائمًا أكبر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) دائمًا أكبر",
+        "reason": "ليس دائمًا أكبر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاحتمال الشرطي P(A | B) يساوي P(A ∩ B) ÷ P(B) بشرط P(B) > 0.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قانون الاحتمال الشرطي: P(A | B) = P(A ∩ B) ÷ P(B) حيث P(B) > 0."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+      "source_pages": "page 70",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3 كما في مثال ١٤."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال التمهيدي، P(A) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1/2",
+       "0.5"
+      ],
+      "explanation": "P(A) = 3 ÷ 6 = 1/2 حيث A = {1, 2, 3}."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A ∩ B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.36",
+       "0,36"
+      ],
+      "explanation": "P(A ∩ B) = 0.8 × 0.45 = 0.36."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve example 14: a regular die is rolled once; find the probability of appearing the number 2 given that the number appeared is even.",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+      "rubric": [
+       {
+        "criterion": "تحديد A و B",
+        "points": 2
+       },
+       {
+        "criterion": "P(B) = 1/2 و P(A ∩ B) = 1/6",
+        "points": 1
+       },
+       {
+        "criterion": "P(A | B) = 1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يسا"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A ∩ B′)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(B) − P(A ∩ B)",
+       "P(A) − P(A ∩ B)",
+       "P(A) × P(B)",
+       "P(A) + P(B)"
+      ],
+      "correct_index": 1,
+      "answer": "P(A) − P(A ∩ B)",
+      "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(B) − P(A ∩ B)",
+        "reason": "هذه صيغة P(A′ ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) × P(B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) + P(B)",
+        "reason": "الضرب غير صحيح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ماذا يحدث لفضاء العينة عند العلم بوقوع B؟",
+      "source_pages": "page 69",
+      "options": [
+       "يصبح A نفسه",
+       "يصغر إلى المجموعة B = {2, 4, 6}",
+       "يبقى كما هو",
+       "يصبح المجموعة الخالية"
+      ],
+      "correct_index": 1,
+      "answer": "يصغر إلى المجموعة B = {2, 4, 6}",
+      "explanation": "الشرط المعطى يصغر فضاء العينة إلى المجموعة B = {2, 4, 6}، ويصبح الحدث المطلوب A ∩ B = {2}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يصبح A نفسه",
+        "reason": "الشرط يغير الفضاء"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يبقى كما هو",
+        "reason": "الفضاء ليس خاليًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يصبح المجموعة الخالية",
+        "reason": "A ليست فضاء العينة الجديد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A′ | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "1 + P(A | B)",
+       "P(A | B)",
+       "1 − P(A | B)",
+       "P(B) − P(A)"
+      ],
+      "correct_index": 2,
+      "answer": "1 − P(A | B)",
+      "explanation": "P(A′ | B) = 1 − P(A | B).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1 + P(A | B)",
+        "reason": "المكمل ليس مساويًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B) − P(A)",
+        "reason": "الصيغة غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A ∩ B) = 0.36 و P(B) = 0.6 فما P(A | B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.6",
+       "0.36",
+       "0.8",
+       "0.2"
+      ],
+      "correct_index": 0,
+      "answer": "0.6",
+      "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "0.36 هو التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "0.8 هي P(B | A)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2",
+        "reason": "0.2 هي P(B′ | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A | B) = 0.25 فما P(A′ | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0.5",
+       "0.25",
+       "0.75",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "0.75",
+      "explanation": "P(A′ | B) = 1 − P(A | B) = 1 − 0.25 = 0.75.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "0.25 هي P(A | B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.25",
+        "reason": "1 هو احتمال الحدث المؤكد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "0.5 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الشرط في الاحتمال الشرطي يوسّع فضاء العينة.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الشرط المعطى يصغر فضاء العينة إلى مجموعة الحدث الشرطي، كما في مثال النرد حيث صار الفضاء B = {2, 4, 6}."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١٥ كان P(A ∩ B) = 0.36.",
+      "source_pages": "page 70",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال التمهيدي، P(A | B) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A ∪ B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.69",
+       "0,69"
+      ],
+      "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If P(A) = 0.45, P(B) = 0.6 and P(B | A) = 0.8, find P(A ∩ B), P(A ∪ B), P(A | B) and P(B′ | A).",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2. ونلاحظ أن P(A | B) = 0.6 بينما P(B | A) = 0.8 فليسا متساويين.",
+      "rubric": [
+       {
+        "criterion": "P(A ∩ B) = 0.36",
+        "points": 2
+       },
+       {
+        "criterion": "P(A ∪ B) = 0.69",
+        "points": 1
+       },
+       {
+        "criterion": "P(A | B) = 0.6 و P(B′ | A) = 0.2",
+        "points": 1
+       }
+      ],
+      "explanation": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A′ ∩ B)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(B) × P(A)",
+       "P(A) − P(A ∩ B)",
+       "P(B) − P(A ∩ B)",
+       "P(A) + P(B)"
+      ],
+      "correct_index": 2,
+      "answer": "P(B) − P(A ∩ B)",
+      "explanation": "P(A′ ∩ B) = P(B − A) = P(B) − P(A ∩ B).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(B) × P(A)",
+        "reason": "هذه صيغة P(A ∩ B′)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A) − P(A ∩ B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) + P(B)",
+        "reason": "الضرب غير صحيح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ما P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "2/3",
+       "1/3",
+       "1/2",
+       "1/6"
+      ],
+      "correct_index": 1,
+      "answer": "1/3",
+      "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/3",
+        "reason": "1/6 هو P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "2/3 غير صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/6",
+        "reason": "1/2 هو P(A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A ∩ B) باستخدام الاحتمال الشرطي؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A | B) + P(B)",
+       "P(A | B) ÷ P(B)",
+       "P(A) − P(B)",
+       "P(A | B) × P(B)"
+      ],
+      "correct_index": 3,
+      "answer": "P(A | B) × P(B)",
+      "explanation": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، وكذلك P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A | B) + P(B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) ÷ P(B)",
+        "reason": "القسمة غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) − P(B)",
+        "reason": "الطرح غير صحيح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(A ∩ B) = 0.36 فما P(B′ | A)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.36",
+       "0.2",
+       "0.8",
+       "0.6"
+      ],
+      "correct_index": 1,
+      "answer": "0.2",
+      "explanation": "P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.36",
+        "reason": "0.8 هي P(B | A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "0.6 هي P(A | B)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6",
+        "reason": "0.36 هو التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.6 و P(A ∩ B) = 0.3 فما P(A ∩ B′)؟",
+      "source_pages": "page 68",
+      "options": [
+       "0.9",
+       "0.2",
+       "0.6",
+       "0.3"
+      ],
+      "correct_index": 3,
+      "answer": "0.3",
+      "explanation": "P(A ∩ B′) = P(A) − P(A ∩ B) = 0.6 − 0.3 = 0.3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9",
+        "reason": "0.6 هي P(A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.9 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.6",
+        "reason": "0.2 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A | B) = P(B | A) دائمًا.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A | B) ≠ P(B | A) في العادة، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(S | B) = 0.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1، وليس صفرًا."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(S | B) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "P(S | B) = P(B) ÷ P(B) = 1."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A | B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.6",
+       "0,6"
+      ],
+      "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to determine which event is the condition in a word problem.",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون A = {2} هو المطلوب و B = {2,4,6} هو الشرط، فنحسب P(A | B) لا P(B | A).",
+      "rubric": [
+       {
+        "criterion": "المطلوب بعد «ما احتمال»",
+        "points": 2
+       },
+       {
+        "criterion": "الشرط بعد «بشرط أن / إذا علم أن»",
+        "points": 1
+       },
+       {
+        "criterion": "التمييز بين P(A|B) و P(B|A)",
+        "points": 1
+       }
+      ],
+      "explanation": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما رمز احتمال وقوع A بشرط وقوع B؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A | B)",
+       "P(A ∩ B)",
+       "P(A ∪ B)",
+       "P(B | A)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A | B)",
+      "explanation": "يرمز للاحتمال الشرطي بـ P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A ∩ B)",
+        "reason": "هذا الاتحاد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A ∪ B)",
+        "reason": "هذا الاحتمال المعاكس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B | A)",
+        "reason": "هذا التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما مدى الاحتمال الشرطي P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "من 0 إلى 100",
+       "من −1 إلى 1",
+       "من 0 إلى 1",
+       "أكبر من 1"
+      ],
+      "correct_index": 2,
+      "answer": "من 0 إلى 1",
+      "explanation": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "من 0 إلى 100",
+        "reason": "الاحتمال لا يكون سالبًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "من −1 إلى 1",
+        "reason": "لا يزيد على 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أكبر من 1",
+        "reason": "ليس نسبة مئوية بالضرورة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المسألة، أي حدث يكون شرطيًا في العبارة «احتمال A بشرط أن B»؟",
+      "source_pages": "page 70",
+      "options": [
+       "الحدث B",
+       "كليهما",
+       "لا أحدهما",
+       "الحدث A"
+      ],
+      "correct_index": 0,
+      "answer": "الحدث B",
+      "explanation": "الحدث الذي بعد «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي، والحدث الذي بعد «ما احتمال» هو المطلوب، فـ P(A | B) مطلوبها A وشرطها B.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "كليهما",
+        "reason": "A هو المطلوب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لا أحدهما",
+        "reason": "الشرط حدث واحد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "الحدث A",
+        "reason": "التحديد واضح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.5 و P(B) = 0.4 و P(A ∩ B) = 0.2 فما P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0.8",
+       "0.4",
+       "0.5",
+       "0.2"
+      ],
+      "correct_index": 2,
+      "answer": "0.5",
+      "explanation": "P(A | B) = 0.2 ÷ 0.4 = 0.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "0.4 هي P(B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.4",
+        "reason": "0.2 هو التقاطع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2",
+        "reason": "0.8 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الحدثان المتنافيان لا يشتركان في أي عنصر وتقاطعهما المجموعة الخالية.",
+      "source_pages": "page 68",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الأحداث المتنافية هي التي لا يمكن أن تقع معًا، فلا عناصر مشتركة بينها وتقاطعها z."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A′ | B) = 1 − P(A | B).",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ملاحظات الاحتمال الشرطي أن P(A′ | B) = 1 − P(A | B)."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الحدثان المتنافيان تقاطعهما ______.",
+      "source_pages": "page 68",
+      "options": [],
+      "answers": [
+       "z",
+       "∅",
+       "المجموعة الخالية",
+       "فاي"
+      ],
+      "explanation": "الأحداث المتنافية لا تشترك في أي عنصر وتقاطعها المجموعة الخالية z."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A′ | B) = 1 − ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "P(A | B)",
+       "P(A|B)",
+       "p(a|b)"
+      ],
+      "explanation": "P(A′ | B) = 1 − P(A | B)."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the conditional probability and write its rule with the condition on P(B).",
+      "source_pages": "page 69",
+      "options": [],
+      "correct_answer": "إذا كان S فضاء عينة تجربة عشوائية و A و B حدثين منه، فإن احتمال وقوع الحدث A بشرط وقوع الحدث B يرمز له P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B، ويحدد من العلاقة P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0. والشرط ضروري لأن القسمة على صفر غير ممكنة، فلا معنى لاحتمال شرطي بحدث احتماله صفر.",
+      "rubric": [
+       {
+        "criterion": "تعريف الاحتمال الشرطي",
+        "points": 2
+       },
+       {
+        "criterion": "القانون P(A | B) = P(A ∩ B) ÷ P(B)",
+        "points": 1
+       },
+       {
+        "criterion": "شرط P(B) > 0",
+        "points": 1
+       }
+      ],
+      "explanation": "إذا كان S فضاء عينة تجربة عشوائية و A و B حدثين منه، فإن احتمال وقوع الحدث A بشرط وقوع الحدث B يرمز له P(A | B) ويقرأ احتمال وقوع A بشرط وقوع B، ويحدد من العلاقة P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0. والشرط ضروري "
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Distinguish between mutually exclusive and non-mutually exclusive events and write the rules for each.",
+      "source_pages": "page 68",
+      "options": [],
+      "correct_answer": "الأحداث المتنافية لا يمكن أن تقع في الوقت نفسه لأن وقوع أحدها يمنع وقوع الآخر، ولا عناصر مشتركة بينها وتقاطعها z، ومن ثم P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B). أما الأحداث غير المتنافية فبينها عناصر مشتركة ووقوع أحدهما لا يمنع الآخر، وفيها P(A ∪ B) = P(A) + P(B) − P(A ∩ B)، و P(A′) = 1 − P(A)، و P(A − B) = P(A) − P(A ∩ B)، و P(A ∩ B′) = P(A) − P(A ∩ B)، و P(A′ ∩ B) = P(B) − P(A ∩ B).",
+      "rubric": [
+       {
+        "criterion": "المتنافية: تقاطع خالٍ والجمع المباشر",
+        "points": 2
+       },
+       {
+        "criterion": "غير المتنافية: طرح التقاطع",
+        "points": 1
+       },
+       {
+        "criterion": "صيغ الفرق والمكمل",
+        "points": 1
+       }
+      ],
+      "explanation": "الأحداث المتنافية لا يمكن أن تقع في الوقت نفسه لأن وقوع أحدها يمنع وقوع الآخر، ولا عناصر مشتركة بينها وتقاطعها z، ومن ثم P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B). أما الأحداث غير المتنافية فبينها عناصر مشتركة ووقوع أحدهما ل"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قانون الاحتمال الشرطي؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A | B) = P(A) × P(B)",
+       "P(A | B) = P(A) + P(B)",
+       "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+       "P(A | B) = P(B) ÷ P(A ∩ B)"
+      ],
+      "correct_index": 2,
+      "answer": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+      "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط أن P(B) > 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A | B) = P(A) × P(B)",
+        "reason": "القسمة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) = P(A) + P(B)",
+        "reason": "الضرب غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A | B) = P(B) ÷ P(A ∩ B)",
+        "reason": "الجمع غير صحيح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة P(S | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0",
+       "P(B)",
+       "P(A ∩ B)",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "القسمة تعطي 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(B)",
+        "reason": "ليست P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A ∩ B)",
+        "reason": "الصفر للمستحيل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ١٤، ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي؟",
+      "source_pages": "page 70",
+      "options": [
+       "2/3",
+       "1/3",
+       "1/2",
+       "1/6"
+      ],
+      "correct_index": 1,
+      "answer": "1/3",
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3 حيث A = {2} و B = {2, 4, 6}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/3",
+        "reason": "1/6 هو P(A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "2/3 غير صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/6",
+        "reason": "1/2 هو P(B)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.5 و P(B) = 0.4 و P(A ∩ B) = 0.2 فما P(A ∪ B)؟",
+      "source_pages": "page 68",
+      "options": [
+       "0.9",
+       "0.2",
+       "0.5",
+       "0.7"
+      ],
+      "correct_index": 3,
+      "answer": "0.7",
+      "explanation": "P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9",
+        "reason": "0.2 هو التقاطع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.5 هي P(A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "0.9 نتيجة عدم طرح التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان A و B غير متنافيين فإن P(A ∪ B) = P(A) + P(B) مباشرة.",
+      "source_pages": "page 68",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "في حالة عدم التنافي يجب طرح التقاطع: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من الملاحظات أن P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، وكذلك P(A ∩ B) = P(B | A) × P(A)."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A | B) = P(A ∩ B) ÷ ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "P(B)",
+       "p(b)"
+      ],
+      "explanation": "قانون الاحتمال الشرطي P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A ∩ B) = P(A | B) × ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "P(B)",
+       "p(b)"
+      ],
+      "explanation": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the introductory example of the die and show how the condition changes the sample space.",
+      "source_pages": "page 69",
+      "options": [],
+      "correct_answer": "في تجربة إلقاء حجر نرد منتظم مرة واحدة S = {1,2,3,4,5,6}، والحدث A = {1,2,3} ظهور عدد أقل من 4 و P(A) = 3/6 = 1/2، والحدث B = {2,4,6} ظهور عدد زوجي. وعند العلم بوقوع B يصغر فضاء العينة إلى المجموعة B = {2,4,6}، والحدث المطابق لظهور عدد زوجي أقل من 4 هو A ∩ B = {2}، فيكون الاحتمال المطلوب P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3. فالمثال يوضح أن احتمالات بعض الأحداث تختلف باختلاف فضاء العينة.",
+      "rubric": [
+       {
+        "criterion": "فضاء العينة والحدثان",
+        "points": 2
+       },
+       {
+        "criterion": "تصغير الفضاء إلى B",
+        "points": 1
+       },
+       {
+        "criterion": "P(A | B) = 1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "في تجربة إلقاء حجر نرد منتظم مرة واحدة S = {1,2,3,4,5,6}، والحدث A = {1,2,3} ظهور عدد أقل من 4 و P(A) = 3/6 = 1/2، والحدث B = {2,4,6} ظهور عدد زوجي. وعند العلم بوقوع B يصغر فضاء العينة إلى المجموعة B = {2,4,6}، والحدث ال"
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2, find P(A | B) and P(A ∪ B).",
+      "source_pages": "page 69-70",
+      "options": [],
+      "correct_answer": "P(A | B) = P(A ∩ B) ÷ P(B) = 0.2 ÷ 0.4 = 0.5. و P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7.",
+      "rubric": [
+       {
+        "criterion": "P(A | B) = 0.5",
+        "points": 2
+       },
+       {
+        "criterion": "P(A ∪ B) = 0.7",
+        "points": 1
+       },
+       {
+        "criterion": "استخدام قانوني الاحتمال الشرطي والاتحاد",
+        "points": 1
+       }
+      ],
+      "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) = 0.2 ÷ 0.4 = 0.5. و P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا يشترط أن يكون P(B) > 0 في قانون الاحتمال الشرطي؟",
+      "source_pages": "page 69",
+      "options": [
+       "لأن الاحتمال لا يزيد على 1",
+       "لأن القسمة على صفر غير ممكنة",
+       "لأن B يجب أن يكون حدثًا مؤكدًا",
+       "لأن A يجب أن يكون مستحيلًا"
+      ],
+      "correct_index": 1,
+      "answer": "لأن القسمة على صفر غير ممكنة",
+      "explanation": "القانون يتضمن القسمة على P(B)، والقسمة على صفر غير ممكنة، فلا معنى للاحتمال الشرطي بحدث احتماله صفر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لأن الاحتمال لا يزيد على 1",
+        "reason": "A ليس مستحيلًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لأن B يجب أن يكون حدثًا مؤكدًا",
+        "reason": "هذا قيد على قيمة الاحتمال لا سبب الشرط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لأن A يجب أن يكون مستحيلًا",
+        "reason": "B لا يجب أن يكون مؤكدًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A1 ∩ A2 = z فما P((A1 ∪ A2) | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A1 | B) + P(A2 | B)",
+       "P(A1 | B) × P(A2 | B)",
+       "P(A1 | B) − P(A2 | B)",
+       "P(B)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A1 | B) + P(A2 | B)",
+      "explanation": "إذا كان A1 و A2 متنافيين فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A1 | B) × P(A2 | B)",
+        "reason": "الضرب غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A1 | B) − P(A2 | B)",
+        "reason": "الطرح غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B)",
+        "reason": "P(B) ليست الناتج"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(B | A) = 0.8 فما P(A ∩ B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.45",
+       "0.2",
+       "0.36",
+       "0.8"
+      ],
+      "correct_index": 2,
+      "answer": "0.36",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.45",
+        "reason": "0.45 هي P(A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.2 هي P(B′ | A)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 هي P(B | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(B | A) = 0.5 و P(A) = 0.4 فما P(A ∩ B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0.2",
+       "0.9",
+       "0.1",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.5 × 0.4 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.9",
+        "reason": "0.9 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "0.1 غير صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "0.5 هي P(B | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A ∩ B′) = P(A) − P(A ∩ B).",
+      "source_pages": "page 68",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال التمهيدي كان P(A | B) = 1/2.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3، أما 1/2 فهي P(A) قبل الشرط."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يرمز لاحتمال وقوع A بشرط وقوع B بالرمز ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "P(A | B)",
+       "P(A|B)",
+       "p(a|b)"
+      ],
+      "explanation": "الرمز P(A | B) يقرأ احتمال وقوع A بشرط وقوع B."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٤، احتمال ظهور 2 بشرط الزوجي = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the properties of the conditional probability and the important relations.",
+      "source_pages": "page 69",
+      "options": [],
+      "correct_answer": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ | B) = 1 − P(A | B)؛ و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0؛ و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+      "rubric": [
+       {
+        "criterion": "المدى والاحتمال الشرطي للمؤكد",
+        "points": 2
+       },
+       {
+        "criterion": "قاعدة الجمع للحدثين المتنافيين شرطيًا",
+        "points": 1
+       },
+       {
+        "criterion": "P(A|B) ≠ P(B|A) و P(A′|B) و P(A ∩ B)",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتمال الشرطي له نفس خصائص الاحتمال غير الشرطي: 0 ≤ P(A | B) ≤ 1؛ و P(S | B) = P(S ∩ B) ÷ P(B) = 1؛ وإذا كان A1 ∩ A2 = z فإن P((A1 ∪ A2) | B) = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) ≠ P(B | A)؛ و P(A′ |"
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما شرط تنافي الحدثين A و B؟",
+      "source_pages": "page 68",
+      "options": [
+       "أن يكون أحدهما جزءًا من الآخر",
+       "أن يكون اتحادهما فضاء العينة",
+       "أن يكون تقاطعهما مجموعة خالية",
+       "أن يكونا متساويين"
+      ],
+      "correct_index": 2,
+      "answer": "أن يكون تقاطعهما مجموعة خالية",
+      "explanation": "الحدثان المتنافيان لا يشتركان في أي عنصر وتقاطعهما المجموعة الخالية z.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن يكون أحدهما جزءًا من الآخر",
+        "reason": "الاتحاد لا يشترط التنافي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "أن يكون اتحادهما فضاء العينة",
+        "reason": "التساوي ليس تنافيًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن يكونا متساويين",
+        "reason": "الاحتواء لا يعني التنافي"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ما P(A) حيث A = {1, 2, 3}؟",
+      "source_pages": "page 69",
+      "options": [
+       "1/3",
+       "1/6",
+       "1/2",
+       "3/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/2",
+      "explanation": "P(A) = n(A) ÷ n(S) = 3 ÷ 6 = 1/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/3",
+        "reason": "1/6 هو P(A ∩ B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/6",
+        "reason": "1/3 هو P(A | B)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/3",
+        "reason": "3/3 تساوي 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما العلاقة بين P(A | B) و P(B | A)؟",
+      "source_pages": "page 69",
+      "options": [
+       "متساويان دائمًا",
+       "مختلفان في العادة",
+       "أحدهما دائمًا صفر",
+       "لا يمكن حسابهما"
+      ],
+      "correct_index": 1,
+      "answer": "مختلفان في العادة",
+      "explanation": "من الملاحظات أن P(A | B) ≠ P(B | A)، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متساويان دائمًا",
+        "reason": "التساوي ليس لازمًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أحدهما دائمًا صفر",
+        "reason": "ليسا صفرًا دائمًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا يمكن حسابهما",
+        "reason": "يمكن حسابهما"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(B) = 0.6 و P(A ∩ B) = 0.36 فما P(A ∪ B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.24",
+       "0.36",
+       "1.05",
+       "0.69"
+      ],
+      "correct_index": 3,
+      "answer": "0.69",
+      "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.24",
+        "reason": "1.05 أكبر من 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "0.36 هو التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.05",
+        "reason": "0.24 نتيجة طرح خاطئة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الفرق بين P(A) و P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "لا فرق بينهما",
+       "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+       "P(A | B) دائمًا أكبر",
+       "P(A) دائمًا أكبر"
+      ],
+      "correct_index": 1,
+      "answer": "P(A) بلا شرط، و P(A | B) بشرط وقوع B فيصغر فضاء العينة",
+      "explanation": "P(A) احتمال غير شرطي يعتمد على الفضاء S، أما P(A | B) فاحتمال بشرط وقوع B، ويصغر فيه فضاء العينة إلى B؛ وفي المثال التمهيدي كانت P(A) = 1/2 و P(A | B) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لا فرق بينهما",
+        "reason": "الفرق موجود"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A | B) دائمًا أكبر",
+        "reason": "ليس دائمًا أكبر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) دائمًا أكبر",
+        "reason": "ليس دائمًا أكبر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاحتمال الشرطي P(A | B) يساوي P(A ∩ B) ÷ P(B) بشرط P(B) > 0.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قانون الاحتمال الشرطي: P(A | B) = P(A ∩ B) ÷ P(B) حيث P(B) > 0."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+      "source_pages": "page 70",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3 كما في مثال ١٤."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال التمهيدي، P(A) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1/2",
+       "0.5"
+      ],
+      "explanation": "P(A) = 3 ÷ 6 = 1/2 حيث A = {1, 2, 3}."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A ∩ B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.36",
+       "0,36"
+      ],
+      "explanation": "P(A ∩ B) = 0.8 × 0.45 = 0.36."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve example 14: a regular die is rolled once; find the probability of appearing the number 2 given that the number appeared is even.",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يساوي 1/3.",
+      "rubric": [
+       {
+        "criterion": "تحديد A و B",
+        "points": 2
+       },
+       {
+        "criterion": "P(B) = 1/2 و P(A ∩ B) = 1/6",
+        "points": 1
+       },
+       {
+        "criterion": "P(A | B) = 1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "S = {1,2,3,4,5,6}، والحدث A = {2}، والحدث B = {2,4,6}. فـ P(B) = 3/6 = 1/2، و P(A ∩ B) = P(A) = 1/6. إذن P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/6 × 2 = 1/3. أي أن احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي يسا"
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A و B متنافيين فما P(A ∪ B)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(A) + P(B)",
+       "P(A) + P(B) − P(A ∩ B)",
+       "P(A) − P(B)",
+       "P(A) × P(B)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A) + P(B)",
+      "explanation": "لأن P(A ∩ B) = 0 في حالة التنافي تصبح P(A ∪ B) = P(A) + P(B).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A) + P(B) − P(A ∩ B)",
+        "reason": "الطرح غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) − P(B)",
+        "reason": "الضرب غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) × P(B)",
+        "reason": "هذه الصيغة العامة وتؤول لهذه"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ماذا يحدث لفضاء العينة عند العلم بوقوع B؟",
+      "source_pages": "page 69",
+      "options": [
+       "يصبح A نفسه",
+       "يصغر إلى المجموعة B = {2, 4, 6}",
+       "يبقى كما هو",
+       "يصبح المجموعة الخالية"
+      ],
+      "correct_index": 1,
+      "answer": "يصغر إلى المجموعة B = {2, 4, 6}",
+      "explanation": "الشرط المعطى يصغر فضاء العينة إلى المجموعة B = {2, 4, 6}، ويصبح الحدث المطلوب A ∩ B = {2}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يصبح A نفسه",
+        "reason": "الشرط يغير الفضاء"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يبقى كما هو",
+        "reason": "الفضاء ليس خاليًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يصبح المجموعة الخالية",
+        "reason": "A ليست فضاء العينة الجديد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A′ | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "1 + P(A | B)",
+       "P(A | B)",
+       "1 − P(A | B)",
+       "P(B) − P(A)"
+      ],
+      "correct_index": 2,
+      "answer": "1 − P(A | B)",
+      "explanation": "P(A′ | B) = 1 − P(A | B).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1 + P(A | B)",
+        "reason": "المكمل ليس مساويًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B) − P(A)",
+        "reason": "الصيغة غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A ∩ B) = 0.36 و P(B) = 0.6 فما P(A | B)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.6",
+       "0.36",
+       "0.8",
+       "0.2"
+      ],
+      "correct_index": 0,
+      "answer": "0.6",
+      "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "0.36 هو التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "0.8 هي P(B | A)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2",
+        "reason": "0.2 هي P(B′ | A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A | B) = 0.25 فما P(A′ | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "0.5",
+       "0.25",
+       "0.75",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "0.75",
+      "explanation": "P(A′ | B) = 1 − P(A | B) = 1 − 0.25 = 0.75.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "0.25 هي P(A | B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.25",
+        "reason": "1 هو احتمال الحدث المؤكد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "0.5 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الشرط في الاحتمال الشرطي يوسّع فضاء العينة.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الشرط المعطى يصغر فضاء العينة إلى مجموعة الحدث الشرطي، كما في مثال النرد حيث صار الفضاء B = {2, 4, 6}."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١٥ كان P(A ∩ B) = 0.36.",
+      "source_pages": "page 70",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال التمهيدي، P(A | B) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "P(A | B) = (1/6) ÷ (1/2) = 1/3."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A ∪ B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.69",
+       "0,69"
+      ],
+      "explanation": "P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If P(A) = 0.45, P(B) = 0.6 and P(B | A) = 0.8, find P(A ∩ B), P(A ∪ B), P(A | B) and P(B′ | A).",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2. ونلاحظ أن P(A | B) = 0.6 بينما P(B | A) = 0.8 فليسا متساويين.",
+      "rubric": [
+       {
+        "criterion": "P(A ∩ B) = 0.36",
+        "points": 2
+       },
+       {
+        "criterion": "P(A ∪ B) = 0.69",
+        "points": 1
+       },
+       {
+        "criterion": "P(A | B) = 0.6 و P(B′ | A) = 0.2",
+        "points": 1
+       }
+      ],
+      "explanation": "أولًا P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. وثانيًا P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.6 − 0.36 = 0.69. وثالثًا P(A | B) = P(A ∩ B) ÷ P(B) = 0.36 ÷ 0.6 = 0.6. ورابعًا P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P"
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A ∩ B′)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(B) − P(A ∩ B)",
+       "P(A) − P(A ∩ B)",
+       "P(A) × P(B)",
+       "P(A) + P(B)"
+      ],
+      "correct_index": 1,
+      "answer": "P(A) − P(A ∩ B)",
+      "explanation": "P(A ∩ B′) = P(A − B) = P(A) − P(A ∩ B)، أي عناصر A التي لا تنتمي إلى B.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(B) − P(A ∩ B)",
+        "reason": "هذه صيغة P(A′ ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) × P(B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) + P(B)",
+        "reason": "الضرب غير صحيح"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u3-l3-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u3-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي، ما P(A | B)؟",
+      "source_pages": "page 69",
+      "options": [
+       "2/3",
+       "1/3",
+       "1/2",
+       "1/6"
+      ],
+      "correct_index": 1,
+      "answer": "1/3",
+      "explanation": "P(A | B) = P(A ∩ B) ÷ P(B) = (1/6) ÷ (1/2) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/3",
+        "reason": "1/6 هو P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "2/3 غير صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/6",
+        "reason": "1/2 هو P(A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A ∩ B) باستخدام الاحتمال الشرطي؟",
+      "source_pages": "page 69",
+      "options": [
+       "P(A | B) + P(B)",
+       "P(A | B) ÷ P(B)",
+       "P(A) − P(B)",
+       "P(A | B) × P(B)"
+      ],
+      "correct_index": 3,
+      "answer": "P(A | B) × P(B)",
+      "explanation": "P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، وكذلك P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A | B) + P(B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) ÷ P(B)",
+        "reason": "القسمة غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) − P(B)",
+        "reason": "الطرح غير صحيح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.45 و P(A ∩ B) = 0.36 فما P(B′ | A)؟",
+      "source_pages": "page 70",
+      "options": [
+       "0.36",
+       "0.2",
+       "0.8",
+       "0.6"
+      ],
+      "correct_index": 1,
+      "answer": "0.2",
+      "explanation": "P(B′ | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.36",
+        "reason": "0.8 هي P(B | A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "0.6 هي P(A | B)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6",
+        "reason": "0.36 هو التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان P(A) = 0.6 و P(A ∩ B) = 0.3 فما P(A ∩ B′)؟",
+      "source_pages": "page 68",
+      "options": [
+       "0.9",
+       "0.2",
+       "0.6",
+       "0.3"
+      ],
+      "correct_index": 3,
+      "answer": "0.3",
+      "explanation": "P(A ∩ B′) = P(A) − P(A ∩ B) = 0.6 − 0.3 = 0.3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9",
+        "reason": "0.6 هي P(A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.9 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.6",
+        "reason": "0.2 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A | B) = P(B | A) دائمًا.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A | B) ≠ P(B | A) في العادة، وفي مثال ١٥ كانت P(A | B) = 0.6 و P(B | A) = 0.8."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(S | B) = 0.",
+      "source_pages": "page 69",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(S | B) = P(S ∩ B) ÷ P(B) = P(B) ÷ P(B) = 1، وليس صفرًا."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(S | B) = ______.",
+      "source_pages": "page 69",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "P(S | B) = P(B) ÷ P(B) = 1."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١٥، P(A | B) = ______.",
+      "source_pages": "page 70",
+      "options": [],
+      "answers": [
+       "0.6",
+       "0,6"
+      ],
+      "explanation": "P(A | B) = 0.36 ÷ 0.6 = 0.6."
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to determine which event is the condition in a word problem.",
+      "source_pages": "page 70",
+      "options": [],
+      "correct_answer": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون A = {2} هو المطلوب و B = {2,4,6} هو الشرط، فنحسب P(A | B) لا P(B | A).",
+      "rubric": [
+       {
+        "criterion": "المطلوب بعد «ما احتمال»",
+        "points": 2
+       },
+       {
+        "criterion": "الشرط بعد «بشرط أن / إذا علم أن»",
+        "points": 1
+       },
+       {
+        "criterion": "التمييز بين P(A|B) و P(B|A)",
+        "points": 1
+       }
+      ],
+      "explanation": "في المسائل، الحدث الذي يأتي بعد عبارة «ما احتمال» هو الحدث الذي نبدأ به (المطلوب)، والحدث الذي يأتي بعد عبارات «بشرط أن» أو «إذا عُلم أن» هو الحدث الشرطي. فمثلًا في «ما احتمال ظهور العدد 2 بشرط أن العدد الظاهر زوجي» يكون"
+     }
+    },
+    {
+     "question_id": "st-u3-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u3-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما صيغة P(A′ ∩ B)؟",
+      "source_pages": "page 68",
+      "options": [
+       "P(B) × P(A)",
+       "P(A) − P(A ∩ B)",
+       "P(B) − P(A ∩ B)",
+       "P(A) + P(B)"
+      ],
+      "correct_index": 2,
+      "answer": "P(B) − P(A ∩ B)",
+      "explanation": "P(A′ ∩ B) = P(B − A) = P(B) − P(A ∩ B).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(B) × P(A)",
+        "reason": "هذه صيغة P(A ∩ B′)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A) − P(A ∩ B)",
+        "reason": "الجمع غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) + P(B)",
+        "reason": "الضرب غير صحيح"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4772 @@
+{
+ "id": "st-u4-l2",
+ "unit": "u4",
+ "order": 11,
+ "type": "درس",
+ "title": "Expectation and Variance of a Discrete Random Variable — التوقع والتباين",
+ "concept": "Unit 4 · 4-2 Expectation and Variance: التوقع (المتوسط) والتباين والانحراف المعياري ومعامل الاختلاف للمتغير العشوائي المنفصل",
+ "objectives": [
+  "يعرف التوقع (المتوسط) ويحسبه من توزيع الاحتمال.",
+  "يوجد القيم المجهولة في توزيع الاحتمال باستخدام مجموع الاحتمالات والتوقع.",
+  "يحسب التباين والانحراف المعياري للمتغير المنفصل.",
+  "يوضح متى نستخدم معامل الاختلاف."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 10,
+ "file": "eg/sec3/statistics-en/term1/st-u4-l2.json",
+ "page_book": "93-95",
+ "source_pages": "page 93-95",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 93,
+   "body": [
+    "الدرس ده 4-2، من صفحة ٩٣ إلى ٩٥، وهو عن مقياسين أساسيين لتوزيع المتغير العشوائي المنفصل: التوقع (المتوسط) والتباين.",
+    "هناخد: ليه محتاجين التوقع والتباين، وقانون التوقع، ومثالين لإيجاد القيم المجهولة، ثم التباين والانحراف المعياري، وأخيرًا معامل الاختلاف ومتى نستخدمه."
+   ]
+  },
+  {
+   "heading": "لماذا التوقع والتباين؟",
+   "page": 93,
+   "body": [
+    "لتحديد خصائص توزيع الاحتمال (أي تحديد خصائص المجتمع الأصلي أو المقارنة بين مجتمعات مختلفة) نحتاج بالضرورة إلى معالم أساسية تقيس قيمته المتوسطة التي تتجمع حولها القيم الممكنة للمتغير العشوائي المنفصل، وتسمى التوقع (المتوسط).",
+    "وهناك كذلك قيم أخرى تقيس تشتت قيم المتغير العشوائي المنفصل عن قيمة المتوسط وتسمى التباين. ولذلك فإن التوقع والتباين يلخصان أهم خصائص المتغير العشوائي المنفصل."
+   ]
+  },
+  {
+   "heading": "التوقع (المتوسط) وقانونه",
+   "page": 93,
+   "body": [
+    "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى أحيانًا «المتوسط» ويرمز له بالرمز μ ويقرأ (مو).",
+    "وإذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f ومداه {x1, x2, x3, …, xn} باحتمالات f(x1), f(x2), f(x3), …, f(xn) على الترتيب، فإن التوقع يعطى بالعلاقة: μ = Σ xr × f(xr) من r = 1 إلى n، أي μ = x1 f(x1) + x2 f(x2) + x3 f(x3) + … + xn f(xn)."
+   ]
+  },
+  {
+   "heading": "مثال ١: إيجاد a والتوقع",
+   "page": 93,
+   "body": [
+    "إذا كان X متغيرًا عشوائيًا منفصلًا وتوزيع احتماله: x = −1, 0, 1, 2, 3 و f(x) = 0.3, 0.1, 0.1, a, 0.2 على الترتيب. أولًا: أوجد قيمة a. ثانيًا: أوجد التوقع.",
+    "أولًا: مجموع الاحتمالات يساوي 1، أي P(X = −1) + P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3) = 1، ومنها 0.3 + 0.1 + 0.1 + a + 0.2 = 1، أي a + 0.7 = 1، إذن a = 1 − 0.7 = 0.3.",
+    "ثانيًا: التوقع μ = Σ xr f(xr) = (−1)(0.3) + (0)(0.1) + (1)(0.1) + (2)(0.3) + (3)(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+   ]
+  },
+  {
+   "heading": "مثال ٢: إيجاد a و b من التوقع",
+   "page": 94,
+   "body": [
+    "إذا كان x متغيرًا عشوائيًا منفصلًا وتوزيع احتماله: x = 0, 1, 2, b, 6 و f(x) = 0.1, 0.1, 0.3, a, 0.3 على الترتيب، فأوجد قيمة a و b إذا كان التوقع μ = 3.5.",
+    "من خصائص توزيع الاحتمال: f(0) + f(1) + f(2) + f(b) + f(6) = 1، أي 0.1 + 0.1 + 0.3 + a + 0.3 = 1، إذن a = 1 − 0.8 = 0.2.",
+    "وبتطبيق قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 3.5 − 2.5 = 1، إذن b = 1 ÷ 0.2 = 5."
+   ]
+  },
+  {
+   "heading": "التباين والانحراف المعياري ومعامل الاختلاف",
+   "page": 94,
+   "body": [
+    "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ² ويقرأ (سيجما تربيع)، ويعطى بالعلاقة: σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n.",
+    "والانحراف المعياري للمتغير العشوائي المنفصل X هو الجذر التربيعي للتباين ويرمز له بالرمز σ. ومن الملاحظ أن التباين والانحراف المعياري كميتان موجبتان دائمًا.",
+    "مثال ٣: إذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f(x) = (x + 4) ÷ 16 حيث x = −2, m, 1, 2، فأوجد قيمة m ثم أوجد متوسط المتغير العشوائي وتباينه.",
+    "من خصائص توزيع الاحتمال: P(X = −2) + P(X = m) + P(X = 1) + P(X = 2) = 1، أي 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، ومنها (17 + m) ÷ 16 = 1، إذن 17 + m = 16 و m = −1.",
+    "وبعد حساب الجدول: f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8، إذن التوقع μ = 5/8. ومجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2. إذن التباين σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+    "الانحراف المعياري مقياس لتشتت قيم المتغير العشوائي عن توقعه، ولكنه يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات؛ لذلك يصلح للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات.",
+    "ولو اختلفت وحدات القياس أو اختلفت المتوسطات بين المجموعتين فإن الانحراف المعياري لم يعد مناسبًا للاستخدام كمقياس للمقارنة، ونتيجة لذلك نحتاج إلى مقياس نسبي للتشتت يساعدنا على التخلص من اختلاف الوحدات، ومعامل الاختلاف يمثل الحل المناسب لهذه المشكلة."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 95,
+   "body": [
+    "واللي اتعلمناه: التوقع (المتوسط) μ = Σ xr f(xr) وهو القيمة التي تتمحور حولها معظم قيم المتغير، والتباين σ² = Σ xr² f(xr) − μ² يقيس تشتت القيم عن المتوسط، والانحراف المعياري σ هو الجذر التربيعي للتباين، والاثنان موجبان دائمًا. وفي مثال ١ كان a = 0.3 و μ = 1؛ وفي مثال ٢ كان a = 0.2 و b = 5؛ وفي مثال ٣ كان m = −1 و μ = 5/8 و σ² = 135/64. ومعامل الاختلاف مقياس نسبي للتشتت يستخدم عند اختلاف وحدات القياس أو المتوسطات."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "st-u4-l2-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لماذا نحتاج التوقع والتباين للمتغير العشوائي؟",
+   "source_pages": "page 93",
+   "options": [
+    "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+    "لرسم شكل الانتشار",
+    "لحساب عدد عناصر فضاء العينة",
+    "لحساب الاحتمال الشرطي"
+   ],
+   "correct_index": 0,
+   "answer": "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+   "explanation": "لتحديد خصائص توزيع الاحتمال أو المقارنة بين مجتمعات مختلفة نحتاج معالم أساسية هي التوقع (المتوسط) والتباين.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "لرسم شكل الانتشار",
+     "reason": "الاحتمال الشرطي موضوع آخر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لحساب عدد عناصر فضاء العينة",
+     "reason": "عدد العناصر يخص فضاء العينة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لحساب الاحتمال الشرطي",
+     "reason": "شكل الانتشار يخص الارتباط"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "بماذا يرمز للتوقع؟",
+   "source_pages": "page 93",
+   "options": [
+    "σ²",
+    "μ",
+    "f",
+    "σ"
+   ],
+   "correct_index": 1,
+   "answer": "μ",
+   "explanation": "التوقع يرمز له بالرمز μ ويقرأ (مو)، ويسمى أحيانًا المتوسط.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "σ²",
+     "reason": "σ² رمز التباين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f",
+     "reason": "σ رمز الانحراف المعياري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "σ",
+     "reason": "f رمز دالة توزيع الاحتمال"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قانون التوقع للمتغير العشوائي المنفصل؟",
+   "source_pages": "page 93",
+   "options": [
+    "μ = Σ f(xr)",
+    "μ = Σ xr² f(xr)",
+    "μ = Σ xr × f(xr)",
+    "μ = Σ xr"
+   ],
+   "correct_index": 2,
+   "answer": "μ = Σ xr × f(xr)",
+   "explanation": "التوقع μ = Σ xr × f(xr) أي مجموع حواصل ضرب كل قيمة في احتمالها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "μ = Σ f(xr)",
+     "reason": "مجموع الاحتمالات يساوي 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "μ = Σ xr² f(xr)",
+     "reason": "هذه صيغة مجموع المربعات المستخدمة في التباين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "μ = Σ xr",
+     "reason": "بدون الضرب في الاحتمال غير صحيح"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يقيس التوقع؟",
+   "source_pages": "page 93",
+   "options": [
+    "عدد قيم المتغير",
+    "مجموع الاحتمالات",
+    "تشتت القيم عن المتوسط",
+    "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي"
+   ],
+   "correct_index": 3,
+   "answer": "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي",
+   "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى المتوسط.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "عدد قيم المتغير",
+     "reason": "التشتت يقيسه التباين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مجموع الاحتمالات",
+     "reason": "عدد القيم من المدى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تشتت القيم عن المتوسط",
+     "reason": "المجموع يساوي 1 دائمًا"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ١، ما قيمة a؟",
+   "source_pages": "page 93",
+   "options": [
+    "0.3",
+    "0.2",
+    "0.1",
+    "0.7"
+   ],
+   "correct_index": 0,
+   "answer": "0.3",
+   "explanation": "مجموع الاحتمالات يساوي 1، فـ 0.3 + 0.1 + 0.1 + a + 0.2 = 1 ومنها a = 0.3.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.2",
+     "reason": "0.7 هو مجموع الاحتمالات المعلومة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.1",
+     "reason": "0.2 غير صحيحة لهذا المثال"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.7",
+     "reason": "0.1 قيمة احتمال آخر"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ١، ما قيمة التوقع؟",
+   "source_pages": "page 94",
+   "options": [
+    "0",
+    "1",
+    "1.5",
+    "0.3"
+   ],
+   "correct_index": 1,
+   "answer": "1",
+   "explanation": "μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "0.3 قيمة احتمال"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.5",
+     "reason": "الصفر غير صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.3",
+     "reason": "1.5 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٢، ما قيمة a؟",
+   "source_pages": "page 94",
+   "options": [
+    "0.1",
+    "0.8",
+    "0.2",
+    "0.3"
+   ],
+   "correct_index": 2,
+   "answer": "0.2",
+   "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1، إذن a = 1 − 0.8 = 0.2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.1",
+     "reason": "0.1 قيمة احتمال آخر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.8",
+     "reason": "0.8 مجموع الاحتمالات المعلومة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.3",
+     "reason": "0.3 قيمة احتمال آخر"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٢، ما قيمة b؟",
+   "source_pages": "page 94",
+   "options": [
+    "6",
+    "2.5",
+    "4",
+    "5"
+   ],
+   "correct_index": 3,
+   "answer": "5",
+   "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5، إذن 0.2b = 1 و b = 5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "2.5 هي نصف الفرق"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.5",
+     "reason": "4 لا تحقق التوقع 3.5"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "6 هي قيمة أخرى في المدى"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قانون التباين للمتغير العشوائي المنفصل؟",
+   "source_pages": "page 94",
+   "options": [
+    "σ² = Σ xr² f(xr) − μ²",
+    "σ² = Σ xr f(xr)",
+    "σ² = μ² − Σ xr² f(xr)",
+    "σ² = Σ f(xr)"
+   ],
+   "correct_index": 0,
+   "answer": "σ² = Σ xr² f(xr) − μ²",
+   "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "σ² = Σ xr f(xr)",
+     "reason": "مجموع الاحتمالات يساوي 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "σ² = μ² − Σ xr² f(xr)",
+     "reason": "هذا قانون التوقع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "σ² = Σ f(xr)",
+     "reason": "الطرح معكوس"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما العلاقة بين الانحراف المعياري والتباين؟",
+   "source_pages": "page 95",
+   "options": [
+    "الانحراف المعياري هو مربع التباين",
+    "الانحراف المعياري هو الجذر التربيعي للتباين",
+    "الانحراف المعياري يساوي التباين",
+    "لا علاقة بينهما"
+   ],
+   "correct_index": 1,
+   "answer": "الانحراف المعياري هو الجذر التربيعي للتباين",
+   "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الانحراف المعياري هو مربع التباين",
+     "reason": "المربع عكس العلاقة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الانحراف المعياري يساوي التباين",
+     "reason": "التساوي غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لا علاقة بينهما",
+     "reason": "العلاقة مباشرة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما إشارة التباين والانحراف المعياري؟",
+   "source_pages": "page 95",
+   "options": [
+    "أحدهما سالب",
+    "يتغيران حسب البيانات",
+    "موجبان دائمًا",
+    "سالبان دائمًا"
+   ],
+   "correct_index": 2,
+   "answer": "موجبان دائمًا",
+   "explanation": "من الملاحظ أن التباين والانحراف المعياري كميتان موجبتان دائمًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أحدهما سالب",
+     "reason": "لا يكونان سالبين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "يتغيران حسب البيانات",
+     "reason": "الاثنان موجبان"
+    },
+    {
+     "option_index": 3,
+     "option_text": "سالبان دائمًا",
+     "reason": "الإشارة ثابتة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٣، ما قيمة m؟",
+   "source_pages": "page 95",
+   "options": [
+    "3",
+    "1",
+    "−2",
+    "−1"
+   ],
+   "correct_index": 3,
+   "answer": "−1",
+   "explanation": "(17 + m) ÷ 16 = 1، إذن 17 + m = 16 و m = −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "−2 قيمة أخرى في المدى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "1 لا تحقق المجموع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2",
+     "reason": "3 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٣، ما قيمة التوقع μ؟",
+   "source_pages": "page 95",
+   "options": [
+    "5/8",
+    "5/2",
+    "135/64",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "5/8",
+   "explanation": "مجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5/2",
+     "reason": "5/2 هو مجموع xr² f(xr)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "135/64",
+     "reason": "135/64 هو التباين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "1 غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٣، ما قيمة التباين σ²؟",
+   "source_pages": "page 95",
+   "options": [
+    "5/8",
+    "135/64",
+    "25/64",
+    "5/2"
+   ],
+   "correct_index": 1,
+   "answer": "135/64",
+   "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5/8",
+     "reason": "5/8 هو التوقع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25/64",
+     "reason": "5/2 هو مجموع xr² f(xr)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/2",
+     "reason": "25/64 هو مربع التوقع"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ٣، ما مجموع xr² f(xr)؟",
+   "source_pages": "page 95",
+   "options": [
+    "40",
+    "5/8",
+    "5/2",
+    "135/64"
+   ],
+   "correct_index": 2,
+   "answer": "5/2",
+   "explanation": "مجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "40",
+     "reason": "5/8 هو التوقع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5/8",
+     "reason": "135/64 هو التباين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "135/64",
+     "reason": "40 هو البسط قبل القسمة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لماذا نحتاج مقياسًا نسبيًا للتشتت؟",
+   "source_pages": "page 95",
+   "options": [
+    "لأن الانحراف المعياري دائمًا سالب",
+    "لأن التباين يساوي صفرًا",
+    "لأن التوقع غير معروف",
+    "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات"
+   ],
+   "correct_index": 3,
+   "answer": "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات",
+   "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة بين مجموعتين بنفس الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا وهو معامل الاختلاف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لأن الانحراف المعياري دائمًا سالب",
+     "reason": "الانحراف المعياري موجب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "لأن التباين يساوي صفرًا",
+     "reason": "التباين ليس صفرًا دائمًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لأن التوقع غير معروف",
+     "reason": "التوقع قابل للحساب"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما المقياس الذي يحل مشكلة اختلاف وحدات القياس في المقارنة؟",
+   "source_pages": "page 95",
+   "options": [
+    "معامل الاختلاف",
+    "التوقع",
+    "مجموع الاحتمالات",
+    "مدى المتغير"
+   ],
+   "correct_index": 0,
+   "answer": "معامل الاختلاف",
+   "explanation": "معامل الاختلاف مقياس نسبي للتشتت يساعد على التخلص من اختلاف وحدات القياس في المقارنة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "التوقع",
+     "reason": "مجموع الاحتمالات يساوي 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مجموع الاحتمالات",
+     "reason": "المدى مقياس تشتت مطلق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مدى المتغير",
+     "reason": "التوقع متوسط لا مقياس تشتت نسبي"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان التوقع μ = 2 فما قيمة Σ xr f(xr)؟",
+   "source_pages": "page 93",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "1"
+   ],
+   "correct_index": 1,
+   "answer": "2",
+   "explanation": "التوقع هو نفسه Σ xr f(xr)، فقيمته 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "1 مجموع الاحتمالات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "الصفر غير صحيح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "4 هو مربع التوقع"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان Σ xr² f(xr) = 10 و μ = 2 فما التباين؟",
+   "source_pages": "page 94",
+   "options": [
+    "4",
+    "8",
+    "6",
+    "14"
+   ],
+   "correct_index": 2,
+   "answer": "6",
+   "explanation": "σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "8 نتيجة طرح خاطئة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "8",
+     "reason": "14 نتيجة جمع خاطئة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "14",
+     "reason": "4 هو مربع التوقع"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان التباين 9 فما الانحراف المعياري؟",
+   "source_pages": "page 95",
+   "options": [
+    "9",
+    "81",
+    "4.5",
+    "3"
+   ],
+   "correct_index": 3,
+   "answer": "3",
+   "explanation": "الانحراف المعياري هو الجذر التربيعي للتباين، أي √9 = 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "9",
+     "reason": "81 هو مربع التباين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "81",
+     "reason": "4.5 هو نصف التباين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4.5",
+     "reason": "9 هو التباين"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان التوقع μ = 0 فماذا يعني ذلك عن القيم؟",
+   "source_pages": "page 93",
+   "options": [
+    "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+    "أن التوزيع غير صحيح",
+    "أن التباين صفر",
+    "أن كل القيم صفر"
+   ],
+   "correct_index": 0,
+   "answer": "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+   "explanation": "التوقع هو Σ xr f(xr)، فإذا كان صفرًا فمعناه أن هذا المجموع يساوي صفرًا، ولا يلزم أن تكون كل القيم صفرًا.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "أن التوزيع غير صحيح",
+     "reason": "ليست كل القيم صفرًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أن التباين صفر",
+     "reason": "التوزيع يمكن أن يكون صحيحًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أن كل القيم صفر",
+     "reason": "التباين قد يكون أكبر من صفر"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما مجموع احتمالات توزيع المتغير العشوائي المنفصل؟",
+   "source_pages": "page 93",
+   "options": [
+    "0",
+    "1",
+    "μ",
+    "σ²"
+   ],
+   "correct_index": 1,
+   "answer": "1",
+   "explanation": "من خصائص توزيع الاحتمال أن مجموع الاحتمالات يساوي 1، وهو ما نستخدمه لإيجاد القيم المجهولة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "الصفر غير صحيح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "μ",
+     "reason": "μ هو التوقع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "σ²",
+     "reason": "σ² هو التباين"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١، ما الخطوة الأولى لحساب التوقع؟",
+   "source_pages": "page 93-94",
+   "options": [
+    "رسم التوزيع",
+    "حساب التباين",
+    "إيجاد القيمة المجهولة a من مجموع الاحتمالات",
+    "حساب الانحراف المعياري"
+   ],
+   "correct_index": 2,
+   "answer": "إيجاد القيمة المجهولة a من مجموع الاحتمالات",
+   "explanation": "أولًا نوجد a من مجموع الاحتمالات = 1، ثم نطبق قانون التوقع.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "رسم التوزيع",
+     "reason": "التباين خطوة تالية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "حساب التباين",
+     "reason": "الانحراف المعياري خطوة تالية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "حساب الانحراف المعياري",
+     "reason": "الرسم ليس شرطًا"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان X متغيرًا منفصلًا بمدى {0, 1, 2} واحتمالات 0.25 و0.5 و0.25 فما التوقع؟",
+   "source_pages": "page 93",
+   "options": [
+    "0.5",
+    "1.5",
+    "2",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "μ = 0(0.25) + 1(0.5) + 2(0.25) = 0 + 0.5 + 0.5 = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.5",
+     "reason": "0.5 مجموع جزئي"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.5",
+     "reason": "1.5 غير صحيحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2",
+     "reason": "2 أكبر قيمة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في المثال السابق، ما Σ xr² f(xr)؟",
+   "source_pages": "page 94",
+   "options": [
+    "1.5",
+    "2",
+    "1",
+    "0.5"
+   ],
+   "correct_index": 0,
+   "answer": "1.5",
+   "explanation": "Σ xr² f(xr) = 0(0.25) + 1(0.5) + 4(0.25) = 0 + 0.5 + 1 = 1.5.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "0.5 مجموع جزئي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "1 هو التوقع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "2 أكبر قيمة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في المثال السابق، ما التباين؟",
+   "source_pages": "page 94",
+   "options": [
+    "1",
+    "0.5",
+    "2.5",
+    "1.5"
+   ],
+   "correct_index": 1,
+   "answer": "0.5",
+   "explanation": "σ² = 1.5 − 1² = 0.5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "1 هو مربع التوقع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.5",
+     "reason": "1.5 هو مجموع المربعات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.5",
+     "reason": "2.5 نتيجة جمع خاطئة"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي العبارات صحيحة عن التوقع والتباين؟",
+   "source_pages": "page 93",
+   "options": [
+    "كلاهما يقيس التشتت",
+    "كلاهما يقيس التمركز",
+    "التوقع يقيس التمركز والتباين يقيس التشتت",
+    "التباين هو المتوسط"
+   ],
+   "correct_index": 2,
+   "answer": "التوقع يقيس التمركز والتباين يقيس التشتت",
+   "explanation": "التوقع (المتوسط) يقيس القيمة التي تتمحور حولها القيم، والتباين يقيس تشتت القيم عن هذه القيمة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كلاهما يقيس التشتت",
+     "reason": "التباين لا يقيس التمركز"
+    },
+    {
+     "option_index": 1,
+     "option_text": "كلاهما يقيس التمركز",
+     "reason": "التوقع لا يقيس التشتت"
+    },
+    {
+     "option_index": 3,
+     "option_text": "التباين هو المتوسط",
+     "reason": "التباين ليس المتوسط"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان الانحراف المعياري 2.5 فما التباين؟",
+   "source_pages": "page 95",
+   "options": [
+    "5",
+    "1.25",
+    "25",
+    "6.25"
+   ],
+   "correct_index": 3,
+   "answer": "6.25",
+   "explanation": "التباين = مربع الانحراف المعياري = 2.5² = 6.25.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "5 هو الضعف"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.25",
+     "reason": "1.25 هو النصف"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25",
+     "reason": "25 مربع 5"
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل.",
+   "source_pages": "page 93",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل ويسمى المتوسط."
+  },
+  {
+   "id": "st-u4-l2-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون التوقع هو μ = Σ xr f(xr).",
+   "source_pages": "page 93",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "التوقع μ = Σ xr × f(xr) من r = 1 إلى n، أي مجموع حواصل ضرب القيم في احتمالاتها."
+  },
+  {
+   "id": "st-u4-l2-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١ كانت قيمة a = 0.2.",
+   "source_pages": "page 93",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "مجموع الاحتمالات 0.3 + 0.1 + 0.1 + a + 0.2 = 1 يعطي a = 0.3."
+  },
+  {
+   "id": "st-u4-l2-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ١ كان التوقع يساوي 1.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1."
+  },
+  {
+   "id": "st-u4-l2-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٢ كانت قيمة b = 5.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من قانون التوقع: 0.1 + 0.6 + 0.2b + 1.8 = 3.5 ومنها 0.2b = 1 و b = 5."
+  },
+  {
+   "id": "st-u4-l2-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون التباين هو σ² = Σ xr² f(xr) − μ².",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n."
+  },
+  {
+   "id": "st-u4-l2-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الانحراف المعياري هو مربع التباين.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ²، وليس مربعه."
+  },
+  {
+   "id": "st-u4-l2-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التباين والانحراف المعياري موجبان دائمًا.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من الملاحظ أن التباين والانحراف المعياري كميتان موجبتان دائمًا."
+  },
+  {
+   "id": "st-u4-l2-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٣ كانت قيمة m = −1.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من مجموع الاحتمالات: (17 + m) ÷ 16 = 1 إذن m = −1."
+  },
+  {
+   "id": "st-u4-l2-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٣ كان التوقع 5/2.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التوقع = 10/16 = 5/8، أما 5/2 فهو مجموع xr² f(xr)."
+  },
+  {
+   "id": "st-u4-l2-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال ٣ كان التباين 135/64.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64."
+  },
+  {
+   "id": "st-u4-l2-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الانحراف المعياري يصلح للمقارنة بين مجموعتين بوحدات قياس مختلفة.",
+   "source_pages": "page 95",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة عند تماثل الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا هو معامل الاختلاف."
+  },
+  {
+   "id": "st-u4-l2-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "يرمز للتوقع (المتوسط) بالرمز ______.",
+   "source_pages": "page 93",
+   "options": [],
+   "answers": [
+    "μ",
+    "مو",
+    "mu"
+   ],
+   "explanation": "التوقع يرمز له بالرمز μ ويقرأ (مو)."
+  },
+  {
+   "id": "st-u4-l2-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "التوقع μ = Σ xr × ______.",
+   "source_pages": "page 93",
+   "options": [],
+   "answers": [
+    "f(xr)",
+    "f(x)",
+    "p(xr)"
+   ],
+   "explanation": "التوقع = مجموع حواصل ضرب كل قيمة في احتمالها f(xr)."
+  },
+  {
+   "id": "st-u4-l2-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١، قيمة a = ______.",
+   "source_pages": "page 93",
+   "options": [],
+   "answers": [
+    "0.3",
+    "0,3"
+   ],
+   "explanation": "0.3 + 0.1 + 0.1 + a + 0.2 = 1 إذن a = 0.3."
+  },
+  {
+   "id": "st-u4-l2-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ١، التوقع = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "1",
+    "واحد"
+   ],
+   "explanation": "μ = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+  },
+  {
+   "id": "st-u4-l2-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٢، قيمة a = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "0.2",
+    "0,2"
+   ],
+   "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 0.2."
+  },
+  {
+   "id": "st-u4-l2-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٢، قيمة b = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5 إذن b = 5."
+  },
+  {
+   "id": "st-u4-l2-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "التباين σ² = Σ xr² f(xr) − ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "μ²",
+    "μ^2",
+    "مو تربيع"
+   ],
+   "explanation": "التباين = مجموع مربعات القيم مضروبة في احتمالاتها ناقص مربع التوقع."
+  },
+  {
+   "id": "st-u4-l2-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الانحراف المعياري هو الجذر التربيعي لـ______.",
+   "source_pages": "page 95",
+   "options": [],
+   "answers": [
+    "التباين",
+    "σ²",
+    "variance"
+   ],
+   "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ²."
+  },
+  {
+   "id": "st-u4-l2-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٣، قيمة m = ______.",
+   "source_pages": "page 95",
+   "options": [],
+   "answers": [
+    "−1",
+    "-1",
+    "سالب واحد"
+   ],
+   "explanation": "(17 + m) ÷ 16 = 1 إذن m = −1."
+  },
+  {
+   "id": "st-u4-l2-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٣، التوقع = ______.",
+   "source_pages": "page 95",
+   "options": [],
+   "answers": [
+    "5/8"
+   ],
+   "explanation": "مجموع xr f(xr) = 10/16 = 5/8."
+  },
+  {
+   "id": "st-u4-l2-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ٣، التباين = ______.",
+   "source_pages": "page 95",
+   "options": [],
+   "answers": [
+    "135/64"
+   ],
+   "explanation": "σ² = 5/2 − 25/64 = 135/64."
+  },
+  {
+   "id": "st-u4-l2-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "المقياس النسبي للتشتت الذي يحل مشكلة اختلاف الوحدات يسمى معامل ______.",
+   "source_pages": "page 95",
+   "options": [],
+   "answers": [
+    "الاختلاف",
+    "variation"
+   ],
+   "explanation": "معامل الاختلاف مقياس نسبي للتشتت يساعد على التخلص من اختلاف وحدات القياس."
+  },
+  {
+   "id": "st-u4-l2-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the expectation of a discrete random variable and write its rule.",
+   "source_pages": "page 93",
+   "options": [],
+   "correct_answer": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى أحيانًا المتوسط ويرمز له بالرمز μ. وإذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f ومداه {x1, x2, …, xn} باحتمالات f(x1), f(x2), …, f(xn) فإن التوقع يعطى بالعلاقة μ = Σ xr f(xr) = x1 f(x1) + x2 f(x2) + … + xn f(xn).",
+   "rubric": [
+    {
+     "criterion": "تعريف التوقع والمتوسط",
+     "points": 2
+    },
+    {
+     "criterion": "الرمز μ",
+     "points": 1
+    },
+    {
+     "criterion": "القانون μ = Σ xr f(xr)",
+     "points": 1
+    }
+   ],
+   "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى أحيانًا المتوسط ويرمز له بالرمز μ. وإذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f ومداه {x1, x2, …, xn} باحتمالات f(x1), f(x2), …, f(x"
+  },
+  {
+   "id": "st-u4-l2-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find a and the expectation from the distribution x = −1, 0, 1, 2, 3 with probabilities 0.3, 0.1, 0.1, a, 0.2.",
+   "source_pages": "page 93-94",
+   "options": [],
+   "correct_answer": "أولًا من مجموع الاحتمالات: 0.3 + 0.1 + 0.1 + a + 0.2 = 1، أي a + 0.7 = 1، إذن a = 0.3. ثانيًا التوقع μ = (−1)(0.3) + (0)(0.1) + (1)(0.1) + (2)(0.3) + (3)(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1.",
+   "rubric": [
+    {
+     "criterion": "a = 0.3 من مجموع الاحتمالات",
+     "points": 2
+    },
+    {
+     "criterion": "تطبيق قانون التوقع",
+     "points": 1
+    },
+    {
+     "criterion": "μ = 1",
+     "points": 1
+    }
+   ],
+   "explanation": "أولًا من مجموع الاحتمالات: 0.3 + 0.1 + 0.1 + a + 0.2 = 1، أي a + 0.7 = 1، إذن a = 0.3. ثانيًا التوقع μ = (−1)(0.3) + (0)(0.1) + (1)(0.1) + (2)(0.3) + (3)(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+  },
+  {
+   "id": "st-u4-l2-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find a and b given x = 0, 1, 2, b, 6 with probabilities 0.1, 0.1, 0.3, a, 0.3 and expectation 3.5.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5.",
+   "rubric": [
+    {
+     "criterion": "a = 0.2",
+     "points": 2
+    },
+    {
+     "criterion": "معادلة التوقع 0.1 + 0.6 + 0.2b + 1.8 = 3.5",
+     "points": 1
+    },
+    {
+     "criterion": "b = 5",
+     "points": 1
+    }
+   ],
+   "explanation": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5."
+  },
+  {
+   "id": "st-u4-l2-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the variance and standard deviation of a discrete random variable and write the variance rule.",
+   "source_pages": "page 94-95",
+   "options": [],
+   "correct_answer": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، والتباين والانحراف المعياري كميتان موجبتان دائمًا.",
+   "rubric": [
+    {
+     "criterion": "تعريف التباين والرمز σ²",
+     "points": 2
+    },
+    {
+     "criterion": "القانون Σ xr² f(xr) − μ²",
+     "points": 1
+    },
+    {
+     "criterion": "الانحراف المعياري جذر التباين وموجب دائمًا",
+     "points": 1
+    }
+   ],
+   "explanation": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، و"
+  },
+  {
+   "id": "st-u4-l2-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If f(x) = (x + 4) ÷ 16 for x = −2, m, 1, 2, find m, then the mean and the variance.",
+   "source_pages": "page 95",
+   "options": [],
+   "correct_answer": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8، إذن التوقع μ = 5/8. ومجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2، إذن التباين σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+   "rubric": [
+    {
+     "criterion": "m = −1 من مجموع الاحتمالات",
+     "points": 2
+    },
+    {
+     "criterion": "التوقع 5/8",
+     "points": 1
+    },
+    {
+     "criterion": "التباين 135/64",
+     "points": 1
+    }
+   ],
+   "explanation": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 "
+  },
+  {
+   "id": "st-u4-l2-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why the coefficient of variation is needed and when the standard deviation is suitable for comparison.",
+   "source_pages": "page 95",
+   "options": [],
+   "correct_answer": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين المجموعتين فإن الانحراف المعياري لم يعد مناسبًا للمقارنة، ونتيجة لذلك نحتاج إلى مقياس نسبي للتشتت يتخلص من اختلاف الوحدات، ومعامل الاختلاف يمثل الحل المناسب لهذه المشكلة.",
+   "rubric": [
+    {
+     "criterion": "الانحراف المعياري بوحدات المتغير",
+     "points": 2
+    },
+    {
+     "criterion": "صلاحيته عند تماثل الوحدات والمتوسطات",
+     "points": 1
+    },
+    {
+     "criterion": "الحاجة لمقياس نسبي عند الاختلاف",
+     "points": 1
+    }
+   ],
+   "explanation": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين ال"
+  },
+  {
+   "id": "st-u4-l2-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If Σ xr² f(xr) = 10 and μ = 2, find the variance and the standard deviation.",
+   "source_pages": "page 94-95",
+   "options": [],
+   "correct_answer": "التباين σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6. والانحراف المعياري σ = √6 ≈ 2.45، لأن الانحراف المعياري هو الجذر التربيعي للتباين.",
+   "rubric": [
+    {
+     "criterion": "σ² = 10 − 4 = 6",
+     "points": 2
+    },
+    {
+     "criterion": "σ = √6",
+     "points": 1
+    },
+    {
+     "criterion": "الانحراف جذر التباين",
+     "points": 1
+    }
+   ],
+   "explanation": "التباين σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6. والانحراف المعياري σ = √6 ≈ 2.45، لأن الانحراف المعياري هو الجذر التربيعي للتباين."
+  },
+  {
+   "id": "st-u4-l2-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how to find a missing probability value in a probability distribution and why.",
+   "source_pages": "page 93-94",
+   "options": [],
+   "correct_answer": "نستخدم خاصية أن مجموع احتمالات توزيع المتغير العشوائي المنفصل يساوي 1، لأن قيم المتغير تغطي كل نتائج فضاء العينة وهي أحداث متنافية. فمثلًا إذا كان توزيع x = −1, 0, 1, 2, 3 واحتمالاته 0.3, 0.1, 0.1, a, 0.2 فإن 0.3 + 0.1 + 0.1 + a + 0.2 = 1 ومنها a + 0.7 = 1 فيكون a = 0.3. ويمكن أيضًا إيجاد قيمة مجهولة أخرى باستخدام قانون التوقع إذا كان التوقع معلومًا كما في مثال ٢.",
+   "rubric": [
+    {
+     "criterion": "مجموع الاحتمالات = 1",
+     "points": 2
+    },
+    {
+     "criterion": "التعويض وحل المعادلة",
+     "points": 1
+    },
+    {
+     "criterion": "استخدام قانون التوقع لقيمة أخرى",
+     "points": 1
+    }
+   ],
+   "explanation": "نستخدم خاصية أن مجموع احتمالات توزيع المتغير العشوائي المنفصل يساوي 1، لأن قيم المتغير تغطي كل نتائج فضاء العينة وهي أحداث متنافية. فمثلًا إذا كان توزيع x = −1, 0, 1, 2, 3 واحتمالاته 0.3, 0.1, 0.1, a, 0.2 فإن 0.3 + 0.1 +"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st-u4-l2-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا نحتاج التوقع والتباين للمتغير العشوائي؟",
+      "source_pages": "page 93",
+      "options": [
+       "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+       "لرسم شكل الانتشار",
+       "لحساب عدد عناصر فضاء العينة",
+       "لحساب الاحتمال الشرطي"
+      ],
+      "correct_index": 0,
+      "answer": "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+      "explanation": "لتحديد خصائص توزيع الاحتمال أو المقارنة بين مجتمعات مختلفة نحتاج معالم أساسية هي التوقع (المتوسط) والتباين.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لرسم شكل الانتشار",
+        "reason": "الاحتمال الشرطي موضوع آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لحساب عدد عناصر فضاء العينة",
+        "reason": "عدد العناصر يخص فضاء العينة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لحساب الاحتمال الشرطي",
+        "reason": "شكل الانتشار يخص الارتباط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٢، ما قيمة a؟",
+      "source_pages": "page 94",
+      "options": [
+       "0.2",
+       "0.3",
+       "0.1",
+       "0.8"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1، إذن a = 1 − 0.8 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "0.3 قيمة احتمال آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "0.1 قيمة احتمال آخر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 مجموع الاحتمالات المعلومة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما قيمة التوقع μ؟",
+      "source_pages": "page 95",
+      "options": [
+       "5/8",
+       "5/2",
+       "135/64",
+       "1"
+      ],
+      "correct_index": 0,
+      "answer": "5/8",
+      "explanation": "مجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5/2",
+        "reason": "5/2 هو مجموع xr² f(xr)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "135/64",
+        "reason": "135/64 هو التباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "1 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان Σ xr² f(xr) = 10 و μ = 2 فما التباين؟",
+      "source_pages": "page 94",
+      "options": [
+       "4",
+       "8",
+       "6",
+       "14"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "8 نتيجة طرح خاطئة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "14 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "14",
+        "reason": "4 هو مربع التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال السابق، ما Σ xr² f(xr)؟",
+      "source_pages": "page 94",
+      "options": [
+       "1.5",
+       "2",
+       "1",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "1.5",
+      "explanation": "Σ xr² f(xr) = 0(0.25) + 1(0.5) + 4(0.25) = 0 + 0.5 + 1 = 1.5.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "0.5 مجموع جزئي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "1 هو التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "2 أكبر قيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كانت قيمة a = 0.2.",
+      "source_pages": "page 93",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "مجموع الاحتمالات 0.3 + 0.1 + 0.1 + a + 0.2 = 1 يعطي a = 0.3."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كانت قيمة m = −1.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من مجموع الاحتمالات: (17 + m) ÷ 16 = 1 إذن m = −1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١، قيمة a = ______.",
+      "source_pages": "page 93",
+      "options": [],
+      "answers": [
+       "0.3",
+       "0,3"
+      ],
+      "explanation": "0.3 + 0.1 + 0.1 + a + 0.2 = 1 إذن a = 0.3."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، قيمة m = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "−1",
+       "-1",
+       "سالب واحد"
+      ],
+      "explanation": "(17 + m) ÷ 16 = 1 إذن m = −1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find a and b given x = 0, 1, 2, b, 6 with probabilities 0.1, 0.1, 0.3, a, 0.3 and expectation 3.5.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5.",
+      "rubric": [
+       {
+        "criterion": "a = 0.2",
+        "points": 2
+       },
+       {
+        "criterion": "معادلة التوقع 0.1 + 0.6 + 0.2b + 1.8 = 3.5",
+        "points": 1
+       },
+       {
+        "criterion": "b = 5",
+        "points": 1
+       }
+      ],
+      "explanation": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "بماذا يرمز للتوقع؟",
+      "source_pages": "page 93",
+      "options": [
+       "σ²",
+       "μ",
+       "f",
+       "σ"
+      ],
+      "correct_index": 1,
+      "answer": "μ",
+      "explanation": "التوقع يرمز له بالرمز μ ويقرأ (مو)، ويسمى أحيانًا المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "σ²",
+        "reason": "σ² رمز التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f",
+        "reason": "σ رمز الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ",
+        "reason": "f رمز دالة توزيع الاحتمال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٢، ما قيمة b؟",
+      "source_pages": "page 94",
+      "options": [
+       "2.5",
+       "4",
+       "5",
+       "6"
+      ],
+      "correct_index": 2,
+      "answer": "5",
+      "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5، إذن 0.2b = 1 و b = 5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.5",
+        "reason": "4 لا تحقق التوقع 3.5"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "6 هي قيمة أخرى في المدى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "2.5 هي نصف الفرق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما قيمة التباين σ²؟",
+      "source_pages": "page 95",
+      "options": [
+       "5/8",
+       "135/64",
+       "25/64",
+       "5/2"
+      ],
+      "correct_index": 1,
+      "answer": "135/64",
+      "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5/8",
+        "reason": "5/8 هو التوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25/64",
+        "reason": "5/2 هو مجموع xr² f(xr)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/2",
+        "reason": "25/64 هو مربع التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان التباين 9 فما الانحراف المعياري؟",
+      "source_pages": "page 95",
+      "options": [
+       "9",
+       "81",
+       "4.5",
+       "3"
+      ],
+      "correct_index": 3,
+      "answer": "3",
+      "explanation": "الانحراف المعياري هو الجذر التربيعي للتباين، أي √9 = 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "9",
+        "reason": "81 هو مربع التباين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "81",
+        "reason": "4.5 هو نصف التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4.5",
+        "reason": "9 هو التباين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال السابق، ما التباين؟",
+      "source_pages": "page 94",
+      "options": [
+       "1",
+       "0.5",
+       "2.5",
+       "1.5"
+      ],
+      "correct_index": 1,
+      "answer": "0.5",
+      "explanation": "σ² = 1.5 − 1² = 0.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "1 هو مربع التوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.5",
+        "reason": "1.5 هو مجموع المربعات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.5",
+        "reason": "2.5 نتيجة جمع خاطئة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان التوقع يساوي 1.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان التوقع 5/2.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التوقع = 10/16 = 5/8، أما 5/2 فهو مجموع xr² f(xr)."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١، التوقع = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "μ = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، التوقع = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "5/8"
+      ],
+      "explanation": "مجموع xr f(xr) = 10/16 = 5/8."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the variance and standard deviation of a discrete random variable and write the variance rule.",
+      "source_pages": "page 94-95",
+      "options": [],
+      "correct_answer": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، والتباين والانحراف المعياري كميتان موجبتان دائمًا.",
+      "rubric": [
+       {
+        "criterion": "تعريف التباين والرمز σ²",
+        "points": 2
+       },
+       {
+        "criterion": "القانون Σ xr² f(xr) − μ²",
+        "points": 1
+       },
+       {
+        "criterion": "الانحراف المعياري جذر التباين وموجب دائمًا",
+        "points": 1
+       }
+      ],
+      "explanation": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، و"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قانون التوقع للمتغير العشوائي المنفصل؟",
+      "source_pages": "page 93",
+      "options": [
+       "μ = Σ xr",
+       "μ = Σ f(xr)",
+       "μ = Σ xr² f(xr)",
+       "μ = Σ xr × f(xr)"
+      ],
+      "correct_index": 3,
+      "answer": "μ = Σ xr × f(xr)",
+      "explanation": "التوقع μ = Σ xr × f(xr) أي مجموع حواصل ضرب كل قيمة في احتمالها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "μ = Σ xr",
+        "reason": "بدون الضرب في الاحتمال غير صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "μ = Σ f(xr)",
+        "reason": "مجموع الاحتمالات يساوي 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = Σ xr² f(xr)",
+        "reason": "هذه صيغة مجموع المربعات المستخدمة في التباين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قانون التباين للمتغير العشوائي المنفصل؟",
+      "source_pages": "page 94",
+      "options": [
+       "σ² = Σ f(xr)",
+       "σ² = Σ xr² f(xr) − μ²",
+       "σ² = Σ xr f(xr)",
+       "σ² = μ² − Σ xr² f(xr)"
+      ],
+      "correct_index": 1,
+      "answer": "σ² = Σ xr² f(xr) − μ²",
+      "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "σ² = Σ f(xr)",
+        "reason": "الطرح معكوس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "σ² = Σ xr f(xr)",
+        "reason": "مجموع الاحتمالات يساوي 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ² = μ² − Σ xr² f(xr)",
+        "reason": "هذا قانون التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما مجموع xr² f(xr)؟",
+      "source_pages": "page 95",
+      "options": [
+       "40",
+       "5/8",
+       "5/2",
+       "135/64"
+      ],
+      "correct_index": 2,
+      "answer": "5/2",
+      "explanation": "مجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "40",
+        "reason": "5/8 هو التوقع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5/8",
+        "reason": "135/64 هو التباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "135/64",
+        "reason": "40 هو البسط قبل القسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان التوقع μ = 0 فماذا يعني ذلك عن القيم؟",
+      "source_pages": "page 93",
+      "options": [
+       "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+       "أن التوزيع غير صحيح",
+       "أن التباين صفر",
+       "أن كل القيم صفر"
+      ],
+      "correct_index": 0,
+      "answer": "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+      "explanation": "التوقع هو Σ xr f(xr)، فإذا كان صفرًا فمعناه أن هذا المجموع يساوي صفرًا، ولا يلزم أن تكون كل القيم صفرًا.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "أن التوزيع غير صحيح",
+        "reason": "ليست كل القيم صفرًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن التباين صفر",
+        "reason": "التوزيع يمكن أن يكون صحيحًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن كل القيم صفر",
+        "reason": "التباين قد يكون أكبر من صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي العبارات صحيحة عن التوقع والتباين؟",
+      "source_pages": "page 93",
+      "options": [
+       "كلاهما يقيس التشتت",
+       "كلاهما يقيس التمركز",
+       "التوقع يقيس التمركز والتباين يقيس التشتت",
+       "التباين هو المتوسط"
+      ],
+      "correct_index": 2,
+      "answer": "التوقع يقيس التمركز والتباين يقيس التشتت",
+      "explanation": "التوقع (المتوسط) يقيس القيمة التي تتمحور حولها القيم، والتباين يقيس تشتت القيم عن هذه القيمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كلاهما يقيس التشتت",
+        "reason": "التباين لا يقيس التمركز"
+       },
+       {
+        "option_index": 1,
+        "option_text": "كلاهما يقيس التمركز",
+        "reason": "التوقع لا يقيس التشتت"
+       },
+       {
+        "option_index": 3,
+        "option_text": "التباين هو المتوسط",
+        "reason": "التباين ليس المتوسط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كانت قيمة b = 5.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من قانون التوقع: 0.1 + 0.6 + 0.2b + 1.8 = 3.5 ومنها 0.2b = 1 و b = 5."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان التباين 135/64.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢، قيمة a = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "0.2",
+       "0,2"
+      ],
+      "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 0.2."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، التباين = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "135/64"
+      ],
+      "explanation": "σ² = 5/2 − 25/64 = 135/64."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If f(x) = (x + 4) ÷ 16 for x = −2, m, 1, 2, find m, then the mean and the variance.",
+      "source_pages": "page 95",
+      "options": [],
+      "correct_answer": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8، إذن التوقع μ = 5/8. ومجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2، إذن التباين σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+      "rubric": [
+       {
+        "criterion": "m = −1 من مجموع الاحتمالات",
+        "points": 2
+       },
+       {
+        "criterion": "التوقع 5/8",
+        "points": 1
+       },
+       {
+        "criterion": "التباين 135/64",
+        "points": 1
+       }
+      ],
+      "explanation": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 "
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يقيس التوقع؟",
+      "source_pages": "page 93",
+      "options": [
+       "عدد قيم المتغير",
+       "مجموع الاحتمالات",
+       "تشتت القيم عن المتوسط",
+       "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي"
+      ],
+      "correct_index": 3,
+      "answer": "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي",
+      "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عدد قيم المتغير",
+        "reason": "التشتت يقيسه التباين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مجموع الاحتمالات",
+        "reason": "عدد القيم من المدى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تشتت القيم عن المتوسط",
+        "reason": "المجموع يساوي 1 دائمًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما العلاقة بين الانحراف المعياري والتباين؟",
+      "source_pages": "page 95",
+      "options": [
+       "الانحراف المعياري هو مربع التباين",
+       "الانحراف المعياري هو الجذر التربيعي للتباين",
+       "الانحراف المعياري يساوي التباين",
+       "لا علاقة بينهما"
+      ],
+      "correct_index": 1,
+      "answer": "الانحراف المعياري هو الجذر التربيعي للتباين",
+      "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الانحراف المعياري هو مربع التباين",
+        "reason": "المربع عكس العلاقة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الانحراف المعياري يساوي التباين",
+        "reason": "التساوي غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا علاقة بينهما",
+        "reason": "العلاقة مباشرة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا نحتاج مقياسًا نسبيًا للتشتت؟",
+      "source_pages": "page 95",
+      "options": [
+       "لأن الانحراف المعياري دائمًا سالب",
+       "لأن التباين يساوي صفرًا",
+       "لأن التوقع غير معروف",
+       "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات"
+      ],
+      "correct_index": 3,
+      "answer": "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات",
+      "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة بين مجموعتين بنفس الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا وهو معامل الاختلاف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لأن الانحراف المعياري دائمًا سالب",
+        "reason": "الانحراف المعياري موجب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "لأن التباين يساوي صفرًا",
+        "reason": "التباين ليس صفرًا دائمًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لأن التوقع غير معروف",
+        "reason": "التوقع قابل للحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما مجموع احتمالات توزيع المتغير العشوائي المنفصل؟",
+      "source_pages": "page 93",
+      "options": [
+       "0",
+       "1",
+       "μ",
+       "σ²"
+      ],
+      "correct_index": 1,
+      "answer": "1",
+      "explanation": "من خصائص توزيع الاحتمال أن مجموع الاحتمالات يساوي 1، وهو ما نستخدمه لإيجاد القيم المجهولة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "الصفر غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ",
+        "reason": "μ هو التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ²",
+        "reason": "σ² هو التباين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان الانحراف المعياري 2.5 فما التباين؟",
+      "source_pages": "page 95",
+      "options": [
+       "5",
+       "1.25",
+       "25",
+       "6.25"
+      ],
+      "correct_index": 3,
+      "answer": "6.25",
+      "explanation": "التباين = مربع الانحراف المعياري = 2.5² = 6.25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "5 هو الضعف"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.25",
+        "reason": "1.25 هو النصف"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25",
+        "reason": "25 مربع 5"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون التباين هو σ² = Σ xr² f(xr) − μ².",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الانحراف المعياري يصلح للمقارنة بين مجموعتين بوحدات قياس مختلفة.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة عند تماثل الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا هو معامل الاختلاف."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢، قيمة b = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5 إذن b = 5."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المقياس النسبي للتشتت الذي يحل مشكلة اختلاف الوحدات يسمى معامل ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "الاختلاف",
+       "variation"
+      ],
+      "explanation": "معامل الاختلاف مقياس نسبي للتشتت يساعد على التخلص من اختلاف وحدات القياس."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the coefficient of variation is needed and when the standard deviation is suitable for comparison.",
+      "source_pages": "page 95",
+      "options": [],
+      "correct_answer": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين المجموعتين فإن الانحراف المعياري لم يعد مناسبًا للمقارنة، ونتيجة لذلك نحتاج إلى مقياس نسبي للتشتت يتخلص من اختلاف الوحدات، ومعامل الاختلاف يمثل الحل المناسب لهذه المشكلة.",
+      "rubric": [
+       {
+        "criterion": "الانحراف المعياري بوحدات المتغير",
+        "points": 2
+       },
+       {
+        "criterion": "صلاحيته عند تماثل الوحدات والمتوسطات",
+        "points": 1
+       },
+       {
+        "criterion": "الحاجة لمقياس نسبي عند الاختلاف",
+        "points": 1
+       }
+      ],
+      "explanation": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين ال"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q05",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ١، ما قيمة a؟",
+      "source_pages": "page 93",
+      "options": [
+       "0.7",
+       "0.3",
+       "0.2",
+       "0.1"
+      ],
+      "correct_index": 1,
+      "answer": "0.3",
+      "explanation": "مجموع الاحتمالات يساوي 1، فـ 0.3 + 0.1 + 0.1 + a + 0.2 = 1 ومنها a = 0.3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.7",
+        "reason": "0.1 قيمة احتمال آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.2",
+        "reason": "0.7 هو مجموع الاحتمالات المعلومة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.1",
+        "reason": "0.2 غير صحيحة لهذا المثال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q11",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما إشارة التباين والانحراف المعياري؟",
+      "source_pages": "page 95",
+      "options": [
+       "أحدهما سالب",
+       "يتغيران حسب البيانات",
+       "موجبان دائمًا",
+       "سالبان دائمًا"
+      ],
+      "correct_index": 2,
+      "answer": "موجبان دائمًا",
+      "explanation": "من الملاحظ أن التباين والانحراف المعياري كميتان موجبتان دائمًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أحدهما سالب",
+        "reason": "لا يكونان سالبين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "يتغيران حسب البيانات",
+        "reason": "الاثنان موجبان"
+       },
+       {
+        "option_index": 3,
+        "option_text": "سالبان دائمًا",
+        "reason": "الإشارة ثابتة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q17",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما المقياس الذي يحل مشكلة اختلاف وحدات القياس في المقارنة؟",
+      "source_pages": "page 95",
+      "options": [
+       "معامل الاختلاف",
+       "التوقع",
+       "مجموع الاحتمالات",
+       "مدى المتغير"
+      ],
+      "correct_index": 0,
+      "answer": "معامل الاختلاف",
+      "explanation": "معامل الاختلاف مقياس نسبي للتشتت يساعد على التخلص من اختلاف وحدات القياس في المقارنة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "التوقع",
+        "reason": "مجموع الاحتمالات يساوي 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مجموع الاحتمالات",
+        "reason": "المدى مقياس تشتت مطلق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مدى المتغير",
+        "reason": "التوقع متوسط لا مقياس تشتت نسبي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q23",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١، ما الخطوة الأولى لحساب التوقع؟",
+      "source_pages": "page 93-94",
+      "options": [
+       "رسم التوزيع",
+       "حساب التباين",
+       "إيجاد القيمة المجهولة a من مجموع الاحتمالات",
+       "حساب الانحراف المعياري"
+      ],
+      "correct_index": 2,
+      "answer": "إيجاد القيمة المجهولة a من مجموع الاحتمالات",
+      "explanation": "أولًا نوجد a من مجموع الاحتمالات = 1، ثم نطبق قانون التوقع.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "رسم التوزيع",
+        "reason": "التباين خطوة تالية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "حساب التباين",
+        "reason": "الانحراف المعياري خطوة تالية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حساب الانحراف المعياري",
+        "reason": "الرسم ليس شرطًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q29",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل.",
+      "source_pages": "page 93",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل ويسمى المتوسط."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q35",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الانحراف المعياري هو مربع التباين.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ²، وليس مربعه."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q41",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يرمز للتوقع (المتوسط) بالرمز ______.",
+      "source_pages": "page 93",
+      "options": [],
+      "answers": [
+       "μ",
+       "مو",
+       "mu"
+      ],
+      "explanation": "التوقع يرمز له بالرمز μ ويقرأ (مو)."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q47",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "التباين σ² = Σ xr² f(xr) − ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "μ²",
+       "μ^2",
+       "مو تربيع"
+      ],
+      "explanation": "التباين = مجموع مربعات القيم مضروبة في احتمالاتها ناقص مربع التوقع."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q53",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the expectation of a discrete random variable and write its rule.",
+      "source_pages": "page 93",
+      "options": [],
+      "correct_answer": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى أحيانًا المتوسط ويرمز له بالرمز μ. وإذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f ومداه {x1, x2, …, xn} باحتمالات f(x1), f(x2), …, f(xn) فإن التوقع يعطى بالعلاقة μ = Σ xr f(xr) = x1 f(x1) + x2 f(x2) + … + xn f(xn).",
+      "rubric": [
+       {
+        "criterion": "تعريف التوقع والمتوسط",
+        "points": 2
+       },
+       {
+        "criterion": "الرمز μ",
+        "points": 1
+       },
+       {
+        "criterion": "القانون μ = Σ xr f(xr)",
+        "points": 1
+       }
+      ],
+      "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى أحيانًا المتوسط ويرمز له بالرمز μ. وإذا كان X متغيرًا عشوائيًا منفصلًا دالة توزيع احتماله f ومداه {x1, x2, …, xn} باحتمالات f(x1), f(x2), …, f(x"
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q59",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If Σ xr² f(xr) = 10 and μ = 2, find the variance and the standard deviation.",
+      "source_pages": "page 94-95",
+      "options": [],
+      "correct_answer": "التباين σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6. والانحراف المعياري σ = √6 ≈ 2.45، لأن الانحراف المعياري هو الجذر التربيعي للتباين.",
+      "rubric": [
+       {
+        "criterion": "σ² = 10 − 4 = 6",
+        "points": 2
+       },
+       {
+        "criterion": "σ = √6",
+        "points": 1
+       },
+       {
+        "criterion": "الانحراف جذر التباين",
+        "points": 1
+       }
+      ],
+      "explanation": "التباين σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6. والانحراف المعياري σ = √6 ≈ 2.45، لأن الانحراف المعياري هو الجذر التربيعي للتباين."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q06",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ١، ما قيمة التوقع؟",
+      "source_pages": "page 94",
+      "options": [
+       "1.5",
+       "0.3",
+       "0",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.5",
+        "reason": "الصفر غير صحيحة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "1.5 غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "0.3 قيمة احتمال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q12",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما قيمة m؟",
+      "source_pages": "page 95",
+      "options": [
+       "3",
+       "1",
+       "−2",
+       "−1"
+      ],
+      "correct_index": 3,
+      "answer": "−1",
+      "explanation": "(17 + m) ÷ 16 = 1، إذن 17 + m = 16 و m = −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "−2 قيمة أخرى في المدى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "1 لا تحقق المجموع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2",
+        "reason": "3 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q18",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان التوقع μ = 2 فما قيمة Σ xr f(xr)؟",
+      "source_pages": "page 93",
+      "options": [
+       "0",
+       "2",
+       "4",
+       "1"
+      ],
+      "correct_index": 1,
+      "answer": "2",
+      "explanation": "التوقع هو نفسه Σ xr f(xr)، فقيمته 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "1 مجموع الاحتمالات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "الصفر غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "4 هو مربع التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q24",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان X متغيرًا منفصلًا بمدى {0, 1, 2} واحتمالات 0.25 و0.5 و0.25 فما التوقع؟",
+      "source_pages": "page 93",
+      "options": [
+       "0.5",
+       "1.5",
+       "2",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "μ = 0(0.25) + 1(0.5) + 2(0.25) = 0 + 0.5 + 0.5 = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "0.5 مجموع جزئي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.5",
+        "reason": "1.5 غير صحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2",
+        "reason": "2 أكبر قيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q30",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون التوقع هو μ = Σ xr f(xr).",
+      "source_pages": "page 93",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التوقع μ = Σ xr × f(xr) من r = 1 إلى n، أي مجموع حواصل ضرب القيم في احتمالاتها."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q36",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التباين والانحراف المعياري موجبان دائمًا.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من الملاحظ أن التباين والانحراف المعياري كميتان موجبتان دائمًا."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q42",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "التوقع μ = Σ xr × ______.",
+      "source_pages": "page 93",
+      "options": [],
+      "answers": [
+       "f(xr)",
+       "f(x)",
+       "p(xr)"
+      ],
+      "explanation": "التوقع = مجموع حواصل ضرب كل قيمة في احتمالها f(xr)."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q48",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الانحراف المعياري هو الجذر التربيعي لـ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "التباين",
+       "σ²",
+       "variance"
+      ],
+      "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ²."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q54",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find a and the expectation from the distribution x = −1, 0, 1, 2, 3 with probabilities 0.3, 0.1, 0.1, a, 0.2.",
+      "source_pages": "page 93-94",
+      "options": [],
+      "correct_answer": "أولًا من مجموع الاحتمالات: 0.3 + 0.1 + 0.1 + a + 0.2 = 1، أي a + 0.7 = 1، إذن a = 0.3. ثانيًا التوقع μ = (−1)(0.3) + (0)(0.1) + (1)(0.1) + (2)(0.3) + (3)(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1.",
+      "rubric": [
+       {
+        "criterion": "a = 0.3 من مجموع الاحتمالات",
+        "points": 2
+       },
+       {
+        "criterion": "تطبيق قانون التوقع",
+        "points": 1
+       },
+       {
+        "criterion": "μ = 1",
+        "points": 1
+       }
+      ],
+      "explanation": "أولًا من مجموع الاحتمالات: 0.3 + 0.1 + 0.1 + a + 0.2 = 1، أي a + 0.7 = 1، إذن a = 0.3. ثانيًا التوقع μ = (−1)(0.3) + (0)(0.1) + (1)(0.1) + (2)(0.3) + (3)(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q60",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how to find a missing probability value in a probability distribution and why.",
+      "source_pages": "page 93-94",
+      "options": [],
+      "correct_answer": "نستخدم خاصية أن مجموع احتمالات توزيع المتغير العشوائي المنفصل يساوي 1، لأن قيم المتغير تغطي كل نتائج فضاء العينة وهي أحداث متنافية. فمثلًا إذا كان توزيع x = −1, 0, 1, 2, 3 واحتمالاته 0.3, 0.1, 0.1, a, 0.2 فإن 0.3 + 0.1 + 0.1 + a + 0.2 = 1 ومنها a + 0.7 = 1 فيكون a = 0.3. ويمكن أيضًا إيجاد قيمة مجهولة أخرى باستخدام قانون التوقع إذا كان التوقع معلومًا كما في مثال ٢.",
+      "rubric": [
+       {
+        "criterion": "مجموع الاحتمالات = 1",
+        "points": 2
+       },
+       {
+        "criterion": "التعويض وحل المعادلة",
+        "points": 1
+       },
+       {
+        "criterion": "استخدام قانون التوقع لقيمة أخرى",
+        "points": 1
+       }
+      ],
+      "explanation": "نستخدم خاصية أن مجموع احتمالات توزيع المتغير العشوائي المنفصل يساوي 1، لأن قيم المتغير تغطي كل نتائج فضاء العينة وهي أحداث متنافية. فمثلًا إذا كان توزيع x = −1, 0, 1, 2, 3 واحتمالاته 0.3, 0.1, 0.1, a, 0.2 فإن 0.3 + 0.1 +"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam7",
+   "level": 7,
+   "level_label": "الاختبار النهائي للدرس",
+   "title": "امتحان المستوى السابع — الاختبار النهائي للدرس",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٢، ما قيمة a؟",
+      "source_pages": "page 94",
+      "options": [
+       "0.2",
+       "0.3",
+       "0.1",
+       "0.8"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1، إذن a = 1 − 0.8 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "0.3 قيمة احتمال آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "0.1 قيمة احتمال آخر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 مجموع الاحتمالات المعلومة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما قيمة التوقع μ؟",
+      "source_pages": "page 95",
+      "options": [
+       "5/8",
+       "5/2",
+       "135/64",
+       "1"
+      ],
+      "correct_index": 0,
+      "answer": "5/8",
+      "explanation": "مجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5/2",
+        "reason": "5/2 هو مجموع xr² f(xr)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "135/64",
+        "reason": "135/64 هو التباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "1 غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان Σ xr² f(xr) = 10 و μ = 2 فما التباين؟",
+      "source_pages": "page 94",
+      "options": [
+       "4",
+       "8",
+       "6",
+       "14"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "σ² = Σ xr² f(xr) − μ² = 10 − 4 = 6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "8 نتيجة طرح خاطئة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "14 نتيجة جمع خاطئة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "14",
+        "reason": "4 هو مربع التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال السابق، ما Σ xr² f(xr)؟",
+      "source_pages": "page 94",
+      "options": [
+       "1.5",
+       "2",
+       "1",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "1.5",
+      "explanation": "Σ xr² f(xr) = 0(0.25) + 1(0.5) + 4(0.25) = 0 + 0.5 + 1 = 1.5.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "0.5 مجموع جزئي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "1 هو التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "2 أكبر قيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كانت قيمة a = 0.2.",
+      "source_pages": "page 93",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "مجموع الاحتمالات 0.3 + 0.1 + 0.1 + a + 0.2 = 1 يعطي a = 0.3."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كانت قيمة m = −1.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من مجموع الاحتمالات: (17 + m) ÷ 16 = 1 إذن m = −1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١، قيمة a = ______.",
+      "source_pages": "page 93",
+      "options": [],
+      "answers": [
+       "0.3",
+       "0,3"
+      ],
+      "explanation": "0.3 + 0.1 + 0.1 + a + 0.2 = 1 إذن a = 0.3."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، قيمة m = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "−1",
+       "-1",
+       "سالب واحد"
+      ],
+      "explanation": "(17 + m) ÷ 16 = 1 إذن m = −1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find a and b given x = 0, 1, 2, b, 6 with probabilities 0.1, 0.1, 0.3, a, 0.3 and expectation 3.5.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5.",
+      "rubric": [
+       {
+        "criterion": "a = 0.2",
+        "points": 2
+       },
+       {
+        "criterion": "معادلة التوقع 0.1 + 0.6 + 0.2b + 1.8 = 3.5",
+        "points": 1
+       },
+       {
+        "criterion": "b = 5",
+        "points": 1
+       }
+      ],
+      "explanation": "من مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 1 − 0.8 = 0.2. ومن قانون التوقع: (0)(0.1) + (1)(0.1) + (2)(0.3) + b(0.2) + (6)(0.3) = 3.5، أي 0 + 0.1 + 0.6 + 0.2b + 1.8 = 3.5، ومنها 0.2b = 1 إذن b = 5."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا نحتاج التوقع والتباين للمتغير العشوائي؟",
+      "source_pages": "page 93",
+      "options": [
+       "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+       "لرسم شكل الانتشار",
+       "لحساب عدد عناصر فضاء العينة",
+       "لحساب الاحتمال الشرطي"
+      ],
+      "correct_index": 0,
+      "answer": "لتحديد خصائص توزيع الاحتمال والمقارنة بين المجتمعات",
+      "explanation": "لتحديد خصائص توزيع الاحتمال أو المقارنة بين مجتمعات مختلفة نحتاج معالم أساسية هي التوقع (المتوسط) والتباين.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لرسم شكل الانتشار",
+        "reason": "الاحتمال الشرطي موضوع آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لحساب عدد عناصر فضاء العينة",
+        "reason": "عدد العناصر يخص فضاء العينة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لحساب الاحتمال الشرطي",
+        "reason": "شكل الانتشار يخص الارتباط"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam8",
+   "level": 8,
+   "level_label": "تدريب مكثف",
+   "title": "امتحان المستوى الثامن — تدريب مكثف",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 25,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٢، ما قيمة b؟",
+      "source_pages": "page 94",
+      "options": [
+       "2.5",
+       "4",
+       "5",
+       "6"
+      ],
+      "correct_index": 2,
+      "answer": "5",
+      "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5، إذن 0.2b = 1 و b = 5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.5",
+        "reason": "4 لا تحقق التوقع 3.5"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "6 هي قيمة أخرى في المدى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "2.5 هي نصف الفرق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما قيمة التباين σ²؟",
+      "source_pages": "page 95",
+      "options": [
+       "5/8",
+       "135/64",
+       "25/64",
+       "5/2"
+      ],
+      "correct_index": 1,
+      "answer": "135/64",
+      "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5/8",
+        "reason": "5/8 هو التوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25/64",
+        "reason": "5/2 هو مجموع xr² f(xr)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/2",
+        "reason": "25/64 هو مربع التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان التباين 9 فما الانحراف المعياري؟",
+      "source_pages": "page 95",
+      "options": [
+       "9",
+       "81",
+       "4.5",
+       "3"
+      ],
+      "correct_index": 3,
+      "answer": "3",
+      "explanation": "الانحراف المعياري هو الجذر التربيعي للتباين، أي √9 = 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "9",
+        "reason": "81 هو مربع التباين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "81",
+        "reason": "4.5 هو نصف التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4.5",
+        "reason": "9 هو التباين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المثال السابق، ما التباين؟",
+      "source_pages": "page 94",
+      "options": [
+       "1",
+       "0.5",
+       "2.5",
+       "1.5"
+      ],
+      "correct_index": 1,
+      "answer": "0.5",
+      "explanation": "σ² = 1.5 − 1² = 0.5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "1 هو مربع التوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.5",
+        "reason": "1.5 هو مجموع المربعات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.5",
+        "reason": "2.5 نتيجة جمع خاطئة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ١ كان التوقع يساوي 1.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان التوقع 5/2.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التوقع = 10/16 = 5/8، أما 5/2 فهو مجموع xr² f(xr)."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ١، التوقع = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "1",
+       "واحد"
+      ],
+      "explanation": "μ = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، التوقع = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "5/8"
+      ],
+      "explanation": "مجموع xr f(xr) = 10/16 = 5/8."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the variance and standard deviation of a discrete random variable and write the variance rule.",
+      "source_pages": "page 94-95",
+      "options": [],
+      "correct_answer": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، والتباين والانحراف المعياري كميتان موجبتان دائمًا.",
+      "rubric": [
+       {
+        "criterion": "تعريف التباين والرمز σ²",
+        "points": 2
+       },
+       {
+        "criterion": "القانون Σ xr² f(xr) − μ²",
+        "points": 1
+       },
+       {
+        "criterion": "الانحراف المعياري جذر التباين وموجب دائمًا",
+        "points": 1
+       }
+      ],
+      "explanation": "التباين للمتغير العشوائي المنفصل يقيس مقدار تشتت قيم المتغير عن قيمته المتوقعة، ويرمز له بالرمز σ²، ويعطى بالعلاقة σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n. والانحراف المعياري هو الجذر التربيعي للتباين ويرمز له بالرمز σ، و"
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "بماذا يرمز للتوقع؟",
+      "source_pages": "page 93",
+      "options": [
+       "σ²",
+       "μ",
+       "f",
+       "σ"
+      ],
+      "correct_index": 1,
+      "answer": "μ",
+      "explanation": "التوقع يرمز له بالرمز μ ويقرأ (مو)، ويسمى أحيانًا المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "σ²",
+        "reason": "σ² رمز التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f",
+        "reason": "σ رمز الانحراف المعياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ",
+        "reason": "f رمز دالة توزيع الاحتمال"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam9",
+   "level": 9,
+   "level_label": "امتحان نموذجي",
+   "title": "امتحان المستوى التاسع — امتحان نموذجي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قانون التباين للمتغير العشوائي المنفصل؟",
+      "source_pages": "page 94",
+      "options": [
+       "σ² = Σ f(xr)",
+       "σ² = Σ xr² f(xr) − μ²",
+       "σ² = Σ xr f(xr)",
+       "σ² = μ² − Σ xr² f(xr)"
+      ],
+      "correct_index": 1,
+      "answer": "σ² = Σ xr² f(xr) − μ²",
+      "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "σ² = Σ f(xr)",
+        "reason": "الطرح معكوس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "σ² = Σ xr f(xr)",
+        "reason": "مجموع الاحتمالات يساوي 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ² = μ² − Σ xr² f(xr)",
+        "reason": "هذا قانون التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ٣، ما مجموع xr² f(xr)؟",
+      "source_pages": "page 95",
+      "options": [
+       "40",
+       "5/8",
+       "5/2",
+       "135/64"
+      ],
+      "correct_index": 2,
+      "answer": "5/2",
+      "explanation": "مجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "40",
+        "reason": "5/8 هو التوقع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5/8",
+        "reason": "135/64 هو التباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "135/64",
+        "reason": "40 هو البسط قبل القسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان التوقع μ = 0 فماذا يعني ذلك عن القيم؟",
+      "source_pages": "page 93",
+      "options": [
+       "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+       "أن التوزيع غير صحيح",
+       "أن التباين صفر",
+       "أن كل القيم صفر"
+      ],
+      "correct_index": 0,
+      "answer": "أن مجموع حواصل ضرب القيم في احتمالاتها يساوي صفرًا",
+      "explanation": "التوقع هو Σ xr f(xr)، فإذا كان صفرًا فمعناه أن هذا المجموع يساوي صفرًا، ولا يلزم أن تكون كل القيم صفرًا.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "أن التوزيع غير صحيح",
+        "reason": "ليست كل القيم صفرًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن التباين صفر",
+        "reason": "التوزيع يمكن أن يكون صحيحًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن كل القيم صفر",
+        "reason": "التباين قد يكون أكبر من صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي العبارات صحيحة عن التوقع والتباين؟",
+      "source_pages": "page 93",
+      "options": [
+       "كلاهما يقيس التشتت",
+       "كلاهما يقيس التمركز",
+       "التوقع يقيس التمركز والتباين يقيس التشتت",
+       "التباين هو المتوسط"
+      ],
+      "correct_index": 2,
+      "answer": "التوقع يقيس التمركز والتباين يقيس التشتت",
+      "explanation": "التوقع (المتوسط) يقيس القيمة التي تتمحور حولها القيم، والتباين يقيس تشتت القيم عن هذه القيمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كلاهما يقيس التشتت",
+        "reason": "التباين لا يقيس التمركز"
+       },
+       {
+        "option_index": 1,
+        "option_text": "كلاهما يقيس التمركز",
+        "reason": "التوقع لا يقيس التشتت"
+       },
+       {
+        "option_index": 3,
+        "option_text": "التباين هو المتوسط",
+        "reason": "التباين ليس المتوسط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٢ كانت قيمة b = 5.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من قانون التوقع: 0.1 + 0.6 + 0.2b + 1.8 = 3.5 ومنها 0.2b = 1 و b = 5."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال ٣ كان التباين 135/64.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢، قيمة a = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "0.2",
+       "0,2"
+      ],
+      "explanation": "0.1 + 0.1 + 0.3 + a + 0.3 = 1 إذن a = 0.2."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٣، التباين = ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "135/64"
+      ],
+      "explanation": "σ² = 5/2 − 25/64 = 135/64."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If f(x) = (x + 4) ÷ 16 for x = −2, m, 1, 2, find m, then the mean and the variance.",
+      "source_pages": "page 95",
+      "options": [],
+      "correct_answer": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8، إذن التوقع μ = 5/8. ومجموع xr² f(xr) = (8 + 3 + 5 + 24) ÷ 16 = 40/16 = 5/2، إذن التباين σ² = 5/2 − (5/8)² = 5/2 − 25/64 = 135/64.",
+      "rubric": [
+       {
+        "criterion": "m = −1 من مجموع الاحتمالات",
+        "points": 2
+       },
+       {
+        "criterion": "التوقع 5/8",
+        "points": 1
+       },
+       {
+        "criterion": "التباين 135/64",
+        "points": 1
+       }
+      ],
+      "explanation": "من مجموع الاحتمالات: 2/16 + (m + 4)/16 + 5/16 + 6/16 = 1، أي (17 + m) ÷ 16 = 1، إذن m = −1. وبعد حساب الجدول يكون f(−2) = 2/16 و f(−1) = 3/16 و f(1) = 5/16 و f(2) = 6/16. ومجموع xr f(xr) = (−4 − 3 + 5 + 12) ÷ 16 = 10/16 "
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قانون التوقع للمتغير العشوائي المنفصل؟",
+      "source_pages": "page 93",
+      "options": [
+       "μ = Σ xr",
+       "μ = Σ f(xr)",
+       "μ = Σ xr² f(xr)",
+       "μ = Σ xr × f(xr)"
+      ],
+      "correct_index": 3,
+      "answer": "μ = Σ xr × f(xr)",
+      "explanation": "التوقع μ = Σ xr × f(xr) أي مجموع حواصل ضرب كل قيمة في احتمالها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "μ = Σ xr",
+        "reason": "بدون الضرب في الاحتمال غير صحيح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "μ = Σ f(xr)",
+        "reason": "مجموع الاحتمالات يساوي 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = Σ xr² f(xr)",
+        "reason": "هذه صيغة مجموع المربعات المستخدمة في التباين"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-u4-l2-exam10",
+   "level": 10,
+   "level_label": "الإتقان",
+   "title": "امتحان المستوى العاشر — الإتقان",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 30,
+   "questions": [
+    {
+     "question_id": "st-u4-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما العلاقة بين الانحراف المعياري والتباين؟",
+      "source_pages": "page 95",
+      "options": [
+       "الانحراف المعياري هو مربع التباين",
+       "الانحراف المعياري هو الجذر التربيعي للتباين",
+       "الانحراف المعياري يساوي التباين",
+       "لا علاقة بينهما"
+      ],
+      "correct_index": 1,
+      "answer": "الانحراف المعياري هو الجذر التربيعي للتباين",
+      "explanation": "الانحراف المعياري σ هو الجذر التربيعي للتباين σ².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الانحراف المعياري هو مربع التباين",
+        "reason": "المربع عكس العلاقة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الانحراف المعياري يساوي التباين",
+        "reason": "التساوي غير صحيح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا علاقة بينهما",
+        "reason": "العلاقة مباشرة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا نحتاج مقياسًا نسبيًا للتشتت؟",
+      "source_pages": "page 95",
+      "options": [
+       "لأن الانحراف المعياري دائمًا سالب",
+       "لأن التباين يساوي صفرًا",
+       "لأن التوقع غير معروف",
+       "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات"
+      ],
+      "correct_index": 3,
+      "answer": "لأن الانحراف المعياري يقاس بوحدات المتغير ولا يصلح للمقارنة عند اختلاف الوحدات أو المتوسطات",
+      "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة بين مجموعتين بنفس الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا وهو معامل الاختلاف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لأن الانحراف المعياري دائمًا سالب",
+        "reason": "الانحراف المعياري موجب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "لأن التباين يساوي صفرًا",
+        "reason": "التباين ليس صفرًا دائمًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لأن التوقع غير معروف",
+        "reason": "التوقع قابل للحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما مجموع احتمالات توزيع المتغير العشوائي المنفصل؟",
+      "source_pages": "page 93",
+      "options": [
+       "0",
+       "1",
+       "μ",
+       "σ²"
+      ],
+      "correct_index": 1,
+      "answer": "1",
+      "explanation": "من خصائص توزيع الاحتمال أن مجموع الاحتمالات يساوي 1، وهو ما نستخدمه لإيجاد القيم المجهولة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "الصفر غير صحيح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ",
+        "reason": "μ هو التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ²",
+        "reason": "σ² هو التباين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان الانحراف المعياري 2.5 فما التباين؟",
+      "source_pages": "page 95",
+      "options": [
+       "5",
+       "1.25",
+       "25",
+       "6.25"
+      ],
+      "correct_index": 3,
+      "answer": "6.25",
+      "explanation": "التباين = مربع الانحراف المعياري = 2.5² = 6.25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "5 هو الضعف"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.25",
+        "reason": "1.25 هو النصف"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25",
+        "reason": "25 مربع 5"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون التباين هو σ² = Σ xr² f(xr) − μ².",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "التباين σ² = Σ xr² × f(xr) − μ² من r = 1 إلى n."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الانحراف المعياري يصلح للمقارنة بين مجموعتين بوحدات قياس مختلفة.",
+      "source_pages": "page 95",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الانحراف المعياري يقاس بوحدات المتغير نفسه، فيصلح للمقارنة عند تماثل الوحدات والمتوسطات، وعند اختلافها نحتاج مقياسًا نسبيًا هو معامل الاختلاف."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ٢، قيمة b = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5 إذن b = 5."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "المقياس النسبي للتشتت الذي يحل مشكلة اختلاف الوحدات يسمى معامل ______.",
+      "source_pages": "page 95",
+      "options": [],
+      "answers": [
+       "الاختلاف",
+       "variation"
+      ],
+      "explanation": "معامل الاختلاف مقياس نسبي للتشتت يساعد على التخلص من اختلاف وحدات القياس."
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the coefficient of variation is needed and when the standard deviation is suitable for comparison.",
+      "source_pages": "page 95",
+      "options": [],
+      "correct_answer": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين المجموعتين فإن الانحراف المعياري لم يعد مناسبًا للمقارنة، ونتيجة لذلك نحتاج إلى مقياس نسبي للتشتت يتخلص من اختلاف الوحدات، ومعامل الاختلاف يمثل الحل المناسب لهذه المشكلة.",
+      "rubric": [
+       {
+        "criterion": "الانحراف المعياري بوحدات المتغير",
+        "points": 2
+       },
+       {
+        "criterion": "صلاحيته عند تماثل الوحدات والمتوسطات",
+        "points": 1
+       },
+       {
+        "criterion": "الحاجة لمقياس نسبي عند الاختلاف",
+        "points": 1
+       }
+      ],
+      "explanation": "الانحراف المعياري يقاس بوحدات قياس المتغير نفسه سواء كانت درجات أو أمتار أو كيلوجرامات، ولذلك يصلح كمقياس للمقارنة بين مجموعتين لهما نفس وحدات القياس ونفس المتوسطات. أما إذا اختلفت وحدات القياس أو اختلفت المتوسطات بين ال"
+     }
+    },
+    {
+     "question_id": "st-u4-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "st-u4-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يقيس التوقع؟",
+      "source_pages": "page 93",
+      "options": [
+       "عدد قيم المتغير",
+       "مجموع الاحتمالات",
+       "تشتت القيم عن المتوسط",
+       "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي"
+      ],
+      "correct_index": 3,
+      "answer": "القيمة التي تتمحور حولها معظم قيم المتغير العشوائي",
+      "explanation": "التوقع هو القيمة التي تتمركز حولها معظم قيم المتغير العشوائي المنفصل، ويسمى المتوسط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عدد قيم المتغير",
+        "reason": "التشتت يقيسه التباين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مجموع الاحتمالات",
+        "reason": "عدد القيم من المدى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تشتت القيم عن المتوسط",
+        "reason": "المجموع يساوي 1 دائمًا"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
