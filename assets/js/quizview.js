@@ -229,7 +229,7 @@
           ? '<div class="fb-a">إجابتك: <b dir="auto">' + esc(String(Q.chosen == null || Q.chosen === '' ? '—' : Q.chosen)) + '</b></div>'
           : '') +
         (!ok ? '<div class="fb-a">الإجابة الصح: <b dir="auto">' + esc(q.answerText) + '</b></div>' : '') +
-        (!ok && chosenWrong && chosenWrong.reason
+        (!ok && chosenWrong && chosenWrong.reason && !chosenWrong.generic && chosenWrong.reason.trim() !== 'غير صحيح؛ لا يطابق ما ورد في الدرس.'
           ? '<div class="fb-why"><b>ليه اختيار «<span dir="auto">' + esc(chosenWrong.option_text || '') + '</span>» غلط؟</b>' +
             '<span dir="auto">' + esc(chosenWrong.reason) + '</span></div>'
           : '') +
