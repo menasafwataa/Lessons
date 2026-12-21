@@ -308,6 +308,27 @@
     return DR.arNum(n) + ' ' + many;
   };
 
+
+  /* كل أرقام الواجهة عربي-هندي. بنسيب محتوى الشرح والأسئلة والنص الإنجليزي زي ما هو. */
+  const KEEP_LATIN = '.ex-body,.ex-sec,.ex-table,.q,.q-opt,.qt,.opt,[dir="ltr"],input,textarea,code,.code';
+  DR.fixDigits = function (root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!/[0-9]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        let el = node.parentElement;
+        while (el) {
+          if (el.matches && el.matches(KEEP_LATIN)) return NodeFilter.FILTER_REJECT;
+          el = el.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const list = [];
+    while (walker.nextNode()) list.push(walker.currentNode);
+    list.forEach(function (n) { n.nodeValue = DR.arNum(n.nodeValue); });
+  };
+
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '').replace(/\?.*$/, '');
     const parts = raw.split('/').filter(Boolean);
@@ -478,6 +499,7 @@
     app.innerHTML = html + (DR.tabbed[r.name] ? navHTML(r.name) : '');
     document.body.setAttribute('data-screen', r.name);
     if (DR.after[r.name]) DR.after[r.name](r.arg);
+    DR.fixDigits(app);
     window.scrollTo(0, 0);
     app.scrollTop = 0;
   };

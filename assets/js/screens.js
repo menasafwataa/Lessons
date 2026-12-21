@@ -389,7 +389,7 @@
       (term && term.loaded ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;
         html += '<section class="unit">' +
-          '<div class="unit-h"><span class="u-n">' + (unit.order || ui + 1) + '</span><b>' + esc(unit.name) + '</b>' +
+          '<div class="unit-h"><span class="u-n">' + DR.arNum(unit.order || ui + 1) + '</span><b' + (/[A-Za-z]/.test(unit.name || '') && !/[\u0600-\u06FF]/.test(unit.name || '') ? ' dir="ltr"' : '') + '>' + esc(unit.name) + '</b>' +
           '<span class="u-c">جاهز ' + readyCount + ' من ' + unit.lessons.length + '</span></div>';
 
         unit.lessons.forEach(function (l, li) {
@@ -442,7 +442,7 @@
         const groups = {};
         list.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
         let out = '<section class="unit past-exams">' +
-          '<div class="unit-h"><span class="u-n">' + icon + '</span><b>' + title + '</b>' +
+          '<div class="unit-h"><span class="u-n">' + icon + '</span><b' + (/[A-Za-z]/.test(title || '') && !/[\u0600-\u06FF]/.test(title || '') ? ' dir="ltr"' : '') + '>' + title + '</b>' +
           '<span class="u-c">' + list.length + ' ورقة</span></div>' +
           (note ? '<div class="past-note" style="padding:0 14px 8px">' + note + '</div>' : '');
         order.forEach(function (cls) {
