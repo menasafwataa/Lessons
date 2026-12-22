@@ -426,6 +426,11 @@
   }
 
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
+    // حارس: بعض الملفات بتخزّن المفتاح boolean (true/false) بدل 0/1.
+    // JS بيفهرس true=1 وfalse=0، فالمفتاح بيتقلب والإجابة بتتصحح بالعكس.
+    if (q && (q.correct_index === true || q.correct_index === false)) {
+      q = Object.assign({}, q, { correct_index: q.correct_index === true ? 1 : 0 });
+    }
     const options = (q.options || []).slice();
     // مفتاح الإجابة الغايب مايتخمّنش: كان بيتحسب 0 (أول خيار) فبيصحّح غلط.
     // بنعلّم السؤال «إجابة مش مسجلة» بدل ما نخترع إجابة.
@@ -739,8 +744,9 @@
       if (!opts.length && !isFill) {
         // «صح/غلط» جاي في الملف بدون خيارات: بنولّد الخيارين من correct_index (أو من نص الإجابة)
         const ans = String(q.correct_answer || q.answer || '').trim();
-        const ci = (typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index <= 1)
-          ? q.correct_index
+        const ciNum = q.correct_index === true ? 1 : (q.correct_index === false ? 0 : q.correct_index);
+        const ci = (typeof ciNum === 'number' && ciNum >= 0 && ciNum <= 1)
+          ? ciNum
           : (/(خطأ|غلط|false)/i.test(ans) ? 1 : 0);
         base = Object.assign({}, q, {
           options: ['صح', 'غلط'],
