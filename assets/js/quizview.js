@@ -5,7 +5,8 @@
   'use strict';
 
   const DR = window.DR, C = DR.C, S = DR.S, QE = DR.QE, esc = DR.esc;
-  const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+  // حروف الاختيارات: لحد ٥ حروف، وبعد كده أرقام عشان أي سؤال بأكتر من ٥ اختيارات ما يطلعش «undefined»
+  const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', '6', '7', '8'];
 
   let Q = null;        // الجلسة الحالية
   let timerId = null;
