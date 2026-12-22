@@ -1,0 +1,3794 @@
+{
+ "id": "pm-c3-l7",
+ "unit": "pm-c3",
+ "order": 95,
+ "type": "درس",
+ "title": "Unit 3 — Lesson 3-2 (part 2): standard integrals and integration by substitution",
+ "concept": "التفاضل والتكامل · جدول التكاملات القياسية وطريقة التكامل بالتعويض.",
+ "objectives": [
+  "أن يستخدم جدول التكاملات القياسية",
+  "أن يختار التعويض المناسب",
+  "أن يحسب التفاضلة dy"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c3-l7.json",
+ "page_book": 172,
+ "source_pages": "book page 172",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 172,
+   "body": [
+    "النهاردة نكمل الدرس 3-2 من صفحة ١٧٢: جدول التكاملات القياسية، وطريقة التكامل بالتعويض، وتدرب ١ على التفاضلات.",
+    "الهدف: أن تعرف من أين يأتي كل تكامل قياسي، وأن تختار التعويض الصحيح."
+   ]
+  },
+  {
+   "heading": "جدول التكاملات القياسية",
+   "page": 172,
+   "body": [
+    "لا توجد طريقة عامة لتكامل أي دالة كما في التفاضل، بل نبحث عن دالة مشتقتها هي الدالة المعطاة، وهذا يعتمد على جدول المشتقات الأساسية.",
+    "∫x^n dx = x^(n+1)/(n+1) + C حيث n ≠ -1، و∫cos x dx = sin x + c، و∫sin x dx = -cos x + c.",
+    "∫sec²x dx = tan x + c حيث x ≠ (2n+1)π/2، و∫e^x dx = e^x + c، و∫a^x dx = (1/ln a)a^x + c حيث a > 0 وa ≠ 1.",
+    "و∫(1/x)dx = ln|x| + c حيث x ≠ 0."
+   ]
+  },
+  {
+   "heading": "طريقة التكامل بالتعويض",
+   "page": 172,
+   "body": [
+    "التعويض من أهم طرق التكامل، ويستخدم لتكامل حاصل ضرب دالتين على الصورة ∫f(g(x))g′(x)dx.",
+    "إذا كانت z = g(x) دالة قابلة للتفاضل فإن dz = g′(x)dx، وبالتالي ∫f(g(x))g′(x)dx = ∫f(z)dz.",
+    "ومخطط الطريقة: اختر التعويض z، احسب dz، عوّض وبسّط، اسأل هل يمكن تكامل الصورة الجديدة؟ إن لا فاختر تعويضًا آخر، وإن نعم فكامل ثم اكتب الناتج بدلالة المتغير الأصلي."
+   ]
+  },
+  {
+   "heading": "تدرب ١: التفاضلات",
+   "page": 172,
+   "body": [
+    "تدرب ١أ: y = (2x+5)^4. بقاعدة السلسلة dy = 4(2x+5)³ × 2 dx = 8(2x+5)³dx.",
+    "تدرب ١ب: y = e^(2x-3). المشتقة 2e^(2x-3)، إذن dy = 2e^(2x-3)dx.",
+    "تدرب ١ج: y = z/ℓ حيث z وℓ دالتان في x. بقاعدة القسمة dy = (ℓ z′ - z ℓ′)dx/ℓ² = (ℓ dz - z dℓ)/ℓ².",
+    "تفكير ناقد: من x² + y² = 25 بالتفاضل الضمني 2x dx + 2y dy = 0، إذن dy = -(x/y)dx."
+   ]
+  },
+  {
+   "heading": "لماذا يعمل التعويض",
+   "page": 172,
+   "body": [
+    "التعويض يعمل لأن التكامل والتفاضل عمليتان متعاكستان: إذا عرفنا تفاضلة الدالة الداخلية dz كان بإمكاننا تحويل التكامل كله إلى المتغير الجديد.",
+    "والشرط العملي: أن يكون الجزء المتبقي من المقدار تفاضلة الدالة الداخلية أو مضاعفًا ثابتًا لها.",
+    "وإن لم يتحقق ذلك فالتعويض المختار غير مناسب ونعيد الاختيار."
+   ]
+  },
+  {
+   "heading": "أخطاء شائعة",
+   "page": 172,
+   "body": [
+    "الخلط بين dz = g′(x)dx وdz = g(x)dx.",
+    "نسيان المعامل الناتج من قاعدة السلسلة عند التفاضل أو العكس.",
+    "ترك الناتج بدلالة z بدل الرجوع إلى x.",
+    "نسيان الثابت c في نهاية التكامل غير المحدد.",
+    "استخدام تعويض لا توجد تفاضلته في المقدار."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 172,
+   "body": [
+    "جدول التكاملات القياسية مبني على جدول المشتقات الأساسية: sin، cos، sec²، e^x، a^x، 1/x، x^n.",
+    "∫f(g(x))g′(x)dx = ∫f(z)dz بالتعويض z = g(x) وdz = g′(x)dx.",
+    "خطوات التعويض: اختر z، احسب dz، عوّض وبسّط، كامل، ثم ارجع إلى x.",
+    "التفاضلة: dy = f′(x)dx، وقاعدة القسمة تعطي dy = (ℓ dz - z dℓ)/ℓ².",
+    "التفاضل الضمني يحل علاقات مثل x²+y²=25.",
+    "واجب: أعد تدرب ١ صفحة ١٧٢."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c3-l7-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫cos x dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "sin x + c",
+    "-sin x + c",
+    "cos x + c",
+    "tan x + c"
+   ],
+   "correct_index": 0,
+   "answer": "sin x + c",
+   "explanation": "قاعدة صفحة ١٧٢ (جدول التكاملات القياسية): مشتقة sin x هي cos x، فالتكامل sin x + c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "-sin x + c",
+     "reason": "الإشارة السالبة تخص تكامل sin"
+    },
+    {
+     "option_index": 2,
+     "option_text": "cos x + c",
+     "reason": "هذه الدالة نفسها لا مشتقتها العكسية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "tan x + c",
+     "reason": "تكامل cos ليس tan"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "sin x + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫sin x dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "-sin x + c",
+    "-cos x + c",
+    "cos x + c",
+    "sin x + c"
+   ],
+   "correct_index": 1,
+   "answer": "-cos x + c",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة cos x هي -sin x، فتكامل sin x هو -cos x + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-sin x + c",
+     "reason": "تكامل sin ليس -sin"
+    },
+    {
+     "option_index": 2,
+     "option_text": "cos x + c",
+     "reason": "إشارة خطأ: الخيار «cos x + c» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "sin x + c",
+     "reason": "هذه الدالة نفسها"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-cos x + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫sec^2 x dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "-tan x + c",
+    "cot x + c",
+    "tan x + c",
+    "sec x + c"
+   ],
+   "correct_index": 2,
+   "answer": "tan x + c",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة tan x هي sec²x، فالتكامل tan x + c بشرط x ≠ (2n+1)π/2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-tan x + c",
+     "reason": "إشارة خطأ: الخيار «-tan x + c» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "cot x + c",
+     "reason": "مشتقة cot هي -csc²"
+    },
+    {
+     "option_index": 3,
+     "option_text": "sec x + c",
+     "reason": "مشتقة sec ليست sec²"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "tan x + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫e^x dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "x e^x + c",
+    "e^(x+1) + c",
+    "ln x + c",
+    "e^x + c"
+   ],
+   "correct_index": 3,
+   "answer": "e^x + c",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة e^x هي e^x، فالتكامل e^x + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x e^x + c",
+     "reason": "ضرب في x خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(x+1) + c",
+     "reason": "e^(x+1) مضروبة في e"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ln x + c",
+     "reason": "ln x مشتقة عكسية لـ1/x"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "e^x + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For a > 0 and a ≠ 1, the standard integral ∫a^x dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "(1/ln a) a^x + c",
+    "a^x ln a + c",
+    "x a^(x-1) + c",
+    "a^x + c"
+   ],
+   "correct_index": 0,
+   "answer": "(1/ln a) a^x + c",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة a^x هي a^x ln a، فنقسم على ln a للحصول على المشتقة العكسية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a^x ln a + c",
+     "reason": "الضرب في ln a بدل القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x a^(x-1) + c",
+     "reason": "هذه المشتقة لا التكامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a^x + c",
+     "reason": "نسيان القسمة على ln a"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(1/ln a) a^x + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫(1/x) dx for x ≠ 0 equals:",
+   "source_pages": "page 172",
+   "options": [
+    "ln|x| only without a constant",
+    "ln|x| + c",
+    "1/x^2 + c",
+    "x ln x + c"
+   ],
+   "correct_index": 1,
+   "answer": "ln|x| + c",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة ln|x| هي 1/x لكل x ≠ 0، فالتكامل ln|x| + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln|x| only without a constant",
+     "reason": "التكامل غير المحدد يحتاج ثابتًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/x^2 + c",
+     "reason": "تكامل 1/x لوغاريتمي لا كسري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "x ln x + c",
+     "reason": "ضرب في x خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "ln|x| + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integral ∫x^5 dx equals:",
+   "source_pages": "page 172",
+   "options": [
+    "x^4/4 + c",
+    "x^6 + c",
+    "x^6/6 + c",
+    "6x^4 + c"
+   ],
+   "correct_index": 2,
+   "answer": "x^6/6 + c",
+   "explanation": "قاعدة صفحة ١٧٢: نزيد الأس واحدًا ونقسم على الأس الجديد ٦.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x^4/4 + c",
+     "reason": "الأس لم يزد: الخيار «x^4/4 + c» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x^6 + c",
+     "reason": "القسمة على ٦ ناقصة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "6x^4 + c",
+     "reason": "هذه المشتقة: الخيار «6x^4 + c» لا يطابق القاعدة في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "x^6/6 + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The standard integration of cos x is obtained from:",
+   "source_pages": "page 172",
+   "options": [
+    "the derivative of cos x is -sin x",
+    "the derivative of tan x",
+    "the quotient rule",
+    "the fact that the derivative of sin x is cos x"
+   ],
+   "correct_index": 3,
+   "answer": "the fact that the derivative of sin x is cos x",
+   "explanation": "قاعدة صفحة ١٧٢: جدول التكاملات القياسية مبني على جدول المشتقات الأساسية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the derivative of cos x is -sin x",
+     "reason": "هذه تعطي تكامل sin لا cos"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the derivative of tan x",
+     "reason": "tan مشتقتها sec²"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the quotient rule",
+     "reason": "قاعدة القسمة لا تعطي هذا الجدول"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the fact that the derivative of sin x is cos x",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In integration by substitution, if z = g(x) then dz equals:",
+   "source_pages": "page 172",
+   "options": [
+    "g′(x) dx",
+    "g(x) dx",
+    "dx / g′(x)",
+    "g″(x) dx"
+   ],
+   "correct_index": 0,
+   "answer": "g′(x) dx",
+   "explanation": "قاعدة صفحة ١٧٢: التفاضلة dz = g′(x)dx لأن dx تفاضلة x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "g(x) dx",
+     "reason": "الدالة لا مشتقتها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "dx / g′(x)",
+     "reason": "القسمة على المشتقة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "g″(x) dx",
+     "reason": "المشتقة الثانية لا تظهر"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "g′(x) dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Integration by substitution is used for integrals of the form:",
+   "source_pages": "page 172",
+   "options": [
+    "∫dx",
+    "∫f(g(x)) g′(x) dx",
+    "∫[f(x) + g(x)]dx always",
+    "∫f(x) g(x) dx always"
+   ],
+   "correct_index": 1,
+   "answer": "∫f(g(x)) g′(x) dx",
+   "explanation": "قاعدة صفحة ١٧٢: الطريقة مخصصة لحاصل ضرب دالة في مشتقة دالة داخلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "∫dx",
+     "reason": "تكامل dx مباشر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∫[f(x) + g(x)]dx always",
+     "reason": "المجموع يوزع مباشرة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∫f(x) g(x) dx always",
+     "reason": "حاصل الضرب العام يحتاج الأجزاء"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "∫f(g(x)) g′(x) dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The first step in integration by substitution is:",
+   "source_pages": "page 172",
+   "options": [
+    "differentiating the answer",
+    "adding the limits",
+    "choosing the substitution z",
+    "calculating the constant c"
+   ],
+   "correct_index": 2,
+   "answer": "choosing the substitution z",
+   "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): نبدأ باختيار التعويض z ثم حساب dz.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "differentiating the answer",
+     "reason": "التفاضل للتحقق لا خطوة أولى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "adding the limits",
+     "reason": "لا حدود في التكامل غير المحدد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "calculating the constant c",
+     "reason": "الثابت يأتي في النهاية"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "choosing the substitution z",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the substituted integral cannot be integrated, we:",
+   "source_pages": "page 172",
+   "options": [
+    "stop and add c",
+    "differentiate the integral",
+    "change the variable x",
+    "choose another substitution"
+   ],
+   "correct_index": 3,
+   "answer": "choose another substitution",
+   "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): إن لم يمكن التكامل نعود لاختيار تعويض آخر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "stop and add c",
+     "reason": "لا يصح إضافة ثابت دون تكامل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "differentiate the integral",
+     "reason": "التفاضل لا يحل التكامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "change the variable x",
+     "reason": "تغيير x نفسه هو التعويض"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "choose another substitution",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The last step in integration by substitution is:",
+   "source_pages": "page 172",
+   "options": [
+    "writing the result in terms of the original variable",
+    "leaving the result in z",
+    "differentiating the result",
+    "dropping the constant"
+   ],
+   "correct_index": 0,
+   "answer": "writing the result in terms of the original variable",
+   "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): بعد التكامل نعيد الناتج إلى المتغير الأصلي.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "leaving the result in z",
+     "reason": "الناتج بـz غير مكتمل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "differentiating the result",
+     "reason": "التفاضل للتحقق فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "dropping the constant",
+     "reason": "الثابت لا يسقط"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "writing the result in terms of the original variable",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For ∫x^3 (2x^4 - 7)^5 dx the suitable substitution is:",
+   "source_pages": "page 172",
+   "options": [
+    "z = x^4",
+    "z = 2x^4 - 7",
+    "z = x^3",
+    "z = (2x^4 - 7)^5"
+   ],
+   "correct_index": 1,
+   "answer": "z = 2x^4 - 7",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): نختار z = 2x⁴-7 لأن مشتقتها 8x³dx موجودة في المقدار.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z = x^4",
+     "reason": "z = x⁴ تترك معاملًا ناقصًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z = x^3",
+     "reason": "z = x³ لا تعطي تفاضلة موجودة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z = (2x^4 - 7)^5",
+     "reason": "الأس الخامس ليس الدالة الداخلية"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z = 2x^4 - 7",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 2(a), with z = 2x^4 - 7, the differential dz equals:",
+   "source_pages": "page 172",
+   "options": [
+    "8x^4 dx",
+    "x^3 dx",
+    "8x^3 dx",
+    "2x^3 dx"
+   ],
+   "correct_index": 2,
+   "answer": "8x^3 dx",
+   "explanation": "قاعدة صفحة ١٧٣: مشتقة 2x⁴-7 هي 8x³، فـdz = 8x³dx.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8x^4 dx",
+     "reason": "الأس خطأ: الخيار «8x^4 dx» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x^3 dx",
+     "reason": "المعامل ٨ سقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2x^3 dx",
+     "reason": "المعامل ٢ خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "8x^3 dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫x^3 (2x^4 - 7)^5 dx is:",
+   "source_pages": "page 172",
+   "options": [
+    "(1/8)(2x^4 - 7)^6 + c",
+    "8(2x^4 - 7)^6 + c",
+    "(1/6)(2x^4 - 7)^6 + c",
+    "(1/48)(2x^4 - 7)^6 + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/48)(2x^4 - 7)^6 + c",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): (1/8)∫z^5dz = z^6/48، وبالرجوع إلى x نحصل على (1/48)(2x⁴-7)^6 + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/8)(2x^4 - 7)^6 + c",
+     "reason": "نسيان القسمة على ٨"
+    },
+    {
+     "option_index": 1,
+     "option_text": "8(2x^4 - 7)^6 + c",
+     "reason": "الضرب في ٨ بدل القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/6)(2x^4 - 7)^6 + c",
+     "reason": "القسمة على ٦ بدل ٤٨"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/48)(2x^4 - 7)^6 + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For ∫(x + 4)/(x^2 + 8x)^3 dx the suitable substitution is:",
+   "source_pages": "page 172",
+   "options": [
+    "z = x^2 + 8x",
+    "z = x + 4",
+    "z = (x^2 + 8x)^3",
+    "z = 2x + 8"
+   ],
+   "correct_index": 0,
+   "answer": "z = x^2 + 8x",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٢ب): z = x²+8x لأن تفاضلتها 2(x+4)dx.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "z = x + 4",
+     "reason": "z = x+4 لا تبسّط المقام"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z = (x^2 + 8x)^3",
+     "reason": "الأس ليس الدالة الداخلية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z = 2x + 8",
+     "reason": "z = 2x+8 تفاضلة لا تعويض"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z = x^2 + 8x",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫(x + 4)/(x^2 + 8x)^3 dx is:",
+   "source_pages": "page 172",
+   "options": [
+    "-4/(x^2 + 8x)^2 + c",
+    "-1/(4(x^2 + 8x)^2) + c",
+    "1/(4(x^2 + 8x)^2) + c",
+    "-1/(2(x^2 + 8x)^2) + c"
+   ],
+   "correct_index": 1,
+   "answer": "-1/(4(x^2 + 8x)^2) + c",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٢ب): نصف ∫z^(-3)dz = -1/(4z²) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-4/(x^2 + 8x)^2 + c",
+     "reason": "الضرب في ٤ بدل القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/(4(x^2 + 8x)^2) + c",
+     "reason": "إشارة خطأ: الخيار «1/(4(x^2 + 8x)^2) + c» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "-1/(2(x^2 + 8x)^2) + c",
+     "reason": "نسيان النصف: الخيار «-1/(2(x^2 + 8x)^2) + c» لا يطابق القاعدة في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-1/(4(x^2 + 8x)^2) + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 3(a), with z = x + 4 we have x equal to:",
+   "source_pages": "page 172",
+   "options": [
+    "4 - z",
+    "z/4",
+    "z - 4",
+    "z + 4"
+   ],
+   "correct_index": 2,
+   "answer": "z - 4",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٣أ): من z = x+4 نحصل على x = z-4 وdx = dz.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4 - z",
+     "reason": "الطرح مقلوب: الخيار «4 - z» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "z/4",
+     "reason": "القسمة على ٤ خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z + 4",
+     "reason": "إشارة خطأ: الخيار «z + 4» لا يطابق القاعدة في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z - 4",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫x(x + 4)^7 dx is:",
+   "source_pages": "page 172",
+   "options": [
+    "(1/9)(x + 4)^9 + c",
+    "(1/8)(x + 4)^8 + c",
+    "(2x - 1)(x + 4)^8 + c",
+    "(1/18)(x + 4)^8 (2x - 1) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/18)(x + 4)^8 (2x - 1) + c",
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٣أ): بالتعويض z = x+4 نحصل على (1/18)z⁸(2z-9) ثم نعود إلى x فيصبح (1/18)(x+4)⁸(2x-1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/9)(x + 4)^9 + c",
+     "reason": "تكامل الحدين منفصلين خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(1/8)(x + 4)^8 + c",
+     "reason": "نسيان المعامل الأول"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2x - 1)(x + 4)^8 + c",
+     "reason": "نسيان المعامل 1/18"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/18)(x + 4)^8 (2x - 1) + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 4(b), with z = x^2, the differential dz equals:",
+   "source_pages": "page 172",
+   "options": [
+    "2x dx",
+    "x dx",
+    "2x",
+    "x^2 dx"
+   ],
+   "correct_index": 0,
+   "answer": "2x dx",
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): مشتقة x² هي 2x، فـdz = 2x dx.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "x dx",
+     "reason": "نسيان المعامل ٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2x",
+     "reason": "نسيان dx: الخيار «2x» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x^2 dx",
+     "reason": "الضرب في x² خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2x dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫6x e^(x^2) dx is:",
+   "source_pages": "page 172",
+   "options": [
+    "e^(x^2) + c",
+    "3e^(x^2) + c",
+    "6e^(x^2) + c",
+    "3e^(2x) + c"
+   ],
+   "correct_index": 1,
+   "answer": "3e^(x^2) + c",
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): 6x dx = 3(2x dx) = 3dz، فالتكامل 3e^z + c ثم 3e^(x²) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(x^2) + c",
+     "reason": "المعامل ٣ سقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6e^(x^2) + c",
+     "reason": "المعامل ٦ لم يقسم على ٢"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3e^(2x) + c",
+     "reason": "الأس خطأ: الخيار «3e^(2x) + c» لا يطابق القاعدة في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "3e^(x^2) + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 1(a), if y = (2x + 5)^4 then dy equals:",
+   "source_pages": "page 172",
+   "options": [
+    "8(2x + 5)^4 dx",
+    "2(2x + 5)^3 dx",
+    "8(2x + 5)^3 dx",
+    "4(2x + 5)^3 dx"
+   ],
+   "correct_index": 2,
+   "answer": "8(2x + 5)^3 dx",
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): بقاعدة السلسلة dy = 4(2x+5)³ × 2 dx = 8(2x+5)³dx.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8(2x + 5)^4 dx",
+     "reason": "الأس خطأ: الخيار «8(2x + 5)^4 dx» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2(2x + 5)^3 dx",
+     "reason": "المعامل خطأ: الخيار «2(2x + 5)^3 dx» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4(2x + 5)^3 dx",
+     "reason": "نسيان ضرب ٢ من قاعدة السلسلة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "8(2x + 5)^3 dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 1(b), if y = e^(2x - 3) then dy equals:",
+   "source_pages": "page 172",
+   "options": [
+    "e^(2x - 3) dx",
+    "2x e^(2x - 3) dx",
+    "(1/2)e^(2x - 3) dx",
+    "2e^(2x - 3) dx"
+   ],
+   "correct_index": 3,
+   "answer": "2e^(2x - 3) dx",
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة e^(2x-3) هي 2e^(2x-3).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(2x - 3) dx",
+     "reason": "نسيان معامل الأس"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2x e^(2x - 3) dx",
+     "reason": "ضرب في x خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/2)e^(2x - 3) dx",
+     "reason": "القسمة على ٢ خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "2e^(2x - 3) dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 1(c), if y = z/ℓ where z and ℓ are functions of x, then dy equals:",
+   "source_pages": "page 172",
+   "options": [
+    "(ℓ dz - z dℓ)/ℓ^2",
+    "(ℓ dz + z dℓ)/ℓ^2",
+    "(z dℓ - ℓ dz)/ℓ^2",
+    "dz/dℓ"
+   ],
+   "correct_index": 0,
+   "answer": "(ℓ dz - z dℓ)/ℓ^2",
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ج): من قاعدة القسمة dy = (ℓ z′ - z ℓ′)dx/ℓ² = (ℓ dz - z dℓ)/ℓ².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(ℓ dz + z dℓ)/ℓ^2",
+     "reason": "قاعدة الضرب لا القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(z dℓ - ℓ dz)/ℓ^2",
+     "reason": "البسط مقلوب: الخيار «(z dℓ - ℓ dz)/ℓ^2» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "dz/dℓ",
+     "reason": "النسبة بين التفاضلتين ليست التفاضلة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(ℓ dz - z dℓ)/ℓ^2",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the critical thinking question, if x^2 + y^2 = 25 then dy equals:",
+   "source_pages": "page 172",
+   "options": [
+    "-(y/x) dx",
+    "-(x/y) dx",
+    "(x/y) dx",
+    "-x dx"
+   ],
+   "correct_index": 1,
+   "answer": "-(x/y) dx",
+   "explanation": "قاعدة صفحة ١٧٢ (تفكير ناقد): بالتفاضل الضمني 2x dx + 2y dy = 0، إذن dy = -(x/y)dx.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-(y/x) dx",
+     "reason": "المقلوب خطأ: الخيار «-(y/x) dx» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(x/y) dx",
+     "reason": "الإشارة خطأ: الخيار «(x/y) dx» لا يطابق القاعدة في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "-x dx",
+     "reason": "إسقاط القسمة على y"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "-(x/y) dx",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫2^x dx is:",
+   "source_pages": "page 172",
+   "options": [
+    "x 2^(x-1) + c",
+    "2^x + c",
+    "2^x/ln 2 + c",
+    "2^x ln 2 + c"
+   ],
+   "correct_index": 2,
+   "answer": "2^x/ln 2 + c",
+   "explanation": "قاعدة صفحة ١٧٢: بقاعدة a^x نقسم على ln a، وهنا a = 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x 2^(x-1) + c",
+     "reason": "هذه المشتقة لا التكامل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2^x + c",
+     "reason": "نسيان القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2^x ln 2 + c",
+     "reason": "الضرب في ln 2 بدل القسمة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "2^x/ln 2 + c",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The table of standard integrations in the book is built from:",
+   "source_pages": "page 172",
+   "options": [
+    "the table of limits",
+    "the substitution rule only",
+    "the by-parts rule",
+    "the table of fundamental derivatives"
+   ],
+   "correct_index": 3,
+   "answer": "the table of fundamental derivatives",
+   "explanation": "قاعدة صفحة ١٧٢: كل صف في جدول التكاملات يقابل مشتقة أساسية معروفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the table of limits",
+     "reason": "ال limits لا تعطي صيغ التكامل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the substitution rule only",
+     "reason": "التعويض طريقة لا مصدر الجدول"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the by-parts rule",
+     "reason": "الأجزاء طريقة لا مصدر الجدول"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the table of fundamental derivatives",
+    "page": 172
+   }
+  },
+  {
+   "id": "pm-c3-l7-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The integral of cos x is sin x + c.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة sin x هي cos x."
+  },
+  {
+   "id": "pm-c3-l7-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The integral of sin x is cos x + c.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٢: الصحيح -cos x + c لأن مشتقة cos x هي -sin x."
+  },
+  {
+   "id": "pm-c3-l7-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The integral of sec^2 x is tan x + c.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة tan x هي sec²x."
+  },
+  {
+   "id": "pm-c3-l7-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For a > 0 and a ≠ 1 the integral of a^x is a^x ln a + c.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٢: الصحيح (1/ln a)a^x + c بالقسمة لا الضرب."
+  },
+  {
+   "id": "pm-c3-l7-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The integral of 1/x is ln|x| + c for x ≠ 0.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٢: مشتقة ln|x| هي 1/x."
+  },
+  {
+   "id": "pm-c3-l7-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In substitution, dz = g(x)dx when z = g(x).",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٢: dz = g′(x)dx بالمشتقة لا بالدالة."
+  },
+  {
+   "id": "pm-c3-l7-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Integration by substitution suits integrals of the form ∫f(g(x))g′(x)dx.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٢: هذا هو شكل التكامل الذي تعالجه الطريقة."
+  },
+  {
+   "id": "pm-c3-l7-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 2(a) the substitution is z = x^3.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٣: التعويض z = 2x⁴-7 لأن تفاضلتها موجودة."
+  },
+  {
+   "id": "pm-c3-l7-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫6x e^(x^2)dx is 3e^(x^2) + c.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٤: 6x = 3(2x) والتفاضلة 2x dx = dz."
+  },
+  {
+   "id": "pm-c3-l7-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If y = (2x+5)^4 then dy = 4(2x+5)^3 dx.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): المعامل ٨ لا ٤ بسبب قاعدة السلسلة."
+  },
+  {
+   "id": "pm-c3-l7-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If y = e^(2x-3) then dy = 2e^(2x-3)dx.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة الأس ٢."
+  },
+  {
+   "id": "pm-c3-l7-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The last step of substitution is to leave the answer in terms of z.",
+   "source_pages": "page 172",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٢: نعيد الناتج إلى المتغير الأصلي x."
+  },
+  {
+   "id": "pm-c3-l7-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫cos x dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "sin x"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: sin x + c."
+  },
+  {
+   "id": "pm-c3-l7-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫sin x dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "-cos x",
+    "-cos x "
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: -cos x + c."
+  },
+  {
+   "id": "pm-c3-l7-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫sec^2 x dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "tan x"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: tan x + c."
+  },
+  {
+   "id": "pm-c3-l7-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For a > 0, a ≠ 1: ∫a^x dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "(1/ln a)a^x",
+    "a^x/ln a"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: القسمة على ln a."
+  },
+  {
+   "id": "pm-c3-l7-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫(1/x)dx = .............. + c for x ≠ 0.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "ln|x|"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: ln|x| + c."
+  },
+  {
+   "id": "pm-c3-l7-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In substitution, if z = g(x) then dz = .............. .",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "g'(x)dx",
+    "g'(x) dx"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: تفاضلة الدالة الداخلية."
+  },
+  {
+   "id": "pm-c3-l7-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 2(a), z = 2x^4 - 7 so dz = .............. .",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "8x^3dx",
+    "8x^3 dx"
+   ],
+   "explanation": "قاعدة صفحة ١٧٣: مشتقة 2x⁴-7 هي 8x³."
+  },
+  {
+   "id": "pm-c3-l7-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫x^3(2x^4-7)^5dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "(1/48)(2x^4-7)^6",
+    "(2x^4-7)^6/48"
+   ],
+   "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): (1/48)(2x⁴-7)^6 + c."
+  },
+  {
+   "id": "pm-c3-l7-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫6x e^(x^2)dx = .............. + c.",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "3e^(x^2)",
+    "3 e^(x^2)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): 3e^(x²) + c."
+  },
+  {
+   "id": "pm-c3-l7-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If y = (2x+5)^4 then dy = .............. .",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "8(2x+5)^3dx",
+    "8(2x+5)^3 dx"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): قاعدة السلسلة."
+  },
+  {
+   "id": "pm-c3-l7-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If y = e^(2x-3) then dy = .............. .",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "2e^(2x-3)dx",
+    "2e^(2x-3) dx"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة الأس ٢."
+  },
+  {
+   "id": "pm-c3-l7-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If x^2 + y^2 = 25 then dy = .............. .",
+   "source_pages": "page 172",
+   "options": [],
+   "answers": [
+    "-(x/y)dx",
+    "-(x/y) dx"
+   ],
+   "explanation": "قاعدة صفحة ١٧٢ (تفكير ناقد): التفاضل الضمني."
+  },
+  {
+   "id": "pm-c3-l7-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the steps of integration by substitution as shown in the book's flow diagram.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "الخطوات: اختيار التعويض z، ثم حساب التفاضلة dz، ثم التعويض والتبسيط داخل التكامل، ثم السؤال هل يمكن تكامل الصورة الجديدة؟ إن كانت الإجابة لا نختار تعويضًا آخر، وإن كانت نعم نكامل بالنسبة لـz، وأخيرًا نكتب الناتج بدلالة المتغير الأصلي x ونضيف الثابت c.",
+   "rubric": [
+    {
+     "criterion": "يذكر اختيار z وحساب dz",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر التبسيط والتحقق من إمكانية التكامل",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر العودة للمتغير الأصلي",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫x^3 (2x^4 - 7)^5 dx using substitution.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "نضع z = 2x⁴ - 7 فتكون dz = 8x³dx، أي x³dx = dz/8. فيصبح التكامل (1/8)∫z^5dz = z^6/48 + c. وبالرجوع إلى x: (1/48)(2x⁴-7)^6 + c.",
+   "rubric": [
+    {
+     "criterion": "يختار z ويحسب dz",
+     "points": 2
+    },
+    {
+     "criterion": "يستخرج الثابت 1/8",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x ويضيف c",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫(x + 4)/(x^2 + 8x)^3 dx.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "نضع z = x²+8x فتكون dz = (2x+8)dx = 2(x+4)dx، أي (x+4)dx = dz/2. فيصبح التكامل نصف ∫z^(-3)dz = نصف × z^(-2)/(-2) = -1/(4z²) + c. وبالرجوع إلى x: -1/(4(x²+8x)²) + c.",
+   "rubric": [
+    {
+     "criterion": "يختار z ويحسب dz",
+     "points": 2
+    },
+    {
+     "criterion": "يستخرج النصف",
+     "points": 1
+    },
+    {
+     "criterion": "يكامل z^(-3) ويعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫x(x + 4)^7 dx using the substitution z = x + 4.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "من z = x+4 نحصل على x = z-4 وdx = dz. فيصبح التكامل ∫(z-4)z^7dz = ∫(z^8 - 4z^7)dz = z^9/9 - z^8/2 + c = (1/18)z^8(2z-9) + c. وبالرجوع إلى x: (1/18)(x+4)^8(2x-1) + c.",
+   "rubric": [
+    {
+     "criterion": "يعوض x = z-4",
+     "points": 2
+    },
+    {
+     "criterion": "يفك ويجمع الحدود",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x ويبسّط",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the differential of y = (2x + 5)^4 and of y = e^(2x-3).",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "في الأولى نستخدم قاعدة السلسلة: y′ = 4(2x+5)³ × 2 = 8(2x+5)³، فالتفاضلة dy = 8(2x+5)³dx. وفي الثانية y′ = 2e^(2x-3)، فالتفاضلة dy = 2e^(2x-3)dx.",
+   "rubric": [
+    {
+     "criterion": "يستخدم قاعدة السلسلة في الأولى",
+     "points": 2
+    },
+    {
+     "criterion": "يضرب في مشتقة الداخلية ٢",
+     "points": 1
+    },
+    {
+     "criterion": "يشتق الأس في الثانية",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find dy for the relation x^2 + y^2 = 25.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "نفاضل الطرفين بالنسبة لـx: 2x dx + 2y dy = 0. إذن 2y dy = -2x dx ومنها dy = -(x/y)dx بشرط y ≠ 0.",
+   "rubric": [
+    {
+     "criterion": "يفاضل الطرفين",
+     "points": 2
+    },
+    {
+     "criterion": "ينقل الحد الأول بإشارة سالبة",
+     "points": 1
+    },
+    {
+     "criterion": "يقسم على 2y",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the standard integrations of sin x, cos x, sec^2 x, e^x, a^x and 1/x.",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "∫sin x dx = -cos x + c، و∫cos x dx = sin x + c، و∫sec²x dx = tan x + c بشرط x ≠ (2n+1)π/2، و∫e^x dx = e^x + c، و∫a^x dx = (1/ln a)a^x + c لأي a > 0 وa ≠ 1، و∫(1/x)dx = ln|x| + c لكل x ≠ 0.",
+   "rubric": [
+    {
+     "criterion": "يذكر تكاملات sin وcos بالإشارات الصحيحة",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر sec² وe^x",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر a^x و1/x بشرطهما",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l7-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why does choosing z = 2x^4 - 7 work for ∫x^3(2x^4-7)^5dx?",
+   "source_pages": "page 172",
+   "options": [],
+   "correct_answer": "لأن مشتقة الدالة الداخلية 2x⁴-7 هي 8x³، والمقدار الموجود x³dx يساوي dz/8، أي أن العامل الناقص ثابت يمكن إخراجه. وبهذا يتحول التكامل إلى صورة قياسية ∫z^5dz يمكن تكاملها مباشرة.",
+   "rubric": [
+    {
+     "criterion": "يحسب مشتقة الدالة الداخلية",
+     "points": 2
+    },
+    {
+     "criterion": "يوضح أن x³dx جزء من dz",
+     "points": 1
+    },
+    {
+     "criterion": "يصل إلى صورة قياسية في z",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c3-l7-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫cos x dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "sin x + c",
+       "-sin x + c",
+       "cos x + c",
+       "tan x + c"
+      ],
+      "correct_index": 0,
+      "answer": "sin x + c",
+      "explanation": "قاعدة صفحة ١٧٢ (جدول التكاملات القياسية): مشتقة sin x هي cos x، فالتكامل sin x + c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "-sin x + c",
+        "reason": "الإشارة السالبة تخص تكامل sin"
+       },
+       {
+        "option_index": 2,
+        "option_text": "cos x + c",
+        "reason": "هذه الدالة نفسها لا مشتقتها العكسية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "tan x + c",
+        "reason": "تكامل cos ليس tan"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "sin x + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫x^5 dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "x^4/4 + c",
+       "x^6 + c",
+       "x^6/6 + c",
+       "6x^4 + c"
+      ],
+      "correct_index": 2,
+      "answer": "x^6/6 + c",
+      "explanation": "قاعدة صفحة ١٧٢: نزيد الأس واحدًا ونقسم على الأس الجديد ٦.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x^4/4 + c",
+        "reason": "الأس لم يزد: الخيار «x^4/4 + c» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x^6 + c",
+        "reason": "القسمة على ٦ ناقصة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6x^4 + c",
+        "reason": "هذه المشتقة: الخيار «6x^4 + c» لا يطابق القاعدة في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "x^6/6 + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The last step in integration by substitution is:",
+      "source_pages": "page 172",
+      "options": [
+       "writing the result in terms of the original variable",
+       "leaving the result in z",
+       "differentiating the result",
+       "dropping the constant"
+      ],
+      "correct_index": 0,
+      "answer": "writing the result in terms of the original variable",
+      "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): بعد التكامل نعيد الناتج إلى المتغير الأصلي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "leaving the result in z",
+        "reason": "الناتج بـz غير مكتمل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "differentiating the result",
+        "reason": "التفاضل للتحقق فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "dropping the constant",
+        "reason": "الثابت لا يسقط"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "writing the result in terms of the original variable",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 3(a), with z = x + 4 we have x equal to:",
+      "source_pages": "page 172",
+      "options": [
+       "4 - z",
+       "z/4",
+       "z - 4",
+       "z + 4"
+      ],
+      "correct_index": 2,
+      "answer": "z - 4",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٣أ): من z = x+4 نحصل على x = z-4 وdx = dz.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4 - z",
+        "reason": "الطرح مقلوب: الخيار «4 - z» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "z/4",
+        "reason": "القسمة على ٤ خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z + 4",
+        "reason": "إشارة خطأ: الخيار «z + 4» لا يطابق القاعدة في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z - 4",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 1(c), if y = z/ℓ where z and ℓ are functions of x, then dy equals:",
+      "source_pages": "page 172",
+      "options": [
+       "(ℓ dz - z dℓ)/ℓ^2",
+       "(ℓ dz + z dℓ)/ℓ^2",
+       "(z dℓ - ℓ dz)/ℓ^2",
+       "dz/dℓ"
+      ],
+      "correct_index": 0,
+      "answer": "(ℓ dz - z dℓ)/ℓ^2",
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ج): من قاعدة القسمة dy = (ℓ z′ - z ℓ′)dx/ℓ² = (ℓ dz - z dℓ)/ℓ².",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(ℓ dz + z dℓ)/ℓ^2",
+        "reason": "قاعدة الضرب لا القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(z dℓ - ℓ dz)/ℓ^2",
+        "reason": "البسط مقلوب: الخيار «(z dℓ - ℓ dz)/ℓ^2» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "dz/dℓ",
+        "reason": "النسبة بين التفاضلتين ليست التفاضلة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(ℓ dz - z dℓ)/ℓ^2",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The integral of sec^2 x is tan x + c.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة tan x هي sec²x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫6x e^(x^2)dx is 3e^(x^2) + c.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٤: 6x = 3(2x) والتفاضلة 2x dx = dz."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫sec^2 x dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "tan x"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: tan x + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫6x e^(x^2)dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "3e^(x^2)",
+       "3 e^(x^2)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): 3e^(x²) + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫(x + 4)/(x^2 + 8x)^3 dx.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "نضع z = x²+8x فتكون dz = (2x+8)dx = 2(x+4)dx، أي (x+4)dx = dz/2. فيصبح التكامل نصف ∫z^(-3)dz = نصف × z^(-2)/(-2) = -1/(4z²) + c. وبالرجوع إلى x: -1/(4(x²+8x)²) + c.",
+      "rubric": [
+       {
+        "criterion": "يختار z ويحسب dz",
+        "points": 2
+       },
+       {
+        "criterion": "يستخرج النصف",
+        "points": 1
+       },
+       {
+        "criterion": "يكامل z^(-3) ويعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l7-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫sin x dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "-sin x + c",
+       "-cos x + c",
+       "cos x + c",
+       "sin x + c"
+      ],
+      "correct_index": 1,
+      "answer": "-cos x + c",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة cos x هي -sin x، فتكامل sin x هو -cos x + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-sin x + c",
+        "reason": "تكامل sin ليس -sin"
+       },
+       {
+        "option_index": 2,
+        "option_text": "cos x + c",
+        "reason": "إشارة خطأ: الخيار «cos x + c» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "sin x + c",
+        "reason": "هذه الدالة نفسها"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-cos x + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integration of cos x is obtained from:",
+      "source_pages": "page 172",
+      "options": [
+       "the derivative of cos x is -sin x",
+       "the derivative of tan x",
+       "the quotient rule",
+       "the fact that the derivative of sin x is cos x"
+      ],
+      "correct_index": 3,
+      "answer": "the fact that the derivative of sin x is cos x",
+      "explanation": "قاعدة صفحة ١٧٢: جدول التكاملات القياسية مبني على جدول المشتقات الأساسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the derivative of cos x is -sin x",
+        "reason": "هذه تعطي تكامل sin لا cos"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the derivative of tan x",
+        "reason": "tan مشتقتها sec²"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the quotient rule",
+        "reason": "قاعدة القسمة لا تعطي هذا الجدول"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the fact that the derivative of sin x is cos x",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For ∫x^3 (2x^4 - 7)^5 dx the suitable substitution is:",
+      "source_pages": "page 172",
+      "options": [
+       "z = x^4",
+       "z = 2x^4 - 7",
+       "z = x^3",
+       "z = (2x^4 - 7)^5"
+      ],
+      "correct_index": 1,
+      "answer": "z = 2x^4 - 7",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): نختار z = 2x⁴-7 لأن مشتقتها 8x³dx موجودة في المقدار.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "z = x^4",
+        "reason": "z = x⁴ تترك معاملًا ناقصًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z = x^3",
+        "reason": "z = x³ لا تعطي تفاضلة موجودة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z = (2x^4 - 7)^5",
+        "reason": "الأس الخامس ليس الدالة الداخلية"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z = 2x^4 - 7",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫x(x + 4)^7 dx is:",
+      "source_pages": "page 172",
+      "options": [
+       "(1/9)(x + 4)^9 + c",
+       "(1/8)(x + 4)^8 + c",
+       "(2x - 1)(x + 4)^8 + c",
+       "(1/18)(x + 4)^8 (2x - 1) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/18)(x + 4)^8 (2x - 1) + c",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٣أ): بالتعويض z = x+4 نحصل على (1/18)z⁸(2z-9) ثم نعود إلى x فيصبح (1/18)(x+4)⁸(2x-1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/9)(x + 4)^9 + c",
+        "reason": "تكامل الحدين منفصلين خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1/8)(x + 4)^8 + c",
+        "reason": "نسيان المعامل الأول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2x - 1)(x + 4)^8 + c",
+        "reason": "نسيان المعامل 1/18"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/18)(x + 4)^8 (2x - 1) + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the critical thinking question, if x^2 + y^2 = 25 then dy equals:",
+      "source_pages": "page 172",
+      "options": [
+       "-(y/x) dx",
+       "-(x/y) dx",
+       "(x/y) dx",
+       "-x dx"
+      ],
+      "correct_index": 1,
+      "answer": "-(x/y) dx",
+      "explanation": "قاعدة صفحة ١٧٢ (تفكير ناقد): بالتفاضل الضمني 2x dx + 2y dy = 0، إذن dy = -(x/y)dx.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-(y/x) dx",
+        "reason": "المقلوب خطأ: الخيار «-(y/x) dx» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(x/y) dx",
+        "reason": "الإشارة خطأ: الخيار «(x/y) dx» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "-x dx",
+        "reason": "إسقاط القسمة على y"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "-(x/y) dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For a > 0 and a ≠ 1 the integral of a^x is a^x ln a + c.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٢: الصحيح (1/ln a)a^x + c بالقسمة لا الضرب."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If y = (2x+5)^4 then dy = 4(2x+5)^3 dx.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): المعامل ٨ لا ٤ بسبب قاعدة السلسلة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For a > 0, a ≠ 1: ∫a^x dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "(1/ln a)a^x",
+       "a^x/ln a"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: القسمة على ln a."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If y = (2x+5)^4 then dy = .............. .",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "8(2x+5)^3dx",
+       "8(2x+5)^3 dx"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): قاعدة السلسلة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫x(x + 4)^7 dx using the substitution z = x + 4.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "من z = x+4 نحصل على x = z-4 وdx = dz. فيصبح التكامل ∫(z-4)z^7dz = ∫(z^8 - 4z^7)dz = z^9/9 - z^8/2 + c = (1/18)z^8(2z-9) + c. وبالرجوع إلى x: (1/18)(x+4)^8(2x-1) + c.",
+      "rubric": [
+       {
+        "criterion": "يعوض x = z-4",
+        "points": 2
+       },
+       {
+        "criterion": "يفك ويجمع الحدود",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x ويبسّط",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l7-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫sec^2 x dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "-tan x + c",
+       "cot x + c",
+       "tan x + c",
+       "sec x + c"
+      ],
+      "correct_index": 2,
+      "answer": "tan x + c",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة tan x هي sec²x، فالتكامل tan x + c بشرط x ≠ (2n+1)π/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-tan x + c",
+        "reason": "إشارة خطأ: الخيار «-tan x + c» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "cot x + c",
+        "reason": "مشتقة cot هي -csc²"
+       },
+       {
+        "option_index": 3,
+        "option_text": "sec x + c",
+        "reason": "مشتقة sec ليست sec²"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "tan x + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In integration by substitution, if z = g(x) then dz equals:",
+      "source_pages": "page 172",
+      "options": [
+       "g′(x) dx",
+       "g(x) dx",
+       "dx / g′(x)",
+       "g″(x) dx"
+      ],
+      "correct_index": 0,
+      "answer": "g′(x) dx",
+      "explanation": "قاعدة صفحة ١٧٢: التفاضلة dz = g′(x)dx لأن dx تفاضلة x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "g(x) dx",
+        "reason": "الدالة لا مشتقتها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "dx / g′(x)",
+        "reason": "القسمة على المشتقة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "g″(x) dx",
+        "reason": "المشتقة الثانية لا تظهر"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "g′(x) dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 2(a), with z = 2x^4 - 7, the differential dz equals:",
+      "source_pages": "page 172",
+      "options": [
+       "8x^4 dx",
+       "x^3 dx",
+       "8x^3 dx",
+       "2x^3 dx"
+      ],
+      "correct_index": 2,
+      "answer": "8x^3 dx",
+      "explanation": "قاعدة صفحة ١٧٣: مشتقة 2x⁴-7 هي 8x³، فـdz = 8x³dx.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8x^4 dx",
+        "reason": "الأس خطأ: الخيار «8x^4 dx» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x^3 dx",
+        "reason": "المعامل ٨ سقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2x^3 dx",
+        "reason": "المعامل ٢ خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "8x^3 dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 4(b), with z = x^2, the differential dz equals:",
+      "source_pages": "page 172",
+      "options": [
+       "2x dx",
+       "x dx",
+       "2x",
+       "x^2 dx"
+      ],
+      "correct_index": 0,
+      "answer": "2x dx",
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): مشتقة x² هي 2x، فـdz = 2x dx.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "x dx",
+        "reason": "نسيان المعامل ٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2x",
+        "reason": "نسيان dx: الخيار «2x» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x^2 dx",
+        "reason": "الضرب في x² خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2x dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫2^x dx is:",
+      "source_pages": "page 172",
+      "options": [
+       "x 2^(x-1) + c",
+       "2^x + c",
+       "2^x/ln 2 + c",
+       "2^x ln 2 + c"
+      ],
+      "correct_index": 2,
+      "answer": "2^x/ln 2 + c",
+      "explanation": "قاعدة صفحة ١٧٢: بقاعدة a^x نقسم على ln a، وهنا a = 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x 2^(x-1) + c",
+        "reason": "هذه المشتقة لا التكامل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2^x + c",
+        "reason": "نسيان القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2^x ln 2 + c",
+        "reason": "الضرب في ln 2 بدل القسمة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "2^x/ln 2 + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The integral of 1/x is ln|x| + c for x ≠ 0.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة ln|x| هي 1/x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If y = e^(2x-3) then dy = 2e^(2x-3)dx.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة الأس ٢."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫(1/x)dx = .............. + c for x ≠ 0.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "ln|x|"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: ln|x| + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If y = e^(2x-3) then dy = .............. .",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "2e^(2x-3)dx",
+       "2e^(2x-3) dx"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة الأس ٢."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the differential of y = (2x + 5)^4 and of y = e^(2x-3).",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "في الأولى نستخدم قاعدة السلسلة: y′ = 4(2x+5)³ × 2 = 8(2x+5)³، فالتفاضلة dy = 8(2x+5)³dx. وفي الثانية y′ = 2e^(2x-3)، فالتفاضلة dy = 2e^(2x-3)dx.",
+      "rubric": [
+       {
+        "criterion": "يستخدم قاعدة السلسلة في الأولى",
+        "points": 2
+       },
+       {
+        "criterion": "يضرب في مشتقة الداخلية ٢",
+        "points": 1
+       },
+       {
+        "criterion": "يشتق الأس في الثانية",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l7-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫e^x dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "x e^x + c",
+       "e^(x+1) + c",
+       "ln x + c",
+       "e^x + c"
+      ],
+      "correct_index": 3,
+      "answer": "e^x + c",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة e^x هي e^x، فالتكامل e^x + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x e^x + c",
+        "reason": "ضرب في x خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(x+1) + c",
+        "reason": "e^(x+1) مضروبة في e"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ln x + c",
+        "reason": "ln x مشتقة عكسية لـ1/x"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "e^x + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Integration by substitution is used for integrals of the form:",
+      "source_pages": "page 172",
+      "options": [
+       "∫dx",
+       "∫f(g(x)) g′(x) dx",
+       "∫[f(x) + g(x)]dx always",
+       "∫f(x) g(x) dx always"
+      ],
+      "correct_index": 1,
+      "answer": "∫f(g(x)) g′(x) dx",
+      "explanation": "قاعدة صفحة ١٧٢: الطريقة مخصصة لحاصل ضرب دالة في مشتقة دالة داخلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "∫dx",
+        "reason": "تكامل dx مباشر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∫[f(x) + g(x)]dx always",
+        "reason": "المجموع يوزع مباشرة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∫f(x) g(x) dx always",
+        "reason": "حاصل الضرب العام يحتاج الأجزاء"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "∫f(g(x)) g′(x) dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫x^3 (2x^4 - 7)^5 dx is:",
+      "source_pages": "page 172",
+      "options": [
+       "(1/8)(2x^4 - 7)^6 + c",
+       "8(2x^4 - 7)^6 + c",
+       "(1/6)(2x^4 - 7)^6 + c",
+       "(1/48)(2x^4 - 7)^6 + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/48)(2x^4 - 7)^6 + c",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): (1/8)∫z^5dz = z^6/48، وبالرجوع إلى x نحصل على (1/48)(2x⁴-7)^6 + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/8)(2x^4 - 7)^6 + c",
+        "reason": "نسيان القسمة على ٨"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8(2x^4 - 7)^6 + c",
+        "reason": "الضرب في ٨ بدل القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/6)(2x^4 - 7)^6 + c",
+        "reason": "القسمة على ٦ بدل ٤٨"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/48)(2x^4 - 7)^6 + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫6x e^(x^2) dx is:",
+      "source_pages": "page 172",
+      "options": [
+       "e^(x^2) + c",
+       "3e^(x^2) + c",
+       "6e^(x^2) + c",
+       "3e^(2x) + c"
+      ],
+      "correct_index": 1,
+      "answer": "3e^(x^2) + c",
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٤ب): 6x dx = 3(2x dx) = 3dz، فالتكامل 3e^z + c ثم 3e^(x²) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(x^2) + c",
+        "reason": "المعامل ٣ سقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6e^(x^2) + c",
+        "reason": "المعامل ٦ لم يقسم على ٢"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3e^(2x) + c",
+        "reason": "الأس خطأ: الخيار «3e^(2x) + c» لا يطابق القاعدة في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "3e^(x^2) + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The table of standard integrations in the book is built from:",
+      "source_pages": "page 172",
+      "options": [
+       "the table of limits",
+       "the substitution rule only",
+       "the by-parts rule",
+       "the table of fundamental derivatives"
+      ],
+      "correct_index": 3,
+      "answer": "the table of fundamental derivatives",
+      "explanation": "قاعدة صفحة ١٧٢: كل صف في جدول التكاملات يقابل مشتقة أساسية معروفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the table of limits",
+        "reason": "ال limits لا تعطي صيغ التكامل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the substitution rule only",
+        "reason": "التعويض طريقة لا مصدر الجدول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the by-parts rule",
+        "reason": "الأجزاء طريقة لا مصدر الجدول"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the table of fundamental derivatives",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In substitution, dz = g(x)dx when z = g(x).",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٢: dz = g′(x)dx بالمشتقة لا بالدالة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The last step of substitution is to leave the answer in terms of z.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٢: نعيد الناتج إلى المتغير الأصلي x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In substitution, if z = g(x) then dz = .............. .",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "g'(x)dx",
+       "g'(x) dx"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: تفاضلة الدالة الداخلية."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If x^2 + y^2 = 25 then dy = .............. .",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "-(x/y)dx",
+       "-(x/y) dx"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢ (تفكير ناقد): التفاضل الضمني."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find dy for the relation x^2 + y^2 = 25.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "نفاضل الطرفين بالنسبة لـx: 2x dx + 2y dy = 0. إذن 2y dy = -2x dx ومنها dy = -(x/y)dx بشرط y ≠ 0.",
+      "rubric": [
+       {
+        "criterion": "يفاضل الطرفين",
+        "points": 2
+       },
+       {
+        "criterion": "ينقل الحد الأول بإشارة سالبة",
+        "points": 1
+       },
+       {
+        "criterion": "يقسم على 2y",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l7-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For a > 0 and a ≠ 1, the standard integral ∫a^x dx equals:",
+      "source_pages": "page 172",
+      "options": [
+       "(1/ln a) a^x + c",
+       "a^x ln a + c",
+       "x a^(x-1) + c",
+       "a^x + c"
+      ],
+      "correct_index": 0,
+      "answer": "(1/ln a) a^x + c",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة a^x هي a^x ln a، فنقسم على ln a للحصول على المشتقة العكسية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a^x ln a + c",
+        "reason": "الضرب في ln a بدل القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x a^(x-1) + c",
+        "reason": "هذه المشتقة لا التكامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a^x + c",
+        "reason": "نسيان القسمة على ln a"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(1/ln a) a^x + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The first step in integration by substitution is:",
+      "source_pages": "page 172",
+      "options": [
+       "differentiating the answer",
+       "adding the limits",
+       "choosing the substitution z",
+       "calculating the constant c"
+      ],
+      "correct_index": 2,
+      "answer": "choosing the substitution z",
+      "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): نبدأ باختيار التعويض z ثم حساب dz.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "differentiating the answer",
+        "reason": "التفاضل للتحقق لا خطوة أولى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "adding the limits",
+        "reason": "لا حدود في التكامل غير المحدد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "calculating the constant c",
+        "reason": "الثابت يأتي في النهاية"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "choosing the substitution z",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For ∫(x + 4)/(x^2 + 8x)^3 dx the suitable substitution is:",
+      "source_pages": "page 172",
+      "options": [
+       "z = x^2 + 8x",
+       "z = x + 4",
+       "z = (x^2 + 8x)^3",
+       "z = 2x + 8"
+      ],
+      "correct_index": 0,
+      "answer": "z = x^2 + 8x",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٢ب): z = x²+8x لأن تفاضلتها 2(x+4)dx.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "z = x + 4",
+        "reason": "z = x+4 لا تبسّط المقام"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z = (x^2 + 8x)^3",
+        "reason": "الأس ليس الدالة الداخلية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z = 2x + 8",
+        "reason": "z = 2x+8 تفاضلة لا تعويض"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z = x^2 + 8x",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 1(a), if y = (2x + 5)^4 then dy equals:",
+      "source_pages": "page 172",
+      "options": [
+       "8(2x + 5)^4 dx",
+       "2(2x + 5)^3 dx",
+       "8(2x + 5)^3 dx",
+       "4(2x + 5)^3 dx"
+      ],
+      "correct_index": 2,
+      "answer": "8(2x + 5)^3 dx",
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١أ): بقاعدة السلسلة dy = 4(2x+5)³ × 2 dx = 8(2x+5)³dx.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8(2x + 5)^4 dx",
+        "reason": "الأس خطأ: الخيار «8(2x + 5)^4 dx» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2(2x + 5)^3 dx",
+        "reason": "المعامل خطأ: الخيار «2(2x + 5)^3 dx» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4(2x + 5)^3 dx",
+        "reason": "نسيان ضرب ٢ من قاعدة السلسلة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "8(2x + 5)^3 dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The integral of cos x is sin x + c.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة sin x هي cos x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Integration by substitution suits integrals of the form ∫f(g(x))g′(x)dx.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٢: هذا هو شكل التكامل الذي تعالجه الطريقة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫cos x dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "sin x"
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: sin x + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 2(a), z = 2x^4 - 7 so dz = .............. .",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "8x^3dx",
+       "8x^3 dx"
+      ],
+      "explanation": "قاعدة صفحة ١٧٣: مشتقة 2x⁴-7 هي 8x³."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the steps of integration by substitution as shown in the book's flow diagram.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "الخطوات: اختيار التعويض z، ثم حساب التفاضلة dz، ثم التعويض والتبسيط داخل التكامل، ثم السؤال هل يمكن تكامل الصورة الجديدة؟ إن كانت الإجابة لا نختار تعويضًا آخر، وإن كانت نعم نكامل بالنسبة لـz، وأخيرًا نكتب الناتج بدلالة المتغير الأصلي x ونضيف الثابت c.",
+      "rubric": [
+       {
+        "criterion": "يذكر اختيار z وحساب dz",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر التبسيط والتحقق من إمكانية التكامل",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر العودة للمتغير الأصلي",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the standard integrations of sin x, cos x, sec^2 x, e^x, a^x and 1/x.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "∫sin x dx = -cos x + c، و∫cos x dx = sin x + c، و∫sec²x dx = tan x + c بشرط x ≠ (2n+1)π/2، و∫e^x dx = e^x + c، و∫a^x dx = (1/ln a)a^x + c لأي a > 0 وa ≠ 1، و∫(1/x)dx = ln|x| + c لكل x ≠ 0.",
+      "rubric": [
+       {
+        "criterion": "يذكر تكاملات sin وcos بالإشارات الصحيحة",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر sec² وe^x",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر a^x و1/x بشرطهما",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l7-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l7-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The standard integral ∫(1/x) dx for x ≠ 0 equals:",
+      "source_pages": "page 172",
+      "options": [
+       "ln|x| only without a constant",
+       "ln|x| + c",
+       "1/x^2 + c",
+       "x ln x + c"
+      ],
+      "correct_index": 1,
+      "answer": "ln|x| + c",
+      "explanation": "قاعدة صفحة ١٧٢: مشتقة ln|x| هي 1/x لكل x ≠ 0، فالتكامل ln|x| + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln|x| only without a constant",
+        "reason": "التكامل غير المحدد يحتاج ثابتًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/x^2 + c",
+        "reason": "تكامل 1/x لوغاريتمي لا كسري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "x ln x + c",
+        "reason": "ضرب في x خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "ln|x| + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the substituted integral cannot be integrated, we:",
+      "source_pages": "page 172",
+      "options": [
+       "stop and add c",
+       "differentiate the integral",
+       "change the variable x",
+       "choose another substitution"
+      ],
+      "correct_index": 3,
+      "answer": "choose another substitution",
+      "explanation": "قاعدة صفحة ١٧٢ (مخطط الطريقة): إن لم يمكن التكامل نعود لاختيار تعويض آخر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "stop and add c",
+        "reason": "لا يصح إضافة ثابت دون تكامل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "differentiate the integral",
+        "reason": "التفاضل لا يحل التكامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "change the variable x",
+        "reason": "تغيير x نفسه هو التعويض"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "choose another substitution",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫(x + 4)/(x^2 + 8x)^3 dx is:",
+      "source_pages": "page 172",
+      "options": [
+       "-4/(x^2 + 8x)^2 + c",
+       "-1/(4(x^2 + 8x)^2) + c",
+       "1/(4(x^2 + 8x)^2) + c",
+       "-1/(2(x^2 + 8x)^2) + c"
+      ],
+      "correct_index": 1,
+      "answer": "-1/(4(x^2 + 8x)^2) + c",
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٢ب): نصف ∫z^(-3)dz = -1/(4z²) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-4/(x^2 + 8x)^2 + c",
+        "reason": "الضرب في ٤ بدل القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/(4(x^2 + 8x)^2) + c",
+        "reason": "إشارة خطأ: الخيار «1/(4(x^2 + 8x)^2) + c» لا يطابق القاعدة في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "-1/(2(x^2 + 8x)^2) + c",
+        "reason": "نسيان النصف: الخيار «-1/(2(x^2 + 8x)^2) + c» لا يطابق القاعدة في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-1/(4(x^2 + 8x)^2) + c",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 1(b), if y = e^(2x - 3) then dy equals:",
+      "source_pages": "page 172",
+      "options": [
+       "e^(2x - 3) dx",
+       "2x e^(2x - 3) dx",
+       "(1/2)e^(2x - 3) dx",
+       "2e^(2x - 3) dx"
+      ],
+      "correct_index": 3,
+      "answer": "2e^(2x - 3) dx",
+      "explanation": "قاعدة صفحة ١٧٢ (تدرب ١ب): مشتقة e^(2x-3) هي 2e^(2x-3).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(2x - 3) dx",
+        "reason": "نسيان معامل الأس"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2x e^(2x - 3) dx",
+        "reason": "ضرب في x خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/2)e^(2x - 3) dx",
+        "reason": "القسمة على ٢ خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "2e^(2x - 3) dx",
+       "page": 172
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The integral of sin x is cos x + c.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٢: الصحيح -cos x + c لأن مشتقة cos x هي -sin x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 2(a) the substitution is z = x^3.",
+      "source_pages": "page 172",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٣: التعويض z = 2x⁴-7 لأن تفاضلتها موجودة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫sin x dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "-cos x",
+       "-cos x "
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: -cos x + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫x^3(2x^4-7)^5dx = .............. + c.",
+      "source_pages": "page 172",
+      "options": [],
+      "answers": [
+       "(1/48)(2x^4-7)^6",
+       "(2x^4-7)^6/48"
+      ],
+      "explanation": "قاعدة صفحة ١٧٣ (المثال ٢أ): (1/48)(2x⁴-7)^6 + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫x^3 (2x^4 - 7)^5 dx using substitution.",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "نضع z = 2x⁴ - 7 فتكون dz = 8x³dx، أي x³dx = dz/8. فيصبح التكامل (1/8)∫z^5dz = z^6/48 + c. وبالرجوع إلى x: (1/48)(2x⁴-7)^6 + c.",
+      "rubric": [
+       {
+        "criterion": "يختار z ويحسب dz",
+        "points": 2
+       },
+       {
+        "criterion": "يستخرج الثابت 1/8",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x ويضيف c",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l7-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l7-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why does choosing z = 2x^4 - 7 work for ∫x^3(2x^4-7)^5dx?",
+      "source_pages": "page 172",
+      "options": [],
+      "correct_answer": "لأن مشتقة الدالة الداخلية 2x⁴-7 هي 8x³، والمقدار الموجود x³dx يساوي dz/8، أي أن العامل الناقص ثابت يمكن إخراجه. وبهذا يتحول التكامل إلى صورة قياسية ∫z^5dz يمكن تكاملها مباشرة.",
+      "rubric": [
+       {
+        "criterion": "يحسب مشتقة الدالة الداخلية",
+        "points": 2
+       },
+       {
+        "criterion": "يوضح أن x³dx جزء من dz",
+        "points": 1
+       },
+       {
+        "criterion": "يصل إلى صورة قياسية في z",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  }
+ ]
+}
