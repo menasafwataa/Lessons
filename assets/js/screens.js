@@ -534,7 +534,7 @@
 
   function titleHtml(t) {
     const parts = titleParts(t);
-    if (parts.length < 2) return '<b>' + esc(t) + '</b>';
+    if (parts.length < 2) return '<b' + (DR.isLatinText(t) ? ' class="lat-num"' : '') + '>' + esc(t) + '</b>';
     return '<b class="lr-title">' + parts.map(function (p) {
       const cls = p.type === 'en' ? 'tt-en' : 'tt-ar';
       const dir = p.type === 'en' ? 'ltr' : 'rtl';
@@ -604,7 +604,7 @@
       '<div class="pad">' +
       '<section class="lesson-hero" style="--c:' + l.subjectColor + '">' +
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
-      '<h1 dir="auto">' + esc(l.title) + '</h1>' +
+      '<h1 dir="auto"' + (DR.isLatinText(l.title) ? ' class="lat-num"' : '') + '>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + ' في الكتاب</span>' : '') +
       (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
@@ -890,7 +890,7 @@
       '<div class="pad ex-pad">' +
       '<header class="ex-hero" style="--c:' + l.subjectColor + '">' +
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
-      '<h1 dir="auto">' + esc(l.title) + '</h1>' +
+      '<h1 dir="auto"' + (DR.isLatinText(l.title) ? ' class="lat-num"' : '') + '>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + (lastPage > l.page ? ' إلى ' + DR.arNum(lastPage) : '') + ' في الكتاب</span>' : '') +
       '<span class="meta-chip">' + DR.plural(secs.length, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') + '</span>' +

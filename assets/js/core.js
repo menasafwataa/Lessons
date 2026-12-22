@@ -396,7 +396,13 @@
 
 
   /* كل أرقام الواجهة عربي-هندي. بنسيب محتوى الشرح والأسئلة والنص الإنجليزي زي ما هو. */
-  const KEEP_LATIN = '.ex-body,.ex-sec,.ex-table,.q,.q-opt,.qt,.opt,[dir="ltr"],input,textarea,code,.code';
+  const KEEP_LATIN = '.ex-body,.ex-sec,.ex-table,.q,.q-opt,.qt,.opt,[dir="ltr"],.lat-num,input,textarea,code,.code';
+  // عنوان إنجليزي بحت؟ سيب أرقامه لاتينية — تحويلها عربي-هندي بيقلب ترتيبه جوه سطر عربي
+  DR.isLatinText = function (t) {
+    const s = String(t == null ? '' : t);
+    return !!s.trim() && !/[\u0600-\u06FF]/.test(s);
+  };
+
   DR.fixDigits = function (root) {
     if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -516,7 +522,7 @@
     const back = opts.back !== false;
     return '<header class="topbar">' +
       (back ? '<button class="icon-btn" data-act="back" aria-label="رجوع">' + DR.icon('back') + '</button>' : '<span class="icon-btn ghost"></span>') +
-      '<div class="topbar-t"><b dir="auto">' + DR.esc(opts.title || '') + '</b>' +
+      '<div class="topbar-t"><b dir="auto"' + (DR.isLatinText(opts.title) ? ' class="lat-num"' : '') + '>' + DR.esc(opts.title || '') + '</b>' +
       (opts.sub ? '<span dir="auto">' + DR.esc(opts.sub) + '</span>' : '') + '</div>' +
       (opts.action || '<span class="icon-btn ghost"></span>') +
       '</header>';
