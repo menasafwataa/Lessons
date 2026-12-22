@@ -1,0 +1,3784 @@
+{
+ "id": "pm-c3-l8",
+ "unit": "pm-c3",
+ "order": 96,
+ "type": "درس",
+ "title": "Unit 3 — Lesson 3-2 (part 3): substitution with roots and f′/f forms",
+ "concept": "التفاضل والتكامل · التعويض مع الجذور وصور f′/f.",
+ "objectives": [
+  "أن يعوّض بجذر أو قوة كسرية",
+  "أن يختصر العوامل بعد التعويض",
+  "أن يستخدم صورتي [f]^n f′ وf′/f"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c3-l8.json",
+ "page_book": 174,
+ "source_pages": "book pages 174-175",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 174,
+   "body": [
+    "النهاردة نكمل الدرس 3-2 من صفحة ١٧٤: تعويض فيه جذر مثل z² = x−1، وتدرب ٣، ثم مثال ٤ بالجذر على الكسر كله.",
+    "وفي صفحة ١٧٥: صور f′/f وتدرب ٥ والتفكير الناقد."
+   ]
+  },
+  {
+   "heading": "مثال ٣ب: تعويض z² = x−1",
+   "page": 174,
+   "body": [
+    "لتبسيط صورة التكامل نضع z² = x−1، فيكون x = z²+1 وdx = 2z dz.",
+    "∫(x²+5)√(x−1)dx = ∫[(z²+1)²+5] × z × 2z dz = ∫(z⁴+2z²+6) × 2z²dz = 2∫(z⁶+2z⁴+6z²)dz.",
+    "= 2[z⁷/7 + 2z⁵/5 + 2z³] + c = (2/35)z³[5z⁴+14z²+70] + c.",
+    "وبالرجوع إلى z² = x−1: الناتج (2/35)√(x−1)³(5x²+4x+61) + c."
+   ]
+  },
+  {
+   "heading": "تدرب ٣",
+   "page": 174,
+   "body": [
+    "تدرب ٣أ: ∫x(2x−3)⁴dx. نضع z = 2x−3 فيكون x = (z+3)/2 وdx = dz/2، والناتج (1/120)(2x−3)⁵(10x+3)+c.",
+    "تدرب ٣ب: ∫x²∛(3x+1)dx. نضع z³ = 3x+1 حتى يزول الجذر التكعيبي، ثم نكامل كثيرة حدود في z.",
+    "الفكرة: نختار التعويض الذي يحوّل الجذر نفسه إلى متغير جديد."
+   ]
+  },
+  {
+   "heading": "مثال ٤: الجذر على الكسر كله",
+   "page": 174,
+   "body": [
+    "المطلوب ∫√((1+√x)/x)dx، والخط فوق الكسر كله وليس على البسط فقط.",
+    "نضع z = 1+√x فيكون √x = z−1 وx = (z−1)² وdx = 2(z−1)dz.",
+    "التعويض يعطي √(z/(z−1)²) × 2(z−1)dz = 2√z dz، لأن (z−1) في dx تختصر أحد عاملي (z−1)² في المقام.",
+    "وبالتالي ∫2z^(1/2)dz = 2 × (2/3)z^(3/2) + c = (4/3)(√(1+√x))³ + c."
+   ]
+  },
+  {
+   "heading": "صفحة ١٧٥: صور f′/f",
+   "page": 175,
+   "body": [
+    "مثال ٥أ: ∫5x/(3x²−1)dx. بتعويض z = 3x²−1 يكون dz = 6x dx، أي x dx = dz/6، فالتكامل (5/6)ln|3x²−1|+c.",
+    "مثال ٥ب: ∫√(ln x)/x dx. بتعويض z = ln x يكون dz = dx/x، فالتكامل (2/3)(ln x)^(3/2)+c.",
+    "والقاعدة العامة: كل كسر بسطه مشتقة مقامه يعطي لوغاريتم المقام المطلق."
+   ]
+  },
+  {
+   "heading": "تدرب ٤ و٥ والتفكير الناقد",
+   "page": 175,
+   "body": [
+    "تدرب ٤أ: ∫x/√(1−3x²)dx = −(1/3)√(1−3x²)+c. وتدرب ٤ب: ∫(3−x)e^(6x−x²)dx = (1/2)e^(6x−x²)+c.",
+    "تدرب ٥أ: ∫e^(2x)/(e^(2x)+3)dx = (1/2)ln(e^(2x)+3)+c. وتدرب ٥ب: ∫1/(x(ln x)²)dx = −1/ln x + c.",
+    "التفكير الناقد: بقاعدة السلسلة عكسيًا ∫[f]^n f′dx = [f]^(n+1)/(n+1)+c لأي n ≠ −1، و∫f′/f dx = ln|f|+c."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 175,
+   "body": [
+    "التعويض بجذر: z² = x−1 أو z³ = 3x+1 يحوّل الجذر إلى متغير جديد ويزيله من التكامل.",
+    "بعد التعويض نختصر العوامل المشتركة بين dx والمقام قبل التكامل.",
+    "صور f′/f تعطي لوغاريتم المقام المطلق، وصور [f]^n f′ تعطي [f]^(n+1)/(n+1).",
+    "دائمًا نعود إلى المتغير الأصلي ونضيف الثابت c.",
+    "تنبيه: خط الجذر يمتد على ما تحته بالكامل، وقراءته خطأ تغيّر المسألة كلها.",
+    "واجب: أعد تدرب ٣ و٤ و٥ صفحة ١٧٤–١٧٥."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c3-l8-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 3(b) the substitution used is:",
+   "source_pages": "page 174",
+   "options": [
+    "z^2 = x - 1",
+    "z = x - 1",
+    "z^2 = x^2 - 1",
+    "z = x + 1"
+   ],
+   "correct_index": 0,
+   "answer": "z^2 = x - 1",
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٣ب): نضع z² = x−1 لتبسيط صورة التكامل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "z = x - 1",
+     "reason": "الأس ثابت في الكتاب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z^2 = x^2 - 1",
+     "reason": "لا يوجد فرق مربعين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z = x + 1",
+     "reason": "هذا لا يبسط الجذر"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z^2 = x - 1",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "From z^2 = x - 1 we get x equal to:",
+   "source_pages": "page 174",
+   "options": [
+    "z + 1",
+    "z^2 + 1",
+    "z^2 - 1",
+    "1 - z^2"
+   ],
+   "correct_index": 1,
+   "answer": "z^2 + 1",
+   "explanation": "قاعدة صفحة ١٧٤: من z² = x−1 نحصل على x = z²+1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z + 1",
+     "reason": "التربيع ساقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z^2 - 1",
+     "reason": "إشارة خطأ: الخيار «z^2 - 1» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 - z^2",
+     "reason": "الطرفان مقلوبان"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z^2 + 1",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "From z^2 = x - 1 the differential dx equals:",
+   "source_pages": "page 174",
+   "options": [
+    "2 dz",
+    "z dz",
+    "2z dz",
+    "dz"
+   ],
+   "correct_index": 2,
+   "answer": "2z dz",
+   "explanation": "قاعدة صفحة ١٧٤: بتفاضل x = z²+1 نحصل على dx = 2z dz.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2 dz",
+     "reason": "نسيان z: الخيار «2 dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "z dz",
+     "reason": "نسيان المعامل ٢"
+    },
+    {
+     "option_index": 3,
+     "option_text": "dz",
+     "reason": "نسيان التفاضلة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2z dz",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 3(b) the integral becomes after substitution:",
+   "source_pages": "page 174",
+   "options": [
+    "∫(z^2 + 5) × 2z dz",
+    "∫(z^4 + 5) z dz",
+    "∫(z^4 + 2z^2 + 6) dz",
+    "∫(z^4 + 2z^2 + 6) × 2z^2 dz"
+   ],
+   "correct_index": 3,
+   "answer": "∫(z^4 + 2z^2 + 6) × 2z^2 dz",
+   "explanation": "قاعدة صفحة ١٧٤: (x²+5)√(x−1)dx تتحول إلى [(z²+1)²+5] × z × 2z dz = (z⁴+2z²+6)2z²dz.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "∫(z^2 + 5) × 2z dz",
+     "reason": "المربع ناقص: الخيار «∫(z^2 + 5) × 2z dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "∫(z^4 + 5) z dz",
+     "reason": "الحد الثابت خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∫(z^4 + 2z^2 + 6) dz",
+     "reason": "معامل 2z² ساقط"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "∫(z^4 + 2z^2 + 6) × 2z^2 dz",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 3(b), 2∫(z^6 + 2z^4 + 6z^2)dz equals:",
+   "source_pages": "page 174",
+   "options": [
+    "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+    "2[z^7/7 + 2z^5/5 + 6z^3] + c",
+    "z^7/7 + 2z^5/5 + 2z^3 + c",
+    "2[z^6/6 + 2z^4/4 + 6z^2/2] + c"
+   ],
+   "correct_index": 0,
+   "answer": "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+   "explanation": "قاعدة صفحة ١٧٤: تكامل كل حد يزيد الأس واحدًا ويقسم على الأس الجديد: 6z² تصبح 2z³.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2[z^7/7 + 2z^5/5 + 6z^3] + c",
+     "reason": "معامل z³ خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z^7/7 + 2z^5/5 + 2z^3 + c",
+     "reason": "نسيان المعامل ٢ خارج القوس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2[z^6/6 + 2z^4/4 + 6z^2/2] + c",
+     "reason": "قسمة على الأس القديم"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The final answer of example 3(b) is:",
+   "source_pages": "page 174",
+   "options": [
+    "(2/35)√(x-1) (5x^2 + 4x + 61) + c",
+    "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+    "(2/35)(x-1)^3 (5x^2 + 4x + 61) + c",
+    "(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c"
+   ],
+   "correct_index": 1,
+   "answer": "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+   "explanation": "قاعدة صفحة ١٧٤: الناتج (2/35)√(x−1)³(5x²+4x+61)+c بعد الرجوع إلى z² = x−1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(2/35)√(x-1) (5x^2 + 4x + 61) + c",
+     "reason": "القوة ضاعت: الخيار «(2/35)√(x-1) (5x^2 + 4x + 61) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2/35)(x-1)^3 (5x^2 + 4x + 61) + c",
+     "reason": "القوة 3/2 ضاعت"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c",
+     "reason": "المعامل خطأ: الخيار «(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3(a), with z = 2x - 3, x equals:",
+   "source_pages": "page 174",
+   "options": [
+    "2z + 3",
+    "z/2 + 3",
+    "(z + 3)/2",
+    "(z - 3)/2"
+   ],
+   "correct_index": 2,
+   "answer": "(z + 3)/2",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ): من z = 2x−3 نحصل على x = (z+3)/2 وdx = dz/2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2z + 3",
+     "reason": "ضرب في ٢ بدل القسمة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "z/2 + 3",
+     "reason": "الثابت في مكانه الخطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(z - 3)/2",
+     "reason": "إشارة خطأ: الخيار «(z - 3)/2» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(z + 3)/2",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫x(2x - 3)^4 dx is:",
+   "source_pages": "page 174",
+   "options": [
+    "(1/120)(2x-3)^6 + c",
+    "(1/24)(2x-3)^6 (10x + 3) + c",
+    "(1/120)(2x-3)^5 (10x - 3) + c",
+    "(1/120)(2x-3)^5 (10x + 3) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/120)(2x-3)^5 (10x + 3) + c",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ): بالتعويض z = 2x−3 نحصل على (1/4)(z⁶/6 + 3z⁵/5) ثم (1/120)(2x−3)⁵(10x+3)+c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/120)(2x-3)^6 + c",
+     "reason": "القوة خطأ: الخيار «(1/120)(2x-3)^6 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(1/24)(2x-3)^6 (10x + 3) + c",
+     "reason": "المعامل خطأ: الخيار «(1/24)(2x-3)^6 (10x + 3) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/120)(2x-3)^5 (10x - 3) + c",
+     "reason": "الإشارة داخل القوس خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/120)(2x-3)^5 (10x + 3) + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 4(a) the substitution used is:",
+   "source_pages": "page 174",
+   "options": [
+    "z = 1 + √x",
+    "z = √x",
+    "z^2 = 1 + √x",
+    "z = x"
+   ],
+   "correct_index": 0,
+   "answer": "z = 1 + √x",
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٤أ): نضع z = 1+√x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "z = √x",
+     "reason": "ناقص الحد الثابت"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z^2 = 1 + √x",
+     "reason": "التربيع زيادة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z = x",
+     "reason": "z = x لا يبسط"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z = 1 + √x",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 4(a), the radical sign covers:",
+   "source_pages": "page 174",
+   "options": [
+    "only √x",
+    "the whole fraction (1 + √x)/x",
+    "only the numerator 1 + √x",
+    "only x"
+   ],
+   "correct_index": 1,
+   "answer": "the whole fraction (1 + √x)/x",
+   "explanation": "قاعدة صفحة ١٧٤: الخط فوق الكسر كله، أي √((1+√x)/x)، ولهذا يبقى (z−1) في المقام بعد التعويض.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "only √x",
+     "reason": "√x جزء من البسط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "only the numerator 1 + √x",
+     "reason": "هذا هو الخطأ الشائع في قراءة المسألة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "only x",
+     "reason": "x ليس تحت الجذر"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the whole fraction (1 + √x)/x",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "From z = 1 + √x we get x equal to:",
+   "source_pages": "page 174",
+   "options": [
+    "z^2 - 1",
+    "z^2 + 1",
+    "(z - 1)^2",
+    "(z + 1)^2"
+   ],
+   "correct_index": 2,
+   "answer": "(z - 1)^2",
+   "explanation": "قاعدة صفحة ١٧٤: √x = z−1 إذن x = (z−1)².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z^2 - 1",
+     "reason": "الحد الثابت خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "z^2 + 1",
+     "reason": "الجذر لم يعزل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(z + 1)^2",
+     "reason": "إشارة خطأ: الخيار «(z + 1)^2» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(z - 1)^2",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "From z = 1 + √x the differential dx equals:",
+   "source_pages": "page 174",
+   "options": [
+    "2z dz",
+    "(z - 1) dz",
+    "2(z + 1) dz",
+    "2(z - 1) dz"
+   ],
+   "correct_index": 3,
+   "answer": "2(z - 1) dz",
+   "explanation": "قاعدة صفحة ١٧٤: dx = 2(z−1)dz من تفاضل x = (z−1)².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2z dz",
+     "reason": "2z من تفاضل z² لا (z−1)²"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(z - 1) dz",
+     "reason": "المعامل ٢ ساقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2(z + 1) dz",
+     "reason": "إشارة خطأ: الخيار «2(z + 1) dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2(z - 1) dz",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 4(a), the integral after substitution becomes:",
+   "source_pages": "page 174",
+   "options": [
+    "∫2z^(1/2) dz",
+    "∫2z dz",
+    "∫z^(1/2) dz",
+    "∫2z^(3/2) dz"
+   ],
+   "correct_index": 0,
+   "answer": "∫2z^(1/2) dz",
+   "explanation": "قاعدة صفحة ١٧٤: √(z/(z−1)²) × 2(z−1)dz = 2√z dz = 2z^(1/2)dz.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "∫2z dz",
+     "reason": "الأس خطأ: الخيار «∫2z dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "∫z^(1/2) dz",
+     "reason": "المعامل ٢ ساقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∫2z^(3/2) dz",
+     "reason": "الأس زاد خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "∫2z^(1/2) dz",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫2z^(1/2) dz is:",
+   "source_pages": "page 174",
+   "options": [
+    "(1/2) z^(1/2) + c",
+    "(4/3) z^(3/2) + c",
+    "(2/3) z^(3/2) + c",
+    "4 z^(3/2) + c"
+   ],
+   "correct_index": 1,
+   "answer": "(4/3) z^(3/2) + c",
+   "explanation": "قاعدة صفحة ١٧٤: 2 × (2/3)z^(3/2) + c = (4/3)z^(3/2)+c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/2) z^(1/2) + c",
+     "reason": "لم يتكامل: الخيار «(1/2) z^(1/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2/3) z^(3/2) + c",
+     "reason": "نسيان ضرب ٢: الخيار «(2/3) z^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4 z^(3/2) + c",
+     "reason": "المعامل خطأ: الخيار «4 z^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(4/3) z^(3/2) + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫√((1 + √x)/x) dx is:",
+   "source_pages": "page 174",
+   "options": [
+    "(2/3)(√(1 + √x))^3 + c",
+    "(4/3)√(1 + √x) + c",
+    "(4/3)(√(1 + √x))^3 + c",
+    "(4/3)(1 + √x)^2 + c"
+   ],
+   "correct_index": 2,
+   "answer": "(4/3)(√(1 + √x))^3 + c",
+   "explanation": "قاعدة صفحة ١٧٤: بالرجوع إلى z = 1+√x يكون الناتج (4/3)(√(1+√x))³+c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(2/3)(√(1 + √x))^3 + c",
+     "reason": "المعامل خطأ: الخيار «(2/3)(√(1 + √x))^3 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(4/3)√(1 + √x) + c",
+     "reason": "القوة ضاعت: الخيار «(4/3)√(1 + √x) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(4/3)(1 + √x)^2 + c",
+     "reason": "القوة خطأ: الخيار «(4/3)(1 + √x)^2 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(4/3)(√(1 + √x))^3 + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 5(a), with z = 3x^2 - 1, dz equals:",
+   "source_pages": "page 175",
+   "options": [
+    "3x dx",
+    "6x",
+    "x dx",
+    "6x dx"
+   ],
+   "correct_index": 3,
+   "answer": "6x dx",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ): مشتقة 3x²−1 هي 6x فـdz = 6x dx.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3x dx",
+     "reason": "المعامل ٦ ساقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6x",
+     "reason": "نسيان dx: الخيار «6x» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x dx",
+     "reason": "القسمة على ٦ خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "6x dx",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫5x/(3x^2 - 1) dx is:",
+   "source_pages": "page 175",
+   "options": [
+    "(5/6) ln|3x^2 - 1| + c",
+    "(5/3) ln|3x^2 - 1| + c",
+    "(5/6)/(3x^2 - 1) + c",
+    "5 ln|3x^2 - 1| + c"
+   ],
+   "correct_index": 0,
+   "answer": "(5/6) ln|3x^2 - 1| + c",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ): 5x dx = (5/6)dz فالتكامل (5/6)ln|z|+c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(5/3) ln|3x^2 - 1| + c",
+     "reason": "القسمة على ٣ بدل ٦"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(5/6)/(3x^2 - 1) + c",
+     "reason": "اللوغاريتم لا يأتي في المقام"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5 ln|3x^2 - 1| + c",
+     "reason": "المعامل خطأ: الخيار «5 ln|3x^2 - 1| + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(5/6) ln|3x^2 - 1| + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 5(b), with z = ln x, dz equals:",
+   "source_pages": "page 175",
+   "options": [
+    "ln x dx",
+    "dx/x",
+    "dx",
+    "x dx"
+   ],
+   "correct_index": 1,
+   "answer": "dx/x",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب): مشتقة ln x هي 1/x فـdz = dx/x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln x dx",
+     "reason": "التفاضلة نفسها خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "dx",
+     "reason": "نسيان القسمة على x"
+    },
+    {
+     "option_index": 3,
+     "option_text": "x dx",
+     "reason": "الضرب في x خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "dx/x",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫√(ln x)/x dx is:",
+   "source_pages": "page 175",
+   "options": [
+    "(3/2)(ln x)^(3/2) + c",
+    "(1/2)(ln x)^(3/2) + c",
+    "(2/3)(ln x)^(3/2) + c",
+    "(2/3)√(ln x) + c"
+   ],
+   "correct_index": 2,
+   "answer": "(2/3)(ln x)^(3/2) + c",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب): ∫z^(1/2)dz = (2/3)z^(3/2)+c ثم نعود إلى z = ln x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(3/2)(ln x)^(3/2) + c",
+     "reason": "المعامل مقلوب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(1/2)(ln x)^(3/2) + c",
+     "reason": "المعامل خطأ: الخيار «(1/2)(ln x)^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2/3)√(ln x) + c",
+     "reason": "القوة ضاعت: الخيار «(2/3)√(ln x) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(2/3)(ln x)^(3/2) + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^(2x)/(e^(2x) + 3) dx is:",
+   "source_pages": "page 175",
+   "options": [
+    "ln(e^(2x) + 3) + c",
+    "2 ln(e^(2x) + 3) + c",
+    "(1/2) e^(2x) + c",
+    "(1/2) ln(e^(2x) + 3) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/2) ln(e^(2x) + 3) + c",
+   "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥أ): بصيغة f′/f نحصل على (1/2)ln(e^(2x)+3)+c لأن مشتقة المقام 2e^(2x).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln(e^(2x) + 3) + c",
+     "reason": "نسيان النصف: الخيار «ln(e^(2x) + 3) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2 ln(e^(2x) + 3) + c",
+     "reason": "الضرب في ٢ خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/2) e^(2x) + c",
+     "reason": "ليست تكاملًا أسيًا مباشرًا"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/2) ln(e^(2x) + 3) + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫1/(x(ln x)^2) dx is:",
+   "source_pages": "page 175",
+   "options": [
+    "-1/ln x + c",
+    "1/ln x + c",
+    "-ln x + c",
+    "1/(ln x)^2 + c"
+   ],
+   "correct_index": 0,
+   "answer": "-1/ln x + c",
+   "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب): بتعويض z = ln x يصبح ∫z^(-2)dz = −1/z + c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/ln x + c",
+     "reason": "إشارة خطأ: الخيار «1/ln x + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "-ln x + c",
+     "reason": "هذه مشتقة لا تكامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/(ln x)^2 + c",
+     "reason": "لم يتكامل: الخيار «1/(ln x)^2 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-1/ln x + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫x/√(1 - 3x^2) dx is:",
+   "source_pages": "page 174",
+   "options": [
+    "-(2/3)√(1 - 3x^2) + c",
+    "-(1/3)√(1 - 3x^2) + c",
+    "(1/3)√(1 - 3x^2) + c",
+    "-3√(1 - 3x^2) + c"
+   ],
+   "correct_index": 1,
+   "answer": "-(1/3)√(1 - 3x^2) + c",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤أ): بتعويض z = 1−3x² نحصل على −(1/3)√(1−3x²)+c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-(2/3)√(1 - 3x^2) + c",
+     "reason": "المعامل خطأ: الخيار «-(2/3)√(1 - 3x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/3)√(1 - 3x^2) + c",
+     "reason": "إشارة خطأ: الخيار «(1/3)√(1 - 3x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "-3√(1 - 3x^2) + c",
+     "reason": "المعامل مقلوب"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-(1/3)√(1 - 3x^2) + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫(3 - x) e^(6x - x^2) dx is:",
+   "source_pages": "page 174",
+   "options": [
+    "-(1/2) e^(6x - x^2) + c",
+    "e^(6x - x^2) + c",
+    "(1/2) e^(6x - x^2) + c",
+    "2 e^(6x - x^2) + c"
+   ],
+   "correct_index": 2,
+   "answer": "(1/2) e^(6x - x^2) + c",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤ب): مشتقة الأس 6−2x = 2(3−x) فنخرج النصف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-(1/2) e^(6x - x^2) + c",
+     "reason": "إشارة خطأ: الخيار «-(1/2) e^(6x - x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(6x - x^2) + c",
+     "reason": "النصف ساقط: الخيار «e^(6x - x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 e^(6x - x^2) + c",
+     "reason": "المعامل مقلوب"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/2) e^(6x - x^2) + c",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "According to the critical thinking in the book, ∫[f]^n f′ dx for n ≠ -1 equals:",
+   "source_pages": "page 175",
+   "options": [
+    "[f]^n/n + c",
+    "n[f]^(n-1) + c",
+    "[f]^(n+1) + c",
+    "[f]^(n+1)/(n+1) + c"
+   ],
+   "correct_index": 3,
+   "answer": "[f]^(n+1)/(n+1) + c",
+   "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد): بقاعدة السلسلة عكسيًا نحصل على [f]^(n+1)/(n+1)+c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[f]^n/n + c",
+     "reason": "الأس لم يزد: الخيار «[f]^n/n + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "n[f]^(n-1) + c",
+     "reason": "هذه مشتقة: الخيار «n[f]^(n-1) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "[f]^(n+1) + c",
+     "reason": "القسمة على الأس الجديد ساقطة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "[f]^(n+1)/(n+1) + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "According to the critical thinking in the book, ∫f′/f dx equals:",
+   "source_pages": "page 175",
+   "options": [
+    "ln|f| + c",
+    "f^2/2 + c",
+    "1/f + c",
+    "f + c"
+   ],
+   "correct_index": 0,
+   "answer": "ln|f| + c",
+   "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد): f′/f هي مشتقة ln|f|.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f^2/2 + c",
+     "reason": "هذه ليست الصيغة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/f + c",
+     "reason": "هذه مشتقة عكسية لـ1/f²"
+    },
+    {
+     "option_index": 3,
+     "option_text": "f + c",
+     "reason": "لم يتكامل: الخيار «f + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "ln|f| + c",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3(b) the suitable substitution is:",
+   "source_pages": "page 174",
+   "options": [
+    "z = x^2",
+    "z^3 = 3x + 1",
+    "z = 3x + 1",
+    "z^2 = 3x + 1"
+   ],
+   "correct_index": 1,
+   "answer": "z^3 = 3x + 1",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣ب): الجذر التكعيبي ∛(3x+1) يبسط بوضع z³ = 3x+1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z = x^2",
+     "reason": "لا تبسط الجذر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "z = 3x + 1",
+     "reason": "لا يزيل الجذر التكعيبي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z^2 = 3x + 1",
+     "reason": "التربيع لا يزيل التكعيب"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "z^3 = 3x + 1",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 5(a) the constant taken outside the integral is:",
+   "source_pages": "page 175",
+   "options": [
+    "6/5",
+    "5",
+    "5/6",
+    "5/3"
+   ],
+   "correct_index": 2,
+   "answer": "5/6",
+   "explanation": "قاعدة صفحة ١٧٥: من dz = 6x dx نحصل على x dx = dz/6 فيخرج العامل 5/6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6/5",
+     "reason": "المقلوب خطأ: الخيار «6/5» لا يطابق خطوات الكتاب في هذه الصفحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "لم يقسم على ٦"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/3",
+     "reason": "القسمة على ٣ خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "5/6",
+    "page": 175
+   }
+  },
+  {
+   "id": "pm-c3-l8-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 4(a), after substituting z the remaining factor (z - 1) cancels because:",
+   "source_pages": "page 174",
+   "options": [
+    "the numerator is zero",
+    "z equals 1",
+    "the integral is improper",
+    "the denominator is (z - 1)^2 and dx carries (z - 1)"
+   ],
+   "correct_index": 3,
+   "answer": "the denominator is (z - 1)^2 and dx carries (z - 1)",
+   "explanation": "قاعدة صفحة ١٧٤: dx = 2(z−1)dz يختصر أحد عاملي (z−1)² في المقام.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the numerator is zero",
+     "reason": "البسط ليس صفرًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "z equals 1",
+     "reason": "z لا يساوي ١"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the integral is improper",
+     "reason": "لا علاقة بالتكامل المعتل"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the denominator is (z - 1)^2 and dx carries (z - 1)",
+    "page": 174
+   }
+  },
+  {
+   "id": "pm-c3-l8-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 3(b) the substitution is z^2 = x - 1.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٤: التعويض z² = x−1."
+  },
+  {
+   "id": "pm-c3-l8-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "From z^2 = x - 1 the differential is dx = 2z dz.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٤: تفاضل x = z²+1."
+  },
+  {
+   "id": "pm-c3-l8-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 3(b) the answer contains (x - 1)^3 without a square root.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٤: الصحيح √(x−1)³ أي القوة 3/2."
+  },
+  {
+   "id": "pm-c3-l8-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫x(2x-3)^4dx is (1/120)(2x-3)^5(10x+3)+c.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ)."
+  },
+  {
+   "id": "pm-c3-l8-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 4(a) the radical covers only 1 + √x.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٤: الخط فوق الكسر كله √((1+√x)/x)."
+  },
+  {
+   "id": "pm-c3-l8-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "From z = 1 + √x we get x = (z - 1)^2.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٤: √x = z−1."
+  },
+  {
+   "id": "pm-c3-l8-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫√((1+√x)/x)dx is (2/3)(√(1+√x))^3 + c.",
+   "source_pages": "page 174",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٤: الصحيح (4/3)(√(1+√x))³+c."
+  },
+  {
+   "id": "pm-c3-l8-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫5x/(3x^2-1)dx is (5/6)ln|3x^2-1| + c.",
+   "source_pages": "page 175",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ)."
+  },
+  {
+   "id": "pm-c3-l8-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫√(ln x)/x dx is (2/3)(ln x)^(3/2) + c.",
+   "source_pages": "page 175",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب)."
+  },
+  {
+   "id": "pm-c3-l8-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫e^(2x)/(e^(2x)+3)dx is ln(e^(2x)+3) + c.",
+   "source_pages": "page 175",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٧٥: الصحيح بالنصف (1/2)ln(...)+c."
+  },
+  {
+   "id": "pm-c3-l8-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫1/(x(ln x)^2)dx is -1/ln x + c.",
+   "source_pages": "page 175",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب)."
+  },
+  {
+   "id": "pm-c3-l8-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "According to the book, ∫f'/f dx = ln|f| + c.",
+   "source_pages": "page 175",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد)."
+  },
+  {
+   "id": "pm-c3-l8-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 3(b), z^2 = x - 1 gives x = .............. .",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "z^2+1",
+    "z²+1"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: x = z²+1."
+  },
+  {
+   "id": "pm-c3-l8-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 3(b), dx = .............. .",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "2z dz",
+    "2z dz"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: تفاضل x = z²+1."
+  },
+  {
+   "id": "pm-c3-l8-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫(x^2+5)√(x-1)dx = .............. + c.",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "(2/35)√(x-1)^3(5x^2+4x+61)",
+    "(2/35)(x-1)^(3/2)(5x^2+4x+61)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٣ب)."
+  },
+  {
+   "id": "pm-c3-l8-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫x(2x-3)^4dx = .............. + c.",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "(1/120)(2x-3)^5(10x+3)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ)."
+  },
+  {
+   "id": "pm-c3-l8-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 4(a), z = 1 + √x gives dx = .............. .",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "2(z-1)dz",
+    "2(z-1) dz"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: x = (z−1)²."
+  },
+  {
+   "id": "pm-c3-l8-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫√((1+√x)/x)dx = .............. + c.",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "(4/3)(√(1+√x))^3",
+    "(4/3)(1+√x)^(3/2)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (المثال ٤أ)."
+  },
+  {
+   "id": "pm-c3-l8-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫5x/(3x^2-1)dx = .............. + c.",
+   "source_pages": "page 175",
+   "options": [],
+   "answers": [
+    "(5/6)ln|3x^2-1|"
+   ],
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ)."
+  },
+  {
+   "id": "pm-c3-l8-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫√(ln x)/x dx = .............. + c.",
+   "source_pages": "page 175",
+   "options": [],
+   "answers": [
+    "(2/3)(ln x)^(3/2)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب)."
+  },
+  {
+   "id": "pm-c3-l8-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫e^(2x)/(e^(2x)+3)dx = .............. + c.",
+   "source_pages": "page 175",
+   "options": [],
+   "answers": [
+    "(1/2)ln(e^(2x)+3)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥أ)."
+  },
+  {
+   "id": "pm-c3-l8-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫1/(x(ln x)^2)dx = .............. + c.",
+   "source_pages": "page 175",
+   "options": [],
+   "answers": [
+    "-1/ln x"
+   ],
+   "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب)."
+  },
+  {
+   "id": "pm-c3-l8-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫x/√(1-3x^2)dx = .............. + c.",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "-(1/3)√(1-3x^2)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤أ)."
+  },
+  {
+   "id": "pm-c3-l8-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫(3-x)e^(6x-x^2)dx = .............. + c.",
+   "source_pages": "page 174",
+   "options": [],
+   "answers": [
+    "(1/2)e^(6x-x^2)"
+   ],
+   "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤ب)."
+  },
+  {
+   "id": "pm-c3-l8-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve example 3(b): find ∫(x^2+5)√(x-1)dx by putting z^2 = x - 1.",
+   "source_pages": "page 174",
+   "options": [],
+   "correct_answer": "نضع z² = x−1 فيكون x = z²+1 وdx = 2z dz. يصبح التكامل [(z²+1)²+5] × z × 2z dz = (z⁴+2z²+6)2z²dz = 2∫(z⁶+2z⁴+6z²)dz = 2[z⁷/7 + 2z⁵/5 + 2z³] + c = (2/35)z³[5z⁴+14z²+70]+c. وبالرجوع إلى z² = x−1 يكون الناتج (2/35)√(x−1)³(5x²+4x+61)+c.",
+   "rubric": [
+    {
+     "criterion": "يختار z² = x−1 ويحسب dx",
+     "points": 2
+    },
+    {
+     "criterion": "يعوض ويبسط إلى كثيرة حدود في z",
+     "points": 1
+    },
+    {
+     "criterion": "يكامل ويعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve example 4(a): find ∫√((1+√x)/x)dx by putting z = 1 + √x.",
+   "source_pages": "page 174",
+   "options": [],
+   "correct_answer": "من z = 1+√x نحصل على √x = z−1 وx = (z−1)² وdx = 2(z−1)dz. والتعويض يعطي √(z/(z−1)²) × 2(z−1)dz = 2√z dz. والتكامل 2 × (2/3)z^(3/2)+c = (4/3)z^(3/2)+c، أي (4/3)(√(1+√x))³+c.",
+   "rubric": [
+    {
+     "criterion": "يحسب x وdx بدلالة z",
+     "points": 2
+    },
+    {
+     "criterion": "يختصر (z−1) ويصل إلى 2√z dz",
+     "points": 1
+    },
+    {
+     "criterion": "يكامل ويعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫x(2x-3)^4 dx using z = 2x - 3.",
+   "source_pages": "page 174",
+   "options": [],
+   "correct_answer": "من z = 2x−3 نحصل على x = (z+3)/2 وdx = dz/2. فيصبح التكامل (1/4)∫(z⁵+3z⁴)dz = (1/4)(z⁶/6 + 3z⁵/5)+c = z⁶/24 + 3z⁵/20 + c. وبالرجوع إلى x: (1/120)(2x−3)⁵(10x+3)+c.",
+   "rubric": [
+    {
+     "criterion": "يعوض x وdx بدلالة z",
+     "points": 2
+    },
+    {
+     "criterion": "يفك ويجمع الحدود",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x ويوحد المقامات",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫5x/(3x^2-1)dx using z = 3x^2 - 1.",
+   "source_pages": "page 175",
+   "options": [],
+   "correct_answer": "من z = 3x²−1 نحصل على dz = 6x dx أي x dx = dz/6. فيصبح التكامل (5/6)∫dz/z = (5/6)ln|z|+c، أي (5/6)ln|3x²−1|+c.",
+   "rubric": [
+    {
+     "criterion": "يحسب dz ويستخرج 5/6",
+     "points": 2
+    },
+    {
+     "criterion": "يكامل إلى لوغاريتم",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫√(ln x)/x dx.",
+   "source_pages": "page 175",
+   "options": [],
+   "correct_answer": "نضع z = ln x فيكون dz = dx/x. يصبح التكامل ∫z^(1/2)dz = (2/3)z^(3/2)+c، أي (2/3)(ln x)^(3/2)+c.",
+   "rubric": [
+    {
+     "criterion": "يختار z = ln x ويحسب dz",
+     "points": 2
+    },
+    {
+     "criterion": "يكامل قوة الكسر",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫e^(2x)/(e^(2x)+3)dx.",
+   "source_pages": "page 175",
+   "options": [],
+   "correct_answer": "نضع z = e^(2x)+3 فيكون dz = 2e^(2x)dx أي e^(2x)dx = dz/2. فيصبح التكامل (1/2)∫dz/z = (1/2)ln|z|+c، أي (1/2)ln(e^(2x)+3)+c.",
+   "rubric": [
+    {
+     "criterion": "يختار المقام كتعويض",
+     "points": 2
+    },
+    {
+     "criterion": "يستخرج النصف",
+     "points": 1
+    },
+    {
+     "criterion": "يكامل إلى لوغاريتم",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫1/(x(ln x)^2)dx.",
+   "source_pages": "page 175",
+   "options": [],
+   "correct_answer": "نضع z = ln x فيكون dz = dx/x. يصبح التكامل ∫z^(-2)dz = −z^(-1)+c، أي −1/ln x + c.",
+   "rubric": [
+    {
+     "criterion": "يختار z = ln x",
+     "points": 2
+    },
+    {
+     "criterion": "يكامل القوة السالبة",
+     "points": 1
+    },
+    {
+     "criterion": "يعود إلى x",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l8-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove the two results of the critical thinking: ∫[f]^n f'dx = [f]^(n+1)/(n+1)+c and ∫f'/f dx = ln|f|+c.",
+   "source_pages": "page 175",
+   "options": [],
+   "correct_answer": "في الأولى نفاضل الطرف الأيمن بقاعدة السلسلة: مشتقة [f]^(n+1)/(n+1) هي [f]^n × f′، وهو المقدار المطلوب تكامله، لأي n ≠ −1. وفي الثانية مشتقة ln|f| هي f′/f، فالتكامل ln|f|+c. والنتيجتان تعميمان الجدول القياسي على أي دالة داخلية.",
+   "rubric": [
+    {
+     "criterion": "يستخدم قاعدة السلسلة في الأولى",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم مشتقة اللوغاريتم في الثانية",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر شرط n ≠ −1",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c3-l8-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 3(b) the substitution used is:",
+      "source_pages": "page 174",
+      "options": [
+       "z^2 = x - 1",
+       "z = x - 1",
+       "z^2 = x^2 - 1",
+       "z = x + 1"
+      ],
+      "correct_index": 0,
+      "answer": "z^2 = x - 1",
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٣ب): نضع z² = x−1 لتبسيط صورة التكامل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "z = x - 1",
+        "reason": "الأس ثابت في الكتاب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z^2 = x^2 - 1",
+        "reason": "لا يوجد فرق مربعين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z = x + 1",
+        "reason": "هذا لا يبسط الجذر"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z^2 = x - 1",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3(a), with z = 2x - 3, x equals:",
+      "source_pages": "page 174",
+      "options": [
+       "2z + 3",
+       "z/2 + 3",
+       "(z + 3)/2",
+       "(z - 3)/2"
+      ],
+      "correct_index": 2,
+      "answer": "(z + 3)/2",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ): من z = 2x−3 نحصل على x = (z+3)/2 وdx = dz/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2z + 3",
+        "reason": "ضرب في ٢ بدل القسمة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "z/2 + 3",
+        "reason": "الثابت في مكانه الخطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(z - 3)/2",
+        "reason": "إشارة خطأ: الخيار «(z - 3)/2» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(z + 3)/2",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 4(a), the integral after substitution becomes:",
+      "source_pages": "page 174",
+      "options": [
+       "∫2z^(1/2) dz",
+       "∫2z dz",
+       "∫z^(1/2) dz",
+       "∫2z^(3/2) dz"
+      ],
+      "correct_index": 0,
+      "answer": "∫2z^(1/2) dz",
+      "explanation": "قاعدة صفحة ١٧٤: √(z/(z−1)²) × 2(z−1)dz = 2√z dz = 2z^(1/2)dz.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "∫2z dz",
+        "reason": "الأس خطأ: الخيار «∫2z dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "∫z^(1/2) dz",
+        "reason": "المعامل ٢ ساقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∫2z^(3/2) dz",
+        "reason": "الأس زاد خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "∫2z^(1/2) dz",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫√(ln x)/x dx is:",
+      "source_pages": "page 175",
+      "options": [
+       "(3/2)(ln x)^(3/2) + c",
+       "(1/2)(ln x)^(3/2) + c",
+       "(2/3)(ln x)^(3/2) + c",
+       "(2/3)√(ln x) + c"
+      ],
+      "correct_index": 2,
+      "answer": "(2/3)(ln x)^(3/2) + c",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب): ∫z^(1/2)dz = (2/3)z^(3/2)+c ثم نعود إلى z = ln x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(3/2)(ln x)^(3/2) + c",
+        "reason": "المعامل مقلوب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1/2)(ln x)^(3/2) + c",
+        "reason": "المعامل خطأ: الخيار «(1/2)(ln x)^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2/3)√(ln x) + c",
+        "reason": "القوة ضاعت: الخيار «(2/3)√(ln x) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(2/3)(ln x)^(3/2) + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "According to the critical thinking in the book, ∫f′/f dx equals:",
+      "source_pages": "page 175",
+      "options": [
+       "ln|f| + c",
+       "f^2/2 + c",
+       "1/f + c",
+       "f + c"
+      ],
+      "correct_index": 0,
+      "answer": "ln|f| + c",
+      "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد): f′/f هي مشتقة ln|f|.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f^2/2 + c",
+        "reason": "هذه ليست الصيغة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/f + c",
+        "reason": "هذه مشتقة عكسية لـ1/f²"
+       },
+       {
+        "option_index": 3,
+        "option_text": "f + c",
+        "reason": "لم يتكامل: الخيار «f + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "ln|f| + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 3(b) the answer contains (x - 1)^3 without a square root.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٤: الصحيح √(x−1)³ أي القوة 3/2."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫√(ln x)/x dx is (2/3)(ln x)^(3/2) + c.",
+      "source_pages": "page 175",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫(x^2+5)√(x-1)dx = .............. + c.",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "(2/35)√(x-1)^3(5x^2+4x+61)",
+       "(2/35)(x-1)^(3/2)(5x^2+4x+61)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٣ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫e^(2x)/(e^(2x)+3)dx = .............. + c.",
+      "source_pages": "page 175",
+      "options": [],
+      "answers": [
+       "(1/2)ln(e^(2x)+3)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫x(2x-3)^4 dx using z = 2x - 3.",
+      "source_pages": "page 174",
+      "options": [],
+      "correct_answer": "من z = 2x−3 نحصل على x = (z+3)/2 وdx = dz/2. فيصبح التكامل (1/4)∫(z⁵+3z⁴)dz = (1/4)(z⁶/6 + 3z⁵/5)+c = z⁶/24 + 3z⁵/20 + c. وبالرجوع إلى x: (1/120)(2x−3)⁵(10x+3)+c.",
+      "rubric": [
+       {
+        "criterion": "يعوض x وdx بدلالة z",
+        "points": 2
+       },
+       {
+        "criterion": "يفك ويجمع الحدود",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x ويوحد المقامات",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l8-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "From z^2 = x - 1 we get x equal to:",
+      "source_pages": "page 174",
+      "options": [
+       "z + 1",
+       "z^2 + 1",
+       "z^2 - 1",
+       "1 - z^2"
+      ],
+      "correct_index": 1,
+      "answer": "z^2 + 1",
+      "explanation": "قاعدة صفحة ١٧٤: من z² = x−1 نحصل على x = z²+1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "z + 1",
+        "reason": "التربيع ساقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z^2 - 1",
+        "reason": "إشارة خطأ: الخيار «z^2 - 1» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 - z^2",
+        "reason": "الطرفان مقلوبان"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z^2 + 1",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫x(2x - 3)^4 dx is:",
+      "source_pages": "page 174",
+      "options": [
+       "(1/120)(2x-3)^6 + c",
+       "(1/24)(2x-3)^6 (10x + 3) + c",
+       "(1/120)(2x-3)^5 (10x - 3) + c",
+       "(1/120)(2x-3)^5 (10x + 3) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/120)(2x-3)^5 (10x + 3) + c",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ): بالتعويض z = 2x−3 نحصل على (1/4)(z⁶/6 + 3z⁵/5) ثم (1/120)(2x−3)⁵(10x+3)+c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/120)(2x-3)^6 + c",
+        "reason": "القوة خطأ: الخيار «(1/120)(2x-3)^6 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1/24)(2x-3)^6 (10x + 3) + c",
+        "reason": "المعامل خطأ: الخيار «(1/24)(2x-3)^6 (10x + 3) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/120)(2x-3)^5 (10x - 3) + c",
+        "reason": "الإشارة داخل القوس خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/120)(2x-3)^5 (10x + 3) + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫2z^(1/2) dz is:",
+      "source_pages": "page 174",
+      "options": [
+       "(1/2) z^(1/2) + c",
+       "(4/3) z^(3/2) + c",
+       "(2/3) z^(3/2) + c",
+       "4 z^(3/2) + c"
+      ],
+      "correct_index": 1,
+      "answer": "(4/3) z^(3/2) + c",
+      "explanation": "قاعدة صفحة ١٧٤: 2 × (2/3)z^(3/2) + c = (4/3)z^(3/2)+c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/2) z^(1/2) + c",
+        "reason": "لم يتكامل: الخيار «(1/2) z^(1/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2/3) z^(3/2) + c",
+        "reason": "نسيان ضرب ٢: الخيار «(2/3) z^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4 z^(3/2) + c",
+        "reason": "المعامل خطأ: الخيار «4 z^(3/2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(4/3) z^(3/2) + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^(2x)/(e^(2x) + 3) dx is:",
+      "source_pages": "page 175",
+      "options": [
+       "ln(e^(2x) + 3) + c",
+       "2 ln(e^(2x) + 3) + c",
+       "(1/2) e^(2x) + c",
+       "(1/2) ln(e^(2x) + 3) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/2) ln(e^(2x) + 3) + c",
+      "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥أ): بصيغة f′/f نحصل على (1/2)ln(e^(2x)+3)+c لأن مشتقة المقام 2e^(2x).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln(e^(2x) + 3) + c",
+        "reason": "نسيان النصف: الخيار «ln(e^(2x) + 3) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2 ln(e^(2x) + 3) + c",
+        "reason": "الضرب في ٢ خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/2) e^(2x) + c",
+        "reason": "ليست تكاملًا أسيًا مباشرًا"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/2) ln(e^(2x) + 3) + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3(b) the suitable substitution is:",
+      "source_pages": "page 174",
+      "options": [
+       "z = x^2",
+       "z^3 = 3x + 1",
+       "z = 3x + 1",
+       "z^2 = 3x + 1"
+      ],
+      "correct_index": 1,
+      "answer": "z^3 = 3x + 1",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣ب): الجذر التكعيبي ∛(3x+1) يبسط بوضع z³ = 3x+1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "z = x^2",
+        "reason": "لا تبسط الجذر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z = 3x + 1",
+        "reason": "لا يزيل الجذر التكعيبي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z^2 = 3x + 1",
+        "reason": "التربيع لا يزيل التكعيب"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z^3 = 3x + 1",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫x(2x-3)^4dx is (1/120)(2x-3)^5(10x+3)+c.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫e^(2x)/(e^(2x)+3)dx is ln(e^(2x)+3) + c.",
+      "source_pages": "page 175",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٥: الصحيح بالنصف (1/2)ln(...)+c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫x(2x-3)^4dx = .............. + c.",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "(1/120)(2x-3)^5(10x+3)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٣أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫1/(x(ln x)^2)dx = .............. + c.",
+      "source_pages": "page 175",
+      "options": [],
+      "answers": [
+       "-1/ln x"
+      ],
+      "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫5x/(3x^2-1)dx using z = 3x^2 - 1.",
+      "source_pages": "page 175",
+      "options": [],
+      "correct_answer": "من z = 3x²−1 نحصل على dz = 6x dx أي x dx = dz/6. فيصبح التكامل (5/6)∫dz/z = (5/6)ln|z|+c، أي (5/6)ln|3x²−1|+c.",
+      "rubric": [
+       {
+        "criterion": "يحسب dz ويستخرج 5/6",
+        "points": 2
+       },
+       {
+        "criterion": "يكامل إلى لوغاريتم",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l8-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "From z^2 = x - 1 the differential dx equals:",
+      "source_pages": "page 174",
+      "options": [
+       "2 dz",
+       "z dz",
+       "2z dz",
+       "dz"
+      ],
+      "correct_index": 2,
+      "answer": "2z dz",
+      "explanation": "قاعدة صفحة ١٧٤: بتفاضل x = z²+1 نحصل على dx = 2z dz.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2 dz",
+        "reason": "نسيان z: الخيار «2 dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "z dz",
+        "reason": "نسيان المعامل ٢"
+       },
+       {
+        "option_index": 3,
+        "option_text": "dz",
+        "reason": "نسيان التفاضلة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2z dz",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 4(a) the substitution used is:",
+      "source_pages": "page 174",
+      "options": [
+       "z = 1 + √x",
+       "z = √x",
+       "z^2 = 1 + √x",
+       "z = x"
+      ],
+      "correct_index": 0,
+      "answer": "z = 1 + √x",
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٤أ): نضع z = 1+√x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "z = √x",
+        "reason": "ناقص الحد الثابت"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z^2 = 1 + √x",
+        "reason": "التربيع زيادة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "z = x",
+        "reason": "z = x لا يبسط"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "z = 1 + √x",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫√((1 + √x)/x) dx is:",
+      "source_pages": "page 174",
+      "options": [
+       "(2/3)(√(1 + √x))^3 + c",
+       "(4/3)√(1 + √x) + c",
+       "(4/3)(√(1 + √x))^3 + c",
+       "(4/3)(1 + √x)^2 + c"
+      ],
+      "correct_index": 2,
+      "answer": "(4/3)(√(1 + √x))^3 + c",
+      "explanation": "قاعدة صفحة ١٧٤: بالرجوع إلى z = 1+√x يكون الناتج (4/3)(√(1+√x))³+c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(2/3)(√(1 + √x))^3 + c",
+        "reason": "المعامل خطأ: الخيار «(2/3)(√(1 + √x))^3 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(4/3)√(1 + √x) + c",
+        "reason": "القوة ضاعت: الخيار «(4/3)√(1 + √x) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(4/3)(1 + √x)^2 + c",
+        "reason": "القوة خطأ: الخيار «(4/3)(1 + √x)^2 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(4/3)(√(1 + √x))^3 + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫1/(x(ln x)^2) dx is:",
+      "source_pages": "page 175",
+      "options": [
+       "-1/ln x + c",
+       "1/ln x + c",
+       "-ln x + c",
+       "1/(ln x)^2 + c"
+      ],
+      "correct_index": 0,
+      "answer": "-1/ln x + c",
+      "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب): بتعويض z = ln x يصبح ∫z^(-2)dz = −1/z + c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/ln x + c",
+        "reason": "إشارة خطأ: الخيار «1/ln x + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "-ln x + c",
+        "reason": "هذه مشتقة لا تكامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/(ln x)^2 + c",
+        "reason": "لم يتكامل: الخيار «1/(ln x)^2 + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-1/ln x + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 5(a) the constant taken outside the integral is:",
+      "source_pages": "page 175",
+      "options": [
+       "6/5",
+       "5",
+       "5/6",
+       "5/3"
+      ],
+      "correct_index": 2,
+      "answer": "5/6",
+      "explanation": "قاعدة صفحة ١٧٥: من dz = 6x dx نحصل على x dx = dz/6 فيخرج العامل 5/6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6/5",
+        "reason": "المقلوب خطأ: الخيار «6/5» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "لم يقسم على ٦"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/3",
+        "reason": "القسمة على ٣ خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "5/6",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 4(a) the radical covers only 1 + √x.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٤: الخط فوق الكسر كله √((1+√x)/x)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫1/(x(ln x)^2)dx is -1/ln x + c.",
+      "source_pages": "page 175",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٥ (تدرب ٥ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 4(a), z = 1 + √x gives dx = .............. .",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "2(z-1)dz",
+       "2(z-1) dz"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: x = (z−1)²."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫x/√(1-3x^2)dx = .............. + c.",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "-(1/3)√(1-3x^2)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫√(ln x)/x dx.",
+      "source_pages": "page 175",
+      "options": [],
+      "correct_answer": "نضع z = ln x فيكون dz = dx/x. يصبح التكامل ∫z^(1/2)dz = (2/3)z^(3/2)+c، أي (2/3)(ln x)^(3/2)+c.",
+      "rubric": [
+       {
+        "criterion": "يختار z = ln x ويحسب dz",
+        "points": 2
+       },
+       {
+        "criterion": "يكامل قوة الكسر",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l8-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 3(b) the integral becomes after substitution:",
+      "source_pages": "page 174",
+      "options": [
+       "∫(z^2 + 5) × 2z dz",
+       "∫(z^4 + 5) z dz",
+       "∫(z^4 + 2z^2 + 6) dz",
+       "∫(z^4 + 2z^2 + 6) × 2z^2 dz"
+      ],
+      "correct_index": 3,
+      "answer": "∫(z^4 + 2z^2 + 6) × 2z^2 dz",
+      "explanation": "قاعدة صفحة ١٧٤: (x²+5)√(x−1)dx تتحول إلى [(z²+1)²+5] × z × 2z dz = (z⁴+2z²+6)2z²dz.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "∫(z^2 + 5) × 2z dz",
+        "reason": "المربع ناقص: الخيار «∫(z^2 + 5) × 2z dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "∫(z^4 + 5) z dz",
+        "reason": "الحد الثابت خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∫(z^4 + 2z^2 + 6) dz",
+        "reason": "معامل 2z² ساقط"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "∫(z^4 + 2z^2 + 6) × 2z^2 dz",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 4(a), the radical sign covers:",
+      "source_pages": "page 174",
+      "options": [
+       "only √x",
+       "the whole fraction (1 + √x)/x",
+       "only the numerator 1 + √x",
+       "only x"
+      ],
+      "correct_index": 1,
+      "answer": "the whole fraction (1 + √x)/x",
+      "explanation": "قاعدة صفحة ١٧٤: الخط فوق الكسر كله، أي √((1+√x)/x)، ولهذا يبقى (z−1) في المقام بعد التعويض.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "only √x",
+        "reason": "√x جزء من البسط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "only the numerator 1 + √x",
+        "reason": "هذا هو الخطأ الشائع في قراءة المسألة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "only x",
+        "reason": "x ليس تحت الجذر"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the whole fraction (1 + √x)/x",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 5(a), with z = 3x^2 - 1, dz equals:",
+      "source_pages": "page 175",
+      "options": [
+       "3x dx",
+       "6x",
+       "x dx",
+       "6x dx"
+      ],
+      "correct_index": 3,
+      "answer": "6x dx",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ): مشتقة 3x²−1 هي 6x فـdz = 6x dx.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3x dx",
+        "reason": "المعامل ٦ ساقط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6x",
+        "reason": "نسيان dx: الخيار «6x» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x dx",
+        "reason": "القسمة على ٦ خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "6x dx",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫x/√(1 - 3x^2) dx is:",
+      "source_pages": "page 174",
+      "options": [
+       "-(2/3)√(1 - 3x^2) + c",
+       "-(1/3)√(1 - 3x^2) + c",
+       "(1/3)√(1 - 3x^2) + c",
+       "-3√(1 - 3x^2) + c"
+      ],
+      "correct_index": 1,
+      "answer": "-(1/3)√(1 - 3x^2) + c",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤أ): بتعويض z = 1−3x² نحصل على −(1/3)√(1−3x²)+c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-(2/3)√(1 - 3x^2) + c",
+        "reason": "المعامل خطأ: الخيار «-(2/3)√(1 - 3x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/3)√(1 - 3x^2) + c",
+        "reason": "إشارة خطأ: الخيار «(1/3)√(1 - 3x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "-3√(1 - 3x^2) + c",
+        "reason": "المعامل مقلوب"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-(1/3)√(1 - 3x^2) + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 4(a), after substituting z the remaining factor (z - 1) cancels because:",
+      "source_pages": "page 174",
+      "options": [
+       "the numerator is zero",
+       "z equals 1",
+       "the integral is improper",
+       "the denominator is (z - 1)^2 and dx carries (z - 1)"
+      ],
+      "correct_index": 3,
+      "answer": "the denominator is (z - 1)^2 and dx carries (z - 1)",
+      "explanation": "قاعدة صفحة ١٧٤: dx = 2(z−1)dz يختصر أحد عاملي (z−1)² في المقام.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the numerator is zero",
+        "reason": "البسط ليس صفرًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "z equals 1",
+        "reason": "z لا يساوي ١"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the integral is improper",
+        "reason": "لا علاقة بالتكامل المعتل"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the denominator is (z - 1)^2 and dx carries (z - 1)",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "From z = 1 + √x we get x = (z - 1)^2.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٤: √x = z−1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "According to the book, ∫f'/f dx = ln|f| + c.",
+      "source_pages": "page 175",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫√((1+√x)/x)dx = .............. + c.",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "(4/3)(√(1+√x))^3",
+       "(4/3)(1+√x)^(3/2)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (المثال ٤أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫(3-x)e^(6x-x^2)dx = .............. + c.",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "(1/2)e^(6x-x^2)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫e^(2x)/(e^(2x)+3)dx.",
+      "source_pages": "page 175",
+      "options": [],
+      "correct_answer": "نضع z = e^(2x)+3 فيكون dz = 2e^(2x)dx أي e^(2x)dx = dz/2. فيصبح التكامل (1/2)∫dz/z = (1/2)ln|z|+c، أي (1/2)ln(e^(2x)+3)+c.",
+      "rubric": [
+       {
+        "criterion": "يختار المقام كتعويض",
+        "points": 2
+       },
+       {
+        "criterion": "يستخرج النصف",
+        "points": 1
+       },
+       {
+        "criterion": "يكامل إلى لوغاريتم",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l8-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 3(b), 2∫(z^6 + 2z^4 + 6z^2)dz equals:",
+      "source_pages": "page 174",
+      "options": [
+       "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+       "2[z^7/7 + 2z^5/5 + 6z^3] + c",
+       "z^7/7 + 2z^5/5 + 2z^3 + c",
+       "2[z^6/6 + 2z^4/4 + 6z^2/2] + c"
+      ],
+      "correct_index": 0,
+      "answer": "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+      "explanation": "قاعدة صفحة ١٧٤: تكامل كل حد يزيد الأس واحدًا ويقسم على الأس الجديد: 6z² تصبح 2z³.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2[z^7/7 + 2z^5/5 + 6z^3] + c",
+        "reason": "معامل z³ خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z^7/7 + 2z^5/5 + 2z^3 + c",
+        "reason": "نسيان المعامل ٢ خارج القوس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2[z^6/6 + 2z^4/4 + 6z^2/2] + c",
+        "reason": "قسمة على الأس القديم"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2[z^7/7 + 2z^5/5 + 2z^3] + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "From z = 1 + √x we get x equal to:",
+      "source_pages": "page 174",
+      "options": [
+       "z^2 - 1",
+       "z^2 + 1",
+       "(z - 1)^2",
+       "(z + 1)^2"
+      ],
+      "correct_index": 2,
+      "answer": "(z - 1)^2",
+      "explanation": "قاعدة صفحة ١٧٤: √x = z−1 إذن x = (z−1)².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "z^2 - 1",
+        "reason": "الحد الثابت خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "z^2 + 1",
+        "reason": "الجذر لم يعزل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(z + 1)^2",
+        "reason": "إشارة خطأ: الخيار «(z + 1)^2» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(z - 1)^2",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫5x/(3x^2 - 1) dx is:",
+      "source_pages": "page 175",
+      "options": [
+       "(5/6) ln|3x^2 - 1| + c",
+       "(5/3) ln|3x^2 - 1| + c",
+       "(5/6)/(3x^2 - 1) + c",
+       "5 ln|3x^2 - 1| + c"
+      ],
+      "correct_index": 0,
+      "answer": "(5/6) ln|3x^2 - 1| + c",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ): 5x dx = (5/6)dz فالتكامل (5/6)ln|z|+c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(5/3) ln|3x^2 - 1| + c",
+        "reason": "القسمة على ٣ بدل ٦"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(5/6)/(3x^2 - 1) + c",
+        "reason": "اللوغاريتم لا يأتي في المقام"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5 ln|3x^2 - 1| + c",
+        "reason": "المعامل خطأ: الخيار «5 ln|3x^2 - 1| + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(5/6) ln|3x^2 - 1| + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫(3 - x) e^(6x - x^2) dx is:",
+      "source_pages": "page 174",
+      "options": [
+       "-(1/2) e^(6x - x^2) + c",
+       "e^(6x - x^2) + c",
+       "(1/2) e^(6x - x^2) + c",
+       "2 e^(6x - x^2) + c"
+      ],
+      "correct_index": 2,
+      "answer": "(1/2) e^(6x - x^2) + c",
+      "explanation": "قاعدة صفحة ١٧٤ (تدرب ٤ب): مشتقة الأس 6−2x = 2(3−x) فنخرج النصف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-(1/2) e^(6x - x^2) + c",
+        "reason": "إشارة خطأ: الخيار «-(1/2) e^(6x - x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(6x - x^2) + c",
+        "reason": "النصف ساقط: الخيار «e^(6x - x^2) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 e^(6x - x^2) + c",
+        "reason": "المعامل مقلوب"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/2) e^(6x - x^2) + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 3(b) the substitution is z^2 = x - 1.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٤: التعويض z² = x−1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫√((1+√x)/x)dx is (2/3)(√(1+√x))^3 + c.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٧٤: الصحيح (4/3)(√(1+√x))³+c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 3(b), z^2 = x - 1 gives x = .............. .",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "z^2+1",
+       "z²+1"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: x = z²+1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫5x/(3x^2-1)dx = .............. + c.",
+      "source_pages": "page 175",
+      "options": [],
+      "answers": [
+       "(5/6)ln|3x^2-1|"
+      ],
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve example 3(b): find ∫(x^2+5)√(x-1)dx by putting z^2 = x - 1.",
+      "source_pages": "page 174",
+      "options": [],
+      "correct_answer": "نضع z² = x−1 فيكون x = z²+1 وdx = 2z dz. يصبح التكامل [(z²+1)²+5] × z × 2z dz = (z⁴+2z²+6)2z²dz = 2∫(z⁶+2z⁴+6z²)dz = 2[z⁷/7 + 2z⁵/5 + 2z³] + c = (2/35)z³[5z⁴+14z²+70]+c. وبالرجوع إلى z² = x−1 يكون الناتج (2/35)√(x−1)³(5x²+4x+61)+c.",
+      "rubric": [
+       {
+        "criterion": "يختار z² = x−1 ويحسب dx",
+        "points": 2
+       },
+       {
+        "criterion": "يعوض ويبسط إلى كثيرة حدود في z",
+        "points": 1
+       },
+       {
+        "criterion": "يكامل ويعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫1/(x(ln x)^2)dx.",
+      "source_pages": "page 175",
+      "options": [],
+      "correct_answer": "نضع z = ln x فيكون dz = dx/x. يصبح التكامل ∫z^(-2)dz = −z^(-1)+c، أي −1/ln x + c.",
+      "rubric": [
+       {
+        "criterion": "يختار z = ln x",
+        "points": 2
+       },
+       {
+        "criterion": "يكامل القوة السالبة",
+        "points": 1
+       },
+       {
+        "criterion": "يعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l8-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l8-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The final answer of example 3(b) is:",
+      "source_pages": "page 174",
+      "options": [
+       "(2/35)√(x-1) (5x^2 + 4x + 61) + c",
+       "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+       "(2/35)(x-1)^3 (5x^2 + 4x + 61) + c",
+       "(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c"
+      ],
+      "correct_index": 1,
+      "answer": "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+      "explanation": "قاعدة صفحة ١٧٤: الناتج (2/35)√(x−1)³(5x²+4x+61)+c بعد الرجوع إلى z² = x−1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(2/35)√(x-1) (5x^2 + 4x + 61) + c",
+        "reason": "القوة ضاعت: الخيار «(2/35)√(x-1) (5x^2 + 4x + 61) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2/35)(x-1)^3 (5x^2 + 4x + 61) + c",
+        "reason": "القوة 3/2 ضاعت"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c",
+        "reason": "المعامل خطأ: الخيار «(2/5)√(x-1)^3 (5x^2 + 4x + 61) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(2/35)√(x-1)^3 (5x^2 + 4x + 61) + c",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "From z = 1 + √x the differential dx equals:",
+      "source_pages": "page 174",
+      "options": [
+       "2z dz",
+       "(z - 1) dz",
+       "2(z + 1) dz",
+       "2(z - 1) dz"
+      ],
+      "correct_index": 3,
+      "answer": "2(z - 1) dz",
+      "explanation": "قاعدة صفحة ١٧٤: dx = 2(z−1)dz من تفاضل x = (z−1)².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2z dz",
+        "reason": "2z من تفاضل z² لا (z−1)²"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(z - 1) dz",
+        "reason": "المعامل ٢ ساقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2(z + 1) dz",
+        "reason": "إشارة خطأ: الخيار «2(z + 1) dz» لا يطابق خطوات الكتاب في هذه الصفحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2(z - 1) dz",
+       "page": 174
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 5(b), with z = ln x, dz equals:",
+      "source_pages": "page 175",
+      "options": [
+       "ln x dx",
+       "dx/x",
+       "dx",
+       "x dx"
+      ],
+      "correct_index": 1,
+      "answer": "dx/x",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب): مشتقة ln x هي 1/x فـdz = dx/x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln x dx",
+        "reason": "التفاضلة نفسها خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "dx",
+        "reason": "نسيان القسمة على x"
+       },
+       {
+        "option_index": 3,
+        "option_text": "x dx",
+        "reason": "الضرب في x خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "dx/x",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "According to the critical thinking in the book, ∫[f]^n f′ dx for n ≠ -1 equals:",
+      "source_pages": "page 175",
+      "options": [
+       "[f]^n/n + c",
+       "n[f]^(n-1) + c",
+       "[f]^(n+1) + c",
+       "[f]^(n+1)/(n+1) + c"
+      ],
+      "correct_index": 3,
+      "answer": "[f]^(n+1)/(n+1) + c",
+      "explanation": "قاعدة صفحة ١٧٥ (تفكير ناقد): بقاعدة السلسلة عكسيًا نحصل على [f]^(n+1)/(n+1)+c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[f]^n/n + c",
+        "reason": "الأس لم يزد: الخيار «[f]^n/n + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "n[f]^(n-1) + c",
+        "reason": "هذه مشتقة: الخيار «n[f]^(n-1) + c» لا يطابق خطوات الكتاب في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "[f]^(n+1) + c",
+        "reason": "القسمة على الأس الجديد ساقطة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "[f]^(n+1)/(n+1) + c",
+       "page": 175
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "From z^2 = x - 1 the differential is dx = 2z dz.",
+      "source_pages": "page 174",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٤: تفاضل x = z²+1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫5x/(3x^2-1)dx is (5/6)ln|3x^2-1| + c.",
+      "source_pages": "page 175",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥أ)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 3(b), dx = .............. .",
+      "source_pages": "page 174",
+      "options": [],
+      "answers": [
+       "2z dz",
+       "2z dz"
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: تفاضل x = z²+1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫√(ln x)/x dx = .............. + c.",
+      "source_pages": "page 175",
+      "options": [],
+      "answers": [
+       "(2/3)(ln x)^(3/2)"
+      ],
+      "explanation": "قاعدة صفحة ١٧٥ (المثال ٥ب)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve example 4(a): find ∫√((1+√x)/x)dx by putting z = 1 + √x.",
+      "source_pages": "page 174",
+      "options": [],
+      "correct_answer": "من z = 1+√x نحصل على √x = z−1 وx = (z−1)² وdx = 2(z−1)dz. والتعويض يعطي √(z/(z−1)²) × 2(z−1)dz = 2√z dz. والتكامل 2 × (2/3)z^(3/2)+c = (4/3)z^(3/2)+c، أي (4/3)(√(1+√x))³+c.",
+      "rubric": [
+       {
+        "criterion": "يحسب x وdx بدلالة z",
+        "points": 2
+       },
+       {
+        "criterion": "يختصر (z−1) ويصل إلى 2√z dz",
+        "points": 1
+       },
+       {
+        "criterion": "يكامل ويعود إلى x",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٤: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l8-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l8-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove the two results of the critical thinking: ∫[f]^n f'dx = [f]^(n+1)/(n+1)+c and ∫f'/f dx = ln|f|+c.",
+      "source_pages": "page 175",
+      "options": [],
+      "correct_answer": "في الأولى نفاضل الطرف الأيمن بقاعدة السلسلة: مشتقة [f]^(n+1)/(n+1) هي [f]^n × f′، وهو المقدار المطلوب تكامله، لأي n ≠ −1. وفي الثانية مشتقة ln|f| هي f′/f، فالتكامل ln|f|+c. والنتيجتان تعميمان الجدول القياسي على أي دالة داخلية.",
+      "rubric": [
+       {
+        "criterion": "يستخدم قاعدة السلسلة في الأولى",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم مشتقة اللوغاريتم في الثانية",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر شرط n ≠ −1",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٧٥: الإجابة النموذجية مبنية على خطوات الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  }
+ ]
+}
