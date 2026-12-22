@@ -9,7 +9,8 @@
 البوابات:
   1) توزيع إجابات الاختيار من متعدد في الملف (أكتر من 70% في اختيار واحد = فشل).
   2) correct_index على الإجابة الصح، ومفيش اختيارات مكررة، وعدد الاختيارات 4.
-  3) شكل الدرس: ٦٠ سؤال (٢٨/١٢/١٢/٨) و٧ أقسام شرح.
+  3) شكل الدرس: ٦٠ سؤالًا أو أكتر بحدود دنيا (اختيار ≥ ٢٤ · صح/خطأ ≥ ١٢ ·
+     إكمال ≥ ١٢ · مقالي ≥ ٨) و٧ أقسام شرح.
   4) شكل الامتحانات: min(10, بنك//10) امتحان · كل امتحان ١٠ أسئلة × ١٠ درجات = ١٠٠ · مفيش سؤال مشترك.
   5) تكرار حرفي بين الدروس (dedupe-cross-lessons --dry) لنفس الصف والمادة.
 كل بوابة بتتطبع بنتيجتها، والسكربت بيخرج 1 لو فيه أي فشل.
@@ -26,6 +27,39 @@ fails = []
 
 def fail(gate, msg):
     fails.append('[%s] %s' % (gate, msg))
+
+
+FILL_TYPES = {'fill', 'blank', 'complete', 'fill_blank', 'إكمال', 'اكمال'}
+OPEN_TYPES = {'open', 'essay', 'written', 'سؤال مقالي', 'مقالي'}
+TF_TYPES = {'tf', 'true_false', 'صح وخطأ', 'صح/خطأ', 'صح وغلط'}
+TF_FIRST = ('صح', 'صواب', 'true')
+TF_SECOND = ('غلط', 'خطأ', 'false')
+
+
+def question_type(q):
+    """نوع السؤال زي ما الموقع بيعرضه (assets/js/model.js)، وبيقرا كمان التسميات
+    العربي اللي بعض الدروس مستخدمها في حقل type، عشان البوابة تشوف توزيع الدرس
+    الحقيقي بدل ما تعدّه صفر."""
+    opts = q.get('options') if isinstance(q.get('options'), list) else []
+    t = str(q.get('type') or '').strip().lower()
+    ans = q.get('answers')
+    has_fill = ((isinstance(ans, list) and any(str(a or '').strip() for a in ans))
+                or (isinstance(ans, str) and bool(ans.strip())))
+    if t in FILL_TYPES or (has_fill and not opts):
+        return 'fill'
+    if t in OPEN_TYPES:
+        return 'open'
+    if t in TF_TYPES:
+        return 'tf'
+    if len(opts) == 2:
+        a, b = str(opts[0]).strip().lower(), str(opts[1]).strip().lower()
+        if a in TF_FIRST and b in TF_SECOND:
+            return 'tf'
+    if len(opts) >= 3 and isinstance(q.get('correct_index'), int):
+        return 'mcq'
+    if not opts:
+        return 'open'
+    return 'mcq'
 
 
 def changed_files():
@@ -93,18 +127,15 @@ def gate_lesson(path):
     # 3) شكل الدرس
     types = {}
     for q in qs:
-        types[q.get('type')] = types.get(q.get('type'), 0) + 1
-    if len(qs) == 60:
-        want = {'mcq': 28, 'tf': 12, 'fill': 12, 'open': 8}
-        for k, v in want.items():
-            if types.get(k, 0) != v:
-                fail('shape', '%s: %s = %d بدل %d' % (rel, k, types.get(k, 0), v))
-    elif len(qs) > 60:
-        # الدرس اللي بيتبع قالب ٢٨/١٢/١٢/٨: أي أسئلة زيادة بتتحط في الاختيار من متعدد،
-        # والباقي بيفضل على الحد الأدنى بتاعه. (الدروس بأنماط تانية زي ٢٤/١٢/١٢/١٢ مش بتتحقق هنا.)
-        if (types.get('tf', 0) == 12 and types.get('fill', 0) == 12 and types.get('open', 0) == 8):
-            if types.get('mcq', 0) < 28:
-                fail('shape', '%s: mcq = %d بدل ٢٨ على الأقل' % (rel, types.get('mcq', 0)))
+        k = question_type(q)
+        types[k] = types.get(k, 0) + 1
+    if len(qs) >= 60:
+        # نمطان مقبولان عند ٦٠+: ٢٨/١٢/١٢/٨ و٢٤/١٢/١٢/١٢ — بحدود دنيا في الحالتين:
+        # اختيار ≥ ٢٤ · صح/خطأ ≥ ١٢ · إكمال ≥ ١٢ · مقالي ≥ ٨. وأي زيادة بتتحط في الاختيار من متعدد.
+        floors = {'mcq': 24, 'tf': 12, 'fill': 12, 'open': 8}
+        for k, v in floors.items():
+            if types.get(k, 0) < v:
+                fail('shape', '%s: %s = %d بدل %d على الأقل' % (rel, k, types.get(k, 0), v))
     elif len(qs) < 10:
         fail('shape', '%s: عدد أسئلة قليل (%d)' % (rel, len(qs)))
     sections = doc.get('explanation') or []
@@ -161,14 +192,16 @@ def main():
         doc = gate_lesson(path)
         grade = doc.get('grade')
         subject = doc.get('subject')
-        if grade and subject:
-            pairs.add((grade, subject))
+        # بعض الملفات فيها subject/grade كقاموس أو فاضي — مش مفتاح صالح للتكرار بين الدروس
+        if isinstance(grade, (str, int)) and isinstance(subject, (str, int)) and grade and subject:
+            pairs.add((str(grade), str(subject)))
         print('اتفحص: %s' % os.path.relpath(path, ROOT))
 
     # 5) التكرار الحرفي بين الدروس
-    for grade, subject in sorted(pairs):
+    # الصف ممكن يكون نص (p6) أو رقم (1) — الترتيب بيبقى على النص عشان ما يقعش
+    for grade, subject in sorted(pairs, key=lambda x: (str(x[0]), str(x[1]))):
         proc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/dedupe-cross-lessons.py'),
-                               '--grade', grade, '--subject', subject, '--dry'],
+                               '--grade', str(grade), '--subject', str(subject), '--dry'],
                               cwd=ROOT, capture_output=True, text=True)
         last = (proc.stdout.strip().splitlines() or [''])[-1]
         print('dedupe %s/%s: %s' % (grade, subject, last))

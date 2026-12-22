@@ -22,14 +22,19 @@ const CHECK = process.argv.includes('--check');
 
 /* قراءة مقاومة للفشل: ٣ محاولات، وتسجيل أي ملف فشل بعدها (مش بنكتب فهرس ناقص) */
 const READ_FAILS = new Set();
+const READ_TRIES = 5;
+const READ_BACKOFF = [50, 150, 300, 500]; // فاصل متزايد بين المحاولات
 function readText(p) {
   let last = null;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < READ_TRIES; i++) {
     try { return fs.readFileSync(p, 'utf8'); }
     catch (e) {
       last = e;
       if (e && (e.code === 'ENOENT' || e.code === 'ENOTDIR')) return null;
-      const until = Date.now() + 50;
+      const why = (e && (e.code || e.message)) || 'unknown';
+      console.error('  محاولة ' + (i + 1) + '/' + READ_TRIES + ' فشلت: ' + path.relative(process.cwd(), p) + ' (' + why + ')');
+      const wait = READ_BACKOFF[Math.min(i, READ_BACKOFF.length - 1)];
+      const until = Date.now() + wait;
       while (Date.now() < until) { /* انتظار قصير بين المحاولات */ }
     }
   }
@@ -315,7 +320,7 @@ if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
 } else if (READ_FAILS.size) {
-  console.error('FAIL: ' + READ_FAILS.size + ' ملف مش مقروء بعد ٣ محاولات — الفهرس ما اتكتبش:');
+  console.error('FAIL: ' + READ_FAILS.size + ' ملف مش مقروء بعد ' + READ_TRIES + ' محاولات — الفهرس ما اتكتبش:');
   for (const f of READ_FAILS) console.error('  ' + path.relative(process.cwd(), f));
   process.exit(1);
 } else {
