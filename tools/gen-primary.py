@@ -105,7 +105,8 @@ def build(src, subject):
             base['explanation'] = q['e']
         elif q['t'] == 'fill':
             base['options'] = []
-            base['answers'] = q['ans']
+            _ans = q['ans']
+            base['answers'] = _ans if isinstance(_ans, list) else [_ans]
             base['explanation'] = q['e']
         elif q['t'] == 'open':
             base['options'] = []

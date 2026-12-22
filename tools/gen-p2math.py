@@ -23,7 +23,8 @@ def build(src):
                          'correct_index': 0 if q['a'] else 1,
                          'answer': 'صح' if q['a'] else 'غلط', 'explanation': q['e']})
         elif q['t'] == 'fill':
-            base.update({'question': q['q'], 'options': [], 'answers': q['ans'], 'explanation': q['e']})
+            _ans = q['ans']
+            base.update({'question': q['q'], 'options': [], 'answers': _ans if isinstance(_ans, list) else [_ans], 'explanation': q['e']})
         else:
             raise SystemExit('نوع مش معروف: %r' % q['t'])
         if 'p' in q: base['book_page'] = q['p']
