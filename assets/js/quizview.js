@@ -243,6 +243,8 @@
               const match = q.page ? null : DR.matchSection(C.lessonsById[target], q);
               const page = q.page || (match && match.page) || '';
               const sec = match ? match.index : '';
+              // مفيش صفحة ومفيش قسم مطابق: الزرار مش هيعمل حاجة، فمنعرضهوش
+              if (!page && (sec === '' || sec === null || typeof sec === 'undefined')) return '';
               return '<button class="btn btn-ghost wide fb-go" data-act="go-explain" data-id="' + esc(target) + '" data-page="' + page + '" data-sec="' + sec + '">' +
                 'ارجع لجزء الدرس في الشرح</button>';
             })()

@@ -113,6 +113,17 @@ def build(src, subject):
             'questions': [{'question_id': q['id'], 'score': 10, 'question': q} for q in picked],
         })
 
+
+    # بوابة: ممنوع تكرار جذع السؤال داخل الامتحان الواحد (التشكيل معنوي، فما بنشيلهوش)
+    for _e in exams:
+        _seen = set()
+        for _item in _e['questions']:
+            _q = _item['question']
+            _t = ' '.join(str((_q.get('question') if isinstance(_q, dict) else _q) or '').split())
+            if _t and _t in _seen:
+                raise SystemExit('تكرار جذع السؤال داخل %s: %r' % (_e['id'], _t[:80]))
+            _seen.add(_t)
+
     lesson = {
         'id': lid, 'unit': src.get('unit') or lid.split('-')[0], 'order': src['order'], 'type': src.get('type', 'درس'),
         'title': src['title'], 'concept': src.get('concept', ''),

@@ -144,7 +144,75 @@ def text_repeats():
     return rows
 
 
+def stem_norm(text):
+    """Stem comparison key: punctuation and spacing dropped, diacritics KEPT.
+
+    Diacritics change meaning in Arabic ((عِ) vs (عُ) are different questions),
+    so they must not be stripped here; punctuation and spacing do not.
+    """
+    if text is None:
+        return ""
+    s = re.sub(r"[^\w\u0600-\u06FF ]", " ", str(text))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def exam_repeats():
+    """Same question stem twice inside ONE exam.
+
+    Normalisation strips whitespace only: Arabic diacritics are meaningful, so
+    (عِ) and (عُ) are two different questions and must not be merged.
+    """
+    rows = []
+    for grade, subject, term, path in lessons():
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        extra = 0
+        detail = []
+        for e in data.get("exams") or []:
+            seen = {}
+            for qq in e.get("questions") or []:
+                q = qq.get("question", qq)
+                raw = q.get("question") if isinstance(q, dict) else q
+                t = stem_norm(raw)
+                if not t:
+                    continue
+                seen[t] = seen.get(t, 0) + 1
+            n = sum(v - 1 for v in seen.values() if v > 1)
+            if n:
+                extra += n
+                detail.append({"exam": e.get("id"), "extra": n,
+                               "texts": [k for k, v in seen.items() if v > 1][:3]})
+        if extra:
+            rows.append({"grade": grade, "subject": subject, "term": term,
+                         "lesson": os.path.basename(path)[:-5],
+                         "extra": extra, "exams": detail})
+    rows.sort(key=lambda r: -r["extra"])
+    return rows
+
+
 def main():
+    if "--exam-repeats" in sys.argv:
+        rows = exam_repeats()
+        total_files = len(rows)
+        total_extra = sum(r["extra"] for r in rows)
+        if "--json" in sys.argv:
+            print(json.dumps({"files_affected": total_files, "extra_rows": total_extra,
+                              "rows": rows}, ensure_ascii=False, indent=1))
+        else:
+            per = {}
+            for r in rows:
+                k = (r["grade"], r["subject"])
+                a, b = per.get(k, (0, 0))
+                per[k] = (a + 1, b + r["extra"])
+            for (grade, subject), (nf, ne) in sorted(per.items()):
+                print(f"{grade:5s} {subject:18s} files={nf:4d} extra_rows={ne:4d}")
+            print(f"TOTAL files={total_files} extra_rows={total_extra}")
+            if "--verbose" in sys.argv:
+                for r in rows:
+                    print(f"  {r['grade']}/{r['subject']}/{r['term']}/{r['lesson']}: {r['extra']} extra rows")
+        if "--fail" in sys.argv and total_extra:
+            sys.exit(1)
+        return
     if "--text-repeats" in sys.argv:
         rows = text_repeats()
         if "--json" in sys.argv:
