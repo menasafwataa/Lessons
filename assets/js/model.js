@@ -352,14 +352,32 @@
   // قائمة صيغ إجابة سؤال «أكمل»: مصفوفة زي ما هي، أو نص واحد، أو answer النصي.
   // في المحتوى القديم الإجابة كانت بتتخزن نص مش مصفوفة، والكود ما كانش بيقبلها
   // فالسؤال كان بيتصحح غلط دايمًا والإجابة الصح تطلع فاضية.
+  // كل الأشكال اللي ظهرت في المحتوى بتتحوّل هنا لقائمة نصية واحدة:
+  //   نص واحد · مصفوفة نصوص · مصفوفة فيها كائنات/أرقام · كائن {value|text|answer|accepted}
+  //   · مصفوفة جوه مصفوفة · ولو مفيش answers بنقع على answer النصي.
+  function flattenAnswers(v, out, depth) {
+    if (v == null || depth > 3) return out;
+    if (typeof v === 'string') { out.push(v); return out; }
+    if (typeof v === 'number') { out.push(String(v)); return out; }
+    if (Array.isArray(v)) {
+      for (let i = 0; i < v.length; i++) flattenAnswers(v[i], out, depth + 1);
+      return out;
+    }
+    if (typeof v === 'object') {
+      const keys = ['value', 'text', 'answer', 'accepted', 'correct_answer', 'accepted_answers'];
+      for (let k = 0; k < keys.length; k++) {
+        if (v[keys[k]] != null) flattenAnswers(v[keys[k]], out, depth + 1);
+      }
+    }
+    return out;
+  }
+
   function answersList(q) {
     if (!q) return [];
-    const raw = q.answers;
-    let list = [];
-    if (Array.isArray(raw)) list = raw;
-    else if (typeof raw === 'string') list = [raw];
-    else if (typeof q.answer === 'string') list = [q.answer];
-    return list
+    const raw = [];
+    flattenAnswers(q.answers, raw, 0);
+    if (!raw.length) flattenAnswers(q.answer, raw, 0);
+    return raw
       .map(function (a) { return String(a == null ? '' : a).trim(); })
       .filter(function (a) { return !!a; });
   }
