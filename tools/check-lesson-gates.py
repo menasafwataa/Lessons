@@ -51,7 +51,8 @@ def gate_lesson(path):
     with open(path, encoding='utf-8') as fh:
         doc = json.load(fh)
     qs = doc.get('questions') or []
-    mcq = [q for q in qs if q.get('type') == 'mcq' and isinstance(q.get('options'), list)
+    # نفس معيار normalize-mcq: أي سؤال له اختيارات (٣ أو أكتر) و correct_index — مش شرط حقل type
+    mcq = [q for q in qs if isinstance(q.get('options'), list) and len(q['options']) >= 3
            and isinstance(q.get('correct_index'), int)]
 
     # 1) التكدس
