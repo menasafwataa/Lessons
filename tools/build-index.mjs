@@ -20,6 +20,23 @@ const INDEX = path.join(ROOT, 'index.json');
 const META = path.join(ROOT, '_meta.json');
 const CHECK = process.argv.includes('--check');
 
+/* قراءة مقاومة للفشل: ٣ محاولات، وتسجيل أي ملف فشل بعدها (مش بنكتب فهرس ناقص) */
+const READ_FAILS = new Set();
+function readText(p) {
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    try { return fs.readFileSync(p, 'utf8'); }
+    catch (e) {
+      last = e;
+      if (e && (e.code === 'ENOENT' || e.code === 'ENOTDIR')) return null;
+      const until = Date.now() + 50;
+      while (Date.now() < until) { /* انتظار قصير بين المحاولات */ }
+    }
+  }
+  READ_FAILS.add(p);
+  return null;
+}
+
 
 // ما نكتبش ملف محتواه ما اتغيّرش
 function writeIfChanged(p, text) {
@@ -112,7 +129,7 @@ function lessonCounts(file) {
   if (lessonCache.has(p)) return lessonCache.get(p);
   let out = null;
   try {
-    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const d = JSON.parse(readText(p) ?? '');
     out = {
       questions: Array.isArray(d.questions) ? d.questions.length : 0,
       exams: Array.isArray(d.exams) ? d.exams.length : 0
@@ -126,7 +143,7 @@ function termStats(file) {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) return null;
   let d;
-  try { d = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; }
+  try { d = JSON.parse(readText(p) ?? ''); } catch (e) { return null; }
   const units = (d.term && d.term.units) || d.units || [];
   const stats = { units: units.length, lessons: 0, ready: 0, questions: 0, exams: 0 };
   for (const u of units) {
@@ -141,7 +158,7 @@ function termStats(file) {
       const extraPath = path.join(ROOT, String(l.file).replace(/\.json$/, '-extra.json'));
       if (fs.existsSync(extraPath)) {
         try {
-          const ex = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
+          const ex = JSON.parse(readText(extraPath) ?? '');
           stats.questions += Array.isArray(ex.questions) ? ex.questions.length : 0;
           stats.extraExams = (stats.extraExams || 0) + (Array.isArray(ex.exams) ? ex.exams.length : 0);
           stats.extraLessons = (stats.extraLessons || 0) + 1;
@@ -251,7 +268,7 @@ for (const country of base.countries || []) {
         const termId = 'term-' + termNum;
         let term = sub.terms.find(t => t.id === termId || t.file === file);
         let termJson = null;
-        try { termJson = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); } catch (e) { termJson = null; }
+        try { termJson = JSON.parse(readText(path.join(ROOT, file)) ?? ''); } catch (e) { termJson = null; }
         if (!term) {
           term = {
             id: termId,
@@ -297,6 +314,10 @@ base.generated_at = new Date().toISOString().slice(0, 10);
 if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
+} else if (READ_FAILS.size) {
+  console.error('FAIL: ' + READ_FAILS.size + ' ملف مش مقروء بعد ٣ محاولات — الفهرس ما اتكتبش:');
+  for (const f of READ_FAILS) console.error('  ' + path.relative(process.cwd(), f));
+  process.exit(1);
 } else {
   const idxChanged = writeIfChanged(INDEX, JSON.stringify(base, null, 1) + '\n');
 
