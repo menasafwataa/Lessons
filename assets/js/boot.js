@@ -78,6 +78,28 @@
     }
   }
 
+  /* dir="auto" بيفشل لما كل النص ملفوف في <bdi>: العزل بيخفي الحروف القوية من المتصفح،
+     فالفقرات العربية كانت بتتعرض من الشمال (الجملة مقلوبة). بنحسب الاتجاه من النص نفسه. */
+  const AR_TEXT = /[\u0600-\u06FF]/;
+  function fixAutoDir(root) {
+    const els = (root || document).querySelectorAll('[dir="auto"]');
+    for (let i = 0; i < els.length; i++) {
+      const t = els[i].textContent || '';
+      els[i].setAttribute('dir', AR_TEXT.test(t) ? 'rtl' : 'ltr');
+    }
+  }
+  DR.fixAutoDir = fixAutoDir;
+  let dirPending = false;
+  function scheduleDirFix() {
+    if (dirPending) return;
+    dirPending = true;
+    requestAnimationFrame(function () { dirPending = false; fixAutoDir(document); });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    fixAutoDir(document);
+    new MutationObserver(scheduleDirFix).observe(document.body, { childList: true, subtree: true });
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
