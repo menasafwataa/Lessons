@@ -130,15 +130,16 @@ def gate_lesson(path):
     for q in qs:
         k = question_type(q)
         types[k] = types.get(k, 0) + 1
-    if len(qs) >= 60:
-        # نمطان مقبولان عند ٦٠+: ٢٨/١٢/١٢/٨ و٢٤/١٢/١٢/١٢ — بحدود دنيا في الحالتين:
-        # اختيار ≥ ٢٤ · صح/خطأ ≥ ١٢ · إكمال ≥ ١٢ · مقالي ≥ ٨. وأي زيادة بتتحط في الاختيار من متعدد.
-        floors = {'mcq': 24, 'tf': 12, 'fill': 12, 'open': 8}
-        for k, v in floors.items():
-            if types.get(k, 0) < v:
-                fail('shape', '%s: %s = %d بدل %d على الأقل' % (rel, k, types.get(k, 0), v))
-    elif len(qs) < 10:
-        fail('shape', '%s: عدد أسئلة قليل (%d)' % (rel, len(qs)))
+    # الدرس لازم ٦٠ سؤالًا على الأقل — ده شرط فشل، مش تحذير.
+    # (قبل كده كان الحد الأدنى بيتطبق بس عند ٦٠+، فدروس ٣٨–٤٤ سؤال اختيار-بس كانت بتعدّي.)
+    if len(qs) < 60:
+        fail('shape', '%s: عدد الأسئلة %d (أقل من ٦٠)' % (rel, len(qs)))
+    # الحدود الدنيا للأنواع تتطبق دايمًا، مش مشروطة بعدد الأسئلة.
+    # اختيار ≥ ٢٤ · صح/خطأ ≥ ١٢ · إكمال ≥ ١٢ · مقالي ≥ ٨.
+    floors = {'mcq': 24, 'tf': 12, 'fill': 12, 'open': 8}
+    for k, v in floors.items():
+        if types.get(k, 0) < v:
+            fail('shape', '%s: %s = %d بدل %d على الأقل' % (rel, k, types.get(k, 0), v))
     sections = doc.get('explanation') or []
     # ٧ أقسام على الأقل: الشرح الزيادة مش عيب، والبوابة تمسك الناقص بس.
     if len(sections) < 7:
