@@ -101,7 +101,7 @@ function checkLesson(src, id) {
   if (explanation.length) {
     if (!['هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'].includes(explanation[0].heading)) warn.push(id + ': أول قسم "' + explanation[0].heading + '"');
     const last = explanation[explanation.length - 1];
-    if (last.heading !== 'اللي اتعلمناه') warn.push(id + ': آخر قسم "' + last.heading + '"');
+    if (last.heading !== 'ما تعلمناه') warn.push(id + ': آخر قسم "' + last.heading + '"');
     if (w < 300 || w > 600) warn.push(id + ': عدد كلمات الشرح ' + w + ' (المطلوب 300–600)');
   }
   return { explanation, words: w, questions: qs.length, exams: exams.length, warn };

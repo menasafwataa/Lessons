@@ -118,7 +118,7 @@ function checkLesson(j) {
   if (explanation.length) {
     if (!['هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'].includes(explanation[0].heading)) warn('أول قسم مش «هنعمل إيه النهاردة؟» ولا «ماذا نتعلم في هذا الدرس؟» — لقيت: ' + explanation[0].heading);
     const last = explanation[explanation.length - 1];
-    if (last.heading !== 'اللي اتعلمناه') warn('آخر قسم مش «اللي اتعلمناه» — لقيت: ' + last.heading);
+    if (last.heading !== 'ما تعلمناه') warn('آخر قسم مش «ما تعلمناه» — لقيت: ' + last.heading);
     const w = explanation.reduce((n, s) => n + s.body.reduce((m, p) => m + words(p), 0), 0);
     if (w < 300 || w > 600) warn('عدد كلمات الشرح ' + w + ' (المطلوب 300–600)');
     problems.wordCount = w;

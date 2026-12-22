@@ -146,8 +146,8 @@ def check(src, lesson):
         errs.append('عدد الأقسام %d مش ٧' % len(ex))
     if ex and ex[0]['heading'] not in ('هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'):
         errs.append('أول قسم لازم «هنعمل إيه النهاردة؟» أو «ماذا نتعلم في هذا الدرس؟»')
-    if ex and ex[-1]['heading'] != 'اللي اتعلمناه':
-        errs.append('آخر قسم لازم «اللي اتعلمناه»')
+    if ex and ex[-1]['heading'] != 'ما تعلمناه':
+        errs.append('آخر قسم لازم «ما تعلمناه»')
     for s in ex:
         if not isinstance(s.get('page'), int):
             errs.append('قسم من غير رقم صفحة: %s' % s.get('heading'))
