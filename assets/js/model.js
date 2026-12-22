@@ -415,15 +415,22 @@
     const answer = hasKey ? q.correct_index : -1;
     // نوع السؤال: اختيار / صح وغلط / أكمل / مقالي
     const tRaw = String(q.type || '').toLowerCase();
+    // تسميات عربية للأنواع (بيستخدمها بعض المحتوى): «صح وخطأ» · «إكمال» · «سؤال مقالي»
+    const tAr = tRaw.replace(/\s+/g, '');
+    const isOpenLabel = /^(سؤالمقالي|مقالي|مقالة|سؤالمقالي)$/.test(tAr);
+    const isFillLabel = /^(إكمال|اكمال|أكمل|اكمل|فراغات)$/.test(tAr);
+    const isTFLabel = /^(صحوخطأ|صحوخطا|صحأوخطأ|صح|خطأ|خطا)$/.test(tAr);
     const fillAnswers = answersList(q);
     // وجود حقل answers (مصفوفة أو نص) هو اللي بيعرّف سؤال «أكمل» — مش answer لوحده،
     // عشان الأسئلة المقالية اللي فيها answer ما تتقلبش «أكمل»
     const hasFillKey = (Array.isArray(q.answers) && q.answers.some(function (a) { return String(a == null ? '' : a).trim(); }))
       || (typeof q.answers === 'string' && !!q.answers.trim());
-    const isFill = tRaw === 'fill' || tRaw === 'blank' || tRaw === 'complete' || tRaw === 'fill_blank'
+    const isFill = tRaw === 'fill' || tRaw === 'blank' || tRaw === 'complete' || tRaw === 'fill_blank' || isFillLabel
       || (hasFillKey && !options.length);
-    const isOpen = !isFill && (tRaw === 'open' || tRaw === 'essay' || tRaw === 'written');
-    const isTF = !isFill && !isOpen && (tRaw === 'true_false' || tRaw === 'tf'
+    // سؤال من غير خيارات ومن غير إجابة إكمال = مقالي، مهما كان نوعه المكتوب
+    // (عشان مفيش سؤال يظهر للتلميذ بخيارات صفر)
+    const isOpen = !isFill && (tRaw === 'open' || tRaw === 'essay' || tRaw === 'written' || isOpenLabel || !options.length);
+    const isTF = !isFill && !isOpen && (tRaw === 'true_false' || tRaw === 'tf' || isTFLabel
       || (options.length === 2
         && /^(صح|صواب|true)$/i.test(String(options[0]).trim())
         && /^(غلط|خطأ|false)$/i.test(String(options[1]).trim())));
