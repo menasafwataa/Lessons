@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import collections
+import subprocess
 
 CROWD_LIMIT = 0.70
 MIN_MCQ = 4
@@ -26,16 +27,41 @@ def norm(text):
 
 
 def is_mcq(q):
+    # مش بنشترط وجود id: نسخ الأسئلة جوه الامتحانات كتير منها من غير id
     return (isinstance(q, dict) and isinstance(q.get('options'), list)
-            and len(q['options']) >= 3 and isinstance(q.get('correct_index'), int)
-            and isinstance(q.get('id'), str))
+            and len(q['options']) >= 3 and isinstance(q.get('correct_index'), int))
 
 
-def scan_question(rel, q, errs):
+
+def baseline_dups(rel):
+    """نصوص الخيارات المكررة الموجودة أصلاً في origin/main — مش هنعاقب عليها تغيير مش سببها."""
+    try:
+        out = subprocess.run(['git', 'show', 'origin/main:' + rel], capture_output=True, timeout=30)
+        if out.returncode != 0:
+            return set()
+        doc = json.loads(out.stdout.decode('utf-8'))
+    except Exception:
+        return set()
+    dups = set()
+    if not isinstance(doc, dict):
+        return dups
+    for q in (doc.get('questions') or []):
+        if not isinstance(q, dict) or not isinstance(q.get('options'), list):
+            continue
+        opts = [norm(o) for o in q['options']]
+        for o, n in collections.Counter(opts).items():
+            if n > 1 and o:
+                dups.add((str(q.get('id')), o))
+    return dups
+
+
+def scan_question(rel, q, errs, base):
     opts = [norm(o) for o in q['options']]
     dup = [o for o, n in collections.Counter(opts).items() if n > 1 and o]
-    if dup:
-        errs.append('%s %s: نص خيار متكرر جوه السؤال: %s' % (rel, q.get('id'), ' | '.join(dup[:3])))
+    for d in dup:
+        if (str(q.get('id')), d) in base:
+            continue  # مكرر قديم موجود في origin/main — مش من تغييري
+        errs.append('%s %s: نص خيار متكرر جوه السؤال: %s' % (rel, q.get('id'), d))
 
 
 def scan_file(path, errs):
@@ -49,9 +75,11 @@ def scan_file(path, errs):
         return 0
     questions = doc.get('questions') or []
     mcq = [q for q in questions if is_mcq(q)]
+    base = baseline_dups(rel)
     for q in questions:
         if isinstance(q, dict) and isinstance(q.get('options'), list) and len(q['options']) >= 3:
-            scan_question(rel, q, errs)
+            scan_question(rel, q, errs, base)
+    scan_exams(rel, doc, errs)
     if len(mcq) >= MIN_MCQ:
         counts = collections.Counter(q['correct_index'] for q in mcq)
         idx, n = counts.most_common(1)[0]
@@ -59,6 +87,21 @@ def scan_file(path, errs):
             errs.append('%s: الإجابات متكدسة في الاختيار %d — %d من %d (%.0f%%)'
                         % (rel, idx, n, len(mcq), 100.0 * n / len(mcq)))
     return len(mcq)
+
+
+
+def scan_exams(rel, doc, errs):
+    """تكدس جوه الامتحان الواحد: أكتر من ٧٠٪ من إجابات الامتحان في اختيار واحد."""
+    for ex in doc.get('exams') or []:
+        items = [it.get('question') for it in (ex.get('questions') or [])]
+        mc = [q for q in items if is_mcq(q)]
+        if len(mc) < 4:
+            continue
+        counts = collections.Counter(q['correct_index'] for q in mc)
+        idx, n = counts.most_common(1)[0]
+        if n / float(len(mc)) > CROWD_LIMIT:
+            errs.append('%s %s: الامتحان إجاباته متكدسة في الاختيار %d — %d من %d'
+                        % (rel, ex.get('id'), idx, n, len(mc)))
 
 
 def main():
