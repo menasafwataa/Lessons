@@ -1,6 +1,7 @@
 package com.almandoub.lessons;
 
 import android.app.Activity;
+import java.io.File;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -12,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.ConsoleMessage;
 import android.webkit.PermissionRequest;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -101,9 +103,60 @@ public class MainActivity extends Activity {
             }
         });
 
+        web.addJavascriptInterface(new Bridge(), "AndroidApp");
+
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web.loadUrl("http://127.0.0.1:" + server.getPort() + "/index.html");
+    }
+
+    /** حاجات الجهاز اللي الصفحة محتاجاها: المساحة الفاضية، حجم المحتوى، ومسحه. */
+    public class Bridge {
+        @JavascriptInterface
+        public long freeBytes() {
+            try {
+                return getFilesDir().getUsableSpace();
+            } catch (Exception e) {
+                return 0;
+            }
+        }
+
+        @JavascriptInterface
+        public long contentBytes() {
+            return sizeOf(contentDir(null));
+        }
+
+        @JavascriptInterface
+        public boolean clearContent(String prefix) {
+            deleteTree(contentDir(prefix));
+            return true;
+        }
+
+        private File contentDir(String prefix) {
+            File base = new File(getFilesDir(), "content");
+            if (prefix == null || prefix.length() == 0) return base;
+            if (prefix.contains("..")) return base;
+            return new File(base, prefix);
+        }
+
+        private long sizeOf(File f) {
+            if (f == null || !f.exists()) return 0;
+            if (f.isFile()) return f.length();
+            long total = 0;
+            File[] kids = f.listFiles();
+            if (kids == null) return 0;
+            for (File k : kids) total += sizeOf(k);
+            return total;
+        }
+
+        private void deleteTree(File f) {
+            if (f == null || !f.exists()) return;
+            File[] kids = f.listFiles();
+            if (kids != null) {
+                for (File k : kids) deleteTree(k);
+            }
+            f.delete();
+        }
     }
 
     /** Anything that is not our own local server opens in the phone's browser or app. */

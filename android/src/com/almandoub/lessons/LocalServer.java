@@ -148,7 +148,7 @@ public class LocalServer {
             return;
         }
         if (path.startsWith("/content/")) {
-            serveContent(out, method, path.substring("/content/".length()));
+            serveContent(out, method, path.substring("/content/".length()), query);
             return;
         }
         serveAsset(out, method, path);
@@ -164,9 +164,27 @@ public class LocalServer {
         send(out, method, 200, mime(rel), data, "Cache-Control: no-cache\r\n");
     }
 
-    private void serveContent(OutputStream out, String method, String rel) throws IOException {
+    private void serveContent(OutputStream out, String method, String rel, String query) throws IOException {
         if (!safe(rel)) { notFound(out, method); return; }
         File f = new File(cacheDir, rel);
+        // fresh=1: بنحاول نجيب الفهرس من الموقع بسرعة. لو النت بطيء أو مقطوع،
+        // بنرد بالنسخة المحلية فورًا — الشاشة ما بتستناش النت.
+        if ("index.json".equals(rel) && query != null && query.indexOf("fresh=1") >= 0) {
+            byte[] local = f.isFile() ? readFile(f) : bundledIndex();
+            Fetched quick = fetch(rel, 2500, 6000);
+            if (quick.status == 200 && quick.data != null && isNewerIndex(quick.data, local)) {
+                writeFile(f, quick.data);
+                lastCheck.put(rel, System.currentTimeMillis());
+                send(out, method, 200, "application/json; charset=utf-8", quick.data,
+                        "Cache-Control: no-store\r\nX-Content-Cache: fresh\r\n");
+                return;
+            }
+            if (local != null) {
+                send(out, method, 200, "application/json; charset=utf-8", local,
+                        "Cache-Control: no-store\r\nX-Content-Cache: local\r\n");
+                return;
+            }
+        }
         if (f.isFile()) {
             byte[] data = readFile(f);
             send(out, method, 200, mime(rel), data, "Cache-Control: no-store\r\nX-Content-Cache: hit\r\n");
@@ -212,6 +230,7 @@ public class LocalServer {
                 Fetched fresh = fetch(rel);
                 if (fresh.status != 200 || fresh.data == null) return;
                 if (fresh.data.length == snapshot.length && java.util.Arrays.equals(fresh.data, snapshot)) return;
+                if ("index.json".equals(rel) && !isNewerIndex(fresh.data, snapshot)) return; // مفيش رجوع لنسخة أقدم
                 writeFile(f, fresh.data);
             }
         });
@@ -219,7 +238,48 @@ public class LocalServer {
 
     private void refresh(String rel, File f) {
         Fetched fresh = fetch(rel);
-        if (fresh.status == 200 && fresh.data != null) writeFile(f, fresh.data);
+        if (fresh.status != 200 || fresh.data == null) return;
+        if ("index.json".equals(rel)) {
+            byte[] cur = null;
+            try { cur = f.isFile() ? readFile(f) : bundledIndex(); } catch (IOException ignored) { }
+            if (!isNewerIndex(fresh.data, cur)) return;   // مفيش رجوع لنسخة أقدم
+        }
+        writeFile(f, fresh.data);
+    }
+
+    private byte[] bundledIndex() {
+        InputStream in = null;
+        try { in = assets.open("www/content/index.json"); } catch (IOException ignored) { }
+        if (in == null) return null;
+        try { return readAll(in); } catch (IOException e) { return null; }
+    }
+
+    /** هل النسخة الجديدة أحدث من المحلية؟ تاريخ التوليد + عدد الصفوف والمواد الموصوفة. */
+    static boolean isNewerIndex(byte[] fresh, byte[] cur) {
+        if (fresh == null || fresh.length == 0) return false;
+        if (cur == null || cur.length == 0) return true;
+        String a = new String(fresh, java.nio.charset.StandardCharsets.UTF_8);
+        String b = new String(cur, java.nio.charset.StandardCharsets.UTF_8);
+        String da = jsonString(a, "generated_at");
+        String db = jsonString(b, "generated_at");
+        if (da != null && db != null && da.compareTo(db) < 0) return false;
+        return countOf(a, "\"lessons\":") >= countOf(b, "\"lessons\":");
+    }
+
+    private static String jsonString(String json, String key) {
+        int i = json.indexOf("\"" + key + "\":");
+        if (i < 0) return null;
+        int q1 = json.indexOf('"', i + key.length() + 3);
+        if (q1 < 0) return null;
+        int q2 = json.indexOf('"', q1 + 1);
+        if (q2 < 0) return null;
+        return json.substring(q1 + 1, q2);
+    }
+
+    private static int countOf(String hay, String needle) {
+        int n = 0, i = 0;
+        while ((i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length(); }
+        return n;
     }
 
     private static final class Fetched {
@@ -229,13 +289,17 @@ public class LocalServer {
     }
 
     private Fetched fetch(String rel) {
+        return fetch(rel, 15000, 45000);
+    }
+
+    private Fetched fetch(String rel, int connectMs, int readMs) {
         HttpURLConnection conn = null;
         try {
             String encoded = encodePath(rel);
             URL url = new URL(upstreamBase + "content/" + encoded);
             conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(45000);
+            conn.setConnectTimeout(connectMs);
+            conn.setReadTimeout(readMs);
             conn.setInstanceFollowRedirects(true);
             conn.setRequestProperty("User-Agent", "LessonsAndroid/1.0");
             conn.setRequestProperty("Accept-Encoding", "gzip");

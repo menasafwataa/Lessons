@@ -29,6 +29,8 @@ cp "$ROOT/index.html" "$ROOT/manifest.webmanifest" "$WWW/"
 cp -r "$ROOT/assets" "$WWW/assets"
 cp -r "$ROOT/icons" "$WWW/icons"
 cp "$ROOT/content/index.json" "$WWW/content/index.json"
+cp "$HERE/web/mascot.png" "$WWW/mascot.png"
+python3 "$HERE/gen-sizes.py" "$ROOT/content" "$WWW/content/sizes.json"
 cp "$HERE/web/android.js" "$WWW/assets/js/android.js"
 
 python3 - "$WWW" <<'PY'
