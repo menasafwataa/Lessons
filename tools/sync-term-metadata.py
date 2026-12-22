@@ -29,7 +29,8 @@ def lesson_path(term_path, entry):
     if not rel:
         return None
     for cand in (os.path.join(CONTENT, rel),
-                 os.path.join(os.path.dirname(term_path), os.path.basename(rel))):
+                 os.path.join(os.path.dirname(term_path), os.path.basename(rel)),
+                 os.path.join(os.path.dirname(term_path), 'term1', os.path.basename(rel))):
         if os.path.exists(cand):
             return cand
     return None
@@ -41,9 +42,13 @@ def counts(path):
     return len(doc.get('questions') or []), len(doc.get('exams') or [])
 
 
+MISSING = []
+
+
 def survey():
     """يرجّع (دروس، عدّ قديم للأسئلة، عدّ قديم للامتحانات، دروس مش مطابقة، ملفات ناقصة)"""
     n_lessons = old_q = old_e = mismatch = missing = 0
+    MISSING.clear()
     for tp in terms():
         with open(tp, encoding='utf-8') as fh:
             doc = json.load(fh)
@@ -52,6 +57,7 @@ def survey():
                 lp = lesson_path(tp, entry)
                 if lp is None:
                     missing += 1
+                    MISSING.append((tp, entry.get('id'), entry.get('file')))
                     continue
                 n_lessons += 1
                 q, e = counts(lp)
@@ -121,8 +127,14 @@ def main():
         print('اتصلّح: %d ملف' % touched)
 
     n2, after_q, after_e, left, missing2 = survey()
-    print('عدّ term1.json بعد: %d سؤال / %d امتحان · لسه مش مطابق: %d' % (after_q, after_e, left))
-    if after_q != real_q or after_e != real_e:
+    if fix_mode:
+        print('عدّ term1.json بعد: %d سؤال / %d امتحان · لسه مش مطابق: %d' % (after_q, after_e, left))
+    else:
+        print('(وضع الفحص: مفيش تعديل) — محتاج --fix عشان يتصلح')
+    for tp, lid, rel in MISSING:
+        print('ملف الدرس مش موجود: %s · الدرس %s · المسار في term1: %s'
+              % (os.path.relpath(tp, ROOT), lid, rel))
+    if fix_mode and (after_q != real_q or after_e != real_e):
         print('خطأ: العدّ بعد الإصلاح مش مطابق للعدّ الحقيقي في ملفات الدروس')
         sys.exit(1)
     if left:
