@@ -388,6 +388,25 @@
     }).filter(Boolean);
   }
 
+  // أسباب الاختيارات الغلط: بناخد الكائنات الكاملة بس (option_text + reason).
+  // في المحتوى القديم الحقل ده كان قايمة نصوص، والواجهة كانت بتقرا option_text
+  // فكانت بتطلع خانة سبب فاضية — النص الخام بيتشال من العرض بدل ما يظهر فاضي.
+  function normalizeWrong(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.map(function (w) {
+      if (!w || typeof w !== 'object' || Array.isArray(w)) return null;
+      const text = String(w.option_text == null ? '' : w.option_text).trim();
+      const reason = String(w.reason == null ? '' : w.reason).trim();
+      if (!text || !reason) return null;
+      return {
+        option_index: (typeof w.option_index === 'number') ? w.option_index : null,
+        option_text: text,
+        reason: reason,
+        generic: !!w.generic
+      };
+    }).filter(Boolean);
+  }
+
   function normQuestion(q, lessonId, lessonTitle, subjectId, idPrefix) {
     const options = (q.options || []).slice();
     // مفتاح الإجابة الغايب مايتخمّنش: كان بيتحسب 0 (أول خيار) فبيصحّح غلط.
@@ -428,7 +447,7 @@
       rubric: normalizeRubric(q.rubric),
       image: q.image ? ((window.__IMAGES__ && window.__IMAGES__[q.image]) || ('content/' + q.image)) : '',
       explain: q.explanation || '',
-      wrong: q.wrong_options || [],
+      wrong: normalizeWrong(q.wrong_options),
       diff: q.difficulty || 1,
       diffLabel: q.difficulty_label || '',
       // صفحة السؤال في الكتاب (لو المحتوى فيها book_page) — بندوّر عليها وقت العرض بس
