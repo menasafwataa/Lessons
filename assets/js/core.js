@@ -386,6 +386,14 @@
     return DR.arNum(String(Math.round(n)));
   };
 
+  /* تصنيف الصعوبة بالعربي دايمًا: المحتوى الإنجليزي/الفرنسي بيجي medium/facile/moyen، والواجهة عربية */
+  const DIFF_AR = { 1: 'سهل جدًا', 2: 'سهل', 3: 'متوسط', 4: 'صعب', 5: 'صعب جدًا' };
+  DR.diffLabel = function (n, raw) {
+    const t = String(raw == null ? '' : raw).trim();
+    if (t && /[\u0600-\u06FF]/.test(t)) return t;
+    return DIFF_AR[Number(n) || 0] || 'متوسط';
+  };
+
   DR.plural = function (n, one, two, few, many) {
     n = Number(n) || 0;
     if (n === 1) return one;

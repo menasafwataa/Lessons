@@ -108,7 +108,7 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
+      '<div class="qt-meta"><b dir="auto">' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>مقالي · سؤال ' + number + ' من ' + total + '</span></div>' +
       '<span class="qt-score">' + (isExam ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100) : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'بنك الأسئلة')) + '</span>' +
       '</header><div class="qbar"><i style="width:' + pct + '%"></i></div>' +
@@ -152,7 +152,7 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      '<div class="qt-meta"><b>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
+      '<div class="qt-meta"><b dir="auto">' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + DR.arNum(remaining()) + '</span>'
@@ -170,8 +170,8 @@
       (q.diffLabel ? '<span class="qdiff">' + esc(q.diffLabel) + '</span>' : '') +
       (q.extra ? '<span class="qdiff qextra">تدريب إضافي</span>' : '') +
       (q.image
-        ? '<button class="qimg-btn" data-act="zoom-img" data-src="' + esc(q.image) + '" aria-label="كبّر الصورة">' +
-          '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
+        ? '<button class="qimg-btn qimg-loading" data-act="zoom-img" data-src="' + esc(q.image) + '" aria-label="كبّر الصورة">' +
+          '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async" loading="eager"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
         : '') +
       '<h2 class="qtext" dir="auto">' + DR.mathHtml(q.text) + '</h2>';
@@ -270,6 +270,10 @@
         const hint = document.querySelector('.qimg-hint');
         if (hint) hint.remove();
       };
+      const btnEl = qimg.closest('.qimg-btn');
+      const clearLoading = function () { if (btnEl) btnEl.classList.remove('qimg-loading'); };
+      if (qimg.complete && qimg.naturalWidth > 0) clearLoading();
+      else qimg.addEventListener('load', clearLoading, { once: true });
       if (qimg.complete && qimg.naturalWidth === 0) dropImg();
       else qimg.addEventListener('error', dropImg, { once: true });
     }
