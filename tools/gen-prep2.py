@@ -144,8 +144,8 @@ def check(src, lesson):
     ex = lesson['explanation']
     if len(ex) != 7:
         errs.append('عدد الأقسام %d مش ٧' % len(ex))
-    if ex and ex[0]['heading'] != 'هنعمل إيه النهاردة؟':
-        errs.append('أول قسم لازم «هنعمل إيه النهاردة؟»')
+    if ex and ex[0]['heading'] not in ('هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'):
+        errs.append('أول قسم لازم «هنعمل إيه النهاردة؟» أو «ماذا نتعلم في هذا الدرس؟»')
     if ex and ex[-1]['heading'] != 'اللي اتعلمناه':
         errs.append('آخر قسم لازم «اللي اتعلمناه»')
     for s in ex:

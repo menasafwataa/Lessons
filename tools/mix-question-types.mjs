@@ -64,7 +64,7 @@ function pickSections(lesson, n) {
   const out = [];
   for (const s of secs) {
     if (out.length >= n) break;
-    if (/تدريبات|خلاصة|هنعمل|النهاردة|مقدمة|أهداف/.test(s.heading)) continue;
+    if (/تدريبات|خلاصة|هنعمل|النهاردة|ماذا نتعلم|مقدمة|أهداف/.test(s.heading)) continue;
     out.push(s);
   }
   return out;

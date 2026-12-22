@@ -99,7 +99,7 @@ function checkLesson(src, id) {
   const explanation = normExplanation(src.explanation, m => warn.push(id + ': ' + m));
   const w = explanation.reduce((n, s) => n + s.body.reduce((m, p) => m + words(p), 0), 0);
   if (explanation.length) {
-    if (explanation[0].heading !== 'هنعمل إيه النهاردة؟') warn.push(id + ': أول قسم "' + explanation[0].heading + '"');
+    if (!['هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'].includes(explanation[0].heading)) warn.push(id + ': أول قسم "' + explanation[0].heading + '"');
     const last = explanation[explanation.length - 1];
     if (last.heading !== 'اللي اتعلمناه') warn.push(id + ': آخر قسم "' + last.heading + '"');
     if (w < 300 || w > 600) warn.push(id + ': عدد كلمات الشرح ' + w + ' (المطلوب 300–600)');

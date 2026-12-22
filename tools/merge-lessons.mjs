@@ -116,7 +116,7 @@ function checkLesson(j) {
   exams.forEach((e, i) => { if (!e || !Array.isArray(e.questions) || !e.questions.length) warn('امتحان ' + (i + 1) + ' من غير أسئلة'); });
   const explanation = normExplanation(j.explanation, warn);
   if (explanation.length) {
-    if (explanation[0].heading !== 'هنعمل إيه النهاردة؟') warn('أول قسم مش «هنعمل إيه النهاردة؟» — لقيت: ' + explanation[0].heading);
+    if (!['هنعمل إيه النهاردة؟', 'ماذا نتعلم في هذا الدرس؟'].includes(explanation[0].heading)) warn('أول قسم مش «هنعمل إيه النهاردة؟» ولا «ماذا نتعلم في هذا الدرس؟» — لقيت: ' + explanation[0].heading);
     const last = explanation[explanation.length - 1];
     if (last.heading !== 'اللي اتعلمناه') warn('آخر قسم مش «اللي اتعلمناه» — لقيت: ' + last.heading);
     const w = explanation.reduce((n, s) => n + s.body.reduce((m, p) => m + words(p), 0), 0);
