@@ -1,0 +1,3792 @@
+{
+ "id": "pm-c3-l4",
+ "unit": "pm-c3",
+ "order": 92,
+ "type": "درس",
+ "title": "Unit 3 — Lesson 3-1 (part 4): geometric and physical applications of the indefinite integral",
+ "concept": "التفاضل والتكامل · التطبيقات الهندسية (ميل المماس) والفيزيائية (معدل التغير) للتكامل غير المحدود.",
+ "objectives": [
+  "أن يجد معادلة منحنى من ميل مماسه ونقطة عليه",
+  "أن يجد كمية من معدل تغيرها",
+  "أن يحدد ثابت التكامل من شرط ابتدائي"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c3-l4.json",
+ "page_book": 168,
+ "source_pages": "book page 168",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 168,
+   "body": [
+    "النهاردة آخر جزء من درس 3-1 صفحة ١٦٨: التطبيقات الهندسية والفيزيائية للتكامل غير المحدود.",
+    "هنحل مثال ٧ (ميل المماس) وتدرب ٧، ثم مثال ٨ (معدل تغير المساحة) وتدرب ٨ (المبيعات).",
+    "الفكرة المشتركة: المعطى مشتقة والمطلوب الدالة، والثابت يتحدد من شرط واحد."
+   ]
+  },
+  {
+   "heading": "مثال ٧: معادلة منحنى من ميل المماس",
+   "page": 168,
+   "body": [
+    "المعطى أن ميل المماس عند أي نقطة (x, y) يساوي (3x+2)/x، والمطلوب معادلة المنحنى الذي يمر بالنقطة (e, 3e+5).",
+    "أولًا نبسّط: (3x+2)/x = 3 + 2/x. ثم نكامل: y = ∫(3 + 2/x)dx = 3x + 2ln x + c.",
+    "ثم نستخدم النقطة: 3e + 5 = 3e + 2ln e + c، وبما أن ln e = 1 يكون c = 3.",
+    "إذن معادلة المنحنى y = 3x + 2ln x + 3."
+   ]
+  },
+  {
+   "heading": "تدرب ٧",
+   "page": 168,
+   "body": [
+    "المعطى: ميل المماس عند أي نقطة يساوي 1/(2x-e)، وf(e) = 1/2، والمطلوب f(2e).",
+    "نكامل: f(x) = ∫1/(2x-e)dx = (1/2)ln|2x-e| + c لأن مشتقة المقام ٢.",
+    "من f(e) = نصف ln e + c = نصف + c = نصف نحصل على c = 0.",
+    "إذن f(2e) = نصف ln|4e-e| = نصف ln(3e)."
+   ]
+  },
+  {
+   "heading": "مثال ٨: معدل تغير المساحة",
+   "page": 168,
+   "body": [
+    "المعطى أن معدل تغير مساحة صفيحة A بالنسبة للزمن t هو dA/dt = e^(-0.1t)، والمساحة عند بداية التغير ٨٠ سم²، والمطلوب المساحة بعد ١٠ ثوان.",
+    "نكامل: A = ∫e^(-0.1t)dt = -10e^(-0.1t) + c لأن القسمة على -0.1 تعطي -10.",
+    "عند t = 0: A = -10 + c = 80 إذن c = 90، فتصبح A(t) = 90 - 10e^(-0.1t).",
+    "وبعد ١٠ ثوان: A = 90 - 10e^(-1) سم²."
+   ]
+  },
+  {
+   "heading": "تدرب ٨: المبيعات",
+   "page": 168,
+   "body": [
+    "المعطى أن معدل تغير المبيعات يتناسب عكسيًا مع الزمن بالأسابيع، والمبيعات بعد أسبوعين ٢٠٠ وحدة وبعد ٤ أسابيع ٣٠٠ وحدة، والمطلوب المبيعات بعد ٨ أسابيع.",
+    "التناسب العكسي يعني dS/dt = k/t، وبالتكامل S = k ln t + c.",
+    "من الشرطين: k ln2 + c = 200 وk ln4 + c = 300. وبالطرح k(ln4 - ln2) = 100 أي k ln2 = 100، إذن k = 100/ln2 وc = 100.",
+    "وبالتالي S(8) = (100/ln2)(3ln2) + 100 = 300 + 100 = 400 وحدة."
+   ]
+  },
+  {
+   "heading": "كيف نحدد ثابت التكامل",
+   "page": 168,
+   "body": [
+    "التكامل غير المحدد يعطي عائلة دوال تختلف بثابت، وكلها لها نفس الميل عند كل x.",
+    "نقطة واحدة على المنحنى — أو قيمة ابتدائية للكمية — تحدد الدالة الوحيدة من العائلة التي تحقق الشرط.",
+    "والخطوات دائمًا: بسّط المقدار، كامل، عوّض بالشرط لإيجاد c، ثم اكتب الصورة النهائية.",
+    "وأمثلة سريعة: إذا كان dy/dx = 2x والمنحنى يمر بـ(1, 3) فإن y = x² + 2، وإذا كان dy/dx = e^x وy = 2 عند x = 0 فإن y = e^x + 1."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 168,
+   "body": [
+    "ميل المماس عند نقطة هو قيمة المشتقة عندها، وبالتكامل نحصل على معادلة المنحنى مع ثابت.",
+    "معدل التغير في الزمن هو مشتقة الكمية، وبتكامله نحصل على الكمية نفسها.",
+    "ثابت التكامل يتحدد من نقطة على المنحنى أو من قيمة ابتدائية.",
+    "ln e = 1، وهي خطوة أساسية في مثال ٧.",
+    "التناسب العكسي مع الزمن يعني dS/dt = k/t، وتكامله k ln t + c.",
+    "واجب: راجع تدرب ٧ وتدرب ٨ صفحة ١٦٨."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c3-l4-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the slope of the tangent to a curve at any point (x, y) equals (3x + 2)/x, then dy/dx equals:",
+   "source_pages": "page 168",
+   "options": [
+    "3 + 2/x",
+    "3x + 2",
+    "3/x + 2",
+    "(3x + 2)"
+   ],
+   "correct_index": 0,
+   "answer": "3 + 2/x",
+   "explanation": "قاعدة صفحة ١٦٨ (المثال ٧): ميل المماس هو المشتقة، وبالقسمة (3x+2)/x = 3 + 2/x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3x + 2",
+     "reason": "القسمة على x لم تُجرَ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/x + 2",
+     "reason": "البسط والمقام مقلوبان"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(3x + 2)",
+     "reason": "الصيغة لم تبسّط"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3 + 2/x",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 7, the equation of the curve is obtained by integrating to get:",
+   "source_pages": "page 168",
+   "options": [
+    "3x + 2/x + c",
+    "3x + 2 ln x + c",
+    "(3/2)x^2 + 2 ln x + c",
+    "3x + 2x ln x + c"
+   ],
+   "correct_index": 1,
+   "answer": "3x + 2 ln x + c",
+   "explanation": "قاعدة صفحة ١٦٨: ∫(3 + 2/x)dx = 3x + 2ln x + c لأن مجال المسألة x > 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3x + 2/x + c",
+     "reason": "تكامل 2/x لوغاريتمي لا كسر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(3/2)x^2 + 2 ln x + c",
+     "reason": "تكامل 3 ليس (3/2)x²"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3x + 2x ln x + c",
+     "reason": "ضرب اللوغاريتم في x خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "3x + 2 ln x + c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 7, using the point (e, 3e + 5) gives the value of c equal to:",
+   "source_pages": "page 168",
+   "options": [
+    "2",
+    "0",
+    "3",
+    "5"
+   ],
+   "correct_index": 2,
+   "answer": "3",
+   "explanation": "قاعدة صفحة ١٦٨: بالتعويض 3e + 5 = 3e + 2ln e + c وln e = 1، فيكون c = 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "٢ هو معامل اللوغاريتم"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "c ليست صفرًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "٥ هو الجزء العددي في الإحداثي لا قيمة c"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The equation of the curve in example 7 is:",
+   "source_pages": "page 168",
+   "options": [
+    "y = 3x + 2 ln x + 5",
+    "y = 3x + ln x + 3",
+    "y = 3x^2 + 2 ln x + 3",
+    "y = 3x + 2 ln x + 3"
+   ],
+   "correct_index": 3,
+   "answer": "y = 3x + 2 ln x + 3",
+   "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 3 تصبح المعادلة y = 3x + 2ln x + 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "y = 3x + 2 ln x + 5",
+     "reason": "الثابت ٥ خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "y = 3x + ln x + 3",
+     "reason": "معامل اللوغاريتم ٢ لا ١"
+    },
+    {
+     "option_index": 2,
+     "option_text": "y = 3x^2 + 2 ln x + 3",
+     "reason": "الحد الأول 3x لا 3x²"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "y = 3x + 2 ln x + 3",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "To determine the constant of integration from a point on the curve we:",
+   "source_pages": "page 168",
+   "options": [
+    "substitute the coordinates of the point in the equation",
+    "differentiate the equation again",
+    "integrate a second time",
+    "set y = 0"
+   ],
+   "correct_index": 0,
+   "answer": "substitute the coordinates of the point in the equation",
+   "explanation": "قاعدة صفحة ١٦٨: النقطة تحقق معادلة المنحنى، فبالتعويض نحصل على c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "differentiate the equation again",
+     "reason": "التفاضل لا يعطي c"
+    },
+    {
+     "option_index": 2,
+     "option_text": "integrate a second time",
+     "reason": "التكامل مرة أخرى يضيف ثابتًا جديدًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "set y = 0",
+     "reason": "y = 0 لا يحدد c"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "substitute the coordinates of the point in the equation",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 7, if the slope at any point equals 1/(2x - e), then f(x) equals:",
+   "source_pages": "page 168",
+   "options": [
+    "(1/2) ln|x - e| + c",
+    "(1/2) ln|2x - e| + c",
+    "ln|2x - e| + c",
+    "2 ln|2x - e| + c"
+   ],
+   "correct_index": 1,
+   "answer": "(1/2) ln|2x - e| + c",
+   "explanation": "قاعدة صفحة ١٦٨ (تدرب ٧): مشتقة المقام ٢، فالناتج نصف لوغاريتم القيمة المطلقة للمقام.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/2) ln|x - e| + c",
+     "reason": "المقام 2x - e لا x - e، ومشتقته ٢ فالمعامل 1/2 صحيح (ص١٦٨)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ln|2x - e| + c",
+     "reason": "نسيان المعامل 1/2"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 ln|2x - e| + c",
+     "reason": "الضرب في ٢ بدل القسمة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/2) ln|2x - e| + c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 7, the condition f(e) = 1/2 gives c equal to:",
+   "source_pages": "page 168",
+   "options": [
+    "1",
+    "e",
+    "0",
+    "1/2"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "قاعدة صفحة ١٦٨: f(e) = نصف ln e + c = نصف + c = نصف، إذن c = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "ln e = 1 لا يعطي c = 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e",
+     "reason": "e قيمة x لا c"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "القيمة 1/2 هي f(e) نفسها"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 7, the value of f(2e) is:",
+   "source_pages": "page 168",
+   "options": [
+    "ln(3e)",
+    "(1/2) ln(2e)",
+    "(1/2) ln 3",
+    "(1/2) ln(3e)"
+   ],
+   "correct_index": 3,
+   "answer": "(1/2) ln(3e)",
+   "explanation": "قاعدة صفحة ١٦٨: f(2e) = نصف ln|4e - e| = نصف ln(3e) لأن c = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln(3e)",
+     "reason": "نسيان المعامل النصفي الناتج من قسمة 1 على 2 (ص١٦٨)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(1/2) ln(2e)",
+     "reason": "تعويض 2e في المقام دون طرح e"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/2) ln 3",
+     "reason": "إسقاط الحد 1 من ln e"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/2) ln(3e)",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The slope of the tangent to a curve at a point equals:",
+   "source_pages": "page 168",
+   "options": [
+    "the value of the derivative at that point",
+    "the value of the function at that point",
+    "the area under the curve",
+    "the y-intercept of the curve"
+   ],
+   "correct_index": 0,
+   "answer": "the value of the derivative at that point",
+   "explanation": "قاعدة صفحة ١٦٨: ميل المماس هو قيمة المشتقة عند نقطة التماس.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the value of the function at that point",
+     "reason": "قيمة الدالة هي الإحداثي y"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the area under the curve",
+     "reason": "المساحة تكامل لا ميل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the y-intercept of the curve",
+     "reason": "التقاطع مع المحور ليس الميل"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the value of the derivative at that point",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 8, if dA/dt = e^(-0.1t), then A equals:",
+   "source_pages": "page 168",
+   "options": [
+    "e^(-0.1t) + c",
+    "-10 e^(-0.1t) + c",
+    "-0.1 e^(-0.1t) + c",
+    "10 e^(-0.1t) + c"
+   ],
+   "correct_index": 1,
+   "answer": "-10 e^(-0.1t) + c",
+   "explanation": "قاعدة صفحة ١٦٨ (المثال ٨): قسمة على -0.1 تعطي -10، فالناتج -10e^(-0.1t) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(-0.1t) + c",
+     "reason": "التكامل لم يُجرَ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-0.1 e^(-0.1t) + c",
+     "reason": "القسمة على -0.1 لم تُجرَ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "10 e^(-0.1t) + c",
+     "reason": "إشارة المعامل خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-10 e^(-0.1t) + c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 8, the condition A = 80 at t = 0 gives c equal to:",
+   "source_pages": "page 168",
+   "options": [
+    "-10",
+    "10",
+    "90",
+    "80"
+   ],
+   "correct_index": 2,
+   "answer": "90",
+   "explanation": "قاعدة صفحة ١٦٨: عند t = 0 يكون A = -10 + c = 80، إذن c = 90.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-10",
+     "reason": "إشارة الثابت خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "10",
+     "reason": "القيمة 10 هي معامل الدالة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "80",
+     "reason": "٨٠ هي القيمة الابتدائية لا الثابت"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "90",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 8, the surface area at any moment is:",
+   "source_pages": "page 168",
+   "options": [
+    "80 - 10 e^(-0.1t)",
+    "90 + 10 e^(-0.1t)",
+    "80 + 10 e^(-0.1t)",
+    "90 - 10 e^(-0.1t)"
+   ],
+   "correct_index": 3,
+   "answer": "90 - 10 e^(-0.1t)",
+   "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 90 تصبح A = 90 - 10e^(-0.1t).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "80 - 10 e^(-0.1t)",
+     "reason": "الثابت 80 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "90 + 10 e^(-0.1t)",
+     "reason": "إشارة الحد الأسية خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "80 + 10 e^(-0.1t)",
+     "reason": "الثابت والإشارة خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "90 - 10 e^(-0.1t)",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In example 8, the surface area after 10 seconds equals:",
+   "source_pages": "page 168",
+   "options": [
+    "90 - 10 e^(-1)",
+    "90 - 10 e",
+    "80 - 10 e^(-1)",
+    "90 - e^(-1)"
+   ],
+   "correct_index": 0,
+   "answer": "90 - 10 e^(-1)",
+   "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10 يكون الأس -1، فالناتج 90 - 10e^(-1) سم².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "90 - 10 e",
+     "reason": "الأس موجب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "80 - 10 e^(-1)",
+     "reason": "الثابت 80 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "90 - e^(-1)",
+     "reason": "المعامل 10 سقط"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "90 - 10 e^(-1)",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 8, the statement that the rate of change of sales is inversely proportional to time means:",
+   "source_pages": "page 168",
+   "options": [
+    "S = k/t",
+    "dS/dt = k/t",
+    "dS/dt = k t",
+    "dS/dt = k"
+   ],
+   "correct_index": 1,
+   "answer": "dS/dt = k/t",
+   "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي مع الزمن يعني أن المعدل يساوي ثابتًا مقسومًا على t.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "S = k/t",
+     "reason": "هذه صيغة الكمية نفسها لا معدلها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "dS/dt = k t",
+     "reason": "التناسب الطردي خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "dS/dt = k",
+     "reason": "المعدل الثابت لا يتناسب عكسيًا"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "dS/dt = k/t",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 8, integrating dS/dt = k/t gives:",
+   "source_pages": "page 168",
+   "options": [
+    "k t + c",
+    "k t^2 + c",
+    "k ln t + c",
+    "k/t + c"
+   ],
+   "correct_index": 2,
+   "answer": "k ln t + c",
+   "explanation": "قاعدة صفحة ١٦٨: تكامل 1/t هو ln t، والثابت k يخرج.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "k t + c",
+     "reason": "تكامل الثابت ليس kt هنا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "k t^2 + c",
+     "reason": "تكامل k/t لوغاريتمي، والتربيع يخص تكامل t لا 1/t (ص١٦٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "k/t + c",
+     "reason": "تكامل 1/t ليس 1/t"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "k ln t + c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 8, using S = 200 at t = 2 and S = 300 at t = 4 gives k equal to:",
+   "source_pages": "page 168",
+   "options": [
+    "100",
+    "50/ln 2",
+    "200/ln 2",
+    "100/ln 2"
+   ],
+   "correct_index": 3,
+   "answer": "100/ln 2",
+   "explanation": "قاعدة صفحة ١٦٨: بطرح المعادلتين k(ln4 - ln2) = 100 وln4 - ln2 = ln2، إذن k = 100/ln2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "100",
+     "reason": "نسيان القسمة على ln2"
+    },
+    {
+     "option_index": 1,
+     "option_text": "50/ln 2",
+     "reason": "القسمة على ٢ln2 خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "200/ln 2",
+     "reason": "المضاعفة خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "100/ln 2",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 8, the constant c equals:",
+   "source_pages": "page 168",
+   "options": [
+    "100",
+    "200",
+    "0",
+    "50"
+   ],
+   "correct_index": 0,
+   "answer": "100",
+   "explanation": "قاعدة صفحة ١٦٨: من S(2) = 200 يكون k ln2 + c = 200 وk ln2 = 100، إذن c = 100.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "200",
+     "reason": "٢٠٠ هي S عند أسبوعين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "c ليست صفرًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "50",
+     "reason": "٥٠ ليست الثابت"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "100",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 8, the sales after 8 weeks equal:",
+   "source_pages": "page 168",
+   "options": [
+    "300 units",
+    "400 units",
+    "350 units",
+    "500 units"
+   ],
+   "correct_index": 1,
+   "answer": "400 units",
+   "explanation": "قاعدة صفحة ١٦٨: S(8) = (100/ln2)(3ln2) + 100 = 400 وحدة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "300 units",
+     "reason": "300 هي قيمة الأسبوع الرابع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "350 units",
+     "reason": "القيمة 350 لا تحقق العلاقة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "500 units",
+     "reason": "500 أكبر من اللازم"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "400 units",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Integrating a rate of change with respect to time gives:",
+   "source_pages": "page 168",
+   "options": [
+    "the derivative of the quantity",
+    "the slope of the tangent",
+    "the quantity itself from its rate",
+    "the rate from the quantity"
+   ],
+   "correct_index": 2,
+   "answer": "the quantity itself from its rate",
+   "explanation": "قاعدة صفحة ١٦٨: التكامل عملية عكسية للتفاضل، فيعيد الكمية من معدل تغيرها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the derivative of the quantity",
+     "reason": "المشتقة هي المعدل لا ناتج تكامله"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the slope of the tangent",
+     "reason": "الميل هو المشتقة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "the rate from the quantity",
+     "reason": "هذا تفاضل لا تكامل"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the quantity itself from its rate",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If dy/dx = 2x and the curve passes through (1, 3), then y equals:",
+   "source_pages": "page 168",
+   "options": [
+    "x^2 + 3",
+    "2x^2 + 1",
+    "x^2 - 2",
+    "x^2 + 2"
+   ],
+   "correct_index": 3,
+   "answer": "x^2 + 2",
+   "explanation": "قاعدة صفحة ١٦٨: y = x² + c، وبالتعويض 3 = 1 + c إذن c = 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x^2 + 3",
+     "reason": "الثابت لم يحسب من النقطة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2x^2 + 1",
+     "reason": "معامل x² خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x^2 - 2",
+     "reason": "من 3 = 1 + c يكون الثابت +2 لا -2 (ص١٦٨)"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "x^2 + 2",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If dy/dx = e^x and y = 2 when x = 0, then y equals:",
+   "source_pages": "page 168",
+   "options": [
+    "e^x + 1",
+    "e^x + 2",
+    "e^x - 1",
+    "e^x"
+   ],
+   "correct_index": 0,
+   "answer": "e^x + 1",
+   "explanation": "قاعدة صفحة ١٦٨: y = e^x + c، وعند x = 0 يكون 1 + c = 2 إذن c = 1.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "e^x + 2",
+     "reason": "الثابت ٢ خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^x - 1",
+     "reason": "من 2 = 1 + c يكون الثابت +1 لا -1 (ص١٦٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "e^x",
+     "reason": "إسقاط الثابت خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "e^x + 1",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If dA/dt = e^(-0.1t), the unit of dA/dt is:",
+   "source_pages": "page 168",
+   "options": [
+    "time only",
+    "area per unit time",
+    "time per unit area",
+    "area only"
+   ],
+   "correct_index": 1,
+   "answer": "area per unit time",
+   "explanation": "قاعدة صفحة ١٦٨: المشتقة معدل تغير المساحة بالنسبة للزمن، أي مساحة على زمن.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "time only",
+     "reason": "الوحدة ليست زمنًا فقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "time per unit area",
+     "reason": "المشتقة معدل تغير المساحة بالنسبة للزمن، فالبسط مساحة والمقام زمن (ص١٦٨)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "area only",
+     "reason": "الوحدة ليست مساحة فقط"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "area per unit time",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 7, integrating (3x + 2)/x requires first:",
+   "source_pages": "page 168",
+   "options": [
+    "substituting x = e",
+    "differentiating the expression",
+    "dividing the numerator by x",
+    "using integration by parts"
+   ],
+   "correct_index": 2,
+   "answer": "dividing the numerator by x",
+   "explanation": "قاعدة صفحة ١٦٨: القسمة تعطي 3 + 2/x وهي صورة قياسية سهلة التكامل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "substituting x = e",
+     "reason": "التعويض بقيمة عددية لا يعطي دالة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "differentiating the expression",
+     "reason": "التفاضل عكس المطلوب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "using integration by parts",
+     "reason": "الأجزاء ليست ضرورية هنا"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "dividing the numerator by x",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ln e is:",
+   "source_pages": "page 168",
+   "options": [
+    "0",
+    "e",
+    "1/e",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "قاعدة صفحة ١٦٨: ln e = 1 لأن e^1 = e، وقد استخدمناها في إيجاد c في المثال ٧.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "ln 1 هو الصفر لا ln e"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e",
+     "reason": "e قيمة الأساس لا اللوغاريتم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/e",
+     "reason": "1/e ليس ln e"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 7, to find f(2e) we substitute:",
+   "source_pages": "page 168",
+   "options": [
+    "x = 2e in f(x) after finding c",
+    "x = e in f(x)",
+    "x = 0 in f(x)",
+    "x = 3e in f(x)"
+   ],
+   "correct_index": 0,
+   "answer": "x = 2e in f(x) after finding c",
+   "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 0 نعوّض x = 2e لنحصل على f(2e).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "x = e in f(x)",
+     "reason": "التعويض بـe يعطي f(e) لا f(2e)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x = 0 in f(x)",
+     "reason": "x = 0 خارج مجال اللوغاريتم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "x = 3e in f(x)",
+     "reason": "3e ليست المطلوبة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x = 2e in f(x) after finding c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 8, the sales after 8 weeks are found by:",
+   "source_pages": "page 168",
+   "options": [
+    "substituting t = 4 in S(t)",
+    "substituting t = 8 in S(t) after finding k and c",
+    "differentiating S(t)",
+    "integrating S(t) again"
+   ],
+   "correct_index": 1,
+   "answer": "substituting t = 8 in S(t) after finding k and c",
+   "explanation": "قاعدة صفحة ١٦٨: بعد تحديد k وc نعوّض الزمن المطلوب في دالة المبيعات.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "substituting t = 4 in S(t)",
+     "reason": "t = 4 يعطي مبيعات الأسبوع الرابع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "differentiating S(t)",
+     "reason": "التفاضل يعطي المعدل لا المبيعات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "integrating S(t) again",
+     "reason": "التكامل مرة أخرى خطأ"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "substituting t = 8 in S(t) after finding k and c",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The general solution of dy/dx = (3x + 2)/x contains:",
+   "source_pages": "page 168",
+   "options": [
+    "no constant",
+    "the constant e",
+    "one arbitrary constant",
+    "two arbitrary constants"
+   ],
+   "correct_index": 2,
+   "answer": "one arbitrary constant",
+   "explanation": "قاعدة صفحة ١٦٨: التكامل مرة واحدة يعطي ثابتًا اختياريًا واحدًا، تحدده النقطة المعطاة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "no constant",
+     "reason": "الثابت موجود دائمًا في التكامل غير المحدد"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the constant e",
+     "reason": "e أساس اللوغاريتم لا ثابت التكامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "two arbitrary constants",
+     "reason": "الثابت الثاني يظهر في التكامل الثاني"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "one arbitrary constant",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 8, as t becomes very large the surface area approaches:",
+   "source_pages": "page 168",
+   "options": [
+    "80 cm^2",
+    "zero",
+    "infinity",
+    "90 cm^2"
+   ],
+   "correct_index": 3,
+   "answer": "90 cm^2",
+   "explanation": "قاعدة صفحة ١٦٨: A = 90 - 10e^(-0.1t) وe^(-0.1t) تؤول إلى صفر، فالمساحة تقترب من ٩٠ سم².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "80 cm^2",
+     "reason": "٨٠ هي القيمة الابتدائية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "zero",
+     "reason": "المساحة لا تنعدم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "infinity",
+     "reason": "النموذج مقيد بسقف ٩٠"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "90 cm^2",
+    "page": 168
+   }
+  },
+  {
+   "id": "pm-c3-l4-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The slope of the tangent to a curve at a point is the value of the derivative there.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: ميل المماس هو المشتقة عند نقطة التماس."
+  },
+  {
+   "id": "pm-c3-l4-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 7 the equation of the curve is y = 3x + 2 ln x + 3.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: بعد التعويض بالنقطة (e, 3e+5) نحصل على c = 3."
+  },
+  {
+   "id": "pm-c3-l4-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ln e equals zero.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٨: ln e = 1 لأن e^1 = e."
+  },
+  {
+   "id": "pm-c3-l4-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 7 the constant c equals 1/2.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٨: f(e) = 1/2 يعطي c = 0 لأن ln e = 1."
+  },
+  {
+   "id": "pm-c3-l4-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 7 the value of f(2e) is (1/2) ln(3e).",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: f(2e) = نصف ln|4e - e| = نصف ln(3e)."
+  },
+  {
+   "id": "pm-c3-l4-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 8, A = -10 e^(-0.1t) + c.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: تكامل e^(-0.1t) هو -10e^(-0.1t) + c."
+  },
+  {
+   "id": "pm-c3-l4-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 8 the constant c equals 80.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٨: c = 90 لأن A(0) = -10 + c = 80."
+  },
+  {
+   "id": "pm-c3-l4-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In example 8 the area after 10 seconds is 90 - 10e^(-1) cm^2.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10 في A(t)."
+  },
+  {
+   "id": "pm-c3-l4-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the rate of change of sales is inversely proportional to time then dS/dt = k/t.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي مع الزمن."
+  },
+  {
+   "id": "pm-c3-l4-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 8 the sales after 8 weeks equal 400 units.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: S(8) = (100/ln2)(3ln2) + 100 = 400."
+  },
+  {
+   "id": "pm-c3-l4-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A rate of change is found by integrating the quantity.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٨: المعدل هو المشتقة، والكمية هي تكامل المعدل."
+  },
+  {
+   "id": "pm-c3-l4-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 8 the constant of integration c equals 100.",
+   "source_pages": "page 168",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٨: من S(2) = 200 وk ln2 = 100 نحصل على c = 100."
+  },
+  {
+   "id": "pm-c3-l4-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 7, the equation of the curve is y = .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "3x + 2ln x + 3",
+    "3x+2lnx+3"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 3."
+  },
+  {
+   "id": "pm-c3-l4-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 7, the value of c is .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: من التعويض بالنقطة (e, 3e+5)."
+  },
+  {
+   "id": "pm-c3-l4-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try 7, f(2e) = .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "(1/2)ln(3e)",
+    "0.5ln(3e)"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: نصف لوغاريتم 3e."
+  },
+  {
+   "id": "pm-c3-l4-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 8, A(t) = .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "90 - 10e^(-0.1t)",
+    "90-10e^(-0.1t)"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 90."
+  },
+  {
+   "id": "pm-c3-l4-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In example 8, the area after 10 seconds equals .............. cm^2.",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "90 - 10e^(-1)",
+    "90-10e^-1"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10."
+  },
+  {
+   "id": "pm-c3-l4-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If the rate of change of sales is inversely proportional to time then dS/dt = .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "k/t"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي."
+  },
+  {
+   "id": "pm-c3-l4-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try 8, the value of k is .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "100/ln2",
+    "100/ln 2"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: من فرق المعادلتين."
+  },
+  {
+   "id": "pm-c3-l4-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try 8, the sales after 8 weeks equal .............. units.",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "400"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 8."
+  },
+  {
+   "id": "pm-c3-l4-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If dy/dx = 2x and the curve passes through (1, 3) then y = .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "x^2 + 2",
+    "x^2+2"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: y = x² + c وc = 2."
+  },
+  {
+   "id": "pm-c3-l4-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The slope of the tangent to a curve at a point equals the value of the .............. at that point.",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "derivative",
+    "derivative "
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الميل هو المشتقة."
+  },
+  {
+   "id": "pm-c3-l4-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The value of ln e is .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: ln e = 1."
+  },
+  {
+   "id": "pm-c3-l4-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try 7, the constant c equals .............. .",
+   "source_pages": "page 168",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: f(e) = 1/2 يعطي c = 0."
+  },
+  {
+   "id": "pm-c3-l4-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the equation of the curve whose slope at any point (x, y) is (3x+2)/x and which passes through (e, 3e+5).",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "ميل المماس هو المشتقة، وبالقسمة (3x+2)/x = 3 + 2/x. إذن y = ∫(3 + 2/x)dx = 3x + 2ln x + c. وبما أن المنحنى يمر بالنقطة (e, 3e+5) فإن 3e + 5 = 3e + 2ln e + c، وln e = 1، فيكون c = 3. ومعادلة المنحنى y = 3x + 2ln x + 3.",
+   "rubric": [
+    {
+     "criterion": "يقسم المقدار ثم يكامل",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم ln e = 1",
+     "points": 1
+    },
+    {
+     "criterion": "يحدد c وي كتب المعادلة",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Try 7 the slope is 1/(2x-e) and f(e) = 1/2. Find f(2e).",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "f(x) = ∫1/(2x-e)dx = (1/2)ln|2x-e| + c لأن مشتقة المقام ٢. وبالتعويض f(e) = نصف ln e + c = نصف + c = نصف، إذن c = 0. وبالتالي f(2e) = نصف ln|4e - e| = نصف ln(3e).",
+   "rubric": [
+    {
+     "criterion": "يكامل بالمعامل 1/2",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم f(e) لإيجاد c",
+     "points": 1
+    },
+    {
+     "criterion": "يعوّض 2e ويبسّط",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In example 8, dA/dt = e^(-0.1t) and A = 80 cm^2 at t = 0. Find A after 10 seconds.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "A = ∫e^(-0.1t)dt = -10e^(-0.1t) + c لأن القسمة على -0.1 تعطي -10. وعند t = 0 يكون A = -10 + c = 80، إذن c = 90. فتصبح A(t) = 90 - 10e^(-0.1t)، وبعد 10 ثوان A = 90 - 10e^(-1) سم².",
+   "rubric": [
+    {
+     "criterion": "يكامل الدالة الأسية",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم الشرط الابتدائي",
+     "points": 1
+    },
+    {
+     "criterion": "يعوّض t = 10",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Try 8 the rate of change of sales is inversely proportional to time, and the sales after 2 and 4 weeks are 200 and 300 units. Find the sales after 8 weeks.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "التناسب العكسي يعني dS/dt = k/t، وبالتكامل S = k ln t + c. من S(2) = 200 نحصل على k ln2 + c = 200، ومن S(4) = 300 نحصل على k ln4 + c = 300. وبالطرح k(ln4 - ln2) = 100 أي k ln2 = 100، إذن k = 100/ln2، ومن المعادلة الأولى c = 200 - 100 = 100. وبالتالي S(8) = (100/ln2)(ln8) + 100 = (100/ln2)(3ln2) + 100 = 400 وحدة.",
+   "rubric": [
+    {
+     "criterion": "يكتب dS/dt = k/t ويكامل",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم الشرطين لإيجاد k وc",
+     "points": 1
+    },
+    {
+     "criterion": "يعوّض t = 8 ويستنتج 400",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why the constant of integration is determined by a point on the curve.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "التكامل غير المحدد يعطي مجموعة دوال تختلف بثابت، وكلها لها نفس الميل عند كل x. ولأن نقطة واحدة على المنحنى تحدد أي دالة من هذه المجموعة تمر بها، نعوّض إحداثييها في المعادلة فنحصل على قيمة وحيدة للثابت c.",
+   "rubric": [
+    {
+     "criterion": "يوضح معنى الثابت الاختياري",
+     "points": 2
+    },
+    {
+     "criterion": "يوضح دور النقطة",
+     "points": 1
+    },
+    {
+     "criterion": "يعطي مثالًا من الكتاب",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If dy/dx = 2x and the curve passes through (1, 3), find y.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "y = ∫2x dx = x² + c. وبالتعويض بالنقطة 3 = 1 + c إذن c = 2، فتصبح y = x² + 2.",
+   "rubric": [
+    {
+     "criterion": "يكامل",
+     "points": 2
+    },
+    {
+     "criterion": "يعوّض بالنقطة",
+     "points": 1
+    },
+    {
+     "criterion": "يكتب المعادلة النهائية",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If dy/dx = e^x and y = 2 when x = 0, find y.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "y = ∫e^x dx = e^x + c. وعند x = 0 يكون 1 + c = 2 إذن c = 1، فتصبح y = e^x + 1.",
+   "rubric": [
+    {
+     "criterion": "يكامل الدالة الأسية",
+     "points": 2
+    },
+    {
+     "criterion": "يستخدم الشرط عند الصفر",
+     "points": 1
+    },
+    {
+     "criterion": "يكتب الناتج",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l4-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how integration is used in the physical application of example 8.",
+   "source_pages": "page 168",
+   "options": [],
+   "correct_answer": "المعطى هو معدل تغير المساحة بالنسبة للزمن dA/dt، والمطلوب المساحة نفسها. ولأن التكامل عملية عكسية للتفاضل فإن A = ∫(dA/dt)dt، ثم نستخدم القيمة الابتدائية للمساحة عند t = 0 لتحديد الثابت، وبعدها نحسب المساحة عند أي زمن.",
+   "rubric": [
+    {
+     "criterion": "يوضح أن المعدل مشتقة الكمية",
+     "points": 2
+    },
+    {
+     "criterion": "يكامل لإيجاد الكمية",
+     "points": 1
+    },
+    {
+     "criterion": "يستخدم الشرط الابتدائي",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c3-l4-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the slope of the tangent to a curve at any point (x, y) equals (3x + 2)/x, then dy/dx equals:",
+      "source_pages": "page 168",
+      "options": [
+       "3 + 2/x",
+       "3x + 2",
+       "3/x + 2",
+       "(3x + 2)"
+      ],
+      "correct_index": 0,
+      "answer": "3 + 2/x",
+      "explanation": "قاعدة صفحة ١٦٨ (المثال ٧): ميل المماس هو المشتقة، وبالقسمة (3x+2)/x = 3 + 2/x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3x + 2",
+        "reason": "القسمة على x لم تُجرَ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/x + 2",
+        "reason": "البسط والمقام مقلوبان"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(3x + 2)",
+        "reason": "الصيغة لم تبسّط"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3 + 2/x",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 7, the condition f(e) = 1/2 gives c equal to:",
+      "source_pages": "page 168",
+      "options": [
+       "1",
+       "e",
+       "0",
+       "1/2"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "قاعدة صفحة ١٦٨: f(e) = نصف ln e + c = نصف + c = نصف، إذن c = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "ln e = 1 لا يعطي c = 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e",
+        "reason": "e قيمة x لا c"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "القيمة 1/2 هي f(e) نفسها"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 8, the surface area after 10 seconds equals:",
+      "source_pages": "page 168",
+      "options": [
+       "90 - 10 e^(-1)",
+       "90 - 10 e",
+       "80 - 10 e^(-1)",
+       "90 - e^(-1)"
+      ],
+      "correct_index": 0,
+      "answer": "90 - 10 e^(-1)",
+      "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10 يكون الأس -1، فالناتج 90 - 10e^(-1) سم².",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "90 - 10 e",
+        "reason": "الأس موجب خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "80 - 10 e^(-1)",
+        "reason": "الثابت 80 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "90 - e^(-1)",
+        "reason": "المعامل 10 سقط"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "90 - 10 e^(-1)",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Integrating a rate of change with respect to time gives:",
+      "source_pages": "page 168",
+      "options": [
+       "the derivative of the quantity",
+       "the slope of the tangent",
+       "the quantity itself from its rate",
+       "the rate from the quantity"
+      ],
+      "correct_index": 2,
+      "answer": "the quantity itself from its rate",
+      "explanation": "قاعدة صفحة ١٦٨: التكامل عملية عكسية للتفاضل، فيعيد الكمية من معدل تغيرها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the derivative of the quantity",
+        "reason": "المشتقة هي المعدل لا ناتج تكامله"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the slope of the tangent",
+        "reason": "الميل هو المشتقة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the rate from the quantity",
+        "reason": "هذا تفاضل لا تكامل"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the quantity itself from its rate",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 7, to find f(2e) we substitute:",
+      "source_pages": "page 168",
+      "options": [
+       "x = 2e in f(x) after finding c",
+       "x = e in f(x)",
+       "x = 0 in f(x)",
+       "x = 3e in f(x)"
+      ],
+      "correct_index": 0,
+      "answer": "x = 2e in f(x) after finding c",
+      "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 0 نعوّض x = 2e لنحصل على f(2e).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "x = e in f(x)",
+        "reason": "التعويض بـe يعطي f(e) لا f(2e)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = 0 in f(x)",
+        "reason": "x = 0 خارج مجال اللوغاريتم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "x = 3e in f(x)",
+        "reason": "3e ليست المطلوبة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x = 2e in f(x) after finding c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ln e equals zero.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٨: ln e = 1 لأن e^1 = e."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the rate of change of sales is inversely proportional to time then dS/dt = k/t.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي مع الزمن."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try 7, f(2e) = .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "(1/2)ln(3e)",
+       "0.5ln(3e)"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: نصف لوغاريتم 3e."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If dy/dx = 2x and the curve passes through (1, 3) then y = .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "x^2 + 2",
+       "x^2+2"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: y = x² + c وc = 2."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In example 8, dA/dt = e^(-0.1t) and A = 80 cm^2 at t = 0. Find A after 10 seconds.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "A = ∫e^(-0.1t)dt = -10e^(-0.1t) + c لأن القسمة على -0.1 تعطي -10. وعند t = 0 يكون A = -10 + c = 80، إذن c = 90. فتصبح A(t) = 90 - 10e^(-0.1t)، وبعد 10 ثوان A = 90 - 10e^(-1) سم².",
+      "rubric": [
+       {
+        "criterion": "يكامل الدالة الأسية",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم الشرط الابتدائي",
+        "points": 1
+       },
+       {
+        "criterion": "يعوّض t = 10",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l4-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 7, the equation of the curve is obtained by integrating to get:",
+      "source_pages": "page 168",
+      "options": [
+       "3x + 2/x + c",
+       "3x + 2 ln x + c",
+       "(3/2)x^2 + 2 ln x + c",
+       "3x + 2x ln x + c"
+      ],
+      "correct_index": 1,
+      "answer": "3x + 2 ln x + c",
+      "explanation": "قاعدة صفحة ١٦٨: ∫(3 + 2/x)dx = 3x + 2ln x + c لأن مجال المسألة x > 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3x + 2/x + c",
+        "reason": "تكامل 2/x لوغاريتمي لا كسر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(3/2)x^2 + 2 ln x + c",
+        "reason": "تكامل 3 ليس (3/2)x²"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3x + 2x ln x + c",
+        "reason": "ضرب اللوغاريتم في x خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "3x + 2 ln x + c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 7, the value of f(2e) is:",
+      "source_pages": "page 168",
+      "options": [
+       "ln(3e)",
+       "(1/2) ln(2e)",
+       "(1/2) ln 3",
+       "(1/2) ln(3e)"
+      ],
+      "correct_index": 3,
+      "answer": "(1/2) ln(3e)",
+      "explanation": "قاعدة صفحة ١٦٨: f(2e) = نصف ln|4e - e| = نصف ln(3e) لأن c = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln(3e)",
+        "reason": "نسيان المعامل النصفي الناتج من قسمة 1 على 2 (ص١٦٨)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1/2) ln(2e)",
+        "reason": "تعويض 2e في المقام دون طرح e"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/2) ln 3",
+        "reason": "إسقاط الحد 1 من ln e"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/2) ln(3e)",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 8, the statement that the rate of change of sales is inversely proportional to time means:",
+      "source_pages": "page 168",
+      "options": [
+       "S = k/t",
+       "dS/dt = k/t",
+       "dS/dt = k t",
+       "dS/dt = k"
+      ],
+      "correct_index": 1,
+      "answer": "dS/dt = k/t",
+      "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي مع الزمن يعني أن المعدل يساوي ثابتًا مقسومًا على t.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "S = k/t",
+        "reason": "هذه صيغة الكمية نفسها لا معدلها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "dS/dt = k t",
+        "reason": "التناسب الطردي خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "dS/dt = k",
+        "reason": "المعدل الثابت لا يتناسب عكسيًا"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "dS/dt = k/t",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If dy/dx = 2x and the curve passes through (1, 3), then y equals:",
+      "source_pages": "page 168",
+      "options": [
+       "x^2 + 3",
+       "2x^2 + 1",
+       "x^2 - 2",
+       "x^2 + 2"
+      ],
+      "correct_index": 3,
+      "answer": "x^2 + 2",
+      "explanation": "قاعدة صفحة ١٦٨: y = x² + c، وبالتعويض 3 = 1 + c إذن c = 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x^2 + 3",
+        "reason": "الثابت لم يحسب من النقطة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2x^2 + 1",
+        "reason": "معامل x² خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x^2 - 2",
+        "reason": "من 3 = 1 + c يكون الثابت +2 لا -2 (ص١٦٨)"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "x^2 + 2",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 8, the sales after 8 weeks are found by:",
+      "source_pages": "page 168",
+      "options": [
+       "substituting t = 4 in S(t)",
+       "substituting t = 8 in S(t) after finding k and c",
+       "differentiating S(t)",
+       "integrating S(t) again"
+      ],
+      "correct_index": 1,
+      "answer": "substituting t = 8 in S(t) after finding k and c",
+      "explanation": "قاعدة صفحة ١٦٨: بعد تحديد k وc نعوّض الزمن المطلوب في دالة المبيعات.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "substituting t = 4 in S(t)",
+        "reason": "t = 4 يعطي مبيعات الأسبوع الرابع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "differentiating S(t)",
+        "reason": "التفاضل يعطي المعدل لا المبيعات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "integrating S(t) again",
+        "reason": "التكامل مرة أخرى خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "substituting t = 8 in S(t) after finding k and c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 7 the constant c equals 1/2.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٨: f(e) = 1/2 يعطي c = 0 لأن ln e = 1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 8 the sales after 8 weeks equal 400 units.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: S(8) = (100/ln2)(3ln2) + 100 = 400."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 8, A(t) = .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "90 - 10e^(-0.1t)",
+       "90-10e^(-0.1t)"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 90."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The slope of the tangent to a curve at a point equals the value of the .............. at that point.",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "derivative",
+       "derivative "
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الميل هو المشتقة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Try 8 the rate of change of sales is inversely proportional to time, and the sales after 2 and 4 weeks are 200 and 300 units. Find the sales after 8 weeks.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "التناسب العكسي يعني dS/dt = k/t، وبالتكامل S = k ln t + c. من S(2) = 200 نحصل على k ln2 + c = 200، ومن S(4) = 300 نحصل على k ln4 + c = 300. وبالطرح k(ln4 - ln2) = 100 أي k ln2 = 100، إذن k = 100/ln2، ومن المعادلة الأولى c = 200 - 100 = 100. وبالتالي S(8) = (100/ln2)(ln8) + 100 = (100/ln2)(3ln2) + 100 = 400 وحدة.",
+      "rubric": [
+       {
+        "criterion": "يكتب dS/dt = k/t ويكامل",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم الشرطين لإيجاد k وc",
+        "points": 1
+       },
+       {
+        "criterion": "يعوّض t = 8 ويستنتج 400",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l4-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 7, using the point (e, 3e + 5) gives the value of c equal to:",
+      "source_pages": "page 168",
+      "options": [
+       "2",
+       "0",
+       "3",
+       "5"
+      ],
+      "correct_index": 2,
+      "answer": "3",
+      "explanation": "قاعدة صفحة ١٦٨: بالتعويض 3e + 5 = 3e + 2ln e + c وln e = 1، فيكون c = 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "٢ هو معامل اللوغاريتم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "c ليست صفرًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "٥ هو الجزء العددي في الإحداثي لا قيمة c"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The slope of the tangent to a curve at a point equals:",
+      "source_pages": "page 168",
+      "options": [
+       "the value of the derivative at that point",
+       "the value of the function at that point",
+       "the area under the curve",
+       "the y-intercept of the curve"
+      ],
+      "correct_index": 0,
+      "answer": "the value of the derivative at that point",
+      "explanation": "قاعدة صفحة ١٦٨: ميل المماس هو قيمة المشتقة عند نقطة التماس.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the value of the function at that point",
+        "reason": "قيمة الدالة هي الإحداثي y"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the area under the curve",
+        "reason": "المساحة تكامل لا ميل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "the y-intercept of the curve",
+        "reason": "التقاطع مع المحور ليس الميل"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the value of the derivative at that point",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 8, integrating dS/dt = k/t gives:",
+      "source_pages": "page 168",
+      "options": [
+       "k t + c",
+       "k t^2 + c",
+       "k ln t + c",
+       "k/t + c"
+      ],
+      "correct_index": 2,
+      "answer": "k ln t + c",
+      "explanation": "قاعدة صفحة ١٦٨: تكامل 1/t هو ln t، والثابت k يخرج.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "k t + c",
+        "reason": "تكامل الثابت ليس kt هنا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "k t^2 + c",
+        "reason": "تكامل k/t لوغاريتمي، والتربيع يخص تكامل t لا 1/t (ص١٦٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "k/t + c",
+        "reason": "تكامل 1/t ليس 1/t"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "k ln t + c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If dy/dx = e^x and y = 2 when x = 0, then y equals:",
+      "source_pages": "page 168",
+      "options": [
+       "e^x + 1",
+       "e^x + 2",
+       "e^x - 1",
+       "e^x"
+      ],
+      "correct_index": 0,
+      "answer": "e^x + 1",
+      "explanation": "قاعدة صفحة ١٦٨: y = e^x + c، وعند x = 0 يكون 1 + c = 2 إذن c = 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "e^x + 2",
+        "reason": "الثابت ٢ خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^x - 1",
+        "reason": "من 2 = 1 + c يكون الثابت +1 لا -1 (ص١٦٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "e^x",
+        "reason": "إسقاط الثابت خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "e^x + 1",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The general solution of dy/dx = (3x + 2)/x contains:",
+      "source_pages": "page 168",
+      "options": [
+       "no constant",
+       "the constant e",
+       "one arbitrary constant",
+       "two arbitrary constants"
+      ],
+      "correct_index": 2,
+      "answer": "one arbitrary constant",
+      "explanation": "قاعدة صفحة ١٦٨: التكامل مرة واحدة يعطي ثابتًا اختياريًا واحدًا، تحدده النقطة المعطاة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "no constant",
+        "reason": "الثابت موجود دائمًا في التكامل غير المحدد"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the constant e",
+        "reason": "e أساس اللوغاريتم لا ثابت التكامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "two arbitrary constants",
+        "reason": "الثابت الثاني يظهر في التكامل الثاني"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "one arbitrary constant",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 7 the value of f(2e) is (1/2) ln(3e).",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: f(2e) = نصف ln|4e - e| = نصف ln(3e)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A rate of change is found by integrating the quantity.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٨: المعدل هو المشتقة، والكمية هي تكامل المعدل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 8, the area after 10 seconds equals .............. cm^2.",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "90 - 10e^(-1)",
+       "90-10e^-1"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The value of ln e is .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: ln e = 1."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the constant of integration is determined by a point on the curve.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "التكامل غير المحدد يعطي مجموعة دوال تختلف بثابت، وكلها لها نفس الميل عند كل x. ولأن نقطة واحدة على المنحنى تحدد أي دالة من هذه المجموعة تمر بها، نعوّض إحداثييها في المعادلة فنحصل على قيمة وحيدة للثابت c.",
+      "rubric": [
+       {
+        "criterion": "يوضح معنى الثابت الاختياري",
+        "points": 2
+       },
+       {
+        "criterion": "يوضح دور النقطة",
+        "points": 1
+       },
+       {
+        "criterion": "يعطي مثالًا من الكتاب",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l4-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The equation of the curve in example 7 is:",
+      "source_pages": "page 168",
+      "options": [
+       "y = 3x + 2 ln x + 5",
+       "y = 3x + ln x + 3",
+       "y = 3x^2 + 2 ln x + 3",
+       "y = 3x + 2 ln x + 3"
+      ],
+      "correct_index": 3,
+      "answer": "y = 3x + 2 ln x + 3",
+      "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 3 تصبح المعادلة y = 3x + 2ln x + 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y = 3x + 2 ln x + 5",
+        "reason": "الثابت ٥ خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "y = 3x + ln x + 3",
+        "reason": "معامل اللوغاريتم ٢ لا ١"
+       },
+       {
+        "option_index": 2,
+        "option_text": "y = 3x^2 + 2 ln x + 3",
+        "reason": "الحد الأول 3x لا 3x²"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "y = 3x + 2 ln x + 3",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 8, if dA/dt = e^(-0.1t), then A equals:",
+      "source_pages": "page 168",
+      "options": [
+       "e^(-0.1t) + c",
+       "-10 e^(-0.1t) + c",
+       "-0.1 e^(-0.1t) + c",
+       "10 e^(-0.1t) + c"
+      ],
+      "correct_index": 1,
+      "answer": "-10 e^(-0.1t) + c",
+      "explanation": "قاعدة صفحة ١٦٨ (المثال ٨): قسمة على -0.1 تعطي -10، فالناتج -10e^(-0.1t) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(-0.1t) + c",
+        "reason": "التكامل لم يُجرَ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-0.1 e^(-0.1t) + c",
+        "reason": "القسمة على -0.1 لم تُجرَ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "10 e^(-0.1t) + c",
+        "reason": "إشارة المعامل خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-10 e^(-0.1t) + c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 8, using S = 200 at t = 2 and S = 300 at t = 4 gives k equal to:",
+      "source_pages": "page 168",
+      "options": [
+       "100",
+       "50/ln 2",
+       "200/ln 2",
+       "100/ln 2"
+      ],
+      "correct_index": 3,
+      "answer": "100/ln 2",
+      "explanation": "قاعدة صفحة ١٦٨: بطرح المعادلتين k(ln4 - ln2) = 100 وln4 - ln2 = ln2، إذن k = 100/ln2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "100",
+        "reason": "نسيان القسمة على ln2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "50/ln 2",
+        "reason": "القسمة على ٢ln2 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "200/ln 2",
+        "reason": "المضاعفة خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "100/ln 2",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If dA/dt = e^(-0.1t), the unit of dA/dt is:",
+      "source_pages": "page 168",
+      "options": [
+       "time only",
+       "area per unit time",
+       "time per unit area",
+       "area only"
+      ],
+      "correct_index": 1,
+      "answer": "area per unit time",
+      "explanation": "قاعدة صفحة ١٦٨: المشتقة معدل تغير المساحة بالنسبة للزمن، أي مساحة على زمن.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "time only",
+        "reason": "الوحدة ليست زمنًا فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "time per unit area",
+        "reason": "المشتقة معدل تغير المساحة بالنسبة للزمن، فالبسط مساحة والمقام زمن (ص١٦٨)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "area only",
+        "reason": "الوحدة ليست مساحة فقط"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "area per unit time",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 8, as t becomes very large the surface area approaches:",
+      "source_pages": "page 168",
+      "options": [
+       "80 cm^2",
+       "zero",
+       "infinity",
+       "90 cm^2"
+      ],
+      "correct_index": 3,
+      "answer": "90 cm^2",
+      "explanation": "قاعدة صفحة ١٦٨: A = 90 - 10e^(-0.1t) وe^(-0.1t) تؤول إلى صفر، فالمساحة تقترب من ٩٠ سم².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "80 cm^2",
+        "reason": "٨٠ هي القيمة الابتدائية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero",
+        "reason": "المساحة لا تنعدم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "infinity",
+        "reason": "النموذج مقيد بسقف ٩٠"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "90 cm^2",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 8, A = -10 e^(-0.1t) + c.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: تكامل e^(-0.1t) هو -10e^(-0.1t) + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 8 the constant of integration c equals 100.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: من S(2) = 200 وk ln2 = 100 نحصل على c = 100."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the rate of change of sales is inversely proportional to time then dS/dt = .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "k/t"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨ (تدرب ٨): التناسب العكسي."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try 7, the constant c equals .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: f(e) = 1/2 يعطي c = 0."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If dy/dx = 2x and the curve passes through (1, 3), find y.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "y = ∫2x dx = x² + c. وبالتعويض بالنقطة 3 = 1 + c إذن c = 2، فتصبح y = x² + 2.",
+      "rubric": [
+       {
+        "criterion": "يكامل",
+        "points": 2
+       },
+       {
+        "criterion": "يعوّض بالنقطة",
+        "points": 1
+       },
+       {
+        "criterion": "يكتب المعادلة النهائية",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l4-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "To determine the constant of integration from a point on the curve we:",
+      "source_pages": "page 168",
+      "options": [
+       "substitute the coordinates of the point in the equation",
+       "differentiate the equation again",
+       "integrate a second time",
+       "set y = 0"
+      ],
+      "correct_index": 0,
+      "answer": "substitute the coordinates of the point in the equation",
+      "explanation": "قاعدة صفحة ١٦٨: النقطة تحقق معادلة المنحنى، فبالتعويض نحصل على c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "differentiate the equation again",
+        "reason": "التفاضل لا يعطي c"
+       },
+       {
+        "option_index": 2,
+        "option_text": "integrate a second time",
+        "reason": "التكامل مرة أخرى يضيف ثابتًا جديدًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "set y = 0",
+        "reason": "y = 0 لا يحدد c"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "substitute the coordinates of the point in the equation",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 8, the condition A = 80 at t = 0 gives c equal to:",
+      "source_pages": "page 168",
+      "options": [
+       "-10",
+       "10",
+       "90",
+       "80"
+      ],
+      "correct_index": 2,
+      "answer": "90",
+      "explanation": "قاعدة صفحة ١٦٨: عند t = 0 يكون A = -10 + c = 80، إذن c = 90.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-10",
+        "reason": "إشارة الثابت خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "القيمة 10 هي معامل الدالة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "80",
+        "reason": "٨٠ هي القيمة الابتدائية لا الثابت"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "90",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 8, the constant c equals:",
+      "source_pages": "page 168",
+      "options": [
+       "100",
+       "200",
+       "0",
+       "50"
+      ],
+      "correct_index": 0,
+      "answer": "100",
+      "explanation": "قاعدة صفحة ١٦٨: من S(2) = 200 يكون k ln2 + c = 200 وk ln2 = 100، إذن c = 100.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "200",
+        "reason": "٢٠٠ هي S عند أسبوعين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "c ليست صفرًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "50",
+        "reason": "٥٠ ليست الثابت"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "100",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 7, integrating (3x + 2)/x requires first:",
+      "source_pages": "page 168",
+      "options": [
+       "substituting x = e",
+       "differentiating the expression",
+       "dividing the numerator by x",
+       "using integration by parts"
+      ],
+      "correct_index": 2,
+      "answer": "dividing the numerator by x",
+      "explanation": "قاعدة صفحة ١٦٨: القسمة تعطي 3 + 2/x وهي صورة قياسية سهلة التكامل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "substituting x = e",
+        "reason": "التعويض بقيمة عددية لا يعطي دالة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "differentiating the expression",
+        "reason": "التفاضل عكس المطلوب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "using integration by parts",
+        "reason": "الأجزاء ليست ضرورية هنا"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "dividing the numerator by x",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The slope of the tangent to a curve at a point is the value of the derivative there.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: ميل المماس هو المشتقة عند نقطة التماس."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 8 the constant c equals 80.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٨: c = 90 لأن A(0) = -10 + c = 80."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 7, the equation of the curve is y = .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "3x + 2ln x + 3",
+       "3x+2lnx+3"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 3."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try 8, the value of k is .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "100/ln2",
+       "100/ln 2"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: من فرق المعادلتين."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the equation of the curve whose slope at any point (x, y) is (3x+2)/x and which passes through (e, 3e+5).",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "ميل المماس هو المشتقة، وبالقسمة (3x+2)/x = 3 + 2/x. إذن y = ∫(3 + 2/x)dx = 3x + 2ln x + c. وبما أن المنحنى يمر بالنقطة (e, 3e+5) فإن 3e + 5 = 3e + 2ln e + c، وln e = 1، فيكون c = 3. ومعادلة المنحنى y = 3x + 2ln x + 3.",
+      "rubric": [
+       {
+        "criterion": "يقسم المقدار ثم يكامل",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم ln e = 1",
+        "points": 1
+       },
+       {
+        "criterion": "يحدد c وي كتب المعادلة",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If dy/dx = e^x and y = 2 when x = 0, find y.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "y = ∫e^x dx = e^x + c. وعند x = 0 يكون 1 + c = 2 إذن c = 1، فتصبح y = e^x + 1.",
+      "rubric": [
+       {
+        "criterion": "يكامل الدالة الأسية",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم الشرط عند الصفر",
+        "points": 1
+       },
+       {
+        "criterion": "يكتب الناتج",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l4-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l4-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 7, if the slope at any point equals 1/(2x - e), then f(x) equals:",
+      "source_pages": "page 168",
+      "options": [
+       "(1/2) ln|x - e| + c",
+       "(1/2) ln|2x - e| + c",
+       "ln|2x - e| + c",
+       "2 ln|2x - e| + c"
+      ],
+      "correct_index": 1,
+      "answer": "(1/2) ln|2x - e| + c",
+      "explanation": "قاعدة صفحة ١٦٨ (تدرب ٧): مشتقة المقام ٢، فالناتج نصف لوغاريتم القيمة المطلقة للمقام.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/2) ln|x - e| + c",
+        "reason": "المقام 2x - e لا x - e، ومشتقته ٢ فالمعامل 1/2 صحيح (ص١٦٨)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ln|2x - e| + c",
+        "reason": "نسيان المعامل 1/2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 ln|2x - e| + c",
+        "reason": "الضرب في ٢ بدل القسمة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/2) ln|2x - e| + c",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In example 8, the surface area at any moment is:",
+      "source_pages": "page 168",
+      "options": [
+       "80 - 10 e^(-0.1t)",
+       "90 + 10 e^(-0.1t)",
+       "80 + 10 e^(-0.1t)",
+       "90 - 10 e^(-0.1t)"
+      ],
+      "correct_index": 3,
+      "answer": "90 - 10 e^(-0.1t)",
+      "explanation": "قاعدة صفحة ١٦٨: بعد إيجاد c = 90 تصبح A = 90 - 10e^(-0.1t).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "80 - 10 e^(-0.1t)",
+        "reason": "الثابت 80 خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "90 + 10 e^(-0.1t)",
+        "reason": "إشارة الحد الأسية خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "80 + 10 e^(-0.1t)",
+        "reason": "الثابت والإشارة خطأ"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "90 - 10 e^(-0.1t)",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 8, the sales after 8 weeks equal:",
+      "source_pages": "page 168",
+      "options": [
+       "300 units",
+       "400 units",
+       "350 units",
+       "500 units"
+      ],
+      "correct_index": 1,
+      "answer": "400 units",
+      "explanation": "قاعدة صفحة ١٦٨: S(8) = (100/ln2)(3ln2) + 100 = 400 وحدة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "300 units",
+        "reason": "300 هي قيمة الأسبوع الرابع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "350 units",
+        "reason": "القيمة 350 لا تحقق العلاقة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "500 units",
+        "reason": "500 أكبر من اللازم"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "400 units",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ln e is:",
+      "source_pages": "page 168",
+      "options": [
+       "0",
+       "e",
+       "1/e",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "قاعدة صفحة ١٦٨: ln e = 1 لأن e^1 = e، وقد استخدمناها في إيجاد c في المثال ٧.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "ln 1 هو الصفر لا ln e"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e",
+        "reason": "e قيمة الأساس لا اللوغاريتم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/e",
+        "reason": "1/e ليس ln e"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1",
+       "page": 168
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 7 the equation of the curve is y = 3x + 2 ln x + 3.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: بعد التعويض بالنقطة (e, 3e+5) نحصل على c = 3."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In example 8 the area after 10 seconds is 90 - 10e^(-1) cm^2.",
+      "source_pages": "page 168",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 10 في A(t)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In example 7, the value of c is .............. .",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: من التعويض بالنقطة (e, 3e+5)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try 8, the sales after 8 weeks equal .............. units.",
+      "source_pages": "page 168",
+      "options": [],
+      "answers": [
+       "400"
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: بالتعويض t = 8."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Try 7 the slope is 1/(2x-e) and f(e) = 1/2. Find f(2e).",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "f(x) = ∫1/(2x-e)dx = (1/2)ln|2x-e| + c لأن مشتقة المقام ٢. وبالتعويض f(e) = نصف ln e + c = نصف + c = نصف، إذن c = 0. وبالتالي f(2e) = نصف ln|4e - e| = نصف ln(3e).",
+      "rubric": [
+       {
+        "criterion": "يكامل بالمعامل 1/2",
+        "points": 2
+       },
+       {
+        "criterion": "يستخدم f(e) لإيجاد c",
+        "points": 1
+       },
+       {
+        "criterion": "يعوّض 2e ويبسّط",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l4-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l4-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how integration is used in the physical application of example 8.",
+      "source_pages": "page 168",
+      "options": [],
+      "correct_answer": "المعطى هو معدل تغير المساحة بالنسبة للزمن dA/dt، والمطلوب المساحة نفسها. ولأن التكامل عملية عكسية للتفاضل فإن A = ∫(dA/dt)dt، ثم نستخدم القيمة الابتدائية للمساحة عند t = 0 لتحديد الثابت، وبعدها نحسب المساحة عند أي زمن.",
+      "rubric": [
+       {
+        "criterion": "يوضح أن المعدل مشتقة الكمية",
+        "points": 2
+       },
+       {
+        "criterion": "يكامل لإيجاد الكمية",
+        "points": 1
+       },
+       {
+        "criterion": "يستخدم الشرط الابتدائي",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٨: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  }
+ ]
+}
