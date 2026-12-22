@@ -446,7 +446,7 @@ def build(d):
             value = "fix" not in item
             q = {
                 "id": "%s-q%02d" % (lesson_id, n),
-                "type": "true_false", "difficulty": 4, "difficulty_label": "صعب", "origin": "book",
+                "type": "tf", "difficulty": 4, "difficulty_label": "صعب", "origin": "book",
                 "question": item["statement"], "options": ["صح", "غلط"],
                 "correct_index": 0 if value else 1,
                 "answer": "صح" if value else "خطأ",
@@ -501,7 +501,7 @@ def dump_like(path, data):
 def author(path, n_tf=8, n_fill=7, n_open=5, dry=False, stats_only=False):
     d = json.load(open(path, encoding="utf-8"))
     new, stats = build(d)
-    tf = [q for q in new if q["type"] == "true_false"][:n_tf]
+    tf = [q for q in new if q["type"] == "tf"][:n_tf]
     fl = [q for q in new if q["type"] == "fill"][:n_fill]
     op = [q for q in new if q["type"] == "open"][:n_open]
     keep = tf + fl + op
