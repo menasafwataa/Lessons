@@ -349,13 +349,30 @@
     return t;
   };
 
+  // قائمة صيغ إجابة سؤال «أكمل»: مصفوفة زي ما هي، أو نص واحد، أو answer النصي.
+  // في المحتوى القديم الإجابة كانت بتتخزن نص مش مصفوفة، والكود ما كانش بيقبلها
+  // فالسؤال كان بيتصحح غلط دايمًا والإجابة الصح تطلع فاضية.
+  function answersList(q) {
+    if (!q) return [];
+    const raw = q.answers;
+    let list = [];
+    if (Array.isArray(raw)) list = raw;
+    else if (typeof raw === 'string') list = [raw];
+    else if (typeof q.answer === 'string') list = [q.answer];
+    return list
+      .map(function (a) { return String(a == null ? '' : a).trim(); })
+      .filter(function (a) { return !!a; });
+  }
+  C.answersList = answersList;
+
   // سؤال «أكمل» بيتقبل أي صيغة من الإجابات المسجّلة
   C.checkFill = function (q, raw) {
-    if (!q || !Array.isArray(q.answers) || !q.answers.length) return false;
+    const list = answersList(q);
+    if (!list.length) return false;
     const v = C.normAnswerText(raw, q.caseSensitive);
     if (!v) return false;
-    for (let i = 0; i < q.answers.length; i++) {
-      if (C.normAnswerText(q.answers[i], q.caseSensitive) === v) return true;
+    for (let i = 0; i < list.length; i++) {
+      if (C.normAnswerText(list[i], q.caseSensitive) === v) return true;
     }
     return false;
   };
@@ -379,9 +396,13 @@
     const answer = hasKey ? q.correct_index : -1;
     // نوع السؤال: اختيار / صح وغلط / أكمل / مقالي
     const tRaw = String(q.type || '').toLowerCase();
-    const fillAnswers = Array.isArray(q.answers) ? q.answers.map(String).filter(Boolean) : [];
+    const fillAnswers = answersList(q);
+    // وجود حقل answers (مصفوفة أو نص) هو اللي بيعرّف سؤال «أكمل» — مش answer لوحده،
+    // عشان الأسئلة المقالية اللي فيها answer ما تتقلبش «أكمل»
+    const hasFillKey = (Array.isArray(q.answers) && q.answers.some(function (a) { return String(a == null ? '' : a).trim(); }))
+      || (typeof q.answers === 'string' && !!q.answers.trim());
     const isFill = tRaw === 'fill' || tRaw === 'blank' || tRaw === 'complete' || tRaw === 'fill_blank'
-      || (fillAnswers.length > 0 && !options.length);
+      || (hasFillKey && !options.length);
     const isOpen = !isFill && (tRaw === 'open' || tRaw === 'essay' || tRaw === 'written');
     const isTF = !isFill && !isOpen && (tRaw === 'true_false' || tRaw === 'tf'
       || (options.length === 2
@@ -396,11 +417,11 @@
       text: q.question || '',
       options: options,
       answer: answer,
-      answerMissing: isFill ? false : !hasKey,
+      answerMissing: isFill ? !fillAnswers.length : !hasKey,
       answerText: isFill ? fillAnswers.join(' أو ') : (hasKey ? (q.answer || options[answer] || '') : ''),
       // نوع السؤال للعرض: mcq | tf | fill | open
       type: isFill ? 'fill' : (isOpen ? 'open' : (isTF ? 'tf' : 'mcq')),
-      answers: fillAnswers,
+      answers: isFill ? fillAnswers : [],
       caseSensitive: !!q.case_sensitive,
       // إجابة نموذجية للأسئلة المفتوحة (إعراب/استخراج/تعبير): بتتعرض للمقارنة، ومش بتتصحح آليًا
       modelAnswer: (hasKey || isFill) ? '' : String(q.correct_answer || q.answer || ''),
@@ -650,9 +671,11 @@
       const no = q.no || q.number || (i + 1);
       const type = String(q.type || '').toLowerCase();
       const opts = Array.isArray(q.options) ? q.options : [];
-      const fillAnswers = Array.isArray(q.answers) ? q.answers.filter(Boolean) : [];
+      const fillAnswers = answersList(q);
+      const hasFillKey = (Array.isArray(q.answers) && q.answers.some(function (a) { return String(a == null ? '' : a).trim(); }))
+        || (typeof q.answers === 'string' && !!q.answers.trim());
       const isFill = type === 'fill' || type === 'blank' || type === 'complete' || type === 'fill_blank'
-        || (fillAnswers.length > 0 && !opts.length);
+        || (hasFillKey && !opts.length);
       const isOpen = !isFill && ((type === 'open' || type === 'essay' || type === 'written')
         || (!opts.length && type !== 'true_false' && type !== 'tf'));
       if (isOpen) {

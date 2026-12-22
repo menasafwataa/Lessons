@@ -480,11 +480,12 @@
     const el = document.getElementById('fillInput');
     const raw = el ? String(el.value || '') : '';
     if (!raw.trim()) { DR.toast('اكتب الإجابة الأول'); if (el) el.focus(); return; }
-    const ok = C.checkFill(item.q, raw);
+    const ok = !item.q.answerMissing && C.checkFill(item.q, raw);
     Q.chosen = raw;
-    Q.answers.push({ id: item.q.id, chosen: raw, ok: ok, points: ok ? item.score : 0 });
+    Q.answers.push({ id: item.q.id, chosen: raw, ok: ok, missing: !!item.q.answerMissing, points: ok ? item.score : 0 });
     if (ok) Q.score += item.score;
-    if (Q.mode !== 'pastexam') S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
+    // السؤال اللي إجابته مش مسجلة مايتسجلش غلط في تقدّم الطالب
+    if (!item.q.answerMissing && Q.mode !== 'pastexam') S.recordAnswer(item.q.lessonId || Q.lessonId, item.q, ok, Q.mode);
     DR.render();
   };
 
