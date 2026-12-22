@@ -140,6 +140,12 @@ def main():
         files = changed_files()
     else:
         files = [os.path.abspath(a) for a in sys.argv[1:] if not a.startswith('--')]
+    # ملفات مش دروس (أوراق تدريب/أرشيف/فهرس) مالهاش ٧ أقسام ولا بنك ٦٠ سؤالًا،
+    # فبوابات الدرس مش بتتطبق عليها — نفس استثناء وضع --changed فوق.
+    skipped = [f for f in files if os.path.basename(f) in ('term1.json', 'past-exams.json', 'index.json')]
+    files = [f for f in files if os.path.basename(f) not in ('term1.json', 'past-exams.json', 'index.json')]
+    for s in skipped:
+        print('اتخطى (مش ملف درس): %s' % os.path.relpath(s, ROOT))
     if not files:
         print('مفيش ملفات للتفتيش')
         sys.exit(0)
