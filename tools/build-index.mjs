@@ -184,6 +184,9 @@ function termStats(file) {
 }
 
 /* ---------------- قراءة الشجرة ---------------- */
+/* دروس موجودة على القرص وملهاش ملف ترم = مادة مخفية عن الفهرس (زي ما حصل في sec2) */
+const ORPHAN_DIRS = new Set();
+
 function scanTree() {
   const out = {}; // country -> grade -> subject -> { termN: file }
   const countries = fs.readdirSync(ROOT, { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('_') && e.name !== 'images');
@@ -196,6 +199,14 @@ function scanTree() {
       for (const s of subs) {
         const sdir = path.join(gdir, s.name);
         const files = fs.readdirSync(sdir).filter(f => /^term\d+\.json$/.test(f));
+        const entries = fs.readdirSync(sdir, { withFileTypes: true });
+        for (const e of entries) {
+          if (!e.isDirectory() || !/^term\d+$/.test(e.name)) continue;
+          if (files.indexOf(e.name + '.json') !== -1) continue;
+          let lessonFiles = 0;
+          try { lessonFiles = fs.readdirSync(path.join(sdir, e.name)).filter(f => /\.json$/.test(f)).length; } catch (err) { lessonFiles = 0; }
+          if (lessonFiles) ORPHAN_DIRS.add(`${c.name}/${g.name}/${s.name}/${e.name}/ · ${lessonFiles} ملف درس من غير ${e.name}.json`);
+        }
         if (!files.length) continue;
         for (const f of files) {
           const n = parseInt(f.match(/\d+/)[0], 10);
@@ -328,6 +339,10 @@ base.generated_at = new Date().toISOString().slice(0, 10);
 if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
+} else if (ORPHAN_DIRS.size) {
+  console.error('FAIL: ' + ORPHAN_DIRS.size + ' مجلد دروس من غير ملف ترم — الفهرس ما اتكتبش:');
+  for (const f of ORPHAN_DIRS) console.error('  ' + f);
+  process.exit(1);
 } else if (FILE_PROBLEMS.size) {
   console.error('FAIL: ' + FILE_PROBLEMS.size + ' درس معلّم جاهز وملفه مش موجود/مساره غلط — الفهرس ما اتكتبش:');
   for (const f of FILE_PROBLEMS) console.error('  ' + f);

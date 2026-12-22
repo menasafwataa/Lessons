@@ -653,8 +653,8 @@
         lesson.loading = false;
         const _code = String((err && err.message) || '').replace(/^HTTP\s*/, '');
         lesson.error = /^4\d\d$/.test(_code)
-          ? 'ملف الدرس مش موجود على السيرفر (خطأ ' + _code + ') — المشكلة في المحتوى، مش في النت'
-          : 'مش قادر أنزّل الدرس — اتأكد من النت';
+          ? 'ملف الدرس غير موجود على السيرفر (خطأ ' + _code + ') — المشكلة في المحتوى، مش في النت'
+          : 'لم أتمكن من تنزيل الدرس — تحقق من الاتصال بالإنترنت';
         throw err;
       })
       .finally(function () { delete pendingLessons[lesson.file]; });
@@ -686,7 +686,7 @@
     published_monthly_model: 'نموذج شهري منشور',
     training: 'نماذج تدريبية',
     ministry_weekly: 'كتاب الأداءات والتقييمات — تدريب أسبوعي',
-    generated_practice: 'تدريب مولَّد من شرح الدرس — مش من الوزارة'
+    generated_practice: 'تدريب مولَّد من شرح الدرس — ليس من الوزارة'
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
 
@@ -755,7 +755,7 @@
         paperClass: cls,
         source: (e.source && (e.source.name || e.source.title)) || e.source_name || '',
         note: e.note || '',
-        // ملاحظة مفتاح الإجابة: «الإجابات مراجَعة ومش منشورة من الوزارة» — بتتعرض للطالب
+        // ملاحظة مفتاح الإجابة: «الإجابات مراجَعة وغير منشورة من الوزارة» — بتتعرض للطالب
         answerNote: String(e.answer_key_note || '')
       };
     });

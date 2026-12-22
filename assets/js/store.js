@@ -484,7 +484,7 @@
     open() {
       if (this._db) return Promise.resolve(this._db);
       return new Promise(function (resolve, reject) {
-        if (!window.indexedDB) return reject(new Error('المتصفح مش بيدعم التخزين'));
+        if (!window.indexedDB) return reject(new Error('المتصفح لا يدعم التخزين'));
         const req = indexedDB.open('drosi-media', 1);
         req.onupgradeneeded = function () {
           const db = req.result;

@@ -35,8 +35,8 @@
       '<div class="pad">' + DR.offlineChip();
 
     if (!list.length) {
-      html += '<div class="card empty big"><span class="e-ico">🌍</span><b>مفيش دولة فيها محتوى لسه</b>' +
-        '<span>الدول بتتضاف أول ما يبقى لها منهج فعلي.</span></div>';
+      html += '<div class="card empty big"><span class="e-ico">🌍</span><b>لا توجد دولة بها محتوى بعد</b>' +
+        '<span>تُضاف الدول بمجرد أن يصبح لها منهج فعلي.</span></div>';
     } else {
       html += '<p class="lead">اختار الدولة، وبعدها الصف والمادة.</p>';
       list.forEach(function (c) {
@@ -49,7 +49,7 @@
       });
     }
 
-    html += '<p class="tiny muted center">باقي الدول هتتضاف في نفس الملف، ومش هتظهر هنا غير لما يبقى لها محتوى فعلي.</p>' +
+    html += '<p class="tiny muted center">تُضاف بقية الدول في الملف نفسه، ولا تظهر هنا إلا عندما يصبح لها محتوى فعلي.</p>' +
       '</div></div>';
     return html;
   };
@@ -82,7 +82,7 @@
         ? '<button class="country-chip" data-act="open-countries">' + (country.icon || '🌍') + ' ' + esc(country.name) + ' <i>تغيير الدولة</i></button>'
         : '') +
       DR.offlineChip() +
-      '<p class="lead">اختار الصف اللي انت فيه، وبعدها المادة.</p>';
+      '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>';
 
     function tile(g) {
       const cur = st.gradeId === g.id;
@@ -103,14 +103,14 @@
     const restGrades = grades.filter(g => !g.hasContent);
 
     if (readyGrades.length) {
-      html += '<h2 class="stage-h">متاح دلوقتي</h2><div class="grades-ready' + (readyGrades.length === 1 ? ' one' : '') + '">' +
+      html += '<h2 class="stage-h">متاح الآن</h2><div class="grades-ready' + (readyGrades.length === 1 ? ' one' : '') + '">' +
         readyGrades.map(tile).join('') + '</div>';
     }
 
     if (restGrades.length) {
       const open = !!gradeMoreOpen;
       html += '<button class="grade-more' + (open ? ' open' : '') + '" data-act="toggle-grade-more">' +
-        '<span>' + (open ? 'اقفل باقي الصفوف' : 'باقي الصفوف (' + restGrades.length + ') — بيتجهّزوا') + '</span>' +
+        '<span>' + (open ? 'اقفل باقي الصفوف' : 'باقي الصفوف (' + restGrades.length + ') — قيد التجهيز') + '</span>' +
         DR.icon('back') + '</button>';
       if (open) {
         C.stages.forEach(function (stage) {
@@ -122,8 +122,8 @@
     }
 
     if (!grades.length) {
-      html += '<div class="card empty big"><span class="e-ico">📘</span><b>صفوف الدولة دي لسه بتتضاف</b>' +
-        '<span>اختار دولة تانية، أو استنى المحتوى ينزل.</span></div>';
+      html += '<div class="card empty big"><span class="e-ico">📘</span><b>صفوف هذه الدولة قيد الإضافة</b>' +
+        '<span>اختر دولة أخرى، أو انتظر نزول المحتوى.</span></div>';
     }
 
     html += '</div></div>';
@@ -135,7 +135,7 @@
     const g = C.gradeById[id];
     if (!g) return;
     if (el.getAttribute('data-ready') === '0') {
-      DR.toast('منهج ' + g.name + ' لسه بيتجهّز — هتلاقي المواد اللي نزلت فوق');
+      DR.toast('منهج ' + g.name + ' قيد التجهيز — ستجد المواد التي نزلت أعلاه');
       return;
     }
     S.setGrade(id);
@@ -162,7 +162,7 @@
       DR.topbar({ title: 'اختار الترم', sub: grade.name }) +
       '<div class="pad">' +
       '<section class="card hero"><div class="hero-t"><b>' + esc(grade.name) + '</b>' +
-      '<span>اختار الفصل الدراسي، وبعدها هتلاقي مواد الترم ده.</span></div></section>';
+      '<span>اختر الفصل الدراسي، ثم ستجد مواد هذا الترم.</span></div></section>';
 
     terms.forEach(function (t) {
       html += '<button class="card term-row" data-act="pick-term-grade" data-term="' + t.id + '">' +
@@ -173,7 +173,7 @@
     });
 
     if (!terms.length) {
-      html += '<div class="card empty big"><span class="e-ico">🚧</span><b>منهج ' + esc(grade.name) + ' لسه بيتجهّز</b>' +
+      html += '<div class="card empty big"><span class="e-ico">🚧</span><b>منهج ' + esc(grade.name) + ' قيد التجهيز</b>' +
         '<span>الترامات هتظهر هنا أول ما المحتوى ينزل.</span></div>';
     }
     html += '</div></div>';
@@ -240,19 +240,19 @@
         DR.ring(pct, 92) +
         '<div class="hero-t"><b>مشوارك في ' + esc(grade.name) + '</b>' +
         '<span>' + doneLessons + ' من ' + totalLessons + ' درس مكتمل</span>' +
-        '<span class="hero-hint">' + totalExams + ' امتحان على مستويات — تنجح مستوى يفتح اللي بعده</span>' +
+        '<span class="hero-hint">' + totalExams + ' امتحان على مستويات — النجاح في مستوى يفتح الذي يليه</span>' +
         '</div></section>';
     } else {
       html += '<section class="card empty"><span class="e-ico">' + grade.icon + '</span>' +
-        '<b>منهج ' + esc(grade.name) + ' بيتجهّز</b>' +
-        '<span>قايمة المواد جاهزة تحت. المحتوى بينزل مادة مادة — أول مادة كاملة: رابعة ابتدائي · الدراسات الاجتماعية.</span>' +
-        '<a class="btn btn-primary" href="#/grades">شوف الصفوف اللي فيها محتوى</a></section>';
+        '<b>منهج ' + esc(grade.name) + ' قيد التجهيز</b>' +
+        '<span>قائمة المواد جاهزة أدناه. ينزل المحتوى مادةً مادة — أول مادة كاملة: الصف الرابع الابتدائي · الدراسات الاجتماعية.</span>' +
+        '<a class="btn btn-primary" href="#/grades">اعرض الصفوف التي بها محتوى</a></section>';
     }
 
     const lastLvTotal = last ? (last.examCount || last.exams.length || 5) : 5;
     if (isWatcher && (st.activity || []).length) {
       html += '<a class="card review-card" href="#/report"><span class="rc-ico">📊</span>' +
-        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب — ابعته واتساب بزرار واحد</span></span>' +
+        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب — أرسله على واتساب بزر واحد</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
     if (!isWatcher && last && last.ready && !S.isComplete(last.id, lastLvTotal)) {
@@ -267,7 +267,7 @@
     if (reviewN) {
       html += '<a class="card review-card" href="#/review">' +
         '<span class="rc-ico">🔁</span>' +
-        '<span class="gc-t"><b>' + reviewN + ' سؤال محتاج مراجعة</b><span>الأسئلة اللي غلطت فيها بترجع لك لحد ما تتقنها</span></span>' +
+        '<span class="gc-t"><b>' + reviewN + ' سؤال يحتاج مراجعة</b><span>الأسئلة التي أخطأت فيها تعود إليك حتى تتقنها</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
@@ -275,7 +275,7 @@
     if (!isWatcher && (st.activity || []).length) {
       html += '<a class="card review-card" href="#/report">' +
         '<span class="rc-ico">📊</span>' +
-        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب في رسالة واحدة — ابعته لولي الأمر أو المدرس</span></span>' +
+        '<span class="gc-t"><b>تقرير الأسبوع</b><span>ملخص أسبوع الطالب في رسالة واحدة — أرسله إلى ولي الأمر أو المعلم</span></span>' +
         '<span class="gc-go">' + DR.icon('back') + '</span></a>';
     }
 
@@ -301,7 +301,7 @@
 
     if (soonSubs.length) {
       html += '<button class="grade-more' + (soonOpen ? ' open' : '') + '" data-act="toggle-soon-subs">' +
-        '<span>' + (soonOpen ? 'اقفل' : soonSubs.length + ' مواد تانية بتتجهّز') + '</span>' +
+        '<span>' + (soonOpen ? 'اقفل' : soonSubs.length + ' مواد أخرى قيد التجهيز') + '</span>' +
         DR.icon('back') + '</button>';
       if (soonOpen) {
         soonSubs.forEach(function (sub) {
@@ -341,18 +341,18 @@
       (sub.ready ? DR.ring(pct, 64) : '') +
       '<div class="subj-stats">' + (sub.ready
         ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
-        : 'المنهج بيتجهّز') + '</div>' +
+        : 'المنهج قيد التجهيز') + '</div>' +
       '</section>';
 
     if (!sub.ready) {
       const readyInGrade = grade.subjects.filter(s => s.ready);
       html += '<div class="card empty big"><span class="e-ico">🚧</span>' +
-        '<b>منهج ' + esc(sub.name) + ' لسه بيتجهّز</b>' +
-        '<span>البرنامج جاهز يستقبل المنهج كله بالوحدات والدروس والأسئلة والامتحانات. المحتوى بيتكتب مادة مادة، وأول مادة نزلت كاملة: ' +
-        (readyInGrade.length ? readyInGrade.map(s => esc(s.name)).join(' · ') : 'لسه مفيش') + '.</span>' +
+        '<b>منهج ' + esc(sub.name) + ' قيد التجهيز</b>' +
+        '<span>البرنامج جاهز لاستقبال المنهج كاملًا بالوحدات والدروس والأسئلة والامتحانات. يُكتب المحتوى مادة مادة، وأول مادة نزلت كاملة: ' +
+        (readyInGrade.length ? readyInGrade.map(s => esc(s.name)).join(' · ') : 'لا يوجد بعد') + '.</span>' +
         (readyInGrade.length
           ? '<a class="btn btn-primary" href="#/subject/' + readyInGrade[0].id + '">افتح ' + esc(readyInGrade[0].name) + '</a>'
-          : '<a class="btn btn-primary" href="#/grades">اختار صف تاني</a>') +
+          : '<a class="btn btn-primary" href="#/grades">اختر صفًا آخر</a>') +
         '</div>';
     } else {
       const terms = sub.terms.slice().sort(function (a, b) {
@@ -377,10 +377,10 @@
         if (!term.ready) { html += '</section>'; return; }
         if (term.file && !term.loaded) {
           html += term.error
-            ? '<div class="card empty big"><span class="e-ico">📡</span><b>مش قادر أنزّل منهج ' + esc(term.name) + '</b>' +
+            ? '<div class="card empty big"><span class="e-ico">📡</span><b>لم أتمكن من تنزيل منهج ' + esc(term.name) + '</b>' +
               '<span>' + esc(term.error) + '</span>' +
-              '<button class="btn btn-primary" data-act="retry-term" data-sub="' + sub.id + '" data-term="' + term.id + '">جرّب تاني</button></div>'
-            : '<div class="card empty big"><span class="boot-spin"></span><b>بنزّل منهج ' + esc(term.name) + '…</b>' +
+              '<button class="btn btn-primary" data-act="retry-term" data-sub="' + sub.id + '" data-term="' + term.id + '">أعد المحاولة</button></div>'
+            : '<div class="card empty big"><span class="boot-spin"></span><b>جارٍ تنزيل منهج ' + esc(term.name) + '…</b>' +
               '<span>مرة واحدة بس، وبعدها بيفتح أوفلاين.</span></div>';
           html += '</section>';
           return;
@@ -401,7 +401,7 @@
             html += '<div class="lesson-row locked">' +
               '<span class="lr-ico"><span class="lr-lock">' + DR.icon('lock') + '</span></span>' +
               '<span class="lr-t">' + titleHtml(l.title) + ' ' + typeTag +
-              '<span>' + (l.page ? 'صفحة ' + DR.arNum(l.page) + ' · ' : '') + 'المنهج لسه بيتجهّز</span></span>' +
+              '<span>' + (l.page ? 'صفحة ' + DR.arNum(l.page) + ' · ' : '') + 'المنهج قيد التجهيز</span></span>' +
               '<span class="soon-chip">قريبًا</span></div>';
             return;
           }
@@ -413,7 +413,7 @@
             (done ? DR.icon('check') : DR.arNum(li + 1)) + '</span>' +
             '<span class="lr-t">' + titleHtml(l.title) + ' ' + typeTag +
             '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات' +
-            (done ? ' · خلصته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
+            (done ? ' · أتممته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         (unit.extraLessons || []).forEach(function (l) {
@@ -422,7 +422,7 @@
           html += '<a class="lesson-row extra-lesson" href="' + lessonHref(l) + '">' +
             '<span class="lr-ico extra" style="--c:' + sub.color + '">➕</span>' +
             '<span class="lr-t">' + titleHtml(l.title) + ' <span class="type-tag">إضافي</span>' +
-            '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات · مش جزء من المنهج</span></span>' +
+            '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات · ليست جزءًا من المنهج</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         html += '</section>';
@@ -461,12 +461,12 @@
         // المولَّد بيتسمّى «تدريب» في الواجهة، مش «امتحان» — عشان الطالب ما يحسبهوش ورقة وزارة.
         const isGen = e.paperClass === 'generated_practice';
         const shownTitle = isGen ? String(e.title || '').replace(/امتحان/g, 'تدريب') : e.title;
-        const genChip = isGen ? '<span class="past-essay-chip">تدريب مش امتحان</span>' : '';
+        const genChip = isGen ? '<span class="past-essay-chip">تدريب وليس امتحانًا</span>' : '';
         const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
           ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') + genChip +
-          (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي جوه الورقة</span>' : '') +
+          (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي داخل الورقة</span>' : '') +
           (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
-          (e.answerNote ? '<span class="past-note">الإجابات مراجَعة ومش منشورة من الوزارة</span>' : '');
+          (e.answerNote ? '<span class="past-note">الإجابات مراجَعة وغير منشورة من الوزارة</span>' : '');
         return openable
           ? '<a class="lesson-row past-row" href="' + href + '">' +
             '<span class="lr-t"><b>' + esc(shownTitle) + '</b>' + meta + '</span>' +
@@ -477,9 +477,9 @@
       }
       html += pastSection(pastReal, 'امتحانات سابقة', '📄', '');
       html += pastSection(pastWeekly, 'تدريبات الوزارة الأسبوعية', '📝',
-        'دي أوراق الأداءات والتقييمات الأسبوعية من كتاب الوزارة — تدريب، مش امتحانات سابقة.');
-      html += pastSection(pastGen, 'تدريب مولَّد من شرح الدرس — مش من الوزارة', '🧠',
-        'دي أسئلة مولَّدة من شرح الدرس نفسه، مش أوراق امتحانات رسمية، وملهاش علاقة بالوزارة.');
+        'هذه أوراق الأداءات والتقييمات الأسبوعية من كتاب الوزارة — تدريب، وليست امتحانات سابقة.');
+      html += pastSection(pastGen, 'تدريب مولَّد من شرح الدرس — ليس من الوزارة', '🧠',
+        'هذه أسئلة مولَّدة من شرح الدرس نفسه، وليست أوراق امتحانات رسمية، ولا علاقة لها بالوزارة.');
       // قسم الفيديوهات: ما بيظهرش خالص لو المادة ملهاش فيديوهات (ولا بيعطّل أي حاجة)
       if (videoLessons.length) {
         html += '<section class="unit vids-sec">' +
@@ -577,7 +577,7 @@
           .catch(function () { DR._loadingLesson = ''; DR._lessonMiss[id] = true; DR.render(); });
       }
       return '<div class="screen">' + DR.topbar({ title: 'بنفتح الدرس…' }) +
-        '<div class="pad"><div class="card empty big"><span class="boot-spin"></span><b>بنزّل الدرس</b>' +
+        '<div class="pad"><div class="card empty big"><span class="boot-spin"></span><b>جارٍ تنزيل الدرس</b>' +
         '<span>لحظة واحدة…</span></div></div></div>';
     }
     // بننزّل ملف الدرس في الخلفية أول ما الصفحة تفتح، عشان «ابدأ» يبقى جاهز فورًا
@@ -610,13 +610,13 @@
       (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
       '</div>' +
       '<div class="lh-prog">' + DR.dots(l.id, totalLevels) +
-      '<span>' + (done ? 'خلصت الدرس 🎉' : 'المستوى ' + cur + ' من ' + totalLevels) + '</span></div>' +
+      '<span>' + (done ? 'أتممت الدرس 🎉' : 'المستوى ' + cur + ' من ' + totalLevels) + '</span></div>' +
       '</section>';
 
     if (!l.ready) {
       html += '<div class="card empty big"><span class="e-ico">🚧</span>' +
-        '<b>الدرس ده لسه بيتجهّز</b>' +
-        '<span>الدرس موجود في المنهج، وأسئلته وامتحاناته هتتضاف قريب.</span>' +
+        '<b>الدرس ده قيد التجهيز</b>' +
+        '<span>الدرس موجود في المنهج، وستُضاف أسئلته وامتحاناته قريبًا.</span>' +
         (l.objectives.length ? '<div class="obj-list">' + l.objectives.map(o => '<span>' + esc(o) + '</span>').join('') + '</div>' : '') +
         '<a class="btn btn-ghost" href="#/subject/' + l.subjectId + '">رجوع للمنهج</a></div></div></div>';
       return html;
@@ -633,13 +633,13 @@
       (hasVideo
         ? '<div class="vid-wrap" data-lesson="' + l.id + '"><div class="vid-slot"><span class="tiny">بجهّز الفيديو…</span></div></div>' +
           '<div class="vid-actions" id="vidActions"></div>'
-        : '<div class="vid-empty"><span class="ve-ico">🎬</span><b>فيديو الدرس لسه مش متسجل</b>' +
-          '<span>كل درس هيطلع له فيديو شرح على قناتنا على يوتيوب، ويتحمّل على الموبايل مرة واحدة ويتشاف من غير نت. الدرس جاهز بأسئلته وامتحاناته لحد ما الفيديو ينزل.</span></div>') +
+        : '<div class="vid-empty"><span class="ve-ico">🎬</span><b>فيديو الدرس لم يُسجَّل بعد</b>' +
+          '<span>كل درس سيصدر له فيديو شرح على قناتنا على يوتيوب، ويُحمَّل على الهاتف مرة واحدة ويُشاهد دون إنترنت. الدرس جاهز بأسئلته وامتحاناته حتى نزول الفيديو.</span></div>') +
       '</article>' +
 
       /* أهداف الدرس */
       (l.objectives.length
-        ? '<article class="card block"><div class="block-h"><span class="bh-ico">🎯</span><b>هتتعلم إيه في الدرس؟</b></div>' +
+        ? '<article class="card block"><div class="block-h"><span class="bh-ico">🎯</span><b>ماذا ستتعلم في الدرس؟</b></div>' +
           '<div class="obj-list">' + l.objectives.map(o => '<span>' + esc(o) + '</span>').join('') + '</div></article>'
         : '') +
 
@@ -647,7 +647,7 @@
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">✏️</span><b>الأسئلة</b>' +
       '<span class="bh-tag">' + qCount + ' سؤال' + (l.hasExtra && l.extraCount ? ' · منها ' + l.extraCount + ' تدريب إضافي' : '') + '</span></div>' +
-      '<p class="block-p">بنك أسئلة الدرس كله — بتجاوب وتشوف التصحيح، وليه الإجابة دي صح، وليه اختيارك غلط.</p>' +
+      '<p class="block-p">بنك أسئلة الدرس كله — تُجيب وتشاهد التصحيح، ولماذا هذه الإجابة صحيحة، ولماذا الاختيارارك غلط.</p>' +
       '<div class="mini-stats"><span><b>' + (rec.answered || 0) + '</b> إجابة</span>' +
       '<span><b>' + (rec.correct || 0) + '</b> صح</span>' +
       '<span><b>' + bankPct + '%</b> من البنك</span></div>' +
@@ -658,15 +658,15 @@
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">🏆</span><b>الامتحانات</b>' +
       '<span class="bh-tag">' + totalLevels + ' مستويات</span></div>' +
-      '<p class="block-p">كل مستوى امتحان كامل بدرجاته ونسبة نجاحه. تنجح فيه يفتح لك اللي بعده.</p>' +
+      '<p class="block-p">كل مستوى امتحان كامل بدرجاته ونسبة نجاحه. النجاح فيه يفتح الذي يليه.</p>' +
       '<div class="levels">';
 
     levelMeta.forEach(function (m) {
       const lv = S.level(l.id, m.level);
       const unlocked = S.isLevelUnlocked(l.id, m.level);
       const totalScore = m.totalScore || 100;
-      let state = 'locked', label = 'مقفول لحد ما تنجح اللي قبله', btn = 'مقفول';
-      if (lv.passed) { state = 'passed'; label = 'عدّيته · أحسن نتيجة ' + lv.best + '/' + totalScore; btn = 'أعد'; }
+      let state = 'locked', label = 'مغلق حتى النجاح في المستوى السابق', btn = 'مقفول';
+      if (lv.passed) { state = 'passed'; label = 'نجحت فيه · أفضل نتيجة ' + lv.best + '/' + totalScore; btn = 'أعد'; }
       else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + totalScore + ' · ' : '') + 'نجاح ' + (m.passPercent || 60) + '٪'; btn = 'ابدأ'; }
       html += '<div class="lvl ' + state + '">' +
         '<span class="lvl-n">' + (lv.passed ? '✓' : m.level) + '</span>' +
@@ -679,14 +679,14 @@
     });
 
     html += '</div>' +
-      (done ? '<div class="done-note">' + DR.icon('check') + ' خلصت الدرس وعدّيت كل المستويات.</div>' : '') +
+      (done ? '<div class="done-note">' + DR.icon('check') + ' أتممت الدرس ونجحت في كل المستويات.</div>' : '') +
       '</article>' +
 
       /* تدريب إضافي: امتحانات مفتوحة، مش مستويات ومش بتقفل حاجة */
       (((l.extraExams && l.extraExams.length) || (l.practiceLevels && l.practiceLevels.length))
         ? '<article class="card block"><div class="block-h"><span class="bh-ico">➕</span><b>تدريب إضافي</b>' +
           '<span class="bh-tag">' + ((l.extraExams && l.extraExams.length) || l.practiceLevels.length) + ' تدريب · مفتوح</span></div>' +
-          '<p class="block-p">تدريبات زيادة على نفس الدرس — مفتوحة دايمًا، مش مستويات ومش بتقفل اللي بعدها.</p>' +
+          '<p class="block-p">تدريبات إضافية على الدرس نفسه — مفتوحة دائمًا، ليست مستويات ولا تغلق ما بعدهادها.</p>' +
           '<div class="levels">' +
           (function () {
             if (l.extraExams && l.extraExams.length) return DR._showAllExtra ? l.extraExams : l.extraExams.slice(0, 8);
@@ -715,12 +715,12 @@
   };
 
   /* ---------------- شرح الدرس (أول حاجة الطالب يشوفها) ---------------- */
-  // شاشة «الدرس مش موجود» — بتقفل أي محاولة تحميل فاشلة بدل ما الصفحة تفضل تلف
+  // شاشة «الدرس غير موجود» — بتقفل أي محاولة تحميل فاشلة بدل ما الصفحة تفضل تلف
   function notFoundScreen(id) {
-    return '<div class="screen">' + DR.topbar({ title: 'الدرس مش موجود' }) +
+    return '<div class="screen">' + DR.topbar({ title: 'الدرس غير موجود' }) +
       '<div class="pad"><div class="card empty big"><span class="e-ico">🔍</span>' +
-      '<b>مش لاقيين الدرس ده</b>' +
-      '<span>يمكن اللينك قديم أو الدرس اتغيّر مكانه.</span>' +
+      '<b>لم نعثر على هذا الدرس</b>' +
+      '<span>قد يكون الرابط قديمًا أو تغيّر مكان الدرس.</span>' +
       '<a class="btn btn-primary" href="#/grades">اختار صفك من الأول</a></div></div></div>';
   }
 
@@ -747,7 +747,7 @@
       const sid = C.lessonSubjectId(id);
       const sub = C.subjectsById[sid];
       if (!sub) { setTimeout(function () { DR.go('/grades'); }, 0); return ''; }
-      // الدرس مش موجود بعد ما نزّلنا المادة؟ بنوقف المحاولة ونقول للطالب، مش نلف في حلقة
+      // الدرس غير موجود بعد ما نزّلنا المادة؟ بنوقف المحاولة ونقول للطالب، مش نلف في حلقة
       if (DR._lessonMiss[id]) return notFoundScreen(id);
       if (DR._loadingLesson !== id) {
         DR._loadingLesson = id;
@@ -780,8 +780,8 @@
       if (!l.hasExplanation) { skipToLesson(l); return explainLoading(l, subLine); }
       return '<div class="screen explain-screen">' + DR.topbar({ title: l.title, sub: subLine }) +
         '<div class="pad ex-pad"><div class="card empty big"><span class="e-ico">📡</span>' +
-        '<b>مش قادر أنزّل الدرس</b><span>' + esc(l.error) + '</span>' +
-        '<button class="btn btn-primary" data-act="retry-lesson" data-id="' + l.id + '">جرّب تاني</button></div></div></div>';
+        '<b>لم أتمكن من تنزيل الدرس</b><span>' + esc(l.error) + '</span>' +
+        '<button class="btn btn-primary" data-act="retry-lesson" data-id="' + l.id + '">أعد المحاولة</button></div></div></div>';
     }
 
     // درس لسه بيتجهّز: مكانه صفحة الدرس
@@ -957,7 +957,7 @@
     if (!l) return;
     if (!l.loaded) {
       C.loadLesson(id).then(function () { DR.go('/lesson/' + id); })
-        .catch(function () { DR.toast('مش قادر أنزّل الدرس — اتأكد من النت'); });
+        .catch(function () { DR.toast('لم أتمكن من تنزيل الدرس — تحقق من الاتصال بالإنترنت'); });
       return;
     }
     if (DR.startBank && l.questions && l.questions.length) { DR.startBank(id); return; }
@@ -1114,7 +1114,7 @@
 
   DR.screens.roles = function () {
     const cur = S.state.role || 'student';
-    let html = '<div class="screen">' + DR.topbar({ title: 'الأدوار', sub: 'مين اللي بيستخدم البرنامج دلوقتي؟', back: true }) +
+    let html = '<div class="screen">' + DR.topbar({ title: 'الأدوار', sub: 'من يستخدم البرنامج دلوقتي؟', back: true }) +
       '<div class="pad">' +
       '<p class="tiny muted">البرنامج كله على الجهاز — مفيش حسابات ولا سيرفر. الدور بيغيّر شكل الرئيسية بس: الطالب بيحل، والمدرس وولي الأمر بيشوفوا التقرير والتقدم.</p>';
 
@@ -1198,7 +1198,7 @@
       '<div class="pad">';
 
     if (!w.answers && !w.exams) {
-      html += '<div class="card empty big"><span class="e-ico">📊</span><b>لسه مفيش نشاط الأسبوع ده</b>' +
+      html += '<div class="card empty big"><span class="e-ico">📊</span><b>لا يوجد نشاط بعد الأسبوع ده</b>' +
         '<span>أول ما تحل أسئلة أو امتحانات، التقرير هيتكوّن لوحده — وتقدر تبعته لأي حد في أي وقت.</span>' +
         '<a class="btn btn-primary" href="#/home">روح للمواد</a></div></div></div>';
       return html;
@@ -1291,7 +1291,7 @@
     return (l && l.title) || (e.snap && e.snap.lessonTitle) || 'درس';
   }
 
-  const REVIEW_STAGE = ['مراجعة أولى', 'مراجعة تانية', 'مراجعة تالتة'];
+  const REVIEW_STAGE = ['مراجعة أولى', 'مراجعة أخرى', 'مراجعة تالتة'];
 
   DR.screens.review = function () {
     const due = S.reviewDue();

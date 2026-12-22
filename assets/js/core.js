@@ -116,10 +116,10 @@
   };
 
   DR.ago = function (ts) {
-    if (!ts) return 'لسه مفيش نشاط';
+    if (!ts) return 'لا يوجد نشاط بعد';
     const diff = Date.now() - ts;
     const m = Math.round(diff / 60000);
-    if (m < 1) return 'دلوقتي';
+    if (m < 1) return 'الآن';
     if (m < 60) return 'من ' + m + ' دقيقة';
     const h = Math.round(m / 60);
     if (h < 24) return 'من ' + h + ' ساعة';
@@ -537,7 +537,7 @@
   };
 
   DR.offlineChip = function () {
-    return navigator.onLine ? '' : '<div class="offline-chip">' + DR.icon('wifi') + ' أوفلاين — كل حاجة شغالة</div>';
+    return navigator.onLine ? '' : '<div class="offline-chip">' + DR.icon('wifi') + ' أوفلاين — كل شيء يعمل</div>';
   };
 
   /* ---------------- مودال تأكيد ---------------- */

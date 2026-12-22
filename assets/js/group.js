@@ -130,7 +130,7 @@
       '<div class="pad">' + DR.offlineChip() +
 
       '<div class="card block"><div class="block-h"><span class="bh-ico">👥</span><b>الطالب</b></div>' +
-      '<p class="tiny muted">خُد الكود والمفتاح من مدرسك، واكتب اسمك المستعار. مفيش إيميل ولا تليفون — أرقام تقدّمك بس.</p>' +
+      '<p class="tiny muted">خُذ الكود والمفتاح من معلمك، واكتب اسمك المستعار. لا حاجة إلى بريد إلكتروني أو رقم هاتف — أرقام تقدمك فقط.</p>' +
       '<div class="field"><input id="grpCode" type="text" maxlength="8" placeholder="كود الجروب (٦ حروف)" value="' + esc(g.code || '') + '" style="text-transform:uppercase"></div>' +
       '<div class="field"><input id="grpKey" type="text" maxlength="40" placeholder="مفتاح الكتابة" value="' + esc(g.writeKey || '') + '"></div>' +
       '<div class="field"><input id="grpAlias" type="text" maxlength="30" placeholder="اسمك المستعار (مثال: سارة م.)" value="' + esc(g.alias || '') + '">' +
@@ -139,14 +139,14 @@
         ? '<div class="row-between"><span>مرتبط بكود <b>' + esc(g.code) + '</b></span>' +
           '<button class="btn btn-sm btn-ghost" data-act="grp-unlink">فصل</button></div>'
         : '') +
-      '<button class="btn btn-primary wide" data-act="grp-send"' + (linked ? '' : ' disabled') + '>ابعت تقدّمي دلوقتي</button>' +
-      (queued ? '<p class="tiny muted">مستني يتبعت: ' + queued + ' — بيتبعت لوحده أول ما النت يرجع.</p>' : '') +
+      '<button class="btn btn-primary wide" data-act="grp-send"' + (linked ? '' : ' disabled') + '>أرسل تقدّمي الآن</button>' +
+      (queued ? '<p class="tiny muted">في انتظار الإرسال: ' + queued + ' — يُرسل تلقائيًا بمجرد عودة الاتصال.</p>' : '') +
       '</div>' +
 
       '<div class="card block"><div class="block-h"><span class="bh-ico">🧑‍🏫</span><b>المدرس</b></div>' +
       '<p class="tiny muted">اعمل جروب، وادّي الكود والمفتاح لطلابك. المفتاح بيظهر مرة واحدة — احفظه.</p>' +
       '<button class="btn btn-primary wide" data-act="grp-create">اعمل جروب جديد</button>' +
-      '<div class="field" style="margin-top:8px"><input id="grpLook" type="text" maxlength="8" placeholder="كود جروب تشوفه" style="text-transform:uppercase">' +
+      '<div class="field" style="margin-top:8px"><input id="grpLook" type="text" maxlength="8" placeholder="كود المجموعة للعرض" style="text-transform:uppercase">' +
       '<button class="btn btn-sm btn-ghost" data-act="grp-look">اعرض</button></div>' +
       '<div id="grpOut"></div></div>' +
 
@@ -172,8 +172,8 @@
   DR.actions['grp-send'] = function () {
     enqueue();
     flush().then(function (res) {
-      if (res.offline || res.left) DR.toast('النت مش متاح — الأرقام اتحفظت وهتتبعت لوحدها');
-      else if (res.stopped) DR.toast('الكود أو المفتاح مش صح');
+      if (res.offline || res.left) DR.toast('لا يوجد اتصال بالإنترنت — حُفظت الأرقام وسيتم إرسالها تلقائيًا');
+      else if (res.stopped) DR.toast('الكود أو المفتاح غير صحيح');
       else DR.toast('اتبعت ✓');
       DR.render();
     });
@@ -182,7 +182,7 @@
   DR.actions['grp-create'] = function () {
     const out = document.getElementById('grpOut');
     if (!on()) return;
-    if (navigator.onLine === false) { DR.toast('محتاج نت مرة واحدة بس لإنشاء الجروب'); return; }
+    if (navigator.onLine === false) { DR.toast('تحتاج اتصالًا بالإنترنت مرة واحدة فقط لإنشاء المجموعة'); return; }
     out.innerHTML = '<p class="tiny muted">بنعمل الجروب…</p>';
     fetch(api() + '/group', {
       method: 'POST',
@@ -193,9 +193,9 @@
       S.setGroup({ code: j.code, writeKey: j.writeKey, alias: S.state.group.alias || '' });
       out.innerHTML = '<div class="row-between"><span>الكود</span><b style="font-size:20px;letter-spacing:2px">' + esc(j.code) + '</b></div>' +
         '<div class="row-between"><span>المفتاح</span><b style="word-break:break-all">' + esc(j.writeKey) + '</b></div>' +
-        '<p class="tiny muted">المفتاح ده بيظهر مرة واحدة. ابعت الكود والمفتاح لطلابك.</p>';
+        '<p class="tiny muted">يظهر هذا المفتاح مرة واحدة. أرسل الكود والمفتاح إلى طلابك.</p>';
     }).catch(function () {
-      out.innerHTML = '<p class="tiny muted">مش قادر أعمل الجروب دلوقتي — جرّب لما النت يرجع.</p>';
+      out.innerHTML = '<p class="tiny muted">لم أتمكن من إنشاء المجموعة الآن — أعد المحاولة عند عودة الاتصال.</p>';
     });
   };
 
@@ -203,17 +203,17 @@
     const out = document.getElementById('grpOut');
     const code = (document.getElementById('grpLook').value || '').trim().toUpperCase();
     if (!code) return;
-    if (navigator.onLine === false) { DR.toast('محتاج نت عشان تشوف الجروب'); return; }
+    if (navigator.onLine === false) { DR.toast('تحتاج اتصالًا بالإنترنت لعرض المجموعة'); return; }
     out.innerHTML = '<p class="tiny muted">بنجيب…</p>';
     fetch(api() + '/group/' + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.students) throw new Error('bad');
-      if (!j.students.length) { out.innerHTML = '<p class="tiny muted">الجروب فاضي لسه.</p>'; return; }
+      if (!j.students.length) { out.innerHTML = '<p class="tiny muted">المجموعة فارغة حتى الآن.</p>'; return; }
       out.innerHTML = j.students.map(function (s, i) {
         return '<div class="row-between"><span>' + (i + 1) + '. ' + esc(s.student) + '</span>' +
           '<span>' + s.answers + ' سؤال · ' + s.accuracy + '% · ' + s.passed + ' مستوى</span></div>';
       }).join('') + '<p class="tiny muted">آخر تحديث: ' + new Date(j.updatedAt).toLocaleString('ar-EG') + '</p>';
     }).catch(function () {
-      out.innerHTML = '<p class="tiny muted">مش لاقي الجروب ده.</p>';
+      out.innerHTML = '<p class="tiny muted">لم يتم العثور على هذه المجموعة.</p>';
     });
   };
 })();

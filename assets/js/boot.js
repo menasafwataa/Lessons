@@ -17,9 +17,9 @@
   DR.showError = function (err) {
     DR.app.innerHTML = '<div class="boot">' +
       '<div class="boot-logo">📚</div>' +
-      '<b>مش قادر أفتح المحتوى</b>' +
+      '<b>لم أتمكن من فتح المحتوى</b>' +
       '<p class="tiny muted">اتأكد إن النت شغال أول مرة، وبعدها البرنامج هيشتغل أوفلاين.</p>' +
-      '<button class="btn btn-primary" data-act="reload-app">جرّب تاني</button>' +
+      '<button class="btn btn-primary" data-act="reload-app">أعد المحاولة</button>' +
       (err && err.message ? '<p class="tiny muted">' + DR.esc(err.message) + '</p>' : '') +
       '</div>';
   };
