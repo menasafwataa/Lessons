@@ -183,6 +183,12 @@ def main():
     files = [f for f in files if os.path.basename(f) not in ('term1.json', 'past-exams.json', 'index.json')]
     for s in skipped:
         print('اتخطى (مش ملف درس): %s' % os.path.relpath(s, ROOT))
+    # بنوك الأسئلة الإضافية (*-extra.json) مش دروس: مالهاش ٧ أقسام ولا امتحانات ولا قالب ٦٠،
+    # فبوابات الدرس مش بتتطبق عليها.
+    extras = [f for f in files if os.path.basename(f).endswith('-extra.json')]
+    files = [f for f in files if not os.path.basename(f).endswith('-extra.json')]
+    for s in extras:
+        print('اتخطى (بنك أسئلة إضافي): %s' % os.path.relpath(s, ROOT))
     if not files:
         print('مفيش ملفات للتفتيش')
         sys.exit(0)
