@@ -43,6 +43,19 @@ def changed_files():
             full = os.path.join(ROOT, path)
             if os.path.exists(full):
                 files.append(full)
+    # مجلد جديد بالكامل بيظهر في status كسطر واحد بآخر «/»، فبنفرد اللي جواه
+    untracked = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard',
+                                '--', 'content/eg'], cwd=ROOT,
+                               capture_output=True, text=True).stdout
+    for path in untracked.splitlines():
+        if not path.endswith('.json'):
+            continue
+        base = os.path.basename(path)
+        if base in ('term1.json', 'past-exams.json', 'index.json'):
+            continue
+        full = os.path.join(ROOT, path)
+        if os.path.exists(full) and full not in files:
+            files.append(full)
     return files
 
 
