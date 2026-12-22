@@ -1,0 +1,3665 @@
+{
+ "id": "pm-c1-l19",
+ "unit": "pm-c1",
+ "order": 56,
+ "type": "درس",
+ "title": "Lesson 1-4: Related time rates — Example 5 (area with a varying angle) and Example 6 (electric circuit)",
+ "concept": "Calculus · Lesson 1-4: معدلات المساحة بزاوية متغيرة والمقاومة الكهربائية.",
+ "objectives": [
+  "أن يشتق علاقة فيها زاوية متغيرة",
+  "أن يطبق قاعدة الضرب على ثلاثة متغيرات",
+  "أن يحل مسائل فيزيائية"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c1-l19.json",
+ "page_book": "130-131",
+ "source_pages": "book page 130-131",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 130,
+   "body": [
+    "النهاردة نكمل درس ١-٤ من صفحة ١٣٠ لصفحة ١٣١: مثال ٥ (مساحة مثلث بزاوية متغيرة) وحاول ٥، ثم التفكير الناقد على معدلات الجيب والظل وجيب التمام، ثم مثال ٦ (دائرة كهربائية) وحاول ٦.",
+    "هنشتق علاقات فيها زوايا بالنسبة إلى الزمن، ونطبق قاعدة الضرب على حاصل ضرب ثلاثة متغيرات.",
+    "وهنستخدم القانون الفيزيائي V = I × R مع التفاضل بالنسبة إلى الزمن."
+   ]
+  },
+  {
+   "heading": "مثال ٥: مساحة مثلث بزاوية متغيرة",
+   "page": 130,
+   "body": [
+    "مثال ٥: ضلعان في مثلث يزيد طول كل منهما بمعدل 0.1 سم/ثانية، وقياس الزاوية بينهما يزيد بمعدل 1/5 راديان/ثانية. بمعدل أي شيء تتغير مساحة المثلث في اللحظة التي يكون فيها طول كل ضلع 10 سم؟",
+    "النمذجة: في لحظة معينة t ليكن طول ضلع a وطول الضلع الآخر b وقياس الزاوية بينهما C^rad ومساحة المثلث A، وكلها دوال في t، حيث A = ½ a b sin C.",
+    "وبالتفاضل بالنسبة إلى t: dA/dt = ½ a b d/dt[sin C] + ½ sin C d/dt[a b].",
+    "أي dA/dt = ½ a b cos C dC/dt + ½ sin C [a db/dt + b da/dt]."
+   ]
+  },
+  {
+   "heading": "حل مثال ٥",
+   "page": 130,
+   "body": [
+    "وبما أن da/dt = db/dt = 0.1 وdC/dt = 1/5.",
+    "وعندما يكون طول كل ضلع 10 سم يكون المثلث متساوي الأضلاع، إذن m(∠C) = π/3 وcos C = ½ وsin C = √3/2.",
+    "وبالتعويض: dA/dt = ½ × 10 × 10 × ½ × 1/5 + ½ × √3/2 × [2 × 10 × 1/10] = 5 + √3/2 ≈ 5.866 سم²/ثانية.",
+    "أي أن مساحة المثلث تزيد في هذه اللحظة بمعدل 5.866 سم²/ثانية تقريبًا."
+   ]
+  },
+  {
+   "heading": "حاول أن تحل ٥",
+   "page": 130,
+   "body": [
+    "حاول ٥: المثلث ABC قائم الزاوية في C ومساحته ثابتة وتساوي 24 سم²، وإذا كان معدل تغير b يساوي 1 سم/ثانية، فأوجد معدل تغير كل من a وm(∠A) في اللحظة التي يكون فيها b = 8 سم.",
+    "المساحة = ½ a b = 24 إذن a b = 48، وعندما b = 8 يكون a = 6. وبالتفاضل: a db/dt + b da/dt = 0، إذن 6(1) + 8 da/dt = 0 ومنها da/dt = −0.75 سم/ثانية (أي أن a يتناقص).",
+    "وللزاوية A: tan A = a/b، وبالتفاضل: sec²A dA/dt = (b da/dt − a db/dt)/b². وعند a = 6 وb = 8 يكون sec²A = 1 + 36/64 = 25/16.",
+    "إذن dA/dt = [(8(−0.75) − 6(1))/64] ÷ (25/16) = (−12/64)(16/25) = −0.12 راديان/ثانية."
+   ]
+  },
+  {
+   "heading": "التفكير الناقد: معدلات الجيب والظل وجيب التمام",
+   "page": 130,
+   "body": [
+    "إذا كان x (بالقياس الدائري لزاوية) يزيد بمعدل زمني ثابت، فاشرح لماذا:",
+    "(a) الجيب والظل يزيدان بنفس المعدل عندما x = 0، لأن d(sin x)/dt = cos x dx/dt = dx/dt وd(tan x)/dt = sec² x dx/dt = dx/dt عند x = 0.",
+    "(b) معدل زيادة الظل يساوي 8 أمثال معدل زيادة الجيب عندما x = π/3، لأن sec²x/cos x = 1/cos³x = 1/(1/2)³ = 8.",
+    "(c) جيب التمام يتناقص بمعدل يساوي 3/8 من زيادة الظل عندما x = π/6، لأن معدل تناقص جيب التمام = sin x dx/dt = ½ dx/dt، ومعدل زيادة الظل = sec²x dx/dt = 4/3 dx/dt، والنسبة (½)/(4/3) = 3/8."
+   ]
+  },
+  {
+   "heading": "مثال ٦ وحاول ٦: دائرة كهربائية",
+   "page": 130,
+   "body": [
+    "مثال ٦: في دائرة كهربائية مغلقة إذا كان V فرق الجهد (فولت) وI شدة التيار (أمبير) وR المقاومة (أوم)، وفرق الجهد يزيد بمعدل 1 فولت/ثانية وشدة التيار تتناقص بمعدل ½ أمبير/ثانية، فأوجد معدل تغير المقاومة في اللحظة التي يكون فيها V = 12 فولت وI = 2 أمبير.",
+    "الحل: V = I × R، وبالتفاضل: dV/dt = I dR/dt + R dI/dt. وعندما V = 12 وI = 2 يكون R = V/I = 6 أوم.",
+    "وبالتعويض: 1 = 2 dR/dt + 6 × (−½)، إذن 1 = 2 dR/dt − 3 ومنها dR/dt = 2 أوم/ثانية.",
+    "حاول ٦: في المثال السابق احسب معدل تغير المقاومة إذا كان التيار يزيد بمعدل 1/3 أمبير/ثانية: 1 = 2 dR/dt + 6(1/3) إذن 1 = 2 dR/dt + 2 ومنها dR/dt = −½ أوم/ثانية."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 130,
+   "body": [
+    "مثال ٥: dA/dt = ½ab cos C dC/dt + ½ sin C[a db/dt + b da/dt] = 5 + √3/2 ≈ 5.866 سم²/ثانية.",
+    "حاول ٥: da/dt = −0.75 سم/ثانية وdA/dt = −0.12 راديان/ثانية.",
+    "التفكير الناقد: نسبة معدل الظل إلى معدل الجيب هي sec²x/cos x = 1/cos³x، وتساوي 1 عند x = 0 و8 عند x = π/3، ونسبة تناقص جيب التمام إلى زيادة الظل 3/8 عند x = π/6.",
+    "مثال ٦: dV/dt = I dR/dt + R dI/dt، ومنها dR/dt = 2 أوم/ثانية.",
+    "حاول ٦: dR/dt = −½ أوم/ثانية عند زيادة التيار بمعدل 1/3 أمبير/ثانية."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c1-l19-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, the area of the triangle is:",
+   "source_pages": "page 130",
+   "options": [
+    "A = ½ab sin C",
+    "A = ab sin C",
+    "A = ½ab cos C",
+    "A = ½(a + b) sin C"
+   ],
+   "correct_index": 0,
+   "answer": "A = ½ab sin C",
+   "explanation": "مثال ٥ صفحة ١٣٠: مساحة المثلث A = ½ab sin C بضلعين والزاوية المحصورة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "A = ab sin C",
+     "reason": "«A = ab sin C» المعامل ½ ناقص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "A = ½ab cos C",
+     "reason": "«A = ½ab cos C» جيب التمام لا يعطي المساحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A = ½(a + b) sin C",
+     "reason": "«A = ½(a + b) sin C» الجمع بدل الضرب خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "A = ½ab sin C",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, da/dt and db/dt equal:",
+   "source_pages": "page 130",
+   "options": [
+    "10 cm/sec",
+    "0.1 cm/sec",
+    "1 cm/sec",
+    "0.01 cm/sec"
+   ],
+   "correct_index": 1,
+   "answer": "0.1 cm/sec",
+   "explanation": "مثال ٥ صفحة ١٣٠: كل ضلع يزيد بمعدل 0.1 cm/sec أي da/dt = db/dt = 0.1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10 cm/sec",
+     "reason": "«10 cm/sec» القيمة أكبر من المعطى."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 cm/sec",
+     "reason": "«1 cm/sec» المعدل المعطى 0.1 لا 1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.01 cm/sec",
+     "reason": "«0.01 cm/sec» القيمة أقل من المعطى بعشر مرات."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0.1 cm/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, dC/dt equals:",
+   "source_pages": "page 130",
+   "options": [
+    "5 rad/sec",
+    "1 rad/sec",
+    "1/5 rad/sec",
+    "1/10 rad/sec"
+   ],
+   "correct_index": 2,
+   "answer": "1/5 rad/sec",
+   "explanation": "مثال ٥ صفحة ١٣٠: الزاوية تزيد بمعدل 1/5 rad/sec.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5 rad/sec",
+     "reason": "«5 rad/sec» مقلوب الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 rad/sec",
+     "reason": "«1 rad/sec» القيمة لا تطابق المعطى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/10 rad/sec",
+     "reason": "«1/10 rad/sec» هذا معدل الضلعين لا الزاوية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1/5 rad/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, when each side is 10 cm the triangle is:",
+   "source_pages": "page 130",
+   "options": [
+    "right-angled",
+    "isosceles only",
+    "scalene",
+    "equilateral"
+   ],
+   "correct_index": 3,
+   "answer": "equilateral",
+   "explanation": "مثال ٥ صفحة ١٣٠: عندما يتساوى الضلعان والزاوية المحصورة 60° يكون المثلث متساوي الأضلاع.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "right-angled",
+     "reason": "«right-angled» الزاوية 60° لا 90°."
+    },
+    {
+     "option_index": 1,
+     "option_text": "isosceles only",
+     "reason": "«isosceles only» الكتاب يذكر أنه متساوي الأضلاع."
+    },
+    {
+     "option_index": 2,
+     "option_text": "scalene",
+     "reason": "«scalene» الأضلاع متساوية لا مختلفة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "equilateral",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, at that moment C equals:",
+   "source_pages": "page 130",
+   "options": [
+    "π/3",
+    "π/4",
+    "π/6",
+    "π/2"
+   ],
+   "correct_index": 0,
+   "answer": "π/3",
+   "explanation": "مثال ٥ صفحة ١٣٠: في المثلث المتساوي الأضلاع C = π/3.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "π/4",
+     "reason": "«π/4» الزاوية 45° لا تحقق تساوي الأضلاع."
+    },
+    {
+     "option_index": 2,
+     "option_text": "π/6",
+     "reason": "«π/6» الزاوية 30° لا تحقق تساوي الأضلاع."
+    },
+    {
+     "option_index": 3,
+     "option_text": "π/2",
+     "reason": "«π/2» الزاوية القائمة لا تحقق تساوي الأضلاع."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "π/3",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, cos C equals:",
+   "source_pages": "page 130",
+   "options": [
+    "1",
+    "½",
+    "√3/2",
+    "1/√2"
+   ],
+   "correct_index": 1,
+   "answer": "½",
+   "explanation": "مثال ٥ صفحة ١٣٠: cos(π/3) = ½.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» cos 0 يساوي 1، والزاوية هنا π/3 لا صفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "√3/2",
+     "reason": "«√3/2» هذا sin(π/3) لا cos."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/√2",
+     "reason": "«1/√2» هذا cos(π/4)."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "½",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, dA/dt equals:",
+   "source_pages": "page 130",
+   "options": [
+    "√3/2",
+    "10 + √3",
+    "5 + √3/2",
+    "5 − √3/2"
+   ],
+   "correct_index": 2,
+   "answer": "5 + √3/2",
+   "explanation": "مثال ٥ صفحة ١٣٠: dA/dt = ½(100)(½)(1/5) + ½(√3/2)(2) = 5 + √3/2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "√3/2",
+     "reason": "«√3/2» الحد الأول 5 ناقص."
+    },
+    {
+     "option_index": 1,
+     "option_text": "10 + √3",
+     "reason": "«10 + √3» ضرب خطأ للأبعاد."
+    },
+    {
+     "option_index": 3,
+     "option_text": "5 − √3/2",
+     "reason": "«5 − √3/2» الإشارة موجبة، والمساحة تزيد."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "5 + √3/2",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 5, dA/dt is approximately:",
+   "source_pages": "page 130",
+   "options": [
+    "6.866 cm²/sec",
+    "4.866 cm²/sec",
+    "8.66 cm²/sec",
+    "5.866 cm²/sec"
+   ],
+   "correct_index": 3,
+   "answer": "5.866 cm²/sec",
+   "explanation": "مثال ٥ صفحة ١٣٠: dA/dt = 5 + √3/2 ≈ 5.866 cm²/sec.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6.866 cm²/sec",
+     "reason": "«6.866 cm²/sec» زيادة خطأ بمقدار 1."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4.866 cm²/sec",
+     "reason": "«4.866 cm²/sec» نقص خطأ بمقدار 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "8.66 cm²/sec",
+     "reason": "«8.66 cm²/sec» لم تُجمع الحدود كما في الحل."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "5.866 cm²/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 5, the area of the triangle is constant and equals:",
+   "source_pages": "page 130",
+   "options": [
+    "24 cm²",
+    "48 cm²",
+    "12 cm²",
+    "8 cm²"
+   ],
+   "correct_index": 0,
+   "answer": "24 cm²",
+   "explanation": "تدريب ٥ صفحة ١٣٠: مساحة المثلث ثابتة وتساوي 24 سم².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "48 cm²",
+     "reason": "«48 cm²» هذه قيمة ab لا المساحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "12 cm²",
+     "reason": "«12 cm²» نصف القيمة المعطاة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "8 cm²",
+     "reason": "«8 cm²» القيمة لا تطابق المعطى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "24 cm²",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 5, when b = 8 cm the value of a is:",
+   "source_pages": "page 130",
+   "options": [
+    "8 cm",
+    "6 cm",
+    "3 cm",
+    "4 cm"
+   ],
+   "correct_index": 1,
+   "answer": "6 cm",
+   "explanation": "تدريب ٥ صفحة ١٣٠: ½ab = 24 أي ab = 48 وعند b=8 يكون a=6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8 cm",
+     "reason": "«8 cm» هذه قيمة b لا a."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3 cm",
+     "reason": "«3 cm» قسمة 48 على 8 لا تعطي 3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4 cm",
+     "reason": "«4 cm» قسمة 48 على 8 تعطي 6 لا 4."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "6 cm",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 5, da/dt equals:",
+   "source_pages": "page 130",
+   "options": [
+    "−1 cm/sec",
+    "−6 cm/sec",
+    "−0.75 cm/sec",
+    "0.75 cm/sec"
+   ],
+   "correct_index": 2,
+   "answer": "−0.75 cm/sec",
+   "explanation": "تدريب ٥ صفحة ١٣٠: a db/dt + b da/dt = 0 أي 6(1) + 8 da/dt = 0 فـda/dt = −0.75.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1 cm/sec",
+     "reason": "«−1 cm/sec» هذا db/dt لا da/dt."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−6 cm/sec",
+     "reason": "«−6 cm/sec» القسمة على b=8 ناقصة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.75 cm/sec",
+     "reason": "«0.75 cm/sec» الإشارة سالبة لأن a تنقص عندما يزيد b."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−0.75 cm/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 5, dA/dt (the angle A) equals:",
+   "source_pages": "page 130",
+   "options": [
+    "0.12 rad/sec",
+    "−1.2 rad/sec",
+    "−0.25 rad/sec",
+    "−0.12 rad/sec"
+   ],
+   "correct_index": 3,
+   "answer": "−0.12 rad/sec",
+   "explanation": "تدريب ٥ صفحة ١٣٠: sec²A dA/dt = (b da/dt − a db/dt)/b² فـdA/dt = −0.12 rad/sec.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.12 rad/sec",
+     "reason": "«0.12 rad/sec» الإشارة سالبة لأن الزاوية تنقص."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−1.2 rad/sec",
+     "reason": "«−1.2 rad/sec» القسمة على 10 خطأ في تبسيط الكسر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−0.25 rad/sec",
+     "reason": "«−0.25 rad/sec» القسمة على sec²A ناقصة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−0.12 rad/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 5, sec²A when a = 6 and b = 8 equals:",
+   "source_pages": "page 130",
+   "options": [
+    "25/16",
+    "9/16",
+    "16/25",
+    "5/4"
+   ],
+   "correct_index": 0,
+   "answer": "25/16",
+   "explanation": "تدريب ٥ صفحة ١٣٠: tan A = 6/8 فـsec²A = 1 + 36/64 = 25/16.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "9/16",
+     "reason": "«9/16» هذا sin²A لا sec²A."
+    },
+    {
+     "option_index": 2,
+     "option_text": "16/25",
+     "reason": "«16/25» هذا مقلوب القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/4",
+     "reason": "«5/4» هذا sec A لا sec²A."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "25/16",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the critical thinking, the derivative of sin x with respect to time is:",
+   "source_pages": "page 130",
+   "options": [
+    "sec²x dx/dt",
+    "cos x dx/dt",
+    "sin x dx/dt",
+    "−cos x dx/dt"
+   ],
+   "correct_index": 1,
+   "answer": "cos x dx/dt",
+   "explanation": "التفكير الناقد صفحة ١٣٠: مشتقة sin x بالنسبة للزمن = cos x dx/dt بقاعدة السلسلة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "sec²x dx/dt",
+     "reason": "«sec²x dx/dt» هذه مشتقة tan لا sin."
+    },
+    {
+     "option_index": 2,
+     "option_text": "sin x dx/dt",
+     "reason": "«sin x dx/dt» الدالة نفسها بدل مشتقتها."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−cos x dx/dt",
+     "reason": "«−cos x dx/dt» الإشارة سالبة خطأ، ومشتقة sin موجبة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "cos x dx/dt",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the critical thinking, the derivative of tan x with respect to time is:",
+   "source_pages": "page 130",
+   "options": [
+    "−sin x dx/dt",
+    "sec x tan x",
+    "sec²x dx/dt",
+    "cos x dx/dt"
+   ],
+   "correct_index": 2,
+   "answer": "sec²x dx/dt",
+   "explanation": "التفكير الناقد صفحة ١٣٠: مشتقة tan x بالنسبة للزمن = sec²x dx/dt.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−sin x dx/dt",
+     "reason": "«−sin x dx/dt» هذه مشتقة cos."
+    },
+    {
+     "option_index": 1,
+     "option_text": "sec x tan x",
+     "reason": "«sec x tan x» ينقصها الضرب في dx/dt."
+    },
+    {
+     "option_index": 3,
+     "option_text": "cos x dx/dt",
+     "reason": "«cos x dx/dt» هذه مشتقة sin."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "sec²x dx/dt",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the critical thinking (a), at x = 0 the rates of sine and tangent are:",
+   "source_pages": "page 130",
+   "options": [
+    "different by 2",
+    "infinite",
+    "zero",
+    "equal"
+   ],
+   "correct_index": 3,
+   "answer": "equal",
+   "explanation": "التفكير الناقد (أ) صفحة ١٣٠: عند x=0 يكون cos 0 = 1 وsec²0 = 1 فالمعدلان متساويان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "different by 2",
+     "reason": "«different by 2» الفرق صفر لا 2."
+    },
+    {
+     "option_index": 1,
+     "option_text": "infinite",
+     "reason": "«infinite» القيمتان منتهيتان عند x=0."
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero",
+     "reason": "«zero» المعدلان يساويان dx/dt لا صفرًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "equal",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the critical thinking (b), at x = π/3 the ratio sec²x/cos x equals:",
+   "source_pages": "page 130",
+   "options": [
+    "8",
+    "2",
+    "4",
+    "1/8"
+   ],
+   "correct_index": 0,
+   "answer": "8",
+   "explanation": "التفكير الناقد (ب) صفحة ١٣٠: sec²(π/3)/cos(π/3) = 4 ÷ ½ = 8.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "«2» هذا 1/cos لا sec²/cos."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "«4» هذا sec²x وحده."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/8",
+     "reason": "«1/8» مقلوب الناتج الصحيح."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "8",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the critical thinking (c), at x = π/6 the ratio of cosine decrease to tangent increase equals:",
+   "source_pages": "page 130",
+   "options": [
+    "2",
+    "3/8",
+    "8/3",
+    "1/2"
+   ],
+   "correct_index": 1,
+   "answer": "3/8",
+   "explanation": "التفكير الناقد (ج) صفحة ١٣٠: نقصان جيب التمام sin x dx/dt = ½dx/dt، وزيادة الظل sec²x dx/dt = 4/3 dx/dt، والنسبة 3/8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "«2» القيمة لا تساوي (½)/(4/3)."
+    },
+    {
+     "option_index": 2,
+     "option_text": "8/3",
+     "reason": "«8/3» هذه نسبة زيادة الظل إلى نقصان الجيب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "«1/2» هذا معامل نقصان الجيب وحده."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3/8",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 6, the relation between V, I and R is:",
+   "source_pages": "page 130",
+   "options": [
+    "R = V × I",
+    "I = V × R",
+    "V = I × R",
+    "V = I / R"
+   ],
+   "correct_index": 2,
+   "answer": "V = I × R",
+   "explanation": "مثال ٦ صفحة ١٣١: قانون أوم V = I × R.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R = V × I",
+     "reason": "«R = V × I» قانون أوم يعطي R بالقسمة على شدة التيار لا بالضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "I = V × R",
+     "reason": "«I = V × R» I = V/R لا V×R."
+    },
+    {
+     "option_index": 3,
+     "option_text": "V = I / R",
+     "reason": "«V = I / R» القسمة خطأ، والقانون ضرب."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "V = I × R",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 6, after differentiating we get:",
+   "source_pages": "page 130",
+   "options": [
+    "dV/dt = I dI/dt + R dR/dt",
+    "dV/dt = R dR/dt",
+    "dV/dt = I dR/dt",
+    "dV/dt = I dR/dt + R dI/dt"
+   ],
+   "correct_index": 3,
+   "answer": "dV/dt = I dR/dt + R dI/dt",
+   "explanation": "مثال ٦ صفحة ١٣١: باشتقاق V = I×R بالنسبة للزمن نحصل على dV/dt = I dR/dt + R dI/dt.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "dV/dt = I dI/dt + R dR/dt",
+     "reason": "«dV/dt = I dI/dt + R dR/dt» المشتقتان مبدلتان بين الحدين."
+    },
+    {
+     "option_index": 1,
+     "option_text": "dV/dt = R dR/dt",
+     "reason": "«dV/dt = R dR/dt» حد I dR/dt ناقص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "dV/dt = I dR/dt",
+     "reason": "«dV/dt = I dR/dt» حد R dI/dt ناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "dV/dt = I dR/dt + R dI/dt",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, R when V = 12 and I = 2 equals:",
+   "source_pages": "page 130",
+   "options": [
+    "6 ohm",
+    "24 ohm",
+    "14 ohm",
+    "2 ohm"
+   ],
+   "correct_index": 0,
+   "answer": "6 ohm",
+   "explanation": "مثال ٦ صفحة ١٣١: R = V/I = 12/2 = 6 أوم.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "24 ohm",
+     "reason": "«24 ohm» هذا V×I لا V/I."
+    },
+    {
+     "option_index": 2,
+     "option_text": "14 ohm",
+     "reason": "«14 ohm» هذا ناتج جمع 12 + 2 لا قسمة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 ohm",
+     "reason": "«2 ohm» هذه شدة التيار لا المقاومة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "6 ohm",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, dI/dt equals:",
+   "source_pages": "page 130",
+   "options": [
+    "1 A/sec",
+    "−½ A/sec",
+    "½ A/sec",
+    "−2 A/sec"
+   ],
+   "correct_index": 1,
+   "answer": "−½ A/sec",
+   "explanation": "مثال ٦ صفحة ١٣١: شدة التيار تتناقص بمعدل ½ A/sec فـdI/dt = −½.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1 A/sec",
+     "reason": "«1 A/sec» هذا dV/dt لا dI/dt."
+    },
+    {
+     "option_index": 2,
+     "option_text": "½ A/sec",
+     "reason": "«½ A/sec» الإشارة سالبة لأن التيار يتناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−2 A/sec",
+     "reason": "«−2 A/sec» هذه شدة التيار لا معدلها."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−½ A/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, dR/dt equals:",
+   "source_pages": "page 131",
+   "options": [
+    "1 ohm/sec",
+    "4 ohm/sec",
+    "2 ohm/sec",
+    "−2 ohm/sec"
+   ],
+   "correct_index": 2,
+   "answer": "2 ohm/sec",
+   "explanation": "مثال ٦ صفحة ١٣١: 1 = 2 dR/dt + 6(−½) فـ2 dR/dt = 4 وdR/dt = 2 ohm/sec.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1 ohm/sec",
+     "reason": "«1 ohm/sec» هذا dV/dt لا dR/dt."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4 ohm/sec",
+     "reason": "«4 ohm/sec» هذا 2 dR/dt قبل القسمة على 2."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−2 ohm/sec",
+     "reason": "«−2 ohm/sec» الإشارة موجبة لأن R يزيد."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2 ohm/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 6, dI/dt equals:",
+   "source_pages": "page 131",
+   "options": [
+    "−1/3 A/sec",
+    "3 A/sec",
+    "1 A/sec",
+    "1/3 A/sec"
+   ],
+   "correct_index": 3,
+   "answer": "1/3 A/sec",
+   "explanation": "تدريب ٦ صفحة ١٣١: التيار يزيد بمعدل 1/3 A/sec فـdI/dt = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1/3 A/sec",
+     "reason": "«−1/3 A/sec» الإشارة موجبة لأن التيار يزيد."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3 A/sec",
+     "reason": "«3 A/sec» مقلوب الناتج."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 A/sec",
+     "reason": "«1 A/sec» القيمة لا تطابق المعطى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1/3 A/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 6, dR/dt equals:",
+   "source_pages": "page 131",
+   "options": [
+    "−½ ohm/sec",
+    "½ ohm/sec",
+    "−2 ohm/sec",
+    "2 ohm/sec"
+   ],
+   "correct_index": 0,
+   "answer": "−½ ohm/sec",
+   "explanation": "تدريب ٦ صفحة ١٣١: 1 = 2 dR/dt + 6(1/3) = 2 dR/dt + 2 فـdR/dt = −½ ohm/sec.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "½ ohm/sec",
+     "reason": "«½ ohm/sec» الإشارة سالبة لأن R يتناقص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2 ohm/sec",
+     "reason": "«−2 ohm/sec» لم تُقسم على 2 بعد الطرح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 ohm/sec",
+     "reason": "«2 ohm/sec» هذه حالة تناقص التيار لا زيادته."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−½ ohm/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, dV/dt equals:",
+   "source_pages": "page 130",
+   "options": [
+    "−1 volt/sec",
+    "1 volt/sec",
+    "12 volt/sec",
+    "2 volt/sec"
+   ],
+   "correct_index": 1,
+   "answer": "1 volt/sec",
+   "explanation": "مثال ٦ صفحة ١٣١: فرق الجهد يزيد بمعدل 1 volt/sec فـdV/dt = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1 volt/sec",
+     "reason": "«−1 volt/sec» الإشارة موجبة لأن الجهد يزيد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "12 volt/sec",
+     "reason": "«12 volt/sec» هذه قيمة V لا معدلها."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 volt/sec",
+     "reason": "«2 volt/sec» هذه R لا dV/dt."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1 volt/sec",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 5, the term ½ sin C [a db/dt + b da/dt] comes from differentiating:",
+   "source_pages": "page 130",
+   "options": [
+    "the constant ½",
+    "the angle C",
+    "the product a·b",
+    "sin C"
+   ],
+   "correct_index": 2,
+   "answer": "the product a·b",
+   "explanation": "مثال ٥ صفحة ١٣٠: الحد ½ sinC[a db/dt + b da/dt] ناتج من اشتقاق حاصل الضرب a·b.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the constant ½",
+     "reason": "«the constant ½» الثابت لا يُشتق إلى حد."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the angle C",
+     "reason": "«the angle C» الزاوية تُشتق في الحد الأول لا هذا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "sin C",
+     "reason": "«sin C» الزاوية لها حدها المستقل في المعادلة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the product a·b",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 5, the constant area gives the relation:",
+   "source_pages": "page 130",
+   "options": [
+    "a + b = 48",
+    "a − b = 48",
+    "a/b = 48",
+    "ab = 48"
+   ],
+   "correct_index": 3,
+   "answer": "ab = 48",
+   "explanation": "تدريب ٥ صفحة ١٣٠: المساحة الثابتة ½ab = 24 تعطي ab = 48.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a + b = 48",
+     "reason": "«a + b = 48» الجمع خطأ، وثبات المساحة يعطي حاصل ضرب."
+    },
+    {
+     "option_index": 1,
+     "option_text": "a − b = 48",
+     "reason": "«a − b = 48» الطرح خطأ، وثبات المساحة يعطي حاصل ضرب ab."
+    },
+    {
+     "option_index": 2,
+     "option_text": "a/b = 48",
+     "reason": "«a/b = 48» النسبة لا تنتج من ثبات المساحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "ab = 48",
+    "page": "130"
+   }
+  },
+  {
+   "id": "pm-c1-l19-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 5, A = ½ab sin C.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 5, dA/dt = 5 + √3/2.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 5, when each side is 10 cm the triangle is equilateral.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 5, da/dt = −0.75 cm/sec.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 5, the angle A decreases at 0.12 rad/sec.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the critical thinking, at x = π/3 the tangent increases 8 times as fast as the sine.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the critical thinking, the cosine decreases 3/8 times the increase of the tangent at x = π/6.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, V = I × R.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, R = 6 ohm when V = 12 and I = 2.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, dR/dt = 2 ohm/sec.",
+   "source_pages": "page 131",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣١."
+  },
+  {
+   "id": "pm-c1-l19-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 6, dR/dt = ½ ohm/sec.",
+   "source_pages": "page 131",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الناتج −½ أوم/ثانية، صفحة ١٣١."
+  },
+  {
+   "id": "pm-c1-l19-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 5, sin C = √3/2 at C = π/3.",
+   "source_pages": "page 130",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 5: A = ½ab sin ..........",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "C",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 5: da/dt = .......... cm/sec",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "0.1",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 5: dC/dt = 1/.......... rad/sec",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "5",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 5: dA/dt = 5 + √3/..........",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 5: ab = ..........",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "48",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 5: da/dt = −0.75 cm/sec",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "−0.75",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 5: dA/dt = −.......... rad/sec",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "0.12",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 6: R = .......... ohm",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "6",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 6: dR/dt = .......... ohm/sec",
+   "source_pages": "page 131",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٣١."
+  },
+  {
+   "id": "pm-c1-l19-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 6: dR/dt = −.......... ohm/sec",
+   "source_pages": "page 131",
+   "options": [],
+   "answers": "1/2",
+   "explanation": "صفحة ١٣١."
+  },
+  {
+   "id": "pm-c1-l19-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The derivative of tan x with respect to time = .......... × dx/dt",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "sec²x",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The derivative of cos x with respect to time = .......... × dx/dt",
+   "source_pages": "page 130",
+   "options": [],
+   "answers": "−sin x",
+   "explanation": "صفحة ١٣٠."
+  },
+  {
+   "id": "pm-c1-l19-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 5: find the rate of change of the area of the triangle.",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "A = ½ab sin C، وبالتفاضل بالنسبة إلى الزمن: dA/dt = ½ab cos C dC/dt + ½ sin C[a db/dt + b da/dt]. وبالتعويض a = b = 10 وda/dt = db/dt = 0.1 وdC/dt = 1/5 وC = π/3 (cos C = ½ وsin C = √3/2): dA/dt = ½(100)(½)(1/5) + ½(√3/2)(2) = 5 + √3/2 ≈ 5.866 سم²/ثانية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣٠. التصحيح: 5 + √3/2."
+  },
+  {
+   "id": "pm-c1-l19-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Try to solve 5: find the rate of change of a and of the angle A.",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "المساحة ثابتة: ½ab = 24 إذن ab = 48، وعند b = 8 يكون a = 6. بالتفاضل: a db/dt + b da/dt = 0 إذن 6(1) + 8 da/dt = 0 ومنها da/dt = −0.75 سم/ث. وللزاوية: tan A = a/b، فـsec²A dA/dt = (b da/dt − a db/dt)/b² = (8(−0.75) − 6)/64 = −12/64، وsec²A = 1 + 36/64 = 25/16، إذن dA/dt = (−12/64)(16/25) = −0.12 راديان/ث.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "حاول ٥ صفحة ١٣٠. التصحيح: −0.75 سم/ث و−0.12 راديان/ث."
+  },
+  {
+   "id": "pm-c1-l19-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the critical thinking part (a): why do sine and tangent increase at the same rate when x = 0?",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "لأن معدل زيادة الجيب هو cos x dx/dt ومعدل زيادة الظل هو sec²x dx/dt. وعند x = 0 يكون cos 0 = 1 وsec²0 = 1، فالمعدلان متساويان ويساويان dx/dt.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣٠. التصحيح: cos 0 = sec²0 = 1."
+  },
+  {
+   "id": "pm-c1-l19-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the critical thinking part (b): why is the tangent rate 8 times the sine rate at x = π/3?",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "النسبة بين معدلي الظل والجيب هي sec²x/cos x = 1/cos³x. وعند x = π/3 يكون cos x = ½، إذن النسبة = 1/(1/2)³ = 8.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣٠. التصحيح: 1/cos³x = 8."
+  },
+  {
+   "id": "pm-c1-l19-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the critical thinking part (c): why does the cosine decrease at 3/8 of the tangent increase at x = π/6?",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "معدل تناقص جيب التمام = sin x dx/dt = ½ dx/dt عند x = π/6، ومعدل زيادة الظل = sec²x dx/dt = 4/3 dx/dt. والنسبة بينهما (½)/(4/3) = 3/8.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣٠. التصحيح: النسبة 3/8."
+  },
+  {
+   "id": "pm-c1-l19-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 6: find the rate of change of the resistance.",
+   "source_pages": "page 131",
+   "options": [],
+   "correct_answer": "V = I × R، وبالتفاضل بالنسبة إلى الزمن: dV/dt = I dR/dt + R dI/dt. وعند V = 12 وI = 2 يكون R = 12/2 = 6 أوم، وdV/dt = 1 وdI/dt = −½. إذن 1 = 2 dR/dt + 6(−½) = 2 dR/dt − 3، ومنها dR/dt = 2 أوم/ثانية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحتي ١٣٠ و١٣١. التصحيح: 2 أوم/ث."
+  },
+  {
+   "id": "pm-c1-l19-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Try to solve 6.",
+   "source_pages": "page 131",
+   "options": [],
+   "correct_answer": "بنفس العلاقة: 1 = 2 dR/dt + 6(1/3) = 2 dR/dt + 2، إذن dR/dt = −½ أوم/ثانية، أي أن المقاومة تتناقص.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "حاول ٦ صفحة ١٣١. التصحيح: −½ أوم/ث."
+  },
+  {
+   "id": "pm-c1-l19-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Example 5, why do we need both dC/dt and the rates of the two sides?",
+   "source_pages": "page 130",
+   "options": [],
+   "correct_answer": "لأن مساحة المثلث تعتمد على ثلاثة متغيرات: الضلعين a وb والزاوية C بينهما. فأي تغير في أحدها يغير المساحة، لذلك تحتاج صيغة dA/dt إلى dC/dt وda/dt وdb/dt جميعًا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣٠. التصحيح: اعتماد المساحة على ثلاثة متغيرات."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c1-l19-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, the area of the triangle is:",
+      "source_pages": "page 130",
+      "options": [
+       "A = ½ab sin C",
+       "A = ab sin C",
+       "A = ½ab cos C",
+       "A = ½(a + b) sin C"
+      ],
+      "correct_index": 0,
+      "answer": "A = ½ab sin C",
+      "explanation": "مثال ٥ صفحة ١٣٠: مساحة المثلث A = ½ab sin C بضلعين والزاوية المحصورة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "A = ab sin C",
+        "reason": "«A = ab sin C» المعامل ½ ناقص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "A = ½ab cos C",
+        "reason": "«A = ½ab cos C» جيب التمام لا يعطي المساحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A = ½(a + b) sin C",
+        "reason": "«A = ½(a + b) sin C» الجمع بدل الضرب خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "A = ½ab sin C",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, dA/dt equals:",
+      "source_pages": "page 130",
+      "options": [
+       "√3/2",
+       "10 + √3",
+       "5 + √3/2",
+       "5 − √3/2"
+      ],
+      "correct_index": 2,
+      "answer": "5 + √3/2",
+      "explanation": "مثال ٥ صفحة ١٣٠: dA/dt = ½(100)(½)(1/5) + ½(√3/2)(2) = 5 + √3/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "√3/2",
+        "reason": "«√3/2» الحد الأول 5 ناقص."
+       },
+       {
+        "option_index": 1,
+        "option_text": "10 + √3",
+        "reason": "«10 + √3» ضرب خطأ للأبعاد."
+       },
+       {
+        "option_index": 3,
+        "option_text": "5 − √3/2",
+        "reason": "«5 − √3/2» الإشارة موجبة، والمساحة تزيد."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "5 + √3/2",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 5, sec²A when a = 6 and b = 8 equals:",
+      "source_pages": "page 130",
+      "options": [
+       "25/16",
+       "9/16",
+       "16/25",
+       "5/4"
+      ],
+      "correct_index": 0,
+      "answer": "25/16",
+      "explanation": "تدريب ٥ صفحة ١٣٠: tan A = 6/8 فـsec²A = 1 + 36/64 = 25/16.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "9/16",
+        "reason": "«9/16» هذا sin²A لا sec²A."
+       },
+       {
+        "option_index": 2,
+        "option_text": "16/25",
+        "reason": "«16/25» هذا مقلوب القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/4",
+        "reason": "«5/4» هذا sec A لا sec²A."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "25/16",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 6, the relation between V, I and R is:",
+      "source_pages": "page 130",
+      "options": [
+       "R = V × I",
+       "I = V × R",
+       "V = I × R",
+       "V = I / R"
+      ],
+      "correct_index": 2,
+      "answer": "V = I × R",
+      "explanation": "مثال ٦ صفحة ١٣١: قانون أوم V = I × R.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R = V × I",
+        "reason": "«R = V × I» قانون أوم يعطي R بالقسمة على شدة التيار لا بالضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "I = V × R",
+        "reason": "«I = V × R» I = V/R لا V×R."
+       },
+       {
+        "option_index": 3,
+        "option_text": "V = I / R",
+        "reason": "«V = I / R» القسمة خطأ، والقانون ضرب."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "V = I × R",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 6, dR/dt equals:",
+      "source_pages": "page 131",
+      "options": [
+       "−½ ohm/sec",
+       "½ ohm/sec",
+       "−2 ohm/sec",
+       "2 ohm/sec"
+      ],
+      "correct_index": 0,
+      "answer": "−½ ohm/sec",
+      "explanation": "تدريب ٦ صفحة ١٣١: 1 = 2 dR/dt + 6(1/3) = 2 dR/dt + 2 فـdR/dt = −½ ohm/sec.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "½ ohm/sec",
+        "reason": "«½ ohm/sec» الإشارة سالبة لأن R يتناقص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2 ohm/sec",
+        "reason": "«−2 ohm/sec» لم تُقسم على 2 بعد الطرح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 ohm/sec",
+        "reason": "«2 ohm/sec» هذه حالة تناقص التيار لا زيادته."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−½ ohm/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 5, when each side is 10 cm the triangle is equilateral.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, R = 6 ohm when V = 12 and I = 2.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 5: dC/dt = 1/.......... rad/sec",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "5",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 6: dR/dt = .......... ohm/sec",
+      "source_pages": "page 131",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٣١."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the critical thinking part (a): why do sine and tangent increase at the same rate when x = 0?",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "لأن معدل زيادة الجيب هو cos x dx/dt ومعدل زيادة الظل هو sec²x dx/dt. وعند x = 0 يكون cos 0 = 1 وsec²0 = 1، فالمعدلان متساويان ويساويان dx/dt.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣٠. التصحيح: cos 0 = sec²0 = 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l19-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, da/dt and db/dt equal:",
+      "source_pages": "page 130",
+      "options": [
+       "10 cm/sec",
+       "0.1 cm/sec",
+       "1 cm/sec",
+       "0.01 cm/sec"
+      ],
+      "correct_index": 1,
+      "answer": "0.1 cm/sec",
+      "explanation": "مثال ٥ صفحة ١٣٠: كل ضلع يزيد بمعدل 0.1 cm/sec أي da/dt = db/dt = 0.1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10 cm/sec",
+        "reason": "«10 cm/sec» القيمة أكبر من المعطى."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 cm/sec",
+        "reason": "«1 cm/sec» المعدل المعطى 0.1 لا 1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.01 cm/sec",
+        "reason": "«0.01 cm/sec» القيمة أقل من المعطى بعشر مرات."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0.1 cm/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, dA/dt is approximately:",
+      "source_pages": "page 130",
+      "options": [
+       "6.866 cm²/sec",
+       "4.866 cm²/sec",
+       "8.66 cm²/sec",
+       "5.866 cm²/sec"
+      ],
+      "correct_index": 3,
+      "answer": "5.866 cm²/sec",
+      "explanation": "مثال ٥ صفحة ١٣٠: dA/dt = 5 + √3/2 ≈ 5.866 cm²/sec.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6.866 cm²/sec",
+        "reason": "«6.866 cm²/sec» زيادة خطأ بمقدار 1."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4.866 cm²/sec",
+        "reason": "«4.866 cm²/sec» نقص خطأ بمقدار 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "8.66 cm²/sec",
+        "reason": "«8.66 cm²/sec» لم تُجمع الحدود كما في الحل."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "5.866 cm²/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the critical thinking, the derivative of sin x with respect to time is:",
+      "source_pages": "page 130",
+      "options": [
+       "sec²x dx/dt",
+       "cos x dx/dt",
+       "sin x dx/dt",
+       "−cos x dx/dt"
+      ],
+      "correct_index": 1,
+      "answer": "cos x dx/dt",
+      "explanation": "التفكير الناقد صفحة ١٣٠: مشتقة sin x بالنسبة للزمن = cos x dx/dt بقاعدة السلسلة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "sec²x dx/dt",
+        "reason": "«sec²x dx/dt» هذه مشتقة tan لا sin."
+       },
+       {
+        "option_index": 2,
+        "option_text": "sin x dx/dt",
+        "reason": "«sin x dx/dt» الدالة نفسها بدل مشتقتها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−cos x dx/dt",
+        "reason": "«−cos x dx/dt» الإشارة سالبة خطأ، ومشتقة sin موجبة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "cos x dx/dt",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 6, after differentiating we get:",
+      "source_pages": "page 130",
+      "options": [
+       "dV/dt = I dI/dt + R dR/dt",
+       "dV/dt = R dR/dt",
+       "dV/dt = I dR/dt",
+       "dV/dt = I dR/dt + R dI/dt"
+      ],
+      "correct_index": 3,
+      "answer": "dV/dt = I dR/dt + R dI/dt",
+      "explanation": "مثال ٦ صفحة ١٣١: باشتقاق V = I×R بالنسبة للزمن نحصل على dV/dt = I dR/dt + R dI/dt.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "dV/dt = I dI/dt + R dR/dt",
+        "reason": "«dV/dt = I dI/dt + R dR/dt» المشتقتان مبدلتان بين الحدين."
+       },
+       {
+        "option_index": 1,
+        "option_text": "dV/dt = R dR/dt",
+        "reason": "«dV/dt = R dR/dt» حد I dR/dt ناقص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "dV/dt = I dR/dt",
+        "reason": "«dV/dt = I dR/dt» حد R dI/dt ناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "dV/dt = I dR/dt + R dI/dt",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, dV/dt equals:",
+      "source_pages": "page 130",
+      "options": [
+       "−1 volt/sec",
+       "1 volt/sec",
+       "12 volt/sec",
+       "2 volt/sec"
+      ],
+      "correct_index": 1,
+      "answer": "1 volt/sec",
+      "explanation": "مثال ٦ صفحة ١٣١: فرق الجهد يزيد بمعدل 1 volt/sec فـdV/dt = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1 volt/sec",
+        "reason": "«−1 volt/sec» الإشارة موجبة لأن الجهد يزيد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "12 volt/sec",
+        "reason": "«12 volt/sec» هذه قيمة V لا معدلها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 volt/sec",
+        "reason": "«2 volt/sec» هذه R لا dV/dt."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1 volt/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 5, da/dt = −0.75 cm/sec.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, dR/dt = 2 ohm/sec.",
+      "source_pages": "page 131",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣١."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 5: dA/dt = 5 + √3/..........",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 6: dR/dt = −.......... ohm/sec",
+      "source_pages": "page 131",
+      "options": [],
+      "answers": "1/2",
+      "explanation": "صفحة ١٣١."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the critical thinking part (b): why is the tangent rate 8 times the sine rate at x = π/3?",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "النسبة بين معدلي الظل والجيب هي sec²x/cos x = 1/cos³x. وعند x = π/3 يكون cos x = ½، إذن النسبة = 1/(1/2)³ = 8.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣٠. التصحيح: 1/cos³x = 8."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l19-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, dC/dt equals:",
+      "source_pages": "page 130",
+      "options": [
+       "5 rad/sec",
+       "1 rad/sec",
+       "1/5 rad/sec",
+       "1/10 rad/sec"
+      ],
+      "correct_index": 2,
+      "answer": "1/5 rad/sec",
+      "explanation": "مثال ٥ صفحة ١٣٠: الزاوية تزيد بمعدل 1/5 rad/sec.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5 rad/sec",
+        "reason": "«5 rad/sec» مقلوب الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 rad/sec",
+        "reason": "«1 rad/sec» القيمة لا تطابق المعطى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/10 rad/sec",
+        "reason": "«1/10 rad/sec» هذا معدل الضلعين لا الزاوية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1/5 rad/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 5, the area of the triangle is constant and equals:",
+      "source_pages": "page 130",
+      "options": [
+       "24 cm²",
+       "48 cm²",
+       "12 cm²",
+       "8 cm²"
+      ],
+      "correct_index": 0,
+      "answer": "24 cm²",
+      "explanation": "تدريب ٥ صفحة ١٣٠: مساحة المثلث ثابتة وتساوي 24 سم².",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "48 cm²",
+        "reason": "«48 cm²» هذه قيمة ab لا المساحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "12 cm²",
+        "reason": "«12 cm²» نصف القيمة المعطاة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "8 cm²",
+        "reason": "«8 cm²» القيمة لا تطابق المعطى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "24 cm²",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the critical thinking, the derivative of tan x with respect to time is:",
+      "source_pages": "page 130",
+      "options": [
+       "−sin x dx/dt",
+       "sec x tan x",
+       "sec²x dx/dt",
+       "cos x dx/dt"
+      ],
+      "correct_index": 2,
+      "answer": "sec²x dx/dt",
+      "explanation": "التفكير الناقد صفحة ١٣٠: مشتقة tan x بالنسبة للزمن = sec²x dx/dt.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−sin x dx/dt",
+        "reason": "«−sin x dx/dt» هذه مشتقة cos."
+       },
+       {
+        "option_index": 1,
+        "option_text": "sec x tan x",
+        "reason": "«sec x tan x» ينقصها الضرب في dx/dt."
+       },
+       {
+        "option_index": 3,
+        "option_text": "cos x dx/dt",
+        "reason": "«cos x dx/dt» هذه مشتقة sin."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "sec²x dx/dt",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, R when V = 12 and I = 2 equals:",
+      "source_pages": "page 130",
+      "options": [
+       "6 ohm",
+       "24 ohm",
+       "14 ohm",
+       "2 ohm"
+      ],
+      "correct_index": 0,
+      "answer": "6 ohm",
+      "explanation": "مثال ٦ صفحة ١٣١: R = V/I = 12/2 = 6 أوم.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "24 ohm",
+        "reason": "«24 ohm» هذا V×I لا V/I."
+       },
+       {
+        "option_index": 2,
+        "option_text": "14 ohm",
+        "reason": "«14 ohm» هذا ناتج جمع 12 + 2 لا قسمة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 ohm",
+        "reason": "«2 ohm» هذه شدة التيار لا المقاومة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "6 ohm",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 5, the term ½ sin C [a db/dt + b da/dt] comes from differentiating:",
+      "source_pages": "page 130",
+      "options": [
+       "the constant ½",
+       "the angle C",
+       "the product a·b",
+       "sin C"
+      ],
+      "correct_index": 2,
+      "answer": "the product a·b",
+      "explanation": "مثال ٥ صفحة ١٣٠: الحد ½ sinC[a db/dt + b da/dt] ناتج من اشتقاق حاصل الضرب a·b.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the constant ½",
+        "reason": "«the constant ½» الثابت لا يُشتق إلى حد."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the angle C",
+        "reason": "«the angle C» الزاوية تُشتق في الحد الأول لا هذا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "sin C",
+        "reason": "«sin C» الزاوية لها حدها المستقل في المعادلة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the product a·b",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 5, the angle A decreases at 0.12 rad/sec.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 6, dR/dt = ½ ohm/sec.",
+      "source_pages": "page 131",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الناتج −½ أوم/ثانية، صفحة ١٣١."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 5: ab = ..........",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "48",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The derivative of tan x with respect to time = .......... × dx/dt",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "sec²x",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the critical thinking part (c): why does the cosine decrease at 3/8 of the tangent increase at x = π/6?",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "معدل تناقص جيب التمام = sin x dx/dt = ½ dx/dt عند x = π/6، ومعدل زيادة الظل = sec²x dx/dt = 4/3 dx/dt. والنسبة بينهما (½)/(4/3) = 3/8.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣٠. التصحيح: النسبة 3/8."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l19-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, when each side is 10 cm the triangle is:",
+      "source_pages": "page 130",
+      "options": [
+       "right-angled",
+       "isosceles only",
+       "scalene",
+       "equilateral"
+      ],
+      "correct_index": 3,
+      "answer": "equilateral",
+      "explanation": "مثال ٥ صفحة ١٣٠: عندما يتساوى الضلعان والزاوية المحصورة 60° يكون المثلث متساوي الأضلاع.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "right-angled",
+        "reason": "«right-angled» الزاوية 60° لا 90°."
+       },
+       {
+        "option_index": 1,
+        "option_text": "isosceles only",
+        "reason": "«isosceles only» الكتاب يذكر أنه متساوي الأضلاع."
+       },
+       {
+        "option_index": 2,
+        "option_text": "scalene",
+        "reason": "«scalene» الأضلاع متساوية لا مختلفة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "equilateral",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 5, when b = 8 cm the value of a is:",
+      "source_pages": "page 130",
+      "options": [
+       "8 cm",
+       "6 cm",
+       "3 cm",
+       "4 cm"
+      ],
+      "correct_index": 1,
+      "answer": "6 cm",
+      "explanation": "تدريب ٥ صفحة ١٣٠: ½ab = 24 أي ab = 48 وعند b=8 يكون a=6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8 cm",
+        "reason": "«8 cm» هذه قيمة b لا a."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3 cm",
+        "reason": "«3 cm» قسمة 48 على 8 لا تعطي 3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4 cm",
+        "reason": "«4 cm» قسمة 48 على 8 تعطي 6 لا 4."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "6 cm",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the critical thinking (a), at x = 0 the rates of sine and tangent are:",
+      "source_pages": "page 130",
+      "options": [
+       "different by 2",
+       "infinite",
+       "zero",
+       "equal"
+      ],
+      "correct_index": 3,
+      "answer": "equal",
+      "explanation": "التفكير الناقد (أ) صفحة ١٣٠: عند x=0 يكون cos 0 = 1 وsec²0 = 1 فالمعدلان متساويان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "different by 2",
+        "reason": "«different by 2» الفرق صفر لا 2."
+       },
+       {
+        "option_index": 1,
+        "option_text": "infinite",
+        "reason": "«infinite» القيمتان منتهيتان عند x=0."
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "«zero» المعدلان يساويان dx/dt لا صفرًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "equal",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, dI/dt equals:",
+      "source_pages": "page 130",
+      "options": [
+       "1 A/sec",
+       "−½ A/sec",
+       "½ A/sec",
+       "−2 A/sec"
+      ],
+      "correct_index": 1,
+      "answer": "−½ A/sec",
+      "explanation": "مثال ٦ صفحة ١٣١: شدة التيار تتناقص بمعدل ½ A/sec فـdI/dt = −½.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1 A/sec",
+        "reason": "«1 A/sec» هذا dV/dt لا dI/dt."
+       },
+       {
+        "option_index": 2,
+        "option_text": "½ A/sec",
+        "reason": "«½ A/sec» الإشارة سالبة لأن التيار يتناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−2 A/sec",
+        "reason": "«−2 A/sec» هذه شدة التيار لا معدلها."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−½ A/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 5, the constant area gives the relation:",
+      "source_pages": "page 130",
+      "options": [
+       "a + b = 48",
+       "a − b = 48",
+       "a/b = 48",
+       "ab = 48"
+      ],
+      "correct_index": 3,
+      "answer": "ab = 48",
+      "explanation": "تدريب ٥ صفحة ١٣٠: المساحة الثابتة ½ab = 24 تعطي ab = 48.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a + b = 48",
+        "reason": "«a + b = 48» الجمع خطأ، وثبات المساحة يعطي حاصل ضرب."
+       },
+       {
+        "option_index": 1,
+        "option_text": "a − b = 48",
+        "reason": "«a − b = 48» الطرح خطأ، وثبات المساحة يعطي حاصل ضرب ab."
+       },
+       {
+        "option_index": 2,
+        "option_text": "a/b = 48",
+        "reason": "«a/b = 48» النسبة لا تنتج من ثبات المساحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "ab = 48",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the critical thinking, at x = π/3 the tangent increases 8 times as fast as the sine.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 5, sin C = √3/2 at C = π/3.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 5: da/dt = −0.75 cm/sec",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "−0.75",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The derivative of cos x with respect to time = .......... × dx/dt",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "−sin x",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 6: find the rate of change of the resistance.",
+      "source_pages": "page 131",
+      "options": [],
+      "correct_answer": "V = I × R، وبالتفاضل بالنسبة إلى الزمن: dV/dt = I dR/dt + R dI/dt. وعند V = 12 وI = 2 يكون R = 12/2 = 6 أوم، وdV/dt = 1 وdI/dt = −½. إذن 1 = 2 dR/dt + 6(−½) = 2 dR/dt − 3، ومنها dR/dt = 2 أوم/ثانية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحتي ١٣٠ و١٣١. التصحيح: 2 أوم/ث."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l19-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, at that moment C equals:",
+      "source_pages": "page 130",
+      "options": [
+       "π/3",
+       "π/4",
+       "π/6",
+       "π/2"
+      ],
+      "correct_index": 0,
+      "answer": "π/3",
+      "explanation": "مثال ٥ صفحة ١٣٠: في المثلث المتساوي الأضلاع C = π/3.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "π/4",
+        "reason": "«π/4» الزاوية 45° لا تحقق تساوي الأضلاع."
+       },
+       {
+        "option_index": 2,
+        "option_text": "π/6",
+        "reason": "«π/6» الزاوية 30° لا تحقق تساوي الأضلاع."
+       },
+       {
+        "option_index": 3,
+        "option_text": "π/2",
+        "reason": "«π/2» الزاوية القائمة لا تحقق تساوي الأضلاع."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "π/3",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 5, da/dt equals:",
+      "source_pages": "page 130",
+      "options": [
+       "−1 cm/sec",
+       "−6 cm/sec",
+       "−0.75 cm/sec",
+       "0.75 cm/sec"
+      ],
+      "correct_index": 2,
+      "answer": "−0.75 cm/sec",
+      "explanation": "تدريب ٥ صفحة ١٣٠: a db/dt + b da/dt = 0 أي 6(1) + 8 da/dt = 0 فـda/dt = −0.75.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1 cm/sec",
+        "reason": "«−1 cm/sec» هذا db/dt لا da/dt."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−6 cm/sec",
+        "reason": "«−6 cm/sec» القسمة على b=8 ناقصة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.75 cm/sec",
+        "reason": "«0.75 cm/sec» الإشارة سالبة لأن a تنقص عندما يزيد b."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−0.75 cm/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the critical thinking (b), at x = π/3 the ratio sec²x/cos x equals:",
+      "source_pages": "page 130",
+      "options": [
+       "8",
+       "2",
+       "4",
+       "1/8"
+      ],
+      "correct_index": 0,
+      "answer": "8",
+      "explanation": "التفكير الناقد (ب) صفحة ١٣٠: sec²(π/3)/cos(π/3) = 4 ÷ ½ = 8.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "«2» هذا 1/cos لا sec²/cos."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "«4» هذا sec²x وحده."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/8",
+        "reason": "«1/8» مقلوب الناتج الصحيح."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "8",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, dR/dt equals:",
+      "source_pages": "page 131",
+      "options": [
+       "1 ohm/sec",
+       "4 ohm/sec",
+       "2 ohm/sec",
+       "−2 ohm/sec"
+      ],
+      "correct_index": 2,
+      "answer": "2 ohm/sec",
+      "explanation": "مثال ٦ صفحة ١٣١: 1 = 2 dR/dt + 6(−½) فـ2 dR/dt = 4 وdR/dt = 2 ohm/sec.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1 ohm/sec",
+        "reason": "«1 ohm/sec» هذا dV/dt لا dR/dt."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4 ohm/sec",
+        "reason": "«4 ohm/sec» هذا 2 dR/dt قبل القسمة على 2."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−2 ohm/sec",
+        "reason": "«−2 ohm/sec» الإشارة موجبة لأن R يزيد."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2 ohm/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 5, A = ½ab sin C.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the critical thinking, the cosine decreases 3/8 times the increase of the tangent at x = π/6.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 5: A = ½ab sin ..........",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "C",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 5: dA/dt = −.......... rad/sec",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "0.12",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 5: find the rate of change of the area of the triangle.",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "A = ½ab sin C، وبالتفاضل بالنسبة إلى الزمن: dA/dt = ½ab cos C dC/dt + ½ sin C[a db/dt + b da/dt]. وبالتعويض a = b = 10 وda/dt = db/dt = 0.1 وdC/dt = 1/5 وC = π/3 (cos C = ½ وsin C = √3/2): dA/dt = ½(100)(½)(1/5) + ½(√3/2)(2) = 5 + √3/2 ≈ 5.866 سم²/ثانية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣٠. التصحيح: 5 + √3/2."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Try to solve 6.",
+      "source_pages": "page 131",
+      "options": [],
+      "correct_answer": "بنفس العلاقة: 1 = 2 dR/dt + 6(1/3) = 2 dR/dt + 2، إذن dR/dt = −½ أوم/ثانية، أي أن المقاومة تتناقص.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "حاول ٦ صفحة ١٣١. التصحيح: −½ أوم/ث."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l19-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l19-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 5, cos C equals:",
+      "source_pages": "page 130",
+      "options": [
+       "1",
+       "½",
+       "√3/2",
+       "1/√2"
+      ],
+      "correct_index": 1,
+      "answer": "½",
+      "explanation": "مثال ٥ صفحة ١٣٠: cos(π/3) = ½.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» cos 0 يساوي 1، والزاوية هنا π/3 لا صفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "√3/2",
+        "reason": "«√3/2» هذا sin(π/3) لا cos."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/√2",
+        "reason": "«1/√2» هذا cos(π/4)."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "½",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 5, dA/dt (the angle A) equals:",
+      "source_pages": "page 130",
+      "options": [
+       "0.12 rad/sec",
+       "−1.2 rad/sec",
+       "−0.25 rad/sec",
+       "−0.12 rad/sec"
+      ],
+      "correct_index": 3,
+      "answer": "−0.12 rad/sec",
+      "explanation": "تدريب ٥ صفحة ١٣٠: sec²A dA/dt = (b da/dt − a db/dt)/b² فـdA/dt = −0.12 rad/sec.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.12 rad/sec",
+        "reason": "«0.12 rad/sec» الإشارة سالبة لأن الزاوية تنقص."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−1.2 rad/sec",
+        "reason": "«−1.2 rad/sec» القسمة على 10 خطأ في تبسيط الكسر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−0.25 rad/sec",
+        "reason": "«−0.25 rad/sec» القسمة على sec²A ناقصة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−0.12 rad/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the critical thinking (c), at x = π/6 the ratio of cosine decrease to tangent increase equals:",
+      "source_pages": "page 130",
+      "options": [
+       "2",
+       "3/8",
+       "8/3",
+       "1/2"
+      ],
+      "correct_index": 1,
+      "answer": "3/8",
+      "explanation": "التفكير الناقد (ج) صفحة ١٣٠: نقصان جيب التمام sin x dx/dt = ½dx/dt، وزيادة الظل sec²x dx/dt = 4/3 dx/dt، والنسبة 3/8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "«2» القيمة لا تساوي (½)/(4/3)."
+       },
+       {
+        "option_index": 2,
+        "option_text": "8/3",
+        "reason": "«8/3» هذه نسبة زيادة الظل إلى نقصان الجيب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "«1/2» هذا معامل نقصان الجيب وحده."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3/8",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 6, dI/dt equals:",
+      "source_pages": "page 131",
+      "options": [
+       "−1/3 A/sec",
+       "3 A/sec",
+       "1 A/sec",
+       "1/3 A/sec"
+      ],
+      "correct_index": 3,
+      "answer": "1/3 A/sec",
+      "explanation": "تدريب ٦ صفحة ١٣١: التيار يزيد بمعدل 1/3 A/sec فـdI/dt = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1/3 A/sec",
+        "reason": "«−1/3 A/sec» الإشارة موجبة لأن التيار يزيد."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3 A/sec",
+        "reason": "«3 A/sec» مقلوب الناتج."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 A/sec",
+        "reason": "«1 A/sec» القيمة لا تطابق المعطى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1/3 A/sec",
+       "page": "130"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 5, dA/dt = 5 + √3/2.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, V = I × R.",
+      "source_pages": "page 130",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 5: da/dt = .......... cm/sec",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "0.1",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 6: R = .......... ohm",
+      "source_pages": "page 130",
+      "options": [],
+      "answers": "6",
+      "explanation": "صفحة ١٣٠."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Try to solve 5: find the rate of change of a and of the angle A.",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "المساحة ثابتة: ½ab = 24 إذن ab = 48، وعند b = 8 يكون a = 6. بالتفاضل: a db/dt + b da/dt = 0 إذن 6(1) + 8 da/dt = 0 ومنها da/dt = −0.75 سم/ث. وللزاوية: tan A = a/b، فـsec²A dA/dt = (b da/dt − a db/dt)/b² = (8(−0.75) − 6)/64 = −12/64، وsec²A = 1 + 36/64 = 25/16، إذن dA/dt = (−12/64)(16/25) = −0.12 راديان/ث.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "حاول ٥ صفحة ١٣٠. التصحيح: −0.75 سم/ث و−0.12 راديان/ث."
+     }
+    },
+    {
+     "question_id": "pm-c1-l19-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l19-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Example 5, why do we need both dC/dt and the rates of the two sides?",
+      "source_pages": "page 130",
+      "options": [],
+      "correct_answer": "لأن مساحة المثلث تعتمد على ثلاثة متغيرات: الضلعين a وb والزاوية C بينهما. فأي تغير في أحدها يغير المساحة، لذلك تحتاج صيغة dA/dt إلى dC/dt وda/dt وdb/dt جميعًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣٠. التصحيح: اعتماد المساحة على ثلاثة متغيرات."
+     }
+    }
+   ]
+  }
+ ]
+}

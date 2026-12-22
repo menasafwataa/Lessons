@@ -1,0 +1,3666 @@
+{
+ "id": "pm-c1-l8",
+ "unit": "pm-c1",
+ "order": 45,
+ "type": "درس",
+ "title": "Lesson 1-3: The number e, the natural exponential and logarithmic functions, derivative of eˣ",
+ "concept": "Calculus · Lesson 1-3: العدد e والدوال الأسية واللوغاريتمية الطبيعية ومشتقة eˣ.",
+ "objectives": [
+  "أن يعرّف e والدالة eˣ وln x",
+  "أن يستخدم خواص اللوغاريتم الطبيعي",
+  "أن يشتق دوالًا فيها eˣ"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c1-l8.json",
+ "page_book": "116-117",
+ "source_pages": "book page 116-117",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 116,
+   "body": [
+    "النهاردة نبدأ درس ١-٣: مشتقات الدوال الأسية واللوغاريتمية (Derivatives of Exponential and Logarithmic functions) من صفحة ١١٦ لصفحة ١١٧.",
+    "هنعرف العدد e وتعريفه، والدالة الأسية الطبيعية eˣ والدالة اللوغاريتمية الطبيعية ln x، وخواص اللوغاريتم الطبيعي.",
+    "وهنشتق eˣ مع البرهان، ونحل مثال ١."
+   ]
+  },
+  {
+   "heading": "العدد e والدالة الأسية الطبيعية",
+   "page": 116,
+   "body": [
+    "العدد e يُعرَّف بالعلاقة: e = 1 + 1/1! + 1/2! + 1/3! + … ∞ = مجموع 1/n! من n = 0 إلى ∞.",
+    "الدالة الأسية الطبيعية هي دالة أسية أساسها e: f(x) = eˣ حيث x ∈ R.",
+    "ملاحظات: مجال الدالة R ومداها ]0, ∞[، ومنحناها يمر بالنقطتين (0, 1) و(1, e).",
+    "الدالة f(x) = eˣ دالة واحد لواحد، فتقبل دالة عكسية تسمى الدالة اللوغاريتمية الطبيعية.",
+    "الرمز exp(x) يُستخدم في برامج الرسم لرسم الدالة، وكثيرات الحدود: eˣ = 1 + x/1! + x²/2! + x³/3! + … ∞ = مجموع xⁿ/n!.",
+    "ونهاياتها: نهاية eˣ عندما x ← ∞ هي ∞، ونهايتها عندما x ← −∞ هي صفر."
+   ]
+  },
+  {
+   "heading": "الدالة اللوغاريتمية الطبيعية",
+   "page": 116,
+   "body": [
+    "هي دالة لوغاريتمية أساسها e: f(x) = ln x حيث x ∈ R.",
+    "ملاحظات: مجال الدالة R⁺ ومداها R، ومنحناها يمر بالنقطتين (1, 0) و(e, 1).",
+    "الدالة y = ln x هي الدالة العكسية للدالة y = eˣ، والرمز ln(x) يُستخدم في برامج الرسم.",
+    "ونهاياتها: نهاية ln x عندما x ← ∞ هي ∞، ونهايتها عندما x ← 0 هي −∞.",
+    "ولإيجاد قيمة ln 10 مثلًا نضغط ln ثم 1 ثم 0 ثم = فنجد ln 10 = 2.302585093 مقربًا إلى ٩ أرقام عشرية."
+   ]
+  },
+  {
+   "heading": "خواص اللوغاريتم الطبيعي (١)",
+   "page": 117,
+   "body": [
+    "اللوغاريتم الطبيعي له نفس خواص اللوغاريتمات المعروفة. وإذا كان x ∈ R⁺ وy ∈ R وa ∈ R⁺ − {1} فإن:",
+    "١) الصورة ln x = y تكافئ الصورة eʸ = x. ٢) e^(ln x) = x. ٣) ln e = 1. ٤) ln 1 = 0.",
+    "٥) log_a x = ln x/ln a، وهي خاصية تغيير الأساس."
+   ]
+  },
+  {
+   "heading": "خواص اللوغاريتم الطبيعي (٢)",
+   "page": 117,
+   "body": [
+    "لكل x وy ∈ R⁺ وn ∈ R:",
+    "٦) ln(xy) = ln x + ln y. ٧) ln(x/y) = ln x − ln y.",
+    "٨) ln(xⁿ) = n ln x. ٩) log_e x × log_x e = 1.",
+    "وهذه الخواص هي نفس خواص اللوغاريتمات التي درستها سابقًا، لأن الأساس e لا يغيّر القوانين."
+   ]
+  },
+  {
+   "heading": "مشتقة الدالة الأسية الطبيعية والبرهان",
+   "page": 117,
+   "body": [
+    "إذا كانت f(x) = eˣ فإن f′(x) = eˣ.",
+    "البرهان: eˣ = 1 + x/1! + x²/2! + x³/3! + … ∞. وبالتفاضل بالنسبة إلى x: d/dx(eˣ) = 1/1! + 2x/2! + 3x²/3! + … ∞ = 1 + x/1! + x²/2! + … ∞ = eˣ.",
+    "إذن d/dx(eˣ) = eˣ."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 116,
+   "body": [
+    "العدد e = 1 + 1/1! + 1/2! + … ∞، والدالة eˣ مجالها R ومداها ]0, ∞[ وتمر بـ(0, 1) و(1, e) وهي واحد لواحد.",
+    "الدالة ln x هي عكس eˣ، ومجالها R⁺ ومداها R وتمر بـ(1, 0) و(e, 1)، وln 10 = 2.302585093.",
+    "الخواص: ln x = y ⇔ eʸ = x، وe^(ln x) = x، وln e = 1، وln 1 = 0، وlog_a x = ln x/ln a.",
+    "وأيضًا ln(xy) = ln x + ln y، وln(x/y) = ln x − ln y، وln(xⁿ) = n ln x، وlog_e x × log_x e = 1.",
+    "مشتقة eˣ هي eˣ، والبرهان يعتمد على مفكوك السلسلة واشتقاقه حدًا حدًا."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c1-l8-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The number e is defined by:",
+   "source_pages": "page 116",
+   "options": [
+    "1 + 1/1! + 1/2! + 1/3! + … ∞",
+    "1 + 1/2 + 1/3 + … ∞",
+    "1/1! + 1/2! + … ∞",
+    "2 + 1/1! + 1/2! + …"
+   ],
+   "correct_index": 0,
+   "answer": "1 + 1/1! + 1/2! + 1/3! + … ∞",
+   "explanation": "تعريف e في الكتاب: e = 1 + 1/1! + 1/2! + 1/3! + … = Σ 1/n! (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1 + 1/2 + 1/3 + … ∞",
+     "reason": "«1 + 1/2 + 1/3 + … ∞» متسلسلة توافقية وليست تعريف e بالمضاريع."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/1! + 1/2! + … ∞",
+     "reason": "«1/1! + 1/2! + … ∞» هذا الخيار يهمل الحد الأول 1 في تعريف e."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 + 1/1! + 1/2! + …",
+     "reason": "«2 + 1/1! + 1/2! + …» الحد الأول 2 خطأ، والتعريف يبدأ بـ1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1 + 1/1! + 1/2! + 1/3! + … ∞",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The natural exponential function is:",
+   "source_pages": "page 116",
+   "options": [
+    "f(x) = e · x",
+    "f(x) = eˣ, x ∈ R",
+    "f(x) = ln x, x ∈ R",
+    "f(x) = xᵉ"
+   ],
+   "correct_index": 1,
+   "answer": "f(x) = eˣ, x ∈ R",
+   "explanation": "تعريف الكتاب: الدالة الأسية الطبيعية هي f(x)=eˣ، x∈R (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) = e · x",
+     "reason": "«f(x) = e · x» دالة خطية فيها e مضروبًا في x وليست أسية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) = ln x, x ∈ R",
+     "reason": "«f(x) = ln x, x ∈ R» هذه الدالة اللوغاريتمية الطبيعية لا الأسية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(x) = xᵉ",
+     "reason": "«f(x) = xᵉ» الأساس x والأس e، والمطلوب أساس e وأس x."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(x) = eˣ, x ∈ R",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The domain of f(x) = eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "]0, ∞[",
+    "[0, ∞[",
+    "R",
+    "R⁺"
+   ],
+   "correct_index": 2,
+   "answer": "R",
+   "explanation": "مجال f(x)=eˣ هو R كما في ملاحظات الكتاب (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]0, ∞[",
+     "reason": "«]0, ∞[» «]0, ∞[» هو المدى لا المجال."
+    },
+    {
+     "option_index": 1,
+     "option_text": "[0, ∞[",
+     "reason": "«[0, ∞[» «[0, ∞[» تشمل الصفر وهي مدى لا مجال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "R⁺",
+     "reason": "«R⁺» «R⁺» هو مجال الدالة اللوغاريتمية لا الأسية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "R",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The range of f(x) = eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "R",
+    "[0, ∞[",
+    "]−∞, 0[",
+    "]0, ∞["
+   ],
+   "correct_index": 3,
+   "answer": "]0, ∞[",
+   "explanation": "مدى f(x)=eˣ هو ]0, ∞[ لأن eˣ > 0 دائمًا (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R",
+     "reason": "«R» «R» هو مجال الدالة الأسية لا مداها."
+    },
+    {
+     "option_index": 1,
+     "option_text": "[0, ∞[",
+     "reason": "«[0, ∞[» «[0, ∞[» تشمل الصفر وeˣ لا تساوي صفرًا أبدًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "]−∞, 0[",
+     "reason": "«]−∞, 0[» «]−∞, 0[» أعداد سالبة وeˣ موجبة دائمًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "]0, ∞[",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The curve of y = eˣ passes through the points:",
+   "source_pages": "page 116",
+   "options": [
+    "(0, 1) and (1, e)",
+    "(1, 0) and (e, 1)",
+    "(0, 0) and (1, e)",
+    "(1, e) and (e, 1)"
+   ],
+   "correct_index": 0,
+   "answer": "(0, 1) and (1, e)",
+   "explanation": "من ملاحظات الكتاب: منحنى y=eˣ يمر بالنقطتين (0, 1) و(1, e) (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1, 0) and (e, 1)",
+     "reason": "«(1, 0) and (e, 1)» ترتيب الإحداثيين مقلوب: عند x=0 يكون y=1 لا العكس."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, 0) and (1, e)",
+     "reason": "«(0, 0) and (1, e)» عند x=0 قيمة eˣ هي 1 لا صفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1, e) and (e, 1)",
+     "reason": "«(1, e) and (e, 1)» عند x=e القيمة e^e وليست 1، والنقطة (e, 1) ليست على المنحنى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(0, 1) and (1, e)",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f(x) = eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "even",
+    "one-to-one and has an inverse function",
+    "not one-to-one",
+    "periodic"
+   ],
+   "correct_index": 1,
+   "answer": "one-to-one and has an inverse function",
+   "explanation": "ملاحظات الكتاب: f(x)=eˣ دالة واحد لواحد لها دالة عكسية هي اللوغاريتم الطبيعي (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "even",
+     "reason": "«even» ليست زوجية: eˣ ≠ e^(−x) إلا عند الصفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "not one-to-one",
+     "reason": "«not one-to-one» الدالة واحد لواحد لأنها متزايدة تمامًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "periodic",
+     "reason": "«periodic» ليست دورية، ولا تتكرر قيمها."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "one-to-one and has an inverse function",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The inverse function of y = eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "y = log x base 10",
+    "y = xᵉ",
+    "y = ln x",
+    "y = e^(−x)"
+   ],
+   "correct_index": 2,
+   "answer": "y = ln x",
+   "explanation": "الدالة العكسية لـy=eˣ هي اللوغاريتم الطبيعي y=ln x (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "y = log x base 10",
+     "reason": "«y = log x base 10» لوغاريتم عشري، والعكسية هنا أساسها e."
+    },
+    {
+     "option_index": 1,
+     "option_text": "y = xᵉ",
+     "reason": "«y = xᵉ» ليست دالة عكسية للدالة الأسية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "y = e^(−x)",
+     "reason": "«y = e^(−x)» انعكاس حول محور y وليس الدالة العكسية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "y = ln x",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The symbol used in graphic programs for eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "e(x)",
+    "pow(x)",
+    "ln(x)",
+    "exp(x)"
+   ],
+   "correct_index": 3,
+   "answer": "exp(x)",
+   "explanation": "ملاحظات الكتاب: الرمز exp(x) هو المستخدم في برامج الرسم لتمثيل eˣ (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e(x)",
+     "reason": "«e(x)» ليس رمزًا قياسيًا للدالة الأسية في برامج الرسم."
+    },
+    {
+     "option_index": 1,
+     "option_text": "pow(x)",
+     "reason": "«pow(x)» رمز رفع لقوة عامة لا للدالة الأسية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ln(x)",
+     "reason": "«ln(x)» رمز اللوغاريتم الطبيعي لا الأس."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "exp(x)",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The series of eˣ is:",
+   "source_pages": "page 116",
+   "options": [
+    "1 + x/1! + x²/2! + x³/3! + … ∞",
+    "1 + 1/1! + 1/2! + … ∞",
+    "x + x²/2! + … ∞",
+    "1 − x/1! + x²/2! − …"
+   ],
+   "correct_index": 0,
+   "answer": "1 + x/1! + x²/2! + x³/3! + … ∞",
+   "explanation": "من الكتاب: eˣ = 1 + x/1! + x²/2! + x³/3! + … (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1 + 1/1! + 1/2! + … ∞",
+     "reason": "«1 + 1/1! + 1/2! + … ∞» هذا تعريف e نفسه بلا المتغير x."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x + x²/2! + … ∞",
+     "reason": "«x + x²/2! + … ∞» هذا الخيار يهمل الحد الأول 1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 − x/1! + x²/2! − …",
+     "reason": "«1 − x/1! + x²/2! − …» الإشارات متبادلة، وكل حدود المتسلسلة موجبة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1 + x/1! + x²/2! + x³/3! + … ∞",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The limit of eˣ as x tends to −∞ equals:",
+   "source_pages": "page 116",
+   "options": [
+    "1",
+    "0",
+    "∞",
+    "−∞"
+   ],
+   "correct_index": 1,
+   "answer": "0",
+   "explanation": "من الكتاب: lim eˣ عند x→−∞ يساوي 0 (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» عند x→−∞ تقترب eˣ من الصفر لا من 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "∞",
+     "reason": "«∞» «∞» تكون النهاية عند x→+∞ لا عند −∞."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−∞",
+     "reason": "«−∞» eˣ موجبة دائمًا فلا تكون نهايتها −∞."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The domain of f(x) = ln x is:",
+   "source_pages": "page 116",
+   "options": [
+    "R − {0}",
+    "]0, 1[",
+    "R⁺",
+    "R"
+   ],
+   "correct_index": 2,
+   "answer": "R⁺",
+   "explanation": "مجال f(x)=ln x هو R⁺ أي ]0, ∞[ (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R − {0}",
+     "reason": "«R − {0}» «R − {0}» تشمل الأعداد السالبة واللوغاريتم غير معرّف لها."
+    },
+    {
+     "option_index": 1,
+     "option_text": "]0, 1[",
+     "reason": "«]0, 1[» «]0, 1[» فترة جزئية وليست المجال الكامل."
+    },
+    {
+     "option_index": 3,
+     "option_text": "R",
+     "reason": "«R» «R» تشمل الصفر والسالبة وهي خارج مجال ln."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "R⁺",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The range of f(x) = ln x is:",
+   "source_pages": "page 116",
+   "options": [
+    "R⁺",
+    "]0, ∞[",
+    "[0, ∞[",
+    "R"
+   ],
+   "correct_index": 3,
+   "answer": "R",
+   "explanation": "مدى f(x)=ln x هو R كما في ملاحظات الكتاب (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R⁺",
+     "reason": "«R⁺» هذا مجال الدالة اللوغاريتمية لا مداها."
+    },
+    {
+     "option_index": 1,
+     "option_text": "]0, ∞[",
+     "reason": "«]0, ∞[» هذا مدى الدالة الأسية، ومدى اللوغاريتم كل R."
+    },
+    {
+     "option_index": 2,
+     "option_text": "[0, ∞[",
+     "reason": "«[0, ∞[» المدى يشمل الأعداد السالبة أيضًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "R",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The curve of y = ln x passes through the points:",
+   "source_pages": "page 116",
+   "options": [
+    "(1, 0) and (e, 1)",
+    "(0, 1) and (1, e)",
+    "(0, 0) and (e, 1)",
+    "(1, 1) and (e, e)"
+   ],
+   "correct_index": 0,
+   "answer": "(1, 0) and (e, 1)",
+   "explanation": "من الكتاب: منحنى y=ln x يمر بالنقطتين (1, 0) و(e, 1) (صفحة ١١٦).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(0, 1) and (1, e)",
+     "reason": "«(0, 1) and (1, e)» هاتان نقطتان على منحنى eˣ لا ln x."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, 0) and (e, 1)",
+     "reason": "«(0, 0) and (e, 1)» عند x=0 اللوغاريتم غير معرّف أصلًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1, 1) and (e, e)",
+     "reason": "«(1, 1) and (e, e)» عند x=1 قيمة ln هي 0 لا 1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(1, 0) and (e, 1)",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ln 10 equals:",
+   "source_pages": "page 117",
+   "options": [
+    "0.6931",
+    "2.302585093",
+    "2.718281828",
+    "1"
+   ],
+   "correct_index": 1,
+   "answer": "2.302585093",
+   "explanation": "من الكتاب: ln 10 = 2.302585093 بتقريب ٩ أرقام عشرية (صفحة ١١٧).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.6931",
+     "reason": "«0.6931» هذه قيمة لوغاريتم الاثنين وليست لوغاريتم العشرة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.718281828",
+     "reason": "«2.718281828» هذه قيمة e نفسها وليست لوغاريتم العشرة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "«1» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في 2.30258509300000."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2.302585093",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The relation ln x = y is equivalent to:",
+   "source_pages": "page 117",
+   "options": [
+    "yˣ = e",
+    "eˣ = y",
+    "eʸ = x",
+    "xʸ = e"
+   ],
+   "correct_index": 2,
+   "answer": "eʸ = x",
+   "explanation": "خاصية ١ صفحة ١١٧: الصيغة ln x = y تكافئ eʸ = x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "yˣ = e",
+     "reason": "«yˣ = e» تضع y أساسًا وهو أس في الصيغة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "eˣ = y",
+     "reason": "«eˣ = y» تبدل بين x وy في الصيغة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "xʸ = e",
+     "reason": "«xʸ = e» مقلوبة: الأساس e والأس y."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "eʸ = x",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "e^(ln x) equals:",
+   "source_pages": "page 117",
+   "options": [
+    "e",
+    "ln x",
+    "1",
+    "x"
+   ],
+   "correct_index": 3,
+   "answer": "x",
+   "explanation": "خاصية ٢ صفحة ١١٧: e^(ln x) = x لكل x ∈ R⁺.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e",
+     "reason": "«e» هذا الخيار قيمة ثابتة، والمساواة لا تتحقق إلا عند حالة واحدة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "ln x",
+     "reason": "«ln x» «ln x» هي الأس نفسه لا قيمة الدالة الأسية له."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "«1» «1» تتحقق فقط عند x=e لا لكل x."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ln e equals:",
+   "source_pages": "page 117",
+   "options": [
+    "1",
+    "0",
+    "e",
+    "−1"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "خاصية ٣ صفحة ١١٧: ln e = 1.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "«0» «−1» تساوي ln(1/e) لا ln e."
+    },
+    {
+     "option_index": 2,
+     "option_text": "e",
+     "reason": "«e» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في exp(-1)."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−1",
+     "reason": "«−1» «0» تساوي ln 1 لا ln e."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ln 1 equals:",
+   "source_pages": "page 117",
+   "options": [
+    "undefined",
+    "0",
+    "1",
+    "e"
+   ],
+   "correct_index": 1,
+   "answer": "0",
+   "explanation": "خاصية ٤ صفحة ١١٧: ln 1 = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "undefined",
+     "reason": "«undefined» «1» تساوي ln e لا ln 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "«1» ln 1 معرّفة وتساوي صفرًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "e",
+     "reason": "«e» الفرق عن الناتج الصحيح = -E ≠ 0."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The change of base property is:",
+   "source_pages": "page 117",
+   "options": [
+    "log_a x = ln(x − a)",
+    "log_a x = x ln a",
+    "log_a x = ln x/ln a",
+    "log_a x = ln a/ln x"
+   ],
+   "correct_index": 2,
+   "answer": "log_a x = ln x/ln a",
+   "explanation": "خاصية تغيير الأساس صفحة ١١٧: log_a x = ln x ÷ ln a.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "log_a x = ln(x − a)",
+     "reason": "«log_a x = ln(x − a)» «ln(x − a)» طرح غير موجود في خاصية تغيير الأساس."
+    },
+    {
+     "option_index": 1,
+     "option_text": "log_a x = x ln a",
+     "reason": "«log_a x = x ln a» «x ln a» ضرب خطأ، والمطلوب قسمة لوغاريتمين."
+    },
+    {
+     "option_index": 3,
+     "option_text": "log_a x = ln a/ln x",
+     "reason": "«log_a x = ln a/ln x» الكسر مقلوب: البسط ln x والمقام ln a."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "log_a x = ln x/ln a",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ln(xy) equals:",
+   "source_pages": "page 117",
+   "options": [
+    "ln x − ln y",
+    "ln x × ln y",
+    "ln(x + y)",
+    "ln x + ln y"
+   ],
+   "correct_index": 3,
+   "answer": "ln x + ln y",
+   "explanation": "خاصية ٦ صفحة ١١٧: ln(xy) = ln x + ln y.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln x − ln y",
+     "reason": "«ln x − ln y» الطرح خاصية القسمة لا الضرب، ولوغاريتم الحاصل جمع."
+    },
+    {
+     "option_index": 1,
+     "option_text": "ln x × ln y",
+     "reason": "«ln x × ln y» الضرب خطأ، ولوغاريتم الحاصل جمع لوغاريتمين."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ln(x + y)",
+     "reason": "«ln(x + y)» «ln(x + y)» ليست من خواص اللوغاريتم."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "ln x + ln y",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln(x/y) equals:",
+   "source_pages": "page 117",
+   "options": [
+    "ln x − ln y",
+    "ln x + ln y",
+    "ln y − ln x",
+    "ln(x − y)"
+   ],
+   "correct_index": 0,
+   "answer": "ln x − ln y",
+   "explanation": "خاصية ٧ صفحة ١١٧: ln(x/y) = ln x − ln y.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "ln x + ln y",
+     "reason": "«ln x + ln y» الجمع خاصية الضرب لا القسمة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ln y − ln x",
+     "reason": "«ln y − ln x» الترتيب مقلوب: البسط لوغاريتم x والمقام لوغاريتم y."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ln(x − y)",
+     "reason": "«ln(x − y)» طرح العددين ليس من خواص اللوغاريتم."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "ln x − ln y",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln(xⁿ) equals:",
+   "source_pages": "page 117",
+   "options": [
+    "ln(nx)",
+    "n ln x",
+    "(ln x)ⁿ",
+    "n + ln x"
+   ],
+   "correct_index": 1,
+   "answer": "n ln x",
+   "explanation": "خاصية ٨ صفحة ١١٧: ln xⁿ = n ln x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ln(nx)",
+     "reason": "«ln(nx)» «ln(nx)» لوغاريتم حاصل ضرب لا قوة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(ln x)ⁿ",
+     "reason": "«(ln x)ⁿ» «(ln x)ⁿ» قوة اللوغاريتم وليست لوغاريتم القوة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "n + ln x",
+     "reason": "«n + ln x» الجمع خطأ، والأس ينتقل معاملًا ضربيًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "n ln x",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "log_e x × log_x e equals:",
+   "source_pages": "page 117",
+   "options": [
+    "e",
+    "x",
+    "1",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "خاصية ٩ صفحة ١١٧: log_e x × log_x e = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e",
+     "reason": "«e» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في exp(-1)."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x",
+     "reason": "«x» «0» لا يتحقق إلا في حالات خاصة، والخاصية تعطي 1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "«0» «x» ليست الناتج، والناتج ثابت يساوي 1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f(x) = eˣ then f′(x) equals:",
+   "source_pages": "page 117",
+   "options": [
+    "x e^(x−1)",
+    "eˣ⁻¹",
+    "1/eˣ",
+    "eˣ"
+   ],
+   "correct_index": 3,
+   "answer": "eˣ",
+   "explanation": "من الكتاب صفحة ١١٧: إذا كانت f(x)=eˣ فإن f′(x)=eˣ.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x e^(x−1)",
+     "reason": "«x e^(x−1)» «x e^(x−1)» قاعدة القوة لا تنطبق على أساس ثابت وأس متغير."
+    },
+    {
+     "option_index": 1,
+     "option_text": "eˣ⁻¹",
+     "reason": "«eˣ⁻¹» «eˣ⁻¹» أس خطأ، والمشتقة نفس الدالة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/eˣ",
+     "reason": "«1/eˣ» «1/eˣ» مقلوب الدالة لا مشتقتها."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "eˣ",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the proof of the derivative of eˣ, the series is differentiated:",
+   "source_pages": "page 117",
+   "options": [
+    "term by term",
+    "after multiplying by x",
+    "after taking ln",
+    "by the quotient rule only"
+   ],
+   "correct_index": 0,
+   "answer": "term by term",
+   "explanation": "إثبات الكتاب صفحة ١١٧: باشتقاق الطرفين بالنسبة لـx حدًّا حدًّا ثم جمع المتسلسلة نحصل على eˣ.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "after multiplying by x",
+     "reason": "«after multiplying by x» الضرب في x لا يرد في إثبات الكتاب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "after taking ln",
+     "reason": "«after taking ln» الإثبات لا يستخدم ln بل يشتق المتسلسلة مباشرة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "by the quotient rule only",
+     "reason": "«by the quotient rule only» قاعدة القسمة لا تظهر في الإثبات."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "term by term",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1(a), y = x² + 3eˣ gives y′ equal to:",
+   "source_pages": "page 117",
+   "options": [
+    "2x + 3xeˣ",
+    "2x + 3eˣ",
+    "2x + eˣ",
+    "x² + 3eˣ"
+   ],
+   "correct_index": 1,
+   "answer": "2x + 3eˣ",
+   "explanation": "مثال ١(أ) صفحة ١١٧: مشتقة x²+3eˣ = 2x+3eˣ لأن مشتقة eˣ هي eˣ.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2x + 3xeˣ",
+     "reason": "«2x + 3xeˣ» قاعدة القوة لا تنطبق على eˣ، والمشتقة تبقى eˣ لا xeˣ."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2x + eˣ",
+     "reason": "«2x + eˣ» المعامل 3 ساقط من حد eˣ في الخيار."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x² + 3eˣ",
+     "reason": "«x² + 3eˣ» حد x² لم يُشتق في الخيار، والصحيح 2x."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2x + 3eˣ",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1(b), y = x³eˣ gives y′ equal to:",
+   "source_pages": "page 117",
+   "options": [
+    "x³eˣ + 3x²",
+    "x²eˣ(3 − x)",
+    "x²eˣ(3 + x)",
+    "3x²eˣ"
+   ],
+   "correct_index": 2,
+   "answer": "x²eˣ(3 + x)",
+   "explanation": "مثال ١(ب) صفحة ١١٧: بقاعدة الضرب y′ = 3x²eˣ + x³eˣ = x²eˣ(3+x).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x³eˣ + 3x²",
+     "reason": "«x³eˣ + 3x²» حد 3x² بلا eˣ، ومشتقة x³ مضروبة في eˣ."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x²eˣ(3 − x)",
+     "reason": "«x²eˣ(3 − x)» الإشارة سالبة خطأ، والحدان موجبان."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3x²eˣ",
+     "reason": "«3x²eˣ» حد x³eˣ من مشتقة x³ مضروبًا في eˣ ناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x²eˣ(3 + x)",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1(c), y = 2eˣ/(x + 1) gives y′ equal to:",
+   "source_pages": "page 117",
+   "options": [
+    "2eˣ/(x + 1)²",
+    "2eˣ(x − 1)/(x + 1)²",
+    "2eˣ",
+    "2xeˣ/(x + 1)²"
+   ],
+   "correct_index": 3,
+   "answer": "2xeˣ/(x + 1)²",
+   "explanation": "مثال ١(ج) صفحة ١١٧: بقاعدة القسمة y′ = 2eˣ(x+1) − 2eˣ على (x+1)² = 2xeˣ/(x+1)².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2eˣ/(x + 1)²",
+     "reason": "«2eˣ/(x + 1)²» البسط 2eˣ بلا x، ومشتقة القسمة تعطي 2xeˣ."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2eˣ(x − 1)/(x + 1)²",
+     "reason": "«2eˣ(x − 1)/(x + 1)²» حد (x − 1) خطأ، والبسط الصحيح 2xeˣ."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2eˣ",
+     "reason": "«2eˣ» هذا الخيار يهمل المقام (x+1)² كله."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2xeˣ/(x + 1)²",
+    "page": "116"
+   }
+  },
+  {
+   "id": "pm-c1-l8-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The number e = 1 + 1/1! + 1/2! + 1/3! + … ∞.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The domain of eˣ is R and its range is ]0, ∞[.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The curve of y = eˣ passes through (0, 1) and (1, e).",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The function eˣ is one-to-one.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The inverse function of eˣ is ln x.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The domain of ln x is R.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المجال R⁺، صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln e = 0.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ln e = 1، صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln 1 = 0.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln(xy) = ln x + ln y.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln(x/y) = ln x/ln y.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الفرق لا القسمة، صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ln(xⁿ) = n ln x.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The derivative of eˣ is eˣ.",
+   "source_pages": "page 117",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "e = 1 + 1/1! + 1/2! + 1/3! + … ..........",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": "∞",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The range of eˣ is ]0, ..........[",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": "∞",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The curve of y = eˣ passes through (0, ..........)",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The inverse function of eˣ is y = ..........",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": "ln x",
+   "explanation": "صفحة ١١٦."
+  },
+  {
+   "id": "pm-c1-l8-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ln 10 = 2.302585093 to the nearest .......... decimals",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "9",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ln e = ..........",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ln .......... = 0",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "log_a x = ln x/..........",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "ln a",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ln(xy) = ln x .......... ln y",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "+",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "ln(xⁿ) = .......... ln x",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "n",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If f(x) = eˣ then f′(x) = ..........",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "eˣ",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 1(b), y′ = x²eˣ(.......... + x)",
+   "source_pages": "page 117",
+   "options": [],
+   "answers": "3",
+   "explanation": "صفحة ١١٧."
+  },
+  {
+   "id": "pm-c1-l8-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the number e and the natural exponential function, stating its domain and range.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "العدد e يُعرَّف بالعلاقة e = 1 + 1/1! + 1/2! + 1/3! + … ∞. والدالة الأسية الطبيعية هي f(x) = eˣ حيث x ∈ R، ومجالها R ومداها ]0, ∞[، ومنحناها يمر بـ(0, 1) و(1, e)، وهي دالة واحد لواحد.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٦. التصحيح: التعريف والمجال والمدى."
+  },
+  {
+   "id": "pm-c1-l8-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the properties of the natural logarithm from 1 to 5.",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "١) ln x = y تكافئ eʸ = x. ٢) e^(ln x) = x. ٣) ln e = 1. ٤) ln 1 = 0. ٥) log_a x = ln x/ln a وهي خاصية تغيير الأساس.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: الخمس خواص."
+  },
+  {
+   "id": "pm-c1-l8-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the properties 6 to 9 of the natural logarithm.",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "٦) ln(xy) = ln x + ln y. ٧) ln(x/y) = ln x − ln y. ٨) ln(xⁿ) = n ln x. ٩) log_e x × log_x e = 1.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: الأربع خواص."
+  },
+  {
+   "id": "pm-c1-l8-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the derivative of eˣ is eˣ.",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "نكتب eˣ = 1 + x/1! + x²/2! + x³/3! + … ∞. وبالتفاضل حدًا حدًا بالنسبة إلى x: d/dx(eˣ) = 1/1! + 2x/2! + 3x²/3! + … ∞ = 1 + x/1! + x²/2! + … ∞ = eˣ.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: الاشتقاق حدًا حدًا."
+  },
+  {
+   "id": "pm-c1-l8-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 1(a): find the first derivative of y = x² + 3eˣ.",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "y′ = 2x + 3eˣ.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: 2x + 3eˣ."
+  },
+  {
+   "id": "pm-c1-l8-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 1(b): find the first derivative of y = x³eˣ.",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "بقاعدة الضرب: y′ = 3x²eˣ + x³eˣ = x²eˣ(3 + x).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: x²eˣ(3 + x)."
+  },
+  {
+   "id": "pm-c1-l8-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 1(c): find the first derivative of y = 2eˣ/(x + 1).",
+   "source_pages": "page 117",
+   "options": [],
+   "correct_answer": "بقاعدة القسمة: y′ = [2eˣ(x + 1) − 2eˣ]/(x + 1)² = 2xeˣ/(x + 1)².",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٧. التصحيح: 2xeˣ/(x+1)²."
+  },
+  {
+   "id": "pm-c1-l8-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why the natural logarithmic function is the inverse of the natural exponential function.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "لأن f(x) = eˣ دالة واحد لواحد على R مداها ]0, ∞[، فتقبل دالة عكسية معرفة على ]0, ∞[، وهذه الدالة هي y = ln x: فإذا كان y = eˣ فإن x = ln y. ولذلك يمر منحنى ln x بـ(1, 0) و(e, 1) وهي انعكاس نقاط (0, 1) و(1, e).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١١٦. التصحيح: واحد لواحد والانعكاس."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c1-l8-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The number e is defined by:",
+      "source_pages": "page 116",
+      "options": [
+       "1 + 1/1! + 1/2! + 1/3! + … ∞",
+       "1 + 1/2 + 1/3 + … ∞",
+       "1/1! + 1/2! + … ∞",
+       "2 + 1/1! + 1/2! + …"
+      ],
+      "correct_index": 0,
+      "answer": "1 + 1/1! + 1/2! + 1/3! + … ∞",
+      "explanation": "تعريف e في الكتاب: e = 1 + 1/1! + 1/2! + 1/3! + … = Σ 1/n! (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1 + 1/2 + 1/3 + … ∞",
+        "reason": "«1 + 1/2 + 1/3 + … ∞» متسلسلة توافقية وليست تعريف e بالمضاريع."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/1! + 1/2! + … ∞",
+        "reason": "«1/1! + 1/2! + … ∞» هذا الخيار يهمل الحد الأول 1 في تعريف e."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 + 1/1! + 1/2! + …",
+        "reason": "«2 + 1/1! + 1/2! + …» الحد الأول 2 خطأ، والتعريف يبدأ بـ1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1 + 1/1! + 1/2! + 1/3! + … ∞",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The inverse function of y = eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "y = log x base 10",
+       "y = xᵉ",
+       "y = ln x",
+       "y = e^(−x)"
+      ],
+      "correct_index": 2,
+      "answer": "y = ln x",
+      "explanation": "الدالة العكسية لـy=eˣ هي اللوغاريتم الطبيعي y=ln x (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y = log x base 10",
+        "reason": "«y = log x base 10» لوغاريتم عشري، والعكسية هنا أساسها e."
+       },
+       {
+        "option_index": 1,
+        "option_text": "y = xᵉ",
+        "reason": "«y = xᵉ» ليست دالة عكسية للدالة الأسية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "y = e^(−x)",
+        "reason": "«y = e^(−x)» انعكاس حول محور y وليس الدالة العكسية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "y = ln x",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The curve of y = ln x passes through the points:",
+      "source_pages": "page 116",
+      "options": [
+       "(1, 0) and (e, 1)",
+       "(0, 1) and (1, e)",
+       "(0, 0) and (e, 1)",
+       "(1, 1) and (e, e)"
+      ],
+      "correct_index": 0,
+      "answer": "(1, 0) and (e, 1)",
+      "explanation": "من الكتاب: منحنى y=ln x يمر بالنقطتين (1, 0) و(e, 1) (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(0, 1) and (1, e)",
+        "reason": "«(0, 1) and (1, e)» هاتان نقطتان على منحنى eˣ لا ln x."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, 0) and (e, 1)",
+        "reason": "«(0, 0) and (e, 1)» عند x=0 اللوغاريتم غير معرّف أصلًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1, 1) and (e, e)",
+        "reason": "«(1, 1) and (e, e)» عند x=1 قيمة ln هي 0 لا 1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(1, 0) and (e, 1)",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The change of base property is:",
+      "source_pages": "page 117",
+      "options": [
+       "log_a x = ln(x − a)",
+       "log_a x = x ln a",
+       "log_a x = ln x/ln a",
+       "log_a x = ln a/ln x"
+      ],
+      "correct_index": 2,
+      "answer": "log_a x = ln x/ln a",
+      "explanation": "خاصية تغيير الأساس صفحة ١١٧: log_a x = ln x ÷ ln a.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "log_a x = ln(x − a)",
+        "reason": "«log_a x = ln(x − a)» «ln(x − a)» طرح غير موجود في خاصية تغيير الأساس."
+       },
+       {
+        "option_index": 1,
+        "option_text": "log_a x = x ln a",
+        "reason": "«log_a x = x ln a» «x ln a» ضرب خطأ، والمطلوب قسمة لوغاريتمين."
+       },
+       {
+        "option_index": 3,
+        "option_text": "log_a x = ln a/ln x",
+        "reason": "«log_a x = ln a/ln x» الكسر مقلوب: البسط ln x والمقام ln a."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "log_a x = ln x/ln a",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the proof of the derivative of eˣ, the series is differentiated:",
+      "source_pages": "page 117",
+      "options": [
+       "term by term",
+       "after multiplying by x",
+       "after taking ln",
+       "by the quotient rule only"
+      ],
+      "correct_index": 0,
+      "answer": "term by term",
+      "explanation": "إثبات الكتاب صفحة ١١٧: باشتقاق الطرفين بالنسبة لـx حدًّا حدًّا ثم جمع المتسلسلة نحصل على eˣ.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "after multiplying by x",
+        "reason": "«after multiplying by x» الضرب في x لا يرد في إثبات الكتاب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "after taking ln",
+        "reason": "«after taking ln» الإثبات لا يستخدم ln بل يشتق المتسلسلة مباشرة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "by the quotient rule only",
+        "reason": "«by the quotient rule only» قاعدة القسمة لا تظهر في الإثبات."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "term by term",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The curve of y = eˣ passes through (0, 1) and (1, e).",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln(xy) = ln x + ln y.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The curve of y = eˣ passes through (0, ..........)",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ln(xy) = ln x .......... ln y",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "+",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the properties 6 to 9 of the natural logarithm.",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "٦) ln(xy) = ln x + ln y. ٧) ln(x/y) = ln x − ln y. ٨) ln(xⁿ) = n ln x. ٩) log_e x × log_x e = 1.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: الأربع خواص."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l8-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The natural exponential function is:",
+      "source_pages": "page 116",
+      "options": [
+       "f(x) = e · x",
+       "f(x) = eˣ, x ∈ R",
+       "f(x) = ln x, x ∈ R",
+       "f(x) = xᵉ"
+      ],
+      "correct_index": 1,
+      "answer": "f(x) = eˣ, x ∈ R",
+      "explanation": "تعريف الكتاب: الدالة الأسية الطبيعية هي f(x)=eˣ، x∈R (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) = e · x",
+        "reason": "«f(x) = e · x» دالة خطية فيها e مضروبًا في x وليست أسية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) = ln x, x ∈ R",
+        "reason": "«f(x) = ln x, x ∈ R» هذه الدالة اللوغاريتمية الطبيعية لا الأسية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(x) = xᵉ",
+        "reason": "«f(x) = xᵉ» الأساس x والأس e، والمطلوب أساس e وأس x."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(x) = eˣ, x ∈ R",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The symbol used in graphic programs for eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "e(x)",
+       "pow(x)",
+       "ln(x)",
+       "exp(x)"
+      ],
+      "correct_index": 3,
+      "answer": "exp(x)",
+      "explanation": "ملاحظات الكتاب: الرمز exp(x) هو المستخدم في برامج الرسم لتمثيل eˣ (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e(x)",
+        "reason": "«e(x)» ليس رمزًا قياسيًا للدالة الأسية في برامج الرسم."
+       },
+       {
+        "option_index": 1,
+        "option_text": "pow(x)",
+        "reason": "«pow(x)» رمز رفع لقوة عامة لا للدالة الأسية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ln(x)",
+        "reason": "«ln(x)» رمز اللوغاريتم الطبيعي لا الأس."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "exp(x)",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ln 10 equals:",
+      "source_pages": "page 117",
+      "options": [
+       "0.6931",
+       "2.302585093",
+       "2.718281828",
+       "1"
+      ],
+      "correct_index": 1,
+      "answer": "2.302585093",
+      "explanation": "من الكتاب: ln 10 = 2.302585093 بتقريب ٩ أرقام عشرية (صفحة ١١٧).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.6931",
+        "reason": "«0.6931» هذه قيمة لوغاريتم الاثنين وليست لوغاريتم العشرة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.718281828",
+        "reason": "«2.718281828» هذه قيمة e نفسها وليست لوغاريتم العشرة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "«1» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في 2.30258509300000."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2.302585093",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ln(xy) equals:",
+      "source_pages": "page 117",
+      "options": [
+       "ln x − ln y",
+       "ln x × ln y",
+       "ln(x + y)",
+       "ln x + ln y"
+      ],
+      "correct_index": 3,
+      "answer": "ln x + ln y",
+      "explanation": "خاصية ٦ صفحة ١١٧: ln(xy) = ln x + ln y.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln x − ln y",
+        "reason": "«ln x − ln y» الطرح خاصية القسمة لا الضرب، ولوغاريتم الحاصل جمع."
+       },
+       {
+        "option_index": 1,
+        "option_text": "ln x × ln y",
+        "reason": "«ln x × ln y» الضرب خطأ، ولوغاريتم الحاصل جمع لوغاريتمين."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ln(x + y)",
+        "reason": "«ln(x + y)» «ln(x + y)» ليست من خواص اللوغاريتم."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "ln x + ln y",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1(a), y = x² + 3eˣ gives y′ equal to:",
+      "source_pages": "page 117",
+      "options": [
+       "2x + 3xeˣ",
+       "2x + 3eˣ",
+       "2x + eˣ",
+       "x² + 3eˣ"
+      ],
+      "correct_index": 1,
+      "answer": "2x + 3eˣ",
+      "explanation": "مثال ١(أ) صفحة ١١٧: مشتقة x²+3eˣ = 2x+3eˣ لأن مشتقة eˣ هي eˣ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2x + 3xeˣ",
+        "reason": "«2x + 3xeˣ» قاعدة القوة لا تنطبق على eˣ، والمشتقة تبقى eˣ لا xeˣ."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2x + eˣ",
+        "reason": "«2x + eˣ» المعامل 3 ساقط من حد eˣ في الخيار."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x² + 3eˣ",
+        "reason": "«x² + 3eˣ» حد x² لم يُشتق في الخيار، والصحيح 2x."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2x + 3eˣ",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The function eˣ is one-to-one.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln(x/y) = ln x/ln y.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الفرق لا القسمة، صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The inverse function of eˣ is y = ..........",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": "ln x",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ln(xⁿ) = .......... ln x",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "n",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the derivative of eˣ is eˣ.",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "نكتب eˣ = 1 + x/1! + x²/2! + x³/3! + … ∞. وبالتفاضل حدًا حدًا بالنسبة إلى x: d/dx(eˣ) = 1/1! + 2x/2! + 3x²/3! + … ∞ = 1 + x/1! + x²/2! + … ∞ = eˣ.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: الاشتقاق حدًا حدًا."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l8-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The domain of f(x) = eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "]0, ∞[",
+       "[0, ∞[",
+       "R",
+       "R⁺"
+      ],
+      "correct_index": 2,
+      "answer": "R",
+      "explanation": "مجال f(x)=eˣ هو R كما في ملاحظات الكتاب (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]0, ∞[",
+        "reason": "«]0, ∞[» «]0, ∞[» هو المدى لا المجال."
+       },
+       {
+        "option_index": 1,
+        "option_text": "[0, ∞[",
+        "reason": "«[0, ∞[» «[0, ∞[» تشمل الصفر وهي مدى لا مجال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "R⁺",
+        "reason": "«R⁺» «R⁺» هو مجال الدالة اللوغاريتمية لا الأسية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "R",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The series of eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "1 + x/1! + x²/2! + x³/3! + … ∞",
+       "1 + 1/1! + 1/2! + … ∞",
+       "x + x²/2! + … ∞",
+       "1 − x/1! + x²/2! − …"
+      ],
+      "correct_index": 0,
+      "answer": "1 + x/1! + x²/2! + x³/3! + … ∞",
+      "explanation": "من الكتاب: eˣ = 1 + x/1! + x²/2! + x³/3! + … (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1 + 1/1! + 1/2! + … ∞",
+        "reason": "«1 + 1/1! + 1/2! + … ∞» هذا تعريف e نفسه بلا المتغير x."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x + x²/2! + … ∞",
+        "reason": "«x + x²/2! + … ∞» هذا الخيار يهمل الحد الأول 1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 − x/1! + x²/2! − …",
+        "reason": "«1 − x/1! + x²/2! − …» الإشارات متبادلة، وكل حدود المتسلسلة موجبة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1 + x/1! + x²/2! + x³/3! + … ∞",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The relation ln x = y is equivalent to:",
+      "source_pages": "page 117",
+      "options": [
+       "yˣ = e",
+       "eˣ = y",
+       "eʸ = x",
+       "xʸ = e"
+      ],
+      "correct_index": 2,
+      "answer": "eʸ = x",
+      "explanation": "خاصية ١ صفحة ١١٧: الصيغة ln x = y تكافئ eʸ = x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "yˣ = e",
+        "reason": "«yˣ = e» تضع y أساسًا وهو أس في الصيغة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "eˣ = y",
+        "reason": "«eˣ = y» تبدل بين x وy في الصيغة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "xʸ = e",
+        "reason": "«xʸ = e» مقلوبة: الأساس e والأس y."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "eʸ = x",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln(x/y) equals:",
+      "source_pages": "page 117",
+      "options": [
+       "ln x − ln y",
+       "ln x + ln y",
+       "ln y − ln x",
+       "ln(x − y)"
+      ],
+      "correct_index": 0,
+      "answer": "ln x − ln y",
+      "explanation": "خاصية ٧ صفحة ١١٧: ln(x/y) = ln x − ln y.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "ln x + ln y",
+        "reason": "«ln x + ln y» الجمع خاصية الضرب لا القسمة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ln y − ln x",
+        "reason": "«ln y − ln x» الترتيب مقلوب: البسط لوغاريتم x والمقام لوغاريتم y."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ln(x − y)",
+        "reason": "«ln(x − y)» طرح العددين ليس من خواص اللوغاريتم."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "ln x − ln y",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1(b), y = x³eˣ gives y′ equal to:",
+      "source_pages": "page 117",
+      "options": [
+       "x³eˣ + 3x²",
+       "x²eˣ(3 − x)",
+       "x²eˣ(3 + x)",
+       "3x²eˣ"
+      ],
+      "correct_index": 2,
+      "answer": "x²eˣ(3 + x)",
+      "explanation": "مثال ١(ب) صفحة ١١٧: بقاعدة الضرب y′ = 3x²eˣ + x³eˣ = x²eˣ(3+x).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x³eˣ + 3x²",
+        "reason": "«x³eˣ + 3x²» حد 3x² بلا eˣ، ومشتقة x³ مضروبة في eˣ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x²eˣ(3 − x)",
+        "reason": "«x²eˣ(3 − x)» الإشارة سالبة خطأ، والحدان موجبان."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3x²eˣ",
+        "reason": "«3x²eˣ» حد x³eˣ من مشتقة x³ مضروبًا في eˣ ناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x²eˣ(3 + x)",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The inverse function of eˣ is ln x.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln(xⁿ) = n ln x.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ln 10 = 2.302585093 to the nearest .......... decimals",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "9",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If f(x) = eˣ then f′(x) = ..........",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "eˣ",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 1(a): find the first derivative of y = x² + 3eˣ.",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "y′ = 2x + 3eˣ.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: 2x + 3eˣ."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l8-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The range of f(x) = eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "R",
+       "[0, ∞[",
+       "]−∞, 0[",
+       "]0, ∞["
+      ],
+      "correct_index": 3,
+      "answer": "]0, ∞[",
+      "explanation": "مدى f(x)=eˣ هو ]0, ∞[ لأن eˣ > 0 دائمًا (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R",
+        "reason": "«R» «R» هو مجال الدالة الأسية لا مداها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "[0, ∞[",
+        "reason": "«[0, ∞[» «[0, ∞[» تشمل الصفر وeˣ لا تساوي صفرًا أبدًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "]−∞, 0[",
+        "reason": "«]−∞, 0[» «]−∞, 0[» أعداد سالبة وeˣ موجبة دائمًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "]0, ∞[",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The limit of eˣ as x tends to −∞ equals:",
+      "source_pages": "page 116",
+      "options": [
+       "1",
+       "0",
+       "∞",
+       "−∞"
+      ],
+      "correct_index": 1,
+      "answer": "0",
+      "explanation": "من الكتاب: lim eˣ عند x→−∞ يساوي 0 (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» عند x→−∞ تقترب eˣ من الصفر لا من 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "∞",
+        "reason": "«∞» «∞» تكون النهاية عند x→+∞ لا عند −∞."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−∞",
+        "reason": "«−∞» eˣ موجبة دائمًا فلا تكون نهايتها −∞."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "e^(ln x) equals:",
+      "source_pages": "page 117",
+      "options": [
+       "e",
+       "ln x",
+       "1",
+       "x"
+      ],
+      "correct_index": 3,
+      "answer": "x",
+      "explanation": "خاصية ٢ صفحة ١١٧: e^(ln x) = x لكل x ∈ R⁺.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e",
+        "reason": "«e» هذا الخيار قيمة ثابتة، والمساواة لا تتحقق إلا عند حالة واحدة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "ln x",
+        "reason": "«ln x» «ln x» هي الأس نفسه لا قيمة الدالة الأسية له."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "«1» «1» تتحقق فقط عند x=e لا لكل x."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln(xⁿ) equals:",
+      "source_pages": "page 117",
+      "options": [
+       "ln(nx)",
+       "n ln x",
+       "(ln x)ⁿ",
+       "n + ln x"
+      ],
+      "correct_index": 1,
+      "answer": "n ln x",
+      "explanation": "خاصية ٨ صفحة ١١٧: ln xⁿ = n ln x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ln(nx)",
+        "reason": "«ln(nx)» «ln(nx)» لوغاريتم حاصل ضرب لا قوة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(ln x)ⁿ",
+        "reason": "«(ln x)ⁿ» «(ln x)ⁿ» قوة اللوغاريتم وليست لوغاريتم القوة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "n + ln x",
+        "reason": "«n + ln x» الجمع خطأ، والأس ينتقل معاملًا ضربيًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "n ln x",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1(c), y = 2eˣ/(x + 1) gives y′ equal to:",
+      "source_pages": "page 117",
+      "options": [
+       "2eˣ/(x + 1)²",
+       "2eˣ(x − 1)/(x + 1)²",
+       "2eˣ",
+       "2xeˣ/(x + 1)²"
+      ],
+      "correct_index": 3,
+      "answer": "2xeˣ/(x + 1)²",
+      "explanation": "مثال ١(ج) صفحة ١١٧: بقاعدة القسمة y′ = 2eˣ(x+1) − 2eˣ على (x+1)² = 2xeˣ/(x+1)².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2eˣ/(x + 1)²",
+        "reason": "«2eˣ/(x + 1)²» البسط 2eˣ بلا x، ومشتقة القسمة تعطي 2xeˣ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2eˣ(x − 1)/(x + 1)²",
+        "reason": "«2eˣ(x − 1)/(x + 1)²» حد (x − 1) خطأ، والبسط الصحيح 2xeˣ."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2eˣ",
+        "reason": "«2eˣ» هذا الخيار يهمل المقام (x+1)² كله."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2xeˣ/(x + 1)²",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The domain of ln x is R.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المجال R⁺، صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The derivative of eˣ is eˣ.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ln e = ..........",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 1(b), y′ = x²eˣ(.......... + x)",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "3",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 1(b): find the first derivative of y = x³eˣ.",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "بقاعدة الضرب: y′ = 3x²eˣ + x³eˣ = x²eˣ(3 + x).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: x²eˣ(3 + x)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l8-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The curve of y = eˣ passes through the points:",
+      "source_pages": "page 116",
+      "options": [
+       "(0, 1) and (1, e)",
+       "(1, 0) and (e, 1)",
+       "(0, 0) and (1, e)",
+       "(1, e) and (e, 1)"
+      ],
+      "correct_index": 0,
+      "answer": "(0, 1) and (1, e)",
+      "explanation": "من ملاحظات الكتاب: منحنى y=eˣ يمر بالنقطتين (0, 1) و(1, e) (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(1, 0) and (e, 1)",
+        "reason": "«(1, 0) and (e, 1)» ترتيب الإحداثيين مقلوب: عند x=0 يكون y=1 لا العكس."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, 0) and (1, e)",
+        "reason": "«(0, 0) and (1, e)» عند x=0 قيمة eˣ هي 1 لا صفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1, e) and (e, 1)",
+        "reason": "«(1, e) and (e, 1)» عند x=e القيمة e^e وليست 1، والنقطة (e, 1) ليست على المنحنى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(0, 1) and (1, e)",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The domain of f(x) = ln x is:",
+      "source_pages": "page 116",
+      "options": [
+       "R − {0}",
+       "]0, 1[",
+       "R⁺",
+       "R"
+      ],
+      "correct_index": 2,
+      "answer": "R⁺",
+      "explanation": "مجال f(x)=ln x هو R⁺ أي ]0, ∞[ (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R − {0}",
+        "reason": "«R − {0}» «R − {0}» تشمل الأعداد السالبة واللوغاريتم غير معرّف لها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "]0, 1[",
+        "reason": "«]0, 1[» «]0, 1[» فترة جزئية وليست المجال الكامل."
+       },
+       {
+        "option_index": 3,
+        "option_text": "R",
+        "reason": "«R» «R» تشمل الصفر والسالبة وهي خارج مجال ln."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "R⁺",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ln e equals:",
+      "source_pages": "page 117",
+      "options": [
+       "1",
+       "0",
+       "e",
+       "−1"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "خاصية ٣ صفحة ١١٧: ln e = 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "«0» «−1» تساوي ln(1/e) لا ln e."
+       },
+       {
+        "option_index": 2,
+        "option_text": "e",
+        "reason": "«e» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في exp(-1)."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−1",
+        "reason": "«−1» «0» تساوي ln 1 لا ln e."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "log_e x × log_x e equals:",
+      "source_pages": "page 117",
+      "options": [
+       "e",
+       "x",
+       "1",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "خاصية ٩ صفحة ١١٧: log_e x × log_x e = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e",
+        "reason": "«e» المعامل خاطئ: الصحيح يساوي هذا الخيار مضروبًا في exp(-1)."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x",
+        "reason": "«x» «0» لا يتحقق إلا في حالات خاصة، والخاصية تعطي 1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "«0» «x» ليست الناتج، والناتج ثابت يساوي 1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The number e = 1 + 1/1! + 1/2! + 1/3! + … ∞.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln e = 0.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ln e = 1، صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "e = 1 + 1/1! + 1/2! + 1/3! + … ..........",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": "∞",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "ln .......... = 0",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the number e and the natural exponential function, stating its domain and range.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "العدد e يُعرَّف بالعلاقة e = 1 + 1/1! + 1/2! + 1/3! + … ∞. والدالة الأسية الطبيعية هي f(x) = eˣ حيث x ∈ R، ومجالها R ومداها ]0, ∞[، ومنحناها يمر بـ(0, 1) و(1, e)، وهي دالة واحد لواحد.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٦. التصحيح: التعريف والمجال والمدى."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 1(c): find the first derivative of y = 2eˣ/(x + 1).",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "بقاعدة القسمة: y′ = [2eˣ(x + 1) − 2eˣ]/(x + 1)² = 2xeˣ/(x + 1)².",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: 2xeˣ/(x+1)²."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c1-l8-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c1-l8-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f(x) = eˣ is:",
+      "source_pages": "page 116",
+      "options": [
+       "even",
+       "one-to-one and has an inverse function",
+       "not one-to-one",
+       "periodic"
+      ],
+      "correct_index": 1,
+      "answer": "one-to-one and has an inverse function",
+      "explanation": "ملاحظات الكتاب: f(x)=eˣ دالة واحد لواحد لها دالة عكسية هي اللوغاريتم الطبيعي (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "even",
+        "reason": "«even» ليست زوجية: eˣ ≠ e^(−x) إلا عند الصفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "not one-to-one",
+        "reason": "«not one-to-one» الدالة واحد لواحد لأنها متزايدة تمامًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "periodic",
+        "reason": "«periodic» ليست دورية، ولا تتكرر قيمها."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "one-to-one and has an inverse function",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The range of f(x) = ln x is:",
+      "source_pages": "page 116",
+      "options": [
+       "R⁺",
+       "]0, ∞[",
+       "[0, ∞[",
+       "R"
+      ],
+      "correct_index": 3,
+      "answer": "R",
+      "explanation": "مدى f(x)=ln x هو R كما في ملاحظات الكتاب (صفحة ١١٦).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R⁺",
+        "reason": "«R⁺» هذا مجال الدالة اللوغاريتمية لا مداها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "]0, ∞[",
+        "reason": "«]0, ∞[» هذا مدى الدالة الأسية، ومدى اللوغاريتم كل R."
+       },
+       {
+        "option_index": 2,
+        "option_text": "[0, ∞[",
+        "reason": "«[0, ∞[» المدى يشمل الأعداد السالبة أيضًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "R",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ln 1 equals:",
+      "source_pages": "page 117",
+      "options": [
+       "undefined",
+       "0",
+       "1",
+       "e"
+      ],
+      "correct_index": 1,
+      "answer": "0",
+      "explanation": "خاصية ٤ صفحة ١١٧: ln 1 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "undefined",
+        "reason": "«undefined» «1» تساوي ln e لا ln 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "«1» ln 1 معرّفة وتساوي صفرًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "e",
+        "reason": "«e» الفرق عن الناتج الصحيح = -E ≠ 0."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f(x) = eˣ then f′(x) equals:",
+      "source_pages": "page 117",
+      "options": [
+       "x e^(x−1)",
+       "eˣ⁻¹",
+       "1/eˣ",
+       "eˣ"
+      ],
+      "correct_index": 3,
+      "answer": "eˣ",
+      "explanation": "من الكتاب صفحة ١١٧: إذا كانت f(x)=eˣ فإن f′(x)=eˣ.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x e^(x−1)",
+        "reason": "«x e^(x−1)» «x e^(x−1)» قاعدة القوة لا تنطبق على أساس ثابت وأس متغير."
+       },
+       {
+        "option_index": 1,
+        "option_text": "eˣ⁻¹",
+        "reason": "«eˣ⁻¹» «eˣ⁻¹» أس خطأ، والمشتقة نفس الدالة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/eˣ",
+        "reason": "«1/eˣ» «1/eˣ» مقلوب الدالة لا مشتقتها."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "eˣ",
+       "page": "116"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The domain of eˣ is R and its range is ]0, ∞[.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ln 1 = 0.",
+      "source_pages": "page 117",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The range of eˣ is ]0, ..........[",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": "∞",
+      "explanation": "صفحة ١١٦."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "log_a x = ln x/..........",
+      "source_pages": "page 117",
+      "options": [],
+      "answers": "ln a",
+      "explanation": "صفحة ١١٧."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the properties of the natural logarithm from 1 to 5.",
+      "source_pages": "page 117",
+      "options": [],
+      "correct_answer": "١) ln x = y تكافئ eʸ = x. ٢) e^(ln x) = x. ٣) ln e = 1. ٤) ln 1 = 0. ٥) log_a x = ln x/ln a وهي خاصية تغيير الأساس.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٧. التصحيح: الخمس خواص."
+     }
+    },
+    {
+     "question_id": "pm-c1-l8-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c1-l8-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the natural logarithmic function is the inverse of the natural exponential function.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "لأن f(x) = eˣ دالة واحد لواحد على R مداها ]0, ∞[، فتقبل دالة عكسية معرفة على ]0, ∞[، وهذه الدالة هي y = ln x: فإذا كان y = eˣ فإن x = ln y. ولذلك يمر منحنى ln x بـ(1, 0) و(e, 1) وهي انعكاس نقاط (0, 1) و(1, e).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١١٦. التصحيح: واحد لواحد والانعكاس."
+     }
+    }
+   ]
+  }
+ ]
+}

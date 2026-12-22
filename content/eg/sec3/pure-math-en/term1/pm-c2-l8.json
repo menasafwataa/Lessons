@@ -1,0 +1,3660 @@
+{
+ "id": "pm-c2-l8",
+ "unit": "pm-c2",
+ "order": 66,
+ "type": "درس",
+ "title": "Exercises 2-2 — local extrema of polynomial, radical, rational, exponential and logarithmic functions",
+ "concept": "Calculus · تدريبات ٢-٢: القيم العظمى والصغرى المحلية لأنواع الدوال.",
+ "objectives": [
+  "أن يجد القيم المحلية لكل نوع من الدوال",
+  "أن يستخدم اختبار المشتقة الأولى والمشتقة الثانية",
+  "أن يحدد المجال قبل الحل"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c2-l8.json",
+ "page_book": "145",
+ "source_pages": "book page 145 (exercises 4-17)",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 145,
+   "body": [
+    "النهاردة نحل تدريبات ٢-٢ (صفحة ١٤٥): نبدأ بطريقة قراءة القيم المتطرفة من الرسم البياني، ثم نحل أربعة عشر مسألة (س٤–س١٧) لإيجاد القيم العظمى والصغرى المحلية.",
+    "المسائل تشمل كثيرات حدود ودوال جذرية وكسرية وأسية ولوغاريتمية."
+   ]
+  },
+  {
+   "heading": "قراءة القيم المتطرفة من الرسم",
+   "page": 145,
+   "body": [
+    "من الرسم: القيمة العظمى المحلية هي أعلى نقطة في «قمة» منحنية، والقيمة الصغرى المحلية هي أدنى نقطة في «قاع» منحني.",
+    "نقرأ الإحداثي x للنقطة من المحور الأفقي، وقيمة الدالة من المحور الرأسي.",
+    "إذا لم يتغيّر اتجاه المنحنى عند نقطة (لا قمة ولا قاع) فلا توجد قيمة متطرفة عندها."
+   ]
+  },
+  {
+   "heading": "كثيرات الحدود (س٤–س٧)",
+   "page": 145,
+   "body": [
+    "س٤: f(x) = x³ + 3x² + 2 ← f′(x) = 3x² + 6x = 3x(x + 2)، فالنقطتان الحركتان x = 0 وx = −2. f(0) = 2 قيمة صغرى محلية، وf(−2) = −8 + 12 + 2 = 6 قيمة عظمى محلية.",
+    "س٥: f(x) = x⁴ − 2x² ← f′(x) = 4x³ − 4x = 4x(x − 1)(x + 1)، فالنقاط الحرجة x = 0 وx = 1 وx = −1. f(0) = 0 قيمة عظمى محلية، وf(1) = f(−1) = 1 − 2 = −1 قيمة صغرى محلية.",
+    "س٦: f(x) = 4x − x³ ← f′(x) = 4 − 3x²، فالنقطتان الحركتان x = ±2/√3. وf″(x) = −6x، فعند x = 2/√3 تكون f″ < 0 فقيمة عظمى محلية = 16√3/9، وعند x = −2/√3 قيمة صغرى محلية = −16√3/9.",
+    "س٧: f(x) = 3x⁵ − 5x³ ← f′(x) = 15x⁴ − 15x² = 15x²(x − 1)(x + 1)، فالنقاط الحرجة x = 0 وx = 1 وx = −1. f(−1) = 2 قيمة عظمى محلية، وf(1) = −2 قيمة صغرى محلية، وعند x = 0 لا تتغير إشارة f′ فلا يوجد تطرف."
+   ]
+  },
+  {
+   "heading": "الدوال الجذرية (س٨–س٩)",
+   "page": 145,
+   "body": [
+    "س٨: f(x) = 3 − x^(2/3) ← f′(x) = −(2/3)x^(−1/3)، وهي موجبة لكل x < 0 وسالبة لكل x > 0 وغير موجودة عند x = 0. إذن f(0) = 3 قيمة عظمى محلية.",
+    "س٩: f(x) = (x + 2)^(2/3) ← f′(x) = (2/3)(x + 2)^(−1/3)، وهي سالبة لكل x < −2 وموجبة لكل x > −2 وغير موجودة عند x = −2. إذن f(−2) = 0 قيمة صغرى محلية."
+   ]
+  },
+  {
+   "heading": "الدوال الكسرية (س١٠–س١٢)",
+   "page": 145,
+   "body": [
+    "س١٠: f(x) = x + 4/x² ← f′(x) = 1 − 8x⁻³ = (x³ − 8)/x³، فالنقطة الحرجة x = 2 (وx = 0 مستبعد من المجال). f(2) = 2 + 1 = 3 قيمة صغرى محلية، ولا توجد قيمة عظمى محلية.",
+    "س١١: f(x) = x + 4/(x − 1) ← f′(x) = 1 − 4/(x − 1)² = [(x − 1)² − 4]/(x − 1)² = (x − 3)(x + 1)/(x − 1)²، فالنقطتان الحركتان x = −1 وx = 3. f(−1) = −1 − 2 = −3 قيمة عظمى محلية، وf(3) = 3 + 2 = 5 قيمة صغرى محلية.",
+    "س١٢: f(x) = 3/(x − 2) ← f′(x) = −3/(x − 2)² < 0 لكل x ≠ 2، فلا توجد نقاط حرجة ولا قيم متطرفة."
+   ]
+  },
+  {
+   "heading": "الدوال الأسية واللوغاريتمية (س١٣–س١٧)",
+   "page": 145,
+   "body": [
+    "س١٣: f(x) = 4e^(−x²) ← f′(x) = −8x e^(−x²)، فالنقطة الحرجة x = 0. f(0) = 4 قيمة عظمى محلية.",
+    "س١٤: f(x) = e^x(3 − x) ← f′(x) = e^x(3 − x) − e^x = e^x(2 − x)، فالنقطة الحرجة x = 2. f(2) = e² قيمة عظمى محلية.",
+    "س١٥: f(x) = e^x + e^(−x) ← f′(x) = e^x − e^(−x)، وبوضعها = 0 نجد e^(2x) = 1 أي x = 0. f(0) = 2 قيمة صغرى محلية.",
+    "س١٦: f(x) = x − ln x ومجالها R⁺ ← f′(x) = 1 − 1/x، فالنقطة الحرجة x = 1. f(1) = 1 قيمة صغرى محلية.",
+    "س١٧: f(x) = 8 ln x − x² ومجالها R⁺ ← f′(x) = 8/x − 2x = (8 − 2x²)/x، فالنقطة الحرجة x = 2. f(2) = 8 ln 2 − 4 قيمة عظمى محلية."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 145,
+   "body": [
+    "س٤: صغرى محلية 2 عند x = 0، وعظمى محلية 6 عند x = −2. س٥: عظمى 0 عند x = 0، وصغرى −1 عند x = ±1.",
+    "س٦: عظمى 16√3/9 عند x = 2/√3، وصغرى −16√3/9 عند x = −2/√3. س٧: عظمى 2 عند x = −1، وصغرى −2 عند x = 1، ولا تطرف عند x = 0.",
+    "س٨: عظمى 3 عند x = 0 (المشتقة غير موجودة). س٩: صغرى 0 عند x = −2. س١٠: صغرى 3 عند x = 2. س١١: عظمى −3 عند x = −1، وصغرى 5 عند x = 3. س١٢: لا قيم متطرفة.",
+    "س١٣: عظمى 4 عند x = 0. س١٤: عظمى e² عند x = 2. س١٥: صغرى 2 عند x = 0. س١٦: صغرى 1 عند x = 1. س١٧: عظمى 8 ln 2 − 4 عند x = 2."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c2-l8-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 4: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "3x² + 6x",
+    "3x² + 6x + 2",
+    "x² + 2x",
+    "3x² − 6x"
+   ],
+   "correct_index": 0,
+   "answer": "3x² + 6x",
+   "explanation": "تدريب ٤ صفحة ١٤٥: f=x³+3x²+2 فـf′=3x²+6x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3x² + 6x + 2",
+     "reason": "«3x² + 6x + 2» الحد الثابت 2 مشتقته صفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x² + 2x",
+     "reason": "«x² + 2x» المعامل 3 ناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3x² − 6x",
+     "reason": "«3x² − 6x» إشارة الحد 6x خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3x² + 6x",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 4: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "−2 at x = 2",
+    "2 at x = 0",
+    "6 at x = −2",
+    "0 at x = 0"
+   ],
+   "correct_index": 1,
+   "answer": "2 at x = 0",
+   "explanation": "تدريب ٤ صفحة ١٤٥: f′ تتغير من − إلى + عند 0 فـf(0)=2 قيمة صغرى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−2 at x = 2",
+     "reason": "«−2 at x = 2» الإشارة والقيمة خطأ."
+    },
+    {
+     "option_index": 2,
+     "option_text": "6 at x = −2",
+     "reason": "«6 at x = −2» هذه القيمة العظمى المحلية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» f(0)=2 لا صفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2 at x = 0",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 4: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "−6 at x = 2",
+    "12 at x = −1",
+    "6 at x = −2",
+    "2 at x = 0"
+   ],
+   "correct_index": 2,
+   "answer": "6 at x = −2",
+   "explanation": "تدريب ٤ صفحة ١٤٥: f(−2) = −8 + 12 + 2 = 6 وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−6 at x = 2",
+     "reason": "«−6 at x = 2» الإشارة خطأ."
+    },
+    {
+     "option_index": 1,
+     "option_text": "12 at x = −1",
+     "reason": "«12 at x = −1» التعويض خطأ عند −1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 at x = 0",
+     "reason": "«2 at x = 0» هذه القيمة الصغرى المحلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "6 at x = −2",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 5: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "4x(x² − 1)²",
+    "2x(x² − 2)",
+    "4x³ − 2x",
+    "4x(x − 1)(x + 1)"
+   ],
+   "correct_index": 3,
+   "answer": "4x(x − 1)(x + 1)",
+   "explanation": "تدريب ٥ صفحة ١٤٥: f=x⁴−2x² فـf′=4x³−4x = 4x(x−1)(x+1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4x(x² − 1)²",
+     "reason": "«4x(x² − 1)²» الأس 2 على القوس خطأ."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2x(x² − 2)",
+     "reason": "«2x(x² − 2)» المعاملات خطأ في التحليل."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4x³ − 2x",
+     "reason": "«4x³ − 2x» مشتقة −2x² هي −4x لا −2x."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "4x(x − 1)(x + 1)",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 5: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "0 at x = 0",
+    "−1 at x = 1",
+    "1 at x = 1",
+    "0 at x = 2"
+   ],
+   "correct_index": 0,
+   "answer": "0 at x = 0",
+   "explanation": "تدريب ٥ صفحة ١٤٥: f(0)=0 والقيمة عظمى محلية لأن f′ تتغير من + إلى −.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−1 at x = 1",
+     "reason": "«−1 at x = 1» هذه القيمة الصغرى المحلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 at x = 1",
+     "reason": "«1 at x = 1» f(1) = 1 − 2 = −1 لا 1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0 at x = 2",
+     "reason": "«0 at x = 2» f(2) = 16 − 8 = 8 لا صفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0 at x = 0",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 5: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "−2 at x = ±1",
+    "−1 at x = ±1",
+    "0 at x = 0",
+    "1 at x = ±1"
+   ],
+   "correct_index": 1,
+   "answer": "−1 at x = ±1",
+   "explanation": "تدريب ٥ صفحة ١٤٥: f(±1) = 1 − 2 = −1 وهي القيمة الصغرى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−2 at x = ±1",
+     "reason": "«−2 at x = ±1» التعويض خطأ."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» هذه القيمة العظمى المحلية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 at x = ±1",
+     "reason": "«1 at x = ±1» الإشارة خطأ، والقيمة −1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−1 at x = ±1",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 6: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "4x − 3x²",
+    "−3x²",
+    "4 − 3x²",
+    "4 − x²"
+   ],
+   "correct_index": 2,
+   "answer": "4 − 3x²",
+   "explanation": "تدريب ٦ صفحة ١٤٥: f=4x−x³ فـf′=4−3x².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4x − 3x²",
+     "reason": "«4x − 3x²» حد 4 مشتقته ثابتة لا 4x."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−3x²",
+     "reason": "«−3x²» حد مشتقة 4x وهو 4 ناقص في الخيار."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4 − x²",
+     "reason": "«4 − x²» المعامل 3 ناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "4 − 3x²",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 6: the critical values are:",
+   "source_pages": "page 145",
+   "options": [
+    "±2",
+    "±√3",
+    "±4",
+    "±2/√3"
+   ],
+   "correct_index": 3,
+   "answer": "±2/√3",
+   "explanation": "تدريب ٦ صفحة ١٤٥: 4−3x²=0 يعطي x²=4/3 أي x=±2/√3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "±2",
+     "reason": "«±2» التعويض يعطي 4−12 ≠ 0."
+    },
+    {
+     "option_index": 1,
+     "option_text": "±√3",
+     "reason": "«±√3» التعويض يعطي 4−9 ≠ 0."
+    },
+    {
+     "option_index": 2,
+     "option_text": "±4",
+     "reason": "«±4» التعويض يعطي 4−48 ≠ 0."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "±2/√3",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 6: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "16√3/9",
+    "−16√3/9",
+    "8/3",
+    "4"
+   ],
+   "correct_index": 0,
+   "answer": "16√3/9",
+   "explanation": "تدريب ٦ صفحة ١٤٥: f(2/√3) = 8/√3 − 8/(3√3) = 16/(3√3) = 16√3/9 وهي العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−16√3/9",
+     "reason": "«−16√3/9» هذه القيمة الصغرى المحلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "8/3",
+     "reason": "«8/3» القيمة لا تساوي 16√3/9."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "«4» هذه f′(0) لا قيمة الدالة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "16√3/9",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 7: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "5x²(3x² − 1)",
+    "15x²(x − 1)(x + 1)",
+    "15x⁴ − 5x²",
+    "15x²(x² − 1)²"
+   ],
+   "correct_index": 1,
+   "answer": "15x²(x − 1)(x + 1)",
+   "explanation": "تدريب ٧ صفحة ١٤٥: f=3x⁵−5x³ فـf′=15x⁴−15x² = 15x²(x−1)(x+1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5x²(3x² − 1)",
+     "reason": "«5x²(3x² − 1)» المعامل 15 لا 5."
+    },
+    {
+     "option_index": 2,
+     "option_text": "15x⁴ − 5x²",
+     "reason": "«15x⁴ − 5x²» مشتقة −5x³ هي −15x² لا −5x²."
+    },
+    {
+     "option_index": 3,
+     "option_text": "15x²(x² − 1)²",
+     "reason": "«15x²(x² − 1)²» الأس 2 على القوس خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "15x²(x − 1)(x + 1)",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 7: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "0 at x = 0",
+    "5 at x = −1",
+    "2 at x = −1",
+    "−2 at x = 1"
+   ],
+   "correct_index": 2,
+   "answer": "2 at x = −1",
+   "explanation": "تدريب ٧ صفحة ١٤٥: f(−1) = −3 + 5 = 2 وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» عند الصفر لا توجد قيمة متطرفة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "5 at x = −1",
+     "reason": "«5 at x = −1» f(−1)=2 لا 5."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−2 at x = 1",
+     "reason": "«−2 at x = 1» هذه القيمة الصغرى المحلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2 at x = −1",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 7: at x = 0 the function:",
+   "source_pages": "page 145",
+   "options": [
+    "has a local maximum",
+    "has a local minimum",
+    "is undefined",
+    "has no local extremum"
+   ],
+   "correct_index": 3,
+   "answer": "has no local extremum",
+   "explanation": "تدريب ٧ صفحة ١٤٥: f′=15x²(x²−1) لا تتغير إشارتها عند x=0 فلا قيمة متطرفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "has a local maximum",
+     "reason": "«has a local maximum» الإشارة لا تتغير من + إلى −."
+    },
+    {
+     "option_index": 1,
+     "option_text": "has a local minimum",
+     "reason": "«has a local minimum» الإشارة لا تتغير من − إلى +."
+    },
+    {
+     "option_index": 2,
+     "option_text": "is undefined",
+     "reason": "«is undefined» الدالة معرّفة عند الصفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "has no local extremum",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 8: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "−(2/3)x^(−1/3)",
+    "(2/3)x^(−1/3)",
+    "−(2/3)x^(1/3)",
+    "−(1/3)x^(−2/3)"
+   ],
+   "correct_index": 0,
+   "answer": "−(2/3)x^(−1/3)",
+   "explanation": "تدريب ٨ صفحة ١٤٥: f=3−x^(2/3) فـf′=−(2/3)x^(−1/3).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(2/3)x^(−1/3)",
+     "reason": "«(2/3)x^(−1/3)» الإشارة سالبة من مشتقة الحد السالب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−(2/3)x^(1/3)",
+     "reason": "«−(2/3)x^(1/3)» الأس −1/3 لا 1/3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−(1/3)x^(−2/3)",
+     "reason": "«−(1/3)x^(−2/3)» المعامل 2/3 لا 1/3."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−(2/3)x^(−1/3)",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 8: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "3 at x = 3",
+    "3 at x = 0",
+    "−3 at x = 0",
+    "0 at x = 3"
+   ],
+   "correct_index": 1,
+   "answer": "3 at x = 0",
+   "explanation": "تدريب ٨ صفحة ١٤٥: f(0)=3 والقيمة عظمى محلية لأن f′ غير موجودة وتتغير من + إلى −.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3 at x = 3",
+     "reason": "«3 at x = 3» f(3) = 3 − 3^(2/3) أصغر من 3."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−3 at x = 0",
+     "reason": "«−3 at x = 0» f(0)=3 موجب."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0 at x = 3",
+     "reason": "«0 at x = 3» f(3) لا تساوي صفرًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3 at x = 0",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 9: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "(1/3)(x + 2)^(−2/3)",
+    "2(x + 2)",
+    "(2/3)(x + 2)^(−1/3)",
+    "(2/3)(x + 2)^(1/3)"
+   ],
+   "correct_index": 2,
+   "answer": "(2/3)(x + 2)^(−1/3)",
+   "explanation": "تدريب ٩ صفحة ١٤٥: f=(x+2)^(2/3) فـf′=(2/3)(x+2)^(−1/3).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/3)(x + 2)^(−2/3)",
+     "reason": "«(1/3)(x + 2)^(−2/3)» المعامل 2/3 لا 1/3."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2(x + 2)",
+     "reason": "«2(x + 2)» هذه ليست مشتقة القوة الكسرية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2/3)(x + 2)^(1/3)",
+     "reason": "«(2/3)(x + 2)^(1/3)» الأس −1/3 لا 1/3."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(2/3)(x + 2)^(−1/3)",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 9: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "2 at x = −2",
+    "0 at x = 2",
+    "−2 at x = 0",
+    "0 at x = −2"
+   ],
+   "correct_index": 3,
+   "answer": "0 at x = −2",
+   "explanation": "تدريب ٩ صفحة ١٤٥: f(−2)=0 والقيمة صغرى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2 at x = −2",
+     "reason": "«2 at x = −2» f(−2)=0 لا 2."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0 at x = 2",
+     "reason": "«0 at x = 2» f(2) = 4^(2/3) لا صفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2 at x = 0",
+     "reason": "«−2 at x = 0» f(0) = 2^(2/3) موجب."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0 at x = −2",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 10: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "(x³ − 8)/x³",
+    "(x³ + 8)/x³",
+    "1 − 4/x",
+    "(x² − 8)/x²"
+   ],
+   "correct_index": 0,
+   "answer": "(x³ − 8)/x³",
+   "explanation": "تدريب ١٠ صفحة ١٤٥: f=x+4/x² فـf′=1−8/x³ = (x³−8)/x³.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(x³ + 8)/x³",
+     "reason": "«(x³ + 8)/x³» الإشارة خطأ."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 − 4/x",
+     "reason": "«1 − 4/x» القسمة على x² لا x."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(x² − 8)/x²",
+     "reason": "«(x² − 8)/x²» البسط والأس خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(x³ − 8)/x³",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 10: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "0 at x = 0",
+    "3 at x = 2",
+    "−3 at x = −2",
+    "4 at x = 2"
+   ],
+   "correct_index": 1,
+   "answer": "3 at x = 2",
+   "explanation": "تدريب ١٠ صفحة ١٤٥: f(2) = 2 + 1 = 3 وهي القيمة الصغرى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» الصفر خارج المجال."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−3 at x = −2",
+     "reason": "«−3 at x = −2» الإشارة خطأ، والقيمة موجبة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4 at x = 2",
+     "reason": "«4 at x = 2» f(2)=3 لا 4."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3 at x = 2",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 11: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "1 − 4/(x − 1)",
+    "(x² − 4)/(x − 1)²",
+    "(x − 3)(x + 1)/(x − 1)²",
+    "(x + 3)(x − 1)/(x − 1)²"
+   ],
+   "correct_index": 2,
+   "answer": "(x − 3)(x + 1)/(x − 1)²",
+   "explanation": "تدريب ١١ صفحة ١٤٥: f=x+4/(x−1) فـf′=[(x−1)²−4]/(x−1)² = (x−3)(x+1)/(x−1)².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1 − 4/(x − 1)",
+     "reason": "«1 − 4/(x − 1)» المقام يجب أن يكون مربعًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(x² − 4)/(x − 1)²",
+     "reason": "«(x² − 4)/(x − 1)²» البسط خطأ، والصحيح x²−2x−3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(x + 3)(x − 1)/(x − 1)²",
+     "reason": "«(x + 3)(x − 1)/(x − 1)²» إشارات الجذرين خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(x − 3)(x + 1)/(x − 1)²",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Exercise 11: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "5 at x = 3",
+    "3 at x = 1",
+    "−5 at x = −3",
+    "−3 at x = −1"
+   ],
+   "correct_index": 3,
+   "answer": "−3 at x = −1",
+   "explanation": "تدريب ١١ صفحة ١٤٥: f(−1) = −1 + 4/(−2) = −3 وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5 at x = 3",
+     "reason": "«5 at x = 3» هذه القيمة الصغرى المحلية."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3 at x = 1",
+     "reason": "«3 at x = 1» 1 خارج مجال الدالة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−5 at x = −3",
+     "reason": "«−5 at x = −3» التعويض خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−3 at x = −1",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 11: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "5 at x = 3",
+    "−3 at x = −1",
+    "3 at x = 1",
+    "−5 at x = −3"
+   ],
+   "correct_index": 0,
+   "answer": "5 at x = 3",
+   "explanation": "تدريب ١١ صفحة ١٤٥: f(3) = 3 + 2 = 5 وهي القيمة الصغرى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−3 at x = −1",
+     "reason": "«−3 at x = −1» هذه القيمة العظمى المحلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3 at x = 1",
+     "reason": "«3 at x = 1» 1 خارج المجال وليست قيمة متطرفة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−5 at x = −3",
+     "reason": "«−5 at x = −3» الإشارة خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "5 at x = 3",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 12: f(x) = 3/(x − 2) has:",
+   "source_pages": "page 145",
+   "options": [
+    "two local extrema",
+    "no local extrema",
+    "a local maximum only",
+    "a local minimum only"
+   ],
+   "correct_index": 1,
+   "answer": "no local extrema",
+   "explanation": "تدريب ١٢ صفحة ١٤٥: f′= −3/(x−2)² سالبة دائمًا فلا قيم متطرفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "two local extrema",
+     "reason": "«two local extrema» لا توجد نقاط حرجة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "a local maximum only",
+     "reason": "«a local maximum only» المشتقة لا تنعدم."
+    },
+    {
+     "option_index": 3,
+     "option_text": "a local minimum only",
+     "reason": "«a local minimum only» المشتقة سالبة دائمًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "no local extrema",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 12: f′(x) equals:",
+   "source_pages": "page 145",
+   "options": [
+    "−3/(x − 2)",
+    "3/(x − 2)",
+    "−3/(x − 2)²",
+    "3/(x − 2)²"
+   ],
+   "correct_index": 2,
+   "answer": "−3/(x − 2)²",
+   "explanation": "تدريب ١٢ صفحة ١٤٥: f=3/(x−2) فـf′=−3/(x−2)².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−3/(x − 2)",
+     "reason": "«−3/(x − 2)» الأس 2 في المقام ناقص."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3/(x − 2)",
+     "reason": "«3/(x − 2)» هذه الدالة نفسها لا مشتقتها."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3/(x − 2)²",
+     "reason": "«3/(x − 2)²» الإشارة سالبة لأن المشتقة من كسر سالب."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−3/(x − 2)²",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 13: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "0 at x = 4",
+    "1 at x = 0",
+    "e at x = 0",
+    "4 at x = 0"
+   ],
+   "correct_index": 3,
+   "answer": "4 at x = 0",
+   "explanation": "تدريب ١٣ صفحة ١٤٥: f=4e^(−x²) وf(0)=4 وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0 at x = 4",
+     "reason": "«0 at x = 4» f(4) ليست صفرًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 at x = 0",
+     "reason": "«1 at x = 0» f(0)=4 لا 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "e at x = 0",
+     "reason": "«e at x = 0» f(0)=4 لا e."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "4 at x = 0",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 14: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "e² at x = 2",
+    "2e at x = 2",
+    "e at x = 1",
+    "3e² at x = 0"
+   ],
+   "correct_index": 0,
+   "answer": "e² at x = 2",
+   "explanation": "تدريب ١٤ صفحة ١٤٥: f(2) = e²(3−2) = e² وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2e at x = 2",
+     "reason": "«2e at x = 2» f(2)=e² لا 2e."
+    },
+    {
+     "option_index": 2,
+     "option_text": "e at x = 1",
+     "reason": "«e at x = 1» f(1) = 2e لا e."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3e² at x = 0",
+     "reason": "«3e² at x = 0» f(0)=3 لا 3e²."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "e² at x = 2",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 15: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "2e at x = 1",
+    "2 at x = 0",
+    "0 at x = 0",
+    "e at x = 1"
+   ],
+   "correct_index": 1,
+   "answer": "2 at x = 0",
+   "explanation": "تدريب ١٥ صفحة ١٤٥: f(0) = 1 + 1 = 2 وهي القيمة الصغرى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2e at x = 1",
+     "reason": "«2e at x = 1» f(1) = e + 1/e أكبر من 2."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» f(0)=2 لا صفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "e at x = 1",
+     "reason": "«e at x = 1» f(1) = e + 1/e لا e."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2 at x = 0",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 16: the local minimum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "e at x = e",
+    "1 at x = 0",
+    "1 at x = 1",
+    "0 at x = 1"
+   ],
+   "correct_index": 2,
+   "answer": "1 at x = 1",
+   "explanation": "تدريب ١٦ صفحة ١٤٥: f(1) = 1 − 0 = 1 وهي القيمة الصغرى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e at x = e",
+     "reason": "«e at x = e» f(e) = e − 1 أكبر من 1."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 at x = 0",
+     "reason": "«1 at x = 0» الصفر خارج مجال اللوغاريتم."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0 at x = 1",
+     "reason": "«0 at x = 1» f(1)=1 لا صفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "1 at x = 1",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 17: the local maximum value is:",
+   "source_pages": "page 145",
+   "options": [
+    "8 ln 2 at x = 2",
+    "4 − 8 ln 2 at x = 2",
+    "2 ln 8 at x = 4",
+    "8 ln 2 − 4 at x = 2"
+   ],
+   "correct_index": 3,
+   "answer": "8 ln 2 − 4 at x = 2",
+   "explanation": "تدريب ١٧ صفحة ١٤٥: f(2) = 8 ln 2 − 4 وهي القيمة العظمى المحلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "8 ln 2 at x = 2",
+     "reason": "«8 ln 2 at x = 2» حد −x² أي −4 ناقص."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4 − 8 ln 2 at x = 2",
+     "reason": "«4 − 8 ln 2 at x = 2» الإشارة معكوسة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2 ln 8 at x = 4",
+     "reason": "«2 ln 8 at x = 4» هذه ليست قيمة الدالة عند 4."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "8 ln 2 − 4 at x = 2",
+    "page": "145"
+   }
+  },
+  {
+   "id": "pm-c2-l8-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 4: f has a local minimum value 2 at x = 0.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 5: f has a local maximum value at x = 0.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 6: f′(x) = 4 − 3x².",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 7: f has a local extremum at x = 0.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "لا تتغير إشارة f′ عند 0، صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 8: f′(x) is not defined at x = 0.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 9: f has a local minimum value 0 at x = −2.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 10: f has a local maximum value at x = 2.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "عند x = 2 صغرى محلية 3، صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 11: f has a local maximum value −3 at x = −1.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 12: f has no local extrema.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 13: f′(x) = −8x e^(−x²).",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 16: f(x) = x − ln x has a local minimum value 1 at x = 1.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Exercise 17: f(x) = 8 ln x − x² has a local maximum at x = 2.",
+   "source_pages": "page 145",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 4: f′(x) = 3x(x + ..........)",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 4: the local maximum value is ..........",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "6",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 5: f′(x) = 4x(x − 1)(x + ..........)",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 5: the local minimum value is ..........",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "−1",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 6: the local maximum value is 16√3/..........",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "9",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 7: the local maximum value is .......... at x = −1",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 8: the local maximum value is .......... at x = 0",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "3",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 10: the local minimum value is .......... at x = 2",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "3",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 11: the local minimum value is .......... at x = 3",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "5",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 13: the local maximum value is .......... at x = 0",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "4",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 15: the local minimum value is .......... at x = 0",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Exercise 16: the local minimum value is .......... at x = 1",
+   "source_pages": "page 145",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١٤٥."
+  },
+  {
+   "id": "pm-c2-l8-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercise 4: find the local extrema of f(x) = x³ + 3x² + 2.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "f′(x) = 3x² + 6x = 3x(x + 2) ⇒ x = 0 وx = −2. f(0) = 2 قيمة صغرى محلية (تغيّر − إلى +)، وf(−2) = 6 قيمة عظمى محلية (تغيّر + إلى −).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: النقطتان."
+  },
+  {
+   "id": "pm-c2-l8-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercise 5: find the local extrema of f(x) = x⁴ − 2x².",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "f′(x) = 4x³ − 4x = 4x(x − 1)(x + 1) ⇒ x = 0، x = 1، x = −1. f(0) = 0 عظمى محلية، وf(1) = f(−1) = −1 صغرى محلية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيم الثلاث."
+  },
+  {
+   "id": "pm-c2-l8-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercise 6: find the local extrema of f(x) = 4x − x³.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "f′(x) = 4 − 3x² ⇒ x = ±2/√3. وf″(x) = −6x، فعند x = 2/√3 عظمى محلية = 16√3/9، وعند x = −2/√3 صغرى محلية = −16√3/9.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيمتان."
+  },
+  {
+   "id": "pm-c2-l8-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercise 7: find the local extrema of f(x) = 3x⁵ − 5x³.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "f′(x) = 15x⁴ − 15x² = 15x²(x − 1)(x + 1) ⇒ x = 0، x = 1، x = −1. f(−1) = 2 عظمى محلية، f(1) = −2 صغرى محلية، وعند x = 0 لا تتغير إشارة f′ (سالبة على جانبيها) فلا يوجد تطرف.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: استبعاد x = 0."
+  },
+  {
+   "id": "pm-c2-l8-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercises 8 and 9.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "س٨: f′(x) = −(2/3)x^(−1/3) موجبة لـx < 0 وسالبة لـx > 0 وغير موجودة عند 0 ⇒ f(0) = 3 عظمى محلية. س٩: f′(x) = (2/3)(x + 2)^(−1/3) سالبة لـx < −2 وموجبة لـx > −2 ⇒ f(−2) = 0 صغرى محلية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: النقطتان."
+  },
+  {
+   "id": "pm-c2-l8-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercises 10 and 11.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "س١٠: f′(x) = (x³ − 8)/x³ ⇒ x = 2، وf(2) = 3 صغرى محلية، ولا توجد عظمى. س١١: f′(x) = (x − 3)(x + 1)/(x − 1)² ⇒ x = −1 وx = 3، وf(−1) = −3 عظمى محلية وf(3) = 5 صغرى محلية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيم."
+  },
+  {
+   "id": "pm-c2-l8-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercises 13, 14 and 15.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "س١٣: f′(x) = −8x e^(−x²) ⇒ x = 0، وf(0) = 4 عظمى محلية. س١٤: f′(x) = e^x(2 − x) ⇒ x = 2، وf(2) = e² عظمى محلية. س١٥: f′(x) = e^x − e^(−x) = 0 عند x = 0، وf(0) = 2 صغرى محلية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: الثلاث نتائج."
+  },
+  {
+   "id": "pm-c2-l8-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Exercises 16 and 17, stating the domain of each function.",
+   "source_pages": "page 145",
+   "options": [],
+   "correct_answer": "س١٦: مجالها R⁺، f′(x) = 1 − 1/x ⇒ x = 1، وf(1) = 1 صغرى محلية. س١٧: مجالها R⁺، f′(x) = 8/x − 2x = (8 − 2x²)/x ⇒ x = 2، وf(2) = 8 ln 2 − 4 عظمى محلية.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٥. التصحيح: المجال والنتيجة."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c2-l8-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 4: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "3x² + 6x",
+       "3x² + 6x + 2",
+       "x² + 2x",
+       "3x² − 6x"
+      ],
+      "correct_index": 0,
+      "answer": "3x² + 6x",
+      "explanation": "تدريب ٤ صفحة ١٤٥: f=x³+3x²+2 فـf′=3x²+6x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3x² + 6x + 2",
+        "reason": "«3x² + 6x + 2» الحد الثابت 2 مشتقته صفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x² + 2x",
+        "reason": "«x² + 2x» المعامل 3 ناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3x² − 6x",
+        "reason": "«3x² − 6x» إشارة الحد 6x خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3x² + 6x",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 6: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "4x − 3x²",
+       "−3x²",
+       "4 − 3x²",
+       "4 − x²"
+      ],
+      "correct_index": 2,
+      "answer": "4 − 3x²",
+      "explanation": "تدريب ٦ صفحة ١٤٥: f=4x−x³ فـf′=4−3x².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4x − 3x²",
+        "reason": "«4x − 3x²» حد 4 مشتقته ثابتة لا 4x."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−3x²",
+        "reason": "«−3x²» حد مشتقة 4x وهو 4 ناقص في الخيار."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4 − x²",
+        "reason": "«4 − x²» المعامل 3 ناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "4 − 3x²",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 8: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "−(2/3)x^(−1/3)",
+       "(2/3)x^(−1/3)",
+       "−(2/3)x^(1/3)",
+       "−(1/3)x^(−2/3)"
+      ],
+      "correct_index": 0,
+      "answer": "−(2/3)x^(−1/3)",
+      "explanation": "تدريب ٨ صفحة ١٤٥: f=3−x^(2/3) فـf′=−(2/3)x^(−1/3).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(2/3)x^(−1/3)",
+        "reason": "«(2/3)x^(−1/3)» الإشارة سالبة من مشتقة الحد السالب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−(2/3)x^(1/3)",
+        "reason": "«−(2/3)x^(1/3)» الأس −1/3 لا 1/3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−(1/3)x^(−2/3)",
+        "reason": "«−(1/3)x^(−2/3)» المعامل 2/3 لا 1/3."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−(2/3)x^(−1/3)",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 11: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "1 − 4/(x − 1)",
+       "(x² − 4)/(x − 1)²",
+       "(x − 3)(x + 1)/(x − 1)²",
+       "(x + 3)(x − 1)/(x − 1)²"
+      ],
+      "correct_index": 2,
+      "answer": "(x − 3)(x + 1)/(x − 1)²",
+      "explanation": "تدريب ١١ صفحة ١٤٥: f=x+4/(x−1) فـf′=[(x−1)²−4]/(x−1)² = (x−3)(x+1)/(x−1)².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1 − 4/(x − 1)",
+        "reason": "«1 − 4/(x − 1)» المقام يجب أن يكون مربعًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(x² − 4)/(x − 1)²",
+        "reason": "«(x² − 4)/(x − 1)²» البسط خطأ، والصحيح x²−2x−3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(x + 3)(x − 1)/(x − 1)²",
+        "reason": "«(x + 3)(x − 1)/(x − 1)²» إشارات الجذرين خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(x − 3)(x + 1)/(x − 1)²",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 14: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "e² at x = 2",
+       "2e at x = 2",
+       "e at x = 1",
+       "3e² at x = 0"
+      ],
+      "correct_index": 0,
+      "answer": "e² at x = 2",
+      "explanation": "تدريب ١٤ صفحة ١٤٥: f(2) = e²(3−2) = e² وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2e at x = 2",
+        "reason": "«2e at x = 2» f(2)=e² لا 2e."
+       },
+       {
+        "option_index": 2,
+        "option_text": "e at x = 1",
+        "reason": "«e at x = 1» f(1) = 2e لا e."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3e² at x = 0",
+        "reason": "«3e² at x = 0» f(0)=3 لا 3e²."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "e² at x = 2",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 6: f′(x) = 4 − 3x².",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 12: f has no local extrema.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 5: f′(x) = 4x(x − 1)(x + ..........)",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 11: the local minimum value is .......... at x = 3",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "5",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercise 6: find the local extrema of f(x) = 4x − x³.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "f′(x) = 4 − 3x² ⇒ x = ±2/√3. وf″(x) = −6x، فعند x = 2/√3 عظمى محلية = 16√3/9، وعند x = −2/√3 صغرى محلية = −16√3/9.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيمتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l8-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 4: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "−2 at x = 2",
+       "2 at x = 0",
+       "6 at x = −2",
+       "0 at x = 0"
+      ],
+      "correct_index": 1,
+      "answer": "2 at x = 0",
+      "explanation": "تدريب ٤ صفحة ١٤٥: f′ تتغير من − إلى + عند 0 فـf(0)=2 قيمة صغرى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−2 at x = 2",
+        "reason": "«−2 at x = 2» الإشارة والقيمة خطأ."
+       },
+       {
+        "option_index": 2,
+        "option_text": "6 at x = −2",
+        "reason": "«6 at x = −2» هذه القيمة العظمى المحلية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» f(0)=2 لا صفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2 at x = 0",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 6: the critical values are:",
+      "source_pages": "page 145",
+      "options": [
+       "±2",
+       "±√3",
+       "±4",
+       "±2/√3"
+      ],
+      "correct_index": 3,
+      "answer": "±2/√3",
+      "explanation": "تدريب ٦ صفحة ١٤٥: 4−3x²=0 يعطي x²=4/3 أي x=±2/√3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "±2",
+        "reason": "«±2» التعويض يعطي 4−12 ≠ 0."
+       },
+       {
+        "option_index": 1,
+        "option_text": "±√3",
+        "reason": "«±√3» التعويض يعطي 4−9 ≠ 0."
+       },
+       {
+        "option_index": 2,
+        "option_text": "±4",
+        "reason": "«±4» التعويض يعطي 4−48 ≠ 0."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "±2/√3",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 8: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "3 at x = 3",
+       "3 at x = 0",
+       "−3 at x = 0",
+       "0 at x = 3"
+      ],
+      "correct_index": 1,
+      "answer": "3 at x = 0",
+      "explanation": "تدريب ٨ صفحة ١٤٥: f(0)=3 والقيمة عظمى محلية لأن f′ غير موجودة وتتغير من + إلى −.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 at x = 3",
+        "reason": "«3 at x = 3» f(3) = 3 − 3^(2/3) أصغر من 3."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−3 at x = 0",
+        "reason": "«−3 at x = 0» f(0)=3 موجب."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0 at x = 3",
+        "reason": "«0 at x = 3» f(3) لا تساوي صفرًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3 at x = 0",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 11: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "5 at x = 3",
+       "3 at x = 1",
+       "−5 at x = −3",
+       "−3 at x = −1"
+      ],
+      "correct_index": 3,
+      "answer": "−3 at x = −1",
+      "explanation": "تدريب ١١ صفحة ١٤٥: f(−1) = −1 + 4/(−2) = −3 وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5 at x = 3",
+        "reason": "«5 at x = 3» هذه القيمة الصغرى المحلية."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3 at x = 1",
+        "reason": "«3 at x = 1» 1 خارج مجال الدالة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−5 at x = −3",
+        "reason": "«−5 at x = −3» التعويض خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−3 at x = −1",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 15: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "2e at x = 1",
+       "2 at x = 0",
+       "0 at x = 0",
+       "e at x = 1"
+      ],
+      "correct_index": 1,
+      "answer": "2 at x = 0",
+      "explanation": "تدريب ١٥ صفحة ١٤٥: f(0) = 1 + 1 = 2 وهي القيمة الصغرى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2e at x = 1",
+        "reason": "«2e at x = 1» f(1) = e + 1/e أكبر من 2."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» f(0)=2 لا صفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "e at x = 1",
+        "reason": "«e at x = 1» f(1) = e + 1/e لا e."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2 at x = 0",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 7: f has a local extremum at x = 0.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "لا تتغير إشارة f′ عند 0، صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 13: f′(x) = −8x e^(−x²).",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 5: the local minimum value is ..........",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "−1",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 13: the local maximum value is .......... at x = 0",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "4",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercise 7: find the local extrema of f(x) = 3x⁵ − 5x³.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "f′(x) = 15x⁴ − 15x² = 15x²(x − 1)(x + 1) ⇒ x = 0، x = 1، x = −1. f(−1) = 2 عظمى محلية، f(1) = −2 صغرى محلية، وعند x = 0 لا تتغير إشارة f′ (سالبة على جانبيها) فلا يوجد تطرف.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: استبعاد x = 0."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l8-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 4: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "−6 at x = 2",
+       "12 at x = −1",
+       "6 at x = −2",
+       "2 at x = 0"
+      ],
+      "correct_index": 2,
+      "answer": "6 at x = −2",
+      "explanation": "تدريب ٤ صفحة ١٤٥: f(−2) = −8 + 12 + 2 = 6 وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−6 at x = 2",
+        "reason": "«−6 at x = 2» الإشارة خطأ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "12 at x = −1",
+        "reason": "«12 at x = −1» التعويض خطأ عند −1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 at x = 0",
+        "reason": "«2 at x = 0» هذه القيمة الصغرى المحلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "6 at x = −2",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 6: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "16√3/9",
+       "−16√3/9",
+       "8/3",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "16√3/9",
+      "explanation": "تدريب ٦ صفحة ١٤٥: f(2/√3) = 8/√3 − 8/(3√3) = 16/(3√3) = 16√3/9 وهي العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−16√3/9",
+        "reason": "«−16√3/9» هذه القيمة الصغرى المحلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "8/3",
+        "reason": "«8/3» القيمة لا تساوي 16√3/9."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "«4» هذه f′(0) لا قيمة الدالة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "16√3/9",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 9: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "(1/3)(x + 2)^(−2/3)",
+       "2(x + 2)",
+       "(2/3)(x + 2)^(−1/3)",
+       "(2/3)(x + 2)^(1/3)"
+      ],
+      "correct_index": 2,
+      "answer": "(2/3)(x + 2)^(−1/3)",
+      "explanation": "تدريب ٩ صفحة ١٤٥: f=(x+2)^(2/3) فـf′=(2/3)(x+2)^(−1/3).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/3)(x + 2)^(−2/3)",
+        "reason": "«(1/3)(x + 2)^(−2/3)» المعامل 2/3 لا 1/3."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2(x + 2)",
+        "reason": "«2(x + 2)» هذه ليست مشتقة القوة الكسرية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2/3)(x + 2)^(1/3)",
+        "reason": "«(2/3)(x + 2)^(1/3)» الأس −1/3 لا 1/3."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(2/3)(x + 2)^(−1/3)",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 11: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "5 at x = 3",
+       "−3 at x = −1",
+       "3 at x = 1",
+       "−5 at x = −3"
+      ],
+      "correct_index": 0,
+      "answer": "5 at x = 3",
+      "explanation": "تدريب ١١ صفحة ١٤٥: f(3) = 3 + 2 = 5 وهي القيمة الصغرى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−3 at x = −1",
+        "reason": "«−3 at x = −1» هذه القيمة العظمى المحلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3 at x = 1",
+        "reason": "«3 at x = 1» 1 خارج المجال وليست قيمة متطرفة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−5 at x = −3",
+        "reason": "«−5 at x = −3» الإشارة خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "5 at x = 3",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 16: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "e at x = e",
+       "1 at x = 0",
+       "1 at x = 1",
+       "0 at x = 1"
+      ],
+      "correct_index": 2,
+      "answer": "1 at x = 1",
+      "explanation": "تدريب ١٦ صفحة ١٤٥: f(1) = 1 − 0 = 1 وهي القيمة الصغرى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e at x = e",
+        "reason": "«e at x = e» f(e) = e − 1 أكبر من 1."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 at x = 0",
+        "reason": "«1 at x = 0» الصفر خارج مجال اللوغاريتم."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0 at x = 1",
+        "reason": "«0 at x = 1» f(1)=1 لا صفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "1 at x = 1",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 8: f′(x) is not defined at x = 0.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 16: f(x) = x − ln x has a local minimum value 1 at x = 1.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 6: the local maximum value is 16√3/..........",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "9",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 15: the local minimum value is .......... at x = 0",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercises 8 and 9.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "س٨: f′(x) = −(2/3)x^(−1/3) موجبة لـx < 0 وسالبة لـx > 0 وغير موجودة عند 0 ⇒ f(0) = 3 عظمى محلية. س٩: f′(x) = (2/3)(x + 2)^(−1/3) سالبة لـx < −2 وموجبة لـx > −2 ⇒ f(−2) = 0 صغرى محلية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: النقطتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l8-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 5: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "4x(x² − 1)²",
+       "2x(x² − 2)",
+       "4x³ − 2x",
+       "4x(x − 1)(x + 1)"
+      ],
+      "correct_index": 3,
+      "answer": "4x(x − 1)(x + 1)",
+      "explanation": "تدريب ٥ صفحة ١٤٥: f=x⁴−2x² فـf′=4x³−4x = 4x(x−1)(x+1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4x(x² − 1)²",
+        "reason": "«4x(x² − 1)²» الأس 2 على القوس خطأ."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2x(x² − 2)",
+        "reason": "«2x(x² − 2)» المعاملات خطأ في التحليل."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4x³ − 2x",
+        "reason": "«4x³ − 2x» مشتقة −2x² هي −4x لا −2x."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "4x(x − 1)(x + 1)",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 7: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "5x²(3x² − 1)",
+       "15x²(x − 1)(x + 1)",
+       "15x⁴ − 5x²",
+       "15x²(x² − 1)²"
+      ],
+      "correct_index": 1,
+      "answer": "15x²(x − 1)(x + 1)",
+      "explanation": "تدريب ٧ صفحة ١٤٥: f=3x⁵−5x³ فـf′=15x⁴−15x² = 15x²(x−1)(x+1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5x²(3x² − 1)",
+        "reason": "«5x²(3x² − 1)» المعامل 15 لا 5."
+       },
+       {
+        "option_index": 2,
+        "option_text": "15x⁴ − 5x²",
+        "reason": "«15x⁴ − 5x²» مشتقة −5x³ هي −15x² لا −5x²."
+       },
+       {
+        "option_index": 3,
+        "option_text": "15x²(x² − 1)²",
+        "reason": "«15x²(x² − 1)²» الأس 2 على القوس خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "15x²(x − 1)(x + 1)",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 9: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "2 at x = −2",
+       "0 at x = 2",
+       "−2 at x = 0",
+       "0 at x = −2"
+      ],
+      "correct_index": 3,
+      "answer": "0 at x = −2",
+      "explanation": "تدريب ٩ صفحة ١٤٥: f(−2)=0 والقيمة صغرى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2 at x = −2",
+        "reason": "«2 at x = −2» f(−2)=0 لا 2."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0 at x = 2",
+        "reason": "«0 at x = 2» f(2) = 4^(2/3) لا صفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2 at x = 0",
+        "reason": "«−2 at x = 0» f(0) = 2^(2/3) موجب."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0 at x = −2",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 12: f(x) = 3/(x − 2) has:",
+      "source_pages": "page 145",
+      "options": [
+       "two local extrema",
+       "no local extrema",
+       "a local maximum only",
+       "a local minimum only"
+      ],
+      "correct_index": 1,
+      "answer": "no local extrema",
+      "explanation": "تدريب ١٢ صفحة ١٤٥: f′= −3/(x−2)² سالبة دائمًا فلا قيم متطرفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "two local extrema",
+        "reason": "«two local extrema» لا توجد نقاط حرجة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "a local maximum only",
+        "reason": "«a local maximum only» المشتقة لا تنعدم."
+       },
+       {
+        "option_index": 3,
+        "option_text": "a local minimum only",
+        "reason": "«a local minimum only» المشتقة سالبة دائمًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "no local extrema",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 17: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "8 ln 2 at x = 2",
+       "4 − 8 ln 2 at x = 2",
+       "2 ln 8 at x = 4",
+       "8 ln 2 − 4 at x = 2"
+      ],
+      "correct_index": 3,
+      "answer": "8 ln 2 − 4 at x = 2",
+      "explanation": "تدريب ١٧ صفحة ١٤٥: f(2) = 8 ln 2 − 4 وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8 ln 2 at x = 2",
+        "reason": "«8 ln 2 at x = 2» حد −x² أي −4 ناقص."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4 − 8 ln 2 at x = 2",
+        "reason": "«4 − 8 ln 2 at x = 2» الإشارة معكوسة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2 ln 8 at x = 4",
+        "reason": "«2 ln 8 at x = 4» هذه ليست قيمة الدالة عند 4."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "8 ln 2 − 4 at x = 2",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 9: f has a local minimum value 0 at x = −2.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 17: f(x) = 8 ln x − x² has a local maximum at x = 2.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 7: the local maximum value is .......... at x = −1",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 16: the local minimum value is .......... at x = 1",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercises 10 and 11.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "س١٠: f′(x) = (x³ − 8)/x³ ⇒ x = 2، وf(2) = 3 صغرى محلية، ولا توجد عظمى. س١١: f′(x) = (x − 3)(x + 1)/(x − 1)² ⇒ x = −1 وx = 3، وf(−1) = −3 عظمى محلية وf(3) = 5 صغرى محلية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيم."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l8-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 5: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "0 at x = 0",
+       "−1 at x = 1",
+       "1 at x = 1",
+       "0 at x = 2"
+      ],
+      "correct_index": 0,
+      "answer": "0 at x = 0",
+      "explanation": "تدريب ٥ صفحة ١٤٥: f(0)=0 والقيمة عظمى محلية لأن f′ تتغير من + إلى −.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−1 at x = 1",
+        "reason": "«−1 at x = 1» هذه القيمة الصغرى المحلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 at x = 1",
+        "reason": "«1 at x = 1» f(1) = 1 − 2 = −1 لا 1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0 at x = 2",
+        "reason": "«0 at x = 2» f(2) = 16 − 8 = 8 لا صفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0 at x = 0",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 7: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "0 at x = 0",
+       "5 at x = −1",
+       "2 at x = −1",
+       "−2 at x = 1"
+      ],
+      "correct_index": 2,
+      "answer": "2 at x = −1",
+      "explanation": "تدريب ٧ صفحة ١٤٥: f(−1) = −3 + 5 = 2 وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» عند الصفر لا توجد قيمة متطرفة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "5 at x = −1",
+        "reason": "«5 at x = −1» f(−1)=2 لا 5."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−2 at x = 1",
+        "reason": "«−2 at x = 1» هذه القيمة الصغرى المحلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2 at x = −1",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 10: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "(x³ − 8)/x³",
+       "(x³ + 8)/x³",
+       "1 − 4/x",
+       "(x² − 8)/x²"
+      ],
+      "correct_index": 0,
+      "answer": "(x³ − 8)/x³",
+      "explanation": "تدريب ١٠ صفحة ١٤٥: f=x+4/x² فـf′=1−8/x³ = (x³−8)/x³.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(x³ + 8)/x³",
+        "reason": "«(x³ + 8)/x³» الإشارة خطأ."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 − 4/x",
+        "reason": "«1 − 4/x» القسمة على x² لا x."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(x² − 8)/x²",
+        "reason": "«(x² − 8)/x²» البسط والأس خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(x³ − 8)/x³",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 12: f′(x) equals:",
+      "source_pages": "page 145",
+      "options": [
+       "−3/(x − 2)",
+       "3/(x − 2)",
+       "−3/(x − 2)²",
+       "3/(x − 2)²"
+      ],
+      "correct_index": 2,
+      "answer": "−3/(x − 2)²",
+      "explanation": "تدريب ١٢ صفحة ١٤٥: f=3/(x−2) فـf′=−3/(x−2)².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−3/(x − 2)",
+        "reason": "«−3/(x − 2)» الأس 2 في المقام ناقص."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3/(x − 2)",
+        "reason": "«3/(x − 2)» هذه الدالة نفسها لا مشتقتها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/(x − 2)²",
+        "reason": "«3/(x − 2)²» الإشارة سالبة لأن المشتقة من كسر سالب."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−3/(x − 2)²",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 4: f has a local minimum value 2 at x = 0.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 10: f has a local maximum value at x = 2.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "عند x = 2 صغرى محلية 3، صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 4: f′(x) = 3x(x + ..........)",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 8: the local maximum value is .......... at x = 0",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "3",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercise 4: find the local extrema of f(x) = x³ + 3x² + 2.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "f′(x) = 3x² + 6x = 3x(x + 2) ⇒ x = 0 وx = −2. f(0) = 2 قيمة صغرى محلية (تغيّر − إلى +)، وf(−2) = 6 قيمة عظمى محلية (تغيّر + إلى −).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: النقطتان."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercises 13, 14 and 15.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "س١٣: f′(x) = −8x e^(−x²) ⇒ x = 0، وf(0) = 4 عظمى محلية. س١٤: f′(x) = e^x(2 − x) ⇒ x = 2، وf(2) = e² عظمى محلية. س١٥: f′(x) = e^x − e^(−x) = 0 عند x = 0، وf(0) = 2 صغرى محلية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: الثلاث نتائج."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l8-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l8-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 5: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "−2 at x = ±1",
+       "−1 at x = ±1",
+       "0 at x = 0",
+       "1 at x = ±1"
+      ],
+      "correct_index": 1,
+      "answer": "−1 at x = ±1",
+      "explanation": "تدريب ٥ صفحة ١٤٥: f(±1) = 1 − 2 = −1 وهي القيمة الصغرى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−2 at x = ±1",
+        "reason": "«−2 at x = ±1» التعويض خطأ."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» هذه القيمة العظمى المحلية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 at x = ±1",
+        "reason": "«1 at x = ±1» الإشارة خطأ، والقيمة −1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−1 at x = ±1",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 7: at x = 0 the function:",
+      "source_pages": "page 145",
+      "options": [
+       "has a local maximum",
+       "has a local minimum",
+       "is undefined",
+       "has no local extremum"
+      ],
+      "correct_index": 3,
+      "answer": "has no local extremum",
+      "explanation": "تدريب ٧ صفحة ١٤٥: f′=15x²(x²−1) لا تتغير إشارتها عند x=0 فلا قيمة متطرفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "has a local maximum",
+        "reason": "«has a local maximum» الإشارة لا تتغير من + إلى −."
+       },
+       {
+        "option_index": 1,
+        "option_text": "has a local minimum",
+        "reason": "«has a local minimum» الإشارة لا تتغير من − إلى +."
+       },
+       {
+        "option_index": 2,
+        "option_text": "is undefined",
+        "reason": "«is undefined» الدالة معرّفة عند الصفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "has no local extremum",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Exercise 10: the local minimum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "0 at x = 0",
+       "3 at x = 2",
+       "−3 at x = −2",
+       "4 at x = 2"
+      ],
+      "correct_index": 1,
+      "answer": "3 at x = 2",
+      "explanation": "تدريب ١٠ صفحة ١٤٥: f(2) = 2 + 1 = 3 وهي القيمة الصغرى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» الصفر خارج المجال."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−3 at x = −2",
+        "reason": "«−3 at x = −2» الإشارة خطأ، والقيمة موجبة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4 at x = 2",
+        "reason": "«4 at x = 2» f(2)=3 لا 4."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3 at x = 2",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 13: the local maximum value is:",
+      "source_pages": "page 145",
+      "options": [
+       "0 at x = 4",
+       "1 at x = 0",
+       "e at x = 0",
+       "4 at x = 0"
+      ],
+      "correct_index": 3,
+      "answer": "4 at x = 0",
+      "explanation": "تدريب ١٣ صفحة ١٤٥: f=4e^(−x²) وf(0)=4 وهي القيمة العظمى المحلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0 at x = 4",
+        "reason": "«0 at x = 4» f(4) ليست صفرًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 at x = 0",
+        "reason": "«1 at x = 0» f(0)=4 لا 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "e at x = 0",
+        "reason": "«e at x = 0» f(0)=4 لا e."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "4 at x = 0",
+       "page": "145"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 5: f has a local maximum value at x = 0.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Exercise 11: f has a local maximum value −3 at x = −1.",
+      "source_pages": "page 145",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 4: the local maximum value is ..........",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "6",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Exercise 10: the local minimum value is .......... at x = 2",
+      "source_pages": "page 145",
+      "options": [],
+      "answers": "3",
+      "explanation": "صفحة ١٤٥."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercise 5: find the local extrema of f(x) = x⁴ − 2x².",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "f′(x) = 4x³ − 4x = 4x(x − 1)(x + 1) ⇒ x = 0، x = 1، x = −1. f(0) = 0 عظمى محلية، وf(1) = f(−1) = −1 صغرى محلية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: القيم الثلاث."
+     }
+    },
+    {
+     "question_id": "pm-c2-l8-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l8-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Exercises 16 and 17, stating the domain of each function.",
+      "source_pages": "page 145",
+      "options": [],
+      "correct_answer": "س١٦: مجالها R⁺، f′(x) = 1 − 1/x ⇒ x = 1، وf(1) = 1 صغرى محلية. س١٧: مجالها R⁺، f′(x) = 8/x − 2x = (8 − 2x²)/x ⇒ x = 2، وf(2) = 8 ln 2 − 4 عظمى محلية.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٥. التصحيح: المجال والنتيجة."
+     }
+    }
+   ]
+  }
+ ]
+}

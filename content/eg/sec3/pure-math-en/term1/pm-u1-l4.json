@@ -1,0 +1,3396 @@
+{
+ "id": "pm-u1-l4",
+ "unit": "pm-u1",
+ "order": 4,
+ "type": "درس",
+ "title": "Finding the term containing x^k and the term free of x",
+ "concept": "Algebra · Unit One · Lesson 1-2: الحد اللي فيه x^k والحد الخالي من x.",
+ "objectives": [
+  "أن يوجد الحد اللي فيه x^k",
+  "أن يوجد الحد الخالي من x",
+  "أن يثبت عدم وجود حد بقوة معينة",
+  "أن يحل تدريبات ١-٢"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-u1-l4.json",
+ "page_book": "12-15",
+ "source_pages": "book page 12-15",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 12,
+   "body": [
+    "درس ١-٢: إيجاد الحد اللي فيه x^k في مفكوك ذات الحدين، والحد الخالي من x، ومعامل أي حد.",
+    "من صفحة ١٢ لصفحة ١٥: الطريقة، وأمثلة ١ و٢ و٣ و٤، وبعدها تدريبات «Exercises 1-2».",
+    "كل معلومة وسؤال مكتوب عليهم رقم صفحة الكتاب."
+   ]
+  },
+  {
+   "heading": "طريقة إيجاد الحد اللي فيه x^k والحد الخالي من x",
+   "page": 12,
+   "body": [
+    "الكتاب بيسأل: هل من السهل إيجاد الحد اللي فيه x^16 أو x^24 أو الحد الخالي من x في مفكوك (x^2 − 1/(2x))^20 من غير ما نكتب كل حدود المفكوك؟ والإجابة إن كتابة كل الحدود طريقة صعبة، فبنتبع الخطوات دي:",
+    "١) بنفترض إن الحد المطلوب هو الحد العام T(r+1) وبنعبّر عنه بدلالة r.",
+    "٢) بنجمع أسس x في الحد العام بدلالة r وبنساويه بالقوة المطلوبة k، وبعدين نوجد r: (أ) لو r ∈ N فالحد المطلوب هو T(r+1)، (ب) ولو r ∉ N فمفيش حد في المفكوك فيه القوة المطلوبة.",
+    "ولإيجاد الحد الخالي من x بنخلي مجموع أسس x في الحد العام = 0.",
+    "ومثال ١: في مفكوك (3x/2 + 2/(3x))^11 أوجد معامل x. الحل: T(r+1) = 11C_r (3x/2)^(11−r) (2/(3x))^r، وبمقارنة الأسس x^(11−r) x^(−r) = x^1 يعني 11 − 2r = 1 يعني r = 5، فالحد المطلوب هو الحد السادس، ومعامل T6 = 11C5 (3/2)^6 (2/3)^5 = 693."
+   ]
+  },
+  {
+   "heading": "أمثلة على الحد الخالي من x وإثبات عدم وجود حد",
+   "page": 13,
+   "body": [
+    "مثال ٢: في مفكوك (2x − 1/(2x^2))^9 أوجد: (أ) معامل x^3، (ب) الحد الخالي من x، (ج) أثبت أن المفكوك لا يحتوي على حد فيه x^2.",
+    "الحل: T(r+1) = 9C_r (2x)^(9−r) (−1/(2x^2))^r = 9C_r (−1)^r (2)^(9−2r) x^(9−3r).",
+    "(أ) عشان نوجد معامل x^3: 9 − 3r = 3 يعني r = 2، فالحد التالت فيه x^3، ومعامل T3 = 9C2 × 2^5 = 36 × 32 = 1152.",
+    "(ب) عشان نوجد الحد الخالي من x: 9 − 3r = 0 يعني r = 3، فالحد المطلوب هو T4 = 9C3 (−1)^3 (2)^3 = −672.",
+    "(ج) عشان نتحقق من x^2: 9 − 3r = 2 يعني 7 = 3r يعني r = 7/3 ∉ N، فالمفكوك لا يحتوي على حد فيه x^2.",
+    "وفي «Try to solve»: (أ) أوجد الحد الخالي من x في مفكوك (2x^2 − 1/x)^12، (ب) أوجد معامل x^10 في مفكوك (x^2/3 − 2/x^2)^15، (ج) وفي مفكوك (ax + 1/(bx))^10 حسب القوى التنازلية لـx إذا كان الحد الخالي من x يساوي معامل الحد السابع أثبت أن 6ab = 5."
+   ]
+  },
+  {
+   "heading": "حالة n مضاعف ٧ وتساوي الحدين الأوسطين",
+   "page": 13,
+   "body": [
+    "مثال ٣: إذا كان n عددًا صحيحًا موجبًا أثبت أنه لا يوجد حد خالٍ من x في مفكوك (x^5 + 1/x^2)^n إلا إذا كان n مضاعفًا للعدد ٧، ثم أوجد هذا الحد في حالة n = 7.",
+    "الحل: T(r+1) = nC_r (x^5)^(n−r) (1/x^2)^r = nC_r x^(5n−7r)، ولإيجاد الحد الخالي من x: 5n − 7r = 0 يعني r = 5n/7.",
+    "و5n/7 ∈ N عندما n مضاعف للعدد ٧، وعندما n = 7 يكون r = 5، فالحد الخالي من x هو T6 = 7C5 = 21 (صفحة ١٤).",
+    "وفي «Try to solve»: في مفكوك (x^2 + 1/x)^(3n) أوجد (أ) معامل الحد اللي فيه x^(3n)، (ب) وإذا كان n = 6 أوجد النسبة بين معامل الحد اللي فيه x^(3n) ومعامل الحد الأوسط. الحل: T(r+1) = 3nC_r x^(6n−3r)، فـ 6n − 3r = 3n يعني r = n، فالمعامل 3nC_n، وعند n = 6 يكون 18C6 = 18564، والحد الأوسط في (x^2 + 1/x)^18 هو T10 = 18C9 = 48620، فالنسبة = 18564 : 48620 = 21 : 55.",
+    "ومثال ٤: في مفكوك (2 + x/3)^9 أوجد قيمة x اللي بتخلي الحدين الأوسطين متساويين. الحل: رتبة الحدين الأوسطين (9 + 1)/2 = 5 واللي بعدها، يعني T5 وT6، ومن T5 = T6: 9C4 (2)^5 (x/3)^4 = 9C5 (2)^4 (x/3)^5 يعني 2 = x/3 يعني x = 6."
+   ]
+  },
+  {
+   "heading": "تدريبات ١-٢: اختيار من متعدد",
+   "page": 14,
+   "body": [
+    "سؤال ١: الحد اللي فيه x^4 في مفكوك (1 + 2x)^10 = 16 × 10C4، لأن T5 = 10C4 (2x)^4.",
+    "سؤال ٢: في مفكوك (x + 1/x)^10 الحد الخالي من x هو T6، لأن 10 − 2r = 0 يعني r = 5.",
+    "سؤال ٣: في مفكوك x^3 (1 + x)^7 معامل الحد اللي فيه x^4 هو 7C1، لأن x^3 × 7C1 x = 7x^4.",
+    "سؤال ٤: في مفكوك (x^2 + 2/x)^6 الحد الخالي من x هو الحد الخامس، لأن 12 − 3r = 0 يعني r = 4.",
+    "سؤال ٥: في مفكوك (ax^2 + 1/(ax))^11 إذا كان معامل x^4 يساوي معامل x^7 فإن a = ±1.",
+    "سؤال ٦: إذا كان الحد الخالي من x في مفكوك (x + 1/x)^n هو T7 فإن n = 12، لأن r = 6 وn = 2r.",
+    "سؤال ٧: في مفكوك (x^2 + 1/(ax))^8 إذا كان معامل الحد الأوسط يساوي معامل x^7 فإن a = 5/4.",
+    "سؤال ٨: في مفكوك (ax + 1/(bx))^10 حسب القوى التنازلية لـx إذا كان الحد الخالي من x يساوي معامل الحد السابع فإن ab = 5/6.",
+    "سؤال ٩: الحد الخالي من x في مفكوك (2x + 1/(2x))^8 هو 70، لأن 8 − 2r = 0 يعني r = 4 و8C4 = 70.",
+    "سؤال ١٠: في مفكوك (1 + ax)^7 حسب القوى التصاعدية لـx إذا كان معامل T5 = 560 فإن a = ±2، لأن 7C4 a^4 = 560 يعني a^4 = 16."
+   ]
+  },
+  {
+   "heading": "تدريبات ١-٢: الأسئلة المقالية",
+   "page": 15,
+   "body": [
+    "سؤال ١١: في مفكوك (4x^2 + 1/(2x))^12 أوجد الحد الخالي من x. الحل: T(r+1) = 12C_r 4^(12−r) 2^(−r) x^(24−3r)، ومن 24 − 3r = 0 يعني r = 8، فالحد = 12C8 × 4^4 × 2^(−8) = 495.",
+    "سؤال ١٢: أوجد معامل x^12 في مفكوك x^2 (x^2/2 + 2/x^3)^15. الحد العام للقوس = 15C_r 2^(2r−15) x^(30−5r)، وبالضرب في x^2 يبقى الأس 32 − 5r = 12 يعني r = 4، فالمعامل = 15C4 × 2^(−7) = 1365/128.",
+    "سؤال ١٣: إذا كان الحد السادس في مفكوك (2x − 1/x^3)^n حسب القوى التنازلية لـx خاليًا من x أوجد n، ثم تحقق إذا كان في المفكوك حد فيه x^(−6) أم لا. الحل: T(r+1) = nC_r 2^(n−r) (−1)^r x^(n−4r)، والحد السادس r = 5 يعني n − 20 = 0 يعني n = 20، وبعدين n − 4r = −6 يعني 4r = 26 يعني r = 6.5 ∉ N، فمفيش حد فيه x^(−6).",
+    "سؤال ١٤: في مفكوك (2x − 1/(2x^2))^9: أولًا أوجد معامل x^3 (= 1152)، ثانيًا أوجد الحد الخالي من x (= −672)، ثالثًا أثبت أن المفكوك لا يحتوي على حد فيه x^2."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 12,
+   "body": [
+    "لإيجاد الحد اللي فيه x^k بنكتب الحد العام T(r+1) بدلالة r ونساوي مجموع أسس x بالأس k: لو r ∈ N فالحد هو T(r+1)، ولو r ∉ N فمفيش حد بالقوة دي. والحد الخالي من x بنخلي مجموع الأسس = 0.",
+    "في (2x − 1/(2x^2))^9: معامل x^3 = 1152 (الحد التالت)، والحد الخالي من x = −672 (الحد الرابع)، ومفيش حد فيه x^2 لأن r = 7/3 ∉ N.",
+    "الحد الخالي من x في (x^5 + 1/x^2)^n موجود بس لو n مضاعف ٧، وعند n = 7 هو T6 = 21.",
+    "تساوي الحدين الأوسطين بيدي معادلة في x: في (2 + x/3)^9 يكون x = 6، وفي (ax + 1/(bx))^10 شرط الحد الخالي = معامل الحد السابع بيدي 6ab = 5.",
+    "من التدريبات: الحد الخالي من x في (2x + 1/(2x))^8 = 70، وفي (4x^2 + 1/(2x))^12 = 495، ومعامل x^12 في x^2(x^2/2 + 2/x^3)^15 = 1365/128، والحد السادس في (2x − 1/x^3)^n خالٍ من x لما n = 20 ومفيش حد فيه x^(−6)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-u1-l4-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9, the coefficient of x^3 is:",
+   "source_pages": "page 13",
+   "options": [
+    "1152",
+    "36",
+    "−672",
+    "84"
+   ],
+   "correct_index": 0,
+   "answer": "1152",
+   "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح 1152، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "36",
+     "reason": "«36» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−672",
+     "reason": "«−672» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "84",
+     "reason": "«84» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9, the term free of x is:",
+   "source_pages": "page 13",
+   "options": [
+    "there is no such term",
+    "T4 = −672",
+    "T3 = 1152",
+    "T6 = 21"
+   ],
+   "correct_index": 1,
+   "answer": "T4 = −672",
+   "explanation": "صفحة 13: من نص الكتاب — T4 = −672.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "there is no such term",
+     "reason": "«there is no such term» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "T3 = 1152",
+     "reason": "«T3 = 1152» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "T6 = 21",
+     "reason": "«T6 = 21» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The expansion of (2x − 1/(2x^2))^9 does not contain a term with x^2 because:",
+   "source_pages": "page 13",
+   "options": [
+    "the expansion has 10 terms",
+    "the powers of x are all odd",
+    "r = 7/3 is not a natural number",
+    "r = 3"
+   ],
+   "correct_index": 2,
+   "answer": "r = 7/3 is not a natural number",
+   "explanation": "صفحة 13: من نص الكتاب — r = 7/3 is not a natural number.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the expansion has 10 terms",
+     "reason": "«the expansion has 10 terms» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the powers of x are all odd",
+     "reason": "«the powers of x are all odd» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "r = 3",
+     "reason": "«r = 3» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (3x/2 + 2/(3x))^11, the coefficient of x is:",
+   "source_pages": "page 12",
+   "options": [
+    "462",
+    "231",
+    "1152",
+    "693"
+   ],
+   "correct_index": 3,
+   "answer": "693",
+   "explanation": "صفحة 12: قاعدة الاشتقاق — الناتج الصحيح 693، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "462",
+     "reason": "«462» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "231",
+     "reason": "«231» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1152",
+     "reason": "«1152» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (x^5 + 1/x^2)^n, the term free of x exists only when n is a multiple of:",
+   "source_pages": "page 13",
+   "options": [
+    "7",
+    "5",
+    "2",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "7",
+   "explanation": "صفحة 13: من نص الكتاب — 7.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2",
+     "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "«3» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (x^5 + 1/x^2)^7, the term free of x is:",
+   "source_pages": "page 14",
+   "options": [
+    "there is no such term",
+    "T6 = 21",
+    "T5 = 21",
+    "T6 = 35"
+   ],
+   "correct_index": 1,
+   "answer": "T6 = 21",
+   "explanation": "صفحة 14: من نص الكتاب — T6 = 21.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "there is no such term",
+     "reason": "«there is no such term» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "T5 = 21",
+     "reason": "«T5 = 21» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "T6 = 35",
+     "reason": "«T6 = 35» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (2 + x/3)^9, the value of x which makes the two middle terms equal is:",
+   "source_pages": "page 14",
+   "options": [
+    "2",
+    "9",
+    "6",
+    "3"
+   ],
+   "correct_index": 2,
+   "answer": "6",
+   "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 6، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "«2» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "9",
+     "reason": "«9» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "«3» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The term containing x^4 in the expansion of (1 + 2x)^10 equals:",
+   "source_pages": "page 14",
+   "options": [
+    "10C4",
+    "16 × 10C5",
+    "32 × 10C5",
+    "16 × 10C4"
+   ],
+   "correct_index": 3,
+   "answer": "16 × 10C4",
+   "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 16 × 10C4، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10C4",
+     "reason": "«10C4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "16 × 10C5",
+     "reason": "«16 × 10C5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "32 × 10C5",
+     "reason": "«32 × 10C5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (x + 1/x)^10, the term free of x is:",
+   "source_pages": "page 14",
+   "options": [
+    "T6",
+    "T5",
+    "T4",
+    "not found"
+   ],
+   "correct_index": 0,
+   "answer": "T6",
+   "explanation": "صفحة 14: من نص الكتاب — T6.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "T5",
+     "reason": "«T5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "T4",
+     "reason": "«T4» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "not found",
+     "reason": "«not found» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of x^3 (1 + x)^7, the coefficient of the term containing x^4 is:",
+   "source_pages": "page 14",
+   "options": [
+    "21",
+    "7C1",
+    "7C4",
+    "-7"
+   ],
+   "correct_index": 1,
+   "answer": "7C1",
+   "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 7C1، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "21",
+     "reason": "«21» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "7C4",
+     "reason": "«7C4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "-7",
+     "reason": "«-7» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 2/x)^6, the term free of x is the:",
+   "source_pages": "page 15",
+   "options": [
+    "fourth term",
+    "sixth term",
+    "fifth term",
+    "third term"
+   ],
+   "correct_index": 2,
+   "answer": "fifth term",
+   "explanation": "صفحة 15: من نص الكتاب — fifth term.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "fourth term",
+     "reason": "«fourth term» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "sixth term",
+     "reason": "«sixth term» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "third term",
+     "reason": "«third term» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (ax^2 + 1/(ax))^11, if the coefficients of x^4 and x^7 are equal, then a equals:",
+   "source_pages": "page 15",
+   "options": [
+    "1",
+    "±2",
+    "−1",
+    "±1"
+   ],
+   "correct_index": 3,
+   "answer": "±1",
+   "explanation": "صفحة 15: من نص الكتاب — ±1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "±2",
+     "reason": "«±2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−1",
+     "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the term free of x in the expansion of (x + 1/x)^n is T7, then n equals:",
+   "source_pages": "page 15",
+   "options": [
+    "12",
+    "6",
+    "10",
+    "8"
+   ],
+   "correct_index": 0,
+   "answer": "12",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 12، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "6",
+     "reason": "«6» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "10",
+     "reason": "«10» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "8",
+     "reason": "«8» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 1/(ax))^8, if the coefficient of the middle term equals the coefficient of x^7, then a equals:",
+   "source_pages": "page 15",
+   "options": [
+    "5/4 with a negative sign only",
+    "5/4",
+    "4/5",
+    "−5/4"
+   ],
+   "correct_index": 1,
+   "answer": "5/4",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 5/4، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5/4 with a negative sign only",
+     "reason": "«5/4 with a negative sign only» ناتج مختلف عن الصحيح: راجع قاعدة الاشتقاق/التكامل في هذه الصفحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4/5",
+     "reason": "«4/5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−5/4",
+     "reason": "«−5/4» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (ax + 1/(bx))^10, if the term free of x equals the coefficient of the seventh term, then ab equals:",
+   "source_pages": "page 15",
+   "options": [
+    "36/25",
+    "25/36",
+    "5/6",
+    "6/5"
+   ],
+   "correct_index": 2,
+   "answer": "5/6",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 5/6، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "36/25",
+     "reason": "«36/25» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "25/36",
+     "reason": "«25/36» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "6/5",
+     "reason": "«6/5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The term free of x in the expansion of (2x + 1/(2x))^8 is:",
+   "source_pages": "page 15",
+   "options": [
+    "140",
+    "35",
+    "56",
+    "70"
+   ],
+   "correct_index": 3,
+   "answer": "70",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 70، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "140",
+     "reason": "«140» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "35",
+     "reason": "«35» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "56",
+     "reason": "«56» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expansion of (1 + ax)^7, if the coefficient of T5 = 560, then a equals:",
+   "source_pages": "page 15",
+   "options": [
+    "±2",
+    "2",
+    "±4",
+    "4"
+   ],
+   "correct_index": 0,
+   "answer": "±2",
+   "explanation": "صفحة 15: من نص الكتاب — ±2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "±4",
+     "reason": "«±4» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The term free of x in the expansion of (4x^2 + 1/(2x))^12 is:",
+   "source_pages": "page 15",
+   "options": [
+    "924",
+    "495",
+    "7920",
+    "1365"
+   ],
+   "correct_index": 1,
+   "answer": "495",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 495، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "924",
+     "reason": "«924» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "7920",
+     "reason": "«7920» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1365",
+     "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The coefficient of x^12 in the expansion of x^2 (x^2/2 + 2/x^3)^15 is:",
+   "source_pages": "page 15",
+   "options": [
+    "128",
+    "1365/64",
+    "1365/128",
+    "1365"
+   ],
+   "correct_index": 2,
+   "answer": "1365/128",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 1365/128، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "128",
+     "reason": "«128» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1365/64",
+     "reason": "«1365/64» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1365",
+     "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the sixth term in the expansion of (2x − 1/x^3)^n is free of x, then n equals:",
+   "source_pages": "page 15",
+   "options": [
+    "18",
+    "24",
+    "15",
+    "20"
+   ],
+   "correct_index": 3,
+   "answer": "20",
+   "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 20، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "18",
+     "reason": "«18» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "24",
+     "reason": "«24» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "15",
+     "reason": "«15» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the same expansion (n = 20), the term containing x^(−6):",
+   "source_pages": "page 15",
+   "options": [
+    "does not exist",
+    "is T6",
+    "is T7",
+    "is T13"
+   ],
+   "correct_index": 0,
+   "answer": "does not exist",
+   "explanation": "صفحة 15: من نص الكتاب — does not exist.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "is T6",
+     "reason": "«is T6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "is T7",
+     "reason": "«is T7» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "is T13",
+     "reason": "«is T13» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 1/x)^(3n), the coefficient of the term containing x^(3n) is:",
+   "source_pages": "page 14",
+   "options": [
+    "3nC_3n",
+    "3nC_n",
+    "3nC_2n",
+    "nC_3n"
+   ],
+   "correct_index": 1,
+   "answer": "3nC_n",
+   "explanation": "صفحة 14: من نص الكتاب — 3nC_n.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3nC_3n",
+     "reason": "«3nC_3n» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3nC_2n",
+     "reason": "«3nC_2n» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "nC_3n",
+     "reason": "«nC_3n» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "When n = 6 in the expansion of (x^2 + 1/x)^(3n), the ratio between the coefficient of the term containing x^(3n) and the coefficient of the middle term is:",
+   "source_pages": "page 14",
+   "options": [
+    "18 : 19",
+    "55 : 21",
+    "21 : 55",
+    "1 : 1"
+   ],
+   "correct_index": 2,
+   "answer": "21 : 55",
+   "explanation": "صفحة 14: من نص الكتاب — 21 : 55.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "18 : 19",
+     "reason": "«18 : 19» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "55 : 21",
+     "reason": "«55 : 21» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 : 1",
+     "reason": "«1 : 1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the expansion of (2x^2 − 1/x)^12, the term free of x is:",
+   "source_pages": "page 13",
+   "options": [
+    "495",
+    "−7920",
+    "1365",
+    "7920"
+   ],
+   "correct_index": 3,
+   "answer": "7920",
+   "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح 7920، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "495",
+     "reason": "«495» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−7920",
+     "reason": "«−7920» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1365",
+     "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the expansion of (x^2/3 − 2/x^2)^15, the coefficient of x^10 is:",
+   "source_pages": "page 13",
+   "options": [
+    "−32032/19683",
+    "32032/19683",
+    "−32/3",
+    "−3003"
+   ],
+   "correct_index": 0,
+   "answer": "−32032/19683",
+   "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح −32032/19683، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "32032/19683",
+     "reason": "«32032/19683» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−32/3",
+     "reason": "«−32/3» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−3003",
+     "reason": "«−3003» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the expansion of (ax + 1/(bx))^10, the term free of x is:",
+   "source_pages": "page 15",
+   "options": [
+    "T10",
+    "T6",
+    "T5",
+    "T7"
+   ],
+   "correct_index": 1,
+   "answer": "T6",
+   "explanation": "صفحة 15: من نص الكتاب — T6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "T10",
+     "reason": "«T10» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "T5",
+     "reason": "«T5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "T7",
+     "reason": "«T7» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If r is not a natural number while solving for the required power, then:",
+   "source_pages": "page 12",
+   "options": [
+    "r is rounded to the nearest number",
+    "the term is the last one",
+    "the expansion has no term with that power",
+    "the term is the first one"
+   ],
+   "correct_index": 2,
+   "answer": "the expansion has no term with that power",
+   "explanation": "صفحة 12: من نص الكتاب — the expansion has no term with that power.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "r is rounded to the nearest number",
+     "reason": "«r is rounded to the nearest number» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the term is the last one",
+     "reason": "«the term is the last one» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "the term is the first one",
+     "reason": "«the term is the first one» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The coefficient of x in the expansion of (3x/2 + 2/(3x))^11 is found from the term of order:",
+   "source_pages": "page 12",
+   "options": [
+    "5",
+    "4",
+    "11",
+    "6"
+   ],
+   "correct_index": 3,
+   "answer": "6",
+   "explanation": "صفحة 12: قاعدة الاشتقاق — الناتج الصحيح 6، والتحقق الحسابي يؤكده.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "«5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "«4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "11",
+     "reason": "«11» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9 the coefficient of x^3 is 1152.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "9C2 × 2^5 = 1152، صفحة ١٣."
+  },
+  {
+   "id": "pm-u1-l4-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The term free of x in the expansion of (2x − 1/(2x^2))^9 is T4 = 672.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الإشارة سالبة: −672."
+  },
+  {
+   "id": "pm-u1-l4-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The expansion of (2x − 1/(2x^2))^9 contains a term with x^2.",
+   "source_pages": "page 13",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "r = 7/3 ∉ N فمفيش حد فيه x^2."
+  },
+  {
+   "id": "pm-u1-l4-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (x^5 + 1/x^2)^n the term free of x exists only when n is a multiple of 7.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "r = 5n/7، صفحة ١٣–١٤."
+  },
+  {
+   "id": "pm-u1-l4-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (x^5 + 1/x^2)^7 the term free of x is T6 = 21.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "7C5 = 21، صفحة ١٤."
+  },
+  {
+   "id": "pm-u1-l4-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (2 + x/3)^9 the two middle terms are equal when x = 3.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "2 = x/3 يعني x = 6."
+  },
+  {
+   "id": "pm-u1-l4-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The term containing x^4 in (1 + 2x)^10 equals 16 × 10C4.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "T5 = 10C4 (2x)^4، صفحة ١٤."
+  },
+  {
+   "id": "pm-u1-l4-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (x + 1/x)^10 the term free of x is T5.",
+   "source_pages": "page 14",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "10 − 2r = 0 يعني r = 5 يعني T6."
+  },
+  {
+   "id": "pm-u1-l4-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (x^2 + 2/x)^6 the term free of x is the fifth term.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "12 − 3r = 0 يعني r = 4، صفحة ١٥."
+  },
+  {
+   "id": "pm-u1-l4-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The term free of x in (2x + 1/(2x))^8 is 140.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "8C4 = 70."
+  },
+  {
+   "id": "pm-u1-l4-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If the sixth term in (2x − 1/x^3)^n is free of x then n = 20.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "n − 4r = 0 مع r = 5، صفحة ١٥."
+  },
+  {
+   "id": "pm-u1-l4-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In (1 + ax)^7 if the coefficient of T5 = 560 then a = 2 only.",
+   "source_pages": "page 15",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "a^4 = 16 يعني a = ±2."
+  },
+  {
+   "id": "pm-u1-l4-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9 the coefficient of x^3 is ..........",
+   "source_pages": "page 13",
+   "options": [],
+   "answers": "1152",
+   "explanation": "9C2 × 2^5."
+  },
+  {
+   "id": "pm-u1-l4-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9 the term free of x is ..........",
+   "source_pages": "page 13",
+   "options": [],
+   "answers": "−672",
+   "explanation": "9C3 (−1)^3 (2)^3."
+  },
+  {
+   "id": "pm-u1-l4-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (3x/2 + 2/(3x))^11 the coefficient of x is ..........",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": "693",
+   "explanation": "11C5 (3/2)^6 (2/3)^5."
+  },
+  {
+   "id": "pm-u1-l4-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (x^5 + 1/x^2)^7 the term free of x is T6 = ..........",
+   "source_pages": "page 14",
+   "options": [],
+   "answers": "21",
+   "explanation": "7C5."
+  },
+  {
+   "id": "pm-u1-l4-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (2 + x/3)^9 the two middle terms are equal when x = ..........",
+   "source_pages": "page 14",
+   "options": [],
+   "answers": "6",
+   "explanation": "2 = x/3."
+  },
+  {
+   "id": "pm-u1-l4-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The term containing x^4 in the expansion of (1 + 2x)^10 is .......... × 10C4",
+   "source_pages": "page 14",
+   "options": [],
+   "answers": "16",
+   "explanation": "(2)^4 = 16."
+  },
+  {
+   "id": "pm-u1-l4-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 2/x)^6 the term free of x is the .......... th term",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "5",
+   "explanation": "r = 4."
+  },
+  {
+   "id": "pm-u1-l4-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If the term free of x in (x + 1/x)^n is T7 then n = ..........",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "12",
+   "explanation": "n = 2r = 12."
+  },
+  {
+   "id": "pm-u1-l4-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 1/(ax))^8 if the coefficient of the middle term equals the coefficient of x^7 then a = ..........",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "5/4",
+   "explanation": "70a^(−4) = 56a^(−3)."
+  },
+  {
+   "id": "pm-u1-l4-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The term free of x in the expansion of (2x + 1/(2x))^8 is ..........",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "70",
+   "explanation": "8C4."
+  },
+  {
+   "id": "pm-u1-l4-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The term free of x in the expansion of (4x^2 + 1/(2x))^12 is ..........",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "495",
+   "explanation": "12C8 × 4^4 × 2^(−8)."
+  },
+  {
+   "id": "pm-u1-l4-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If the sixth term in the expansion of (2x − 1/x^3)^n is free of x then n = ..........",
+   "source_pages": "page 15",
+   "options": [],
+   "answers": "20",
+   "explanation": "n − 4(5) = 0."
+  },
+  {
+   "id": "pm-u1-l4-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In the expansion of (2x − 1/(2x^2))^9 find the coefficient of x^3, the term free of x, and prove that the expansion has no term containing x^2.",
+   "source_pages": "page 13",
+   "options": [],
+   "correct_answer": "T(r+1) = 9C_r (−1)^r (2)^(9−2r) x^(9−3r). معامل x^3: 9 − 3r = 3 يعني r = 2 فالحد التالت ومعامله 9C2 × 2^5 = 1152. الحد الخالي من x: 9 − 3r = 0 يعني r = 3 فالحد T4 = 9C3 (−1)^3 (2)^3 = −672. وأخيرًا 9 − 3r = 2 يعني r = 7/3 ∉ N فمفيش حد فيه x^2.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣. التصحيح: الثلاثة أجزاء: 1152 و−672 وإثبات r = 7/3."
+  },
+  {
+   "id": "pm-u1-l4-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the term free of x in the expansion of (2x^2 − 1/x)^12.",
+   "source_pages": "page 13",
+   "options": [],
+   "correct_answer": "T(r+1) = 12C_r (2x^2)^(12−r) (−1/x)^r = 12C_r 2^(12−r) (−1)^r x^(24−3r)، ومن 24 − 3r = 0 يعني r = 8، فالحد = 12C8 × 2^4 = 495 × 16 = 7920.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣. التصحيح: r = 8 والحد 7920."
+  },
+  {
+   "id": "pm-u1-l4-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the coefficient of x^10 in the expansion of (x^2/3 − 2/x^2)^15.",
+   "source_pages": "page 13",
+   "options": [],
+   "correct_answer": "T(r+1) = 15C_r (x^2/3)^(15−r) (−2/x^2)^r = 15C_r 3^(−(15−r)) (−2)^r x^(30−4r)، ومن 30 − 4r = 10 يعني r = 5، فالمعامل = 15C5 × 3^(−10) × (−32) = −32032/19683.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٣. التصحيح: r = 5 والمعامل سالب."
+  },
+  {
+   "id": "pm-u1-l4-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that there is no term free of x in the expansion of (x^5 + 1/x^2)^n except if n is a multiple of 7, then find this term when n = 7.",
+   "source_pages": "page 13",
+   "options": [],
+   "correct_answer": "T(r+1) = nC_r x^(5n−7r)، ولإيجاد الحد الخالي من x: 5n − 7r = 0 يعني r = 5n/7، وده عدد طبيعي فقط عندما n مضاعف للعدد ٧. وعند n = 7 يكون r = 5 فالحد T6 = 7C5 = 21.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحات ١٣–١٤. التصحيح: r = 5n/7 ثم T6 = 21."
+  },
+  {
+   "id": "pm-u1-l4-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In the expansion of (2 + x/3)^9, find the value of x which makes the two middle terms equal.",
+   "source_pages": "page 14",
+   "options": [],
+   "correct_answer": "رتبتا الحدين الأوسطين 5 و6، ومن T5 = T6: 9C4 (2)^5 (x/3)^4 = 9C5 (2)^4 (x/3)^5، وبالقسمة على 9C4 (2)^4 (x/3)^4 (لأن 9C4 = 9C5): 2 = x/3 يعني x = 6.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤. التصحيح: 2 = x/3 والناتج x = 6."
+  },
+  {
+   "id": "pm-u1-l4-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In the expansion of (x^2 + 1/x)^(3n) find the coefficient of the term containing x^(3n), and if n = 6 find the ratio between this coefficient and the coefficient of the middle term.",
+   "source_pages": "page 14",
+   "options": [],
+   "correct_answer": "T(r+1) = 3nC_r x^(6n−3r)، و6n − 3r = 3n يعني r = n فالمعامل 3nC_n. وعند n = 6: المعامل 18C6 = 18564، والحد الأوسط T10 = 18C9 = 48620، فالنسبة = 18564 : 48620 = 21 : 55.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤. التصحيح: 3nC_n ثم النسبة 21 : 55."
+  },
+  {
+   "id": "pm-u1-l4-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the term free of x in the expansion of (4x^2 + 1/(2x))^12.",
+   "source_pages": "page 15",
+   "options": [],
+   "correct_answer": "T(r+1) = 12C_r (4x^2)^(12−r) (1/(2x))^r = 12C_r 4^(12−r) 2^(−r) x^(24−3r)، ومن 24 − 3r = 0 يعني r = 8، فالحد = 12C8 × 4^4 × 2^(−8) = 495.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٥. التصحيح: r = 8 والحد 495."
+  },
+  {
+   "id": "pm-u1-l4-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the coefficient of x^12 in the expansion of x^2 (x^2/2 + 2/x^3)^15.",
+   "source_pages": "page 15",
+   "options": [],
+   "correct_answer": "الحد العام للقوس: 15C_r (x^2/2)^(15−r) (2/x^3)^r = 15C_r 2^(2r−15) x^(30−5r)، وبالضرب في x^2 يكون الأس 32 − 5r = 12 يعني r = 4، فالمعامل = 15C4 × 2^(−7) = 1365/128.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٥. التصحيح: r = 4 والمعامل 1365/128."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-u1-l4-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9, the coefficient of x^3 is:",
+      "source_pages": "page 13",
+      "options": [
+       "1152",
+       "36",
+       "−672",
+       "84"
+      ],
+      "correct_index": 0,
+      "answer": "1152",
+      "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح 1152، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "36",
+        "reason": "«36» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−672",
+        "reason": "«−672» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "84",
+        "reason": "«84» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (2 + x/3)^9, the value of x which makes the two middle terms equal is:",
+      "source_pages": "page 14",
+      "options": [
+       "2",
+       "9",
+       "6",
+       "3"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 6، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "«2» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "9",
+        "reason": "«9» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "«3» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the term free of x in the expansion of (x + 1/x)^n is T7, then n equals:",
+      "source_pages": "page 15",
+      "options": [
+       "12",
+       "6",
+       "10",
+       "8"
+      ],
+      "correct_index": 0,
+      "answer": "12",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 12، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "«6» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "10",
+        "reason": "«10» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "8",
+        "reason": "«8» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The coefficient of x^12 in the expansion of x^2 (x^2/2 + 2/x^3)^15 is:",
+      "source_pages": "page 15",
+      "options": [
+       "128",
+       "1365/64",
+       "1365/128",
+       "1365"
+      ],
+      "correct_index": 2,
+      "answer": "1365/128",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 1365/128، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "128",
+        "reason": "«128» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1365/64",
+        "reason": "«1365/64» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1365",
+        "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the expansion of (x^2/3 − 2/x^2)^15, the coefficient of x^10 is:",
+      "source_pages": "page 13",
+      "options": [
+       "−32032/19683",
+       "32032/19683",
+       "−32/3",
+       "−3003"
+      ],
+      "correct_index": 0,
+      "answer": "−32032/19683",
+      "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح −32032/19683، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "32032/19683",
+        "reason": "«32032/19683» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−32/3",
+        "reason": "«−32/3» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−3003",
+        "reason": "«−3003» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The expansion of (2x − 1/(2x^2))^9 contains a term with x^2.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "r = 7/3 ∉ N فمفيش حد فيه x^2."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (x^2 + 2/x)^6 the term free of x is the fifth term.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "12 − 3r = 0 يعني r = 4، صفحة ١٥."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (3x/2 + 2/(3x))^11 the coefficient of x is ..........",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": "693",
+      "explanation": "11C5 (3/2)^6 (2/3)^5."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 1/(ax))^8 if the coefficient of the middle term equals the coefficient of x^7 then a = ..........",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "5/4",
+      "explanation": "70a^(−4) = 56a^(−3)."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the coefficient of x^10 in the expansion of (x^2/3 − 2/x^2)^15.",
+      "source_pages": "page 13",
+      "options": [],
+      "correct_answer": "T(r+1) = 15C_r (x^2/3)^(15−r) (−2/x^2)^r = 15C_r 3^(−(15−r)) (−2)^r x^(30−4r)، ومن 30 − 4r = 10 يعني r = 5، فالمعامل = 15C5 × 3^(−10) × (−32) = −32032/19683.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣. التصحيح: r = 5 والمعامل سالب."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9, the term free of x is:",
+      "source_pages": "page 13",
+      "options": [
+       "there is no such term",
+       "T4 = −672",
+       "T3 = 1152",
+       "T6 = 21"
+      ],
+      "correct_index": 1,
+      "answer": "T4 = −672",
+      "explanation": "صفحة 13: من نص الكتاب — T4 = −672.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "there is no such term",
+        "reason": "«there is no such term» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "T3 = 1152",
+        "reason": "«T3 = 1152» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "T6 = 21",
+        "reason": "«T6 = 21» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The term containing x^4 in the expansion of (1 + 2x)^10 equals:",
+      "source_pages": "page 14",
+      "options": [
+       "10C4",
+       "16 × 10C5",
+       "32 × 10C5",
+       "16 × 10C4"
+      ],
+      "correct_index": 3,
+      "answer": "16 × 10C4",
+      "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 16 × 10C4، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10C4",
+        "reason": "«10C4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "16 × 10C5",
+        "reason": "«16 × 10C5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "32 × 10C5",
+        "reason": "«32 × 10C5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 1/(ax))^8, if the coefficient of the middle term equals the coefficient of x^7, then a equals:",
+      "source_pages": "page 15",
+      "options": [
+       "5/4 with a negative sign only",
+       "5/4",
+       "4/5",
+       "−5/4"
+      ],
+      "correct_index": 1,
+      "answer": "5/4",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 5/4، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5/4 with a negative sign only",
+        "reason": "«5/4 with a negative sign only» ناتج مختلف عن الصحيح: راجع قاعدة الاشتقاق/التكامل في هذه الصفحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4/5",
+        "reason": "«4/5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−5/4",
+        "reason": "«−5/4» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the sixth term in the expansion of (2x − 1/x^3)^n is free of x, then n equals:",
+      "source_pages": "page 15",
+      "options": [
+       "18",
+       "24",
+       "15",
+       "20"
+      ],
+      "correct_index": 3,
+      "answer": "20",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 20، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "18",
+        "reason": "«18» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "24",
+        "reason": "«24» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "15",
+        "reason": "«15» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the expansion of (ax + 1/(bx))^10, the term free of x is:",
+      "source_pages": "page 15",
+      "options": [
+       "T10",
+       "T6",
+       "T5",
+       "T7"
+      ],
+      "correct_index": 1,
+      "answer": "T6",
+      "explanation": "صفحة 15: من نص الكتاب — T6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "T10",
+        "reason": "«T10» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "T5",
+        "reason": "«T5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "T7",
+        "reason": "«T7» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (x^5 + 1/x^2)^n the term free of x exists only when n is a multiple of 7.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "r = 5n/7، صفحة ١٣–١٤."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The term free of x in (2x + 1/(2x))^8 is 140.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "8C4 = 70."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (x^5 + 1/x^2)^7 the term free of x is T6 = ..........",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": "21",
+      "explanation": "7C5."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The term free of x in the expansion of (2x + 1/(2x))^8 is ..........",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "70",
+      "explanation": "8C4."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that there is no term free of x in the expansion of (x^5 + 1/x^2)^n except if n is a multiple of 7, then find this term when n = 7.",
+      "source_pages": "page 13",
+      "options": [],
+      "correct_answer": "T(r+1) = nC_r x^(5n−7r)، ولإيجاد الحد الخالي من x: 5n − 7r = 0 يعني r = 5n/7، وده عدد طبيعي فقط عندما n مضاعف للعدد ٧. وعند n = 7 يكون r = 5 فالحد T6 = 7C5 = 21.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحات ١٣–١٤. التصحيح: r = 5n/7 ثم T6 = 21."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The expansion of (2x − 1/(2x^2))^9 does not contain a term with x^2 because:",
+      "source_pages": "page 13",
+      "options": [
+       "the expansion has 10 terms",
+       "the powers of x are all odd",
+       "r = 7/3 is not a natural number",
+       "r = 3"
+      ],
+      "correct_index": 2,
+      "answer": "r = 7/3 is not a natural number",
+      "explanation": "صفحة 13: من نص الكتاب — r = 7/3 is not a natural number.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the expansion has 10 terms",
+        "reason": "«the expansion has 10 terms» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the powers of x are all odd",
+        "reason": "«the powers of x are all odd» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "r = 3",
+        "reason": "«r = 3» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (x + 1/x)^10, the term free of x is:",
+      "source_pages": "page 14",
+      "options": [
+       "T6",
+       "T5",
+       "T4",
+       "not found"
+      ],
+      "correct_index": 0,
+      "answer": "T6",
+      "explanation": "صفحة 14: من نص الكتاب — T6.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "T5",
+        "reason": "«T5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "T4",
+        "reason": "«T4» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "not found",
+        "reason": "«not found» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (ax + 1/(bx))^10, if the term free of x equals the coefficient of the seventh term, then ab equals:",
+      "source_pages": "page 15",
+      "options": [
+       "36/25",
+       "25/36",
+       "5/6",
+       "6/5"
+      ],
+      "correct_index": 2,
+      "answer": "5/6",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 5/6، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "36/25",
+        "reason": "«36/25» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "25/36",
+        "reason": "«25/36» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "6/5",
+        "reason": "«6/5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the same expansion (n = 20), the term containing x^(−6):",
+      "source_pages": "page 15",
+      "options": [
+       "does not exist",
+       "is T6",
+       "is T7",
+       "is T13"
+      ],
+      "correct_index": 0,
+      "answer": "does not exist",
+      "explanation": "صفحة 15: من نص الكتاب — does not exist.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "is T6",
+        "reason": "«is T6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "is T7",
+        "reason": "«is T7» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "is T13",
+        "reason": "«is T13» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If r is not a natural number while solving for the required power, then:",
+      "source_pages": "page 12",
+      "options": [
+       "r is rounded to the nearest number",
+       "the term is the last one",
+       "the expansion has no term with that power",
+       "the term is the first one"
+      ],
+      "correct_index": 2,
+      "answer": "the expansion has no term with that power",
+      "explanation": "صفحة 12: من نص الكتاب — the expansion has no term with that power.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "r is rounded to the nearest number",
+        "reason": "«r is rounded to the nearest number» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the term is the last one",
+        "reason": "«the term is the last one» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "the term is the first one",
+        "reason": "«the term is the first one» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (x^5 + 1/x^2)^7 the term free of x is T6 = 21.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "7C5 = 21، صفحة ١٤."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If the sixth term in (2x − 1/x^3)^n is free of x then n = 20.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "n − 4r = 0 مع r = 5، صفحة ١٥."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (2 + x/3)^9 the two middle terms are equal when x = ..........",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": "6",
+      "explanation": "2 = x/3."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The term free of x in the expansion of (4x^2 + 1/(2x))^12 is ..........",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "495",
+      "explanation": "12C8 × 4^4 × 2^(−8)."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In the expansion of (2 + x/3)^9, find the value of x which makes the two middle terms equal.",
+      "source_pages": "page 14",
+      "options": [],
+      "correct_answer": "رتبتا الحدين الأوسطين 5 و6، ومن T5 = T6: 9C4 (2)^5 (x/3)^4 = 9C5 (2)^4 (x/3)^5، وبالقسمة على 9C4 (2)^4 (x/3)^4 (لأن 9C4 = 9C5): 2 = x/3 يعني x = 6.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤. التصحيح: 2 = x/3 والناتج x = 6."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (3x/2 + 2/(3x))^11, the coefficient of x is:",
+      "source_pages": "page 12",
+      "options": [
+       "462",
+       "231",
+       "1152",
+       "693"
+      ],
+      "correct_index": 3,
+      "answer": "693",
+      "explanation": "صفحة 12: قاعدة الاشتقاق — الناتج الصحيح 693، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "462",
+        "reason": "«462» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "231",
+        "reason": "«231» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1152",
+        "reason": "«1152» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of x^3 (1 + x)^7, the coefficient of the term containing x^4 is:",
+      "source_pages": "page 14",
+      "options": [
+       "21",
+       "7C1",
+       "7C4",
+       "-7"
+      ],
+      "correct_index": 1,
+      "answer": "7C1",
+      "explanation": "صفحة 14: قاعدة الاشتقاق — الناتج الصحيح 7C1، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "21",
+        "reason": "«21» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "7C4",
+        "reason": "«7C4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "-7",
+        "reason": "«-7» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The term free of x in the expansion of (2x + 1/(2x))^8 is:",
+      "source_pages": "page 15",
+      "options": [
+       "140",
+       "35",
+       "56",
+       "70"
+      ],
+      "correct_index": 3,
+      "answer": "70",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 70، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "140",
+        "reason": "«140» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "35",
+        "reason": "«35» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "56",
+        "reason": "«56» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 1/x)^(3n), the coefficient of the term containing x^(3n) is:",
+      "source_pages": "page 14",
+      "options": [
+       "3nC_3n",
+       "3nC_n",
+       "3nC_2n",
+       "nC_3n"
+      ],
+      "correct_index": 1,
+      "answer": "3nC_n",
+      "explanation": "صفحة 14: من نص الكتاب — 3nC_n.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3nC_3n",
+        "reason": "«3nC_3n» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3nC_2n",
+        "reason": "«3nC_2n» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "nC_3n",
+        "reason": "«nC_3n» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The coefficient of x in the expansion of (3x/2 + 2/(3x))^11 is found from the term of order:",
+      "source_pages": "page 12",
+      "options": [
+       "5",
+       "4",
+       "11",
+       "6"
+      ],
+      "correct_index": 3,
+      "answer": "6",
+      "explanation": "صفحة 12: قاعدة الاشتقاق — الناتج الصحيح 6، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "«5» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "«4» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "11",
+        "reason": "«11» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (2 + x/3)^9 the two middle terms are equal when x = 3.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "2 = x/3 يعني x = 6."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (1 + ax)^7 if the coefficient of T5 = 560 then a = 2 only.",
+      "source_pages": "page 15",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "a^4 = 16 يعني a = ±2."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The term containing x^4 in the expansion of (1 + 2x)^10 is .......... × 10C4",
+      "source_pages": "page 14",
+      "options": [],
+      "answers": "16",
+      "explanation": "(2)^4 = 16."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the sixth term in the expansion of (2x − 1/x^3)^n is free of x then n = ..........",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "20",
+      "explanation": "n − 4(5) = 0."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 1/x)^(3n) find the coefficient of the term containing x^(3n), and if n = 6 find the ratio between this coefficient and the coefficient of the middle term.",
+      "source_pages": "page 14",
+      "options": [],
+      "correct_answer": "T(r+1) = 3nC_r x^(6n−3r)، و6n − 3r = 3n يعني r = n فالمعامل 3nC_n. وعند n = 6: المعامل 18C6 = 18564، والحد الأوسط T10 = 18C9 = 48620، فالنسبة = 18564 : 48620 = 21 : 55.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤. التصحيح: 3nC_n ثم النسبة 21 : 55."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (x^5 + 1/x^2)^n, the term free of x exists only when n is a multiple of:",
+      "source_pages": "page 13",
+      "options": [
+       "7",
+       "5",
+       "2",
+       "3"
+      ],
+      "correct_index": 0,
+      "answer": "7",
+      "explanation": "صفحة 13: من نص الكتاب — 7.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2",
+        "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "«3» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 2/x)^6, the term free of x is the:",
+      "source_pages": "page 15",
+      "options": [
+       "fourth term",
+       "sixth term",
+       "fifth term",
+       "third term"
+      ],
+      "correct_index": 2,
+      "answer": "fifth term",
+      "explanation": "صفحة 15: من نص الكتاب — fifth term.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "fourth term",
+        "reason": "«fourth term» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "sixth term",
+        "reason": "«sixth term» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "third term",
+        "reason": "«third term» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (1 + ax)^7, if the coefficient of T5 = 560, then a equals:",
+      "source_pages": "page 15",
+      "options": [
+       "±2",
+       "2",
+       "±4",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "±2",
+      "explanation": "صفحة 15: من نص الكتاب — ±2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "±4",
+        "reason": "«±4» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "When n = 6 in the expansion of (x^2 + 1/x)^(3n), the ratio between the coefficient of the term containing x^(3n) and the coefficient of the middle term is:",
+      "source_pages": "page 14",
+      "options": [
+       "18 : 19",
+       "55 : 21",
+       "21 : 55",
+       "1 : 1"
+      ],
+      "correct_index": 2,
+      "answer": "21 : 55",
+      "explanation": "صفحة 14: من نص الكتاب — 21 : 55.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "18 : 19",
+        "reason": "«18 : 19» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "55 : 21",
+        "reason": "«55 : 21» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 : 1",
+        "reason": "«1 : 1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9 the coefficient of x^3 is 1152.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "9C2 × 2^5 = 1152، صفحة ١٣."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The term containing x^4 in (1 + 2x)^10 equals 16 × 10C4.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "T5 = 10C4 (2x)^4، صفحة ١٤."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9 the coefficient of x^3 is ..........",
+      "source_pages": "page 13",
+      "options": [],
+      "answers": "1152",
+      "explanation": "9C2 × 2^5."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (x^2 + 2/x)^6 the term free of x is the .......... th term",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "5",
+      "explanation": "r = 4."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9 find the coefficient of x^3, the term free of x, and prove that the expansion has no term containing x^2.",
+      "source_pages": "page 13",
+      "options": [],
+      "correct_answer": "T(r+1) = 9C_r (−1)^r (2)^(9−2r) x^(9−3r). معامل x^3: 9 − 3r = 3 يعني r = 2 فالحد التالت ومعامله 9C2 × 2^5 = 1152. الحد الخالي من x: 9 − 3r = 0 يعني r = 3 فالحد T4 = 9C3 (−1)^3 (2)^3 = −672. وأخيرًا 9 − 3r = 2 يعني r = 7/3 ∉ N فمفيش حد فيه x^2.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣. التصحيح: الثلاثة أجزاء: 1152 و−672 وإثبات r = 7/3."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the term free of x in the expansion of (4x^2 + 1/(2x))^12.",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "T(r+1) = 12C_r (4x^2)^(12−r) (1/(2x))^r = 12C_r 4^(12−r) 2^(−r) x^(24−3r)، ومن 24 − 3r = 0 يعني r = 8، فالحد = 12C8 × 4^4 × 2^(−8) = 495.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٥. التصحيح: r = 8 والحد 495."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u1-l4-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u1-l4-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (x^5 + 1/x^2)^7, the term free of x is:",
+      "source_pages": "page 14",
+      "options": [
+       "there is no such term",
+       "T6 = 21",
+       "T5 = 21",
+       "T6 = 35"
+      ],
+      "correct_index": 1,
+      "answer": "T6 = 21",
+      "explanation": "صفحة 14: من نص الكتاب — T6 = 21.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "there is no such term",
+        "reason": "«there is no such term» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "T5 = 21",
+        "reason": "«T5 = 21» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "T6 = 35",
+        "reason": "«T6 = 35» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expansion of (ax^2 + 1/(ax))^11, if the coefficients of x^4 and x^7 are equal, then a equals:",
+      "source_pages": "page 15",
+      "options": [
+       "1",
+       "±2",
+       "−1",
+       "±1"
+      ],
+      "correct_index": 3,
+      "answer": "±1",
+      "explanation": "صفحة 15: من نص الكتاب — ±1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "±2",
+        "reason": "«±2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−1",
+        "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The term free of x in the expansion of (4x^2 + 1/(2x))^12 is:",
+      "source_pages": "page 15",
+      "options": [
+       "924",
+       "495",
+       "7920",
+       "1365"
+      ],
+      "correct_index": 1,
+      "answer": "495",
+      "explanation": "صفحة 15: قاعدة الاشتقاق — الناتج الصحيح 495، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "924",
+        "reason": "«924» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "7920",
+        "reason": "«7920» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1365",
+        "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the expansion of (2x^2 − 1/x)^12, the term free of x is:",
+      "source_pages": "page 13",
+      "options": [
+       "495",
+       "−7920",
+       "1365",
+       "7920"
+      ],
+      "correct_index": 3,
+      "answer": "7920",
+      "explanation": "صفحة 13: قاعدة الاشتقاق — الناتج الصحيح 7920، والتحقق الحسابي يؤكده.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "495",
+        "reason": "«495» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−7920",
+        "reason": "«−7920» الإشارة معكوسة: الناتج الصحيح بإشارة مخالفة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1365",
+        "reason": "«1365» معامل عددي خاطئ: المعامل في هذا الخيار ليس معامل الناتج الصحيح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The term free of x in the expansion of (2x − 1/(2x^2))^9 is T4 = 672.",
+      "source_pages": "page 13",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الإشارة سالبة: −672."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In (x + 1/x)^10 the term free of x is T5.",
+      "source_pages": "page 14",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "10 − 2r = 0 يعني r = 5 يعني T6."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the expansion of (2x − 1/(2x^2))^9 the term free of x is ..........",
+      "source_pages": "page 13",
+      "options": [],
+      "answers": "−672",
+      "explanation": "9C3 (−1)^3 (2)^3."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If the term free of x in (x + 1/x)^n is T7 then n = ..........",
+      "source_pages": "page 15",
+      "options": [],
+      "answers": "12",
+      "explanation": "n = 2r = 12."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the term free of x in the expansion of (2x^2 − 1/x)^12.",
+      "source_pages": "page 13",
+      "options": [],
+      "correct_answer": "T(r+1) = 12C_r (2x^2)^(12−r) (−1/x)^r = 12C_r 2^(12−r) (−1)^r x^(24−3r)، ومن 24 − 3r = 0 يعني r = 8، فالحد = 12C8 × 2^4 = 495 × 16 = 7920.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٣. التصحيح: r = 8 والحد 7920."
+     }
+    },
+    {
+     "question_id": "pm-u1-l4-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-u1-l4-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the coefficient of x^12 in the expansion of x^2 (x^2/2 + 2/x^3)^15.",
+      "source_pages": "page 15",
+      "options": [],
+      "correct_answer": "الحد العام للقوس: 15C_r (x^2/2)^(15−r) (2/x^3)^r = 15C_r 2^(2r−15) x^(30−5r)، وبالضرب في x^2 يكون الأس 32 − 5r = 12 يعني r = 4، فالمعامل = 15C4 × 2^(−7) = 1365/128.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٥. التصحيح: r = 4 والمعامل 1365/128."
+     }
+    }
+   ]
+  }
+ ]
+}

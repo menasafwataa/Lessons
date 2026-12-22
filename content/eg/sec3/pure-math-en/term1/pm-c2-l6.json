@@ -1,0 +1,3668 @@
+{
+ "id": "pm-c2-l6",
+ "unit": "pm-c2",
+ "order": 64,
+ "type": "درس",
+ "title": "Lesson 2-2 — rational functions and absolute extrema on a closed interval",
+ "concept": "Calculus · الدوال الكسرية والقيم المتطرفة المطلقة على فترة مغلقة.",
+ "objectives": [
+  "أن يوجد القيم المتطرفة لدالة كسرية",
+  "أن يعرّف القيمة العظمى والصغرى المطلقة",
+  "أن يحدد خطوات البحث عن التطرف المطلق"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c2-l6.json",
+ "page_book": "143",
+ "source_pages": "book page 143",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 143,
+   "body": [
+    "النهاردة نكمل الدرس ٢-٢ بحالة ثالثة: الدوال الكسرية (المثال ٣) ونحل «جرّب ٣».",
+    "ثم ننتقل إلى موضوع جديد داخل الدرس: القيم العظمى والصغرى المطلقة على فترة مغلقة.",
+    "سنتعلم تعريف القيمة العظمى والصغرى المطلقة، وأن التطرف قد يقع داخل الفترة أو عند طرفيها."
+   ]
+  },
+  {
+   "heading": "المثال ٣: الدوال الكسرية",
+   "page": 143,
+   "body": [
+    "المثال ٣: عيّن القيم العظمى والصغرى المحلية للدالة f(x) = x + 4/x.",
+    "المجال: R − {0}. والمشتقة: f′(x) = 1 − 4x⁻² = (x² − 4)/x².",
+    "f′(x) = 0 عندما x² − 4 = 0 أي x = 2 أو x = −2، والنقطتان الحركتان (2, 4) و(−2, −4).",
+    "ولاحظ أن x = 0 مستبعد من المجال، فلا يدخل في جدول الإشارة.",
+    "جدول الإشارة: f′ موجبة على ]−∞, −2[، وسالبة على ]−2, 0[، وسالبة على ]0, 2[، وموجبة على ]2, ∞[.",
+    "إذن القيمة العظمى المحلية = −4 عند x = −2، والقيمة الصغرى المحلية = 4 عند x = 2."
+   ]
+  },
+  {
+   "heading": "ملاحظة مهمة وتقنية الرسم",
+   "page": 143,
+   "body": [
+    "ملاحظة: القيمة العظمى المحلية قد تكون أصغر من القيمة الصغرى المحلية، كما في المثال ٣ حيث العظمى المحلية −4 والصغرى المحلية 4. فالوصف «عظمى» و«صغرى» يخص الجوار المحلي لا الترتيب العام للقيم.",
+    "ملاحظة التقنية: قارن جدول الإشارة بالرسم البياني للدالة، فترى أن الفرع الأيسر يصعد إلى (−2, −4) ثم يهبط، والفرع الأيمن يهبط إلى (2, 4) ثم يصعد."
+   ]
+  },
+  {
+   "heading": "جرّب ٣",
+   "page": 143,
+   "body": [
+    "جرّب ٣: عيّن القيم العظمى والصغرى المحلية للدالة f(x) = x²/(1 − x).",
+    "المجال: R − {1}. والمشتقة: f′(x) = [2x(1 − x) + x²]/(1 − x)² = (2x − x²)/(1 − x)² = x(2 − x)/(1 − x)².",
+    "f′(x) = 0 عندما x = 0 أو x = 2، فالنقطتان الحركتان (0, 0) و(2, −4).",
+    "إشارة f′: المقام (1 − x)² موجب دائمًا، وإشارة البسط x(2 − x) موجبة على ]0, 2[ وسالبة خارجها.",
+    "إذن f متناقصة على ]−∞, 0[، ومتزايدة على ]0, 2[ (ما عدا x = 1)، ومتناقصة على ]2, ∞[.",
+    "فالقيمة الصغرى المحلية = 0 عند x = 0، والقيمة العظمى المحلية = −4 عند x = 2."
+   ]
+  },
+  {
+   "heading": "القيم العظمى والصغرى المطلقة على فترة مغلقة",
+   "page": 143,
+   "body": [
+    "تعريف: إذا كانت f دالة مجالها I وc ∈ I، فإن f(c) قيمة صغرى مطلقة على [a, b] إذا كانت f(c) ≤ f(x) لكل x ∈ [a, b]، وقيمة عظمى مطلقة إذا كانت f(c) ≥ f(x) لكل x ∈ [a, b].",
+    "وتسمى القيمتان معًا القيم المتطرفة (Extrema) للدالة على الفترة.",
+    "قد تقع القيمة العظمى عند نقطة داخلية، وقد تقع عند أحد طرفي الفترة، وتسمى في هذه الحالة قيمة متطرفة عند الطرف (end-point extremum).",
+    "النظرية: إذا كانت f متصلة على الفترة المغلقة [a, b]، فإن للدالة f قيمة عظمى مطلقة وقيمة صغرى مطلقة على [a, b].",
+    "الشكل يوضح منحنى له أعلى نقطة (2, 5) وهي القيمة العظمى المطلقة، وأدنى نقطة (0, 1) وهي القيمة الصغرى المطلقة، مع ملاحظة أن العظمى هنا عند نقطة داخلية."
+   ]
+  },
+  {
+   "heading": "كيف تبحث عن القيم المطلقة؟",
+   "page": 143,
+   "body": [
+    "الخطوة ١: تأكد أن الدالة متصلة على الفترة المغلقة [a, b]، فبذلك نضمن وجود القيمتين.",
+    "الخطوة ٢: احسب f عند طرفي الفترة a وb.",
+    "الخطوة ٣: احسب f عند كل نقطة حرجة داخل الفترة (حيث f′ = 0 أو f′ غير موجودة).",
+    "الخطوة ٤: قارن كل هذه القيم: أكبرها هي القيمة العظمى المطلقة، وأصغرها هي القيمة الصغرى المطلقة."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 143,
+   "body": [
+    "المثال ٣: f(x) = x + 4/x ⇒ f′ = (x² − 4)/x²، عظمى محلية −4 عند x = −2 وصغرى محلية 4 عند x = 2، وx = 0 مستبعد.",
+    "ملاحظة: العظمى المحلية قد تكون أصغر من الصغرى المحلية.",
+    "جرّب ٣: f′ = x(2 − x)/(1 − x)² ⇒ صغرى محلية 0 عند x = 0 وعظمى محلية −4 عند x = 2.",
+    "القيمة العظمى المطلقة: f(c) ≥ f(x) لكل x ∈ [a, b]، والصغرى المطلقة: f(c) ≤ f(x) لكل x ∈ [a, b].",
+    "التطرف المطلق قد يقع داخل الفترة أو عند طرفيها، والنظرية تضمن وجودهما إذا كانت f متصلة على [a, b]."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c2-l6-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, the domain of f is:",
+   "source_pages": "page 143",
+   "options": [
+    "R − {0}",
+    "R",
+    "x > 0",
+    "R − {2}"
+   ],
+   "correct_index": 0,
+   "answer": "R − {0}",
+   "explanation": "مثال ٣ صفحة ١٤٣: مجال f(x)=x+4/x هو R − {0} لأن المقام لا يكون صفرًا.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "R",
+     "reason": "«R» الصفر يجعل المقام صفرًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x > 0",
+     "reason": "«x > 0» الدالة معرّفة للسالبة أيضًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "R − {2}",
+     "reason": "«R − {2}» المستثنى هو الصفر لا 2."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "R − {0}",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, f′(x) equals:",
+   "source_pages": "page 143",
+   "options": [
+    "(x − 4)/x²",
+    "(x² − 4)/x²",
+    "(x² + 4)/x²",
+    "1 − 4x"
+   ],
+   "correct_index": 1,
+   "answer": "(x² − 4)/x²",
+   "explanation": "مثال ٣ صفحة ١٤٣: f′ = 1 − 4x⁻² = (x²−4)/x².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(x − 4)/x²",
+     "reason": "«(x − 4)/x²» البسط خطأ، والصحيح x²−4."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(x² + 4)/x²",
+     "reason": "«(x² + 4)/x²» إشارة الحد سالبة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 − 4x",
+     "reason": "«1 − 4x» القسمة على x² لا الضرب في x."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(x² − 4)/x²",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, the critical points are:",
+   "source_pages": "page 143",
+   "options": [
+    "(0, 0) and (2, 4)",
+    "(4, 2) only",
+    "(2, 4) and (−2, −4)",
+    "(2, −4) and (−2, 4)"
+   ],
+   "correct_index": 2,
+   "answer": "(2, 4) and (−2, −4)",
+   "explanation": "مثال ٣ صفحة ١٤٣: النقطتان الحرجتان (2,4) و(−2,−4).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(0, 0) and (2, 4)",
+     "reason": "«(0, 0) and (2, 4)» الصفر مستثنى من المجال."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(4, 2) only",
+     "reason": "«(4, 2) only» الإحداثيان مبدلان وجذر واحد فقط."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2, −4) and (−2, 4)",
+     "reason": "«(2, −4) and (−2, 4)» الإحداثيان الصاديان مبدلان."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(2, 4) and (−2, −4)",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, the local maximum value is:",
+   "source_pages": "page 143",
+   "options": [
+    "4 at x = 2",
+    "0 at x = 0",
+    "−2 at x = −4",
+    "−4 at x = −2"
+   ],
+   "correct_index": 3,
+   "answer": "−4 at x = −2",
+   "explanation": "مثال ٣ صفحة ١٤٣: القيمة العظمى المحلية −4 عند x=−2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4 at x = 2",
+     "reason": "«4 at x = 2» هذه القيمة الصغرى المحلية."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» الصفر مستثنى من المجال."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2 at x = −4",
+     "reason": "«−2 at x = −4» الإحداثيان مبدلان."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−4 at x = −2",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, the local minimum value is:",
+   "source_pages": "page 143",
+   "options": [
+    "4 at x = 2",
+    "−4 at x = −2",
+    "0 at x = 0",
+    "2 at x = 4"
+   ],
+   "correct_index": 0,
+   "answer": "4 at x = 2",
+   "explanation": "مثال ٣ صفحة ١٤٣: القيمة الصغرى المحلية 4 عند x=2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−4 at x = −2",
+     "reason": "«−4 at x = −2» هذه القيمة العظمى المحلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0 at x = 0",
+     "reason": "«0 at x = 0» الصفر خارج المجال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 at x = 4",
+     "reason": "«2 at x = 4» الإحداثيان مبدلان."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "4 at x = 2",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 3, the excluded value in the sign table is:",
+   "source_pages": "page 143",
+   "options": [
+    "x = 4",
+    "x = 0",
+    "x = 2",
+    "x = −2"
+   ],
+   "correct_index": 1,
+   "answer": "x = 0",
+   "explanation": "مثال ٣ صفحة ١٤٣: الجدول يستثني x=0 لأنه خارج مجال الدالة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x = 4",
+     "reason": "«x = 4» 4 ليست قيمة مستثناة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x = 2",
+     "reason": "«x = 2» عند 2 نقطة حرجة لا مستثناة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x = −2",
+     "reason": "«x = −2» عند −2 نقطة حرجة لا مستثناة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x = 0",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The lesson notes that a local maximum value may be:",
+   "source_pages": "page 143",
+   "options": [
+    "always positive",
+    "undefined",
+    "less than the local minimum value",
+    "always the greatest value"
+   ],
+   "correct_index": 2,
+   "answer": "less than the local minimum value",
+   "explanation": "ملاحظة صفحة ١٤٣: القيمة العظمى المحلية قد تكون أقل من القيمة الصغرى المحلية كما في المثال.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "always positive",
+     "reason": "«always positive» قد تكون سالبة كما في −4."
+    },
+    {
+     "option_index": 1,
+     "option_text": "undefined",
+     "reason": "«undefined» القيمة معرّفة دائمًا عند نقاط المجال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "always the greatest value",
+     "reason": "«always the greatest value» هذه العظمى المطلقة لا المحلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "less than the local minimum value",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, the domain of f is:",
+   "source_pages": "page 143",
+   "options": [
+    "R",
+    "R − {0}",
+    "x > 1",
+    "R − {1}"
+   ],
+   "correct_index": 3,
+   "answer": "R − {1}",
+   "explanation": "تدريب ٣ صفحة ١٤٣: f(x)=x²/(1−x) فالمجال R − {1}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R",
+     "reason": "«R» المقام يصبح صفرًا عند 1."
+    },
+    {
+     "option_index": 1,
+     "option_text": "R − {0}",
+     "reason": "«R − {0}» المستثنى هو 1 لا 0."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x > 1",
+     "reason": "«x > 1» الدالة معرّفة للقيم الأصغر من 1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "R − {1}",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, f′(x) equals:",
+   "source_pages": "page 143",
+   "options": [
+    "(2x − x²)/(1 − x)²",
+    "x²/(1 − x)²",
+    "x(2 + x)/(1 − x)²",
+    "x(x − 2)/(1 − x)²"
+   ],
+   "correct_index": 0,
+   "answer": "(2x − x²)/(1 − x)²",
+   "explanation": "تدريب ٣ صفحة ١٤٣: بقاعدة القسمة f′ = [2x(1−x)+x²]/(1−x)² = (2x−x²)/(1−x)².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "x²/(1 − x)²",
+     "reason": "«x²/(1 − x)²» البسط خطأ، والصحيح 2x−x²."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x(2 + x)/(1 − x)²",
+     "reason": "«x(2 + x)/(1 − x)²» إشارة الحد داخل القوس خطأ."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x(x − 2)/(1 − x)²",
+     "reason": "«x(x − 2)/(1 − x)²» الإشارة معكوسة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(2x − x²)/(1 − x)²",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, the critical values are:",
+   "source_pages": "page 143",
+   "options": [
+    "−2 and 0",
+    "0 and 2",
+    "0 and 1",
+    "1 and 2"
+   ],
+   "correct_index": 1,
+   "answer": "0 and 2",
+   "explanation": "تدريب ٣ صفحة ١٤٣: (2x−x²)=0 يعطي x=0 أو x=2، و1 مستثنى من المجال.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−2 and 0",
+     "reason": "«−2 and 0» الجذر 2 لا −2."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0 and 1",
+     "reason": "«0 and 1» 1 مستثنى من المجال لا قيمة حرجة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 and 2",
+     "reason": "«1 and 2» 1 مستثنى من المجال."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0 and 2",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, f(2) equals:",
+   "source_pages": "page 143",
+   "options": [
+    "2",
+    "0",
+    "−4",
+    "4"
+   ],
+   "correct_index": 2,
+   "answer": "−4",
+   "explanation": "تدريب ٣ صفحة ١٤٣: f(2) = 4/(1−2) = −4.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "«2» هذه قيمة x لا f(2)."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "«0» f(2) لا تساوي صفرًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "«4» الإشارة سالبة لأن المقام سالب."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−4",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, the local minimum value is:",
+   "source_pages": "page 143",
+   "options": [
+    "−4 at x = 2",
+    "1 at x = 1",
+    "2 at x = 2",
+    "0 at x = 0"
+   ],
+   "correct_index": 3,
+   "answer": "0 at x = 0",
+   "explanation": "تدريب ٣ صفحة ١٤٣: القيمة الصغرى المحلية 0 عند x=0 لأن f′ تتغير من − إلى +.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−4 at x = 2",
+     "reason": "«−4 at x = 2» هذه القيمة العظمى المحلية."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 at x = 1",
+     "reason": "«1 at x = 1» 1 مستثنى من المجال."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2 at x = 2",
+     "reason": "«2 at x = 2» هذه قيمة x لا القيمة الصغرى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0 at x = 0",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try 3, the sign of f′ on ]0, 2[ is:",
+   "source_pages": "page 143",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "undefined"
+   ],
+   "correct_index": 0,
+   "answer": "positive",
+   "explanation": "تدريب ٣ صفحة ١٤٣: على ]0,2[ يكون البسط x(2−x) موجبًا فـf′ موجبة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "negative",
+     "reason": "«negative» الإشارة سالبة خارج هذه الفترة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero",
+     "reason": "«zero» الصفر عند 0 و2 فقط."
+    },
+    {
+     "option_index": 3,
+     "option_text": "undefined",
+     "reason": "«undefined» f′ معرّفة على ]0,2[."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "positive",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f(c) is an absolute minimum on [a, b] when:",
+   "source_pages": "page 143",
+   "options": [
+    "c = a",
+    "f(c) ≤ f(x) for all x in [a, b]",
+    "f(c) ≥ f(x) for all x in [a, b]",
+    "f′(c) = 0"
+   ],
+   "correct_index": 1,
+   "answer": "f(c) ≤ f(x) for all x in [a, b]",
+   "explanation": "تعريف صفحة ١٤٣: القيمة الصغرى المطلقة عندما f(c) ≤ f(x) لكل x في [a,b].",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "c = a",
+     "reason": "«c = a» النهاية ليست شرطًا للصغرى المطلقة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(c) ≥ f(x) for all x in [a, b]",
+     "reason": "«f(c) ≥ f(x) for all x in [a, b]» هذا تعريف العظمى المطلقة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f′(c) = 0",
+     "reason": "«f′(c) = 0» شرط نقطة حرجة لا تعريف الصغرى المطلقة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(c) ≤ f(x) for all x in [a, b]",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f(c) is an absolute maximum on [a, b] when:",
+   "source_pages": "page 143",
+   "options": [
+    "f′(c) does not exist",
+    "c = b",
+    "f(c) ≥ f(x) for all x in [a, b]",
+    "f(c) ≤ f(x) for all x in [a, b]"
+   ],
+   "correct_index": 2,
+   "answer": "f(c) ≥ f(x) for all x in [a, b]",
+   "explanation": "تعريف صفحة ١٤٣: القيمة العظمى المطلقة عندما f(c) ≥ f(x) لكل x في [a,b].",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f′(c) does not exist",
+     "reason": "«f′(c) does not exist» عدم وجود المشتقة ليس شرطًا للعظمى المطلقة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "c = b",
+     "reason": "«c = b» النهاية ليست شرطًا للعظمى المطلقة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(c) ≤ f(x) for all x in [a, b]",
+     "reason": "«f(c) ≤ f(x) for all x in [a, b]» هذا تعريف الصغرى المطلقة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(c) ≥ f(x) for all x in [a, b]",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "An extremum occurring at an end point of the interval is called:",
+   "source_pages": "page 143",
+   "options": [
+    "a stationary point",
+    "a critical value",
+    "an inflection",
+    "an end-point extremum"
+   ],
+   "correct_index": 3,
+   "answer": "an end-point extremum",
+   "explanation": "صفحة ١٤٣: إذا حدثت القيمة المتطرفة عند نهاية الفترة تسمى end point extrema.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a stationary point",
+     "reason": "«a stationary point» السكون يعني f′=0 داخل الفترة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "a critical value",
+     "reason": "«a critical value» القيم الحرجة تخص الداخل."
+    },
+    {
+     "option_index": 2,
+     "option_text": "an inflection",
+     "reason": "«an inflection» الانعطاف يخص التقعر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "an end-point extremum",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The theorem guarantees absolute extrema when f is:",
+   "source_pages": "page 143",
+   "options": [
+    "continuous on [a, b]",
+    "differentiable at a only",
+    "increasing",
+    "positive"
+   ],
+   "correct_index": 0,
+   "answer": "continuous on [a, b]",
+   "explanation": "نظرية صفحة ١٤٣: إذا كانت f متصلة على [a,b] فإن لها قيمة عظمى مطلقة وصغرى مطلقة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "differentiable at a only",
+     "reason": "«differentiable at a only» الشرط الاتصال على الفترة كلها."
+    },
+    {
+     "option_index": 2,
+     "option_text": "increasing",
+     "reason": "«increasing» التزايد ليس شرطًا للنظرية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "positive",
+     "reason": "«positive» الإشارة ليست شرطًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "continuous on [a, b]",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure of the lesson, the absolute maximum is at:",
+   "source_pages": "page 143",
+   "options": [
+    "(b, 0)",
+    "(2, 5)",
+    "(0, 1)",
+    "(a, 0)"
+   ],
+   "correct_index": 1,
+   "answer": "(2, 5)",
+   "explanation": "الشكل صفحة ١٤٣: القيمة العظمى المطلقة عند (2, 5).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(b, 0)",
+     "reason": "«(b, 0)» هذه نهاية الفترة بقيمة أصغر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, 1)",
+     "reason": "«(0, 1)» هذه القيمة الصغرى المطلقة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(a, 0)",
+     "reason": "«(a, 0)» هذه نهاية الفترة لا العظمى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(2, 5)",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure of the lesson, the absolute minimum is at:",
+   "source_pages": "page 143",
+   "options": [
+    "(a, f(a))",
+    "(b, f(b))",
+    "(0, 1)",
+    "(2, 5)"
+   ],
+   "correct_index": 2,
+   "answer": "(0, 1)",
+   "explanation": "الشكل صفحة ١٤٣: القيمة الصغرى المطلقة عند (0, 1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(a, f(a))",
+     "reason": "«(a, f(a))» قيمة النهاية أعلى من 1."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(b, f(b))",
+     "reason": "«(b, f(b))» قيمة النهاية ليست الصغرى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2, 5)",
+     "reason": "«(2, 5)» هذه القيمة العظمى المطلقة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(0, 1)",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The term \"extrema\" on an interval means:",
+   "source_pages": "page 143",
+   "options": [
+    "the increasing intervals",
+    "the critical points only",
+    "the end points only",
+    "the absolute maximum and minimum"
+   ],
+   "correct_index": 3,
+   "answer": "the absolute maximum and minimum",
+   "explanation": "صفحة ١٤٣ (تعريف القيم المتطرفة): القيم المتطرفة على فترة هي القيمة العظمى المطلقة والقيمة الصغرى المطلقة للدالة عليها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the increasing intervals",
+     "reason": "«the increasing intervals» فترات التزايد ليست قيمًا متطرفة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the critical points only",
+     "reason": "«the critical points only» النقاط الحرجة ليست القيم نفسها."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the end points only",
+     "reason": "«the end points only» تشمل النقاط الداخلية أيضًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the absolute maximum and minimum",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which values must be compared to find the absolute extrema on [a, b]?",
+   "source_pages": "page 143",
+   "options": [
+    "f(a), f(b) and f at each interior critical point",
+    "f(a) and f(b) only",
+    "f at critical points only",
+    "f(0) only"
+   ],
+   "correct_index": 0,
+   "answer": "f(a), f(b) and f at each interior critical point",
+   "explanation": "صفحة 143: طريقة الحل: نقارن قيم الدالة عند النهايات وعند النقاط الحرجة الداخلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f(a) and f(b) only",
+     "reason": "«f(a) and f(b) only» النقاط الحرجة الداخلية ناقصة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f at critical points only",
+     "reason": "«f at critical points only» قيم النهايات ناقصة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(0) only",
+     "reason": "«f(0) only» نقطة واحدة لا تكفي."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(a), f(b) and f at each interior critical point",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, f is decreasing on:",
+   "source_pages": "page 143",
+   "options": [
+    "]−∞, −2[",
+    "]0, 2[",
+    "]2, ∞[",
+    "]−2, 0["
+   ],
+   "correct_index": 1,
+   "answer": "]0, 2[",
+   "explanation": "مثال ٣ صفحة ١٤٣: f′ سالبة على ]0,2[ فتكون f متناقصة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]−∞, −2[",
+     "reason": "«]−∞, −2[» على هذه الفترة f′ موجبة أي تزايد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "]2, ∞[",
+     "reason": "«]2, ∞[» على هذه الفترة f′ موجبة كذلك."
+    },
+    {
+     "option_index": 3,
+     "option_text": "]−2, 0[",
+     "reason": "«]−2, 0[» هنا f′ سالبة لكن السؤال عن الفترة الموجبة من الجدول."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "]0, 2[",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, f is increasing on:",
+   "source_pages": "page 143",
+   "options": [
+    "]−2, 0[",
+    "]−∞, 0[",
+    "]2, ∞[",
+    "]0, 2["
+   ],
+   "correct_index": 2,
+   "answer": "]2, ∞[",
+   "explanation": "مثال ٣ صفحة ١٤٣: f′ موجبة على ]2,∞[ فتكون f متزايدة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]−2, 0[",
+     "reason": "«]−2, 0[» هنا f′ سالبة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "]−∞, 0[",
+     "reason": "«]−∞, 0[» تشمل فترة تناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "]0, 2[",
+     "reason": "«]0, 2[» هذه فترة تناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "]2, ∞[",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3, the sign of f′ on ]2, ∞[ is:",
+   "source_pages": "page 143",
+   "options": [
+    "positive",
+    "zero",
+    "undefined",
+    "negative"
+   ],
+   "correct_index": 3,
+   "answer": "negative",
+   "explanation": "تدريب ٣ صفحة ١٤٣: على ]2,∞[ يكون البسط x(2−x) سالبًا فـf′ سالبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "positive",
+     "reason": "«positive» الإشارة سالبة بعد x=2."
+    },
+    {
+     "option_index": 1,
+     "option_text": "zero",
+     "reason": "«zero» الصفر عند x=2 فقط."
+    },
+    {
+     "option_index": 2,
+     "option_text": "undefined",
+     "reason": "«undefined» f′ معرّفة على ]2,∞[."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "negative",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3, f(0) equals:",
+   "source_pages": "page 143",
+   "options": [
+    "0",
+    "1",
+    "−4",
+    "undefined"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "تدريب ٣ صفحة ١٤٣: f(0) = 0/(1) = 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "«1» المقام 1 لا البسط."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−4",
+     "reason": "«−4» هذه قيمة f(2)."
+    },
+    {
+     "option_index": 3,
+     "option_text": "undefined",
+     "reason": "«undefined» f معرّفة عند الصفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A rational function like x + 4/x must have its domain checked because:",
+   "source_pages": "page 143",
+   "options": [
+    "it is not a function",
+    "the denominator cannot be zero",
+    "it is not continuous",
+    "it has no derivative"
+   ],
+   "correct_index": 1,
+   "answer": "the denominator cannot be zero",
+   "explanation": "صفحة ١٤٣: الدالة x+4/x كسرية فيجب استثناء القيم التي تجعل المقام صفرًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "it is not a function",
+     "reason": "«it is not a function» الدالة معرّفة على مجالها."
+    },
+    {
+     "option_index": 2,
+     "option_text": "it is not continuous",
+     "reason": "«it is not continuous» الدالة متصلة على مجالها."
+    },
+    {
+     "option_index": 3,
+     "option_text": "it has no derivative",
+     "reason": "«it has no derivative» لها مشتقة على مجالها."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the denominator cannot be zero",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The absolute maximum on [a, b] may occur:",
+   "source_pages": "page 143",
+   "options": [
+    "only at an interior point",
+    "only where f′ = 0",
+    "at an interior point or at an end point",
+    "only at an end point"
+   ],
+   "correct_index": 2,
+   "answer": "at an interior point or at an end point",
+   "explanation": "صفحة ١٤٣: القيمة العظمى المطلقة قد تحدث داخل الفترة أو عند أحد طرفيها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "only at an interior point",
+     "reason": "«only at an interior point» قد تحدث عند النهاية أيضًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "only where f′ = 0",
+     "reason": "«only where f′ = 0» قد تحدث عند نقطة غير قابلة للاشتقاق."
+    },
+    {
+     "option_index": 3,
+     "option_text": "only at an end point",
+     "reason": "«only at an end point» قد تحدث في الداخل."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "at an interior point or at an end point",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, the number of critical points inside the domain is:",
+   "source_pages": "page 143",
+   "options": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "مثال ٣ صفحة ١٤٣: النقطتان الحرجتان داخل المجال هما x=2 وx=−2 فعددهما 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» النقطتان كلتاهما داخل المجال."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "«3» الصفر مستثنى فليست نقطة حرجة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "«0» يوجد نقطتان حرجتان."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2",
+    "page": "143"
+   }
+  },
+  {
+   "id": "pm-c2-l6-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, f(x) = x + 4/x has domain R − {0}.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, f′(x) = (x² − 4)/x².",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 3, the local maximum value is 4 at x = 2.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "العظمى المحلية −4 عند x = −2، صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The local maximum value can be smaller than the local minimum value.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3, f′(x) = x(2 − x)/(1 − x)².",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3, f has a local minimum value 0 at x = 0.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try 3, the point (2, −4) is a local maximum.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "An absolute minimum on [a, b] satisfies f(c) ≤ f(x) for all x in [a, b].",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "An absolute maximum can occur only at a critical point.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قد تقع عند طرف الفترة، صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A continuous function on a closed interval always has an absolute maximum and minimum.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "النظرية، صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the figure, the absolute minimum is at (2, 5).",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصغرى عند (0, 1)، صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The denominator (1 − x)² is always positive for x ≠ 1.",
+   "source_pages": "page 143",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 3: f′(x) = (x² − ..........)/x²",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "4",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 3: the local maximum value is −..........",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "4",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 3: the local minimum value is ..........",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "4",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 3: the excluded value from the domain is x = ..........",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 3: the domain is R − {..........}",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 3: f′(x) = x(2 − x)/(1 − x)^..........",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 3: the local minimum value is .......... at x = 0",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Try 3: f(2) = ..........",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "−4",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Absolute minimum: f(c) .......... f(x) for all x in [a, b]",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "≤",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Absolute maximum: f(c) .......... f(x) for all x in [a, b]",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "≥",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The figure shows the absolute maximum at (2, ..........)",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "5",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The figure shows the absolute minimum at (0, ..........)",
+   "source_pages": "page 143",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١٤٣."
+  },
+  {
+   "id": "pm-c2-l6-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Example 3: find the local extrema of f(x) = x + 4/x.",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "المجال R − {0}، وf′(x) = 1 − 4x⁻² = (x² − 4)/x². النقاط الحرجة (2, 4) و(−2, −4). الإشارة: + على ]−∞, −2[، − على ]−2, 0[، − على ]0, 2[، + على ]2, ∞[. فالعظمى المحلية = −4 عند x = −2، والصغرى المحلية = 4 عند x = 2.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: النقطتان والقيمتان."
+  },
+  {
+   "id": "pm-c2-l6-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why the local maximum value in Example 3 is smaller than the local minimum value.",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "لأن «العظمى» و«الصغرى» تصفان سلوك الدالة في جوار النقطة فقط، لا ترتيب القيم على المجال كله. فالدالة على الفرع السالب تصل إلى أعلى قيمة في جوارها وهي −4، وعلى الفرع الموجب تصل إلى أدنى قيمة في جوارها وهي 4، و−4 أصغر من 4 عدديًا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: معنى «محلية»."
+  },
+  {
+   "id": "pm-c2-l6-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Solve Try 3: find the local extrema of f(x) = x²/(1 − x).",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "المجال R − {1}. f′(x) = [2x(1 − x) + x²]/(1 − x)² = (2x − x²)/(1 − x)² = x(2 − x)/(1 − x)². النقطتان الحركتان (0, 0) و(2, −4). البسط موجب على ]0, 2[ وسالب خارجها، والمقام موجب دائمًا. إذن صغرى محلية 0 عند x = 0، وعظمى محلية −4 عند x = 2.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: النقطتان والقيمتان."
+  },
+  {
+   "id": "pm-c2-l6-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the definition of the absolute maximum and absolute minimum values of f on [a, b].",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "f(c) قيمة صغرى مطلقة على [a, b] إذا كانت f(c) ≤ f(x) لكل x ∈ [a, b]، وقيمة عظمى مطلقة إذا كانت f(c) ≥ f(x) لكل x ∈ [a, b]. وتسمى القيمتان معًا القيم المتطرفة للدالة على الفترة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: المتباينتان على الفترة كلها."
+  },
+  {
+   "id": "pm-c2-l6-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the theorem about the existence of absolute extrema on a closed interval.",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "إذا كانت f متصلة على الفترة المغلقة [a, b]، فإن للدالة f قيمة عظمى مطلقة وقيمة صغرى مطلقة على [a, b].",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: شرط الاتصال والفترة المغلقة."
+  },
+  {
+   "id": "pm-c2-l6-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Where can an absolute maximum occur on [a, b]? Use the figure of the lesson.",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "قد تقع القيمة العظمى المطلقة عند نقطة داخلية أو عند أحد طرفي الفترة. وفي الشكل وقعت العظمى عند النقطة الداخلية (2, 5) والصغرى عند النقطة (0, 1).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: الحالتان."
+  },
+  {
+   "id": "pm-c2-l6-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the four steps for finding the absolute extrema of a continuous function on [a, b].",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "(١) التأكد من الاتصال على [a, b]. (٢) حساب f عند a وb. (٣) حساب f عند كل نقطة حرجة داخل الفترة. (٤) مقارنة القيم: أكبرها العظمى المطلقة وأصغرها الصغرى المطلقة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: الخطوات الأربع."
+  },
+  {
+   "id": "pm-c2-l6-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why is the value x = 0 excluded from the sign table in Example 3?",
+   "source_pages": "page 143",
+   "options": [],
+   "correct_answer": "لأن x = 0 لا ينتمي إلى مجال الدالة f(x) = x + 4/x، فالدالة غير معرّفة هناك ولا يمكن أن تكون نقطة حرجة ولا أن تدخل في جدول إشارة المشتقة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٣. التصحيح: المجال."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c2-l6-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, the domain of f is:",
+      "source_pages": "page 143",
+      "options": [
+       "R − {0}",
+       "R",
+       "x > 0",
+       "R − {2}"
+      ],
+      "correct_index": 0,
+      "answer": "R − {0}",
+      "explanation": "مثال ٣ صفحة ١٤٣: مجال f(x)=x+4/x هو R − {0} لأن المقام لا يكون صفرًا.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "R",
+        "reason": "«R» الصفر يجعل المقام صفرًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x > 0",
+        "reason": "«x > 0» الدالة معرّفة للسالبة أيضًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "R − {2}",
+        "reason": "«R − {2}» المستثنى هو الصفر لا 2."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "R − {0}",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The lesson notes that a local maximum value may be:",
+      "source_pages": "page 143",
+      "options": [
+       "always positive",
+       "undefined",
+       "less than the local minimum value",
+       "always the greatest value"
+      ],
+      "correct_index": 2,
+      "answer": "less than the local minimum value",
+      "explanation": "ملاحظة صفحة ١٤٣: القيمة العظمى المحلية قد تكون أقل من القيمة الصغرى المحلية كما في المثال.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "always positive",
+        "reason": "«always positive» قد تكون سالبة كما في −4."
+       },
+       {
+        "option_index": 1,
+        "option_text": "undefined",
+        "reason": "«undefined» القيمة معرّفة دائمًا عند نقاط المجال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "always the greatest value",
+        "reason": "«always the greatest value» هذه العظمى المطلقة لا المحلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "less than the local minimum value",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, the sign of f′ on ]0, 2[ is:",
+      "source_pages": "page 143",
+      "options": [
+       "positive",
+       "negative",
+       "zero",
+       "undefined"
+      ],
+      "correct_index": 0,
+      "answer": "positive",
+      "explanation": "تدريب ٣ صفحة ١٤٣: على ]0,2[ يكون البسط x(2−x) موجبًا فـf′ موجبة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "negative",
+        "reason": "«negative» الإشارة سالبة خارج هذه الفترة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "«zero» الصفر عند 0 و2 فقط."
+       },
+       {
+        "option_index": 3,
+        "option_text": "undefined",
+        "reason": "«undefined» f′ معرّفة على ]0,2[."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "positive",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure of the lesson, the absolute minimum is at:",
+      "source_pages": "page 143",
+      "options": [
+       "(a, f(a))",
+       "(b, f(b))",
+       "(0, 1)",
+       "(2, 5)"
+      ],
+      "correct_index": 2,
+      "answer": "(0, 1)",
+      "explanation": "الشكل صفحة ١٤٣: القيمة الصغرى المطلقة عند (0, 1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(a, f(a))",
+        "reason": "«(a, f(a))» قيمة النهاية أعلى من 1."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(b, f(b))",
+        "reason": "«(b, f(b))» قيمة النهاية ليست الصغرى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2, 5)",
+        "reason": "«(2, 5)» هذه القيمة العظمى المطلقة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(0, 1)",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3, f(0) equals:",
+      "source_pages": "page 143",
+      "options": [
+       "0",
+       "1",
+       "−4",
+       "undefined"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "تدريب ٣ صفحة ١٤٣: f(0) = 0/(1) = 0.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "«1» المقام 1 لا البسط."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−4",
+        "reason": "«−4» هذه قيمة f(2)."
+       },
+       {
+        "option_index": 3,
+        "option_text": "undefined",
+        "reason": "«undefined» f معرّفة عند الصفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, the local maximum value is 4 at x = 2.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "العظمى المحلية −4 عند x = −2، صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "An absolute maximum can occur only at a critical point.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قد تقع عند طرف الفترة، صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 3: the local minimum value is ..........",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "4",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Absolute minimum: f(c) .......... f(x) for all x in [a, b]",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "≤",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Try 3: find the local extrema of f(x) = x²/(1 − x).",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "المجال R − {1}. f′(x) = [2x(1 − x) + x²]/(1 − x)² = (2x − x²)/(1 − x)² = x(2 − x)/(1 − x)². النقطتان الحركتان (0, 0) و(2, −4). البسط موجب على ]0, 2[ وسالب خارجها، والمقام موجب دائمًا. إذن صغرى محلية 0 عند x = 0، وعظمى محلية −4 عند x = 2.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: النقطتان والقيمتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l6-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, f′(x) equals:",
+      "source_pages": "page 143",
+      "options": [
+       "(x − 4)/x²",
+       "(x² − 4)/x²",
+       "(x² + 4)/x²",
+       "1 − 4x"
+      ],
+      "correct_index": 1,
+      "answer": "(x² − 4)/x²",
+      "explanation": "مثال ٣ صفحة ١٤٣: f′ = 1 − 4x⁻² = (x²−4)/x².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(x − 4)/x²",
+        "reason": "«(x − 4)/x²» البسط خطأ، والصحيح x²−4."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(x² + 4)/x²",
+        "reason": "«(x² + 4)/x²» إشارة الحد سالبة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 − 4x",
+        "reason": "«1 − 4x» القسمة على x² لا الضرب في x."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(x² − 4)/x²",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, the domain of f is:",
+      "source_pages": "page 143",
+      "options": [
+       "R",
+       "R − {0}",
+       "x > 1",
+       "R − {1}"
+      ],
+      "correct_index": 3,
+      "answer": "R − {1}",
+      "explanation": "تدريب ٣ صفحة ١٤٣: f(x)=x²/(1−x) فالمجال R − {1}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R",
+        "reason": "«R» المقام يصبح صفرًا عند 1."
+       },
+       {
+        "option_index": 1,
+        "option_text": "R − {0}",
+        "reason": "«R − {0}» المستثنى هو 1 لا 0."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x > 1",
+        "reason": "«x > 1» الدالة معرّفة للقيم الأصغر من 1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "R − {1}",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f(c) is an absolute minimum on [a, b] when:",
+      "source_pages": "page 143",
+      "options": [
+       "c = a",
+       "f(c) ≤ f(x) for all x in [a, b]",
+       "f(c) ≥ f(x) for all x in [a, b]",
+       "f′(c) = 0"
+      ],
+      "correct_index": 1,
+      "answer": "f(c) ≤ f(x) for all x in [a, b]",
+      "explanation": "تعريف صفحة ١٤٣: القيمة الصغرى المطلقة عندما f(c) ≤ f(x) لكل x في [a,b].",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "c = a",
+        "reason": "«c = a» النهاية ليست شرطًا للصغرى المطلقة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(c) ≥ f(x) for all x in [a, b]",
+        "reason": "«f(c) ≥ f(x) for all x in [a, b]» هذا تعريف العظمى المطلقة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f′(c) = 0",
+        "reason": "«f′(c) = 0» شرط نقطة حرجة لا تعريف الصغرى المطلقة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(c) ≤ f(x) for all x in [a, b]",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The term \"extrema\" on an interval means:",
+      "source_pages": "page 143",
+      "options": [
+       "the increasing intervals",
+       "the critical points only",
+       "the end points only",
+       "the absolute maximum and minimum"
+      ],
+      "correct_index": 3,
+      "answer": "the absolute maximum and minimum",
+      "explanation": "صفحة ١٤٣ (تعريف القيم المتطرفة): القيم المتطرفة على فترة هي القيمة العظمى المطلقة والقيمة الصغرى المطلقة للدالة عليها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the increasing intervals",
+        "reason": "«the increasing intervals» فترات التزايد ليست قيمًا متطرفة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the critical points only",
+        "reason": "«the critical points only» النقاط الحرجة ليست القيم نفسها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the end points only",
+        "reason": "«the end points only» تشمل النقاط الداخلية أيضًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the absolute maximum and minimum",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A rational function like x + 4/x must have its domain checked because:",
+      "source_pages": "page 143",
+      "options": [
+       "it is not a function",
+       "the denominator cannot be zero",
+       "it is not continuous",
+       "it has no derivative"
+      ],
+      "correct_index": 1,
+      "answer": "the denominator cannot be zero",
+      "explanation": "صفحة ١٤٣: الدالة x+4/x كسرية فيجب استثناء القيم التي تجعل المقام صفرًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "it is not a function",
+        "reason": "«it is not a function» الدالة معرّفة على مجالها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "it is not continuous",
+        "reason": "«it is not continuous» الدالة متصلة على مجالها."
+       },
+       {
+        "option_index": 3,
+        "option_text": "it has no derivative",
+        "reason": "«it has no derivative» لها مشتقة على مجالها."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the denominator cannot be zero",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The local maximum value can be smaller than the local minimum value.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A continuous function on a closed interval always has an absolute maximum and minimum.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "النظرية، صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 3: the excluded value from the domain is x = ..........",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Absolute maximum: f(c) .......... f(x) for all x in [a, b]",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "≥",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the definition of the absolute maximum and absolute minimum values of f on [a, b].",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "f(c) قيمة صغرى مطلقة على [a, b] إذا كانت f(c) ≤ f(x) لكل x ∈ [a, b]، وقيمة عظمى مطلقة إذا كانت f(c) ≥ f(x) لكل x ∈ [a, b]. وتسمى القيمتان معًا القيم المتطرفة للدالة على الفترة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: المتباينتان على الفترة كلها."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l6-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, the critical points are:",
+      "source_pages": "page 143",
+      "options": [
+       "(0, 0) and (2, 4)",
+       "(4, 2) only",
+       "(2, 4) and (−2, −4)",
+       "(2, −4) and (−2, 4)"
+      ],
+      "correct_index": 2,
+      "answer": "(2, 4) and (−2, −4)",
+      "explanation": "مثال ٣ صفحة ١٤٣: النقطتان الحرجتان (2,4) و(−2,−4).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(0, 0) and (2, 4)",
+        "reason": "«(0, 0) and (2, 4)» الصفر مستثنى من المجال."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(4, 2) only",
+        "reason": "«(4, 2) only» الإحداثيان مبدلان وجذر واحد فقط."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2, −4) and (−2, 4)",
+        "reason": "«(2, −4) and (−2, 4)» الإحداثيان الصاديان مبدلان."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(2, 4) and (−2, −4)",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, f′(x) equals:",
+      "source_pages": "page 143",
+      "options": [
+       "(2x − x²)/(1 − x)²",
+       "x²/(1 − x)²",
+       "x(2 + x)/(1 − x)²",
+       "x(x − 2)/(1 − x)²"
+      ],
+      "correct_index": 0,
+      "answer": "(2x − x²)/(1 − x)²",
+      "explanation": "تدريب ٣ صفحة ١٤٣: بقاعدة القسمة f′ = [2x(1−x)+x²]/(1−x)² = (2x−x²)/(1−x)².",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "x²/(1 − x)²",
+        "reason": "«x²/(1 − x)²» البسط خطأ، والصحيح 2x−x²."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x(2 + x)/(1 − x)²",
+        "reason": "«x(2 + x)/(1 − x)²» إشارة الحد داخل القوس خطأ."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x(x − 2)/(1 − x)²",
+        "reason": "«x(x − 2)/(1 − x)²» الإشارة معكوسة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(2x − x²)/(1 − x)²",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f(c) is an absolute maximum on [a, b] when:",
+      "source_pages": "page 143",
+      "options": [
+       "f′(c) does not exist",
+       "c = b",
+       "f(c) ≥ f(x) for all x in [a, b]",
+       "f(c) ≤ f(x) for all x in [a, b]"
+      ],
+      "correct_index": 2,
+      "answer": "f(c) ≥ f(x) for all x in [a, b]",
+      "explanation": "تعريف صفحة ١٤٣: القيمة العظمى المطلقة عندما f(c) ≥ f(x) لكل x في [a,b].",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f′(c) does not exist",
+        "reason": "«f′(c) does not exist» عدم وجود المشتقة ليس شرطًا للعظمى المطلقة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "c = b",
+        "reason": "«c = b» النهاية ليست شرطًا للعظمى المطلقة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(c) ≤ f(x) for all x in [a, b]",
+        "reason": "«f(c) ≤ f(x) for all x in [a, b]» هذا تعريف الصغرى المطلقة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(c) ≥ f(x) for all x in [a, b]",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which values must be compared to find the absolute extrema on [a, b]?",
+      "source_pages": "page 143",
+      "options": [
+       "f(a), f(b) and f at each interior critical point",
+       "f(a) and f(b) only",
+       "f at critical points only",
+       "f(0) only"
+      ],
+      "correct_index": 0,
+      "answer": "f(a), f(b) and f at each interior critical point",
+      "explanation": "صفحة 143: طريقة الحل: نقارن قيم الدالة عند النهايات وعند النقاط الحرجة الداخلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f(a) and f(b) only",
+        "reason": "«f(a) and f(b) only» النقاط الحرجة الداخلية ناقصة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f at critical points only",
+        "reason": "«f at critical points only» قيم النهايات ناقصة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(0) only",
+        "reason": "«f(0) only» نقطة واحدة لا تكفي."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(a), f(b) and f at each interior critical point",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The absolute maximum on [a, b] may occur:",
+      "source_pages": "page 143",
+      "options": [
+       "only at an interior point",
+       "only where f′ = 0",
+       "at an interior point or at an end point",
+       "only at an end point"
+      ],
+      "correct_index": 2,
+      "answer": "at an interior point or at an end point",
+      "explanation": "صفحة ١٤٣: القيمة العظمى المطلقة قد تحدث داخل الفترة أو عند أحد طرفيها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "only at an interior point",
+        "reason": "«only at an interior point» قد تحدث عند النهاية أيضًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "only where f′ = 0",
+        "reason": "«only where f′ = 0» قد تحدث عند نقطة غير قابلة للاشتقاق."
+       },
+       {
+        "option_index": 3,
+        "option_text": "only at an end point",
+        "reason": "«only at an end point» قد تحدث في الداخل."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "at an interior point or at an end point",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3, f′(x) = x(2 − x)/(1 − x)².",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the figure, the absolute minimum is at (2, 5).",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصغرى عند (0, 1)، صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 3: the domain is R − {..........}",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The figure shows the absolute maximum at (2, ..........)",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "5",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the theorem about the existence of absolute extrema on a closed interval.",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "إذا كانت f متصلة على الفترة المغلقة [a, b]، فإن للدالة f قيمة عظمى مطلقة وقيمة صغرى مطلقة على [a, b].",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: شرط الاتصال والفترة المغلقة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l6-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, the local maximum value is:",
+      "source_pages": "page 143",
+      "options": [
+       "4 at x = 2",
+       "0 at x = 0",
+       "−2 at x = −4",
+       "−4 at x = −2"
+      ],
+      "correct_index": 3,
+      "answer": "−4 at x = −2",
+      "explanation": "مثال ٣ صفحة ١٤٣: القيمة العظمى المحلية −4 عند x=−2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4 at x = 2",
+        "reason": "«4 at x = 2» هذه القيمة الصغرى المحلية."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» الصفر مستثنى من المجال."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2 at x = −4",
+        "reason": "«−2 at x = −4» الإحداثيان مبدلان."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−4 at x = −2",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, the critical values are:",
+      "source_pages": "page 143",
+      "options": [
+       "−2 and 0",
+       "0 and 2",
+       "0 and 1",
+       "1 and 2"
+      ],
+      "correct_index": 1,
+      "answer": "0 and 2",
+      "explanation": "تدريب ٣ صفحة ١٤٣: (2x−x²)=0 يعطي x=0 أو x=2، و1 مستثنى من المجال.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−2 and 0",
+        "reason": "«−2 and 0» الجذر 2 لا −2."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0 and 1",
+        "reason": "«0 and 1» 1 مستثنى من المجال لا قيمة حرجة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 and 2",
+        "reason": "«1 and 2» 1 مستثنى من المجال."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0 and 2",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "An extremum occurring at an end point of the interval is called:",
+      "source_pages": "page 143",
+      "options": [
+       "a stationary point",
+       "a critical value",
+       "an inflection",
+       "an end-point extremum"
+      ],
+      "correct_index": 3,
+      "answer": "an end-point extremum",
+      "explanation": "صفحة ١٤٣: إذا حدثت القيمة المتطرفة عند نهاية الفترة تسمى end point extrema.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a stationary point",
+        "reason": "«a stationary point» السكون يعني f′=0 داخل الفترة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "a critical value",
+        "reason": "«a critical value» القيم الحرجة تخص الداخل."
+       },
+       {
+        "option_index": 2,
+        "option_text": "an inflection",
+        "reason": "«an inflection» الانعطاف يخص التقعر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "an end-point extremum",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, f is decreasing on:",
+      "source_pages": "page 143",
+      "options": [
+       "]−∞, −2[",
+       "]0, 2[",
+       "]2, ∞[",
+       "]−2, 0["
+      ],
+      "correct_index": 1,
+      "answer": "]0, 2[",
+      "explanation": "مثال ٣ صفحة ١٤٣: f′ سالبة على ]0,2[ فتكون f متناقصة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]−∞, −2[",
+        "reason": "«]−∞, −2[» على هذه الفترة f′ موجبة أي تزايد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "]2, ∞[",
+        "reason": "«]2, ∞[» على هذه الفترة f′ موجبة كذلك."
+       },
+       {
+        "option_index": 3,
+        "option_text": "]−2, 0[",
+        "reason": "«]−2, 0[» هنا f′ سالبة لكن السؤال عن الفترة الموجبة من الجدول."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "]0, 2[",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, the number of critical points inside the domain is:",
+      "source_pages": "page 143",
+      "options": [
+       "1",
+       "3",
+       "0",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "مثال ٣ صفحة ١٤٣: النقطتان الحرجتان داخل المجال هما x=2 وx=−2 فعددهما 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» النقطتان كلتاهما داخل المجال."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "«3» الصفر مستثنى فليست نقطة حرجة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "«0» يوجد نقطتان حرجتان."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3, f has a local minimum value 0 at x = 0.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The denominator (1 − x)² is always positive for x ≠ 1.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 3: f′(x) = x(2 − x)/(1 − x)^..........",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The figure shows the absolute minimum at (0, ..........)",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Where can an absolute maximum occur on [a, b]? Use the figure of the lesson.",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "قد تقع القيمة العظمى المطلقة عند نقطة داخلية أو عند أحد طرفي الفترة. وفي الشكل وقعت العظمى عند النقطة الداخلية (2, 5) والصغرى عند النقطة (0, 1).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: الحالتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l6-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, the local minimum value is:",
+      "source_pages": "page 143",
+      "options": [
+       "4 at x = 2",
+       "−4 at x = −2",
+       "0 at x = 0",
+       "2 at x = 4"
+      ],
+      "correct_index": 0,
+      "answer": "4 at x = 2",
+      "explanation": "مثال ٣ صفحة ١٤٣: القيمة الصغرى المحلية 4 عند x=2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−4 at x = −2",
+        "reason": "«−4 at x = −2» هذه القيمة العظمى المحلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0 at x = 0",
+        "reason": "«0 at x = 0» الصفر خارج المجال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 at x = 4",
+        "reason": "«2 at x = 4» الإحداثيان مبدلان."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "4 at x = 2",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, f(2) equals:",
+      "source_pages": "page 143",
+      "options": [
+       "2",
+       "0",
+       "−4",
+       "4"
+      ],
+      "correct_index": 2,
+      "answer": "−4",
+      "explanation": "تدريب ٣ صفحة ١٤٣: f(2) = 4/(1−2) = −4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "«2» هذه قيمة x لا f(2)."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "«0» f(2) لا تساوي صفرًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "«4» الإشارة سالبة لأن المقام سالب."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−4",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The theorem guarantees absolute extrema when f is:",
+      "source_pages": "page 143",
+      "options": [
+       "continuous on [a, b]",
+       "differentiable at a only",
+       "increasing",
+       "positive"
+      ],
+      "correct_index": 0,
+      "answer": "continuous on [a, b]",
+      "explanation": "نظرية صفحة ١٤٣: إذا كانت f متصلة على [a,b] فإن لها قيمة عظمى مطلقة وصغرى مطلقة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "differentiable at a only",
+        "reason": "«differentiable at a only» الشرط الاتصال على الفترة كلها."
+       },
+       {
+        "option_index": 2,
+        "option_text": "increasing",
+        "reason": "«increasing» التزايد ليس شرطًا للنظرية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "positive",
+        "reason": "«positive» الإشارة ليست شرطًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "continuous on [a, b]",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, f is increasing on:",
+      "source_pages": "page 143",
+      "options": [
+       "]−2, 0[",
+       "]−∞, 0[",
+       "]2, ∞[",
+       "]0, 2["
+      ],
+      "correct_index": 2,
+      "answer": "]2, ∞[",
+      "explanation": "مثال ٣ صفحة ١٤٣: f′ موجبة على ]2,∞[ فتكون f متزايدة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]−2, 0[",
+        "reason": "«]−2, 0[» هنا f′ سالبة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "]−∞, 0[",
+        "reason": "«]−∞, 0[» تشمل فترة تناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "]0, 2[",
+        "reason": "«]0, 2[» هذه فترة تناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "]2, ∞[",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, f(x) = x + 4/x has domain R − {0}.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3, the point (2, −4) is a local maximum.",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 3: f′(x) = (x² − ..........)/x²",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "4",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 3: the local minimum value is .......... at x = 0",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Solve Example 3: find the local extrema of f(x) = x + 4/x.",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "المجال R − {0}، وf′(x) = 1 − 4x⁻² = (x² − 4)/x². النقاط الحرجة (2, 4) و(−2, −4). الإشارة: + على ]−∞, −2[، − على ]−2, 0[، − على ]0, 2[، + على ]2, ∞[. فالعظمى المحلية = −4 عند x = −2، والصغرى المحلية = 4 عند x = 2.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: النقطتان والقيمتان."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the four steps for finding the absolute extrema of a continuous function on [a, b].",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "(١) التأكد من الاتصال على [a, b]. (٢) حساب f عند a وb. (٣) حساب f عند كل نقطة حرجة داخل الفترة. (٤) مقارنة القيم: أكبرها العظمى المطلقة وأصغرها الصغرى المطلقة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: الخطوات الأربع."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l6-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l6-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 3, the excluded value in the sign table is:",
+      "source_pages": "page 143",
+      "options": [
+       "x = 4",
+       "x = 0",
+       "x = 2",
+       "x = −2"
+      ],
+      "correct_index": 1,
+      "answer": "x = 0",
+      "explanation": "مثال ٣ صفحة ١٤٣: الجدول يستثني x=0 لأنه خارج مجال الدالة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x = 4",
+        "reason": "«x = 4» 4 ليست قيمة مستثناة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = 2",
+        "reason": "«x = 2» عند 2 نقطة حرجة لا مستثناة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x = −2",
+        "reason": "«x = −2» عند −2 نقطة حرجة لا مستثناة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x = 0",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try 3, the local minimum value is:",
+      "source_pages": "page 143",
+      "options": [
+       "−4 at x = 2",
+       "1 at x = 1",
+       "2 at x = 2",
+       "0 at x = 0"
+      ],
+      "correct_index": 3,
+      "answer": "0 at x = 0",
+      "explanation": "تدريب ٣ صفحة ١٤٣: القيمة الصغرى المحلية 0 عند x=0 لأن f′ تتغير من − إلى +.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−4 at x = 2",
+        "reason": "«−4 at x = 2» هذه القيمة العظمى المحلية."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 at x = 1",
+        "reason": "«1 at x = 1» 1 مستثنى من المجال."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2 at x = 2",
+        "reason": "«2 at x = 2» هذه قيمة x لا القيمة الصغرى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0 at x = 0",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure of the lesson, the absolute maximum is at:",
+      "source_pages": "page 143",
+      "options": [
+       "(b, 0)",
+       "(2, 5)",
+       "(0, 1)",
+       "(a, 0)"
+      ],
+      "correct_index": 1,
+      "answer": "(2, 5)",
+      "explanation": "الشكل صفحة ١٤٣: القيمة العظمى المطلقة عند (2, 5).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(b, 0)",
+        "reason": "«(b, 0)» هذه نهاية الفترة بقيمة أصغر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, 1)",
+        "reason": "«(0, 1)» هذه القيمة الصغرى المطلقة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(a, 0)",
+        "reason": "«(a, 0)» هذه نهاية الفترة لا العظمى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(2, 5)",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try 3, the sign of f′ on ]2, ∞[ is:",
+      "source_pages": "page 143",
+      "options": [
+       "positive",
+       "zero",
+       "undefined",
+       "negative"
+      ],
+      "correct_index": 3,
+      "answer": "negative",
+      "explanation": "تدريب ٣ صفحة ١٤٣: على ]2,∞[ يكون البسط x(2−x) سالبًا فـf′ سالبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "positive",
+        "reason": "«positive» الإشارة سالبة بعد x=2."
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero",
+        "reason": "«zero» الصفر عند x=2 فقط."
+       },
+       {
+        "option_index": 2,
+        "option_text": "undefined",
+        "reason": "«undefined» f′ معرّفة على ]2,∞[."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "negative",
+       "page": "143"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 3, f′(x) = (x² − 4)/x².",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "An absolute minimum on [a, b] satisfies f(c) ≤ f(x) for all x in [a, b].",
+      "source_pages": "page 143",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 3: the local maximum value is −..........",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "4",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Try 3: f(2) = ..........",
+      "source_pages": "page 143",
+      "options": [],
+      "answers": "−4",
+      "explanation": "صفحة ١٤٣."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the local maximum value in Example 3 is smaller than the local minimum value.",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "لأن «العظمى» و«الصغرى» تصفان سلوك الدالة في جوار النقطة فقط، لا ترتيب القيم على المجال كله. فالدالة على الفرع السالب تصل إلى أعلى قيمة في جوارها وهي −4، وعلى الفرع الموجب تصل إلى أدنى قيمة في جوارها وهي 4، و−4 أصغر من 4 عدديًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: معنى «محلية»."
+     }
+    },
+    {
+     "question_id": "pm-c2-l6-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l6-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why is the value x = 0 excluded from the sign table in Example 3?",
+      "source_pages": "page 143",
+      "options": [],
+      "correct_answer": "لأن x = 0 لا ينتمي إلى مجال الدالة f(x) = x + 4/x، فالدالة غير معرّفة هناك ولا يمكن أن تكون نقطة حرجة ولا أن تدخل في جدول إشارة المشتقة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٣. التصحيح: المجال."
+     }
+    }
+   ]
+  }
+ ]
+}

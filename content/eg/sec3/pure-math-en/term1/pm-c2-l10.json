@@ -1,0 +1,3664 @@
+{
+ "id": "pm-c2-l10",
+ "unit": "pm-c2",
+ "order": 68,
+ "type": "درس",
+ "title": "Lesson 2-3 — convexity of curves (convex downward and convex upward)",
+ "concept": "Calculus · التقوس: تعريفه وعلاقته بإشارة المشتقة الثانية.",
+ "objectives": [
+  "أن يعرّف التقوس لأعلى ولأسفل",
+  "أن يربط f″ بنوع التقوس",
+  "أن يحدد فترات التقوس من الدالة"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c2-l10.json",
+ "page_book": "146",
+ "source_pages": "book page 146",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 146,
+   "body": [
+    "النهاردة نبدأ الدرس ٢-٣ «دراسة المنحنيات».",
+    "سنتعلم: فترات التقوس لأعلى ولأسفل، ونقاط الانقلاب، واستخدام المشتقة الثانية لإيجاد القيم العظمى والصغرى المحلية، ورسم المنحنيات.",
+    "المصطلحات الأساسية: التقوس (Convexity)، مقعر لأسفل (convex downward)، مقعر لأعلى (convex upward)، نقطة الانقلاب (Inflection point)."
+   ]
+  },
+  {
+   "heading": "استكشف: منحنى الدالة f(x) = (1/3)x³",
+   "page": 146,
+   "body": [
+    "الشكل يوضح منحنى الدالة f(x) = (1/3)x³ حيث x ∈ R.",
+    "نلاحظ أن الدالة متزايدة على R، لأن f′(x) = x² ≥ 0 ولا تتغير إشارتها.",
+    "لكن اتجاه التقوس يختلف: على الفترة ]−∞, 0[ يقع المنحنى أسفل مماساته، وعلى الفترة ]0, ∞[ يقع المنحنى أعلى مماساته.",
+    "وسلوك ميل المماس f′(x) = x²: يتناقص كلما زاد x في ]−∞, 0[، ويتزايد كلما زاد x في ]0, ∞[."
+   ]
+  },
+  {
+   "heading": "تعريف التقوس",
+   "page": 146,
+   "body": [
+    "تعريف: إذا كانت f قابلة للاشتقاق على الفترة ]a, b[، فإن منحنى الدالة f يكون مقعرًا لأسفل (convex downward) إذا كانت f′ متزايدة على هذه الفترة، ويكون مقعرًا لأعلى (convex upward) إذا كانت f′ متناقصة على هذه الفترة.",
+    "وفي الشكل الأول: المنحنى مقعر لأسفل، وf′ متزايدة ومشتقتها موجبة، أي f″(x) > 0.",
+    "وفي الشكل الثاني: المنحنى مقعر لأعلى، وf′ متناقصة ومشتقتها سالبة، أي f″(x) < 0.",
+    "إذن إشارة المشتقة الثانية هي التي تحدد نوع التقوس."
+   ]
+  },
+  {
+   "heading": "من التعريف إلى المشتقة الثانية",
+   "page": 146,
+   "body": [
+    "بما أن f″ هي مشتقة f′، فإن إشارة f″ تخبرنا هل f′ متزايدة أم متناقصة.",
+    "إذا كانت f″(x) > 0 على فترة، فإن f′ متزايدة، والمنحنى مقعر لأسفل على تلك الفترة.",
+    "وإذا كانت f″(x) < 0 على فترة، فإن f′ متناقصة، والمنحنى مقعر لأعلى على تلك الفترة.",
+    "وتُستخدم هذه القاعدة في الدرس التالي مباشرة في نظرية اختبار المشتقة الثانية للتقوس."
+   ]
+  },
+  {
+   "heading": "تطبيق على الدالة f(x) = (1/3)x³",
+   "page": 146,
+   "body": [
+    "f′(x) = x²، وf″(x) = 2x.",
+    "على ]−∞, 0[: f″ < 0 إذن f′ متناقصة والمنحنى مقعر لأعلى.",
+    "على ]0, ∞[: f″ > 0 إذن f′ متزايدة والمنحنى مقعر لأسفل.",
+    "وعند x = 0 تتغير إشارة f″ من سالب إلى موجب، فيتغير اتجاه التقوس عند النقطة (0, 0)."
+   ]
+  },
+  {
+   "heading": "أدوات الدرس",
+   "page": 146,
+   "body": [
+    "المواد المطلوبة للدرس: آلة حاسبة علمية، وبرنامج راسم للدوال (Computer graphics).",
+    "الرسم يساعد على تصور اتجاه التقوس، لكن الحكم النهائي يكون بإشارة المشتقة الثانية.",
+    "تذكّر: التقوس لأعلى ولأسفل يصف شكل المنحنى بالنسبة لمماساته، لا زيادة الدالة أو نقصانها."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 146,
+   "body": [
+    "منحنى f مقعر لأسفل على ]a, b[ إذا كانت f′ متزايدة هناك، أي f″ > 0.",
+    "منحنى f مقعر لأعلى على ]a, b[ إذا كانت f′ متناقصة هناك، أي f″ < 0.",
+    "في f(x) = (1/3)x³: مقعر لأعلى على ]−∞, 0[ ومقعر لأسفل على ]0, ∞[.",
+    "إشارة f″ هي الأداة العملية لتحديد نوع التقوس.",
+    "التقوس يصف شكل المنحنى لا تزايده أو تناقصه."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c2-l10-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The lesson 2-3 title is:",
+   "source_pages": "page 146",
+   "options": [
+    "Study Curves",
+    "Maxima and Minima",
+    "Increasing and Decreasing Functions",
+    "The Derivative"
+   ],
+   "correct_index": 0,
+   "answer": "Study Curves",
+   "explanation": "صفحة ١٤٦: عنوان الدرس 2-3 هو Study Curves أي دراسة المنحنيات.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Maxima and Minima",
+     "reason": "«Maxima and Minima» هذا عنوان الدرس 2-2."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Increasing and Decreasing Functions",
+     "reason": "«Increasing and Decreasing Functions» هذا عنوان الدرس 2-1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "The Derivative",
+     "reason": "«The Derivative» ليس عنوان درس في الوحدة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "Study Curves",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the explore activity, the function is:",
+   "source_pages": "page 146",
+   "options": [
+    "f(x) = x^(1/3)",
+    "f(x) = (1/3)x³",
+    "f(x) = x³",
+    "f(x) = 3x²"
+   ],
+   "correct_index": 1,
+   "answer": "f(x) = (1/3)x³",
+   "explanation": "نشاط الاستكشاف صفحة ١٤٦: الدالة المعطاة f(x) = (1/3)x³.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) = x^(1/3)",
+     "reason": "«f(x) = x^(1/3)» الأس 1/3 خطأ، والأس 3 على x."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) = x³",
+     "reason": "«f(x) = x³» المعامل 1/3 ناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(x) = 3x²",
+     "reason": "«f(x) = 3x²» هذه مشتقة صورة أخرى لا الدالة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(x) = (1/3)x³",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the explore activity, f′(x) equals:",
+   "source_pages": "page 146",
+   "options": [
+    "(1/3)x²",
+    "x³",
+    "x²",
+    "3x²"
+   ],
+   "correct_index": 2,
+   "answer": "x²",
+   "explanation": "نشاط الاستكشاف صفحة ١٤٦: مشتقة (1/3)x³ هي x².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/3)x²",
+     "reason": "«(1/3)x²» المعامل 1/3 لا يبقى بعد الاشتقاق."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x³",
+     "reason": "«x³» الدالة نفسها بلا اشتقاق."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3x²",
+     "reason": "«3x²» المعامل 3 خطأ، والصحيح 1."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x²",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the explore activity, the function is:",
+   "source_pages": "page 146",
+   "options": [
+    "decreasing on R",
+    "increasing then decreasing",
+    "constant",
+    "increasing on R"
+   ],
+   "correct_index": 3,
+   "answer": "increasing on R",
+   "explanation": "نشاط الاستكشاف صفحة ١٤٦: f′ = x² ≥ 0 لكل x فالدالة متزايدة على R.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "decreasing on R",
+     "reason": "«decreasing on R» f′ غير سالبة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "increasing then decreasing",
+     "reason": "«increasing then decreasing» الإشارة لا تتغير."
+    },
+    {
+     "option_index": 2,
+     "option_text": "constant",
+     "reason": "«constant» f′ ليست صفرًا دائمًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "increasing on R",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The curve is convex downward on an interval when f′ is:",
+   "source_pages": "page 146",
+   "options": [
+    "increasing",
+    "decreasing",
+    "constant",
+    "zero"
+   ],
+   "correct_index": 0,
+   "answer": "increasing",
+   "explanation": "تعريف صفحة ١٤٦: المنحنى مقعر لأسفل إذا كانت f′ متزايدة على الفترة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "decreasing",
+     "reason": "«decreasing» التناقص يعطي تقعرًا لأعلى."
+    },
+    {
+     "option_index": 2,
+     "option_text": "constant",
+     "reason": "«constant» الثبات يعطي تقعرًا معدومًا لا لأسفل."
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "«zero» الصفر قيمة لا سلوك تزايد."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "increasing",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The curve is convex upward on an interval when f′ is:",
+   "source_pages": "page 146",
+   "options": [
+    "undefined",
+    "decreasing",
+    "increasing",
+    "constant"
+   ],
+   "correct_index": 1,
+   "answer": "decreasing",
+   "explanation": "تعريف صفحة ١٤٦: المنحنى مقعر لأعلى إذا كانت f′ متناقصة على الفترة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "undefined",
+     "reason": "«undefined» عدم التعريف ليس شرط التقعر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "increasing",
+     "reason": "«increasing» التزايد يعطي تقعرًا لأسفل."
+    },
+    {
+     "option_index": 3,
+     "option_text": "constant",
+     "reason": "«constant» الثبات لا يعطي تقعرًا لأعلى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "decreasing",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Convex downward corresponds to:",
+   "source_pages": "page 146",
+   "options": [
+    "f″(x) = 0",
+    "f′(x) = 0",
+    "f″(x) > 0",
+    "f″(x) < 0"
+   ],
+   "correct_index": 2,
+   "answer": "f″(x) > 0",
+   "explanation": "صفحة ١٤٦: التقعر لأسفل يعني f′ متزايدة أي f″(x) > 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f″(x) = 0",
+     "reason": "«f″(x) = 0» هذا لا يحدد تقعرًا لأسفل."
+    },
+    {
+     "option_index": 1,
+     "option_text": "f′(x) = 0",
+     "reason": "«f′(x) = 0» هذه نقطة ساكنة لا تقعرًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f″(x) < 0",
+     "reason": "«f″(x) < 0» هذا التقعر لأعلى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f″(x) > 0",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Convex upward corresponds to:",
+   "source_pages": "page 146",
+   "options": [
+    "f″(x) > 0",
+    "f″(x) = 0",
+    "f′(x) > 0",
+    "f″(x) < 0"
+   ],
+   "correct_index": 3,
+   "answer": "f″(x) < 0",
+   "explanation": "صفحة ١٤٦: التقعر لأعلى يعني f′ متناقصة أي f″(x) < 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f″(x) > 0",
+     "reason": "«f″(x) > 0» هذا التقعر لأسفل."
+    },
+    {
+     "option_index": 1,
+     "option_text": "f″(x) = 0",
+     "reason": "«f″(x) = 0» هذا لا يحدد تقعرًا لأعلى."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f′(x) > 0",
+     "reason": "«f′(x) > 0» التزايد لا يحدد اتجاه التقعر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f″(x) < 0",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the first figure of the definition, f′ is increasing and its derivative is:",
+   "source_pages": "page 146",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "undefined"
+   ],
+   "correct_index": 0,
+   "answer": "positive",
+   "explanation": "الشكل الأول صفحة ١٤٦: f′ متزايدة ومشتقتها موجبة أي f″ > 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "negative",
+     "reason": "«negative» الإشارة موجبة لأن f′ تتزايد."
+    },
+    {
+     "option_index": 2,
+     "option_text": "zero",
+     "reason": "«zero» f″ ليست صفرًا على الفترة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "undefined",
+     "reason": "«undefined» f″ معرّفة لأن f قابلة للاشتقاق."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "positive",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the second figure of the definition, f′ is decreasing and its derivative is:",
+   "source_pages": "page 146",
+   "options": [
+    "infinite",
+    "negative",
+    "positive",
+    "zero"
+   ],
+   "correct_index": 1,
+   "answer": "negative",
+   "explanation": "الشكل الثاني صفحة ١٤٦: f′ متناقصة ومشتقتها سالبة أي f″ < 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "infinite",
+     "reason": "«infinite» f″ منتهية على الفترة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "positive",
+     "reason": "«positive» الإشارة سالبة لأن f′ تتناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "«zero» f″ ليست صفرًا على الفترة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "negative",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f″(x) equals:",
+   "source_pages": "page 146",
+   "options": [
+    "2",
+    "x",
+    "2x",
+    "x²"
+   ],
+   "correct_index": 2,
+   "answer": "2x",
+   "explanation": "صفحة ١٤٦: f=(1/3)x³ فـf′=x² وf″=2x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "«2» هذا معامل لا دالة في x."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x",
+     "reason": "«x» المعامل 2 ناقص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x²",
+     "reason": "«x²» هذه f′ لا f″."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2x",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the curve is convex upward on:",
+   "source_pages": "page 146",
+   "options": [
+    "]0, ∞[",
+    "]−∞, ∞[",
+    "]−1, 1[",
+    "]−∞, 0["
+   ],
+   "correct_index": 3,
+   "answer": "]−∞, 0[",
+   "explanation": "صفحة ١٤٦: f″=2x سالبة عندما x<0 فالمنحنى مقعر لأعلى على ]−∞,0[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]0, ∞[",
+     "reason": "«]0, ∞[» هنا f″ موجبة أي تقعر لأسفل."
+    },
+    {
+     "option_index": 1,
+     "option_text": "]−∞, ∞[",
+     "reason": "«]−∞, ∞[» اتجاه التقعر يتغير عند الصفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "]−1, 1[",
+     "reason": "«]−1, 1[» تشمل قيمًا موجبة يكون فيها التقعر لأسفل."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "]−∞, 0[",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the curve is convex downward on:",
+   "source_pages": "page 146",
+   "options": [
+    "]0, ∞[",
+    "]−∞, 0[",
+    "]−∞, ∞[",
+    "]0, 1["
+   ],
+   "correct_index": 0,
+   "answer": "]0, ∞[",
+   "explanation": "صفحة ١٤٦: f″=2x موجبة عندما x>0 فالمنحنى مقعر لأسفل على ]0,∞[.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "]−∞, 0[",
+     "reason": "«]−∞, 0[» هنا التقعر لأعلى."
+    },
+    {
+     "option_index": 2,
+     "option_text": "]−∞, ∞[",
+     "reason": "«]−∞, ∞[» اتجاه التقعر يتغير عند الصفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "]0, 1[",
+     "reason": "«]0, 1[» الفترة أوسع من ذلك."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "]0, ∞[",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the direction of convexity changes at:",
+   "source_pages": "page 146",
+   "options": [
+    "nowhere",
+    "x = 0",
+    "x = 1",
+    "x = 3"
+   ],
+   "correct_index": 1,
+   "answer": "x = 0",
+   "explanation": "صفحة ١٤٦: f″=2x تنعدم عند x=0 فيتغير اتجاه التقعر عندها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "nowhere",
+     "reason": "«nowhere» الاتجاه يتغير فعلًا عند الصفر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x = 1",
+     "reason": "«x = 1» f″(1)=2 لا صفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x = 3",
+     "reason": "«x = 3» f″(3)=6 لا صفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "x = 0",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Convexity of a curve describes:",
+   "source_pages": "page 146",
+   "options": [
+    "the value of f",
+    "the domain of f",
+    "the shape relative to its tangents",
+    "whether f increases"
+   ],
+   "correct_index": 2,
+   "answer": "the shape relative to its tangents",
+   "explanation": "صفحة ١٤٦: التقعر يصف وضع المنحنى بالنسبة لمماساته.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the value of f",
+     "reason": "«the value of f» القيم تخص العظمى والصغرى."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the domain of f",
+     "reason": "«the domain of f» المجال لا يصف التقعر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "whether f increases",
+     "reason": "«whether f increases» التزايد يخص المشتقة الأولى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the shape relative to its tangents",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The key term for the point where convexity changes is:",
+   "source_pages": "page 146",
+   "options": [
+    "stationary point",
+    "critical point",
+    "end point",
+    "inflection point"
+   ],
+   "correct_index": 3,
+   "answer": "inflection point",
+   "explanation": "صفحة ١٤٦ تعريف: النقطة التي يتغير عندها اتجاه التقعر على الفترة تسمى inflection point أي نقطة انعطاف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "stationary point",
+     "reason": "«stationary point» السكون يعني f′=0."
+    },
+    {
+     "option_index": 1,
+     "option_text": "critical point",
+     "reason": "«critical point» النقطة الحرجة أعم من الانعطاف."
+    },
+    {
+     "option_index": 2,
+     "option_text": "end point",
+     "reason": "«end point» نقطة النهاية ليست انعطافًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "inflection point",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The materials listed for the lesson include:",
+   "source_pages": "page 146",
+   "options": [
+    "a scientific calculator and computer graphics",
+    "a ruler only",
+    "a compass only",
+    "nothing"
+   ],
+   "correct_index": 0,
+   "answer": "a scientific calculator and computer graphics",
+   "explanation": "ملاحظة صفحة ١٤٦ في الكتاب: أدوات الدرس هي الآلة الحاسبة العلمية scientific calculator والرسوم الحاسوبية computer graphics.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a ruler only",
+     "reason": "«a ruler only» المسطرة ليست من الأدوات المذكورة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "a compass only",
+     "reason": "«a compass only» الفرجار ليس من الأدوات المذكورة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "nothing",
+     "reason": "«nothing» الدرس يذكر أدوات صريحة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a scientific calculator and computer graphics",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If f″(x) > 0 on ]a, b[, then f′ is:",
+   "source_pages": "page 146",
+   "options": [
+    "undefined on ]a, b[",
+    "increasing on ]a, b[",
+    "decreasing on ]a, b[",
+    "constant on ]a, b["
+   ],
+   "correct_index": 1,
+   "answer": "increasing on ]a, b[",
+   "explanation": "صفحة ١٤٦: f″>0 يعني f′ متزايدة على الفترة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "undefined on ]a, b[",
+     "reason": "«undefined on ]a, b[» f′ معرّفة لأن f قابلة للاشتقاق."
+    },
+    {
+     "option_index": 2,
+     "option_text": "decreasing on ]a, b[",
+     "reason": "«decreasing on ]a, b[» التناقص يقابل f″<0."
+    },
+    {
+     "option_index": 3,
+     "option_text": "constant on ]a, b[",
+     "reason": "«constant on ]a, b[» الثبات يقابل f″=0."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "increasing on ]a, b[",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If f″(x) < 0 on ]a, b[, then f′ is:",
+   "source_pages": "page 146",
+   "options": [
+    "constant on ]a, b[",
+    "zero on ]a, b[",
+    "decreasing on ]a, b[",
+    "increasing on ]a, b["
+   ],
+   "correct_index": 2,
+   "answer": "decreasing on ]a, b[",
+   "explanation": "صفحة ١٤٦: f″<0 يعني f′ متناقصة على الفترة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "constant on ]a, b[",
+     "reason": "«constant on ]a, b[» الثبات يقابل f″=0."
+    },
+    {
+     "option_index": 1,
+     "option_text": "zero on ]a, b[",
+     "reason": "«zero on ]a, b[» الصفر يقابل f″=0."
+    },
+    {
+     "option_index": 3,
+     "option_text": "increasing on ]a, b[",
+     "reason": "«increasing on ]a, b[» التزايد يقابل f″>0."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "decreasing on ]a, b[",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the explore figure, the curve on ]0, ∞[ lies:",
+   "source_pages": "page 146",
+   "options": [
+    "below all its tangents",
+    "on its tangents",
+    "outside the axes",
+    "above all its tangents"
+   ],
+   "correct_index": 3,
+   "answer": "above all its tangents",
+   "explanation": "نشاط صفحة ١٤٦: على ]0,∞[ يكون المنحنى مقعرًا لأسفل فيقع أعلى جميع مماساته.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "below all its tangents",
+     "reason": "«below all its tangents» الوقوع أسفل المماسات في التقعر لأعلى."
+    },
+    {
+     "option_index": 1,
+     "option_text": "on its tangents",
+     "reason": "«on its tangents» المنحنى لا ينطبق على مماساته."
+    },
+    {
+     "option_index": 2,
+     "option_text": "outside the axes",
+     "reason": "«outside the axes» هذا وصف موضع لا تقعر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "above all its tangents",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the explore figure, the slope of the tangent on ]−∞, 0[:",
+   "source_pages": "page 146",
+   "options": [
+    "decreases as x increases",
+    "increases as x increases",
+    "is constant",
+    "is negative everywhere"
+   ],
+   "correct_index": 0,
+   "answer": "decreases as x increases",
+   "explanation": "نشاط صفحة ١٤٦: على ]−∞,0[ تكون f′ متناقصة فميل المماس يقل بزيادة x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "increases as x increases",
+     "reason": "«increases as x increases» التزايد في الفترة الموجبة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "is constant",
+     "reason": "«is constant» الميل يتغير."
+    },
+    {
+     "option_index": 3,
+     "option_text": "is negative everywhere",
+     "reason": "«is negative everywhere» الميل موجب في هذه الفترة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "decreases as x increases",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the explore figure, the slope of the tangent on ]0, ∞[:",
+   "source_pages": "page 146",
+   "options": [
+    "is constant",
+    "increases as x increases",
+    "decreases as x increases",
+    "is zero"
+   ],
+   "correct_index": 1,
+   "answer": "increases as x increases",
+   "explanation": "نشاط صفحة ١٤٦: على ]0,∞[ تكون f′ متزايدة فميل المماس يزيد بزيادة x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "is constant",
+     "reason": "«is constant» الميل يتغير."
+    },
+    {
+     "option_index": 2,
+     "option_text": "decreases as x increases",
+     "reason": "«decreases as x increases» التناقص في الفترة السالبة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "is zero",
+     "reason": "«is zero» الميل لا يساوي صفرًا إلا عند الصفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "increases as x increases",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The definition of convexity requires f to be:",
+   "source_pages": "page 146",
+   "options": [
+    "positive",
+    "increasing",
+    "differentiable on ]a, b[",
+    "continuous only"
+   ],
+   "correct_index": 2,
+   "answer": "differentiable on ]a, b[",
+   "explanation": "تعريف صفحة ١٤٦: التعريف يشترط أن تكون f قابلة للاشتقاق على ]a,b[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "positive",
+     "reason": "«positive» الإشارة ليست شرطًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "increasing",
+     "reason": "«increasing» التزايد ليس شرطًا للتعريف."
+    },
+    {
+     "option_index": 3,
+     "option_text": "continuous only",
+     "reason": "«continuous only» الاتصال وحده لا يكفي، فالشرط الاشتقاق."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "differentiable on ]a, b[",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The sign of f″ determines:",
+   "source_pages": "page 146",
+   "options": [
+    "the domain",
+    "the y-intercept",
+    "the zeros of f",
+    "the type of convexity"
+   ],
+   "correct_index": 3,
+   "answer": "the type of convexity",
+   "explanation": "صفحة ١٤٦: إشارة f″ تحدد نوع التقعر لأسفل أو لأعلى.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the domain",
+     "reason": "«the domain» المجال لا يحدده f″."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the y-intercept",
+     "reason": "«the y-intercept» التقاطع لا يحدده f″."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the zeros of f",
+     "reason": "«the zeros of f» أصفار الدالة تخص f لا f″."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "the type of convexity",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which statement is correct for f(x) = (1/3)x³ on ]−∞, 0[?",
+   "source_pages": "page 146",
+   "options": [
+    "f″ < 0 so the curve is convex upward",
+    "f″ > 0 so the curve is convex downward",
+    "f″ = 0",
+    "f′ < 0"
+   ],
+   "correct_index": 0,
+   "answer": "f″ < 0 so the curve is convex upward",
+   "explanation": "صفحة ١٤٦: على ]−∞,0[ يكون f″=2x سالبًا فالمنحنى مقعر لأعلى.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f″ > 0 so the curve is convex downward",
+     "reason": "«f″ > 0 so the curve is convex downward» الإشارة سالبة في هذه الفترة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f″ = 0",
+     "reason": "«f″ = 0» f″ لا تنعدم إلا عند الصفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f′ < 0",
+     "reason": "«f′ < 0» f′=x² غير سالبة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f″ < 0 so the curve is convex upward",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which statement is correct for f(x) = (1/3)x³ on ]0, ∞[?",
+   "source_pages": "page 146",
+   "options": [
+    "f′ < 0",
+    "f″ > 0 so the curve is convex downward",
+    "f″ < 0 so the curve is convex upward",
+    "f″ = 0"
+   ],
+   "correct_index": 1,
+   "answer": "f″ > 0 so the curve is convex downward",
+   "explanation": "صفحة ١٤٦: على ]0,∞[ يكون f″=2x موجبًا فالمنحنى مقعر لأسفل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f′ < 0",
+     "reason": "«f′ < 0» f′ موجبة على الفترة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f″ < 0 so the curve is convex upward",
+     "reason": "«f″ < 0 so the curve is convex upward» الإشارة موجبة في هذه الفترة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f″ = 0",
+     "reason": "«f″ = 0» f″ لا تنعدم إلا عند الصفر."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f″ > 0 so the curve is convex downward",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The second derivative f″ is the derivative of:",
+   "source_pages": "page 146",
+   "options": [
+    "the tangent line",
+    "the y-intercept",
+    "f′",
+    "f"
+   ],
+   "correct_index": 2,
+   "answer": "f′",
+   "explanation": "صفحة ١٤٦: المشتقة الثانية f″ هي مشتقة f′.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the tangent line",
+     "reason": "«the tangent line» المماس مستقيم لا دالة مشتقة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the y-intercept",
+     "reason": "«the y-intercept» التقاطع قيمة لا دالة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f",
+     "reason": "«f» مشتقة f هي f′ لا f″."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f′",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the definition figures, the curve convex downward has f″:",
+   "source_pages": "page 146",
+   "options": [
+    "less than zero",
+    "equal to zero",
+    "undefined",
+    "greater than zero"
+   ],
+   "correct_index": 3,
+   "answer": "greater than zero",
+   "explanation": "صفحة ١٤٦: المنحنى المقعر لأسفل يكون f″ أكبر من الصفر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "less than zero",
+     "reason": "«less than zero» هذا التقعر لأعلى."
+    },
+    {
+     "option_index": 1,
+     "option_text": "equal to zero",
+     "reason": "«equal to zero» الصفر لا يحدد تقعرًا لأسفل."
+    },
+    {
+     "option_index": 2,
+     "option_text": "undefined",
+     "reason": "«undefined» f″ معرّفة على الفترة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "greater than zero",
+    "page": "146"
+   }
+  },
+  {
+   "id": "pm-c2-l10-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Lesson 2-3 is about studying curves.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The curve is convex downward when f′ is increasing.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The curve is convex upward when f″ > 0.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "لأعلى عندما f″ < 0، صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f″(x) = 2x.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the curve is convex downward on ]0, ∞[.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f is decreasing on ]−∞, 0[.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الدالة متزايدة على R، صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The direction of convexity can change at a point where f″ = 0.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Convexity is determined by the sign of the first derivative only.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "بإشارة المشتقة الثانية، صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A scientific calculator and computer graphics are listed as materials.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "f″ is the derivative of f′.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "On ]−∞, 0[, the curve of (1/3)x³ lies below all its tangents.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "مقعر لأعلى أي أعلى مماساته، صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The explore figure shows f increasing on R.",
+   "source_pages": "page 146",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f′(x) = ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "x²",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f″(x) = ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "2x",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Convex downward means f′ is ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "increasing",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Convex upward means f′ is ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "decreasing",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Convex downward corresponds to f″(x) .......... 0",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": ">",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Convex upward corresponds to f″(x) .......... 0",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "<",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the curve is convex upward on ]−∞, ..........[",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, the convexity changes at x = ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The point where the convexity changes is called the .......... point",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "inflection",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The key terms include convexity, convex upward, convex downward and ..........",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "inflection point",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "f″ is the .......... of f′",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "derivative",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For f(x) = (1/3)x³, f is .......... on R",
+   "source_pages": "page 146",
+   "options": [],
+   "answers": "increasing",
+   "explanation": "صفحة ١٤٦."
+  },
+  {
+   "id": "pm-c2-l10-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define convex downward and convex upward for the curve of a differentiable function on ]a, b[.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "منحنى f مقعر لأسفل (convex downward) إذا كانت f′ متزايدة على ]a, b[، ومقعر لأعلى (convex upward) إذا كانت f′ متناقصة على ]a, b[.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: التعريفان."
+  },
+  {
+   "id": "pm-c2-l10-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain how the sign of f″ determines the type of convexity.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "بما أن f″ مشتقة f′، فإن f″ > 0 تعني أن f′ متزايدة فالمنحنى مقعر لأسفل، وf″ < 0 تعني أن f′ متناقصة فالمنحنى مقعر لأعلى.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الربط بين الإشارة والتقوس."
+  },
+  {
+   "id": "pm-c2-l10-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Study the convexity of the curve of f(x) = (1/3)x³ on R.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "f′(x) = x² وf″(x) = 2x. على ]−∞, 0[: f″ < 0 فالمنحنى مقعر لأعلى. على ]0, ∞[: f″ > 0 فالمنحنى مقعر لأسفل. وعند x = 0 تتغير الإشارة فيتغير اتجاه التقوس عند (0, 0).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الفترتان."
+  },
+  {
+   "id": "pm-c2-l10-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "What do the two figures of the definition show about the tangent?",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "في الشكل الأول المنحنى مقعر لأسفل وf′ متزايدة ومشتقتها موجبة (f″ > 0)، وفي الشكل الثاني المنحنى مقعر لأعلى وf′ متناقصة ومشتقتها سالبة (f″ < 0).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الشكلان."
+  },
+  {
+   "id": "pm-c2-l10-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the difference between \"increasing\" and \"convex downward\" for a curve.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "التزايد يصف سلوك الدالة صعودًا أو هبوطًا مع زيادة x، أما التقوس فيصف شكل المنحنى بالنسبة لمماساته وهل ميل المماس يتزايد أم يتناقص. فالدالة (1/3)x³ متزايدة على R لكن تقوسها يختلف على جانبي الصفر.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: التفريق بين المفهومين."
+  },
+  {
+   "id": "pm-c2-l10-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why does the lesson list computer graphics among its materials?",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "لأن رسم المنحنى ببرنامج يساعد على تصور اتجاه التقوس ومقارنة المنحنى بمماساته، لكن الحكم النهائي يبقى بإشارة المشتقة الثانية f″.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: دور الرسم."
+  },
+  {
+   "id": "pm-c2-l10-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A student says: \"if f is increasing then its curve is convex downward\". Correct the statement.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "العبارة غير صحيحة. التقوس يعتمد على تزايد f′ لا على تزايد f. فالدالة (1/3)x³ متزايدة على R، ومع ذلك منحناها مقعر لأعلى على ]−∞, 0[ لأن f″ = 2x سالبة هناك.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الشرط الصحيح."
+  },
+  {
+   "id": "pm-c2-l10-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State what the explore activity asks about the position of the curve relative to its tangents.",
+   "source_pages": "page 146",
+   "options": [],
+   "correct_answer": "يسأل: هل يقع المنحنى أعلى مماساته أم أسفلها على كل فترة، وهل ميل المماس f′(x) يتزايد أم يتناقص بزيادة x. والجواب: على ]−∞, 0[ يقع أعلى مماساته وf′ متناقصة، وعلى ]0, ∞[ يقع أسفل مماساته وf′ متزايدة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الفترتان."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c2-l10-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The lesson 2-3 title is:",
+      "source_pages": "page 146",
+      "options": [
+       "Study Curves",
+       "Maxima and Minima",
+       "Increasing and Decreasing Functions",
+       "The Derivative"
+      ],
+      "correct_index": 0,
+      "answer": "Study Curves",
+      "explanation": "صفحة ١٤٦: عنوان الدرس 2-3 هو Study Curves أي دراسة المنحنيات.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Maxima and Minima",
+        "reason": "«Maxima and Minima» هذا عنوان الدرس 2-2."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Increasing and Decreasing Functions",
+        "reason": "«Increasing and Decreasing Functions» هذا عنوان الدرس 2-1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "The Derivative",
+        "reason": "«The Derivative» ليس عنوان درس في الوحدة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "Study Curves",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Convex downward corresponds to:",
+      "source_pages": "page 146",
+      "options": [
+       "f″(x) = 0",
+       "f′(x) = 0",
+       "f″(x) > 0",
+       "f″(x) < 0"
+      ],
+      "correct_index": 2,
+      "answer": "f″(x) > 0",
+      "explanation": "صفحة ١٤٦: التقعر لأسفل يعني f′ متزايدة أي f″(x) > 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f″(x) = 0",
+        "reason": "«f″(x) = 0» هذا لا يحدد تقعرًا لأسفل."
+       },
+       {
+        "option_index": 1,
+        "option_text": "f′(x) = 0",
+        "reason": "«f′(x) = 0» هذه نقطة ساكنة لا تقعرًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f″(x) < 0",
+        "reason": "«f″(x) < 0» هذا التقعر لأعلى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f″(x) > 0",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the curve is convex downward on:",
+      "source_pages": "page 146",
+      "options": [
+       "]0, ∞[",
+       "]−∞, 0[",
+       "]−∞, ∞[",
+       "]0, 1["
+      ],
+      "correct_index": 0,
+      "answer": "]0, ∞[",
+      "explanation": "صفحة ١٤٦: f″=2x موجبة عندما x>0 فالمنحنى مقعر لأسفل على ]0,∞[.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "]−∞, 0[",
+        "reason": "«]−∞, 0[» هنا التقعر لأعلى."
+       },
+       {
+        "option_index": 2,
+        "option_text": "]−∞, ∞[",
+        "reason": "«]−∞, ∞[» اتجاه التقعر يتغير عند الصفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "]0, 1[",
+        "reason": "«]0, 1[» الفترة أوسع من ذلك."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "]0, ∞[",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If f″(x) < 0 on ]a, b[, then f′ is:",
+      "source_pages": "page 146",
+      "options": [
+       "constant on ]a, b[",
+       "zero on ]a, b[",
+       "decreasing on ]a, b[",
+       "increasing on ]a, b["
+      ],
+      "correct_index": 2,
+      "answer": "decreasing on ]a, b[",
+      "explanation": "صفحة ١٤٦: f″<0 يعني f′ متناقصة على الفترة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "constant on ]a, b[",
+        "reason": "«constant on ]a, b[» الثبات يقابل f″=0."
+       },
+       {
+        "option_index": 1,
+        "option_text": "zero on ]a, b[",
+        "reason": "«zero on ]a, b[» الصفر يقابل f″=0."
+       },
+       {
+        "option_index": 3,
+        "option_text": "increasing on ]a, b[",
+        "reason": "«increasing on ]a, b[» التزايد يقابل f″>0."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "decreasing on ]a, b[",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which statement is correct for f(x) = (1/3)x³ on ]−∞, 0[?",
+      "source_pages": "page 146",
+      "options": [
+       "f″ < 0 so the curve is convex upward",
+       "f″ > 0 so the curve is convex downward",
+       "f″ = 0",
+       "f′ < 0"
+      ],
+      "correct_index": 0,
+      "answer": "f″ < 0 so the curve is convex upward",
+      "explanation": "صفحة ١٤٦: على ]−∞,0[ يكون f″=2x سالبًا فالمنحنى مقعر لأعلى.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f″ > 0 so the curve is convex downward",
+        "reason": "«f″ > 0 so the curve is convex downward» الإشارة سالبة في هذه الفترة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f″ = 0",
+        "reason": "«f″ = 0» f″ لا تنعدم إلا عند الصفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f′ < 0",
+        "reason": "«f′ < 0» f′=x² غير سالبة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f″ < 0 so the curve is convex upward",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The curve is convex upward when f″ > 0.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "لأعلى عندما f″ < 0، صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A scientific calculator and computer graphics are listed as materials.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Convex downward means f′ is ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "increasing",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The point where the convexity changes is called the .......... point",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "inflection",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Study the convexity of the curve of f(x) = (1/3)x³ on R.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "f′(x) = x² وf″(x) = 2x. على ]−∞, 0[: f″ < 0 فالمنحنى مقعر لأعلى. على ]0, ∞[: f″ > 0 فالمنحنى مقعر لأسفل. وعند x = 0 تتغير الإشارة فيتغير اتجاه التقوس عند (0, 0).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الفترتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l10-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the explore activity, the function is:",
+      "source_pages": "page 146",
+      "options": [
+       "f(x) = x^(1/3)",
+       "f(x) = (1/3)x³",
+       "f(x) = x³",
+       "f(x) = 3x²"
+      ],
+      "correct_index": 1,
+      "answer": "f(x) = (1/3)x³",
+      "explanation": "نشاط الاستكشاف صفحة ١٤٦: الدالة المعطاة f(x) = (1/3)x³.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) = x^(1/3)",
+        "reason": "«f(x) = x^(1/3)» الأس 1/3 خطأ، والأس 3 على x."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) = x³",
+        "reason": "«f(x) = x³» المعامل 1/3 ناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(x) = 3x²",
+        "reason": "«f(x) = 3x²» هذه مشتقة صورة أخرى لا الدالة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(x) = (1/3)x³",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Convex upward corresponds to:",
+      "source_pages": "page 146",
+      "options": [
+       "f″(x) > 0",
+       "f″(x) = 0",
+       "f′(x) > 0",
+       "f″(x) < 0"
+      ],
+      "correct_index": 3,
+      "answer": "f″(x) < 0",
+      "explanation": "صفحة ١٤٦: التقعر لأعلى يعني f′ متناقصة أي f″(x) < 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f″(x) > 0",
+        "reason": "«f″(x) > 0» هذا التقعر لأسفل."
+       },
+       {
+        "option_index": 1,
+        "option_text": "f″(x) = 0",
+        "reason": "«f″(x) = 0» هذا لا يحدد تقعرًا لأعلى."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f′(x) > 0",
+        "reason": "«f′(x) > 0» التزايد لا يحدد اتجاه التقعر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f″(x) < 0",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the direction of convexity changes at:",
+      "source_pages": "page 146",
+      "options": [
+       "nowhere",
+       "x = 0",
+       "x = 1",
+       "x = 3"
+      ],
+      "correct_index": 1,
+      "answer": "x = 0",
+      "explanation": "صفحة ١٤٦: f″=2x تنعدم عند x=0 فيتغير اتجاه التقعر عندها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "nowhere",
+        "reason": "«nowhere» الاتجاه يتغير فعلًا عند الصفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = 1",
+        "reason": "«x = 1» f″(1)=2 لا صفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x = 3",
+        "reason": "«x = 3» f″(3)=6 لا صفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x = 0",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the explore figure, the curve on ]0, ∞[ lies:",
+      "source_pages": "page 146",
+      "options": [
+       "below all its tangents",
+       "on its tangents",
+       "outside the axes",
+       "above all its tangents"
+      ],
+      "correct_index": 3,
+      "answer": "above all its tangents",
+      "explanation": "نشاط صفحة ١٤٦: على ]0,∞[ يكون المنحنى مقعرًا لأسفل فيقع أعلى جميع مماساته.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "below all its tangents",
+        "reason": "«below all its tangents» الوقوع أسفل المماسات في التقعر لأعلى."
+       },
+       {
+        "option_index": 1,
+        "option_text": "on its tangents",
+        "reason": "«on its tangents» المنحنى لا ينطبق على مماساته."
+       },
+       {
+        "option_index": 2,
+        "option_text": "outside the axes",
+        "reason": "«outside the axes» هذا وصف موضع لا تقعر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "above all its tangents",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which statement is correct for f(x) = (1/3)x³ on ]0, ∞[?",
+      "source_pages": "page 146",
+      "options": [
+       "f′ < 0",
+       "f″ > 0 so the curve is convex downward",
+       "f″ < 0 so the curve is convex upward",
+       "f″ = 0"
+      ],
+      "correct_index": 1,
+      "answer": "f″ > 0 so the curve is convex downward",
+      "explanation": "صفحة ١٤٦: على ]0,∞[ يكون f″=2x موجبًا فالمنحنى مقعر لأسفل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f′ < 0",
+        "reason": "«f′ < 0» f′ موجبة على الفترة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f″ < 0 so the curve is convex upward",
+        "reason": "«f″ < 0 so the curve is convex upward» الإشارة موجبة في هذه الفترة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f″ = 0",
+        "reason": "«f″ = 0» f″ لا تنعدم إلا عند الصفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f″ > 0 so the curve is convex downward",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f″(x) = 2x.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "f″ is the derivative of f′.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Convex upward means f′ is ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "decreasing",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The key terms include convexity, convex upward, convex downward and ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "inflection point",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "What do the two figures of the definition show about the tangent?",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "في الشكل الأول المنحنى مقعر لأسفل وf′ متزايدة ومشتقتها موجبة (f″ > 0)، وفي الشكل الثاني المنحنى مقعر لأعلى وf′ متناقصة ومشتقتها سالبة (f″ < 0).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الشكلان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l10-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the explore activity, f′(x) equals:",
+      "source_pages": "page 146",
+      "options": [
+       "(1/3)x²",
+       "x³",
+       "x²",
+       "3x²"
+      ],
+      "correct_index": 2,
+      "answer": "x²",
+      "explanation": "نشاط الاستكشاف صفحة ١٤٦: مشتقة (1/3)x³ هي x².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/3)x²",
+        "reason": "«(1/3)x²» المعامل 1/3 لا يبقى بعد الاشتقاق."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x³",
+        "reason": "«x³» الدالة نفسها بلا اشتقاق."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3x²",
+        "reason": "«3x²» المعامل 3 خطأ، والصحيح 1."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "x²",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the first figure of the definition, f′ is increasing and its derivative is:",
+      "source_pages": "page 146",
+      "options": [
+       "positive",
+       "negative",
+       "zero",
+       "undefined"
+      ],
+      "correct_index": 0,
+      "answer": "positive",
+      "explanation": "الشكل الأول صفحة ١٤٦: f′ متزايدة ومشتقتها موجبة أي f″ > 0.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "negative",
+        "reason": "«negative» الإشارة موجبة لأن f′ تتزايد."
+       },
+       {
+        "option_index": 2,
+        "option_text": "zero",
+        "reason": "«zero» f″ ليست صفرًا على الفترة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "undefined",
+        "reason": "«undefined» f″ معرّفة لأن f قابلة للاشتقاق."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "positive",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Convexity of a curve describes:",
+      "source_pages": "page 146",
+      "options": [
+       "the value of f",
+       "the domain of f",
+       "the shape relative to its tangents",
+       "whether f increases"
+      ],
+      "correct_index": 2,
+      "answer": "the shape relative to its tangents",
+      "explanation": "صفحة ١٤٦: التقعر يصف وضع المنحنى بالنسبة لمماساته.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the value of f",
+        "reason": "«the value of f» القيم تخص العظمى والصغرى."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the domain of f",
+        "reason": "«the domain of f» المجال لا يصف التقعر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "whether f increases",
+        "reason": "«whether f increases» التزايد يخص المشتقة الأولى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the shape relative to its tangents",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the explore figure, the slope of the tangent on ]−∞, 0[:",
+      "source_pages": "page 146",
+      "options": [
+       "decreases as x increases",
+       "increases as x increases",
+       "is constant",
+       "is negative everywhere"
+      ],
+      "correct_index": 0,
+      "answer": "decreases as x increases",
+      "explanation": "نشاط صفحة ١٤٦: على ]−∞,0[ تكون f′ متناقصة فميل المماس يقل بزيادة x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "increases as x increases",
+        "reason": "«increases as x increases» التزايد في الفترة الموجبة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "is constant",
+        "reason": "«is constant» الميل يتغير."
+       },
+       {
+        "option_index": 3,
+        "option_text": "is negative everywhere",
+        "reason": "«is negative everywhere» الميل موجب في هذه الفترة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "decreases as x increases",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The second derivative f″ is the derivative of:",
+      "source_pages": "page 146",
+      "options": [
+       "the tangent line",
+       "the y-intercept",
+       "f′",
+       "f"
+      ],
+      "correct_index": 2,
+      "answer": "f′",
+      "explanation": "صفحة ١٤٦: المشتقة الثانية f″ هي مشتقة f′.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the tangent line",
+        "reason": "«the tangent line» المماس مستقيم لا دالة مشتقة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the y-intercept",
+        "reason": "«the y-intercept» التقاطع قيمة لا دالة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f",
+        "reason": "«f» مشتقة f هي f′ لا f″."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f′",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the curve is convex downward on ]0, ∞[.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "On ]−∞, 0[, the curve of (1/3)x³ lies below all its tangents.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "مقعر لأعلى أي أعلى مماساته، صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Convex downward corresponds to f″(x) .......... 0",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": ">",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "f″ is the .......... of f′",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "derivative",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the difference between \"increasing\" and \"convex downward\" for a curve.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "التزايد يصف سلوك الدالة صعودًا أو هبوطًا مع زيادة x، أما التقوس فيصف شكل المنحنى بالنسبة لمماساته وهل ميل المماس يتزايد أم يتناقص. فالدالة (1/3)x³ متزايدة على R لكن تقوسها يختلف على جانبي الصفر.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: التفريق بين المفهومين."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l10-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the explore activity, the function is:",
+      "source_pages": "page 146",
+      "options": [
+       "decreasing on R",
+       "increasing then decreasing",
+       "constant",
+       "increasing on R"
+      ],
+      "correct_index": 3,
+      "answer": "increasing on R",
+      "explanation": "نشاط الاستكشاف صفحة ١٤٦: f′ = x² ≥ 0 لكل x فالدالة متزايدة على R.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "decreasing on R",
+        "reason": "«decreasing on R» f′ غير سالبة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "increasing then decreasing",
+        "reason": "«increasing then decreasing» الإشارة لا تتغير."
+       },
+       {
+        "option_index": 2,
+        "option_text": "constant",
+        "reason": "«constant» f′ ليست صفرًا دائمًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "increasing on R",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the second figure of the definition, f′ is decreasing and its derivative is:",
+      "source_pages": "page 146",
+      "options": [
+       "infinite",
+       "negative",
+       "positive",
+       "zero"
+      ],
+      "correct_index": 1,
+      "answer": "negative",
+      "explanation": "الشكل الثاني صفحة ١٤٦: f′ متناقصة ومشتقتها سالبة أي f″ < 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "infinite",
+        "reason": "«infinite» f″ منتهية على الفترة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "positive",
+        "reason": "«positive» الإشارة سالبة لأن f′ تتناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "«zero» f″ ليست صفرًا على الفترة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "negative",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The key term for the point where convexity changes is:",
+      "source_pages": "page 146",
+      "options": [
+       "stationary point",
+       "critical point",
+       "end point",
+       "inflection point"
+      ],
+      "correct_index": 3,
+      "answer": "inflection point",
+      "explanation": "صفحة ١٤٦ تعريف: النقطة التي يتغير عندها اتجاه التقعر على الفترة تسمى inflection point أي نقطة انعطاف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "stationary point",
+        "reason": "«stationary point» السكون يعني f′=0."
+       },
+       {
+        "option_index": 1,
+        "option_text": "critical point",
+        "reason": "«critical point» النقطة الحرجة أعم من الانعطاف."
+       },
+       {
+        "option_index": 2,
+        "option_text": "end point",
+        "reason": "«end point» نقطة النهاية ليست انعطافًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "inflection point",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the explore figure, the slope of the tangent on ]0, ∞[:",
+      "source_pages": "page 146",
+      "options": [
+       "is constant",
+       "increases as x increases",
+       "decreases as x increases",
+       "is zero"
+      ],
+      "correct_index": 1,
+      "answer": "increases as x increases",
+      "explanation": "نشاط صفحة ١٤٦: على ]0,∞[ تكون f′ متزايدة فميل المماس يزيد بزيادة x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "is constant",
+        "reason": "«is constant» الميل يتغير."
+       },
+       {
+        "option_index": 2,
+        "option_text": "decreases as x increases",
+        "reason": "«decreases as x increases» التناقص في الفترة السالبة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "is zero",
+        "reason": "«is zero» الميل لا يساوي صفرًا إلا عند الصفر."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "increases as x increases",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the definition figures, the curve convex downward has f″:",
+      "source_pages": "page 146",
+      "options": [
+       "less than zero",
+       "equal to zero",
+       "undefined",
+       "greater than zero"
+      ],
+      "correct_index": 3,
+      "answer": "greater than zero",
+      "explanation": "صفحة ١٤٦: المنحنى المقعر لأسفل يكون f″ أكبر من الصفر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "less than zero",
+        "reason": "«less than zero» هذا التقعر لأعلى."
+       },
+       {
+        "option_index": 1,
+        "option_text": "equal to zero",
+        "reason": "«equal to zero» الصفر لا يحدد تقعرًا لأسفل."
+       },
+       {
+        "option_index": 2,
+        "option_text": "undefined",
+        "reason": "«undefined» f″ معرّفة على الفترة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "greater than zero",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f is decreasing on ]−∞, 0[.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الدالة متزايدة على R، صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The explore figure shows f increasing on R.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Convex upward corresponds to f″(x) .......... 0",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "<",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f is .......... on R",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "increasing",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why does the lesson list computer graphics among its materials?",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "لأن رسم المنحنى ببرنامج يساعد على تصور اتجاه التقوس ومقارنة المنحنى بمماساته، لكن الحكم النهائي يبقى بإشارة المشتقة الثانية f″.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: دور الرسم."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l10-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The curve is convex downward on an interval when f′ is:",
+      "source_pages": "page 146",
+      "options": [
+       "increasing",
+       "decreasing",
+       "constant",
+       "zero"
+      ],
+      "correct_index": 0,
+      "answer": "increasing",
+      "explanation": "تعريف صفحة ١٤٦: المنحنى مقعر لأسفل إذا كانت f′ متزايدة على الفترة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "decreasing",
+        "reason": "«decreasing» التناقص يعطي تقعرًا لأعلى."
+       },
+       {
+        "option_index": 2,
+        "option_text": "constant",
+        "reason": "«constant» الثبات يعطي تقعرًا معدومًا لا لأسفل."
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "«zero» الصفر قيمة لا سلوك تزايد."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "increasing",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f″(x) equals:",
+      "source_pages": "page 146",
+      "options": [
+       "2",
+       "x",
+       "2x",
+       "x²"
+      ],
+      "correct_index": 2,
+      "answer": "2x",
+      "explanation": "صفحة ١٤٦: f=(1/3)x³ فـf′=x² وf″=2x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "«2» هذا معامل لا دالة في x."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x",
+        "reason": "«x» المعامل 2 ناقص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x²",
+        "reason": "«x²» هذه f′ لا f″."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2x",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The materials listed for the lesson include:",
+      "source_pages": "page 146",
+      "options": [
+       "a scientific calculator and computer graphics",
+       "a ruler only",
+       "a compass only",
+       "nothing"
+      ],
+      "correct_index": 0,
+      "answer": "a scientific calculator and computer graphics",
+      "explanation": "ملاحظة صفحة ١٤٦ في الكتاب: أدوات الدرس هي الآلة الحاسبة العلمية scientific calculator والرسوم الحاسوبية computer graphics.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a ruler only",
+        "reason": "«a ruler only» المسطرة ليست من الأدوات المذكورة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "a compass only",
+        "reason": "«a compass only» الفرجار ليس من الأدوات المذكورة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "nothing",
+        "reason": "«nothing» الدرس يذكر أدوات صريحة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a scientific calculator and computer graphics",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The definition of convexity requires f to be:",
+      "source_pages": "page 146",
+      "options": [
+       "positive",
+       "increasing",
+       "differentiable on ]a, b[",
+       "continuous only"
+      ],
+      "correct_index": 2,
+      "answer": "differentiable on ]a, b[",
+      "explanation": "تعريف صفحة ١٤٦: التعريف يشترط أن تكون f قابلة للاشتقاق على ]a,b[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "positive",
+        "reason": "«positive» الإشارة ليست شرطًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "increasing",
+        "reason": "«increasing» التزايد ليس شرطًا للتعريف."
+       },
+       {
+        "option_index": 3,
+        "option_text": "continuous only",
+        "reason": "«continuous only» الاتصال وحده لا يكفي، فالشرط الاشتقاق."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "differentiable on ]a, b[",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Lesson 2-3 is about studying curves.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The direction of convexity can change at a point where f″ = 0.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f′(x) = ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "x²",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the curve is convex upward on ]−∞, ..........[",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define convex downward and convex upward for the curve of a differentiable function on ]a, b[.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "منحنى f مقعر لأسفل (convex downward) إذا كانت f′ متزايدة على ]a, b[، ومقعر لأعلى (convex upward) إذا كانت f′ متناقصة على ]a, b[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: التعريفان."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A student says: \"if f is increasing then its curve is convex downward\". Correct the statement.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "العبارة غير صحيحة. التقوس يعتمد على تزايد f′ لا على تزايد f. فالدالة (1/3)x³ متزايدة على R، ومع ذلك منحناها مقعر لأعلى على ]−∞, 0[ لأن f″ = 2x سالبة هناك.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الشرط الصحيح."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l10-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l10-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The curve is convex upward on an interval when f′ is:",
+      "source_pages": "page 146",
+      "options": [
+       "undefined",
+       "decreasing",
+       "increasing",
+       "constant"
+      ],
+      "correct_index": 1,
+      "answer": "decreasing",
+      "explanation": "تعريف صفحة ١٤٦: المنحنى مقعر لأعلى إذا كانت f′ متناقصة على الفترة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "undefined",
+        "reason": "«undefined» عدم التعريف ليس شرط التقعر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "increasing",
+        "reason": "«increasing» التزايد يعطي تقعرًا لأسفل."
+       },
+       {
+        "option_index": 3,
+        "option_text": "constant",
+        "reason": "«constant» الثبات لا يعطي تقعرًا لأعلى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "decreasing",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the curve is convex upward on:",
+      "source_pages": "page 146",
+      "options": [
+       "]0, ∞[",
+       "]−∞, ∞[",
+       "]−1, 1[",
+       "]−∞, 0["
+      ],
+      "correct_index": 3,
+      "answer": "]−∞, 0[",
+      "explanation": "صفحة ١٤٦: f″=2x سالبة عندما x<0 فالمنحنى مقعر لأعلى على ]−∞,0[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]0, ∞[",
+        "reason": "«]0, ∞[» هنا f″ موجبة أي تقعر لأسفل."
+       },
+       {
+        "option_index": 1,
+        "option_text": "]−∞, ∞[",
+        "reason": "«]−∞, ∞[» اتجاه التقعر يتغير عند الصفر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "]−1, 1[",
+        "reason": "«]−1, 1[» تشمل قيمًا موجبة يكون فيها التقعر لأسفل."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "]−∞, 0[",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If f″(x) > 0 on ]a, b[, then f′ is:",
+      "source_pages": "page 146",
+      "options": [
+       "undefined on ]a, b[",
+       "increasing on ]a, b[",
+       "decreasing on ]a, b[",
+       "constant on ]a, b["
+      ],
+      "correct_index": 1,
+      "answer": "increasing on ]a, b[",
+      "explanation": "صفحة ١٤٦: f″>0 يعني f′ متزايدة على الفترة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "undefined on ]a, b[",
+        "reason": "«undefined on ]a, b[» f′ معرّفة لأن f قابلة للاشتقاق."
+       },
+       {
+        "option_index": 2,
+        "option_text": "decreasing on ]a, b[",
+        "reason": "«decreasing on ]a, b[» التناقص يقابل f″<0."
+       },
+       {
+        "option_index": 3,
+        "option_text": "constant on ]a, b[",
+        "reason": "«constant on ]a, b[» الثبات يقابل f″=0."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "increasing on ]a, b[",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The sign of f″ determines:",
+      "source_pages": "page 146",
+      "options": [
+       "the domain",
+       "the y-intercept",
+       "the zeros of f",
+       "the type of convexity"
+      ],
+      "correct_index": 3,
+      "answer": "the type of convexity",
+      "explanation": "صفحة ١٤٦: إشارة f″ تحدد نوع التقعر لأسفل أو لأعلى.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the domain",
+        "reason": "«the domain» المجال لا يحدده f″."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the y-intercept",
+        "reason": "«the y-intercept» التقاطع لا يحدده f″."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the zeros of f",
+        "reason": "«the zeros of f» أصفار الدالة تخص f لا f″."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "the type of convexity",
+       "page": "146"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The curve is convex downward when f′ is increasing.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Convexity is determined by the sign of the first derivative only.",
+      "source_pages": "page 146",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "بإشارة المشتقة الثانية، صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, f″(x) = ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "2x",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For f(x) = (1/3)x³, the convexity changes at x = ..........",
+      "source_pages": "page 146",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ١٤٦."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain how the sign of f″ determines the type of convexity.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "بما أن f″ مشتقة f′، فإن f″ > 0 تعني أن f′ متزايدة فالمنحنى مقعر لأسفل، وf″ < 0 تعني أن f′ متناقصة فالمنحنى مقعر لأعلى.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الربط بين الإشارة والتقوس."
+     }
+    },
+    {
+     "question_id": "pm-c2-l10-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l10-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State what the explore activity asks about the position of the curve relative to its tangents.",
+      "source_pages": "page 146",
+      "options": [],
+      "correct_answer": "يسأل: هل يقع المنحنى أعلى مماساته أم أسفلها على كل فترة، وهل ميل المماس f′(x) يتزايد أم يتناقص بزيادة x. والجواب: على ]−∞, 0[ يقع أعلى مماساته وf′ متناقصة، وعلى ]0, ∞[ يقع أسفل مماساته وf′ متزايدة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٦. التصحيح: الفترتان."
+     }
+    }
+   ]
+  }
+ ]
+}

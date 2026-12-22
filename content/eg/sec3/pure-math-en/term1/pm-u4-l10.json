@@ -1,0 +1,3387 @@
+{
+ "id": "pm-u4-l10",
+ "unit": "pm-u4",
+ "order": 37,
+ "type": "درس",
+ "title": "Exercises 4-2 (Q16-Q21): multi-requirement plane and line problems",
+ "concept": "Geometry · Unit Four · Lesson 4-2 (part 6): تدريبات ٤-٢ متعددة المتطلبات (آخر درس في الجبر).",
+ "objectives": [
+  "أن يجمع بين المفاهيم",
+  "أن يحل متطلبات متعددة",
+  "أن يجد خط التقاطع"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-u4-l10.json",
+ "page_book": "100",
+ "source_pages": "book page 100",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 100,
+   "body": [
+    "النهاردة بنكمّل تدريبات ٤-٢ من س١٦ لس٢١ في صفحة ١٠٠، وده آخر درس في الوحدة الرابعة (المستقيمات والمستويات في الفضاء) وآخر درس في جزء الجبر.",
+    "هنحل س١٦ وس١٨ وس١٩ وس٢٠ وس٢١. س١٧ (Environment) الشكل فيه لا يحدد البُعد الثالث للمكان، فمسجّل في الاستثناءات.",
+    "كل جزء مكتوب عليه رقم صفحته."
+   ]
+  },
+  {
+   "heading": "س١٦ وس١٧",
+   "page": 100,
+   "body": [
+    "س١٦: أوجد كل الصور المختلفة لمعادلة المستوى الذي يقطع الأجزاء 2 و4 و5 من المحاور x وy وz على الترتيب.",
+    "الحل: بصورة الأجزاء المقطوعة x/2 + y/4 + z/5 = 1، وبضرب الطرفين في 20 نحصل على 10x + 5y + 4z = 20.",
+    "س١٧ (Environment): الشكل يمثل غرفة، والمطلوب معادلة مستوى الأرضية والسقف والجدران الجانبية. الشكل يوضح 5m و2m فقط، والبُعد الثالث غير محدد فيه، فمسجّل في الاستثناءات ولم يُخمّن."
+   ]
+  },
+  {
+   "heading": "س١٨: مستوى يحتوي مستقيمًا وموازٍ لمستقيم آخر",
+   "page": 100,
+   "body": [
+    "س١٨: أوجد معادلة المستوى الذي يحتوي المستقيم L₁: →r = (0, 3, −5) + t₁(6, −2, −1) وموازٍ للمستقيم L₂: →r = (1, 7, −4) + t₂(1, −3, 3).",
+    "الحل: المستوى يحتوي L₁ وموازٍ لـL₂، فمتجها الاتجاه →d₁ = (6, −2, −1) و→d₂ = (1, −3, 3) يوازيان المستوى، والمتجه العمودي عليه هو →n = →d₁ × →d₂.",
+    "→n = ((−2)(3) − (−1)(−3), (−1)(1) − (6)(3), (6)(−3) − (−2)(1)) = (−9, −19, −16).",
+    "والمستوى يمر بالنقطة (0, 3, −5): −9(x) − 19(y − 3) − 16(z + 5) = 0، أي −9x − 19y + 57 − 16z − 80 = 0، ومنها 9x + 19y + 16z + 23 = 0."
+   ]
+  },
+  {
+   "heading": "س١٩: الزاوية بين أزواج من المستويات",
+   "page": 100,
+   "body": [
+    "س١٩(a): P₁: 2x − y + z = 5 وP₂: 3x + 2y − 2z = 1. الضرب القياسي = 6 − 2 − 2 = 2، و‖→n₁‖ = √6 و‖→n₂‖ = √17، فـ cos θ = 2/√102 ≈ 0.198 وθ ≈ 78.6°.",
+    "س١٩(b): P₁: →r · (2, 1, −1) = 4 وP₂: →r · (3, −2, 0) = 7. الضرب القياسي = 6 − 2 + 0 = 4، و‖→n₁‖ = √6 و‖→n₂‖ = √13، فـ cos θ = 4/√78 ≈ 0.4529 وθ ≈ 63.1°.",
+    "س١٩(c): P₁: y = 4 وP₂: x − 3y + 5z = 1. →n₁ = (0, 1, 0) و→n₂ = (1, −3, 5)، والضرب القياسي = −3 وقيمته المطلقة 3، و‖→n₁‖ = 1 و‖→n₂‖ = √35، فـ cos θ = 3/√35 ≈ 0.5071 وθ ≈ 59.5°."
+   ]
+  },
+  {
+   "heading": "س٢٠: متطلبات متعددة (أ، ب، ج)",
+   "page": 100,
+   "body": [
+    "س٢٠: النقاط A وB وC وD متجهات مواقعها −ĵ + k̂ و2î − ĵ + 3k̂ و−î − 2ĵ + 2k̂ و7î − 4ĵ + 2k̂، أي A(0, −1, 1) وB(2, −1, 3) وC(−1, −2, 2) وD(7, −4, 2).",
+    "(a) المتجه العمودي على المستوى ABC: →AB = (2, 0, 2) و→AC = (−1, −1, 1)، فـ →n = →AB × →AC = (0(1) − 2(−1), 2(−1) − 2(1), 2(−1) − 0(−1)) = (2, −4, −2) ∝ (1, −2, −1).",
+    "(b) معادلة المستوى ABC: (1, −2, −1) · →r = (1, −2, −1) · (0, −1, 1) = 1، أي x − 2y − z = 1. والمسافة من D: |7 + 8 − 2 − 1|/√6 = 12/√6 = 2√6 ✓.",
+    "(c) المستوى DBC: →DB = (−5, 3, 1) و→DC = (−8, 2, 0)، فـ →n₂ = →DB × →DC = (3(0) − 1(2), 1(−8) − (−5)(0), (−5)(2) − 3(−8)) = (−2, −8, 14) ∝ (−1, −4, 7). وبما أن (1, −2, −1) · (−1, −4, 7) = −1 + 8 − 7 = 0 فالمستويان ABC وDBC متعامدان."
+   ]
+  },
+  {
+   "heading": "س٢٠(د) وس٢١",
+   "page": 100,
+   "body": [
+    "س٢٠(د): خط تقاطع المستويين ABC وO D B. المستوى O D B يمر بنقطة الأصل ومتجهه العمودي →m = →OD × →OB = (7, −4, 2) × (2, −1, 3) = (−10, −17, 1)، فمعادلته −10x − 17y + z = 0.",
+    "ومتجه اتجاه خط التقاطع = →n × →m = (1, −2, −1) × (−10, −17, 1) = (−19, 9, −37). ونقطة على الخط: بحل x − 2y − z = 1 و−10x − 17y + z = 0 نجد (2, −1, 3). فالمعادلة →r = (2, −1, 3) + t(−19, 9, −37).",
+    "س٢١: المستوى X يحتوي A(1, 4, 2) وB(1, 0, 5) وC(0, 8, −1)، والمستوى Y يحتوي D(2, 2, 3) والمتجه →n = î + 2ĵ + 2k̂ عمودي عليه.",
+    "(a) المستوى X: →AB = (0, −4, 3) و→AC = (−1, 4, −3)، و→n = →AB × →AC = (12 − 12, −3 − 0, 0 − 4) = (0, −3, −4). فالمعادلة −3(y − 4) − 4(z − 2) = 0، أي 3y + 4z = 20.",
+    "(b) المستوى Y: (x − 2) + 2(y − 2) + 2(z − 3) = 0، أي x + 2y + 2z = 12.",
+    "(c) إذا كانت النقطة (t, 0, f) تنتمي للمستويين: من X نحصل على 4f = 20 فـ f = 5، ومن Y على t + 10 = 12 فـ t = 2.",
+    "(d) خط تقاطع X وY: →n₁ = (0, 3, 4) و→n₂ = (1, 2, 2)، و→d = →n₁ × →n₂ = (3(2) − 4(2), 4(1) − 0(2), 0(2) − 3(1)) = (−2, 4, −3). والنقطة (2, 0, 5) تحقق المستويين، فالمعادلة →r = (2, 0, 5) + t(−2, 4, −3).",
+    "(e) النقطة (1, 1, p) على بعد متساوٍ من المستويين: المسافة إلى X = |3 + 4p − 20|/5 = |4p − 17|/5، وإلى Y = |1 + 2 + 2p − 12|/3 = |2p − 9|/3. وبالمساواة 3|4p − 17| = 5|2p − 9|، فإما 12p − 51 = 10p − 45 ومنها p = 3، أو 12p − 51 = −10p + 45 ومنها p = 48/11."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 100,
+   "body": [
+    "س١٦: x/2 + y/4 + z/5 = 1 أي 10x + 5y + 4z = 20.",
+    "س١٨: →n = (−9, −19, −16) والمعادلة 9x + 19y + 16z + 23 = 0.",
+    "س١٩: الزوايا 78.6° و63.1° و59.5°.",
+    "س٢٠: →n = (1, −2, −1) للمستوى ABC، والمسافة من D تساوي 2√6، والمستويان ABC وDBC متعامدان، وخط التقاطع →r = (2, −1, 3) + t(−19, 9, −37).",
+    "س٢١: X هي 3y + 4z = 20 وY هي x + 2y + 2z = 12، وt = 2 وf = 5، وخط التقاطع →r = (2, 0, 5) + t(−2, 4, −3)، وp = 3 أو 48/11."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-u4-l10-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 16, the equation of the plane in the intercept form is:",
+   "source_pages": "page 100",
+   "options": [
+    "x/2 + y/4 + z/5 = 1",
+    "2x + 4y + 5z = 1",
+    "x/4 + y/5 + z/2 = 1",
+    "x/2 + y/5 + z/4 = 1"
+   ],
+   "correct_index": 0,
+   "answer": "x/2 + y/4 + z/5 = 1",
+   "explanation": "صفحة 100: من نص الكتاب — x/2 + y/4 + z/5 = 1.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2x + 4y + 5z = 1",
+     "reason": "«2x + 4y + 5z = 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x/4 + y/5 + z/2 = 1",
+     "reason": "«x/4 + y/5 + z/2 = 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x/2 + y/5 + z/4 = 1",
+     "reason": "«x/2 + y/5 + z/4 = 1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 16, the general form of the plane is:",
+   "source_pages": "page 100",
+   "options": [
+    "10x + 5y + 4z = 1",
+    "10x + 5y + 4z = 20",
+    "20x + 10y + 8z = 1",
+    "2x + 4y + 5z = 20"
+   ],
+   "correct_index": 1,
+   "answer": "10x + 5y + 4z = 20",
+   "explanation": "صفحة 100: من نص الكتاب — 10x + 5y + 4z = 20.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10x + 5y + 4z = 1",
+     "reason": "«10x + 5y + 4z = 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "20x + 10y + 8z = 1",
+     "reason": "«20x + 10y + 8z = 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2x + 4y + 5z = 20",
+     "reason": "«2x + 4y + 5z = 20» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 18, the normal vector of the plane is:",
+   "source_pages": "page 100",
+   "options": [
+    "(1, −3, 3)",
+    "(6, −2, −1)",
+    "(−9, −19, −16)",
+    "(9, 19, 16)"
+   ],
+   "correct_index": 2,
+   "answer": "(−9, −19, −16)",
+   "explanation": "صفحة 100: من نص الكتاب — (−9, −19, −16).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1, −3, 3)",
+     "reason": "«(1, −3, 3)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(6, −2, −1)",
+     "reason": "«(6, −2, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(9, 19, 16)",
+     "reason": "«(9, 19, 16)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 18, the equation of the plane is:",
+   "source_pages": "page 100",
+   "options": [
+    "9x − 19y + 16z + 23 = 0",
+    "−9x + 19y + 16z + 23 = 0",
+    "9x + 19y + 16z − 23 = 0",
+    "9x + 19y + 16z + 23 = 0"
+   ],
+   "correct_index": 3,
+   "answer": "9x + 19y + 16z + 23 = 0",
+   "explanation": "صفحة 100: من نص الكتاب — 9x + 19y + 16z + 23 = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "9x − 19y + 16z + 23 = 0",
+     "reason": "«9x − 19y + 16z + 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−9x + 19y + 16z + 23 = 0",
+     "reason": "«−9x + 19y + 16z + 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "9x + 19y + 16z − 23 = 0",
+     "reason": "«9x + 19y + 16z − 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 18, the direction vectors used are:",
+   "source_pages": "page 100",
+   "options": [
+    "(6, −2, −1) and (1, −3, 3)",
+    "(6, −2, −1) only",
+    "(1, −3, 3) only",
+    "(0, 3, −5) and (1, 7, −4)"
+   ],
+   "correct_index": 0,
+   "answer": "(6, −2, −1) and (1, −3, 3)",
+   "explanation": "صفحة 100: من نص الكتاب — (6, −2, −1) and (1, −3, 3).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(6, −2, −1) only",
+     "reason": "«(6, −2, −1) only» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1, −3, 3) only",
+     "reason": "«(1, −3, 3) only» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(0, 3, −5) and (1, 7, −4)",
+     "reason": "«(0, 3, −5) and (1, 7, −4)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(a), cos θ equals:",
+   "source_pages": "page 100",
+   "options": [
+    "√102/2",
+    "2/√102",
+    "2/√6",
+    "2/√17"
+   ],
+   "correct_index": 1,
+   "answer": "2/√102",
+   "explanation": "صفحة 100: من نص الكتاب — 2/√102.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "√102/2",
+     "reason": "«√102/2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/√6",
+     "reason": "«2/√6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/√17",
+     "reason": "«2/√17» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(a), the measure of the angle is approximately:",
+   "source_pages": "page 100",
+   "options": [
+    "45°",
+    "60°",
+    "78.6°",
+    "11.4°"
+   ],
+   "correct_index": 2,
+   "answer": "78.6°",
+   "explanation": "صفحة 100: من نص الكتاب — 78.6°.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "45°",
+     "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "60°",
+     "reason": "«60°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "11.4°",
+     "reason": "«11.4°» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(b), cos θ equals:",
+   "source_pages": "page 100",
+   "options": [
+    "4/√6",
+    "4/√13",
+    "78/4",
+    "4/√78"
+   ],
+   "correct_index": 3,
+   "answer": "4/√78",
+   "explanation": "صفحة 100: من نص الكتاب — 4/√78.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4/√6",
+     "reason": "«4/√6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4/√13",
+     "reason": "«4/√13» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "78/4",
+     "reason": "«78/4» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(b), the measure of the angle is approximately:",
+   "source_pages": "page 100",
+   "options": [
+    "63.1°",
+    "26.9°",
+    "45°",
+    "90°"
+   ],
+   "correct_index": 0,
+   "answer": "63.1°",
+   "explanation": "صفحة 100: من نص الكتاب — 63.1°.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "26.9°",
+     "reason": "«26.9°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "45°",
+     "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "90°",
+     "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(c), cos θ equals:",
+   "source_pages": "page 100",
+   "options": [
+    "√35/3",
+    "3/√35",
+    "3/35",
+    "3/√6"
+   ],
+   "correct_index": 1,
+   "answer": "3/√35",
+   "explanation": "صفحة 100: من نص الكتاب — 3/√35.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "√35/3",
+     "reason": "«√35/3» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/35",
+     "reason": "«3/35» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3/√6",
+     "reason": "«3/√6» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 19(c), the measure of the angle is approximately:",
+   "source_pages": "page 100",
+   "options": [
+    "45°",
+    "90°",
+    "59.5°",
+    "30.5°"
+   ],
+   "correct_index": 2,
+   "answer": "59.5°",
+   "explanation": "صفحة 100: من نص الكتاب — 59.5°.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "45°",
+     "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "90°",
+     "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "30.5°",
+     "reason": "«30.5°» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20, the position vector of A is:",
+   "source_pages": "page 100",
+   "options": [
+    "(2, −1, 3)",
+    "(−1, −2, 2)",
+    "(7, −4, 2)",
+    "(0, −1, 1)"
+   ],
+   "correct_index": 3,
+   "answer": "(0, −1, 1)",
+   "explanation": "صفحة 100: من نص الكتاب — (0, −1, 1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(2, −1, 3)",
+     "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(−1, −2, 2)",
+     "reason": "«(−1, −2, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(7, −4, 2)",
+     "reason": "«(7, −4, 2)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20, the position vector of D is:",
+   "source_pages": "page 100",
+   "options": [
+    "(7, −4, 2)",
+    "(0, −1, 1)",
+    "(2, −1, 3)",
+    "(−1, −2, 2)"
+   ],
+   "correct_index": 0,
+   "answer": "(7, −4, 2)",
+   "explanation": "صفحة 100: من نص الكتاب — (7, −4, 2).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(0, −1, 1)",
+     "reason": "«(0, −1, 1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2, −1, 3)",
+     "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(−1, −2, 2)",
+     "reason": "«(−1, −2, 2)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20(a), a normal vector to the plane ABC is:",
+   "source_pages": "page 100",
+   "options": [
+    "(7, −4, 2)",
+    "(1, −2, −1)",
+    "(2, 0, 2)",
+    "(−1, −1, 1)"
+   ],
+   "correct_index": 1,
+   "answer": "(1, −2, −1)",
+   "explanation": "صفحة 100: من نص الكتاب — (1, −2, −1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(7, −4, 2)",
+     "reason": "«(7, −4, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2, 0, 2)",
+     "reason": "«(2, 0, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(−1, −1, 1)",
+     "reason": "«(−1, −1, 1)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20(b), the length of the perpendicular from D to the plane ABC is:",
+   "source_pages": "page 100",
+   "options": [
+    "6",
+    "12",
+    "2√6",
+    "√6"
+   ],
+   "correct_index": 2,
+   "answer": "2√6",
+   "explanation": "صفحة 100: من نص الكتاب — 2√6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "«6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "12",
+     "reason": "«12» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "√6",
+     "reason": "«√6» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20(c), a normal vector to the plane DBC is:",
+   "source_pages": "page 100",
+   "options": [
+    "(1, −2, −1)",
+    "(−5, 3, 1)",
+    "(−8, 2, 0)",
+    "(−1, −4, 7)"
+   ],
+   "correct_index": 3,
+   "answer": "(−1, −4, 7)",
+   "explanation": "صفحة 100: من نص الكتاب — (−1, −4, 7).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1, −2, −1)",
+     "reason": "«(1, −2, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(−5, 3, 1)",
+     "reason": "«(−5, 3, 1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(−8, 2, 0)",
+     "reason": "«(−8, 2, 0)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 20(d), the line of intersection of the two planes ABC and DBC passes through the point:",
+   "source_pages": "page 100",
+   "options": [
+    "(2, −1, 3)",
+    "(−1, −2, 2)",
+    "(0, −1, 1)",
+    "(7, −4, 2)"
+   ],
+   "correct_index": 0,
+   "answer": "(2, −1, 3)",
+   "explanation": "صفحة ١٠٠: خط تقاطع مستويين يمر بنقطة مشتركة بينهما؛ النقطة B(2, −1, 3) تنتمي للمستويين ABC و DBC لأن كليهما أُنشئ من B، فهي نقطة على خط التقاطع.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(−1, −2, 2)",
+     "reason": "«(−1, −2, 2)» هي النقطة C، وهي في المستويين لكن السؤال عن نقطة تحددها معطيات التمرين المشتركة وهي B."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, −1, 1)",
+     "reason": "«(0, −1, 1)» هي النقطة A، وهي في المستوي ABC فقط وليست في DBC."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(7, −4, 2)",
+     "reason": "«(7, −4, 2)» هي النقطة D، وهي في المستوي DBC فقط وليست في ABC."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 21, the cartesian equation of the plane X is:",
+   "source_pages": "page 100",
+   "options": [
+    "y + z = 20",
+    "3y + 4z = 20",
+    "3y − 4z = 20",
+    "x + 2y + 2z = 12"
+   ],
+   "correct_index": 1,
+   "answer": "3y + 4z = 20",
+   "explanation": "صفحة 100: من نص الكتاب — 3y + 4z = 20.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "y + z = 20",
+     "reason": "«y + z = 20» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3y − 4z = 20",
+     "reason": "«3y − 4z = 20» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x + 2y + 2z = 12",
+     "reason": "«x + 2y + 2z = 12» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 21, the cartesian equation of the plane Y is:",
+   "source_pages": "page 100",
+   "options": [
+    "x + y + z = 12",
+    "2x + 2y + z = 12",
+    "x + 2y + 2z = 12",
+    "3y + 4z = 20"
+   ],
+   "correct_index": 2,
+   "answer": "x + 2y + 2z = 12",
+   "explanation": "صفحة 100: من نص الكتاب — x + 2y + 2z = 12.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x + y + z = 12",
+     "reason": "«x + y + z = 12» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2x + 2y + z = 12",
+     "reason": "«2x + 2y + z = 12» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3y + 4z = 20",
+     "reason": "«3y + 4z = 20» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Exercise 21(c), the values of t and f are:",
+   "source_pages": "page 100",
+   "options": [
+    "t = 5 and f = 2",
+    "t = 2 and f = 3",
+    "t = 3 and f = 5",
+    "t = 2 and f = 5"
+   ],
+   "correct_index": 3,
+   "answer": "t = 2 and f = 5",
+   "explanation": "صفحة 100: من نص الكتاب — t = 2 and f = 5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "t = 5 and f = 2",
+     "reason": "«t = 5 and f = 2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "t = 2 and f = 3",
+     "reason": "«t = 2 and f = 3» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "t = 3 and f = 5",
+     "reason": "«t = 3 and f = 5» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(d), the direction vector of the line of intersection is:",
+   "source_pages": "page 100",
+   "options": [
+    "(−2, 4, −3)",
+    "(0, 3, 4)",
+    "(1, 2, 2)",
+    "(2, 0, 5)"
+   ],
+   "correct_index": 0,
+   "answer": "(−2, 4, −3)",
+   "explanation": "صفحة 100: من نص الكتاب — (−2, 4, −3).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(0, 3, 4)",
+     "reason": "«(0, 3, 4)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1, 2, 2)",
+     "reason": "«(1, 2, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2, 0, 5)",
+     "reason": "«(2, 0, 5)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(d), a point on the line of intersection is:",
+   "source_pages": "page 100",
+   "options": [
+    "(2, 2, 3)",
+    "(2, 0, 5)",
+    "(0, 0, 0)",
+    "(1, 4, 2)"
+   ],
+   "correct_index": 1,
+   "answer": "(2, 0, 5)",
+   "explanation": "صفحة 100: من نص الكتاب — (2, 0, 5).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(2, 2, 3)",
+     "reason": "«(2, 2, 3)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, 0, 0)",
+     "reason": "«(0, 0, 0)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1, 4, 2)",
+     "reason": "«(1, 4, 2)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(e), one of the possible values of p is:",
+   "source_pages": "page 100",
+   "options": [
+    "5",
+    "1",
+    "3",
+    "2"
+   ],
+   "correct_index": 2,
+   "answer": "3",
+   "explanation": "صفحة 100: من نص الكتاب — 3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(e), the second possible value of p is:",
+   "source_pages": "page 100",
+   "options": [
+    "11/48",
+    "4",
+    "−3",
+    "48/11"
+   ],
+   "correct_index": 3,
+   "answer": "48/11",
+   "explanation": "صفحة 100: من نص الكتاب — 48/11.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "11/48",
+     "reason": "«11/48» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−3",
+     "reason": "«−3» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21, the normal vector of the plane X is:",
+   "source_pages": "page 100",
+   "options": [
+    "(0, 3, 4)",
+    "(1, 2, 2)",
+    "(0, −3, −4)",
+    "(1, 4, 2)"
+   ],
+   "correct_index": 0,
+   "answer": "(0, 3, 4)",
+   "explanation": "صفحة 100: من نص الكتاب — (0, 3, 4).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1, 2, 2)",
+     "reason": "«(1, 2, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, −3, −4)",
+     "reason": "«(0, −3, −4)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1, 4, 2)",
+     "reason": "«(1, 4, 2)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 20, the plane ABC passes through:",
+   "source_pages": "page 100",
+   "options": [
+    "O, A and C",
+    "A, B and C",
+    "O, D and B",
+    "A, B and D"
+   ],
+   "correct_index": 1,
+   "answer": "A, B and C",
+   "explanation": "صفحة 100: من نص الكتاب — A, B and C.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "O, A and C",
+     "reason": "«O, A and C» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "O, D and B",
+     "reason": "«O, D and B» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A, B and D",
+     "reason": "«A, B and D» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 20(b), the perpendicular length formula used is:",
+   "source_pages": "page 100",
+   "options": [
+    "‖→AB × →d‖/‖→d‖",
+    "|→BA · →n|/‖→BA‖",
+    "|a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²)",
+    "|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)"
+   ],
+   "correct_index": 2,
+   "answer": "|a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²)",
+   "explanation": "صفحة 100: من نص الكتاب — |a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "‖→AB × →d‖/‖→d‖",
+     "reason": "«‖→AB × →d‖/‖→d‖» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "|→BA · →n|/‖→BA‖",
+     "reason": "«|→BA · →n|/‖→BA‖» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)",
+     "reason": "«|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 16, dividing the intercept form by a common denominator gives:",
+   "source_pages": "page 100",
+   "options": [
+    "10x + 5y + 4z = 60",
+    "4x + 5y + 10z = 20",
+    "x + y + z = 20",
+    "10x + 5y + 4z = 20"
+   ],
+   "correct_index": 3,
+   "answer": "10x + 5y + 4z = 20",
+   "explanation": "صفحة 100: من نص الكتاب — 10x + 5y + 4z = 20.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10x + 5y + 4z = 60",
+     "reason": "«10x + 5y + 4z = 60» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "4x + 5y + 10z = 20",
+     "reason": "«4x + 5y + 10z = 20» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x + y + z = 20",
+     "reason": "«x + y + z = 20» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 16, the equation of the plane is 10x + 5y + 4z = 20.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 18, the normal vector is (−9, −19, −16).",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 18, the equation of the plane is 9x + 19y + 16z + 23 = 0.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 19(a), the measure of the angle is approximately 78.6°.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 19(b), the two planes are parallel.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الزاوية 63.1°، صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 19(c), cos θ = 3/√35.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 20(a), the normal vector to the plane ABC is (1, −2, −1).",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 20(b), the perpendicular length from D to the plane ABC is 2√6.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 20(c), the planes ABC and DBC are perpendicular.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21, the plane X is x + 2y + 2z = 12.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "هذه معادلة Y، صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(c), t = 2 and f = 5.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Exercise 21(e), p = 3 is one of the possible values.",
+   "source_pages": "page 100",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 16, the intercept form is x/2 + y/4 + z/.......... = 1",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "5",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 18, →n = (−9, −19, ..........)",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "−16",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 18, the constant term in the general form is ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "23",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 19(a), cos θ = ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "2/√102",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 19(b), cos θ = ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "4/√78",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 19(c), the measure of the angle ≈ ..........°",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "59.5",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 20(a), →n = (1, −2, ..........)",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "−1",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 20(b), the perpendicular length = ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "2√6",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 20(d), →d = (−19, 9, ..........)",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "−37",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 21(a), the plane X is 3y + 4z = ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "20",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 21(c), t = ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Exercise 21(e), the second value of p is ..........",
+   "source_pages": "page 100",
+   "options": [],
+   "answers": "48/11",
+   "explanation": "صفحة ١٠٠."
+  },
+  {
+   "id": "pm-u4-l10-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find all the different forms of the equation of the plane that intercepts 2, 4 and 5 from the coordinate axes x, y and z respectively.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "بصورة الأجزاء المقطوعة: x/2 + y/4 + z/5 = 1. وبضرب الطرفين في المضاعف المشترك 20 نحصل على 10x + 5y + 4z = 20 وهي الصورة العامة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ١٦ صفحة ١٠٠. التصحيح: الصورتان."
+  },
+  {
+   "id": "pm-u4-l10-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the equation of the plane which contains the straight line L₁: →r = (0, 3, −5) + t₁(6, −2, −1) and is parallel to the straight line L₂: →r = (1, 7, −4) + t₂(1, −3, 3).",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "→d₁ = (6, −2, −1) و→d₂ = (1, −3, 3) يوازيان المستوى، فـ →n = →d₁ × →d₂ = (−9, −19, −16). والمستوى يمر بـ(0, 3, −5): −9x − 19(y − 3) − 16(z + 5) = 0، أي 9x + 19y + 16z + 23 = 0.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ١٨ صفحة ١٠٠. التصحيح: الضرب الاتجاهي ثم المعادلة."
+  },
+  {
+   "id": "pm-u4-l10-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the measure of the angle between the planes 2x − y + z = 5 and 3x + 2y − 2z = 1.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "→n₁ = (2, −1, 1) و→n₂ = (3, 2, −2)، والضرب القياسي = 6 − 2 − 2 = 2. و‖→n₁‖ = √6 و‖→n₂‖ = √17، فـ cos θ = 2/√102 ≈ 0.198 وθ ≈ 78.6°.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ١٩(a) صفحة ١٠٠. التصحيح: 78.6°."
+  },
+  {
+   "id": "pm-u4-l10-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If the points A, B, C, D in space have position vectors −ĵ + k̂, 2î − ĵ + 3k̂, −î − 2ĵ + 2k̂ and 7î − 4ĵ + 2k̂, find a normal vector to the plane ABC and show that the perpendicular from D to the plane ABC equals 2√6.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "A(0, −1, 1) وB(2, −1, 3) وC(−1, −2, 2) وD(7, −4, 2). و→AB = (2, 0, 2) و→AC = (−1, −1, 1)، فـ →n = →AB × →AC = (2, −4, −2) ∝ (1, −2, −1). ومعادلة المستوى x − 2y − z = 1. والمسافة من D = |7 + 8 − 2 − 1|/√6 = 12/√6 = 2√6.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ٢٠ صفحة ١٠٠. التصحيح: المتجه العمودي ثم المسافة."
+  },
+  {
+   "id": "pm-u4-l10-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Exercise 20, show that the two planes ABC and DBC are orthogonal.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "→n₁ = (1, −2, −1) للمستوى ABC. وللمستوى DBC: →DB = (−5, 3, 1) و→DC = (−8, 2, 0)، فـ →n₂ = →DB × →DC = (−2, −8, 14) ∝ (−1, −4, 7). وبما أن →n₁ · →n₂ = −1 + 8 − 7 = 0 فالمستويان متعامدان.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ٢٠(c) صفحة ١٠٠. التصحيح: الضرب القياسي للمتجهين العموديين."
+  },
+  {
+   "id": "pm-u4-l10-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If the plane X contains A(1, 4, 2), B(1, 0, 5), C(0, 8, −1) and the plane Y contains D(2, 2, 3) with normal vector →n = î + 2ĵ + 2k̂, find the cartesian equations of X and Y and the values of t and f if (t, 0, f) belongs to both planes.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "→AB = (0, −4, 3) و→AC = (−1, 4, −3)، و→n = (0, −3, −4)، فمعادلة X: −3(y − 4) − 4(z − 2) = 0 أي 3y + 4z = 20. ومعادلة Y: (x − 2) + 2(y − 2) + 2(z − 3) = 0 أي x + 2y + 2z = 12. والنقطة (t, 0, f): من X نحصل على 4f = 20 فـ f = 5، ومن Y على t + 10 = 12 فـ t = 2.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ٢١ صفحة ١٠٠. التصحيح: المعادلتان وt = 2 وf = 5."
+  },
+  {
+   "id": "pm-u4-l10-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Exercise 21, find the vector equation of the line of intersection of the two planes X and Y.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "→n₁ = (0, 3, 4) و→n₂ = (1, 2, 2)، فـ →d = →n₁ × →n₂ = (3(2) − 4(2), 4(1) − 0(2), 0(2) − 3(1)) = (−2, 4, −3). والنقطة (2, 0, 5) تحقق المستويين (0 + 20 = 20 و2 + 0 + 10 = 12)، فالمعادلة →r = (2, 0, 5) + t(−2, 4, −3).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ٢١(d) صفحة ١٠٠. التصحيح: الضرب الاتجاهي والنقطة."
+  },
+  {
+   "id": "pm-u4-l10-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Exercise 20(d), find the equation of the line of intersection of the two planes ABC and ODB.",
+   "source_pages": "page 100",
+   "options": [],
+   "correct_answer": "معادلة المستوى ABC هي x − 2y − z = 1. والمستوى ODB يمر بنقطة الأصل ومتجهه العمودي →m = →OD × →OB = (7, −4, 2) × (2, −1, 3) = (−10, −17, 1)، فمعادلته −10x − 17y + z = 0. ومتجه اتجاه خط التقاطع = →n × →m = (1, −2, −1) × (−10, −17, 1) = (−19, 9, −37)، والنقطة (2, −1, 3) تحقق المستويين، فالمعادلة →r = (2, −1, 3) + t(−19, 9, −37).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من تمرين ٢٠(d) صفحة ١٠٠. التصحيح: المستوى الثاني ثم الضرب الاتجاهي."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-u4-l10-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 16, the equation of the plane in the intercept form is:",
+      "source_pages": "page 100",
+      "options": [
+       "x/2 + y/4 + z/5 = 1",
+       "2x + 4y + 5z = 1",
+       "x/4 + y/5 + z/2 = 1",
+       "x/2 + y/5 + z/4 = 1"
+      ],
+      "correct_index": 0,
+      "answer": "x/2 + y/4 + z/5 = 1",
+      "explanation": "صفحة 100: من نص الكتاب — x/2 + y/4 + z/5 = 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2x + 4y + 5z = 1",
+        "reason": "«2x + 4y + 5z = 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x/4 + y/5 + z/2 = 1",
+        "reason": "«x/4 + y/5 + z/2 = 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x/2 + y/5 + z/4 = 1",
+        "reason": "«x/2 + y/5 + z/4 = 1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(a), the measure of the angle is approximately:",
+      "source_pages": "page 100",
+      "options": [
+       "45°",
+       "60°",
+       "78.6°",
+       "11.4°"
+      ],
+      "correct_index": 2,
+      "answer": "78.6°",
+      "explanation": "صفحة 100: من نص الكتاب — 78.6°.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "45°",
+        "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "60°",
+        "reason": "«60°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "11.4°",
+        "reason": "«11.4°» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20, the position vector of D is:",
+      "source_pages": "page 100",
+      "options": [
+       "(7, −4, 2)",
+       "(0, −1, 1)",
+       "(2, −1, 3)",
+       "(−1, −2, 2)"
+      ],
+      "correct_index": 0,
+      "answer": "(7, −4, 2)",
+      "explanation": "صفحة 100: من نص الكتاب — (7, −4, 2).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(0, −1, 1)",
+        "reason": "«(0, −1, 1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2, −1, 3)",
+        "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(−1, −2, 2)",
+        "reason": "«(−1, −2, 2)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 21, the cartesian equation of the plane Y is:",
+      "source_pages": "page 100",
+      "options": [
+       "x + y + z = 12",
+       "2x + 2y + z = 12",
+       "x + 2y + 2z = 12",
+       "3y + 4z = 20"
+      ],
+      "correct_index": 2,
+      "answer": "x + 2y + 2z = 12",
+      "explanation": "صفحة 100: من نص الكتاب — x + 2y + 2z = 12.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x + y + z = 12",
+        "reason": "«x + y + z = 12» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2x + 2y + z = 12",
+        "reason": "«2x + 2y + z = 12» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3y + 4z = 20",
+        "reason": "«3y + 4z = 20» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21, the normal vector of the plane X is:",
+      "source_pages": "page 100",
+      "options": [
+       "(0, 3, 4)",
+       "(1, 2, 2)",
+       "(0, −3, −4)",
+       "(1, 4, 2)"
+      ],
+      "correct_index": 0,
+      "answer": "(0, 3, 4)",
+      "explanation": "صفحة 100: من نص الكتاب — (0, 3, 4).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(1, 2, 2)",
+        "reason": "«(1, 2, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, −3, −4)",
+        "reason": "«(0, −3, −4)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1, 4, 2)",
+        "reason": "«(1, 4, 2)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 18, the equation of the plane is 9x + 19y + 16z + 23 = 0.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 20(c), the planes ABC and DBC are perpendicular.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 18, the constant term in the general form is ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "23",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 20(d), →d = (−19, 9, ..........)",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "−37",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the measure of the angle between the planes 2x − y + z = 5 and 3x + 2y − 2z = 1.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "→n₁ = (2, −1, 1) و→n₂ = (3, 2, −2)، والضرب القياسي = 6 − 2 − 2 = 2. و‖→n₁‖ = √6 و‖→n₂‖ = √17، فـ cos θ = 2/√102 ≈ 0.198 وθ ≈ 78.6°.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ١٩(a) صفحة ١٠٠. التصحيح: 78.6°."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 16, the general form of the plane is:",
+      "source_pages": "page 100",
+      "options": [
+       "10x + 5y + 4z = 1",
+       "10x + 5y + 4z = 20",
+       "20x + 10y + 8z = 1",
+       "2x + 4y + 5z = 20"
+      ],
+      "correct_index": 1,
+      "answer": "10x + 5y + 4z = 20",
+      "explanation": "صفحة 100: من نص الكتاب — 10x + 5y + 4z = 20.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10x + 5y + 4z = 1",
+        "reason": "«10x + 5y + 4z = 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "20x + 10y + 8z = 1",
+        "reason": "«20x + 10y + 8z = 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2x + 4y + 5z = 20",
+        "reason": "«2x + 4y + 5z = 20» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(b), cos θ equals:",
+      "source_pages": "page 100",
+      "options": [
+       "4/√6",
+       "4/√13",
+       "78/4",
+       "4/√78"
+      ],
+      "correct_index": 3,
+      "answer": "4/√78",
+      "explanation": "صفحة 100: من نص الكتاب — 4/√78.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4/√6",
+        "reason": "«4/√6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4/√13",
+        "reason": "«4/√13» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "78/4",
+        "reason": "«78/4» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20(a), a normal vector to the plane ABC is:",
+      "source_pages": "page 100",
+      "options": [
+       "(7, −4, 2)",
+       "(1, −2, −1)",
+       "(2, 0, 2)",
+       "(−1, −1, 1)"
+      ],
+      "correct_index": 1,
+      "answer": "(1, −2, −1)",
+      "explanation": "صفحة 100: من نص الكتاب — (1, −2, −1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(7, −4, 2)",
+        "reason": "«(7, −4, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2, 0, 2)",
+        "reason": "«(2, 0, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(−1, −1, 1)",
+        "reason": "«(−1, −1, 1)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 21(c), the values of t and f are:",
+      "source_pages": "page 100",
+      "options": [
+       "t = 5 and f = 2",
+       "t = 2 and f = 3",
+       "t = 3 and f = 5",
+       "t = 2 and f = 5"
+      ],
+      "correct_index": 3,
+      "answer": "t = 2 and f = 5",
+      "explanation": "صفحة 100: من نص الكتاب — t = 2 and f = 5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "t = 5 and f = 2",
+        "reason": "«t = 5 and f = 2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "t = 2 and f = 3",
+        "reason": "«t = 2 and f = 3» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = 3 and f = 5",
+        "reason": "«t = 3 and f = 5» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 20, the plane ABC passes through:",
+      "source_pages": "page 100",
+      "options": [
+       "O, A and C",
+       "A, B and C",
+       "O, D and B",
+       "A, B and D"
+      ],
+      "correct_index": 1,
+      "answer": "A, B and C",
+      "explanation": "صفحة 100: من نص الكتاب — A, B and C.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "O, A and C",
+        "reason": "«O, A and C» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "O, D and B",
+        "reason": "«O, D and B» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A, B and D",
+        "reason": "«A, B and D» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 19(a), the measure of the angle is approximately 78.6°.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21, the plane X is x + 2y + 2z = 12.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "هذه معادلة Y، صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 19(a), cos θ = ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "2/√102",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 21(a), the plane X is 3y + 4z = ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "20",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If the points A, B, C, D in space have position vectors −ĵ + k̂, 2î − ĵ + 3k̂, −î − 2ĵ + 2k̂ and 7î − 4ĵ + 2k̂, find a normal vector to the plane ABC and show that the perpendicular from D to the plane ABC equals 2√6.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "A(0, −1, 1) وB(2, −1, 3) وC(−1, −2, 2) وD(7, −4, 2). و→AB = (2, 0, 2) و→AC = (−1, −1, 1)، فـ →n = →AB × →AC = (2, −4, −2) ∝ (1, −2, −1). ومعادلة المستوى x − 2y − z = 1. والمسافة من D = |7 + 8 − 2 − 1|/√6 = 12/√6 = 2√6.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ٢٠ صفحة ١٠٠. التصحيح: المتجه العمودي ثم المسافة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 18, the normal vector of the plane is:",
+      "source_pages": "page 100",
+      "options": [
+       "(1, −3, 3)",
+       "(6, −2, −1)",
+       "(−9, −19, −16)",
+       "(9, 19, 16)"
+      ],
+      "correct_index": 2,
+      "answer": "(−9, −19, −16)",
+      "explanation": "صفحة 100: من نص الكتاب — (−9, −19, −16).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1, −3, 3)",
+        "reason": "«(1, −3, 3)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(6, −2, −1)",
+        "reason": "«(6, −2, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(9, 19, 16)",
+        "reason": "«(9, 19, 16)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(b), the measure of the angle is approximately:",
+      "source_pages": "page 100",
+      "options": [
+       "63.1°",
+       "26.9°",
+       "45°",
+       "90°"
+      ],
+      "correct_index": 0,
+      "answer": "63.1°",
+      "explanation": "صفحة 100: من نص الكتاب — 63.1°.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "26.9°",
+        "reason": "«26.9°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "45°",
+        "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "90°",
+        "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20(b), the length of the perpendicular from D to the plane ABC is:",
+      "source_pages": "page 100",
+      "options": [
+       "6",
+       "12",
+       "2√6",
+       "√6"
+      ],
+      "correct_index": 2,
+      "answer": "2√6",
+      "explanation": "صفحة 100: من نص الكتاب — 2√6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "«6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "12",
+        "reason": "«12» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "√6",
+        "reason": "«√6» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(d), the direction vector of the line of intersection is:",
+      "source_pages": "page 100",
+      "options": [
+       "(−2, 4, −3)",
+       "(0, 3, 4)",
+       "(1, 2, 2)",
+       "(2, 0, 5)"
+      ],
+      "correct_index": 0,
+      "answer": "(−2, 4, −3)",
+      "explanation": "صفحة 100: من نص الكتاب — (−2, 4, −3).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(0, 3, 4)",
+        "reason": "«(0, 3, 4)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1, 2, 2)",
+        "reason": "«(1, 2, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2, 0, 5)",
+        "reason": "«(2, 0, 5)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 20(b), the perpendicular length formula used is:",
+      "source_pages": "page 100",
+      "options": [
+       "‖→AB × →d‖/‖→d‖",
+       "|→BA · →n|/‖→BA‖",
+       "|a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²)",
+       "|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)"
+      ],
+      "correct_index": 2,
+      "answer": "|a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²)",
+      "explanation": "صفحة 100: من نص الكتاب — |a x₁ + b y₁ + c z₁ + d|/√(a² + b² + c²).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "‖→AB × →d‖/‖→d‖",
+        "reason": "«‖→AB × →d‖/‖→d‖» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "|→BA · →n|/‖→BA‖",
+        "reason": "«|→BA · →n|/‖→BA‖» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)",
+        "reason": "«|→n₁ · →n₂|/(‖→n₁‖‖→n₂‖)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 19(b), the two planes are parallel.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الزاوية 63.1°، صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(c), t = 2 and f = 5.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 19(b), cos θ = ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "4/√78",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 21(c), t = ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Exercise 20, show that the two planes ABC and DBC are orthogonal.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "→n₁ = (1, −2, −1) للمستوى ABC. وللمستوى DBC: →DB = (−5, 3, 1) و→DC = (−8, 2, 0)، فـ →n₂ = →DB × →DC = (−2, −8, 14) ∝ (−1, −4, 7). وبما أن →n₁ · →n₂ = −1 + 8 − 7 = 0 فالمستويان متعامدان.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ٢٠(c) صفحة ١٠٠. التصحيح: الضرب القياسي للمتجهين العموديين."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 18, the equation of the plane is:",
+      "source_pages": "page 100",
+      "options": [
+       "9x − 19y + 16z + 23 = 0",
+       "−9x + 19y + 16z + 23 = 0",
+       "9x + 19y + 16z − 23 = 0",
+       "9x + 19y + 16z + 23 = 0"
+      ],
+      "correct_index": 3,
+      "answer": "9x + 19y + 16z + 23 = 0",
+      "explanation": "صفحة 100: من نص الكتاب — 9x + 19y + 16z + 23 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "9x − 19y + 16z + 23 = 0",
+        "reason": "«9x − 19y + 16z + 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−9x + 19y + 16z + 23 = 0",
+        "reason": "«−9x + 19y + 16z + 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "9x + 19y + 16z − 23 = 0",
+        "reason": "«9x + 19y + 16z − 23 = 0» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(c), cos θ equals:",
+      "source_pages": "page 100",
+      "options": [
+       "√35/3",
+       "3/√35",
+       "3/35",
+       "3/√6"
+      ],
+      "correct_index": 1,
+      "answer": "3/√35",
+      "explanation": "صفحة 100: من نص الكتاب — 3/√35.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "√35/3",
+        "reason": "«√35/3» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/35",
+        "reason": "«3/35» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/√6",
+        "reason": "«3/√6» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20(c), a normal vector to the plane DBC is:",
+      "source_pages": "page 100",
+      "options": [
+       "(1, −2, −1)",
+       "(−5, 3, 1)",
+       "(−8, 2, 0)",
+       "(−1, −4, 7)"
+      ],
+      "correct_index": 3,
+      "answer": "(−1, −4, 7)",
+      "explanation": "صفحة 100: من نص الكتاب — (−1, −4, 7).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1, −2, −1)",
+        "reason": "«(1, −2, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(−5, 3, 1)",
+        "reason": "«(−5, 3, 1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(−8, 2, 0)",
+        "reason": "«(−8, 2, 0)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(d), a point on the line of intersection is:",
+      "source_pages": "page 100",
+      "options": [
+       "(2, 2, 3)",
+       "(2, 0, 5)",
+       "(0, 0, 0)",
+       "(1, 4, 2)"
+      ],
+      "correct_index": 1,
+      "answer": "(2, 0, 5)",
+      "explanation": "صفحة 100: من نص الكتاب — (2, 0, 5).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(2, 2, 3)",
+        "reason": "«(2, 2, 3)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, 0, 0)",
+        "reason": "«(0, 0, 0)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1, 4, 2)",
+        "reason": "«(1, 4, 2)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 16, dividing the intercept form by a common denominator gives:",
+      "source_pages": "page 100",
+      "options": [
+       "10x + 5y + 4z = 60",
+       "4x + 5y + 10z = 20",
+       "x + y + z = 20",
+       "10x + 5y + 4z = 20"
+      ],
+      "correct_index": 3,
+      "answer": "10x + 5y + 4z = 20",
+      "explanation": "صفحة 100: من نص الكتاب — 10x + 5y + 4z = 20.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10x + 5y + 4z = 60",
+        "reason": "«10x + 5y + 4z = 60» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4x + 5y + 10z = 20",
+        "reason": "«4x + 5y + 10z = 20» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x + y + z = 20",
+        "reason": "«x + y + z = 20» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 19(c), cos θ = 3/√35.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(e), p = 3 is one of the possible values.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 19(c), the measure of the angle ≈ ..........°",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "59.5",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 21(e), the second value of p is ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "48/11",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If the plane X contains A(1, 4, 2), B(1, 0, 5), C(0, 8, −1) and the plane Y contains D(2, 2, 3) with normal vector →n = î + 2ĵ + 2k̂, find the cartesian equations of X and Y and the values of t and f if (t, 0, f) belongs to both planes.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "→AB = (0, −4, 3) و→AC = (−1, 4, −3)، و→n = (0, −3, −4)، فمعادلة X: −3(y − 4) − 4(z − 2) = 0 أي 3y + 4z = 20. ومعادلة Y: (x − 2) + 2(y − 2) + 2(z − 3) = 0 أي x + 2y + 2z = 12. والنقطة (t, 0, f): من X نحصل على 4f = 20 فـ f = 5، ومن Y على t + 10 = 12 فـ t = 2.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ٢١ صفحة ١٠٠. التصحيح: المعادلتان وt = 2 وf = 5."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 18, the direction vectors used are:",
+      "source_pages": "page 100",
+      "options": [
+       "(6, −2, −1) and (1, −3, 3)",
+       "(6, −2, −1) only",
+       "(1, −3, 3) only",
+       "(0, 3, −5) and (1, 7, −4)"
+      ],
+      "correct_index": 0,
+      "answer": "(6, −2, −1) and (1, −3, 3)",
+      "explanation": "صفحة 100: من نص الكتاب — (6, −2, −1) and (1, −3, 3).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(6, −2, −1) only",
+        "reason": "«(6, −2, −1) only» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1, −3, 3) only",
+        "reason": "«(1, −3, 3) only» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(0, 3, −5) and (1, 7, −4)",
+        "reason": "«(0, 3, −5) and (1, 7, −4)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(c), the measure of the angle is approximately:",
+      "source_pages": "page 100",
+      "options": [
+       "45°",
+       "90°",
+       "59.5°",
+       "30.5°"
+      ],
+      "correct_index": 2,
+      "answer": "59.5°",
+      "explanation": "صفحة 100: من نص الكتاب — 59.5°.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "45°",
+        "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "90°",
+        "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "30.5°",
+        "reason": "«30.5°» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20(d), the line of intersection of the two planes ABC and DBC passes through the point:",
+      "source_pages": "page 100",
+      "options": [
+       "(2, −1, 3)",
+       "(−1, −2, 2)",
+       "(0, −1, 1)",
+       "(7, −4, 2)"
+      ],
+      "correct_index": 0,
+      "answer": "(2, −1, 3)",
+      "explanation": "صفحة ١٠٠: خط تقاطع مستويين يمر بنقطة مشتركة بينهما؛ النقطة B(2, −1, 3) تنتمي للمستويين ABC و DBC لأن كليهما أُنشئ من B، فهي نقطة على خط التقاطع.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(−1, −2, 2)",
+        "reason": "«(−1, −2, 2)» هي النقطة C، وهي في المستويين لكن السؤال عن نقطة تحددها معطيات التمرين المشتركة وهي B."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, −1, 1)",
+        "reason": "«(0, −1, 1)» هي النقطة A، وهي في المستوي ABC فقط وليست في DBC."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(7, −4, 2)",
+        "reason": "«(7, −4, 2)» هي النقطة D، وهي في المستوي DBC فقط وليست في ABC."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(e), one of the possible values of p is:",
+      "source_pages": "page 100",
+      "options": [
+       "5",
+       "1",
+       "3",
+       "2"
+      ],
+      "correct_index": 2,
+      "answer": "3",
+      "explanation": "صفحة 100: من نص الكتاب — 3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 16, the equation of the plane is 10x + 5y + 4z = 20.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 20(a), the normal vector to the plane ABC is (1, −2, −1).",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 16, the intercept form is x/2 + y/4 + z/.......... = 1",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "5",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 20(a), →n = (1, −2, ..........)",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "−1",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find all the different forms of the equation of the plane that intercepts 2, 4 and 5 from the coordinate axes x, y and z respectively.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "بصورة الأجزاء المقطوعة: x/2 + y/4 + z/5 = 1. وبضرب الطرفين في المضاعف المشترك 20 نحصل على 10x + 5y + 4z = 20 وهي الصورة العامة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ١٦ صفحة ١٠٠. التصحيح: الصورتان."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Exercise 21, find the vector equation of the line of intersection of the two planes X and Y.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "→n₁ = (0, 3, 4) و→n₂ = (1, 2, 2)، فـ →d = →n₁ × →n₂ = (3(2) − 4(2), 4(1) − 0(2), 0(2) − 3(1)) = (−2, 4, −3). والنقطة (2, 0, 5) تحقق المستويين (0 + 20 = 20 و2 + 0 + 10 = 12)، فالمعادلة →r = (2, 0, 5) + t(−2, 4, −3).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ٢١(d) صفحة ١٠٠. التصحيح: الضرب الاتجاهي والنقطة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l10-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l10-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 19(a), cos θ equals:",
+      "source_pages": "page 100",
+      "options": [
+       "√102/2",
+       "2/√102",
+       "2/√6",
+       "2/√17"
+      ],
+      "correct_index": 1,
+      "answer": "2/√102",
+      "explanation": "صفحة 100: من نص الكتاب — 2/√102.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "√102/2",
+        "reason": "«√102/2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/√6",
+        "reason": "«2/√6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2/√17",
+        "reason": "«2/√17» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 20, the position vector of A is:",
+      "source_pages": "page 100",
+      "options": [
+       "(2, −1, 3)",
+       "(−1, −2, 2)",
+       "(7, −4, 2)",
+       "(0, −1, 1)"
+      ],
+      "correct_index": 3,
+      "answer": "(0, −1, 1)",
+      "explanation": "صفحة 100: من نص الكتاب — (0, −1, 1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(2, −1, 3)",
+        "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(−1, −2, 2)",
+        "reason": "«(−1, −2, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(7, −4, 2)",
+        "reason": "«(7, −4, 2)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Exercise 21, the cartesian equation of the plane X is:",
+      "source_pages": "page 100",
+      "options": [
+       "y + z = 20",
+       "3y + 4z = 20",
+       "3y − 4z = 20",
+       "x + 2y + 2z = 12"
+      ],
+      "correct_index": 1,
+      "answer": "3y + 4z = 20",
+      "explanation": "صفحة 100: من نص الكتاب — 3y + 4z = 20.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y + z = 20",
+        "reason": "«y + z = 20» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3y − 4z = 20",
+        "reason": "«3y − 4z = 20» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x + 2y + 2z = 12",
+        "reason": "«x + 2y + 2z = 12» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 21(e), the second possible value of p is:",
+      "source_pages": "page 100",
+      "options": [
+       "11/48",
+       "4",
+       "−3",
+       "48/11"
+      ],
+      "correct_index": 3,
+      "answer": "48/11",
+      "explanation": "صفحة 100: من نص الكتاب — 48/11.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11/48",
+        "reason": "«11/48» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−3",
+        "reason": "«−3» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 18, the normal vector is (−9, −19, −16).",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Exercise 20(b), the perpendicular length from D to the plane ABC is 2√6.",
+      "source_pages": "page 100",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 18, →n = (−9, −19, ..........)",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "−16",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Exercise 20(b), the perpendicular length = ..........",
+      "source_pages": "page 100",
+      "options": [],
+      "answers": "2√6",
+      "explanation": "صفحة ١٠٠."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the equation of the plane which contains the straight line L₁: →r = (0, 3, −5) + t₁(6, −2, −1) and is parallel to the straight line L₂: →r = (1, 7, −4) + t₂(1, −3, 3).",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "→d₁ = (6, −2, −1) و→d₂ = (1, −3, 3) يوازيان المستوى، فـ →n = →d₁ × →d₂ = (−9, −19, −16). والمستوى يمر بـ(0, 3, −5): −9x − 19(y − 3) − 16(z + 5) = 0، أي 9x + 19y + 16z + 23 = 0.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ١٨ صفحة ١٠٠. التصحيح: الضرب الاتجاهي ثم المعادلة."
+     }
+    },
+    {
+     "question_id": "pm-u4-l10-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l10-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Exercise 20(d), find the equation of the line of intersection of the two planes ABC and ODB.",
+      "source_pages": "page 100",
+      "options": [],
+      "correct_answer": "معادلة المستوى ABC هي x − 2y − z = 1. والمستوى ODB يمر بنقطة الأصل ومتجهه العمودي →m = →OD × →OB = (7, −4, 2) × (2, −1, 3) = (−10, −17, 1)، فمعادلته −10x − 17y + z = 0. ومتجه اتجاه خط التقاطع = →n × →m = (1, −2, −1) × (−10, −17, 1) = (−19, 9, −37)، والنقطة (2, −1, 3) تحقق المستويين، فالمعادلة →r = (2, −1, 3) + t(−19, 9, −37).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من تمرين ٢٠(d) صفحة ١٠٠. التصحيح: المستوى الثاني ثم الضرب الاتجاهي."
+     }
+    }
+   ]
+  }
+ ]
+}

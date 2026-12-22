@@ -1,0 +1,3665 @@
+{
+ "id": "pm-c2-l4",
+ "unit": "pm-c2",
+ "order": 62,
+ "type": "درس",
+ "title": "Lesson 2-2 — critical points, local extrema and the first derivative test",
+ "concept": "Calculus · النقاط الحرجة والقيم المتطرفة المحلية واختبار المشتقة الأولى.",
+ "objectives": [
+  "أن يعرّف النقطة الحرجة والنقطة الساكنة",
+  "أن يميّز القيمة العظمى من الصغرى المحلية",
+  "أن يطبّق اختبار المشتقة الأولى"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c2-l4.json",
+ "page_book": "140",
+ "source_pages": "book pages 140-141",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 140,
+   "body": [
+    "النهاردة نبدأ الدرس ٢-٢ «القيم العظمى والصغرى (القيم المتطرفة)».",
+    "سنتعلم: معنى النقطة الحرجة، ومعنى القيمة العظمى المحلية والقيمة الصغرى المحلية، واختبار المشتقة الأولى الذي يحدد نوع النقطة الحرجة.",
+    "في نهاية الدرس نطبّق كل ذلك على المثال ١."
+   ]
+  },
+  {
+   "heading": "فكّر وناقش",
+   "page": 140,
+   "body": [
+    "الشكل أمامك لمنحنى دالة f متصلة على الفترة [a, b]، وعليه ثلاث نقاط: c₁ وc₂ وc₃.",
+    "نلاحظ أن الدالة متزايدة ثم متناقصة حول c₁، ومتناقصة ثم متزايدة حول c₂، ولها «زاوية» عند c₃ (المشتقة اليمنى لا تساوي المشتقة اليسرى).",
+    "عند c₁ وعند c₂ يكون المماس أفقيًا أي f′(c) = 0، أما عند c₃ فالمشتقة غير موجودة.",
+    "الثلاث نقاط جميعًا نقاط حرجة، لكن عند c₁ وc₃ قيم عظمى محلية، وعند c₂ قيمة صغرى محلية."
+   ]
+  },
+  {
+   "heading": "تعريف النقطة الحرجة",
+   "page": 140,
+   "body": [
+    "النقطة الحرجة: إذا كانت f دالة متصلة على ]a, b[ فإن (c, f(c)) نقطة حرجة إذا كان c ∈ ]a, b[ وكان f′(c) = 0 أو f′(c) غير موجودة (أي أن f غير قابلة للاشتقاق عند x = c).",
+    "إذا كان f′(c) = 0 فتسمى النقطة الحرجة نقطة ساكنة (stationary point)، لأن المماس عندها أفقي.",
+    "في الشكل: c₁ وc₂ نقطتان ساكنتان لأن f′ = 0 عندهما، أما c₃ فنقطة حرجة لأن f غير قابلة للاشتقاق عندها."
+   ]
+  },
+  {
+   "heading": "القيمة العظمى والقيمة الصغرى المحلية",
+   "page": 140,
+   "body": [
+    "إذا كانت f دالة متصلة مجالها I وكان c ∈ I، نقول إن للدالة f قيمة عظمى محلية عند x = c إذا وُجد فترة مفتوحة ]a, b[ ⊂ I تحتوي c بحيث f(x) ≤ f(c) لكل x ∈ ]a, b[.",
+    "ونقول إن للدالة f قيمة صغرى محلية عند x = c إذا وُجدت فترة مفتوحة ]a, b[ ⊂ I تحتوي c بحيث f(x) ≥ f(c) لكل x ∈ ]a, b[.",
+    "ملاحظة من الشكل: للدالة قيمة عظمى محلية عند c₁ وعند c₃، وقيمة صغرى محلية عند c₂."
+   ]
+  },
+  {
+   "heading": "اختبار المشتقة الأولى",
+   "page": 141,
+   "body": [
+    "إذا كانت (c, f(c)) نقطة حرجة لدالة متصلة f، ووُجدت فترة مفتوحة حول c:",
+    "(١) وكان f′(x) > 0 عندما x < c وf′(x) < 0 عندما x > c، فإن f(c) قيمة عظمى محلية.",
+    "(٢) وكان f′(x) < 0 عندما x < c وf′(x) > 0 عندما x > c، فإن f(c) قيمة صغرى محلية.",
+    "(٣) وإذا لم تتغير إشارة f′ على جانبي c، فإن الدالة ليس لها قيمة عظمى ولا صغرى محلية عند c.",
+    "الخلاصة العملية: تغيّر الإشارة من + إلى − يعطي عظمى، ومن − إلى + يعطي صغرى، وعدم التغيّر يعني لا يوجد تطرف."
+   ]
+  },
+  {
+   "heading": "نظرية الشرط الضروري والمثال ١",
+   "page": 141,
+   "body": [
+    "النظرية: إذا كانت f قابلة للاشتقاق على ]a, b[ ولها قيمة عظمى محلية أو صغرى محلية عند c ∈ ]a, b[، فإن f′(c) = 0 أو f′(c) غير موجودة.",
+    "المثال ١: عيّن النقاط الحرجة للدالة f(x) = x³ + 3x² − 9x − 7.",
+    "الحل: f′(x) = 3x² + 6x − 9 = 3(x² + 2x − 3) = 3(x + 3)(x − 1).",
+    "وبما أن f′ موجودة لكل x، فالنقاط الحرجة حيث f′(x) = 0 أي عند x = −3 وعند x = 1.",
+    "والنقطتان الحركتان هما (−3, f(−3)) و(1, f(1))، وقيمتاهما f(−3) = 20 وf(1) = −12، أي (−3, 20) و(1, −12)."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 141,
+   "body": [
+    "النقطة الحرجة: c داخل المجال وf′(c) = 0 أو f′(c) غير موجودة، والنقطة الساكنة حالة خاصة فيها f′ = 0.",
+    "القيمة العظمى المحلية: f(x) ≤ f(c) في فترة مفتوحة حول c، والصغرى المحلية: f(x) ≥ f(c) في فترة مفتوحة حول c.",
+    "اختبار المشتقة الأولى: + ثم − تعطي عظمى محلية، و− ثم + تعطي صغرى محلية، وعدم تغيّر الإشارة يعني لا تطرف.",
+    "النظرية: التطرف المحلي عند نقطة داخلية يقتضي f′(c) = 0 أو عدم وجود المشتقة.",
+    "في المثال ١: f′ = 3(x + 3)(x − 1) والنقطتان الحركتان (−3, 20) و(1, −12)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c2-l4-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A point (c, f(c)) is critical when c is inside the domain and:",
+   "source_pages": "page 140",
+   "options": [
+    "f′(c) = 0 or f′(c) does not exist",
+    "f(c) = 0",
+    "f′(c) > 0",
+    "f is decreasing at c"
+   ],
+   "correct_index": 0,
+   "answer": "f′(c) = 0 or f′(c) does not exist",
+   "explanation": "تعريف النقطة الحرجة صفحة ١٤٠: c داخل المجال وf′(c)=0 أو f′(c) غير موجودة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f(c) = 0",
+     "reason": "«f(c) = 0» قيمة الدالة ليست شرطًا للنقطة الحرجة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f′(c) > 0",
+     "reason": "«f′(c) > 0» الإشارة الموجبة لا تحقق تعريف النقطة الحرجة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f is decreasing at c",
+     "reason": "«f is decreasing at c» التناقص لا علاقة له بالتعريف."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f′(c) = 0 or f′(c) does not exist",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "A critical point where f′(c) = 0 is called:",
+   "source_pages": "page 140",
+   "options": [
+    "a discontinuity",
+    "a stationary point",
+    "an end point",
+    "an inflection point"
+   ],
+   "correct_index": 1,
+   "answer": "a stationary point",
+   "explanation": "صفحة ١٤٠: النقطة الحرجة التي عندها f′(c)=0 تسمى stationary point.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a discontinuity",
+     "reason": "«a discontinuity» عدم الاتصال ليس تسمية النقطة الحرجة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "an end point",
+     "reason": "«an end point» نقطة النهاية ليست نقطة سكون."
+    },
+    {
+     "option_index": 3,
+     "option_text": "an inflection point",
+     "reason": "«an inflection point» الانعطاف يخص التقعر لا السكون."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a stationary point",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure of the lesson, f is not differentiable at:",
+   "source_pages": "page 140",
+   "options": [
+    "c₂",
+    "a",
+    "c₃",
+    "c₁"
+   ],
+   "correct_index": 2,
+   "answer": "c₃",
+   "explanation": "صفحة ١٤٠: عند c₃ الدالة متصلة وغير قابلة للاشتقاق لأن المشتقة اليمنى لا تساوي اليسرى.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "c₂",
+     "reason": "«c₂» عند c₂ المشتقة موجودة وتساوي صفرًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "a",
+     "reason": "«a» a نقطة نهاية وليست موضع السؤال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "c₁",
+     "reason": "«c₁» عند c₁ المشتقة موجودة وتساوي صفرًا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "c₃",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure of the lesson, the number of stationary points is:",
+   "source_pages": "page 140",
+   "options": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "صفحة ١٤٠: النقاط الساكنة c₁ وc₂ لأن f′(c₁)=f′(c₂)=0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» النقطتان c₁ وc₂ كلتاهما ساكنة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "«3» الثالثة c₃ غير قابلة للاشتقاق لا ساكنة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "«0» يوجد نقطتان ساكنتان على الأقل."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f has a local maximum at x = c when for all x in some open interval around c:",
+   "source_pages": "page 140",
+   "options": [
+    "f(x) ≤ f(c)",
+    "f(x) ≥ f(c)",
+    "f(x) = f(c)",
+    "f(x) < 0"
+   ],
+   "correct_index": 0,
+   "answer": "f(x) ≤ f(c)",
+   "explanation": "تعريف القيمة العظمى المحلية صفحة ١٤٠: f(x) ≤ f(c) لكل x في فترة مفتوحة حول c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f(x) ≥ f(c)",
+     "reason": "«f(x) ≥ f(c)» هذا تعريف الصغرى المحلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) = f(c)",
+     "reason": "«f(x) = f(c)» التساوي لكل x يعني دالة ثابتة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(x) < 0",
+     "reason": "«f(x) < 0» إشارة الدالة لا علاقة لها بالعظمى المحلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(x) ≤ f(c)",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f has a local minimum at x = c when for all x in some open interval around c:",
+   "source_pages": "page 140",
+   "options": [
+    "f(x) > 0",
+    "f(x) ≥ f(c)",
+    "f(x) ≤ f(c)",
+    "f(x) = f(c)"
+   ],
+   "correct_index": 1,
+   "answer": "f(x) ≥ f(c)",
+   "explanation": "تعريف القيمة الصغرى المحلية صفحة ١٤٠: f(x) ≥ f(c) لكل x في فترة مفتوحة حول c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) > 0",
+     "reason": "«f(x) > 0» إشارة الدالة لا تحدد صغرى محلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) ≤ f(c)",
+     "reason": "«f(x) ≤ f(c)» هذا تعريف العظمى المحلية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f(x) = f(c)",
+     "reason": "«f(x) = f(c)» التساوي لكل x يعني دالة ثابتة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(x) ≥ f(c)",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure, the local maximum values occur at:",
+   "source_pages": "page 141",
+   "options": [
+    "c₁ only",
+    "c₂ and c₃",
+    "c₁ and c₃",
+    "c₂ only"
+   ],
+   "correct_index": 2,
+   "answer": "c₁ and c₃",
+   "explanation": "ملاحظة صفحة ١٤١: من الشكل توجد قيم عظمى محلية عند c₁ وc₃ لأن الإشارة تتغير من + إلى −.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "c₁ only",
+     "reason": "«c₁ only» c₃ عظمى محلية أيضًا."
+    },
+    {
+     "option_index": 1,
+     "option_text": "c₂ and c₃",
+     "reason": "«c₂ and c₃» c₂ صغرى لا عظمى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "c₂ only",
+     "reason": "«c₂ only» عند c₂ صغرى محلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "c₁ and c₃",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the figure, the local minimum value occurs at:",
+   "source_pages": "page 141",
+   "options": [
+    "c₁",
+    "c₃",
+    "b",
+    "c₂"
+   ],
+   "correct_index": 3,
+   "answer": "c₂",
+   "explanation": "ملاحظة صفحة ١٤١: القيمة الصغرى المحلية عند c₂ فقط لأن الإشارة تتغير من − إلى +.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "c₁",
+     "reason": "«c₁» عند c₁ عظمى محلية."
+    },
+    {
+     "option_index": 1,
+     "option_text": "c₃",
+     "reason": "«c₃» عند c₃ عظمى محلية."
+    },
+    {
+     "option_index": 2,
+     "option_text": "b",
+     "reason": "«b» b نقطة نهاية لا قيمة صغرى محلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "c₂",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If f′(x) > 0 for x < c and f′(x) < 0 for x > c, then f(c) is:",
+   "source_pages": "page 141",
+   "options": [
+    "a local maximum",
+    "a local minimum",
+    "not an extremum",
+    "zero"
+   ],
+   "correct_index": 0,
+   "answer": "a local maximum",
+   "explanation": "اختبار المشتقة الأولى صفحة ١٤١: f′ من + إلى − يعطي قيمة عظمى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a local minimum",
+     "reason": "«a local minimum» الصغرى تقابل − ثم +."
+    },
+    {
+     "option_index": 2,
+     "option_text": "not an extremum",
+     "reason": "«not an extremum» تغير الإشارة من + إلى − يعطي عظمى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "zero",
+     "reason": "«zero» قيمة الدالة لا تُحدد من إشارة المشتقة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a local maximum",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If f′(x) < 0 for x < c and f′(x) > 0 for x > c, then f(c) is:",
+   "source_pages": "page 141",
+   "options": [
+    "undefined",
+    "a local minimum",
+    "a local maximum",
+    "not an extremum"
+   ],
+   "correct_index": 1,
+   "answer": "a local minimum",
+   "explanation": "اختبار المشتقة الأولى صفحة ١٤١: f′ من − إلى + يعطي قيمة صغرى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "undefined",
+     "reason": "«undefined» الدالة معرّفة عند c."
+    },
+    {
+     "option_index": 2,
+     "option_text": "a local maximum",
+     "reason": "«a local maximum» العظمى تقابل + ثم −."
+    },
+    {
+     "option_index": 3,
+     "option_text": "not an extremum",
+     "reason": "«not an extremum» تغير الإشارة من − إلى + يعطي صغرى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a local minimum",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If the sign of f′ does not change on both sides of c, then at c the function:",
+   "source_pages": "page 141",
+   "options": [
+    "has a local minimum",
+    "is discontinuous",
+    "has no local extremum",
+    "has a local maximum"
+   ],
+   "correct_index": 2,
+   "answer": "has no local extremum",
+   "explanation": "صفحة ١٤١ (٣): إذا لم تتغير إشارة f′ حول c فلا توجد قيمة عظمى أو صغرى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "has a local minimum",
+     "reason": "«has a local minimum» الصغرى تحتاج تغيرًا من − إلى +."
+    },
+    {
+     "option_index": 1,
+     "option_text": "is discontinuous",
+     "reason": "«is discontinuous» الشرط يتعلق بالإشارة لا بالاتصال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "has a local maximum",
+     "reason": "«has a local maximum» العظمى تحتاج تغيرًا من + إلى −."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "has no local extremum",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The first derivative test changes from + to −, which gives:",
+   "source_pages": "page 141",
+   "options": [
+    "a local minimum",
+    "no extremum",
+    "an end point",
+    "a local maximum"
+   ],
+   "correct_index": 3,
+   "answer": "a local maximum",
+   "explanation": "اختبار المشتقة الأولى صفحة ١٤١: التغير من + إلى − يعطي قيمة عظمى محلية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a local minimum",
+     "reason": "«a local minimum» الصغرى تقابل − ثم +."
+    },
+    {
+     "option_index": 1,
+     "option_text": "no extremum",
+     "reason": "«no extremum» تغير الإشارة يعني وجود قيمة متطرفة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "an end point",
+     "reason": "«an end point» نقطة النهاية ليست نتيجة الاختبار."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a local maximum",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The theorem states that a local extremum at an interior point c implies:",
+   "source_pages": "page 141",
+   "options": [
+    "f′(c) = 0 or f′(c) does not exist",
+    "f′(c) > 0",
+    "f(c) = 0",
+    "f is constant"
+   ],
+   "correct_index": 0,
+   "answer": "f′(c) = 0 or f′(c) does not exist",
+   "explanation": "نظرية صفحة ١٤١: إذا وجدت قيمة متطرفة عند c داخل ]a,b[ فإن f′(c)=0 أو غير موجودة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f′(c) > 0",
+     "reason": "«f′(c) > 0» الإشارة الموجبة لا تتحقق عند القيمة المتطرفة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(c) = 0",
+     "reason": "«f(c) = 0» قيمة الدالة ليست شرطًا للنظرية."
+    },
+    {
+     "option_index": 3,
+     "option_text": "f is constant",
+     "reason": "«f is constant» الثبات لا ينتج من وجود قيمة متطرفة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f′(c) = 0 or f′(c) does not exist",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, f′(x) equals:",
+   "source_pages": "page 141",
+   "options": [
+    "3x² − 9",
+    "3x² + 6x − 9",
+    "3x² + 6x + 9",
+    "x² + 2x − 3"
+   ],
+   "correct_index": 1,
+   "answer": "3x² + 6x − 9",
+   "explanation": "مثال ١ صفحة ١٤١: f(x)=x³+3x²−9x−7 فـf′(x)=3x²+6x−9.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3x² − 9",
+     "reason": "«3x² − 9» حد 6x من مشتقة 3x² ناقص في هذا الخيار."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3x² + 6x + 9",
+     "reason": "«3x² + 6x + 9» إشارة الحد الثابت من مشتقة −9x سالبة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "x² + 2x − 3",
+     "reason": "«x² + 2x − 3» المعامل 3 ناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3x² + 6x − 9",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, f′(x) factorises as:",
+   "source_pages": "page 141",
+   "options": [
+    "(x + 3)(x − 1)",
+    "3(x − 3)(x − 1)",
+    "3(x + 3)(x − 1)",
+    "3(x − 3)(x + 1)"
+   ],
+   "correct_index": 2,
+   "answer": "3(x + 3)(x − 1)",
+   "explanation": "مثال ١ صفحة ١٤١: 3x²+6x−9 = 3(x²+2x−3) = 3(x+3)(x−1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(x + 3)(x − 1)",
+     "reason": "«(x + 3)(x − 1)» المعامل 3 ناقص."
+    },
+    {
+     "option_index": 1,
+     "option_text": "3(x − 3)(x − 1)",
+     "reason": "«3(x − 3)(x − 1)» إشارة الجذر 3 خطأ."
+    },
+    {
+     "option_index": 3,
+     "option_text": "3(x − 3)(x + 1)",
+     "reason": "«3(x − 3)(x + 1)» إشارتا الجذرين خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "3(x + 3)(x − 1)",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, the critical values of x are:",
+   "source_pages": "page 141",
+   "options": [
+    "3 and −1",
+    "−3 only",
+    "1 only",
+    "−3 and 1"
+   ],
+   "correct_index": 3,
+   "answer": "−3 and 1",
+   "explanation": "مثال ١ صفحة ١٤١: 3(x+3)(x−1)=0 فـx=−3 أو x=1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3 and −1",
+     "reason": "«3 and −1» الإشارات مقلوبة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−3 only",
+     "reason": "«−3 only» الجذر 1 ناقص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 only",
+     "reason": "«1 only» الجذر −3 ناقص."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−3 and 1",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, f(−3) equals:",
+   "source_pages": "page 141",
+   "options": [
+    "20",
+    "−12",
+    "0",
+    "−7"
+   ],
+   "correct_index": 0,
+   "answer": "20",
+   "explanation": "مثال ١ صفحة ١٤١: f(−3) = −27 + 27 + 27 − 7 = 20.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−12",
+     "reason": "«−12» هذه قيمة f(1) لا f(−3)."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "«0» التعويض لا يعطي صفرًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−7",
+     "reason": "«−7» هذه قيمة f(0)."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "20",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, f(1) equals:",
+   "source_pages": "page 141",
+   "options": [
+    "0",
+    "−12",
+    "20",
+    "−7"
+   ],
+   "correct_index": 1,
+   "answer": "−12",
+   "explanation": "مثال ١ صفحة ١٤١: f(1) = 1 + 3 − 9 − 7 = −12.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "«0» التعويض لا يعطي صفرًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "20",
+     "reason": "«20» هذه قيمة f(−3) لا f(1)."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−7",
+     "reason": "«−7» هذه قيمة f(0)."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "−12",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, the critical points are:",
+   "source_pages": "page 141",
+   "options": [
+    "(−3, −12) and (1, 20)",
+    "(0, −7) only",
+    "(−3, 20) and (1, −12)",
+    "(3, 20) and (−1, −12)"
+   ],
+   "correct_index": 2,
+   "answer": "(−3, 20) and (1, −12)",
+   "explanation": "مثال ١ صفحة ١٤١: النقطتان الحرجتان هما (−3, f(−3)) = (−3, 20) و(1, f(1)) = (1, −12).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(−3, −12) and (1, 20)",
+     "reason": "«(−3, −12) and (1, 20)» الإحداثيان الصاديان مبدلان."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(0, −7) only",
+     "reason": "«(0, −7) only» هذه ليست نقطة حرجة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(3, 20) and (−1, −12)",
+     "reason": "«(3, 20) and (−1, −12)» إشارات الإحداثيات السينية خطأ."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(−3, 20) and (1, −12)",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 1, f′ exists for:",
+   "source_pages": "page 141",
+   "options": [
+    "x ≠ 0",
+    "x ≥ 0",
+    "x ≠ −3",
+    "every real x"
+   ],
+   "correct_index": 3,
+   "answer": "every real x",
+   "explanation": "مثال ١ صفحة ١٤١: f كثيرة حدود فهي متصلة وقابلة للاشتقاق لكل x حقيقي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x ≠ 0",
+     "reason": "«x ≠ 0» الصفر ليس استثناء."
+    },
+    {
+     "option_index": 1,
+     "option_text": "x ≥ 0",
+     "reason": "«x ≥ 0» لا قيد على مجال كثيرة الحدود."
+    },
+    {
+     "option_index": 2,
+     "option_text": "x ≠ −3",
+     "reason": "«x ≠ −3» لا استثناء في مجال الاشتقاق."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "every real x",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The function in Example 1 is:",
+   "source_pages": "page 141",
+   "options": [
+    "a polynomial of degree 3",
+    "a rational function",
+    "a root function",
+    "an exponential function"
+   ],
+   "correct_index": 0,
+   "answer": "a polynomial of degree 3",
+   "explanation": "مثال ١ صفحة ١٤١: f(x)=x³+3x²−9x−7 كثيرة حدود من الدرجة الثالثة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a rational function",
+     "reason": "«a rational function» لا يوجد كسر في الدالة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "a root function",
+     "reason": "«a root function» لا يوجد جذر في الدالة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "an exponential function",
+     "reason": "«an exponential function» لا يوجد أس في الدالة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "a polynomial of degree 3",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The tangent at a stationary point is:",
+   "source_pages": "page 140",
+   "options": [
+    "the x-axis itself",
+    "horizontal",
+    "vertical",
+    "not defined"
+   ],
+   "correct_index": 1,
+   "answer": "horizontal",
+   "explanation": "صفحة ١٤٠: عند النقطة الساكنة f′=0 فيكون المماس أفقيًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the x-axis itself",
+     "reason": "«the x-axis itself» المماس أفقي لكنه ليس محور x بالضرورة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "vertical",
+     "reason": "«vertical» المماس الرأسي عند مشتقة غير موجودة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "not defined",
+     "reason": "«not defined» المماس معرّف عند النقطة الساكنة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "horizontal",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A critical point must lie:",
+   "source_pages": "page 140",
+   "options": [
+    "outside the domain",
+    "at x = 0",
+    "inside the open interval ]a, b[",
+    "at the end point a"
+   ],
+   "correct_index": 2,
+   "answer": "inside the open interval ]a, b[",
+   "explanation": "تعريف صفحة ١٤٠: النقطة الحرجة يجب أن تكون c ∈ ]a, b[ أي داخل الفترة المفتوحة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "outside the domain",
+     "reason": "«outside the domain» يجب أن تكون داخل المجال."
+    },
+    {
+     "option_index": 1,
+     "option_text": "at x = 0",
+     "reason": "«at x = 0» لا يشترط أن تكون عند الصفر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "at the end point a",
+     "reason": "«at the end point a» نقاط النهاية ليست نقاطًا حرجة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "inside the open interval ]a, b[",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the figure, at c₁ the derivative is:",
+   "source_pages": "page 140",
+   "options": [
+    "positive",
+    "negative",
+    "undefined",
+    "zero"
+   ],
+   "correct_index": 3,
+   "answer": "zero",
+   "explanation": "صفحة ١٤٠: عند c₁ المشتقة تساوي صفرًا لأنها نقطة ساكنة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "positive",
+     "reason": "«positive» الإشارة تتغير حول c₁ فالمشتقة صفر عندها."
+    },
+    {
+     "option_index": 1,
+     "option_text": "negative",
+     "reason": "«negative» عند النقطة الساكنة المشتقة صفر لا سالبة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "undefined",
+     "reason": "«undefined» المشتقة موجودة عند c₁."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "zero",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the figure, at c₃ the right derivative:",
+   "source_pages": "page 140",
+   "options": [
+    "differs from the left derivative",
+    "equals the left derivative",
+    "is zero",
+    "is infinite"
+   ],
+   "correct_index": 0,
+   "answer": "differs from the left derivative",
+   "explanation": "صفحة ١٤٠: عند c₃ المشتقة اليمنى لا تساوي اليسرى فالدالة غير قابلة للاشتقاق.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "equals the left derivative",
+     "reason": "«equals the left derivative» لو تساوت لكانت الدالة قابلة للاشتقاق."
+    },
+    {
+     "option_index": 2,
+     "option_text": "is zero",
+     "reason": "«is zero» المشتقة اليمنى ليست صفرًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "is infinite",
+     "reason": "«is infinite» لا يذكر الكتاب لانهاية هنا."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "differs from the left derivative",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The lesson title of 2-2 is:",
+   "source_pages": "page 140",
+   "options": [
+    "Curve Sketching",
+    "Maxima and Minima (Extrema)",
+    "Increasing and Decreasing Functions",
+    "The Chain Rule"
+   ],
+   "correct_index": 1,
+   "answer": "Maxima and Minima (Extrema)",
+   "explanation": "عنوان الدرس 2-2 في صفحة ١٤٠ هو Maxima and Minima (Extrema) أي القيم العظمى والصغرى.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Curve Sketching",
+     "reason": "«Curve Sketching» هذا عنوان الدرس 2-3."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Increasing and Decreasing Functions",
+     "reason": "«Increasing and Decreasing Functions» هذا عنوان الدرس 2-1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "The Chain Rule",
+     "reason": "«The Chain Rule» هذا موضوع من وحدة التفاضل الأولى."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "Maxima and Minima (Extrema)",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The term \"extrema\" in this lesson refers to:",
+   "source_pages": "page 140",
+   "options": [
+    "points of discontinuity",
+    "end points only",
+    "maximum and minimum values",
+    "increasing intervals only"
+   ],
+   "correct_index": 2,
+   "answer": "maximum and minimum values",
+   "explanation": "مصطلحات صفحة ١٤٠: المصطلح extrema يشير إلى القيم العظمى والصغرى للدالة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "points of discontinuity",
+     "reason": "«points of discontinuity» عدم الاتصال ليس extremum."
+    },
+    {
+     "option_index": 1,
+     "option_text": "end points only",
+     "reason": "«end points only» المصطلح يشمل الداخل لا النهايات فقط."
+    },
+    {
+     "option_index": 3,
+     "option_text": "increasing intervals only",
+     "reason": "«increasing intervals only» فترات التزايد لا تساوي القيم المتطرفة."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "maximum and minimum values",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which statement about a local maximum is correct?",
+   "source_pages": "page 140",
+   "options": [
+    "f(c) is the greatest value on the whole domain",
+    "f′(c) must be positive",
+    "c must be an end point",
+    "f(c) is greater than or equal to nearby values"
+   ],
+   "correct_index": 3,
+   "answer": "f(c) is greater than or equal to nearby values",
+   "explanation": "تعريف صفحة ١٤٠: القيمة العظمى المحلية تكون أكبر من أو تساوي القيم المجاورة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(c) is the greatest value on the whole domain",
+     "reason": "«f(c) is the greatest value on the whole domain» هذه العظمى المطلقة لا المحلية."
+    },
+    {
+     "option_index": 1,
+     "option_text": "f′(c) must be positive",
+     "reason": "«f′(c) must be positive» عند العظمى المحلية f′ قد تكون صفرًا أو غير موجودة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "c must be an end point",
+     "reason": "«c must be an end point» العظمى المحلية عند نقطة داخلية."
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "f(c) is greater than or equal to nearby values",
+    "page": "140"
+   }
+  },
+  {
+   "id": "pm-c2-l4-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A stationary point is a critical point where f′(c) = 0.",
+   "source_pages": "page 140",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the figure, f is not differentiable at c₃.",
+   "source_pages": "page 140",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "At a local minimum, f(x) ≥ f(c) for all x in some open interval around c.",
+   "source_pages": "page 140",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the figure, there is a local minimum at c₁.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "العظمى المحلية عند c₁، صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f′ changes from + to − at c, then f(c) is a local maximum.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f′ does not change sign at c, the function has a local extremum at c.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "لا يوجد تطرف، صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The theorem requires f to be differentiable on ]a, b[.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1, f′(x) = 3(x + 3)(x − 1).",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1, x = 3 is a critical value.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "القيم −3 و1، صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 1, f(−3) = 20.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A local maximum value is always the greatest value of the function on its domain.",
+   "source_pages": "page 140",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "هي عظمى محلية فقط، صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The point (1, −12) is a critical point of the function in Example 1.",
+   "source_pages": "page 141",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A critical point with f′(c) = 0 is called a .......... point.",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": "stationary",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the figure, the non-differentiable point is c..........",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": "3",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The number of stationary points in the figure is ..........",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "At a local maximum: f(x) ≤ f(c) for all x in an open interval around ..........",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": "c",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The local minimum in the figure occurs at c..........",
+   "source_pages": "page 140",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ١٤٠."
+  },
+  {
+   "id": "pm-c2-l4-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "First derivative test: f′ changes from .......... to − at a local maximum.",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "+",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "First derivative test: f′ changes from − to .......... at a local minimum.",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "+",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 1: f′(x) = 3(x + 3)(x − ..........)",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 1: f(−3) = ..........",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "20",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 1: f(1) = ..........",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "−12",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Example 1: the critical points are (−3, 20) and (1, ..........)",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "−12",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The theorem says f′(c) = 0 or f′(c) does not ..........",
+   "source_pages": "page 141",
+   "options": [],
+   "answers": "exist",
+   "explanation": "صفحة ١٤١."
+  },
+  {
+   "id": "pm-c2-l4-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Define the critical point of a continuous function f on ]a, b[, and give the two cases in which a point is critical.",
+   "source_pages": "page 140",
+   "options": [],
+   "correct_answer": "(c, f(c)) نقطة حرجة إذا كان c ∈ ]a, b[ وكان f′(c) = 0 أو f′(c) غير موجودة (f غير قابلة للاشتقاق عند c). والحالة الأولى تسمى نقطة ساكنة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٠. التصحيح: الشرطان."
+  },
+  {
+   "id": "pm-c2-l4-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the definition of a local maximum value and a local minimum value at x = c.",
+   "source_pages": "page 140",
+   "options": [],
+   "correct_answer": "للدالة قيمة عظمى محلية عند x = c إذا وُجدت فترة مفتوحة ]a, b[ ⊂ I تحتوي c بحيث f(x) ≤ f(c) لكل x ∈ ]a, b[، وقيمة صغرى محلية إذا كان f(x) ≥ f(c) لكل x ∈ ]a, b[.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٠. التصحيح: المتباينتان."
+  },
+  {
+   "id": "pm-c2-l4-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the three cases of the first derivative test.",
+   "source_pages": "page 141",
+   "options": [],
+   "correct_answer": "(١) f′ > 0 قبل c وf′ < 0 بعدها ⇒ f(c) عظمى محلية. (٢) f′ < 0 قبل c وf′ > 0 بعدها ⇒ f(c) صغرى محلية. (٣) إذا لم تتغير إشارة f′ على جانبي c فلا يوجد تطرف محلي عند c.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤١. التصحيح: الحالات الثلاث."
+  },
+  {
+   "id": "pm-c2-l4-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the theorem that links a local extremum at an interior point with the derivative.",
+   "source_pages": "page 141",
+   "options": [],
+   "correct_answer": "إذا كانت f قابلة للاشتقاق على ]a, b[ ولها قيمة عظمى محلية أو صغرى محلية عند c ∈ ]a, b[، فإن f′(c) = 0 أو f′(c) غير موجودة.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤١. التصحيح: الشرطان."
+  },
+  {
+   "id": "pm-c2-l4-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the critical points of f(x) = x³ + 3x² − 9x − 7.",
+   "source_pages": "page 141",
+   "options": [],
+   "correct_answer": "f′(x) = 3x² + 6x − 9 = 3(x + 3)(x − 1). وبما أن f′ موجودة لكل x فالنقاط الحرجة عند f′ = 0 أي x = −3 وx = 1. وf(−3) = 20 وf(1) = −12، فالنقطتان (−3, 20) و(1, −12).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤١. التصحيح: النقطتان وقيمتاهما."
+  },
+  {
+   "id": "pm-c2-l4-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Why are the points of the figure at c₁, c₂ and c₃ all critical points?",
+   "source_pages": "page 140",
+   "options": [],
+   "correct_answer": "c₁ وc₂ لأن f′(c) = 0 عندهما (مماس أفقي)، وc₃ لأن الدالة غير قابلة للاشتقاق عندها (المشتقة اليمنى لا تساوي اليسرى)، وكلاهما داخل المجال.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٠. التصحيح: الحالتان."
+  },
+  {
+   "id": "pm-c2-l4-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "A student says the tangent at c₃ in the figure is horizontal. Correct the statement.",
+   "source_pages": "page 140",
+   "options": [],
+   "correct_answer": "المماس الأفقي يكون عند النقاط الساكنة حيث f′ = 0 أي عند c₁ وc₂. أما عند c₃ فالمشتقة غير موجودة ولا يوجد مماس وحيد للدالة عندها.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤٠. التصحيح: التفريق بين الحالتين."
+  },
+  {
+   "id": "pm-c2-l4-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Use the first derivative test to say what happens at a critical point where f′ changes from − to +.",
+   "source_pages": "page 141",
+   "options": [],
+   "correct_answer": "f(c) قيمة صغرى محلية، لأن الدالة متناقصة قبل c ومتزايدة بعده، فتكون قيمتها عند c أصغر من القيم المجاورة على جانبيها.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ١٤١. التصحيح: صغرى محلية مع التعليل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c2-l4-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A point (c, f(c)) is critical when c is inside the domain and:",
+      "source_pages": "page 140",
+      "options": [
+       "f′(c) = 0 or f′(c) does not exist",
+       "f(c) = 0",
+       "f′(c) > 0",
+       "f is decreasing at c"
+      ],
+      "correct_index": 0,
+      "answer": "f′(c) = 0 or f′(c) does not exist",
+      "explanation": "تعريف النقطة الحرجة صفحة ١٤٠: c داخل المجال وf′(c)=0 أو f′(c) غير موجودة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f(c) = 0",
+        "reason": "«f(c) = 0» قيمة الدالة ليست شرطًا للنقطة الحرجة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f′(c) > 0",
+        "reason": "«f′(c) > 0» الإشارة الموجبة لا تحقق تعريف النقطة الحرجة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f is decreasing at c",
+        "reason": "«f is decreasing at c» التناقص لا علاقة له بالتعريف."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f′(c) = 0 or f′(c) does not exist",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure, the local maximum values occur at:",
+      "source_pages": "page 141",
+      "options": [
+       "c₁ only",
+       "c₂ and c₃",
+       "c₁ and c₃",
+       "c₂ only"
+      ],
+      "correct_index": 2,
+      "answer": "c₁ and c₃",
+      "explanation": "ملاحظة صفحة ١٤١: من الشكل توجد قيم عظمى محلية عند c₁ وc₃ لأن الإشارة تتغير من + إلى −.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "c₁ only",
+        "reason": "«c₁ only» c₃ عظمى محلية أيضًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "c₂ and c₃",
+        "reason": "«c₂ and c₃» c₂ صغرى لا عظمى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "c₂ only",
+        "reason": "«c₂ only» عند c₂ صغرى محلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "c₁ and c₃",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The theorem states that a local extremum at an interior point c implies:",
+      "source_pages": "page 141",
+      "options": [
+       "f′(c) = 0 or f′(c) does not exist",
+       "f′(c) > 0",
+       "f(c) = 0",
+       "f is constant"
+      ],
+      "correct_index": 0,
+      "answer": "f′(c) = 0 or f′(c) does not exist",
+      "explanation": "نظرية صفحة ١٤١: إذا وجدت قيمة متطرفة عند c داخل ]a,b[ فإن f′(c)=0 أو غير موجودة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f′(c) > 0",
+        "reason": "«f′(c) > 0» الإشارة الموجبة لا تتحقق عند القيمة المتطرفة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(c) = 0",
+        "reason": "«f(c) = 0» قيمة الدالة ليست شرطًا للنظرية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f is constant",
+        "reason": "«f is constant» الثبات لا ينتج من وجود قيمة متطرفة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f′(c) = 0 or f′(c) does not exist",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, the critical points are:",
+      "source_pages": "page 141",
+      "options": [
+       "(−3, −12) and (1, 20)",
+       "(0, −7) only",
+       "(−3, 20) and (1, −12)",
+       "(3, 20) and (−1, −12)"
+      ],
+      "correct_index": 2,
+      "answer": "(−3, 20) and (1, −12)",
+      "explanation": "مثال ١ صفحة ١٤١: النقطتان الحرجتان هما (−3, f(−3)) = (−3, 20) و(1, f(1)) = (1, −12).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(−3, −12) and (1, 20)",
+        "reason": "«(−3, −12) and (1, 20)» الإحداثيان الصاديان مبدلان."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(0, −7) only",
+        "reason": "«(0, −7) only» هذه ليست نقطة حرجة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(3, 20) and (−1, −12)",
+        "reason": "«(3, 20) and (−1, −12)» إشارات الإحداثيات السينية خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(−3, 20) and (1, −12)",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the figure, at c₃ the right derivative:",
+      "source_pages": "page 140",
+      "options": [
+       "differs from the left derivative",
+       "equals the left derivative",
+       "is zero",
+       "is infinite"
+      ],
+      "correct_index": 0,
+      "answer": "differs from the left derivative",
+      "explanation": "صفحة ١٤٠: عند c₃ المشتقة اليمنى لا تساوي اليسرى فالدالة غير قابلة للاشتقاق.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "equals the left derivative",
+        "reason": "«equals the left derivative» لو تساوت لكانت الدالة قابلة للاشتقاق."
+       },
+       {
+        "option_index": 2,
+        "option_text": "is zero",
+        "reason": "«is zero» المشتقة اليمنى ليست صفرًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "is infinite",
+        "reason": "«is infinite» لا يذكر الكتاب لانهاية هنا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "differs from the left derivative",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "At a local minimum, f(x) ≥ f(c) for all x in some open interval around c.",
+      "source_pages": "page 140",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1, x = 3 is a critical value.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "القيم −3 و1، صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The number of stationary points in the figure is ..........",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 1: f(−3) = ..........",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "20",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the three cases of the first derivative test.",
+      "source_pages": "page 141",
+      "options": [],
+      "correct_answer": "(١) f′ > 0 قبل c وf′ < 0 بعدها ⇒ f(c) عظمى محلية. (٢) f′ < 0 قبل c وf′ > 0 بعدها ⇒ f(c) صغرى محلية. (٣) إذا لم تتغير إشارة f′ على جانبي c فلا يوجد تطرف محلي عند c.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤١. التصحيح: الحالات الثلاث."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l4-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "A critical point where f′(c) = 0 is called:",
+      "source_pages": "page 140",
+      "options": [
+       "a discontinuity",
+       "a stationary point",
+       "an end point",
+       "an inflection point"
+      ],
+      "correct_index": 1,
+      "answer": "a stationary point",
+      "explanation": "صفحة ١٤٠: النقطة الحرجة التي عندها f′(c)=0 تسمى stationary point.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a discontinuity",
+        "reason": "«a discontinuity» عدم الاتصال ليس تسمية النقطة الحرجة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "an end point",
+        "reason": "«an end point» نقطة النهاية ليست نقطة سكون."
+       },
+       {
+        "option_index": 3,
+        "option_text": "an inflection point",
+        "reason": "«an inflection point» الانعطاف يخص التقعر لا السكون."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a stationary point",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure, the local minimum value occurs at:",
+      "source_pages": "page 141",
+      "options": [
+       "c₁",
+       "c₃",
+       "b",
+       "c₂"
+      ],
+      "correct_index": 3,
+      "answer": "c₂",
+      "explanation": "ملاحظة صفحة ١٤١: القيمة الصغرى المحلية عند c₂ فقط لأن الإشارة تتغير من − إلى +.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "c₁",
+        "reason": "«c₁» عند c₁ عظمى محلية."
+       },
+       {
+        "option_index": 1,
+        "option_text": "c₃",
+        "reason": "«c₃» عند c₃ عظمى محلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "b",
+        "reason": "«b» b نقطة نهاية لا قيمة صغرى محلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "c₂",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, f′(x) equals:",
+      "source_pages": "page 141",
+      "options": [
+       "3x² − 9",
+       "3x² + 6x − 9",
+       "3x² + 6x + 9",
+       "x² + 2x − 3"
+      ],
+      "correct_index": 1,
+      "answer": "3x² + 6x − 9",
+      "explanation": "مثال ١ صفحة ١٤١: f(x)=x³+3x²−9x−7 فـf′(x)=3x²+6x−9.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3x² − 9",
+        "reason": "«3x² − 9» حد 6x من مشتقة 3x² ناقص في هذا الخيار."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3x² + 6x + 9",
+        "reason": "«3x² + 6x + 9» إشارة الحد الثابت من مشتقة −9x سالبة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "x² + 2x − 3",
+        "reason": "«x² + 2x − 3» المعامل 3 ناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3x² + 6x − 9",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, f′ exists for:",
+      "source_pages": "page 141",
+      "options": [
+       "x ≠ 0",
+       "x ≥ 0",
+       "x ≠ −3",
+       "every real x"
+      ],
+      "correct_index": 3,
+      "answer": "every real x",
+      "explanation": "مثال ١ صفحة ١٤١: f كثيرة حدود فهي متصلة وقابلة للاشتقاق لكل x حقيقي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x ≠ 0",
+        "reason": "«x ≠ 0» الصفر ليس استثناء."
+       },
+       {
+        "option_index": 1,
+        "option_text": "x ≥ 0",
+        "reason": "«x ≥ 0» لا قيد على مجال كثيرة الحدود."
+       },
+       {
+        "option_index": 2,
+        "option_text": "x ≠ −3",
+        "reason": "«x ≠ −3» لا استثناء في مجال الاشتقاق."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "every real x",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The lesson title of 2-2 is:",
+      "source_pages": "page 140",
+      "options": [
+       "Curve Sketching",
+       "Maxima and Minima (Extrema)",
+       "Increasing and Decreasing Functions",
+       "The Chain Rule"
+      ],
+      "correct_index": 1,
+      "answer": "Maxima and Minima (Extrema)",
+      "explanation": "عنوان الدرس 2-2 في صفحة ١٤٠ هو Maxima and Minima (Extrema) أي القيم العظمى والصغرى.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Curve Sketching",
+        "reason": "«Curve Sketching» هذا عنوان الدرس 2-3."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Increasing and Decreasing Functions",
+        "reason": "«Increasing and Decreasing Functions» هذا عنوان الدرس 2-1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "The Chain Rule",
+        "reason": "«The Chain Rule» هذا موضوع من وحدة التفاضل الأولى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "Maxima and Minima (Extrema)",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the figure, there is a local minimum at c₁.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "العظمى المحلية عند c₁، صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1, f(−3) = 20.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "At a local maximum: f(x) ≤ f(c) for all x in an open interval around ..........",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": "c",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 1: f(1) = ..........",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "−12",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the theorem that links a local extremum at an interior point with the derivative.",
+      "source_pages": "page 141",
+      "options": [],
+      "correct_answer": "إذا كانت f قابلة للاشتقاق على ]a, b[ ولها قيمة عظمى محلية أو صغرى محلية عند c ∈ ]a, b[، فإن f′(c) = 0 أو f′(c) غير موجودة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤١. التصحيح: الشرطان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l4-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure of the lesson, f is not differentiable at:",
+      "source_pages": "page 140",
+      "options": [
+       "c₂",
+       "a",
+       "c₃",
+       "c₁"
+      ],
+      "correct_index": 2,
+      "answer": "c₃",
+      "explanation": "صفحة ١٤٠: عند c₃ الدالة متصلة وغير قابلة للاشتقاق لأن المشتقة اليمنى لا تساوي اليسرى.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "c₂",
+        "reason": "«c₂» عند c₂ المشتقة موجودة وتساوي صفرًا."
+       },
+       {
+        "option_index": 1,
+        "option_text": "a",
+        "reason": "«a» a نقطة نهاية وليست موضع السؤال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "c₁",
+        "reason": "«c₁» عند c₁ المشتقة موجودة وتساوي صفرًا."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "c₃",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If f′(x) > 0 for x < c and f′(x) < 0 for x > c, then f(c) is:",
+      "source_pages": "page 141",
+      "options": [
+       "a local maximum",
+       "a local minimum",
+       "not an extremum",
+       "zero"
+      ],
+      "correct_index": 0,
+      "answer": "a local maximum",
+      "explanation": "اختبار المشتقة الأولى صفحة ١٤١: f′ من + إلى − يعطي قيمة عظمى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a local minimum",
+        "reason": "«a local minimum» الصغرى تقابل − ثم +."
+       },
+       {
+        "option_index": 2,
+        "option_text": "not an extremum",
+        "reason": "«not an extremum» تغير الإشارة من + إلى − يعطي عظمى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "zero",
+        "reason": "«zero» قيمة الدالة لا تُحدد من إشارة المشتقة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a local maximum",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, f′(x) factorises as:",
+      "source_pages": "page 141",
+      "options": [
+       "(x + 3)(x − 1)",
+       "3(x − 3)(x − 1)",
+       "3(x + 3)(x − 1)",
+       "3(x − 3)(x + 1)"
+      ],
+      "correct_index": 2,
+      "answer": "3(x + 3)(x − 1)",
+      "explanation": "مثال ١ صفحة ١٤١: 3x²+6x−9 = 3(x²+2x−3) = 3(x+3)(x−1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(x + 3)(x − 1)",
+        "reason": "«(x + 3)(x − 1)» المعامل 3 ناقص."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3(x − 3)(x − 1)",
+        "reason": "«3(x − 3)(x − 1)» إشارة الجذر 3 خطأ."
+       },
+       {
+        "option_index": 3,
+        "option_text": "3(x − 3)(x + 1)",
+        "reason": "«3(x − 3)(x + 1)» إشارتا الجذرين خطأ."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "3(x + 3)(x − 1)",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The function in Example 1 is:",
+      "source_pages": "page 141",
+      "options": [
+       "a polynomial of degree 3",
+       "a rational function",
+       "a root function",
+       "an exponential function"
+      ],
+      "correct_index": 0,
+      "answer": "a polynomial of degree 3",
+      "explanation": "مثال ١ صفحة ١٤١: f(x)=x³+3x²−9x−7 كثيرة حدود من الدرجة الثالثة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a rational function",
+        "reason": "«a rational function» لا يوجد كسر في الدالة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "a root function",
+        "reason": "«a root function» لا يوجد جذر في الدالة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "an exponential function",
+        "reason": "«an exponential function» لا يوجد أس في الدالة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a polynomial of degree 3",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The term \"extrema\" in this lesson refers to:",
+      "source_pages": "page 140",
+      "options": [
+       "points of discontinuity",
+       "end points only",
+       "maximum and minimum values",
+       "increasing intervals only"
+      ],
+      "correct_index": 2,
+      "answer": "maximum and minimum values",
+      "explanation": "مصطلحات صفحة ١٤٠: المصطلح extrema يشير إلى القيم العظمى والصغرى للدالة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "points of discontinuity",
+        "reason": "«points of discontinuity» عدم الاتصال ليس extremum."
+       },
+       {
+        "option_index": 1,
+        "option_text": "end points only",
+        "reason": "«end points only» المصطلح يشمل الداخل لا النهايات فقط."
+       },
+       {
+        "option_index": 3,
+        "option_text": "increasing intervals only",
+        "reason": "«increasing intervals only» فترات التزايد لا تساوي القيم المتطرفة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "maximum and minimum values",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f′ changes from + to − at c, then f(c) is a local maximum.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A local maximum value is always the greatest value of the function on its domain.",
+      "source_pages": "page 140",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "هي عظمى محلية فقط، صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The local minimum in the figure occurs at c..........",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 1: the critical points are (−3, 20) and (1, ..........)",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "−12",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the critical points of f(x) = x³ + 3x² − 9x − 7.",
+      "source_pages": "page 141",
+      "options": [],
+      "correct_answer": "f′(x) = 3x² + 6x − 9 = 3(x + 3)(x − 1). وبما أن f′ موجودة لكل x فالنقاط الحرجة عند f′ = 0 أي x = −3 وx = 1. وf(−3) = 20 وf(1) = −12، فالنقطتان (−3, 20) و(1, −12).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤١. التصحيح: النقطتان وقيمتاهما."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l4-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the figure of the lesson, the number of stationary points is:",
+      "source_pages": "page 140",
+      "options": [
+       "1",
+       "3",
+       "0",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "صفحة ١٤٠: النقاط الساكنة c₁ وc₂ لأن f′(c₁)=f′(c₂)=0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» النقطتان c₁ وc₂ كلتاهما ساكنة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "«3» الثالثة c₃ غير قابلة للاشتقاق لا ساكنة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "«0» يوجد نقطتان ساكنتان على الأقل."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If f′(x) < 0 for x < c and f′(x) > 0 for x > c, then f(c) is:",
+      "source_pages": "page 141",
+      "options": [
+       "undefined",
+       "a local minimum",
+       "a local maximum",
+       "not an extremum"
+      ],
+      "correct_index": 1,
+      "answer": "a local minimum",
+      "explanation": "اختبار المشتقة الأولى صفحة ١٤١: f′ من − إلى + يعطي قيمة صغرى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "undefined",
+        "reason": "«undefined» الدالة معرّفة عند c."
+       },
+       {
+        "option_index": 2,
+        "option_text": "a local maximum",
+        "reason": "«a local maximum» العظمى تقابل + ثم −."
+       },
+       {
+        "option_index": 3,
+        "option_text": "not an extremum",
+        "reason": "«not an extremum» تغير الإشارة من − إلى + يعطي صغرى."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a local minimum",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, the critical values of x are:",
+      "source_pages": "page 141",
+      "options": [
+       "3 and −1",
+       "−3 only",
+       "1 only",
+       "−3 and 1"
+      ],
+      "correct_index": 3,
+      "answer": "−3 and 1",
+      "explanation": "مثال ١ صفحة ١٤١: 3(x+3)(x−1)=0 فـx=−3 أو x=1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3 and −1",
+        "reason": "«3 and −1» الإشارات مقلوبة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−3 only",
+        "reason": "«−3 only» الجذر 1 ناقص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 only",
+        "reason": "«1 only» الجذر −3 ناقص."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−3 and 1",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The tangent at a stationary point is:",
+      "source_pages": "page 140",
+      "options": [
+       "the x-axis itself",
+       "horizontal",
+       "vertical",
+       "not defined"
+      ],
+      "correct_index": 1,
+      "answer": "horizontal",
+      "explanation": "صفحة ١٤٠: عند النقطة الساكنة f′=0 فيكون المماس أفقيًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the x-axis itself",
+        "reason": "«the x-axis itself» المماس أفقي لكنه ليس محور x بالضرورة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "vertical",
+        "reason": "«vertical» المماس الرأسي عند مشتقة غير موجودة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "not defined",
+        "reason": "«not defined» المماس معرّف عند النقطة الساكنة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "horizontal",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which statement about a local maximum is correct?",
+      "source_pages": "page 140",
+      "options": [
+       "f(c) is the greatest value on the whole domain",
+       "f′(c) must be positive",
+       "c must be an end point",
+       "f(c) is greater than or equal to nearby values"
+      ],
+      "correct_index": 3,
+      "answer": "f(c) is greater than or equal to nearby values",
+      "explanation": "تعريف صفحة ١٤٠: القيمة العظمى المحلية تكون أكبر من أو تساوي القيم المجاورة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(c) is the greatest value on the whole domain",
+        "reason": "«f(c) is the greatest value on the whole domain» هذه العظمى المطلقة لا المحلية."
+       },
+       {
+        "option_index": 1,
+        "option_text": "f′(c) must be positive",
+        "reason": "«f′(c) must be positive» عند العظمى المحلية f′ قد تكون صفرًا أو غير موجودة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "c must be an end point",
+        "reason": "«c must be an end point» العظمى المحلية عند نقطة داخلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(c) is greater than or equal to nearby values",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f′ does not change sign at c, the function has a local extremum at c.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "لا يوجد تطرف، صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The point (1, −12) is a critical point of the function in Example 1.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "First derivative test: f′ changes from .......... to − at a local maximum.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "+",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The theorem says f′(c) = 0 or f′(c) does not ..........",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "exist",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Why are the points of the figure at c₁, c₂ and c₃ all critical points?",
+      "source_pages": "page 140",
+      "options": [],
+      "correct_answer": "c₁ وc₂ لأن f′(c) = 0 عندهما (مماس أفقي)، وc₃ لأن الدالة غير قابلة للاشتقاق عندها (المشتقة اليمنى لا تساوي اليسرى)، وكلاهما داخل المجال.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٠. التصحيح: الحالتان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l4-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f has a local maximum at x = c when for all x in some open interval around c:",
+      "source_pages": "page 140",
+      "options": [
+       "f(x) ≤ f(c)",
+       "f(x) ≥ f(c)",
+       "f(x) = f(c)",
+       "f(x) < 0"
+      ],
+      "correct_index": 0,
+      "answer": "f(x) ≤ f(c)",
+      "explanation": "تعريف القيمة العظمى المحلية صفحة ١٤٠: f(x) ≤ f(c) لكل x في فترة مفتوحة حول c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f(x) ≥ f(c)",
+        "reason": "«f(x) ≥ f(c)» هذا تعريف الصغرى المحلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) = f(c)",
+        "reason": "«f(x) = f(c)» التساوي لكل x يعني دالة ثابتة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(x) < 0",
+        "reason": "«f(x) < 0» إشارة الدالة لا علاقة لها بالعظمى المحلية."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(x) ≤ f(c)",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If the sign of f′ does not change on both sides of c, then at c the function:",
+      "source_pages": "page 141",
+      "options": [
+       "has a local minimum",
+       "is discontinuous",
+       "has no local extremum",
+       "has a local maximum"
+      ],
+      "correct_index": 2,
+      "answer": "has no local extremum",
+      "explanation": "صفحة ١٤١ (٣): إذا لم تتغير إشارة f′ حول c فلا توجد قيمة عظمى أو صغرى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "has a local minimum",
+        "reason": "«has a local minimum» الصغرى تحتاج تغيرًا من − إلى +."
+       },
+       {
+        "option_index": 1,
+        "option_text": "is discontinuous",
+        "reason": "«is discontinuous» الشرط يتعلق بالإشارة لا بالاتصال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "has a local maximum",
+        "reason": "«has a local maximum» العظمى تحتاج تغيرًا من + إلى −."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "has no local extremum",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, f(−3) equals:",
+      "source_pages": "page 141",
+      "options": [
+       "20",
+       "−12",
+       "0",
+       "−7"
+      ],
+      "correct_index": 0,
+      "answer": "20",
+      "explanation": "مثال ١ صفحة ١٤١: f(−3) = −27 + 27 + 27 − 7 = 20.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−12",
+        "reason": "«−12» هذه قيمة f(1) لا f(−3)."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "«0» التعويض لا يعطي صفرًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−7",
+        "reason": "«−7» هذه قيمة f(0)."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "20",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A critical point must lie:",
+      "source_pages": "page 140",
+      "options": [
+       "outside the domain",
+       "at x = 0",
+       "inside the open interval ]a, b[",
+       "at the end point a"
+      ],
+      "correct_index": 2,
+      "answer": "inside the open interval ]a, b[",
+      "explanation": "تعريف صفحة ١٤٠: النقطة الحرجة يجب أن تكون c ∈ ]a, b[ أي داخل الفترة المفتوحة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "outside the domain",
+        "reason": "«outside the domain» يجب أن تكون داخل المجال."
+       },
+       {
+        "option_index": 1,
+        "option_text": "at x = 0",
+        "reason": "«at x = 0» لا يشترط أن تكون عند الصفر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "at the end point a",
+        "reason": "«at the end point a» نقاط النهاية ليست نقاطًا حرجة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "inside the open interval ]a, b[",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A stationary point is a critical point where f′(c) = 0.",
+      "source_pages": "page 140",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The theorem requires f to be differentiable on ]a, b[.",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A critical point with f′(c) = 0 is called a .......... point.",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": "stationary",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "First derivative test: f′ changes from − to .......... at a local minimum.",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "+",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Define the critical point of a continuous function f on ]a, b[, and give the two cases in which a point is critical.",
+      "source_pages": "page 140",
+      "options": [],
+      "correct_answer": "(c, f(c)) نقطة حرجة إذا كان c ∈ ]a, b[ وكان f′(c) = 0 أو f′(c) غير موجودة (f غير قابلة للاشتقاق عند c). والحالة الأولى تسمى نقطة ساكنة.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٠. التصحيح: الشرطان."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "A student says the tangent at c₃ in the figure is horizontal. Correct the statement.",
+      "source_pages": "page 140",
+      "options": [],
+      "correct_answer": "المماس الأفقي يكون عند النقاط الساكنة حيث f′ = 0 أي عند c₁ وc₂. أما عند c₃ فالمشتقة غير موجودة ولا يوجد مماس وحيد للدالة عندها.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٠. التصحيح: التفريق بين الحالتين."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c2-l4-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c2-l4-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f has a local minimum at x = c when for all x in some open interval around c:",
+      "source_pages": "page 140",
+      "options": [
+       "f(x) > 0",
+       "f(x) ≥ f(c)",
+       "f(x) ≤ f(c)",
+       "f(x) = f(c)"
+      ],
+      "correct_index": 1,
+      "answer": "f(x) ≥ f(c)",
+      "explanation": "تعريف القيمة الصغرى المحلية صفحة ١٤٠: f(x) ≥ f(c) لكل x في فترة مفتوحة حول c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) > 0",
+        "reason": "«f(x) > 0» إشارة الدالة لا تحدد صغرى محلية."
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) ≤ f(c)",
+        "reason": "«f(x) ≤ f(c)» هذا تعريف العظمى المحلية."
+       },
+       {
+        "option_index": 3,
+        "option_text": "f(x) = f(c)",
+        "reason": "«f(x) = f(c)» التساوي لكل x يعني دالة ثابتة."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "f(x) ≥ f(c)",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The first derivative test changes from + to −, which gives:",
+      "source_pages": "page 141",
+      "options": [
+       "a local minimum",
+       "no extremum",
+       "an end point",
+       "a local maximum"
+      ],
+      "correct_index": 3,
+      "answer": "a local maximum",
+      "explanation": "اختبار المشتقة الأولى صفحة ١٤١: التغير من + إلى − يعطي قيمة عظمى محلية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a local minimum",
+        "reason": "«a local minimum» الصغرى تقابل − ثم +."
+       },
+       {
+        "option_index": 1,
+        "option_text": "no extremum",
+        "reason": "«no extremum» تغير الإشارة يعني وجود قيمة متطرفة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "an end point",
+        "reason": "«an end point» نقطة النهاية ليست نتيجة الاختبار."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "a local maximum",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 1, f(1) equals:",
+      "source_pages": "page 141",
+      "options": [
+       "0",
+       "−12",
+       "20",
+       "−7"
+      ],
+      "correct_index": 1,
+      "answer": "−12",
+      "explanation": "مثال ١ صفحة ١٤١: f(1) = 1 + 3 − 9 − 7 = −12.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "«0» التعويض لا يعطي صفرًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "20",
+        "reason": "«20» هذه قيمة f(−3) لا f(1)."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−7",
+        "reason": "«−7» هذه قيمة f(0)."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "−12",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the figure, at c₁ the derivative is:",
+      "source_pages": "page 140",
+      "options": [
+       "positive",
+       "negative",
+       "undefined",
+       "zero"
+      ],
+      "correct_index": 3,
+      "answer": "zero",
+      "explanation": "صفحة ١٤٠: عند c₁ المشتقة تساوي صفرًا لأنها نقطة ساكنة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "positive",
+        "reason": "«positive» الإشارة تتغير حول c₁ فالمشتقة صفر عندها."
+       },
+       {
+        "option_index": 1,
+        "option_text": "negative",
+        "reason": "«negative» عند النقطة الساكنة المشتقة صفر لا سالبة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "undefined",
+        "reason": "«undefined» المشتقة موجودة عند c₁."
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "zero",
+       "page": "140"
+      }
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the figure, f is not differentiable at c₃.",
+      "source_pages": "page 140",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 1, f′(x) = 3(x + 3)(x − 1).",
+      "source_pages": "page 141",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the figure, the non-differentiable point is c..........",
+      "source_pages": "page 140",
+      "options": [],
+      "answers": "3",
+      "explanation": "صفحة ١٤٠."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Example 1: f′(x) = 3(x + 3)(x − ..........)",
+      "source_pages": "page 141",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ١٤١."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the definition of a local maximum value and a local minimum value at x = c.",
+      "source_pages": "page 140",
+      "options": [],
+      "correct_answer": "للدالة قيمة عظمى محلية عند x = c إذا وُجدت فترة مفتوحة ]a, b[ ⊂ I تحتوي c بحيث f(x) ≤ f(c) لكل x ∈ ]a, b[، وقيمة صغرى محلية إذا كان f(x) ≥ f(c) لكل x ∈ ]a, b[.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤٠. التصحيح: المتباينتان."
+     }
+    },
+    {
+     "question_id": "pm-c2-l4-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c2-l4-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Use the first derivative test to say what happens at a critical point where f′ changes from − to +.",
+      "source_pages": "page 141",
+      "options": [],
+      "correct_answer": "f(c) قيمة صغرى محلية، لأن الدالة متناقصة قبل c ومتزايدة بعده، فتكون قيمتها عند c أصغر من القيم المجاورة على جانبيها.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ١٤١. التصحيح: صغرى محلية مع التعليل."
+     }
+    }
+   ]
+  }
+ ]
+}

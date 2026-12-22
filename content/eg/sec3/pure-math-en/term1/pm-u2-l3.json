@@ -1,0 +1,3388 @@
+{
+ "id": "pm-u2-l3",
+ "unit": "pm-u2",
+ "order": 10,
+ "type": "درس",
+ "title": "Powers of a complex number and the exponential (Euler) form",
+ "concept": "Algebra · Unit Two · Lesson 2-1 (part 3): قوة العدد المركب والصورة الأسية.",
+ "objectives": [
+  "أن يطبق Z^n في الصورة المثلثية",
+  "أن يكتب متسلسلات تايلور",
+  "أن يستنتج صورة أويلر",
+  "أن يحوّل للصورة الأسية"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-u2-l3.json",
+ "page_book": "29-30",
+ "source_pages": "book page 29-30",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 29,
+   "body": [
+    "تكملة درس ٢-١ من صفحة ٢٩ لصفحة ٣٠: القسمة في الصورة المثلثية، ومقلوب العدد وقوته، وقوة العدد المركب، والصورة الأسية (صورة أويلر) ومتسلسلات تايلور.",
+    "هنستخدم قاعدة الضرب والقسمة اللي خدناها في الدرس اللي فات، ونوسّعها لقوة العدد المركب.",
+    "كل جزء مكتوب عليه رقم صفحته."
+   ]
+  },
+  {
+   "heading": "القسمة في الصورة المثلثية",
+   "page": 29,
+   "body": [
+    "في «Try to solve» ٥: عبّر عن 2(cos π/15 + i sin π/15) × 3(cos 2π/5 + i sin 2π/5) على الصورة x + yi. الحل: = 6(cos(π/15 + 2π/5) + i sin(π/15 + 2π/5)) = 6(cos 7π/15 + i sin 7π/15) لأن π/15 + 6π/15 = 7π/15.",
+    "ومثال ٦: إذا كان Z1 وZ2 عددين مركبين مُمثَّلين على مخطط أرجد، أوجد العدد Z2/Z1 على الصورة x + yi.",
+    "الحل من الرسم: |Z1| = 2 وarg Z1 = 90° + 10° = 100°، يعني Z1 = 2(cos 100° + i sin 100°). و|Z2| = 4 وarg Z2 = −20°، يعني Z2 = 4(cos(−20°) + i sin(−20°)).",
+    "فـ Z2/Z1 = 4/2 × (cos(−20° − 100°) + i sin(−20° − 100°)) = 2(cos(−120°) + i sin(−120°)) = 2(−1/2 − i √3/2) = −1 − √3 i.",
+    "وفي «Try to solve» ٦: استخدم مخطط أرجد المقابل لإيجاد Z2/Z1 على الصورة x + yi."
+   ]
+  },
+  {
+   "heading": "مقلوب العدد المركب وقوته",
+   "page": 29,
+   "body": [
+    "النتائج: ١) لو Z = r(cos θ + i sin θ) فإن: (أ) 1/Z = (1/r)(cos(−θ) + i sin(−θ))، و(ب) Z² = r²(cos 2θ + i sin 2θ).",
+    "٢) ونقدر نعمّم حاصل ضرب عدد منتهٍ من الأعداد المركبة: لو Z1 = r1(cos θ1 + i sin θ1) وZ2 = r2(cos θ2 + i sin θ2) و... وZn = rn(cos θn + i sin θn)، فإن Z1Z2...Zn = r1r2...rn(cos(θ1 + θ2 + ... + θn) + i sin(θ1 + θ2 + ... + θn)).",
+    "وفي الحالة الخاصة لما Z1 = Z2 = ... = Zn = r(cos θ + i sin θ) فإن: **Z^n = r^n (cos nθ + i sin nθ)**."
+   ]
+  },
+  {
+   "heading": "قوة العدد المركب — مثال ٧",
+   "page": 29,
+   "body": [
+    "مثال ٧: ضع العدد 1 − i في الصورة المثلثية، ثم أوجد (1 − i)^8.",
+    "الحل (صفحة ٣٠): x = 1 وy = −1 فـ r = √(1 + 1) = √2، وبما أن x > 0 وy < 0 فالنقطة في الربع الرابع وθ = tan⁻¹(−1/1) = −π/4، يعني 1 − i = √2(cos(−π/4) + i sin(−π/4)).",
+    "فـ (1 − i)^8 = (√2)^8 (cos(−8π/4) + i sin(−8π/4)) = 16(cos(−2π) + i sin(−2π)) = 16(cos 0 + i sin 0) = 16.",
+    "وفي «Try to solve» ٧: إذا كان Z1 = 2(cos 10° + i sin 10°) وZ2 = 3(cos 40° + i sin 40°) أوجد Z1^4 Z2^2 على الصورة x + yi. الحل: Z1^4 = 16(cos 40° + i sin 40°) وZ2^2 = 9(cos 80° + i sin 80°)، فحاصل الضرب = 144(cos 120° + i sin 120°) = −72 + 72√3 i."
+   ]
+  },
+  {
+   "heading": "الصورة الأسية ومتسلسلات تايلور",
+   "page": 30,
+   "body": [
+    "أي دالة في x ممكن تتعبّر عنها كمتسلسلة من قوى x اسمها متسلسلة تايلور، والكتاب بيعرض متسلسلات الدوال اللي هندرّسها في الوحدة دي.",
+    "١) دالة الجيب y = sin x: sin x = x/1! − x³/3! + x⁵/5! − ... + (−1)^n × x^(2n+1)/(2n+1)!، ودالة الجيب فردية لأن sin(−x) = −sin x فالمفكوك بيحتوي على القوى الفردية لـx بس.",
+    "٢) دالة الجيب التمام y = cos x: cos x = 1 − x²/2! + x⁴/4! − ... + (−1)^n × x^(2n)/(2n)!، ودالة الجيب التمام زوجية لأن cos(−x) = cos x فالمفكوك بيحتوي على القوى الزوجية لـx بس.",
+    "٣) الدالة الأسية y = e^x: e^x = 1 + x/1! + x²/2! + x³/3! + ... + x^n/n!.",
+    "ولاحظ إن e^(ix) = 1 + ix/1! + i²x²/2! + i³x³/3! + ... + i^n x^n/n! = 1 + ix/1! − x²/2! − ix³/3! + ... = (1 − x²/2! + x⁴/4! − ...) + i(x/1! − x³/3! + ...) يعني **e^(ix) = cos x + i sin x**.",
+    "يعني العدد المركب Z = x + yi = r(cos θ + i sin θ) ممكن يتكتب على الصورة **Z = r e^(θi)** وتسمى صورة أويلر (Euler form)، حيث θ بالراديان.",
+    "والكتاب بينبّه على معادلة أويلر e^(πi) + 1 = 0 اللي بتربط أشهر خمس ثوابت في الرياضيات."
+   ]
+  },
+  {
+   "heading": "ملاحظات على التحويل للصورة الأسية",
+   "page": 30,
+   "body": [
+    "في الصورة الأسية المقياس لازم يكون موجب، فمثلًا −2i = 2 e^(−π/2 i) وليس −2 e^(π/2 i).",
+    "والسعة في الصورة الأسية هي نفس السعة الأساسية في الصورة المثلثية، يعني بين ]−π, π].",
+    "و1 + i = √2 e^(π/4 i)، و−1 + √3 i = 2 e^(2π/3 i)، والعدد e^(3 + π/6 i) = e³ e^(π/6 i) فمقياسه e³ وسعته π/6."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 29,
+   "body": [
+    "في القسمة بنقسم المقاييس ونطرح السعات: Z2/Z1 مقياسه r2/r1 وسعته θ2 − θ1، وزي مثال ٦: Z2/Z1 = −1 − √3 i.",
+    "1/Z = (1/r)(cos(−θ) + i sin(−θ))، وZ² = r²(cos 2θ + i sin 2θ)، وبشكل عام Z^n = r^n(cos nθ + i sin nθ).",
+    "(1 − i)^8 = 16 لأن (√2)^8 = 16 وcos(−2π) = 1، وZ1^4 Z2^2 = 144(cos 120° + i sin 120°) = −72 + 72√3 i.",
+    "متسلسلات تايلور: sin x قوى فردية، وcos x قوى زوجية، وe^x كل القوى، ومنها e^(ix) = cos x + i sin x.",
+    "والصورة الأسية Z = r e^(θi) مع θ بالراديان، و1 + i = √2 e^(π/4 i)، و−1 + √3 i = 2 e^(2π/3 i)، و−2i = 2 e^(−π/2 i)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-u2-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If Z = r(cos θ + i sin θ), then 1/Z equals:",
+   "source_pages": "page 29",
+   "options": [
+    "(1/r)(cos(−θ) + i sin(−θ))",
+    "(1/r)(cos θ + i sin θ)",
+    "r(cos(−θ) + i sin(−θ))",
+    "(1/r)(cos θ − i sin(−θ))"
+   ],
+   "correct_index": 0,
+   "answer": "(1/r)(cos(−θ) + i sin(−θ))",
+   "explanation": "صفحة 29: من نص الكتاب — (1/r)(cos(−θ) + i sin(−θ)).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1/r)(cos θ + i sin θ)",
+     "reason": "«(1/r)(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "r(cos(−θ) + i sin(−θ))",
+     "reason": "«r(cos(−θ) + i sin(−θ))» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1/r)(cos θ − i sin(−θ))",
+     "reason": "«(1/r)(cos θ − i sin(−θ))» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If Z = r(cos θ + i sin θ), then Z^2 equals:",
+   "source_pages": "page 29",
+   "options": [
+    "2r(cos θ + i sin θ)",
+    "r²(cos 2θ + i sin 2θ)",
+    "r(cos 2θ + i sin 2θ)",
+    "r²(cos θ + i sin θ)"
+   ],
+   "correct_index": 1,
+   "answer": "r²(cos 2θ + i sin 2θ)",
+   "explanation": "صفحة 29: من نص الكتاب — r²(cos 2θ + i sin 2θ).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2r(cos θ + i sin θ)",
+     "reason": "«2r(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "r(cos 2θ + i sin 2θ)",
+     "reason": "«r(cos 2θ + i sin 2θ)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "r²(cos θ + i sin θ)",
+     "reason": "«r²(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The general rule for Z^n in the trigonometric form is:",
+   "source_pages": "page 29",
+   "options": [
+    "Z^n = r^n(cos θ + i sin θ)",
+    "Z^n = r(cos nθ + i sin nθ)",
+    "Z^n = r^n(cos nθ + i sin nθ)",
+    "Z^n = nr(cos nθ + i sin nθ)"
+   ],
+   "correct_index": 2,
+   "answer": "Z^n = r^n(cos nθ + i sin nθ)",
+   "explanation": "صفحة 29: من نص الكتاب — Z^n = r^n(cos nθ + i sin nθ).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Z^n = r^n(cos θ + i sin θ)",
+     "reason": "«Z^n = r^n(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Z^n = r(cos nθ + i sin nθ)",
+     "reason": "«Z^n = r(cos nθ + i sin nθ)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Z^n = nr(cos nθ + i sin nθ)",
+     "reason": "«Z^n = nr(cos nθ + i sin nθ)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 6, the value of Z2/Z1 is:",
+   "source_pages": "page 29",
+   "options": [
+    "−1 + √3 i",
+    "1 + √3 i",
+    "−2 − 2√3 i",
+    "−1 − √3 i"
+   ],
+   "correct_index": 3,
+   "answer": "−1 − √3 i",
+   "explanation": "صفحة 29: من نص الكتاب — −1 − √3 i.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1 + √3 i",
+     "reason": "«−1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 + √3 i",
+     "reason": "«1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2 − 2√3 i",
+     "reason": "«−2 − 2√3 i» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 6, the modulus of Z1 is:",
+   "source_pages": "page 29",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "10"
+   ],
+   "correct_index": 0,
+   "answer": "2",
+   "explanation": "صفحة 29: من نص الكتاب — 2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "10",
+     "reason": "«10» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 6, arg Z1 equals:",
+   "source_pages": "page 29",
+   "options": [
+    "−20°",
+    "100°",
+    "90°",
+    "10°"
+   ],
+   "correct_index": 1,
+   "answer": "100°",
+   "explanation": "صفحة 29: من نص الكتاب — 100°.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−20°",
+     "reason": "«−20°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "90°",
+     "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "10°",
+     "reason": "«10°» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of (1 − i)^8 is:",
+   "source_pages": "page 30",
+   "options": [
+    "−16",
+    "16i",
+    "16",
+    "8"
+   ],
+   "correct_index": 2,
+   "answer": "16",
+   "explanation": "صفحة 30: من نص الكتاب — 16.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−16",
+     "reason": "«−16» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "16i",
+     "reason": "«16i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "8",
+     "reason": "«8» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The trigonometric form of 1 − i is:",
+   "source_pages": "page 30",
+   "options": [
+    "√2(cos π/4 + i sin π/4)",
+    "2(cos(−π/4) + i sin(−π/4))",
+    "√2(cos(−π/2) + i sin(−π/2))",
+    "√2(cos(−π/4) + i sin(−π/4))"
+   ],
+   "correct_index": 3,
+   "answer": "√2(cos(−π/4) + i sin(−π/4))",
+   "explanation": "صفحة 30: من نص الكتاب — √2(cos(−π/4) + i sin(−π/4)).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "√2(cos π/4 + i sin π/4)",
+     "reason": "«√2(cos π/4 + i sin π/4)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2(cos(−π/4) + i sin(−π/4))",
+     "reason": "«2(cos(−π/4) + i sin(−π/4))» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "√2(cos(−π/2) + i sin(−π/2))",
+     "reason": "«√2(cos(−π/2) + i sin(−π/2))» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of Z1^4 Z2^2 when Z1 = 2(cos 10° + i sin 10°) and Z2 = 3(cos 40° + i sin 40°) is:",
+   "source_pages": "page 29",
+   "options": [
+    "−72 + 72√3 i",
+    "72 + 72√3 i",
+    "144",
+    "−144"
+   ],
+   "correct_index": 0,
+   "answer": "−72 + 72√3 i",
+   "explanation": "صفحة 29: من نص الكتاب — −72 + 72√3 i.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "72 + 72√3 i",
+     "reason": "«72 + 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "144",
+     "reason": "«144» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−144",
+     "reason": "«−144» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The Taylor expansion of sin x contains:",
+   "source_pages": "page 30",
+   "options": [
+    "no powers of x",
+    "the odd powers of x",
+    "the even powers of x",
+    "all the powers of x"
+   ],
+   "correct_index": 1,
+   "answer": "the odd powers of x",
+   "explanation": "صفحة 30: من نص الكتاب — the odd powers of x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "no powers of x",
+     "reason": "«no powers of x» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the even powers of x",
+     "reason": "«the even powers of x» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "all the powers of x",
+     "reason": "«all the powers of x» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The Taylor expansion of cos x contains:",
+   "source_pages": "page 30",
+   "options": [
+    "all the powers of x",
+    "only x^2",
+    "the even powers of x",
+    "the odd powers of x"
+   ],
+   "correct_index": 2,
+   "answer": "the even powers of x",
+   "explanation": "صفحة 30: من نص الكتاب — the even powers of x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "all the powers of x",
+     "reason": "«all the powers of x» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "only x^2",
+     "reason": "«only x^2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "the odd powers of x",
+     "reason": "«the odd powers of x» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "From the Taylor series we get:",
+   "source_pages": "page 30",
+   "options": [
+    "e^(ix) = cos x − i sin x",
+    "e^(ix) = sin x + i cos x",
+    "e^(ix) = 1 + x",
+    "e^(ix) = cos x + i sin x"
+   ],
+   "correct_index": 3,
+   "answer": "e^(ix) = cos x + i sin x",
+   "explanation": "صفحة 30: من نص الكتاب — e^(ix) = cos x + i sin x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(ix) = cos x − i sin x",
+     "reason": "«e^(ix) = cos x − i sin x» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(ix) = sin x + i cos x",
+     "reason": "«e^(ix) = sin x + i cos x» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^(ix) = 1 + x",
+     "reason": "«e^(ix) = 1 + x» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The Euler form of a complex number is:",
+   "source_pages": "page 30",
+   "options": [
+    "Z = r e^(θi)",
+    "Z = r e^(i)",
+    "Z = e^(rθi)",
+    "Z = r + e^(θi)"
+   ],
+   "correct_index": 0,
+   "answer": "Z = r e^(θi)",
+   "explanation": "صفحة 30: من نص الكتاب — Z = r e^(θi).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Z = r e^(i)",
+     "reason": "«Z = r e^(i)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Z = e^(rθi)",
+     "reason": "«Z = e^(rθi)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Z = r + e^(θi)",
+     "reason": "«Z = r + e^(θi)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Euler form the angle θ must be measured in:",
+   "source_pages": "page 30",
+   "options": [
+    "any unit",
+    "radians",
+    "degrees only",
+    "gradians"
+   ],
+   "correct_index": 1,
+   "answer": "radians",
+   "explanation": "صفحة 30: من نص الكتاب — radians.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "any unit",
+     "reason": "«any unit» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "degrees only",
+     "reason": "«degrees only» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "gradians",
+     "reason": "«gradians» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Euler equation e^(πi) + 1 = 0 connects:",
+   "source_pages": "page 30",
+   "options": [
+    "three constants",
+    "no constants",
+    "five famous constants",
+    "two constants"
+   ],
+   "correct_index": 2,
+   "answer": "five famous constants",
+   "explanation": "صفحة 30: من نص الكتاب — five famous constants.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "three constants",
+     "reason": "«three constants» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "no constants",
+     "reason": "«no constants» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "two constants",
+     "reason": "«two constants» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The exponential form of 1 + i is:",
+   "source_pages": "page 30",
+   "options": [
+    "2 e^(π/4 i)",
+    "√2 e^(−π/4 i)",
+    "e^(π/4 i)",
+    "√2 e^(π/4 i)"
+   ],
+   "correct_index": 3,
+   "answer": "√2 e^(π/4 i)",
+   "explanation": "صفحة 30: من نص الكتاب — √2 e^(π/4 i).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2 e^(π/4 i)",
+     "reason": "«2 e^(π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "√2 e^(−π/4 i)",
+     "reason": "«√2 e^(−π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^(π/4 i)",
+     "reason": "«e^(π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The exponential form of −2i is:",
+   "source_pages": "page 30",
+   "options": [
+    "2 e^(−π/2 i)",
+    "−2 e^(π/2 i)",
+    "2 e^(π/2 i)",
+    "2 e^(π i)"
+   ],
+   "correct_index": 0,
+   "answer": "2 e^(−π/2 i)",
+   "explanation": "صفحة 30: من نص الكتاب — 2 e^(−π/2 i).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−2 e^(π/2 i)",
+     "reason": "«−2 e^(π/2 i)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "2 e^(π/2 i)",
+     "reason": "«2 e^(π/2 i)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 e^(π i)",
+     "reason": "«2 e^(π i)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The modulus of the number e^(3 + π/6 i) is:",
+   "source_pages": "page 30",
+   "options": [
+    "e^(π/6)",
+    "e³",
+    "3",
+    "π/6"
+   ],
+   "correct_index": 1,
+   "answer": "e³",
+   "explanation": "صفحة 30: من نص الكتاب — e³.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(π/6)",
+     "reason": "«e^(π/6)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "3",
+     "reason": "«3» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "π/6",
+     "reason": "«π/6» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the exponential form, multiplying two numbers gives a number whose angle is:",
+   "source_pages": "page 30",
+   "options": [
+    "the product of the two angles",
+    "the same angle",
+    "the sum of the two angles",
+    "the difference of the two angles"
+   ],
+   "correct_index": 2,
+   "answer": "the sum of the two angles",
+   "explanation": "صفحة 30: من نص الكتاب — the sum of the two angles.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the product of the two angles",
+     "reason": "«the product of the two angles» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the same angle",
+     "reason": "«the same angle» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "the difference of the two angles",
+     "reason": "«the difference of the two angles» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the exponential form, dividing two numbers gives a number whose angle is:",
+   "source_pages": "page 30",
+   "options": [
+    "θ1 + θ2",
+    "θ2 − θ1",
+    "θ1θ2",
+    "θ1 − θ2"
+   ],
+   "correct_index": 3,
+   "answer": "θ1 − θ2",
+   "explanation": "صفحة 30: من نص الكتاب — θ1 − θ2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "θ1 + θ2",
+     "reason": "«θ1 + θ2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "θ2 − θ1",
+     "reason": "«θ2 − θ1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "θ1θ2",
+     "reason": "«θ1θ2» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of 2(cos π/15 + i sin π/15) × 3(cos 2π/5 + i sin 2π/5) is:",
+   "source_pages": "page 29",
+   "options": [
+    "6(cos 7π/15 + i sin 7π/15)",
+    "6(cos 3π/15 + i sin 3π/15)",
+    "5(cos 7π/15 + i sin 7π/15)",
+    "6(cos π/3 + i sin π/3)"
+   ],
+   "correct_index": 0,
+   "answer": "6(cos 7π/15 + i sin 7π/15)",
+   "explanation": "صفحة 29: من نص الكتاب — 6(cos 7π/15 + i sin 7π/15).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "6(cos 3π/15 + i sin 3π/15)",
+     "reason": "«6(cos 3π/15 + i sin 3π/15)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "5(cos 7π/15 + i sin 7π/15)",
+     "reason": "«5(cos 7π/15 + i sin 7π/15)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "6(cos π/3 + i sin π/3)",
+     "reason": "«6(cos π/3 + i sin π/3)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the general rule Z1Z2...Zn, the modulus of the product equals:",
+   "source_pages": "page 29",
+   "options": [
+    "r1 − r2",
+    "r1r2...rn",
+    "r1 + r2 + ... + rn",
+    "(r1)^n"
+   ],
+   "correct_index": 1,
+   "answer": "r1r2...rn",
+   "explanation": "صفحة 29: من نص الكتاب — r1r2...rn.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "r1 − r2",
+     "reason": "«r1 − r2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "r1 + r2 + ... + rn",
+     "reason": "«r1 + r2 + ... + rn» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(r1)^n",
+     "reason": "«(r1)^n» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of i^2 in the Taylor expansion of e^(ix) is:",
+   "source_pages": "page 30",
+   "options": [
+    "i",
+    "0",
+    "−1",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "−1",
+   "explanation": "صفحة 30: من نص الكتاب — −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "i",
+     "reason": "«i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "(1 − i)^8 is a real number because:",
+   "source_pages": "page 30",
+   "options": [
+    "the modulus is 16",
+    "the number 1 − i is real",
+    "the power is even",
+    "the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0"
+   ],
+   "correct_index": 3,
+   "answer": "the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0",
+   "explanation": "صفحة 30: من نص الكتاب — the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the modulus is 16",
+     "reason": "«the modulus is 16» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "the number 1 − i is real",
+     "reason": "«the number 1 − i is real» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the power is even",
+     "reason": "«the power is even» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of 144(cos 120° + i sin 120°) is:",
+   "source_pages": "page 29",
+   "options": [
+    "−72 + 72√3 i",
+    "72 − 72√3 i",
+    "−72 − 72√3 i",
+    "144i"
+   ],
+   "correct_index": 0,
+   "answer": "−72 + 72√3 i",
+   "explanation": "صفحة 29: من نص الكتاب — −72 + 72√3 i.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "72 − 72√3 i",
+     "reason": "«72 − 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−72 − 72√3 i",
+     "reason": "«−72 − 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "144i",
+     "reason": "«144i» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the Euler form Z = r e^(θi), r represents:",
+   "source_pages": "page 30",
+   "options": [
+    "the imaginary part",
+    "the modulus",
+    "the amplitude",
+    "the real part"
+   ],
+   "correct_index": 1,
+   "answer": "the modulus",
+   "explanation": "صفحة 30: من نص الكتاب — the modulus.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "the imaginary part",
+     "reason": "«the imaginary part» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the amplitude",
+     "reason": "«the amplitude» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "the real part",
+     "reason": "«the real part» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The number e^(π/6 i) has amplitude:",
+   "source_pages": "page 30",
+   "options": [
+    "6",
+    "1",
+    "π/6",
+    "π"
+   ],
+   "correct_index": 2,
+   "answer": "π/6",
+   "explanation": "صفحة 30: من نص الكتاب — π/6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "«6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "π",
+     "reason": "«π» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, the value 2(−1/2 − i√3/2) equals:",
+   "source_pages": "page 29",
+   "options": [
+    "−1 + √3 i",
+    "1 − √3 i",
+    "−2 − √3 i",
+    "−1 − √3 i"
+   ],
+   "correct_index": 3,
+   "answer": "−1 − √3 i",
+   "explanation": "صفحة 29: من نص الكتاب — −1 − √3 i.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1 + √3 i",
+     "reason": "«−1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1 − √3 i",
+     "reason": "«1 − √3 i» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2 − √3 i",
+     "reason": "«−2 − √3 i» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If Z = r(cos θ + i sin θ) then 1/Z = (1/r)(cos(−θ) + i sin(−θ)).",
+   "source_pages": "page 29",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٢٩."
+  },
+  {
+   "id": "pm-u2-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Z^n = r^n(cos nθ + i sin nθ) for a complex number Z in the trigonometric form.",
+   "source_pages": "page 29",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٢٩."
+  },
+  {
+   "id": "pm-u2-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 6, Z2/Z1 = −1 + √3 i.",
+   "source_pages": "page 29",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الإشارة سالبة: −1 − √3 i."
+  },
+  {
+   "id": "pm-u2-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of (1 − i)^8 is 16.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The trigonometric form of 1 − i is √2(cos(−π/4) + i sin(−π/4)).",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الربع الرابع، صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The Taylor expansion of sin x contains the even powers of x.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "بيحتوي على القوى الفردية."
+  },
+  {
+   "id": "pm-u2-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "e^(ix) = cos x + i sin x.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The Euler form of a complex number is Z = r e^(θi) where θ is in radians.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The exponential form of −2i is −2 e^(π/2 i).",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المقياس موجب: 2 e^(−π/2 i)."
+  },
+  {
+   "id": "pm-u2-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The modulus of e^(3 + π/6 i) is 3.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "المقياس e³ والسعة π/6."
+  },
+  {
+   "id": "pm-u2-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the exponential form, the product of two numbers has the sum of their angles.",
+   "source_pages": "page 30",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٣١."
+  },
+  {
+   "id": "pm-u2-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Z1^4 Z2^2 = −72 + 72√3 i in Try to solve 7.",
+   "source_pages": "page 29",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "144(cos 120° + i sin 120°)، صفحة ٢٩."
+  },
+  {
+   "id": "pm-u2-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If Z = r(cos θ + i sin θ) then Z² = r²(cos ..........θ + i sin 2θ)",
+   "source_pages": "page 29",
+   "options": [],
+   "answers": "2",
+   "explanation": "صفحة ٢٩."
+  },
+  {
+   "id": "pm-u2-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Z^n = r^..........(cos nθ + i sin nθ)",
+   "source_pages": "page 29",
+   "options": [],
+   "answers": "n",
+   "explanation": "صفحة ٢٩."
+  },
+  {
+   "id": "pm-u2-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The value of (1 − i)^8 is ..........",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "16",
+   "explanation": "(√2)^8."
+  },
+  {
+   "id": "pm-u2-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The modulus of 1 − i is ..........",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "√2",
+   "explanation": "√(1+1)."
+  },
+  {
+   "id": "pm-u2-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The amplitude of 1 − i is −π/..........",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "4",
+   "explanation": "الربع الرابع."
+  },
+  {
+   "id": "pm-u2-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Z1^4 Z2^2 = −72 + ..........√3 i",
+   "source_pages": "page 29",
+   "options": [],
+   "answers": "72",
+   "explanation": "144(cos 120° + i sin 120°)."
+  },
+  {
+   "id": "pm-u2-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 6, Z2/Z1 = −1 − .......... i",
+   "source_pages": "page 29",
+   "options": [],
+   "answers": "√3",
+   "explanation": "2(−1/2 − i√3/2)."
+  },
+  {
+   "id": "pm-u2-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The Taylor expansion of cos x contains the .......... powers of x",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "even",
+   "explanation": "صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "e^(ix) = cos x + i .......... x",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "sin",
+   "explanation": "صفحة ٣٠."
+  },
+  {
+   "id": "pm-u2-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The exponential form of 1 + i is √2 e^(.......... i)",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "π/4",
+   "explanation": "صفحة ٣١."
+  },
+  {
+   "id": "pm-u2-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The exponential form of −2i is 2 e^(−π/2 i), so the amplitude is ..........π/2",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "−",
+   "explanation": "صفحة ٣١."
+  },
+  {
+   "id": "pm-u2-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The number e^(3 + π/6 i) has modulus e^..........",
+   "source_pages": "page 30",
+   "options": [],
+   "answers": "3",
+   "explanation": "مثال ٨ (ج)."
+  },
+  {
+   "id": "pm-u2-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the rules for the inverse, the square and the nth power of a complex number in the trigonometric form.",
+   "source_pages": "page 29",
+   "options": [],
+   "correct_answer": "لو Z = r(cos θ + i sin θ): 1/Z = (1/r)(cos(−θ) + i sin(−θ))، وZ² = r²(cos 2θ + i sin 2θ)، وبشكل عام Z^n = r^n(cos nθ + i sin nθ).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٢٩. التصحيح: الثلاث قواعد."
+  },
+  {
+   "id": "pm-u2-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Example 6, if |Z1| = 2, arg Z1 = 100°, |Z2| = 4 and arg Z2 = −20°, find Z2/Z1 in the form x + yi.",
+   "source_pages": "page 29",
+   "options": [],
+   "correct_answer": "Z1 = 2(cos 100° + i sin 100°) وZ2 = 4(cos(−20°) + i sin(−20°))، فـ Z2/Z1 = (4/2)(cos(−20° − 100°) + i sin(−20° − 100°)) = 2(cos(−120°) + i sin(−120°)) = 2(−1/2 − i√3/2) = −1 − √3 i.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٢٩. التصحيح: طرح السعات ثم الناتج −1 − √3 i."
+  },
+  {
+   "id": "pm-u2-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Put 1 − i in the trigonometric form and use it to find (1 − i)^8.",
+   "source_pages": "page 30",
+   "options": [],
+   "correct_answer": "r = √2 وθ = −π/4 فـ 1 − i = √2(cos(−π/4) + i sin(−π/4))، و(1 − i)^8 = (√2)^8 (cos(−2π) + i sin(−2π)) = 16(cos 0 + i sin 0) = 16.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٣٠. التصحيح: المقياس والسعة ثم القوة الثامنة = 16."
+  },
+  {
+   "id": "pm-u2-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "If Z1 = 2(cos 10° + i sin 10°) and Z2 = 3(cos 40° + i sin 40°), find Z1^4 Z2^2 in the form x + yi.",
+   "source_pages": "page 29",
+   "options": [],
+   "correct_answer": "Z1^4 = 16(cos 40° + i sin 40°) وZ2^2 = 9(cos 80° + i sin 80°)، فحاصل الضرب = 144(cos 120° + i sin 120°) = 144(−1/2 + i√3/2) = −72 + 72√3 i.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٢٩. التصحيح: قوة كل عدد ثم الضرب."
+  },
+  {
+   "id": "pm-u2-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Write the Taylor expansions of sin x, cos x and e^x, and use them to deduce that e^(ix) = cos x + i sin x.",
+   "source_pages": "page 30",
+   "options": [],
+   "correct_answer": "sin x = x/1! − x³/3! + x⁵/5! − ... + (−1)^n x^(2n+1)/(2n+1)!، وcos x = 1 − x²/2! + x⁴/4! − ... + (−1)^n x^(2n)/(2n)!، وe^x = 1 + x/1! + x²/2! + x³/3! + ... + x^n/n!. وبوضع ix بدل x في e^x واستخدام i² = −1 وi³ = −i: e^(ix) = (1 − x²/2! + x⁴/4! − ...) + i(x/1! − x³/3! + ...) = cos x + i sin x.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٣٠. التصحيح: المتسلسلات الثلاثة والاستنتاج."
+  },
+  {
+   "id": "pm-u2-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "What is the Euler form of a complex number, and what condition is required for the angle?",
+   "source_pages": "page 30",
+   "options": [],
+   "correct_answer": "صورة أويلر هي Z = r e^(θi) حيث r هو المقياس وθ السعة، ولازم θ تكون بالراديان، والمقياس r موجب دايمًا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٣٠. التصحيح: الصورة وشرط الراديان."
+  },
+  {
+   "id": "pm-u2-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the modulus and the amplitude of the complex number e^(3 + π/6 i).",
+   "source_pages": "page 30",
+   "options": [],
+   "correct_answer": "e^(3 + π/6 i) = e³ × e^(π/6 i)، فالمقياس r = e³ والسعة θ = π/6.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٣١ (مثال ٨ ج). التصحيح: فصل الأس ثم قراءة المقياس والسعة."
+  },
+  {
+   "id": "pm-u2-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Write the complex number −1 + √3 i in the exponential form.",
+   "source_pages": "page 30",
+   "options": [],
+   "correct_answer": "x = −1 وy = √3 فـ r = √((−1)² + (√3)²) = 2، والنقطة في الربع التاني فـ θ = π + tan⁻¹(−√3) = π − π/3 = 2π/3، يعني −1 + √3 i = 2 e^(2π/3 i).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحة ٣١ (مثال ٨ ب). التصحيح: r = 2 والسعة 2π/3."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-u2-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If Z = r(cos θ + i sin θ), then 1/Z equals:",
+      "source_pages": "page 29",
+      "options": [
+       "(1/r)(cos(−θ) + i sin(−θ))",
+       "(1/r)(cos θ + i sin θ)",
+       "r(cos(−θ) + i sin(−θ))",
+       "(1/r)(cos θ − i sin(−θ))"
+      ],
+      "correct_index": 0,
+      "answer": "(1/r)(cos(−θ) + i sin(−θ))",
+      "explanation": "صفحة 29: من نص الكتاب — (1/r)(cos(−θ) + i sin(−θ)).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(1/r)(cos θ + i sin θ)",
+        "reason": "«(1/r)(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "r(cos(−θ) + i sin(−θ))",
+        "reason": "«r(cos(−θ) + i sin(−θ))» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1/r)(cos θ − i sin(−θ))",
+        "reason": "«(1/r)(cos θ − i sin(−θ))» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of (1 − i)^8 is:",
+      "source_pages": "page 30",
+      "options": [
+       "−16",
+       "16i",
+       "16",
+       "8"
+      ],
+      "correct_index": 2,
+      "answer": "16",
+      "explanation": "صفحة 30: من نص الكتاب — 16.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−16",
+        "reason": "«−16» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "16i",
+        "reason": "«16i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "8",
+        "reason": "«8» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The Euler form of a complex number is:",
+      "source_pages": "page 30",
+      "options": [
+       "Z = r e^(θi)",
+       "Z = r e^(i)",
+       "Z = e^(rθi)",
+       "Z = r + e^(θi)"
+      ],
+      "correct_index": 0,
+      "answer": "Z = r e^(θi)",
+      "explanation": "صفحة 30: من نص الكتاب — Z = r e^(θi).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Z = r e^(i)",
+        "reason": "«Z = r e^(i)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Z = e^(rθi)",
+        "reason": "«Z = e^(rθi)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Z = r + e^(θi)",
+        "reason": "«Z = r + e^(θi)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the exponential form, multiplying two numbers gives a number whose angle is:",
+      "source_pages": "page 30",
+      "options": [
+       "the product of the two angles",
+       "the same angle",
+       "the sum of the two angles",
+       "the difference of the two angles"
+      ],
+      "correct_index": 2,
+      "answer": "the sum of the two angles",
+      "explanation": "صفحة 30: من نص الكتاب — the sum of the two angles.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the product of the two angles",
+        "reason": "«the product of the two angles» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the same angle",
+        "reason": "«the same angle» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "the difference of the two angles",
+        "reason": "«the difference of the two angles» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of 144(cos 120° + i sin 120°) is:",
+      "source_pages": "page 29",
+      "options": [
+       "−72 + 72√3 i",
+       "72 − 72√3 i",
+       "−72 − 72√3 i",
+       "144i"
+      ],
+      "correct_index": 0,
+      "answer": "−72 + 72√3 i",
+      "explanation": "صفحة 29: من نص الكتاب — −72 + 72√3 i.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "72 − 72√3 i",
+        "reason": "«72 − 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−72 − 72√3 i",
+        "reason": "«−72 − 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "144i",
+        "reason": "«144i» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, Z2/Z1 = −1 + √3 i.",
+      "source_pages": "page 29",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الإشارة سالبة: −1 − √3 i."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The exponential form of −2i is −2 e^(π/2 i).",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المقياس موجب: 2 e^(−π/2 i)."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The value of (1 − i)^8 is ..........",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "16",
+      "explanation": "(√2)^8."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "e^(ix) = cos x + i .......... x",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "sin",
+      "explanation": "صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Put 1 − i in the trigonometric form and use it to find (1 − i)^8.",
+      "source_pages": "page 30",
+      "options": [],
+      "correct_answer": "r = √2 وθ = −π/4 فـ 1 − i = √2(cos(−π/4) + i sin(−π/4))، و(1 − i)^8 = (√2)^8 (cos(−2π) + i sin(−2π)) = 16(cos 0 + i sin 0) = 16.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٣٠. التصحيح: المقياس والسعة ثم القوة الثامنة = 16."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If Z = r(cos θ + i sin θ), then Z^2 equals:",
+      "source_pages": "page 29",
+      "options": [
+       "2r(cos θ + i sin θ)",
+       "r²(cos 2θ + i sin 2θ)",
+       "r(cos 2θ + i sin 2θ)",
+       "r²(cos θ + i sin θ)"
+      ],
+      "correct_index": 1,
+      "answer": "r²(cos 2θ + i sin 2θ)",
+      "explanation": "صفحة 29: من نص الكتاب — r²(cos 2θ + i sin 2θ).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2r(cos θ + i sin θ)",
+        "reason": "«2r(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "r(cos 2θ + i sin 2θ)",
+        "reason": "«r(cos 2θ + i sin 2θ)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "r²(cos θ + i sin θ)",
+        "reason": "«r²(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The trigonometric form of 1 − i is:",
+      "source_pages": "page 30",
+      "options": [
+       "√2(cos π/4 + i sin π/4)",
+       "2(cos(−π/4) + i sin(−π/4))",
+       "√2(cos(−π/2) + i sin(−π/2))",
+       "√2(cos(−π/4) + i sin(−π/4))"
+      ],
+      "correct_index": 3,
+      "answer": "√2(cos(−π/4) + i sin(−π/4))",
+      "explanation": "صفحة 30: من نص الكتاب — √2(cos(−π/4) + i sin(−π/4)).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "√2(cos π/4 + i sin π/4)",
+        "reason": "«√2(cos π/4 + i sin π/4)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2(cos(−π/4) + i sin(−π/4))",
+        "reason": "«2(cos(−π/4) + i sin(−π/4))» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "√2(cos(−π/2) + i sin(−π/2))",
+        "reason": "«√2(cos(−π/2) + i sin(−π/2))» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Euler form the angle θ must be measured in:",
+      "source_pages": "page 30",
+      "options": [
+       "any unit",
+       "radians",
+       "degrees only",
+       "gradians"
+      ],
+      "correct_index": 1,
+      "answer": "radians",
+      "explanation": "صفحة 30: من نص الكتاب — radians.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "any unit",
+        "reason": "«any unit» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "degrees only",
+        "reason": "«degrees only» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "gradians",
+        "reason": "«gradians» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the exponential form, dividing two numbers gives a number whose angle is:",
+      "source_pages": "page 30",
+      "options": [
+       "θ1 + θ2",
+       "θ2 − θ1",
+       "θ1θ2",
+       "θ1 − θ2"
+      ],
+      "correct_index": 3,
+      "answer": "θ1 − θ2",
+      "explanation": "صفحة 30: من نص الكتاب — θ1 − θ2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "θ1 + θ2",
+        "reason": "«θ1 + θ2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "θ2 − θ1",
+        "reason": "«θ2 − θ1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "θ1θ2",
+        "reason": "«θ1θ2» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the Euler form Z = r e^(θi), r represents:",
+      "source_pages": "page 30",
+      "options": [
+       "the imaginary part",
+       "the modulus",
+       "the amplitude",
+       "the real part"
+      ],
+      "correct_index": 1,
+      "answer": "the modulus",
+      "explanation": "صفحة 30: من نص الكتاب — the modulus.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the imaginary part",
+        "reason": "«the imaginary part» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the amplitude",
+        "reason": "«the amplitude» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "the real part",
+        "reason": "«the real part» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of (1 − i)^8 is 16.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The modulus of e^(3 + π/6 i) is 3.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "المقياس e³ والسعة π/6."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The modulus of 1 − i is ..........",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "√2",
+      "explanation": "√(1+1)."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The exponential form of 1 + i is √2 e^(.......... i)",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "π/4",
+      "explanation": "صفحة ٣١."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "If Z1 = 2(cos 10° + i sin 10°) and Z2 = 3(cos 40° + i sin 40°), find Z1^4 Z2^2 in the form x + yi.",
+      "source_pages": "page 29",
+      "options": [],
+      "correct_answer": "Z1^4 = 16(cos 40° + i sin 40°) وZ2^2 = 9(cos 80° + i sin 80°)، فحاصل الضرب = 144(cos 120° + i sin 120°) = 144(−1/2 + i√3/2) = −72 + 72√3 i.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٢٩. التصحيح: قوة كل عدد ثم الضرب."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The general rule for Z^n in the trigonometric form is:",
+      "source_pages": "page 29",
+      "options": [
+       "Z^n = r^n(cos θ + i sin θ)",
+       "Z^n = r(cos nθ + i sin nθ)",
+       "Z^n = r^n(cos nθ + i sin nθ)",
+       "Z^n = nr(cos nθ + i sin nθ)"
+      ],
+      "correct_index": 2,
+      "answer": "Z^n = r^n(cos nθ + i sin nθ)",
+      "explanation": "صفحة 29: من نص الكتاب — Z^n = r^n(cos nθ + i sin nθ).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Z^n = r^n(cos θ + i sin θ)",
+        "reason": "«Z^n = r^n(cos θ + i sin θ)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Z^n = r(cos nθ + i sin nθ)",
+        "reason": "«Z^n = r(cos nθ + i sin nθ)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Z^n = nr(cos nθ + i sin nθ)",
+        "reason": "«Z^n = nr(cos nθ + i sin nθ)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of Z1^4 Z2^2 when Z1 = 2(cos 10° + i sin 10°) and Z2 = 3(cos 40° + i sin 40°) is:",
+      "source_pages": "page 29",
+      "options": [
+       "−72 + 72√3 i",
+       "72 + 72√3 i",
+       "144",
+       "−144"
+      ],
+      "correct_index": 0,
+      "answer": "−72 + 72√3 i",
+      "explanation": "صفحة 29: من نص الكتاب — −72 + 72√3 i.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "72 + 72√3 i",
+        "reason": "«72 + 72√3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "144",
+        "reason": "«144» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−144",
+        "reason": "«−144» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Euler equation e^(πi) + 1 = 0 connects:",
+      "source_pages": "page 30",
+      "options": [
+       "three constants",
+       "no constants",
+       "five famous constants",
+       "two constants"
+      ],
+      "correct_index": 2,
+      "answer": "five famous constants",
+      "explanation": "صفحة 30: من نص الكتاب — five famous constants.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "three constants",
+        "reason": "«three constants» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "no constants",
+        "reason": "«no constants» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "two constants",
+        "reason": "«two constants» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of 2(cos π/15 + i sin π/15) × 3(cos 2π/5 + i sin 2π/5) is:",
+      "source_pages": "page 29",
+      "options": [
+       "6(cos 7π/15 + i sin 7π/15)",
+       "6(cos 3π/15 + i sin 3π/15)",
+       "5(cos 7π/15 + i sin 7π/15)",
+       "6(cos π/3 + i sin π/3)"
+      ],
+      "correct_index": 0,
+      "answer": "6(cos 7π/15 + i sin 7π/15)",
+      "explanation": "صفحة 29: من نص الكتاب — 6(cos 7π/15 + i sin 7π/15).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "6(cos 3π/15 + i sin 3π/15)",
+        "reason": "«6(cos 3π/15 + i sin 3π/15)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "5(cos 7π/15 + i sin 7π/15)",
+        "reason": "«5(cos 7π/15 + i sin 7π/15)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "6(cos π/3 + i sin π/3)",
+        "reason": "«6(cos π/3 + i sin π/3)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The number e^(π/6 i) has amplitude:",
+      "source_pages": "page 30",
+      "options": [
+       "6",
+       "1",
+       "π/6",
+       "π"
+      ],
+      "correct_index": 2,
+      "answer": "π/6",
+      "explanation": "صفحة 30: من نص الكتاب — π/6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "«6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "π",
+        "reason": "«π» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The trigonometric form of 1 − i is √2(cos(−π/4) + i sin(−π/4)).",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الربع الرابع، صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the exponential form, the product of two numbers has the sum of their angles.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٣١."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The amplitude of 1 − i is −π/..........",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "4",
+      "explanation": "الربع الرابع."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The exponential form of −2i is 2 e^(−π/2 i), so the amplitude is ..........π/2",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "−",
+      "explanation": "صفحة ٣١."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Write the Taylor expansions of sin x, cos x and e^x, and use them to deduce that e^(ix) = cos x + i sin x.",
+      "source_pages": "page 30",
+      "options": [],
+      "correct_answer": "sin x = x/1! − x³/3! + x⁵/5! − ... + (−1)^n x^(2n+1)/(2n+1)!، وcos x = 1 − x²/2! + x⁴/4! − ... + (−1)^n x^(2n)/(2n)!، وe^x = 1 + x/1! + x²/2! + x³/3! + ... + x^n/n!. وبوضع ix بدل x في e^x واستخدام i² = −1 وi³ = −i: e^(ix) = (1 − x²/2! + x⁴/4! − ...) + i(x/1! − x³/3! + ...) = cos x + i sin x.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٣٠. التصحيح: المتسلسلات الثلاثة والاستنتاج."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 6, the value of Z2/Z1 is:",
+      "source_pages": "page 29",
+      "options": [
+       "−1 + √3 i",
+       "1 + √3 i",
+       "−2 − 2√3 i",
+       "−1 − √3 i"
+      ],
+      "correct_index": 3,
+      "answer": "−1 − √3 i",
+      "explanation": "صفحة 29: من نص الكتاب — −1 − √3 i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1 + √3 i",
+        "reason": "«−1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 + √3 i",
+        "reason": "«1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2 − 2√3 i",
+        "reason": "«−2 − 2√3 i» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The Taylor expansion of sin x contains:",
+      "source_pages": "page 30",
+      "options": [
+       "no powers of x",
+       "the odd powers of x",
+       "the even powers of x",
+       "all the powers of x"
+      ],
+      "correct_index": 1,
+      "answer": "the odd powers of x",
+      "explanation": "صفحة 30: من نص الكتاب — the odd powers of x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "no powers of x",
+        "reason": "«no powers of x» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the even powers of x",
+        "reason": "«the even powers of x» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "all the powers of x",
+        "reason": "«all the powers of x» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The exponential form of 1 + i is:",
+      "source_pages": "page 30",
+      "options": [
+       "2 e^(π/4 i)",
+       "√2 e^(−π/4 i)",
+       "e^(π/4 i)",
+       "√2 e^(π/4 i)"
+      ],
+      "correct_index": 3,
+      "answer": "√2 e^(π/4 i)",
+      "explanation": "صفحة 30: من نص الكتاب — √2 e^(π/4 i).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2 e^(π/4 i)",
+        "reason": "«2 e^(π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "√2 e^(−π/4 i)",
+        "reason": "«√2 e^(−π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^(π/4 i)",
+        "reason": "«e^(π/4 i)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the general rule Z1Z2...Zn, the modulus of the product equals:",
+      "source_pages": "page 29",
+      "options": [
+       "r1 − r2",
+       "r1r2...rn",
+       "r1 + r2 + ... + rn",
+       "(r1)^n"
+      ],
+      "correct_index": 1,
+      "answer": "r1r2...rn",
+      "explanation": "صفحة 29: من نص الكتاب — r1r2...rn.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "r1 − r2",
+        "reason": "«r1 − r2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "r1 + r2 + ... + rn",
+        "reason": "«r1 + r2 + ... + rn» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(r1)^n",
+        "reason": "«(r1)^n» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 6, the value 2(−1/2 − i√3/2) equals:",
+      "source_pages": "page 29",
+      "options": [
+       "−1 + √3 i",
+       "1 − √3 i",
+       "−2 − √3 i",
+       "−1 − √3 i"
+      ],
+      "correct_index": 3,
+      "answer": "−1 − √3 i",
+      "explanation": "صفحة 29: من نص الكتاب — −1 − √3 i.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1 + √3 i",
+        "reason": "«−1 + √3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1 − √3 i",
+        "reason": "«1 − √3 i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2 − √3 i",
+        "reason": "«−2 − √3 i» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The Taylor expansion of sin x contains the even powers of x.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "بيحتوي على القوى الفردية."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Z1^4 Z2^2 = −72 + 72√3 i in Try to solve 7.",
+      "source_pages": "page 29",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "144(cos 120° + i sin 120°)، صفحة ٢٩."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Z1^4 Z2^2 = −72 + ..........√3 i",
+      "source_pages": "page 29",
+      "options": [],
+      "answers": "72",
+      "explanation": "144(cos 120° + i sin 120°)."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The number e^(3 + π/6 i) has modulus e^..........",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "3",
+      "explanation": "مثال ٨ (ج)."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "What is the Euler form of a complex number, and what condition is required for the angle?",
+      "source_pages": "page 30",
+      "options": [],
+      "correct_answer": "صورة أويلر هي Z = r e^(θi) حيث r هو المقياس وθ السعة، ولازم θ تكون بالراديان، والمقياس r موجب دايمًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٣٠. التصحيح: الصورة وشرط الراديان."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 6, the modulus of Z1 is:",
+      "source_pages": "page 29",
+      "options": [
+       "2",
+       "4",
+       "1",
+       "10"
+      ],
+      "correct_index": 0,
+      "answer": "2",
+      "explanation": "صفحة 29: من نص الكتاب — 2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "«4» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "10",
+        "reason": "«10» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The Taylor expansion of cos x contains:",
+      "source_pages": "page 30",
+      "options": [
+       "all the powers of x",
+       "only x^2",
+       "the even powers of x",
+       "the odd powers of x"
+      ],
+      "correct_index": 2,
+      "answer": "the even powers of x",
+      "explanation": "صفحة 30: من نص الكتاب — the even powers of x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "all the powers of x",
+        "reason": "«all the powers of x» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "only x^2",
+        "reason": "«only x^2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "the odd powers of x",
+        "reason": "«the odd powers of x» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The exponential form of −2i is:",
+      "source_pages": "page 30",
+      "options": [
+       "2 e^(−π/2 i)",
+       "−2 e^(π/2 i)",
+       "2 e^(π/2 i)",
+       "2 e^(π i)"
+      ],
+      "correct_index": 0,
+      "answer": "2 e^(−π/2 i)",
+      "explanation": "صفحة 30: من نص الكتاب — 2 e^(−π/2 i).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−2 e^(π/2 i)",
+        "reason": "«−2 e^(π/2 i)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "2 e^(π/2 i)",
+        "reason": "«2 e^(π/2 i)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 e^(π i)",
+        "reason": "«2 e^(π i)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of i^2 in the Taylor expansion of e^(ix) is:",
+      "source_pages": "page 30",
+      "options": [
+       "i",
+       "0",
+       "−1",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "−1",
+      "explanation": "صفحة 30: من نص الكتاب — −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "i",
+        "reason": "«i» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If Z = r(cos θ + i sin θ) then 1/Z = (1/r)(cos(−θ) + i sin(−θ)).",
+      "source_pages": "page 29",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٢٩."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "e^(ix) = cos x + i sin x.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If Z = r(cos θ + i sin θ) then Z² = r²(cos ..........θ + i sin 2θ)",
+      "source_pages": "page 29",
+      "options": [],
+      "answers": "2",
+      "explanation": "صفحة ٢٩."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 6, Z2/Z1 = −1 − .......... i",
+      "source_pages": "page 29",
+      "options": [],
+      "answers": "√3",
+      "explanation": "2(−1/2 − i√3/2)."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the rules for the inverse, the square and the nth power of a complex number in the trigonometric form.",
+      "source_pages": "page 29",
+      "options": [],
+      "correct_answer": "لو Z = r(cos θ + i sin θ): 1/Z = (1/r)(cos(−θ) + i sin(−θ))، وZ² = r²(cos 2θ + i sin 2θ)، وبشكل عام Z^n = r^n(cos nθ + i sin nθ).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٢٩. التصحيح: الثلاث قواعد."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the modulus and the amplitude of the complex number e^(3 + π/6 i).",
+      "source_pages": "page 30",
+      "options": [],
+      "correct_answer": "e^(3 + π/6 i) = e³ × e^(π/6 i)، فالمقياس r = e³ والسعة θ = π/6.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٣١ (مثال ٨ ج). التصحيح: فصل الأس ثم قراءة المقياس والسعة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u2-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u2-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 6, arg Z1 equals:",
+      "source_pages": "page 29",
+      "options": [
+       "−20°",
+       "100°",
+       "90°",
+       "10°"
+      ],
+      "correct_index": 1,
+      "answer": "100°",
+      "explanation": "صفحة 29: من نص الكتاب — 100°.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−20°",
+        "reason": "«−20°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "90°",
+        "reason": "«90°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "10°",
+        "reason": "«10°» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "From the Taylor series we get:",
+      "source_pages": "page 30",
+      "options": [
+       "e^(ix) = cos x − i sin x",
+       "e^(ix) = sin x + i cos x",
+       "e^(ix) = 1 + x",
+       "e^(ix) = cos x + i sin x"
+      ],
+      "correct_index": 3,
+      "answer": "e^(ix) = cos x + i sin x",
+      "explanation": "صفحة 30: من نص الكتاب — e^(ix) = cos x + i sin x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(ix) = cos x − i sin x",
+        "reason": "«e^(ix) = cos x − i sin x» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(ix) = sin x + i cos x",
+        "reason": "«e^(ix) = sin x + i cos x» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^(ix) = 1 + x",
+        "reason": "«e^(ix) = 1 + x» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The modulus of the number e^(3 + π/6 i) is:",
+      "source_pages": "page 30",
+      "options": [
+       "e^(π/6)",
+       "e³",
+       "3",
+       "π/6"
+      ],
+      "correct_index": 1,
+      "answer": "e³",
+      "explanation": "صفحة 30: من نص الكتاب — e³.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(π/6)",
+        "reason": "«e^(π/6)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "«3» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "π/6",
+        "reason": "«π/6» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "(1 − i)^8 is a real number because:",
+      "source_pages": "page 30",
+      "options": [
+       "the modulus is 16",
+       "the number 1 − i is real",
+       "the power is even",
+       "the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0"
+      ],
+      "correct_index": 3,
+      "answer": "the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0",
+      "explanation": "صفحة 30: من نص الكتاب — the angle −2π gives cos(−2π) = 1 and sin(−2π) = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "the modulus is 16",
+        "reason": "«the modulus is 16» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "the number 1 − i is real",
+        "reason": "«the number 1 − i is real» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the power is even",
+        "reason": "«the power is even» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Z^n = r^n(cos nθ + i sin nθ) for a complex number Z in the trigonometric form.",
+      "source_pages": "page 29",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٢٩."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The Euler form of a complex number is Z = r e^(θi) where θ is in radians.",
+      "source_pages": "page 30",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Z^n = r^..........(cos nθ + i sin nθ)",
+      "source_pages": "page 29",
+      "options": [],
+      "answers": "n",
+      "explanation": "صفحة ٢٩."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The Taylor expansion of cos x contains the .......... powers of x",
+      "source_pages": "page 30",
+      "options": [],
+      "answers": "even",
+      "explanation": "صفحة ٣٠."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Example 6, if |Z1| = 2, arg Z1 = 100°, |Z2| = 4 and arg Z2 = −20°, find Z2/Z1 in the form x + yi.",
+      "source_pages": "page 29",
+      "options": [],
+      "correct_answer": "Z1 = 2(cos 100° + i sin 100°) وZ2 = 4(cos(−20°) + i sin(−20°))، فـ Z2/Z1 = (4/2)(cos(−20° − 100°) + i sin(−20° − 100°)) = 2(cos(−120°) + i sin(−120°)) = 2(−1/2 − i√3/2) = −1 − √3 i.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٢٩. التصحيح: طرح السعات ثم الناتج −1 − √3 i."
+     }
+    },
+    {
+     "question_id": "pm-u2-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-u2-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Write the complex number −1 + √3 i in the exponential form.",
+      "source_pages": "page 30",
+      "options": [],
+      "correct_answer": "x = −1 وy = √3 فـ r = √((−1)² + (√3)²) = 2، والنقطة في الربع التاني فـ θ = π + tan⁻¹(−√3) = π − π/3 = 2π/3، يعني −1 + √3 i = 2 e^(2π/3 i).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحة ٣١ (مثال ٨ ب). التصحيح: r = 2 والسعة 2π/3."
+     }
+    }
+   ]
+  }
+ ]
+}

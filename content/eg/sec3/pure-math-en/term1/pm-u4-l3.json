@@ -1,0 +1,3391 @@
+{
+ "id": "pm-u4-l3",
+ "unit": "pm-u4",
+ "order": 30,
+ "type": "درس",
+ "title": "Intersecting, perpendicular and skew straight lines in space",
+ "concept": "Geometry · Unit Four · Lesson 4-1 (part 3): التقاطع والتعامد والتخالف والمستقيم العمودي المتقاطع.",
+ "objectives": [
+  "أن يثبت التقاطع",
+  "أن يستخدم شرط التعامد",
+  "أن يثبت التخالف"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-u4-l3.json",
+ "page_book": "85-87",
+ "source_pages": "book page 85-87",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 85,
+   "body": [
+    "النهاردة بنكمّل درس ٤-١ من صفحة ٨٥ لصفحة ٨٧: إثبات تقاطع مستقيمين وإيجاد نقطة التقاطع، والتعامد بين مستقيمين، وإثبات أن مستقيمين متخالفان، والمستقيم العمودي على مستقيم والمتقاطع معه.",
+    "هنحل مثال ٨ ومثال ٩ ومثال ١٠ وTry to solve ٨ و٩ و١٠.",
+    "كل جزء مكتوب عليه رقم صفحته."
+   ]
+  },
+  {
+   "heading": "مثال ٨: إثبات التقاطع وإيجاد نقطة التقاطع",
+   "page": 85,
+   "body": [
+    "مثال ٨: أثبت أن المستقيمين →r₁ = ĵ + t₁(î + 2ĵ − k̂) و→r₂ = (î + ĵ + k̂) + t₂(−2î − 2ĵ) يتقاطعان في نقطة، ثم أوجد نقطة التقاطع.",
+    "الحل: →d₁ = (1, 2, −1) و→d₂ = (−2, −2, 0). وa₁/a₂ = −1/2 وb₁/b₂ = −1، وبما أنهما غير متساويين فالمستقيمان ليسا متوازيين.",
+    "ولإثبات التقاطع نبحث عن قيم t₁ وt₂ التي تحقق →r₁ = →r₂، أي ĵ + t₁(î + 2ĵ − k̂) = (î + ĵ + k̂) + t₂(−2î − 2ĵ).",
+    "بمساواة المعاملات: t₁ = 1 − 2t₂ أي t₁ + 2t₂ = 1 … (1)، و2t₁ = −2t₂ أي t₁ + t₂ = 0 … (2)، و−t₁ = 1 … (3).",
+    "من (3) نجد t₁ = −1، وبالتعويض في (1) نجد t₂ = 1، وهاتان القيمتان تحققان (2) أيضًا.",
+    "إذن المستقيمان يتقاطعان، ومتجه موقع نقطة التقاطع →r = ĵ − 1(î + 2ĵ − k̂) = −î − ĵ + k̂، أي النقطة (−1, −1, 1)."
+   ]
+  },
+  {
+   "heading": "Try ٨: التعامد والتقاطع",
+   "page": 86,
+   "body": [
+    "Try to solve ٨: أثبت أن المستقيمين →r₁ = (3, −3, 5) + t₁(0, −5, 5) و→r₂ = (−2, 3, 1) + t₂(5, −1, −1) متعامدان ويتقاطعان، ثم أوجد إحداثيات نقطة التقاطع.",
+    "الحل: →d₁ · →d₂ = (0)(5) + (−5)(−1) + (5)(−1) = 0، فالمستقيمان متعامدان.",
+    "ولإيجاد نقطة التقاطع نساوي الإحداثيات: 3 = −2 + 5t₂ فـ t₂ = 1، و−3 − 5t₁ = 3 − t₂ = 2 فـ t₁ = −1.",
+    "وبالتعويض في المركبة z: 5 + 5(−1) = 0 و1 + (−1)(1) = 0، فالقيمتان تحققان المعادلات كلها.",
+    "إذن نقطة التقاطع = (3, −3 + (−5)(−1), 5 + 5(−1)) = (3, 2, 0)."
+   ]
+  },
+  {
+   "heading": "التعامد بين مستقيمين في الفضاء",
+   "page": 86,
+   "body": [
+    "إذا كان →d₁ = (a₁, b₁, c₁) و→d₂ = (a₂, b₂, c₂) متجهي اتجاه المستقيمين L₁ وL₂ فإن L₁ ⊥ L₂ إذا وفقط إذا كان →d₁ · →d₂ = 0.",
+    "أي أن a₁a₂ + b₁b₂ + c₁c₂ = 0، وبجيوب تمام الاتجاه ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0."
+   ]
+  },
+  {
+   "heading": "مثال ٩: التعامد وإثبات التخالف",
+   "page": 86,
+   "body": [
+    "مثال ٩: أثبت أن المستقيمين →r₁ = (1, 2, 4) + t₁(2, −1, 1) و→r₂ = (1, 1, 1) + t₂(−2, 7, 11) متعامدان، ثم بيّن أنهما متخالفان.",
+    "الحل: →d₁ = (2, −1, 1) و→d₂ = (−2, 7, 11)، و→d₁ · →d₂ = 2(−2) + (−1)(7) + 1(11) = −4 − 7 + 11 = 0، فالمستقيمان متعامدان.",
+    "ولإثبات التخالف نبين أنه لا توجد قيم لـt₁ وt₂ تحقق →r₁ = →r₂، أي (1, 2, 4) + t₁(2, −1, 1) = (1, 1, 1) + t₂(−2, 7, 11).",
+    "بمساواة المعاملات: 1 + 2t₁ = 1 − 2t₂ أي t₁ + t₂ = 0 … (1)، و2 − t₁ = 1 + 7t₂ أي −t₁ − 7t₂ = −1 … (2)، و4 + t₁ = 1 + 11t₂ أي t₁ − 11t₂ = −3 … (3).",
+    "وبحل المعادلتين (1) و(2) نحصل على t₁ = −1/6 وt₂ = 1/6، وهاتان القيمتان لا تحققان المعادلة (3)، إذن المستقيمان متخالفان."
+   ]
+  },
+  {
+   "heading": "Try ٩ ومثال ١٠ وTry ١٠",
+   "page": 87,
+   "body": [
+    "Try to solve ٩: أثبت أن المستقيمين →r₁ = (3, −1, 2) + t₁(4, 1, 3) و→r₂ = (0, 4, −1) + t₂(1, −1, 2) متخالفان.",
+    "الحل: بمساواة المعاملات: 3 + 4t₁ = t₂ ومنها t₂ = 3 + 4t₁، و−1 + t₁ = 4 − t₂، و2 + 3t₁ = −1 + 2t₂. وبالتعويض عن t₂ في المعادلة التانية: −1 + t₁ = 4 − (3 + 4t₁) = 1 − 4t₁ فـ 5t₁ = 2 وt₁ = 2/5 وt₂ = 23/5.",
+    "وبالتعويض في المعادلة التالتة: 2 + 3(2/5) = 16/5، و−1 + 2(23/5) = 41/5، وهما غير متساويين، إذن المستقيمان متخالفان.",
+    "مثال ١٠: أوجد معادلة المستقيم المار بالنقطة (2, −1, 3) والمتقاطع مع المستقيم →r₁ = (1, −1, 2) + t(2, 2, −1) وعمودي عليه.",
+    "الحل: لتكن C نقطة التقاطع، وبما أن C على L₁ فإن C(1 + 2t, −1 + 2t, 2 − t). ومتجه اتجاه المستقيم المطلوب هو →d₂ = →AC = →C − →A = (2t − 1, 2t, −t − 1).",
+    "وبما أن المستقيمين متعامدان فإن →d₁ · →d₂ = 0، أي (2, 2, −1) · (2t − 1, 2t, −t − 1) = 4t − 2 + 4t + t + 1 = 9t − 1 = 0 فـ t = 1/9.",
+    "إذن →d₂ = (−7/9, 2/9, −10/9) = (−7, 2, −10)، ومعادلة L₂ هي →r = (2, −1, 3) + t₂(−7, 2, −10).",
+    "Try to solve ١٠: أوجد معادلة المستقيم المار بنقطة الأصل والمتقاطع مع المستقيم →r = (3, 1, 4) + t(2, 1, 3) وعمودي عليه. الحل: C(3 + 2t, 1 + t, 4 + 3t) و→d₂ = →OC، والضرب القياسي (2, 1, 3)·(3 + 2t, 1 + t, 4 + 3t) = 6 + 4t + 1 + t + 12 + 9t = 19 + 14t = 0 فـ t = −19/14، و→d₂ = (4/14, −5/14, −1/14) أي (4, −5, −1)، فالمستقيم →r = t₂(4, −5, −1)."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 85,
+   "body": [
+    "لإثبات التقاطع: نتحقق أولًا أن →d₁ لا يوازي →d₂، ثم نساوي الإحداثيات ونحل في t₁ وt₂ ونتحقق من المعادلة الثالثة. مثال ٨: نقطة التقاطع (−1, −1, 1).",
+    "التعامد: L₁ ⊥ L₂ إذا وفقط إذا كان →d₁ · →d₂ = 0. Try ٨: →d₁ · →d₂ = 0 ونقطة التقاطع (3, 2, 0).",
+    "التخالف: إذا لم يوجد حل يحقق المعادلات الثلاث معًا فالمستقيمان متخالفان. مثال ٩: t₁ = −1/6 وt₂ = 1/6 لا تحققان الثالثة، وTry ٩: 16/5 ≠ 41/5.",
+    "المستقيم العمودي على مستقيم والمتقاطع معه: نفرض نقطة التقاطع بدلالة البارامتر ثم نستخدم →d₁ · →d₂ = 0. مثال ١٠: →r = (2, −1, 3) + t₂(−7, 2, −10).",
+    "Try ١٠: t = −19/14 ومتجه الاتجاه (4, −5, −1) فالمستقيم →r = t₂(4, −5, −1)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-u4-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "To prove that two straight lines intersect, we first check that:",
+   "source_pages": "page 85",
+   "options": [
+    "→d₁ is not parallel to →d₂",
+    "→d₁ · →d₂ = 0",
+    "→d₁ = →d₂",
+    "‖→d₁‖ = ‖→d₂‖"
+   ],
+   "correct_index": 0,
+   "answer": "→d₁ is not parallel to →d₂",
+   "explanation": "صفحة 85: من نص الكتاب — →d₁ is not parallel to →d₂.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "→d₁ · →d₂ = 0",
+     "reason": "«→d₁ · →d₂ = 0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "→d₁ = →d₂",
+     "reason": "«→d₁ = →d₂» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "‖→d₁‖ = ‖→d₂‖",
+     "reason": "«‖→d₁‖ = ‖→d₂‖» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 8, a₁/a₂ and b₁/b₂ equal:",
+   "source_pages": "page 85",
+   "options": [
+    "−2 and −2",
+    "−1/2 and −1",
+    "−1 and −1/2",
+    "1/2 and 1"
+   ],
+   "correct_index": 1,
+   "answer": "−1/2 and −1",
+   "explanation": "صفحة 85: من نص الكتاب — −1/2 and −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−2 and −2",
+     "reason": "«−2 and −2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−1 and −1/2",
+     "reason": "«−1 and −1/2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2 and 1",
+     "reason": "«1/2 and 1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 8, the value of t₁ is:",
+   "source_pages": "page 85",
+   "options": [
+    "1/9",
+    "0",
+    "−1",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "−1",
+   "explanation": "صفحة 85: من نص الكتاب — −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/9",
+     "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 8, the value of t₂ is:",
+   "source_pages": "page 85",
+   "options": [
+    "−1",
+    "1/9",
+    "0",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "صفحة 85: من نص الكتاب — 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1",
+     "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/9",
+     "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 8, the point of intersection is:",
+   "source_pages": "page 86",
+   "options": [
+    "(−1, −1, 1)",
+    "(1, 1, −1)",
+    "(−1, 1, 1)",
+    "(1, −1, −1)"
+   ],
+   "correct_index": 0,
+   "answer": "(−1, −1, 1)",
+   "explanation": "صفحة 86: من نص الكتاب — (−1, −1, 1).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1, 1, −1)",
+     "reason": "«(1, 1, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(−1, 1, 1)",
+     "reason": "«(−1, 1, 1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1, −1, −1)",
+     "reason": "«(1, −1, −1)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 8, →d₁ · →d₂ equals:",
+   "source_pages": "page 86",
+   "options": [
+    "25",
+    "0",
+    "5",
+    "−5"
+   ],
+   "correct_index": 1,
+   "answer": "0",
+   "explanation": "صفحة 86: من نص الكتاب — 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "25",
+     "reason": "«25» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "5",
+     "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−5",
+     "reason": "«−5» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 8, the value of t₂ is:",
+   "source_pages": "page 86",
+   "options": [
+    "2",
+    "0",
+    "1",
+    "−1"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "صفحة 86: من نص الكتاب — 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−1",
+     "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 8, the point of intersection is:",
+   "source_pages": "page 86",
+   "options": [
+    "(3, −2, 0)",
+    "(−3, 2, 0)",
+    "(3, 2, 5)",
+    "(3, 2, 0)"
+   ],
+   "correct_index": 3,
+   "answer": "(3, 2, 0)",
+   "explanation": "صفحة 86: من نص الكتاب — (3, 2, 0).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(3, −2, 0)",
+     "reason": "«(3, −2, 0)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(−3, 2, 0)",
+     "reason": "«(−3, 2, 0)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(3, 2, 5)",
+     "reason": "«(3, 2, 5)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Two straight lines L₁ and L₂ are perpendicular if and only if:",
+   "source_pages": "page 86",
+   "options": [
+    "→d₁ · →d₂ = 0",
+    "→d₁ × →d₂ = →O",
+    "→d₁ = k→d₂",
+    "→d₁ · →d₂ = 1"
+   ],
+   "correct_index": 0,
+   "answer": "→d₁ · →d₂ = 0",
+   "explanation": "صفحة 86: من نص الكتاب — →d₁ · →d₂ = 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "→d₁ × →d₂ = →O",
+     "reason": "«→d₁ × →d₂ = →O» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "→d₁ = k→d₂",
+     "reason": "«→d₁ = k→d₂» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "→d₁ · →d₂ = 1",
+     "reason": "«→d₁ · →d₂ = 1» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The condition of perpendicularity with direction cosines is:",
+   "source_pages": "page 86",
+   "options": [
+    "ℓ₁² + m₂² + n₃² = 0",
+    "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0",
+    "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1",
+    "ℓ₁ + m₂ + n₃ = 0"
+   ],
+   "correct_index": 1,
+   "answer": "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0",
+   "explanation": "صفحة 86: من نص الكتاب — ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ℓ₁² + m₂² + n₃² = 0",
+     "reason": "«ℓ₁² + m₂² + n₃² = 0» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1",
+     "reason": "«ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ℓ₁ + m₂ + n₃ = 0",
+     "reason": "«ℓ₁ + m₂ + n₃ = 0» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 9, →d₁ · →d₂ equals:",
+   "source_pages": "page 86",
+   "options": [
+    "11",
+    "−7",
+    "0",
+    "−4"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "صفحة 86: من نص الكتاب — 0.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "11",
+     "reason": "«11» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−7",
+     "reason": "«−7» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−4",
+     "reason": "«−4» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 9, the values of t₁ and t₂ from the first two equations are:",
+   "source_pages": "page 86",
+   "options": [
+    "1/6 and −1/6",
+    "−1 and 1",
+    "1/9 and −1/9",
+    "−1/6 and 1/6"
+   ],
+   "correct_index": 3,
+   "answer": "−1/6 and 1/6",
+   "explanation": "صفحة 86: من نص الكتاب — −1/6 and 1/6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/6 and −1/6",
+     "reason": "«1/6 and −1/6» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "−1 and 1",
+     "reason": "«−1 and 1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/9 and −1/9",
+     "reason": "«1/9 and −1/9» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Two straight lines that are not parallel and do not intersect are called:",
+   "source_pages": "page 86",
+   "options": [
+    "skew",
+    "coincident",
+    "perpendicular",
+    "concurrent"
+   ],
+   "correct_index": 0,
+   "answer": "skew",
+   "explanation": "صفحة 86: من نص الكتاب — skew.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "coincident",
+     "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "perpendicular",
+     "reason": "«perpendicular» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "concurrent",
+     "reason": "«concurrent» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 9, the value of t₁ from the first two equations is:",
+   "source_pages": "page 87",
+   "options": [
+    "1",
+    "2/5",
+    "5/2",
+    "−2/5"
+   ],
+   "correct_index": 1,
+   "answer": "2/5",
+   "explanation": "صفحة 87: من نص الكتاب — 2/5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/2",
+     "reason": "«5/2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "−2/5",
+     "reason": "«−2/5» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 9, the two values of z obtained are:",
+   "source_pages": "page 87",
+   "options": [
+    "41/5 and 41/5",
+    "2 and −1",
+    "16/5 and 41/5",
+    "16/5 and 16/5"
+   ],
+   "correct_index": 2,
+   "answer": "16/5 and 41/5",
+   "explanation": "صفحة 87: من نص الكتاب — 16/5 and 41/5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "41/5 and 41/5",
+     "reason": "«41/5 and 41/5» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2 and −1",
+     "reason": "«2 and −1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "16/5 and 16/5",
+     "reason": "«16/5 and 16/5» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 10, the point C on L₁ is written as:",
+   "source_pages": "page 87",
+   "options": [
+    "(2, −1, 3) + t(2, 2, −1)",
+    "(1 − 2t, −1 − 2t, 2 + t)",
+    "(2t, 2t, −t)",
+    "(1 + 2t, −1 + 2t, 2 − t)"
+   ],
+   "correct_index": 3,
+   "answer": "(1 + 2t, −1 + 2t, 2 − t)",
+   "explanation": "صفحة 87: من نص الكتاب — (1 + 2t, −1 + 2t, 2 − t).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(2, −1, 3) + t(2, 2, −1)",
+     "reason": "«(2, −1, 3) + t(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "(1 − 2t, −1 − 2t, 2 + t)",
+     "reason": "«(1 − 2t, −1 − 2t, 2 + t)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2t, 2t, −t)",
+     "reason": "«(2t, 2t, −t)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 10, the equation 9t − 1 = 0 gives:",
+   "source_pages": "page 87",
+   "options": [
+    "t = 1/9",
+    "t = 9",
+    "t = −1/9",
+    "t = 0"
+   ],
+   "correct_index": 0,
+   "answer": "t = 1/9",
+   "explanation": "صفحة 87: من نص الكتاب — t = 1/9.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "t = 9",
+     "reason": "«t = 9» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "t = −1/9",
+     "reason": "«t = −1/9» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "t = 0",
+     "reason": "«t = 0» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 10, the direction vector of the required line is:",
+   "source_pages": "page 87",
+   "options": [
+    "(−7/9, 2/9, 10/9)",
+    "(−7, 2, −10)",
+    "(2, 2, −1)",
+    "(2, −1, 3)"
+   ],
+   "correct_index": 1,
+   "answer": "(−7, 2, −10)",
+   "explanation": "صفحة 87: من نص الكتاب — (−7, 2, −10).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(−7/9, 2/9, 10/9)",
+     "reason": "«(−7/9, 2/9, 10/9)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(2, 2, −1)",
+     "reason": "«(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2, −1, 3)",
+     "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Example 10, the equation of the required line is:",
+   "source_pages": "page 87",
+   "options": [
+    "→r = (1, −1, 2) + t₂(−7, 2, −10)",
+    "→r = (2, −1, 3) + t₂(7, −2, 10)",
+    "→r = (2, −1, 3) + t₂(−7, 2, −10)",
+    "→r = (−7, 2, −10) + t₂(2, −1, 3)"
+   ],
+   "correct_index": 2,
+   "answer": "→r = (2, −1, 3) + t₂(−7, 2, −10)",
+   "explanation": "صفحة 87: من نص الكتاب — →r = (2, −1, 3) + t₂(−7, 2, −10).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "→r = (1, −1, 2) + t₂(−7, 2, −10)",
+     "reason": "«→r = (1, −1, 2) + t₂(−7, 2, −10)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "→r = (2, −1, 3) + t₂(7, −2, 10)",
+     "reason": "«→r = (2, −1, 3) + t₂(7, −2, 10)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "→r = (−7, 2, −10) + t₂(2, −1, 3)",
+     "reason": "«→r = (−7, 2, −10) + t₂(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In Try to solve 10, the value of t is:",
+   "source_pages": "page 87",
+   "options": [
+    "19/14",
+    "1/9",
+    "−1/9",
+    "−19/14"
+   ],
+   "correct_index": 3,
+   "answer": "−19/14",
+   "explanation": "صفحة 87: من نص الكتاب — −19/14.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "19/14",
+     "reason": "«19/14» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/9",
+     "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "−1/9",
+     "reason": "«−1/9» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 10, the direction vector of the required line is:",
+   "source_pages": "page 87",
+   "options": [
+    "(4, −5, −1)",
+    "(2, 1, 3)",
+    "(3, 1, 4)",
+    "(−4, 5, 1)"
+   ],
+   "correct_index": 0,
+   "answer": "(4, −5, −1)",
+   "explanation": "صفحة 87: من نص الكتاب — (4, −5, −1).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(2, 1, 3)",
+     "reason": "«(2, 1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(3, 1, 4)",
+     "reason": "«(3, 1, 4)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(−4, 5, 1)",
+     "reason": "«(−4, 5, 1)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 10, the equation of the required line is:",
+   "source_pages": "page 87",
+   "options": [
+    "→r = (4, −5, −1) + t₂(3, 1, 4)",
+    "→r = t₂(4, −5, −1)",
+    "→r = (3, 1, 4) + t₂(4, −5, −1)",
+    "→r = t₂(2, 1, 3)"
+   ],
+   "correct_index": 1,
+   "answer": "→r = t₂(4, −5, −1)",
+   "explanation": "صفحة 87: من نص الكتاب — →r = t₂(4, −5, −1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "→r = (4, −5, −1) + t₂(3, 1, 4)",
+     "reason": "«→r = (4, −5, −1) + t₂(3, 1, 4)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "→r = (3, 1, 4) + t₂(4, −5, −1)",
+     "reason": "«→r = (3, 1, 4) + t₂(4, −5, −1)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "→r = t₂(2, 1, 3)",
+     "reason": "«→r = t₂(2, 1, 3)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If two straight lines are perpendicular, then the angle between them is:",
+   "source_pages": "page 86",
+   "options": [
+    "180°",
+    "45°",
+    "90°",
+    "0°"
+   ],
+   "correct_index": 2,
+   "answer": "90°",
+   "explanation": "صفحة 86: من نص الكتاب — 90°.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "180°",
+     "reason": "«180°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "45°",
+     "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0°",
+     "reason": "«0°» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 9, the two lines are:",
+   "source_pages": "page 86",
+   "options": [
+    "perpendicular and intersecting",
+    "parallel",
+    "coincident",
+    "perpendicular and skew"
+   ],
+   "correct_index": 3,
+   "answer": "perpendicular and skew",
+   "explanation": "صفحة 86: من نص الكتاب — perpendicular and skew.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "perpendicular and intersecting",
+     "reason": "«perpendicular and intersecting» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "parallel",
+     "reason": "«parallel» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "coincident",
+     "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "To find the line through a point that intersects a given line orthogonally, we use:",
+   "source_pages": "page 87",
+   "options": [
+    "the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter",
+    "the condition →d₁ × →d₂ = →O",
+    "the distance formula only",
+    "the direction cosines only"
+   ],
+   "correct_index": 0,
+   "answer": "the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter",
+   "explanation": "صفحة 87: من نص الكتاب — the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "the condition →d₁ × →d₂ = →O",
+     "reason": "«the condition →d₁ × →d₂ = →O» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "the distance formula only",
+     "reason": "«the distance formula only» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "the direction cosines only",
+     "reason": "«the direction cosines only» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 10, the position vector of the given point is:",
+   "source_pages": "page 87",
+   "options": [
+    "(−7, 2, −10)",
+    "(2, −1, 3)",
+    "(1, −1, 2)",
+    "(2, 2, −1)"
+   ],
+   "correct_index": 1,
+   "answer": "(2, −1, 3)",
+   "explanation": "صفحة 87: من نص الكتاب — (2, −1, 3).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(−7, 2, −10)",
+     "reason": "«(−7, 2, −10)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1, −1, 2)",
+     "reason": "«(1, −1, 2)» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "(2, 2, −1)",
+     "reason": "«(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If two lines are skew, then they are:",
+   "source_pages": "page 86",
+   "options": [
+    "intersecting",
+    "coincident",
+    "not parallel and do not intersect",
+    "parallel"
+   ],
+   "correct_index": 2,
+   "answer": "not parallel and do not intersect",
+   "explanation": "صفحة 86: من نص الكتاب — not parallel and do not intersect.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "intersecting",
+     "reason": "«intersecting» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "coincident",
+     "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "parallel",
+     "reason": "«parallel» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 8, the value of t₁ is:",
+   "source_pages": "page 86",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "−1"
+   ],
+   "correct_index": 3,
+   "answer": "−1",
+   "explanation": "صفحة 86: من نص الكتاب — −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 8, the two straight lines are parallel.",
+   "source_pages": "page 85",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "غير متوازيين، صفحة ٨٥."
+  },
+  {
+   "id": "pm-u4-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 8, the point of intersection is (−1, −1, 1).",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 8, the two lines are perpendicular.",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "→d₁ · →d₂ = 0، صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 8, the point of intersection is (3, 2, 0).",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Two lines are perpendicular if →d₁ · →d₂ = 0.",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 9, the two lines are perpendicular.",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 9, the two lines intersect at a point.",
+   "source_pages": "page 86",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "متخالفان، صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 9, the two lines are skew.",
+   "source_pages": "page 87",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 10, the value of t is 1/9.",
+   "source_pages": "page 87",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Example 10, the direction vector of the required line is (−7, 2, −10).",
+   "source_pages": "page 87",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 10, the required line passes through the origin.",
+   "source_pages": "page 87",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In Try to solve 10, the value of t is 1/9.",
+   "source_pages": "page 87",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "القيمة −19/14، صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 8, t₁ = ..........",
+   "source_pages": "page 85",
+   "options": [],
+   "answers": "−1",
+   "explanation": "صفحة ٨٥."
+  },
+  {
+   "id": "pm-u4-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 8, t₂ = ..........",
+   "source_pages": "page 85",
+   "options": [],
+   "answers": "1",
+   "explanation": "صفحة ٨٥."
+  },
+  {
+   "id": "pm-u4-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 8, the point of intersection is (−1, .........., 1)",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "−1",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try to solve 8, the point of intersection is (3, 2, ..........)",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Two lines are perpendicular if and only if →d₁ · →d₂ = ..........",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 9, →d₁ · →d₂ = ..........",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "0",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 9, t₁ = .......... (as a fraction)",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "−1/6",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 9, t₂ = .......... (as a fraction)",
+   "source_pages": "page 86",
+   "options": [],
+   "answers": "1/6",
+   "explanation": "صفحة ٨٦."
+  },
+  {
+   "id": "pm-u4-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try to solve 9, t₁ = ..........",
+   "source_pages": "page 87",
+   "options": [],
+   "answers": "2/5",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 10, t = ..........",
+   "source_pages": "page 87",
+   "options": [],
+   "answers": "1/9",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Example 10, the direction vector of the required line is (−7, 2, ..........)",
+   "source_pages": "page 87",
+   "options": [],
+   "answers": "−10",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In Try to solve 10, the direction vector of the required line is (4, .........., −1)",
+   "source_pages": "page 87",
+   "options": [],
+   "answers": "−5",
+   "explanation": "صفحة ٨٧."
+  },
+  {
+   "id": "pm-u4-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the two straight lines →r₁ = ĵ + t₁(î + 2ĵ − k̂) and →r₂ = (î + ĵ + k̂) + t₂(−2î − 2ĵ) intersect, then find the point of intersection.",
+   "source_pages": "page 85",
+   "options": [],
+   "correct_answer": "→d₁ = (1, 2, −1) و→d₂ = (−2, −2, 0)، والنسب −1/2 و−1 غير متساويتين فالمستقيمان غير متوازيين. وبمساواة المعاملات: t₁ + 2t₂ = 1 وt₁ + t₂ = 0 و−t₁ = 1. فمن الثالثة t₁ = −1 ومن الأولى t₂ = 1، وهما تحققان الثانية. ونقطة التقاطع →r = ĵ − (î + 2ĵ − k̂) = −î − ĵ + k̂ أي (−1, −1, 1).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من مثال ٨ صفحة ٨٥–٨٦. التصحيح: خطوات المساواة والقيم والنقطة."
+  },
+  {
+   "id": "pm-u4-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that →r₁ = (3, −3, 5) + t₁(0, −5, 5) and →r₂ = (−2, 3, 1) + t₂(5, −1, −1) are perpendicular and intersect, then find the point of intersection.",
+   "source_pages": "page 86",
+   "options": [],
+   "correct_answer": "→d₁ · →d₂ = 0 + 5 − 5 = 0 فالمستقيمان متعامدان. وبمساواة الإحداثيات: 3 = −2 + 5t₂ فـ t₂ = 1، و−3 − 5t₁ = 3 − t₂ = 2 فـ t₁ = −1، والقيمتان تحققان مركبة z. ونقطة التقاطع = (3, 2, 0).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من Try to solve ٨ صفحة ٨٦. التصحيح: التعامد ثم النقطة."
+  },
+  {
+   "id": "pm-u4-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the two straight lines →r₁ = (1, 2, 4) + t₁(2, −1, 1) and →r₂ = (1, 1, 1) + t₂(−2, 7, 11) are perpendicular, then show that they are skew.",
+   "source_pages": "page 86",
+   "options": [],
+   "correct_answer": "→d₁ · →d₂ = −4 − 7 + 11 = 0 فالمستقيمان متعامدان. وبمساواة المعاملات نحصل على t₁ + t₂ = 0 و−t₁ − 7t₂ = −1 وt₁ − 11t₂ = −3. ومن الأولى والثانية t₁ = −1/6 وt₂ = 1/6، وبالتعويض في الثالثة: −1/6 − 11/6 = −2 ≠ −3، فلا يوجد حل يحقق المعادلات الثلاث، فالمستقيمان متخالفان.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من مثال ٩ صفحة ٨٦. التصحيح: التعامد ثم التخالف."
+  },
+  {
+   "id": "pm-u4-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Prove that the two straight lines →r₁ = (3, −1, 2) + t₁(4, 1, 3) and →r₂ = (0, 4, −1) + t₂(1, −1, 2) are skew.",
+   "source_pages": "page 87",
+   "options": [],
+   "correct_answer": "بمساواة المعاملات: 3 + 4t₁ = t₂ و−1 + t₁ = 4 − t₂ و2 + 3t₁ = −1 + 2t₂. وبالتعويض عن t₂ = 3 + 4t₁ في الثانية: −1 + t₁ = 1 − 4t₁ فـ t₁ = 2/5 وt₂ = 23/5. وبالتعويض في الثالثة: z₁ = 2 + 3(2/5) = 16/5 وz₂ = −1 + 2(23/5) = 41/5، وهما غير متساويين، فلا يوجد حل مشترك، فالمستقيمان متخالفان.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من Try to solve ٩ صفحة ٨٧. التصحيح: خطوات الحل وعدم التساوي."
+  },
+  {
+   "id": "pm-u4-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the equation of the straight line passing through (2, −1, 3) that intersects →r₁ = (1, −1, 2) + t(2, 2, −1) orthogonally.",
+   "source_pages": "page 87",
+   "options": [],
+   "correct_answer": "نقطة التقاطع C(1 + 2t, −1 + 2t, 2 − t)، ومتجه الاتجاه المطلوب →d₂ = →AC = (2t − 1, 2t, −t − 1). وبشرط التعامد (2, 2, −1)·(2t − 1, 2t, −t − 1) = 9t − 1 = 0 فـ t = 1/9. إذن →d₂ = (−7/9, 2/9, −10/9) = (−7, 2, −10)، ومعادلة المستقيم →r = (2, −1, 3) + t₂(−7, 2, −10).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من مثال ١٠ صفحة ٨٧. التصحيح: النقطة بدلالة t ثم الشرط ثم المعادلة."
+  },
+  {
+   "id": "pm-u4-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find the equation of the straight line passing through the origin that intersects →r = (3, 1, 4) + t(2, 1, 3) orthogonally.",
+   "source_pages": "page 87",
+   "options": [],
+   "correct_answer": "نقطة التقاطع C(3 + 2t, 1 + t, 4 + 3t) ومتجه الاتجاه →d₂ = →OC. وبشرط التعامد (2, 1, 3)·(3 + 2t, 1 + t, 4 + 3t) = 19 + 14t = 0 فـ t = −19/14. إذن →d₂ = (4/14, −5/14, −1/14) أي (4, −5, −1)، ومعادلة المستقيم →r = t₂(4, −5, −1).",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من Try to solve ١٠ صفحة ٨٧. التصحيح: t ثم متجه الاتجاه ثم المعادلة."
+  },
+  {
+   "id": "pm-u4-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the difference between two intersecting straight lines, two parallel straight lines and two skew straight lines in space.",
+   "source_pages": "page 85",
+   "options": [],
+   "correct_answer": "المستقيمان المتقاطعان يشتركان في نقطة واحدة وليسا متوازيين. والمستقيمان المتوازيان لهما نفس متجه الاتجاه (→d₁ = k→d₂) ولا يشتركان في أي نقطة، وإن اشتركا في نقطة كانا منطبقين. والمستقيمان المتخالفان غير متوازيين ولا يتقاطعان، فلا يوجد حل يحقق معادلاتهما معًا.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من صفحات ٨٥–٨٦. التصحيح: الفروق الثلاثة."
+  },
+  {
+   "id": "pm-u4-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "In Try to solve 8, write the system of equations obtained by equating the coordinates, then find t₁ and t₂.",
+   "source_pages": "page 86",
+   "options": [],
+   "correct_answer": "المعادلات: 3 = −2 + 5t₂ و−3 − 5t₁ = 3 − t₂ و5 + 5t₁ = 1 − t₂. فمن الأولى t₂ = 1، ومن الثانية −3 − 5t₁ = 2 فـ t₁ = −1، والقيمتان تحققان الثالثة لأن 5 − 5 = 0 و1 − 1 = 0.",
+   "rubric": [
+    {
+     "criterion": "المعنى صحيح ومطابق للكتاب",
+     "points": 2
+    },
+    {
+     "criterion": "الصياغة سليمة وواضحة",
+     "points": 1
+    }
+   ],
+   "explanation": "الإجابة من Try to solve ٨ صفحة ٨٦. التصحيح: المعادلات الثلاث والقيمتان."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-u4-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "To prove that two straight lines intersect, we first check that:",
+      "source_pages": "page 85",
+      "options": [
+       "→d₁ is not parallel to →d₂",
+       "→d₁ · →d₂ = 0",
+       "→d₁ = →d₂",
+       "‖→d₁‖ = ‖→d₂‖"
+      ],
+      "correct_index": 0,
+      "answer": "→d₁ is not parallel to →d₂",
+      "explanation": "صفحة 85: من نص الكتاب — →d₁ is not parallel to →d₂.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "→d₁ · →d₂ = 0",
+        "reason": "«→d₁ · →d₂ = 0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "→d₁ = →d₂",
+        "reason": "«→d₁ = →d₂» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "‖→d₁‖ = ‖→d₂‖",
+        "reason": "«‖→d₁‖ = ‖→d₂‖» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 8, the value of t₂ is:",
+      "source_pages": "page 86",
+      "options": [
+       "2",
+       "0",
+       "1",
+       "−1"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "صفحة 86: من نص الكتاب — 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−1",
+        "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Two straight lines that are not parallel and do not intersect are called:",
+      "source_pages": "page 86",
+      "options": [
+       "skew",
+       "coincident",
+       "perpendicular",
+       "concurrent"
+      ],
+      "correct_index": 0,
+      "answer": "skew",
+      "explanation": "صفحة 86: من نص الكتاب — skew.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "coincident",
+        "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "perpendicular",
+        "reason": "«perpendicular» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "concurrent",
+        "reason": "«concurrent» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 10, the equation of the required line is:",
+      "source_pages": "page 87",
+      "options": [
+       "→r = (1, −1, 2) + t₂(−7, 2, −10)",
+       "→r = (2, −1, 3) + t₂(7, −2, 10)",
+       "→r = (2, −1, 3) + t₂(−7, 2, −10)",
+       "→r = (−7, 2, −10) + t₂(2, −1, 3)"
+      ],
+      "correct_index": 2,
+      "answer": "→r = (2, −1, 3) + t₂(−7, 2, −10)",
+      "explanation": "صفحة 87: من نص الكتاب — →r = (2, −1, 3) + t₂(−7, 2, −10).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "→r = (1, −1, 2) + t₂(−7, 2, −10)",
+        "reason": "«→r = (1, −1, 2) + t₂(−7, 2, −10)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "→r = (2, −1, 3) + t₂(7, −2, 10)",
+        "reason": "«→r = (2, −1, 3) + t₂(7, −2, 10)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "→r = (−7, 2, −10) + t₂(2, −1, 3)",
+        "reason": "«→r = (−7, 2, −10) + t₂(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "To find the line through a point that intersects a given line orthogonally, we use:",
+      "source_pages": "page 87",
+      "options": [
+       "the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter",
+       "the condition →d₁ × →d₂ = →O",
+       "the distance formula only",
+       "the direction cosines only"
+      ],
+      "correct_index": 0,
+      "answer": "the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter",
+      "explanation": "صفحة 87: من نص الكتاب — the condition →d₁ · →d₂ = 0 with the point of intersection written by the parameter.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "the condition →d₁ × →d₂ = →O",
+        "reason": "«the condition →d₁ × →d₂ = →O» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "the distance formula only",
+        "reason": "«the distance formula only» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "the direction cosines only",
+        "reason": "«the direction cosines only» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 8, the two lines are perpendicular.",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "→d₁ · →d₂ = 0، صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 10, the value of t is 1/9.",
+      "source_pages": "page 87",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 8, the point of intersection is (−1, .........., 1)",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "−1",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try to solve 9, t₁ = ..........",
+      "source_pages": "page 87",
+      "options": [],
+      "answers": "2/5",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the two straight lines →r₁ = (1, 2, 4) + t₁(2, −1, 1) and →r₂ = (1, 1, 1) + t₂(−2, 7, 11) are perpendicular, then show that they are skew.",
+      "source_pages": "page 86",
+      "options": [],
+      "correct_answer": "→d₁ · →d₂ = −4 − 7 + 11 = 0 فالمستقيمان متعامدان. وبمساواة المعاملات نحصل على t₁ + t₂ = 0 و−t₁ − 7t₂ = −1 وt₁ − 11t₂ = −3. ومن الأولى والثانية t₁ = −1/6 وt₂ = 1/6، وبالتعويض في الثالثة: −1/6 − 11/6 = −2 ≠ −3، فلا يوجد حل يحقق المعادلات الثلاث، فالمستقيمان متخالفان.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من مثال ٩ صفحة ٨٦. التصحيح: التعامد ثم التخالف."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 8, a₁/a₂ and b₁/b₂ equal:",
+      "source_pages": "page 85",
+      "options": [
+       "−2 and −2",
+       "−1/2 and −1",
+       "−1 and −1/2",
+       "1/2 and 1"
+      ],
+      "correct_index": 1,
+      "answer": "−1/2 and −1",
+      "explanation": "صفحة 85: من نص الكتاب — −1/2 and −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−2 and −2",
+        "reason": "«−2 and −2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−1 and −1/2",
+        "reason": "«−1 and −1/2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2 and 1",
+        "reason": "«1/2 and 1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 8, the point of intersection is:",
+      "source_pages": "page 86",
+      "options": [
+       "(3, −2, 0)",
+       "(−3, 2, 0)",
+       "(3, 2, 5)",
+       "(3, 2, 0)"
+      ],
+      "correct_index": 3,
+      "answer": "(3, 2, 0)",
+      "explanation": "صفحة 86: من نص الكتاب — (3, 2, 0).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(3, −2, 0)",
+        "reason": "«(3, −2, 0)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(−3, 2, 0)",
+        "reason": "«(−3, 2, 0)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(3, 2, 5)",
+        "reason": "«(3, 2, 5)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 9, the value of t₁ from the first two equations is:",
+      "source_pages": "page 87",
+      "options": [
+       "1",
+       "2/5",
+       "5/2",
+       "−2/5"
+      ],
+      "correct_index": 1,
+      "answer": "2/5",
+      "explanation": "صفحة 87: من نص الكتاب — 2/5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/2",
+        "reason": "«5/2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−2/5",
+        "reason": "«−2/5» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 10, the value of t is:",
+      "source_pages": "page 87",
+      "options": [
+       "19/14",
+       "1/9",
+       "−1/9",
+       "−19/14"
+      ],
+      "correct_index": 3,
+      "answer": "−19/14",
+      "explanation": "صفحة 87: من نص الكتاب — −19/14.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "19/14",
+        "reason": "«19/14» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/9",
+        "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "−1/9",
+        "reason": "«−1/9» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 10, the position vector of the given point is:",
+      "source_pages": "page 87",
+      "options": [
+       "(−7, 2, −10)",
+       "(2, −1, 3)",
+       "(1, −1, 2)",
+       "(2, 2, −1)"
+      ],
+      "correct_index": 1,
+      "answer": "(2, −1, 3)",
+      "explanation": "صفحة 87: من نص الكتاب — (2, −1, 3).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(−7, 2, −10)",
+        "reason": "«(−7, 2, −10)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1, −1, 2)",
+        "reason": "«(1, −1, 2)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2, 2, −1)",
+        "reason": "«(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 8, the point of intersection is (3, 2, 0).",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 10, the direction vector of the required line is (−7, 2, −10).",
+      "source_pages": "page 87",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try to solve 8, the point of intersection is (3, 2, ..........)",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 10, t = ..........",
+      "source_pages": "page 87",
+      "options": [],
+      "answers": "1/9",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the two straight lines →r₁ = (3, −1, 2) + t₁(4, 1, 3) and →r₂ = (0, 4, −1) + t₂(1, −1, 2) are skew.",
+      "source_pages": "page 87",
+      "options": [],
+      "correct_answer": "بمساواة المعاملات: 3 + 4t₁ = t₂ و−1 + t₁ = 4 − t₂ و2 + 3t₁ = −1 + 2t₂. وبالتعويض عن t₂ = 3 + 4t₁ في الثانية: −1 + t₁ = 1 − 4t₁ فـ t₁ = 2/5 وt₂ = 23/5. وبالتعويض في الثالثة: z₁ = 2 + 3(2/5) = 16/5 وz₂ = −1 + 2(23/5) = 41/5، وهما غير متساويين، فلا يوجد حل مشترك، فالمستقيمان متخالفان.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من Try to solve ٩ صفحة ٨٧. التصحيح: خطوات الحل وعدم التساوي."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 8, the value of t₁ is:",
+      "source_pages": "page 85",
+      "options": [
+       "1/9",
+       "0",
+       "−1",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "−1",
+      "explanation": "صفحة 85: من نص الكتاب — −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/9",
+        "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Two straight lines L₁ and L₂ are perpendicular if and only if:",
+      "source_pages": "page 86",
+      "options": [
+       "→d₁ · →d₂ = 0",
+       "→d₁ × →d₂ = →O",
+       "→d₁ = k→d₂",
+       "→d₁ · →d₂ = 1"
+      ],
+      "correct_index": 0,
+      "answer": "→d₁ · →d₂ = 0",
+      "explanation": "صفحة 86: من نص الكتاب — →d₁ · →d₂ = 0.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "→d₁ × →d₂ = →O",
+        "reason": "«→d₁ × →d₂ = →O» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "→d₁ = k→d₂",
+        "reason": "«→d₁ = k→d₂» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "→d₁ · →d₂ = 1",
+        "reason": "«→d₁ · →d₂ = 1» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 9, the two values of z obtained are:",
+      "source_pages": "page 87",
+      "options": [
+       "41/5 and 41/5",
+       "2 and −1",
+       "16/5 and 41/5",
+       "16/5 and 16/5"
+      ],
+      "correct_index": 2,
+      "answer": "16/5 and 41/5",
+      "explanation": "صفحة 87: من نص الكتاب — 16/5 and 41/5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "41/5 and 41/5",
+        "reason": "«41/5 and 41/5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2 and −1",
+        "reason": "«2 and −1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "16/5 and 16/5",
+        "reason": "«16/5 and 16/5» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 10, the direction vector of the required line is:",
+      "source_pages": "page 87",
+      "options": [
+       "(4, −5, −1)",
+       "(2, 1, 3)",
+       "(3, 1, 4)",
+       "(−4, 5, 1)"
+      ],
+      "correct_index": 0,
+      "answer": "(4, −5, −1)",
+      "explanation": "صفحة 87: من نص الكتاب — (4, −5, −1).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(2, 1, 3)",
+        "reason": "«(2, 1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(3, 1, 4)",
+        "reason": "«(3, 1, 4)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(−4, 5, 1)",
+        "reason": "«(−4, 5, 1)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If two lines are skew, then they are:",
+      "source_pages": "page 86",
+      "options": [
+       "intersecting",
+       "coincident",
+       "not parallel and do not intersect",
+       "parallel"
+      ],
+      "correct_index": 2,
+      "answer": "not parallel and do not intersect",
+      "explanation": "صفحة 86: من نص الكتاب — not parallel and do not intersect.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "intersecting",
+        "reason": "«intersecting» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "coincident",
+        "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "parallel",
+        "reason": "«parallel» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Two lines are perpendicular if →d₁ · →d₂ = 0.",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 10, the required line passes through the origin.",
+      "source_pages": "page 87",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Two lines are perpendicular if and only if →d₁ · →d₂ = ..........",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 10, the direction vector of the required line is (−7, 2, ..........)",
+      "source_pages": "page 87",
+      "options": [],
+      "answers": "−10",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the equation of the straight line passing through (2, −1, 3) that intersects →r₁ = (1, −1, 2) + t(2, 2, −1) orthogonally.",
+      "source_pages": "page 87",
+      "options": [],
+      "correct_answer": "نقطة التقاطع C(1 + 2t, −1 + 2t, 2 − t)، ومتجه الاتجاه المطلوب →d₂ = →AC = (2t − 1, 2t, −t − 1). وبشرط التعامد (2, 2, −1)·(2t − 1, 2t, −t − 1) = 9t − 1 = 0 فـ t = 1/9. إذن →d₂ = (−7/9, 2/9, −10/9) = (−7, 2, −10)، ومعادلة المستقيم →r = (2, −1, 3) + t₂(−7, 2, −10).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من مثال ١٠ صفحة ٨٧. التصحيح: النقطة بدلالة t ثم الشرط ثم المعادلة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 8, the value of t₂ is:",
+      "source_pages": "page 85",
+      "options": [
+       "−1",
+       "1/9",
+       "0",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "صفحة 85: من نص الكتاب — 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1",
+        "reason": "«−1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/9",
+        "reason": "«1/9» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The condition of perpendicularity with direction cosines is:",
+      "source_pages": "page 86",
+      "options": [
+       "ℓ₁² + m₂² + n₃² = 0",
+       "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0",
+       "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1",
+       "ℓ₁ + m₂ + n₃ = 0"
+      ],
+      "correct_index": 1,
+      "answer": "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0",
+      "explanation": "صفحة 86: من نص الكتاب — ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ℓ₁² + m₂² + n₃² = 0",
+        "reason": "«ℓ₁² + m₂² + n₃² = 0» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1",
+        "reason": "«ℓ₁ℓ₂ + m₁m₂ + n₁n₂ = 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ℓ₁ + m₂ + n₃ = 0",
+        "reason": "«ℓ₁ + m₂ + n₃ = 0» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 10, the point C on L₁ is written as:",
+      "source_pages": "page 87",
+      "options": [
+       "(2, −1, 3) + t(2, 2, −1)",
+       "(1 − 2t, −1 − 2t, 2 + t)",
+       "(2t, 2t, −t)",
+       "(1 + 2t, −1 + 2t, 2 − t)"
+      ],
+      "correct_index": 3,
+      "answer": "(1 + 2t, −1 + 2t, 2 − t)",
+      "explanation": "صفحة 87: من نص الكتاب — (1 + 2t, −1 + 2t, 2 − t).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(2, −1, 3) + t(2, 2, −1)",
+        "reason": "«(2, −1, 3) + t(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1 − 2t, −1 − 2t, 2 + t)",
+        "reason": "«(1 − 2t, −1 − 2t, 2 + t)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2t, 2t, −t)",
+        "reason": "«(2t, 2t, −t)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 10, the equation of the required line is:",
+      "source_pages": "page 87",
+      "options": [
+       "→r = (4, −5, −1) + t₂(3, 1, 4)",
+       "→r = t₂(4, −5, −1)",
+       "→r = (3, 1, 4) + t₂(4, −5, −1)",
+       "→r = t₂(2, 1, 3)"
+      ],
+      "correct_index": 1,
+      "answer": "→r = t₂(4, −5, −1)",
+      "explanation": "صفحة 87: من نص الكتاب — →r = t₂(4, −5, −1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "→r = (4, −5, −1) + t₂(3, 1, 4)",
+        "reason": "«→r = (4, −5, −1) + t₂(3, 1, 4)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "→r = (3, 1, 4) + t₂(4, −5, −1)",
+        "reason": "«→r = (3, 1, 4) + t₂(4, −5, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "→r = t₂(2, 1, 3)",
+        "reason": "«→r = t₂(2, 1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 8, the value of t₁ is:",
+      "source_pages": "page 86",
+      "options": [
+       "1",
+       "2",
+       "0",
+       "−1"
+      ],
+      "correct_index": 3,
+      "answer": "−1",
+      "explanation": "صفحة 86: من نص الكتاب — −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "«1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "«2» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "«0» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 9, the two lines are perpendicular.",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 10, the value of t is 1/9.",
+      "source_pages": "page 87",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "القيمة −19/14، صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 9, →d₁ · →d₂ = ..........",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "0",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Try to solve 10, the direction vector of the required line is (4, .........., −1)",
+      "source_pages": "page 87",
+      "options": [],
+      "answers": "−5",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find the equation of the straight line passing through the origin that intersects →r = (3, 1, 4) + t(2, 1, 3) orthogonally.",
+      "source_pages": "page 87",
+      "options": [],
+      "correct_answer": "نقطة التقاطع C(3 + 2t, 1 + t, 4 + 3t) ومتجه الاتجاه →d₂ = →OC. وبشرط التعامد (2, 1, 3)·(3 + 2t, 1 + t, 4 + 3t) = 19 + 14t = 0 فـ t = −19/14. إذن →d₂ = (4/14, −5/14, −1/14) أي (4, −5, −1)، ومعادلة المستقيم →r = t₂(4, −5, −1).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من Try to solve ١٠ صفحة ٨٧. التصحيح: t ثم متجه الاتجاه ثم المعادلة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 8, the point of intersection is:",
+      "source_pages": "page 86",
+      "options": [
+       "(−1, −1, 1)",
+       "(1, 1, −1)",
+       "(−1, 1, 1)",
+       "(1, −1, −1)"
+      ],
+      "correct_index": 0,
+      "answer": "(−1, −1, 1)",
+      "explanation": "صفحة 86: من نص الكتاب — (−1, −1, 1).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(1, 1, −1)",
+        "reason": "«(1, 1, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(−1, 1, 1)",
+        "reason": "«(−1, 1, 1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1, −1, −1)",
+        "reason": "«(1, −1, −1)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 9, →d₁ · →d₂ equals:",
+      "source_pages": "page 86",
+      "options": [
+       "11",
+       "−7",
+       "0",
+       "−4"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "صفحة 86: من نص الكتاب — 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11",
+        "reason": "«11» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−7",
+        "reason": "«−7» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−4",
+        "reason": "«−4» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 10, the equation 9t − 1 = 0 gives:",
+      "source_pages": "page 87",
+      "options": [
+       "t = 1/9",
+       "t = 9",
+       "t = −1/9",
+       "t = 0"
+      ],
+      "correct_index": 0,
+      "answer": "t = 1/9",
+      "explanation": "صفحة 87: من نص الكتاب — t = 1/9.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "t = 9",
+        "reason": "«t = 9» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "t = −1/9",
+        "reason": "«t = −1/9» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "t = 0",
+        "reason": "«t = 0» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If two straight lines are perpendicular, then the angle between them is:",
+      "source_pages": "page 86",
+      "options": [
+       "180°",
+       "45°",
+       "90°",
+       "0°"
+      ],
+      "correct_index": 2,
+      "answer": "90°",
+      "explanation": "صفحة 86: من نص الكتاب — 90°.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "180°",
+        "reason": "«180°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "45°",
+        "reason": "«45°» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0°",
+        "reason": "«0°» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 8, the two straight lines are parallel.",
+      "source_pages": "page 85",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "غير متوازيين، صفحة ٨٥."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 9, the two lines intersect at a point.",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "متخالفان، صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 8, t₁ = ..........",
+      "source_pages": "page 85",
+      "options": [],
+      "answers": "−1",
+      "explanation": "صفحة ٨٥."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 9, t₁ = .......... (as a fraction)",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "−1/6",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that the two straight lines →r₁ = ĵ + t₁(î + 2ĵ − k̂) and →r₂ = (î + ĵ + k̂) + t₂(−2î − 2ĵ) intersect, then find the point of intersection.",
+      "source_pages": "page 85",
+      "options": [],
+      "correct_answer": "→d₁ = (1, 2, −1) و→d₂ = (−2, −2, 0)، والنسب −1/2 و−1 غير متساويتين فالمستقيمان غير متوازيين. وبمساواة المعاملات: t₁ + 2t₂ = 1 وt₁ + t₂ = 0 و−t₁ = 1. فمن الثالثة t₁ = −1 ومن الأولى t₂ = 1، وهما تحققان الثانية. ونقطة التقاطع →r = ĵ − (î + 2ĵ − k̂) = −î − ĵ + k̂ أي (−1, −1, 1).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من مثال ٨ صفحة ٨٥–٨٦. التصحيح: خطوات المساواة والقيم والنقطة."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the difference between two intersecting straight lines, two parallel straight lines and two skew straight lines in space.",
+      "source_pages": "page 85",
+      "options": [],
+      "correct_answer": "المستقيمان المتقاطعان يشتركان في نقطة واحدة وليسا متوازيين. والمستقيمان المتوازيان لهما نفس متجه الاتجاه (→d₁ = k→d₂) ولا يشتركان في أي نقطة، وإن اشتركا في نقطة كانا منطبقين. والمستقيمان المتخالفان غير متوازيين ولا يتقاطعان، فلا يوجد حل يحقق معادلاتهما معًا.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من صفحات ٨٥–٨٦. التصحيح: الفروق الثلاثة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-u4-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-u4-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Try to solve 8, →d₁ · →d₂ equals:",
+      "source_pages": "page 86",
+      "options": [
+       "25",
+       "0",
+       "5",
+       "−5"
+      ],
+      "correct_index": 1,
+      "answer": "0",
+      "explanation": "صفحة 86: من نص الكتاب — 0.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "25",
+        "reason": "«25» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "5",
+        "reason": "«5» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "−5",
+        "reason": "«−5» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 9, the values of t₁ and t₂ from the first two equations are:",
+      "source_pages": "page 86",
+      "options": [
+       "1/6 and −1/6",
+       "−1 and 1",
+       "1/9 and −1/9",
+       "−1/6 and 1/6"
+      ],
+      "correct_index": 3,
+      "answer": "−1/6 and 1/6",
+      "explanation": "صفحة 86: من نص الكتاب — −1/6 and 1/6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/6 and −1/6",
+        "reason": "«1/6 and −1/6» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "−1 and 1",
+        "reason": "«−1 and 1» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/9 and −1/9",
+        "reason": "«1/9 and −1/9» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In Example 10, the direction vector of the required line is:",
+      "source_pages": "page 87",
+      "options": [
+       "(−7/9, 2/9, 10/9)",
+       "(−7, 2, −10)",
+       "(2, 2, −1)",
+       "(2, −1, 3)"
+      ],
+      "correct_index": 1,
+      "answer": "(−7, 2, −10)",
+      "explanation": "صفحة 87: من نص الكتاب — (−7, 2, −10).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(−7/9, 2/9, 10/9)",
+        "reason": "«(−7/9, 2/9, 10/9)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "(2, 2, −1)",
+        "reason": "«(2, 2, −1)» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "(2, −1, 3)",
+        "reason": "«(2, −1, 3)» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 9, the two lines are:",
+      "source_pages": "page 86",
+      "options": [
+       "perpendicular and intersecting",
+       "parallel",
+       "coincident",
+       "perpendicular and skew"
+      ],
+      "correct_index": 3,
+      "answer": "perpendicular and skew",
+      "explanation": "صفحة 86: من نص الكتاب — perpendicular and skew.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "perpendicular and intersecting",
+        "reason": "«perpendicular and intersecting» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "parallel",
+        "reason": "«parallel» ناتج مختلف عن القيمة الصحيحة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "coincident",
+        "reason": "«coincident» ناتج مختلف عن القيمة الصحيحة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Example 8, the point of intersection is (−1, −1, 1).",
+      "source_pages": "page 86",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In Try to solve 9, the two lines are skew.",
+      "source_pages": "page 87",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صفحة ٨٧."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 8, t₂ = ..........",
+      "source_pages": "page 85",
+      "options": [],
+      "answers": "1",
+      "explanation": "صفحة ٨٥."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In Example 9, t₂ = .......... (as a fraction)",
+      "source_pages": "page 86",
+      "options": [],
+      "answers": "1/6",
+      "explanation": "صفحة ٨٦."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Prove that →r₁ = (3, −3, 5) + t₁(0, −5, 5) and →r₂ = (−2, 3, 1) + t₂(5, −1, −1) are perpendicular and intersect, then find the point of intersection.",
+      "source_pages": "page 86",
+      "options": [],
+      "correct_answer": "→d₁ · →d₂ = 0 + 5 − 5 = 0 فالمستقيمان متعامدان. وبمساواة الإحداثيات: 3 = −2 + 5t₂ فـ t₂ = 1، و−3 − 5t₁ = 3 − t₂ = 2 فـ t₁ = −1، والقيمتان تحققان مركبة z. ونقطة التقاطع = (3, 2, 0).",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من Try to solve ٨ صفحة ٨٦. التصحيح: التعامد ثم النقطة."
+     }
+    },
+    {
+     "question_id": "pm-u4-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-u4-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "In Try to solve 8, write the system of equations obtained by equating the coordinates, then find t₁ and t₂.",
+      "source_pages": "page 86",
+      "options": [],
+      "correct_answer": "المعادلات: 3 = −2 + 5t₂ و−3 − 5t₁ = 3 − t₂ و5 + 5t₁ = 1 − t₂. فمن الأولى t₂ = 1، ومن الثانية −3 − 5t₁ = 2 فـ t₁ = −1، والقيمتان تحققان الثالثة لأن 5 − 5 = 0 و1 − 1 = 0.",
+      "rubric": [
+       {
+        "criterion": "المعنى صحيح ومطابق للكتاب",
+        "points": 2
+       },
+       {
+        "criterion": "الصياغة سليمة وواضحة",
+        "points": 1
+       }
+      ],
+      "explanation": "الإجابة من Try to solve ٨ صفحة ٨٦. التصحيح: المعادلات الثلاث والقيمتان."
+     }
+    }
+   ]
+  }
+ ]
+}
