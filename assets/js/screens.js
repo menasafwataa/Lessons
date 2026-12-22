@@ -389,7 +389,7 @@
       (term && term.loaded ? term.units : []).forEach(function (unit, ui) {
         const readyCount = unit.lessons.filter(l => l.ready).length;
         html += '<section class="unit">' +
-          '<div class="unit-h"><span class="u-n">' + DR.arNum(unit.order || ui + 1) + '</span><b' + (/[A-Za-z]/.test(unit.name || '') && !/[\u0600-\u06FF]/.test(unit.name || '') ? ' dir="ltr"' : '') + '>' + esc(unit.name) + '</b>' +
+          '<div class="unit-h"><span class="u-n">' + DR.arNum(unit.order || ui + 1) + '</span><b dir="auto">' + esc(unit.name) + '</b>' +
           '<span class="u-c">جاهز ' + readyCount + ' من ' + unit.lessons.length + '</span></div>';
 
         unit.lessons.forEach(function (l, li) {
@@ -604,7 +604,7 @@
       '<div class="pad">' +
       '<section class="lesson-hero" style="--c:' + l.subjectColor + '">' +
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
-      '<h1>' + esc(l.title) + '</h1>' +
+      '<h1 dir="auto">' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + ' في الكتاب</span>' : '') +
       (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
@@ -890,7 +890,7 @@
       '<div class="pad ex-pad">' +
       '<header class="ex-hero" style="--c:' + l.subjectColor + '">' +
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
-      '<h1>' + esc(l.title) + '</h1>' +
+      '<h1 dir="auto">' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
       (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + (lastPage > l.page ? ' إلى ' + DR.arNum(lastPage) : '') + ' في الكتاب</span>' : '') +
       '<span class="meta-chip">' + DR.plural(secs.length, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') + '</span>' +

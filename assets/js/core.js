@@ -516,8 +516,8 @@
     const back = opts.back !== false;
     return '<header class="topbar">' +
       (back ? '<button class="icon-btn" data-act="back" aria-label="رجوع">' + DR.icon('back') + '</button>' : '<span class="icon-btn ghost"></span>') +
-      '<div class="topbar-t"><b>' + DR.esc(opts.title || '') + '</b>' +
-      (opts.sub ? '<span>' + DR.esc(opts.sub) + '</span>' : '') + '</div>' +
+      '<div class="topbar-t"><b dir="auto">' + DR.esc(opts.title || '') + '</b>' +
+      (opts.sub ? '<span dir="auto">' + DR.esc(opts.sub) + '</span>' : '') + '</div>' +
       (opts.action || '<span class="icon-btn ghost"></span>') +
       '</header>';
   };
