@@ -99,6 +99,12 @@ def gate_lesson(path):
         for k, v in want.items():
             if types.get(k, 0) != v:
                 fail('shape', '%s: %s = %d بدل %d' % (rel, k, types.get(k, 0), v))
+    elif len(qs) > 60:
+        # الدرس اللي بيتبع قالب ٢٨/١٢/١٢/٨: أي أسئلة زيادة بتتحط في الاختيار من متعدد،
+        # والباقي بيفضل على الحد الأدنى بتاعه. (الدروس بأنماط تانية زي ٢٤/١٢/١٢/١٢ مش بتتحقق هنا.)
+        if (types.get('tf', 0) == 12 and types.get('fill', 0) == 12 and types.get('open', 0) == 8):
+            if types.get('mcq', 0) < 28:
+                fail('shape', '%s: mcq = %d بدل ٢٨ على الأقل' % (rel, types.get('mcq', 0)))
     elif len(qs) < 10:
         fail('shape', '%s: عدد أسئلة قليل (%d)' % (rel, len(qs)))
     sections = doc.get('explanation') or []
