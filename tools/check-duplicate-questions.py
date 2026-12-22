@@ -190,7 +190,39 @@ def exam_repeats():
     return rows
 
 
+def cross_exam_repeats():
+    """Same stem in two DIFFERENT exams of one lesson — معلومة بس، مش عيب.
+
+    أوراق تدريب مختلفة، والتكرار بينها طبيعي. الرقم ده للتقارير فقط.
+    """
+    rows = []
+    for grade, subject, term, path in lessons():
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        seen = {}
+        for e in data.get("exams") or []:
+            for qq in e.get("questions") or []:
+                q = qq.get("question", qq)
+                raw = q.get("question") if isinstance(q, dict) else q
+                t = stem_norm(raw)
+                if t:
+                    seen.setdefault(t, set()).add(e.get("id"))
+        extra = sum(len(v) - 1 for v in seen.values() if len(v) > 1)
+        if extra:
+            rows.append({"grade": grade, "subject": subject, "lesson": os.path.basename(path)[:-5],
+                         "extra": extra})
+    rows.sort(key=lambda r: -r["extra"])
+    return rows
+
+
 def main():
+    if "--cross-exam" in sys.argv:
+        rows = cross_exam_repeats()
+        print("تكرار بين امتحانات مختلفة (معلومة، مش عيب): %d صف في %d ملف"
+              % (sum(r["extra"] for r in rows), len(rows)))
+        for r in rows[:20]:
+            print("  %s %s %s · %d" % (r["grade"], r["subject"], r["lesson"], r["extra"]))
+        return 0
     if "--exam-repeats" in sys.argv:
         rows = exam_repeats()
         total_files = len(rows)
