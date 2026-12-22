@@ -48,6 +48,9 @@ def main(argv):
         if data.count(b'\x00'):
             problems.append((f, 'فيه %d بايت NUL (ملف متلف)' % data.count(b'\x00')))
             continue
+        if b'\x00' * 512 in data:
+            problems.append((f, 'فيه 512 بايت أصفار متتالية'))
+            continue
         if f.endswith('.json'):
             try:
                 json.loads(data.decode('utf-8'))
