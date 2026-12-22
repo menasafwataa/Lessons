@@ -86,7 +86,7 @@
     const rows = points.map(function (point) {
       const criterion = (point && typeof point === 'object') ? String(point.criterion || point.text || '') : String(point || '');
       const value = (point && typeof point === 'object' && typeof point.points === 'number') ? point.points : 1;
-      return criterion ? '<li dir="auto"><span>' + esc(criterion) + '</span><b>' + value + ' نقطة</b></li>' : '';
+      return criterion ? '<li dir="auto"><span>' + DR.bidiHtml(criterion) + '</span><b>' + value + ' نقطة</b></li>' : '';
     }).filter(Boolean);
     const total = points.reduce(function (sum, point) { return sum + ((point && typeof point === 'object' && Number(point.points)) || 1); }, 0);
     return rows.length
@@ -113,7 +113,7 @@
       '</header><div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="pad"><div class="card qcard essay-answer-card">' +
       '<span class="qdiff">سؤال مقالي · خارج الدرجة الآلية</span>' +
-      '<h2 class="qtext" dir="auto">' + esc(essay.text) + '</h2>';
+      '<h2 class="qtext" dir="auto">' + DR.mathHtml(essay.text) + '</h2>';
 
     if (!essay.submitted) {
       html += '<div class="essay-answer-form">' +
@@ -124,10 +124,10 @@
     } else {
       html += '<div class="essay-result">' +
         '<div class="essay-state">✓ تم تسليم الإجابة، وهي خارج الدرجة الآلية.</div>' +
-        '<div class="essay-block"><b>إجابتك</b><p dir="auto">' + esc(essay.response || '') + '</p></div>' +
-        '<div class="essay-block"><b>الإجابة النموذجية</b><p dir="auto">' + esc(essay.modelAnswer || 'الإجابة النموذجية غير مسجلة.') + '</p></div>' +
+        '<div class="essay-block"><b>إجابتك</b><p dir="auto">' + DR.mathHtml(essay.response || '') + '</p></div>' +
+        '<div class="essay-block"><b>الإجابة النموذجية</b><p dir="auto">' + DR.mathHtml(essay.modelAnswer || 'الإجابة النموذجية غير مسجلة.') + '</p></div>' +
         rubricHtml(essay.rubric) +
-        (essay.explain ? '<div class="essay-block essay-explain"><b>من شرح الدرس</b><p dir="auto">' + esc(essay.explain) + '</p></div>' : '') +
+        (essay.explain ? '<div class="essay-block essay-explain"><b>من شرح الدرس</b><p dir="auto">' + DR.bidiHtml(essay.explain) + '</p></div>' : '') +
         '</div>' +
         '<button class="btn btn-primary wide big" data-act="next-essay">' +
         (Q.essayIndex + 1 >= Q.essays.length ? 'شوف النتيجة' : 'السؤال المقالي التالي') + '</button>';
@@ -173,7 +173,7 @@
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' دوس على الصورة تكبّرها</span>'
         : '') +
-      '<h2 class="qtext" dir="auto">' + esc(q.text) + '</h2>';
+      '<h2 class="qtext" dir="auto">' + DR.mathHtml(q.text) + '</h2>';
 
     if (q.type === 'fill') {
       // «أكمل»: خانة كتابة بدل الاختيارات
@@ -195,7 +195,7 @@
         }
         html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
           (q.type === 'tf' ? '' : '<span class="okey">' + LETTERS[idx] + '</span>') +
-          '<span class="otext" dir="auto">' + esc(opt) + '</span>' +
+          '<span class="otext" dir="auto">' + DR.mathHtml(opt) + '</span>' +
           (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
           (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
           '</button>';
@@ -215,11 +215,11 @@
         ? '<div class="feedback">' +
           '<div class="fb-h">' + (q.modelAnswer ? 'إجابة نموذجية' : 'إجابة السؤال مش مسجلة') + '</div>' +
           (q.modelAnswer
-            ? '<div class="fb-a">إجابتك: <b dir="auto">' + esc(q.options[Q.chosen] || '—') + '</b></div>' +
-              '<div class="fb-a">الإجابة النموذجية: <b dir="auto">' + esc(q.modelAnswer) + '</b></div>' +
+            ? '<div class="fb-a">إجابتك: <b dir="auto">' + DR.mathHtml(q.options[Q.chosen] || '—') + '</b></div>' +
+              '<div class="fb-a">الإجابة النموذجية: <b dir="auto">' + DR.mathHtml(q.modelAnswer) + '</b></div>' +
               '<div class="fb-w">السؤال المفتوح بيتقارن بالإجابة النموذجية، ومش بيتصحح آليًا ومش محسوب في الدرجة.</div>'
             : '<div class="fb-w">مفتاح الإجابة الناقص مش بيتخمّن — السؤال ده مش محسوب في درجتك.</div>') +
-          (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
+          (q.explain ? '<div class="fb-w" dir="auto">' + DR.bidiHtml(q.explain) + '</div>' : '') +
           '</div>' +
           '<button class="btn btn-primary wide big" data-act="next-q">' +
           (Q.i + 1 >= Q.items.length ? (Q.mode !== 'pastexam' && Q.essays.length ? 'إجابة الأسئلة المقالية' : 'شوف النتيجة') : 'السؤال اللي بعده') + '</button>'
@@ -228,12 +228,12 @@
         (!ok && q.type === 'fill'
           ? '<div class="fb-a">إجابتك: <b dir="auto">' + esc(String(Q.chosen == null || Q.chosen === '' ? '—' : Q.chosen)) + '</b></div>'
           : '') +
-        (!ok ? '<div class="fb-a">الإجابة الصح: <b dir="auto">' + esc(q.answerText) + '</b></div>' : '') +
+        (!ok ? '<div class="fb-a">الإجابة الصح: <b dir="auto">' + DR.mathHtml(q.answerText) + '</b></div>' : '') +
         (!ok && chosenWrong && chosenWrong.reason && !chosenWrong.generic && chosenWrong.reason.trim() !== 'غير صحيح؛ لا يطابق ما ورد في الدرس.'
-          ? '<div class="fb-why"><b>ليه اختيار «<span dir="auto">' + esc(chosenWrong.option_text || '') + '</span>» غلط؟</b>' +
-            '<span dir="auto">' + esc(chosenWrong.reason) + '</span></div>'
+          ? '<div class="fb-why"><b>ليه اختيار «<span dir="auto">' + DR.mathHtml(chosenWrong.option_text || '') + '</span>» غلط؟</b>' +
+            '<span dir="auto">' + DR.bidiHtml(chosenWrong.reason) + '</span></div>'
           : '') +
-        (q.explain ? '<div class="fb-w" dir="auto">' + esc(q.explain) + '</div>' : '') +
+        (q.explain ? '<div class="fb-w" dir="auto">' + DR.bidiHtml(q.explain) + '</div>' : '') +
         '</div>' +
         (!ok && Q.mode !== 'pastexam'
           ? (function () {

@@ -24,6 +24,85 @@
     });
   };
 
+  /* ---------------- اتجاه الرياضة داخل نص عربي ----------------
+     التعبير الرياضي جوه فقرة RTL بيتقلب ترتيبه (2 + (p²−3) ÷ 9 بتظهر 9 + (p²−3) ÷ 2).
+     الحل: نلف التعبير نفسه في <bdi dir="ltr">، من غير أي محارف عزل في المحتوى،
+     ومن غير ما نلمس اتجاه الفقرة العربية. */
+  const M_DIGIT = '0-9\u0660-\u0669\u06F0-\u06F9';
+  const M_OPCH = '\\+\\-\u2212\u00D7\u00F7\\/=\\^\u2260\u2264\u2265<>';
+  // كلمة رياضية: تبدأ (اختياريًا بقوس) بحرف أو رقم، وكل حروفها من محارف الرياضة
+  const M_WORD = new RegExp('^[\\u0028\\u005B]?[0-9A-Za-z\\u0621-\\u064A' + M_DIGIT + ']' +
+    '[0-9A-Za-z\\u0621-\\u064A' + M_DIGIT + '.,\u066B\u066C\\+\\-\u2212\u00D7\u00F7\\/=\\^' +
+    '\u00B2\u00B3\u2070-\u207F\u2080-\u2089\\u0028\\u0029\\u005B\\u005D\\u007B\\u007D\u221A\u03C0%\u007C<>' +
+    '\u2260\u2264\u2265]*$');
+  const M_OPONLY = new RegExp('^[' + M_OPCH + ']+$');
+  const M_HASOP = new RegExp('[' + M_OPCH + ']');
+  const M_NUMSTART = new RegExp('^[\\u0028\\u005B]?[' + M_DIGIT + ']');
+  const M_PURE = new RegExp('^[' + M_DIGIT + '.,\u066B\u066C]+$');
+
+  /* يقسّم النص لمقاطع [{t:'txt'|'math', v}] — التعبير الرياضي بس، مش الجملة.
+     «2 + (p²−3) ÷ 9» تطلع تعبير واحد؛ «٤ على ٢» تفضل جملة عربية عادية. */
+  DR.splitMath = function (text) {
+    const src = String(text == null ? '' : text);
+    const words = src.split(/(\s+)/).filter(function (w) { return w !== ''; });
+    function nextWord(i) {
+      for (let j = i + 1; j < words.length; j++) { if (!/^\s+$/.test(words[j])) return words[j]; }
+      return '';
+    }
+    // كلمة رياضية = فيها رقم أو عامل (كلمة عربية عادية زي «من» مش رياضة)
+    function mathish(w) { return M_WORD.test(w) && (M_HASOP.test(w) || new RegExp('[' + M_DIGIT + ']').test(w)); }
+    // متغيّر لاتيني قصير (y, x, z, dy, dx) — يبدأ تعبير لو بعده عامل
+    function latinVar(w) { return /^[A-Za-z][A-Za-z0-9\u00B2\u00B3]{0,2}$/.test(w); }
+    // كلمة لاتينية بحتة (c, dx, dy) بيكمّل التعبير من غير ما يجرّ وراه كلام عربي
+    function latinOnly(w) { return /^[A-Za-z][A-Za-z.]*$/.test(w); }
+    const out = [];
+    let buf = '', gap = '';
+    function flush() {
+      if (buf) { out.push({ t: 'math', v: buf }); buf = ''; }
+      if (gap) { out.push({ t: 'txt', v: gap }); gap = ''; }
+    }
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (/^\s+$/.test(w)) { if (buf) gap += w; else out.push({ t: 'txt', v: w }); continue; }
+      const nxt = nextWord(i);
+      const isMath = mathish(w);
+      const isNum = M_NUMSTART.test(w) && M_WORD.test(w);
+      const isOp = M_OPONLY.test(w);
+      if (!buf) {
+        // تعبير: بيبدأ برقم، أو بمتغيّر لاتيني وبعده عامل (= ÷ × ^ +)، أو فيه عامل ورقم
+        const starts = (isNum && (M_HASOP.test(w) || M_OPONLY.test(nxt) || mathish(nxt) || (M_NUMSTART.test(nxt) && M_WORD.test(nxt))))
+          || (latinVar(w) && M_OPONLY.test(nxt));
+        if (starts) { buf = w; gap = ''; } else out.push({ t: 'txt', v: w });
+      } else if (isOp && (mathish(nxt) || latinOnly(nxt) || latinVar(nxt) || (M_NUMSTART.test(nxt) && M_WORD.test(nxt)))) {
+        buf += gap + w; gap = '';
+      } else if (isMath || latinOnly(w) || latinVar(w) || (isNum && M_WORD.test(w))) {
+        buf += gap + w; gap = '';
+      } else {
+        flush(); out.push({ t: 'txt', v: w });
+      }
+    }
+    flush();
+    return out;
+  };
+
+  // نص عادي: يهرّب ثم يلف التعبير في <bdi dir="ltr">
+  DR.mathHtml = function (text) {
+    return DR.splitMath(text).map(function (p) {
+      return p.t === 'math'
+        ? '<bdi dir="ltr" class="m">' + DR.esc(p.v) + '</bdi>'
+        : DR.esc(p.v);
+    }).join('');
+  };
+
+  // نص مختلط (عربي + رياضة): العربي يتعزل RTL والتعبير يتعزل LTR
+  const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u060C\u061B\u061F\u00AB\u00BB\u2026\u0660-\u0669.,!?():;'"\/\-\u2013\u2014]*[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]|[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  DR.bidiHtml = function (text) {
+    return DR.splitMath(text).map(function (p) {
+      if (p.t === 'math') return '<bdi dir="ltr" class="m">' + DR.esc(p.v) + '</bdi>';
+      return DR.esc(p.v).replace(AR_RUN, function (m) { return '<bdi dir="rtl">' + m + '</bdi>'; });
+    }).join('');
+  };
+
   DR.toast = function (msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;

@@ -797,7 +797,8 @@
   // النص بيتعرض زي ما هو مع عزل المقتبس «...» (FSI/PDI) — من غير تقسيمه لـ<bdi>
   // لكل مقطع عربي، لأن التقسيم ده كان بيخلي علامات «» تقفز مكانها جوه السطر.
   function bidiHtml(p) {
-    return esc(p);
+
+    return DR.bidiHtml(p);
   }
 
   // النص المقتبس «...» بيتعزل كوحدة واحدة (FSI/PDI) عشان علاماته ما تقفزش
@@ -878,6 +879,7 @@
     const isSub = raw.length <= 46 && !/[.،:؛!؟]$/.test(raw) && raw.indexOf('«') < 0;
     if (isSub) return '<p class="ex-sub" dir="auto">' + html + '</p>';
     return '<p class="ex-item" dir="auto">' + html + '</p>';
+
   }
 
     const secs = l.explanation || [];
@@ -896,8 +898,10 @@
 
     secs.forEach(function (s, i) {
       html += '<section class="ex-sec' + (s.enrichment ? ' ex-sec--enrich' : '') + '">' +
+
         '<div class="ex-h"><span class="ex-n">' + DR.arNum(i + 1) + '</span>' +
-        '<h2 dir="auto">' + esc(s.heading) + '</h2>' +
+        '<h2 dir="auto">' + DR.bidiHtml(s.heading) + '</h2>' +
+
         (s.enrichment ? '<span class="ex-badge">ركن إثرائي</span>' : '') +
         (s.page ? '<span class="ex-pg">' + (s.page_type === 'lesson' ? 'صفحة الدرس ' : 'صفحة ') + DR.arNum(s.page) + '</span>' : '') + '</div>' +
         '<div class="ex-body">' +
