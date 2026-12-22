@@ -883,7 +883,32 @@
   }
 
     const secs = l.explanation || [];
-    const lastPage = secs.reduce(function (n, s) { return Math.max(n, s.page || 0); }, 0);
+    // نطاق جسم الدرس: الصفحات المتصلة اللي بتبدأ من صفحة الدرس. أي قسم صفحته بعيدة
+    // (زي نص استماع في آخر الكتاب) بيتكتب لوحده في نفس الليبيل بدل ما يوسّع المدى.
+    function pageChip() {
+      if (!l.page) return '';
+      const uniq = secs.map(function (s) { return s.page; })
+        .filter(function (p) { return typeof p === 'number' && p > 0; })
+        .sort(function (a, b) { return a - b; })
+        .filter(function (p, i, a) { return i === 0 || p !== a[i - 1]; });
+      let lo = null, hi = null;
+      uniq.forEach(function (p) {
+        if (p < l.page) return;
+        if (lo === null) { lo = p; hi = p; return; }
+        if (p - hi <= 3) hi = p;
+      });
+      if (lo === null) { lo = l.page; hi = l.page; }
+      const seen = {}, far = [];
+      secs.forEach(function (s) {
+        const p = s.page;
+        if (typeof p !== 'number' || p <= 0 || (p >= lo && p <= hi)) return;
+        const label = String(s.heading || '').trim();
+        const txt = (label ? label + ' ' : '') + 'ص' + DR.arNum(p);
+        if (!seen[txt]) { seen[txt] = 1; far.push(txt); }
+      });
+      return '<span class="meta-chip">📖 صفحة ' + DR.arNum(lo) + (hi > lo ? ' إلى ' + DR.arNum(hi) : '') +
+        ' في الكتاب' + (far.length ? ' · ' + far.join(' · ') : '') + '</span>';
+    }
 
     let html = '<div class="screen explain-screen">' +
       DR.topbar({ title: l.title, sub: subLine }) +
@@ -892,7 +917,7 @@
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
       '<h1 dir="auto"' + (DR.isLatinText(l.title) ? ' class="lat-num"' : '') + '>' + esc(l.title) + '</h1>' +
       '<div class="lh-meta">' +
-      (l.page ? '<span class="meta-chip">📖 صفحة ' + DR.arNum(l.page) + (lastPage > l.page ? ' إلى ' + DR.arNum(lastPage) : '') + ' في الكتاب</span>' : '') +
+      pageChip() +
       '<span class="meta-chip">' + DR.plural(secs.length, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') + '</span>' +
       '</div></header>';
 
