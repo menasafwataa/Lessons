@@ -678,7 +678,7 @@
       (r.essaysTotal ? '<p class="essay-answer-summary">أجبت على ' + r.answeredCount + ' من ' + r.questionCount + ' أسئلة، منها ' + r.essaysAnswered + ' من ' + r.essaysTotal + ' سؤال مقالي. المقال لا يدخل في الدرجة الآلية.</p>' : '');
 
     if (lesson) {
-      html += '<div class="res-lesson"><span>' + esc(lesson.title) + '</span>' + DR.dots(lesson.id, lesson.exams.length) + '</div>';
+      html += '<div class="res-lesson"><span>' + esc(lesson.title) + '</span>' + DR.dots(lesson.id, C.baseLevels ? C.baseLevels(lesson) : lesson.exams.length) + '</div>';
     }
 
     if (r.kind === 'pastexam' && Q.essays && Q.essays.length) {

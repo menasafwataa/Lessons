@@ -128,6 +128,12 @@ function subjectDisplayName(subjectId) {
 
 /* ---------------- حساب أرقام ترم من ملفاته ---------------- */
 const lessonCache = new Map();
+
+/* درس معلّم "جاهز" وملفه مش موجود أو مساره غلط = بناء فاشل، مش درس بيتعدّى بصمت */
+const FILE_PROBLEMS = new Set();
+function noteFileProblem(termFile, lessonId, file, why) {
+  FILE_PROBLEMS.add(`${termFile} · ${lessonId} · ${file || '(بدون مسار)'} · ${why}`);
+}
 function lessonCounts(file) {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) return null;
@@ -154,9 +160,12 @@ function termStats(file) {
   for (const u of units) {
     for (const l of (u.lessons || [])) {
       stats.lessons += 1;
-      if (!l.file || !l.content_ready) continue;
+      if (!l.file) { if (l.content_ready) noteFileProblem(file, l.id, '', 'مفيش مسار ملف'); continue; }
+      if (!l.content_ready) continue;
+      const ownDir = String(file).replace(/\.json$/, '') + '/';
+      if (!String(l.file).startsWith(ownDir)) noteFileProblem(file, l.id, l.file, 'المسار مش نسبة لمجلد الترم');
       const c = lessonCounts(l.file);
-      if (!c) continue;
+      if (!c) { noteFileProblem(file, l.id, l.file, 'الملف مش موجود أو مش مقروء'); continue; }
       stats.ready += 1;
       stats.questions += c.questions;
       stats.exams += c.exams;
@@ -319,6 +328,10 @@ base.generated_at = new Date().toISOString().slice(0, 10);
 if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
+} else if (FILE_PROBLEMS.size) {
+  console.error('FAIL: ' + FILE_PROBLEMS.size + ' درس معلّم جاهز وملفه مش موجود/مساره غلط — الفهرس ما اتكتبش:');
+  for (const f of FILE_PROBLEMS) console.error('  ' + f);
+  process.exit(1);
 } else if (READ_FAILS.size) {
   console.error('FAIL: ' + READ_FAILS.size + ' ملف مش مقروء بعد ' + READ_TRIES + ' محاولات — الفهرس ما اتكتبش:');
   for (const f of READ_FAILS) console.error('  ' + path.relative(process.cwd(), f));

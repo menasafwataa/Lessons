@@ -92,7 +92,7 @@
         '<span class="g-ico">' + g.icon + '</span>' +
         '<span class="g-name">' + esc(g.name) + '</span>' +
         (ready.length
-          ? '<span class="g-meta">' + ready.length + ' مادة جاهزة</span>'
+          ? '<span class="g-meta">' + DR.plural(ready.length, 'مادة واحدة جاهزة', 'مادتان جاهزتان', 'مواد جاهزة', 'مادة جاهزة') + '</span>'
           : '<span class="g-meta">' + g.subjects.length + ' مواد</span>' +
             '<span class="g-meta" style="background:#eef2ff;color:#4338ca;border-radius:999px;padding:2px 8px;font-size:11px">قريبًا</span>') +
         (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +

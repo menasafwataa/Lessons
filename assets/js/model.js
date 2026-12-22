@@ -651,7 +651,10 @@
           return loadExtra(lesson).then(function () { return lesson; });
         }
         lesson.loading = false;
-        lesson.error = 'مش قادر أنزّل الدرس — اتأكد من النت';
+        const _code = String((err && err.message) || '').replace(/^HTTP\s*/, '');
+        lesson.error = /^4\d\d$/.test(_code)
+          ? 'ملف الدرس مش موجود على السيرفر (خطأ ' + _code + ') — المشكلة في المحتوى، مش في النت'
+          : 'مش قادر أنزّل الدرس — اتأكد من النت';
         throw err;
       })
       .finally(function () { delete pendingLessons[lesson.file]; });
