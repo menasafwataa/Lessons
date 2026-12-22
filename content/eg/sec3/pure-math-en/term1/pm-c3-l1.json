@@ -1,0 +1,3806 @@
+{
+ "id": "pm-c3-l1",
+ "unit": "pm-c3",
+ "order": 89,
+ "type": "درس",
+ "title": "Unit 3 — Lesson 3-1 (part 1): The definite integral unit and the indefinite integral of e^x",
+ "concept": "التفاضل والتكامل · الوحدة الثالثة: التكامل المحدد وتطبيقاته — مقدمة الوحدة والتكامل غير المحدود للدالة الأسية.",
+ "objectives": [
+  "أن يشرح أن التكامل عملية عكسية للتفاضل",
+  "أن يكتب مجموعة المشتقات العكسية بصيغة F(x)+c",
+  "أن يطبّق قاعدة تكامل e^(kx)"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/pure-math-en/term1/pm-c3-l1.json",
+ "page_book": 162,
+ "source_pages": "book pages 162-164",
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 162,
+   "body": [
+    "النهاردة بنبدأ الوحدة الثالثة «The Definite Integral and its Applications» أي التكامل المحدد وتطبيقاته، من صفحة ١٦٢.",
+    "هناخد أولًا مقدمة الوحدة وأهدافها وخريطتها، وبعدها أول درس 3-1: التكامل غير المحدود للدالة الأسية.",
+    "الدرس مبني على صفحات الكتاب ١٦٢–١٦٤، وكل سؤال مكتوب عليه رقم صفحته."
+   ]
+  },
+  {
+   "heading": "مقدمة الوحدة: التكامل مجموع مساحات صغيرة",
+   "page": 162,
+   "body": [
+    "يبدأ الكتاب بمثال صانع السلة: عملية الحصول على مساحة السطح الجانبي للسلة قطعة بجوار قطعة أدت إلى فكرة التكامل، إذ نقسم أي منطقة مستوية إلى مساحات صغيرة جدًا ثم نجمع مساحاتها لنقدّر المساحة المطلوبة.",
+    "ومن هنا جاء علم التكامل، ورمز التكامل ∫ هو أول حرف من كلمة Sum أي المجموع.",
+    "وفي هذه الوحدة نتعلم طرق حساب التكامل غير المحدود مثل التكامل بالتعويض والتكامل بالأجزاء لإيجاد مجموعة المشتقات العكسية لدالة متصلة على فترة، ثم نتعرف التكامل المحدد من خلال النظرية الأساسية للتكامل التي تربط المحدد بغير المحدد.",
+    "ونستخدم التكامل المحدد في حساب مساحة منطقة مستوية وحجم جسم دوراني، وفي بعض التطبيقات الاقتصادية، وفي النمذجة الرياضية لحل مسائل حياتية."
+   ]
+  },
+  {
+   "heading": "أهداف الوحدة وخواص التكامل المحدد",
+   "page": 162,
+   "body": [
+    "من أهداف الوحدة: تعرّف بعض طرق التكامل مثل التعويض والأجزاء، وتعرّف التكامل المحدد والنظرية الأساسية للتكامل واستنتاج بعض خواصه.",
+    "الخواص المذكورة: ∫ من b إلى a لـf يساوي سالب ∫ من a إلى b، و∫ من a إلى a يساوي صفرًا، و∫ k f = k ∫ f لأي ثابت k، و∫ [f ± g] = ∫ f ± ∫ g، و∫ من a إلى b + ∫ من b إلى c = ∫ من a إلى c.",
+    "وكذلك ∫ من -a إلى a للدالة الفردية يساوي صفرًا، وللدالة الزوجية يساوي ضعف ∫ من ٠ إلى a.",
+    "ومن الأهداف أيضًا: استخدام التكامل المحدد في إيجاد المساحات وحجوم الأجسام الدورانية حول محور x، وتعرّف تكامل الدالة الأسية، وإيجاد ∫ f′(x)/f(x) dx."
+   ]
+  },
+  {
+   "heading": "المصطلحات الأساسية وخريطة الوحدة",
+   "page": 163,
+   "body": [
+    "المصطلحات الأساسية: المشتقة العكسية (antiderivative)، والتكامل غير المحدود (indefinite integral)، والتفاضلة (differential)، والتكامل بالتعويض، والتكامل بالأجزاء، والقاعدة، والدوال الأسية واللوغاريتمية، والتكامل المحدد، والنظرية الأساسية للتكامل، والمساحات في المستوى، وحجوم الأجسام الدورانية.",
+    "دروس الوحدة أربعة: 3-1 تكامل الدالة الأسية واللوغاريتمية، 3-2 طرق التكامل، 3-3 التكامل المحدد، 3-4 تطبيقات التكامل المحدد.",
+    "وخريطة الوحدة تفرّع التكامل إلى غير محدد ومحدد: فغير المحدد يسير من صيغ التكامل إلى طرق التكامل (تعويض وأجزاء) على الدوال الجبرية والأسية واللوغاريتمية وينتهي بتحديد ثابت التكامل، والمحدد يسير من خواص التكامل المحدد والنظرية الأساسية إلى التطبيقات: مساحات وحجوم."
+   ]
+  },
+  {
+   "heading": "المشتقة العكسية والتكامل غير المحدود",
+   "page": 164,
+   "body": [
+    "من التفاضل نعرف أن مشتقة الدالة h(x) = e^x + 5 هي h′(x) = e^x. فإذا رمزنا للدالة e^x بالرمز f(x) فإن العملية العكسية للتفاضل تسمى التكامل غير المحدود، وهي تعطينا عددًا لا نهائيًا من الدوال F(x) + c التي مشتقة كل منها تساوي f(x).",
+    "ولهذا نكتب ∫f(x)dx = F(x) + c حيث c ثابت اختياري (arbitrary constant).",
+    "والمشتقات العكسية لأي دالة تختلف عن بعضها بقيمة الثابت c فقط، ولذلك تسمى مجموعة المشتقات العكسية.",
+    "ومثال الكتاب: المشتقة العكسية للدالة 5e^(5x) هي e^(5x) + c، لأن مشتقة e^(5x) هي 5e^(5x)."
+   ]
+  },
+  {
+   "heading": "تكامل الدالة الأسية",
+   "page": 164,
+   "body": [
+    "إذا كان k عددًا حقيقيًا لا يساوي صفرًا فإن: ∫e^x dx = e^x + c، و∫e^(kx) dx = (1/k)e^(kx) + c حيث c ثابت اختياري.",
+    "القاعدة باختصار: نقسم على معامل الأس ثم نضرب في الدالة الأسية نفسها ونضيف الثابت c.",
+    "مثال ١ في الكتاب: ∫e^(7x)dx = (1/7)e^(7x) + c، و∫e^((4/3)y)dy = (1/(4/3))e^((4/3)y) + c = (3/4)e^((4/3)y) + c، و∫8e^(2z)dz = 8 × (1/2)e^(2z) + c = 4e^(2z) + c.",
+    "وتدرب ١ يضيف: ∫πe^x dx = πe^x + c، و∫-e^(-5z)dz = (1/5)e^(-5z) + c، و∫-6e^(0.2y)dy = -30e^(0.2y) + c، و∫3√2 e^(√2 n)dn = 3e^(√2 n) + c.",
+    "والتحقق دائمًا بالتفاضل: مشتقة الناتج لازم ترجع الدالة الأصلية تحت التكامل."
+   ]
+  },
+  {
+   "heading": "اللي اتعلمناه",
+   "page": 164,
+   "body": [
+    "التكامل عملية عكسية للتفاضل، ورمزه ∫ من أول حرف في كلمة Sum.",
+    "التكامل غير المحدود يكتب ∫f(x)dx = F(x) + c حيث F′(x) = f(x) وc ثابت اختياري.",
+    "قاعدة الدالة الأسية: ∫e^(kx)dx = (1/k)e^(kx) + c لأي k ≠ 0، وحالة خاصة ∫e^x dx = e^x + c.",
+    "خواص التكامل المحدد: ∫_a^a f = 0، و∫_a^b f = -∫_b^a f، وللدالة الفردية ∫ من -a إلى a يساوي صفرًا، وللزوجية يساوي ضعف ∫ من ٠ إلى a.",
+    "طرق التكامل في الوحدة: التعويض والأجزاء، وتطبيقاتها: المساحات وحجوم الأجسام الدورانية.",
+    "واجب: تدرب ١ صفحة ١٦٥."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm-c3-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Integration is the inverse operation of:",
+   "source_pages": "page 162",
+   "options": [
+    "differentiation",
+    "multiplication",
+    "addition",
+    "substitution"
+   ],
+   "correct_index": 0,
+   "answer": "differentiation",
+   "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل (المشتقة)، والرمز ∫ أول حرف من كلمة Sum أي المجموع.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "multiplication",
+     "reason": "الضرب عملية حسابية لا علاقة لها بالتكامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "addition",
+     "reason": "الجمع عملية حسابية لا علاقة لها بالتكامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "substitution",
+     "reason": "التعويض طريقة داخل التكامل نفسه لا عكسه"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "differentiation",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The symbol of integration is taken from the first letter of the word:",
+   "source_pages": "page 162",
+   "options": [
+    "Series",
+    "Sum",
+    "Sine",
+    "Slope"
+   ],
+   "correct_index": 1,
+   "answer": "Sum",
+   "explanation": "قاعدة صفحة ١٦٢: رمز التكامل ∫ هو أول حرف من كلمة Sum بمعنى المجموع.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Series",
+     "reason": "Series بمعنى المتسلسلة ولا علاقة له بالرمز"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Sine",
+     "reason": "Sine دالة مثلثية ورمزها sin"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Slope",
+     "reason": "Slope بمعنى الميل ولا علاقة له بالرمز"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "Sum",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The indefinite integral of f is written as:",
+   "source_pages": "page 164",
+   "options": [
+    "f(x) + c",
+    "f′(x) + c",
+    "F(x) + c where F′(x) = f(x)",
+    "F(x) where F′(x) = f(x) only"
+   ],
+   "correct_index": 2,
+   "answer": "F(x) + c where F′(x) = f(x)",
+   "explanation": "قاعدة صفحة ١٦٤: ∫f(x)dx = F(x) + c حيث F′(x) = f(x) وc ثابت اختياري.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) + c",
+     "reason": "هذه الدالة نفسها لا المشتقة العكسية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "f′(x) + c",
+     "reason": "هذه المشتقة لا الدالة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "F(x) where F′(x) = f(x) only",
+     "reason": "نسيان الثابت الاختياري c"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "F(x) + c where F′(x) = f(x)",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the expression ∫f(x)dx = F(x) + c, the letter c is:",
+   "source_pages": "page 164",
+   "options": [
+    "a constant that must equal zero",
+    "the constant of differentiation",
+    "the coefficient of x",
+    "an arbitrary constant"
+   ],
+   "correct_index": 3,
+   "answer": "an arbitrary constant",
+   "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري (arbitrary constant) لأن كل المشتقات العكسية تختلف بثابت.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a constant that must equal zero",
+     "reason": "الثابت لا يلزم أن يكون صفرًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "the constant of differentiation",
+     "reason": "التفاضل يحذف الثابت ولا يعطيه"
+    },
+    {
+     "option_index": 2,
+     "option_text": "the coefficient of x",
+     "reason": "c ليس معامل x"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "an arbitrary constant",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "If h(x) = e^x + 5, then h′(x) equals:",
+   "source_pages": "page 164",
+   "options": [
+    "e^x",
+    "e^x + 5",
+    "5 e^x",
+    "e^x - 5"
+   ],
+   "correct_index": 0,
+   "answer": "e^x",
+   "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة العدد ٥ صفر، إذن h′(x) = e^x.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "e^x + 5",
+     "reason": "الثابت ٥ مشتقته صفر فيسقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5 e^x",
+     "reason": "المعامل ٥ لا يظهر في المشتقة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "e^x - 5",
+     "reason": "إشارة الثابت لا تدخل في المشتقة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "e^x",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The set of antiderivatives of f(x) = e^x is:",
+   "source_pages": "page 164",
+   "options": [
+    "e^(x+1) + c",
+    "e^x + c",
+    "e^x only",
+    "x e^x + c"
+   ],
+   "correct_index": 1,
+   "answer": "e^x + c",
+   "explanation": "قاعدة صفحة ١٦٤: كل دالة على الصورة e^x + c مشتقتها e^x، فهي مجموعة المشتقات العكسية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(x+1) + c",
+     "reason": "e^(x+1) = e·e^x وليست e^x"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^x only",
+     "reason": "نسيان الثابت الاختياري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "x e^x + c",
+     "reason": "ضرب في x خطأ في التكامل"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "e^x + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^x dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "e^(x+1) + c",
+    "ln x + c",
+    "e^x + c",
+    "e^x"
+   ],
+   "correct_index": 2,
+   "answer": "e^x + c",
+   "explanation": "قاعدة صفحة ١٦٤: ∫e^x dx = e^x + c حيث c ثابت اختياري.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(x+1) + c",
+     "reason": "e^(x+1) ليست المشتقة العكسية لـe^x"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ln x + c",
+     "reason": "ln x مشتقة عكسية لـ1/x"
+    },
+    {
+     "option_index": 3,
+     "option_text": "e^x",
+     "reason": "نسيان الثابت الاختياري c"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "e^x + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "For any real number k ≠ 0, the value of ∫e^(kx) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "k e^(kx) + c",
+    "e^(kx) + c",
+    "(1/k) e^(x/k) + c",
+    "(1/k) e^(kx) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/k) e^(kx) + c",
+   "explanation": "قاعدة صفحة ١٦٤: ∫e^(kx)dx = (1/k)e^(kx) + c لأي k حقيقي لا يساوي صفرًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "k e^(kx) + c",
+     "reason": "الضرب في k بدل القسمة عليها"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(kx) + c",
+     "reason": "نسيان القسمة على k"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/k) e^(x/k) + c",
+     "reason": "الأس خطأ: الأس kx لا x/k"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "(1/k) e^(kx) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^(7x) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "(1/7) e^(7x) + c",
+    "7 e^(7x) + c",
+    "e^(7x) + c",
+    "(1/7) e^(x/7) + c"
+   ],
+   "correct_index": 0,
+   "answer": "(1/7) e^(7x) + c",
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١أ): ∫e^(7x)dx = (1/7)e^(7x) + c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "7 e^(7x) + c",
+     "reason": "الضرب في ٧ بدل القسمة عليها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^(7x) + c",
+     "reason": "نسيان القسمة على ٧"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1/7) e^(x/7) + c",
+     "reason": "الأس خطأ: الأس 7x لا x/7"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/7) e^(7x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫8 e^(2z) dz is:",
+   "source_pages": "page 164",
+   "options": [
+    "2 e^(2z) + c",
+    "4 e^(2z) + c",
+    "8 e^(2z) + c",
+    "16 e^(2z) + c"
+   ],
+   "correct_index": 1,
+   "answer": "4 e^(2z) + c",
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١ج): 8 ÷ 2 = 4 إذن ∫8e^(2z)dz = 4e^(2z) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2 e^(2z) + c",
+     "reason": "القسمة على ٤ بدل ٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "8 e^(2z) + c",
+     "reason": "نسيان القسمة على معامل الأس ٢"
+    },
+    {
+     "option_index": 3,
+     "option_text": "16 e^(2z) + c",
+     "reason": "الضرب في ٢ بدل القسمة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "4 e^(2z) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^((4/3)y) dy is:",
+   "source_pages": "page 164",
+   "options": [
+    "e^((4/3)y) + c",
+    "(3/4) e^((3/4)y) + c",
+    "(3/4) e^((4/3)y) + c",
+    "(4/3) e^((4/3)y) + c"
+   ],
+   "correct_index": 2,
+   "answer": "(3/4) e^((4/3)y) + c",
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١ب): مقلوب الأس 4/3 هو 3/4، إذن الناتج (3/4)e^((4/3)y) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^((4/3)y) + c",
+     "reason": "نسيان ضرب المقلوب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(3/4) e^((3/4)y) + c",
+     "reason": "الأس خطأ: الأس (4/3)y"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(4/3) e^((4/3)y) + c",
+     "reason": "استخدام الأس نفسه بدل مقلوبه"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(3/4) e^((4/3)y) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^(4x) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "4 e^(4x) + c",
+    "e^(4x) + c",
+    "(1/4) e^(x/4) + c",
+    "(1/4) e^(4x) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/4) e^(4x) + c",
+   "explanation": "قاعدة صفحة ١٦٤: k = 4 إذن ∫e^(4x)dx = (1/4)e^(4x) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4 e^(4x) + c",
+     "reason": "الضرب في ٤ بدل القسمة عليها"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(4x) + c",
+     "reason": "نسيان القسمة على ٤"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1/4) e^(x/4) + c",
+     "reason": "الأس خطأ: الأس 4x"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/4) e^(4x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^(-3x) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "-(1/3) e^(-3x) + c",
+    "(1/3) e^(-3x) + c",
+    "-3 e^(-3x) + c",
+    "3 e^(-3x) + c"
+   ],
+   "correct_index": 0,
+   "answer": "-(1/3) e^(-3x) + c",
+   "explanation": "قاعدة صفحة ١٦٤: k = -3 إذن ∫e^(-3x)dx = -(1/3)e^(-3x) + c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1/3) e^(-3x) + c",
+     "reason": "إسقاط الإشارة السالبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-3 e^(-3x) + c",
+     "reason": "الضرب في ٣ بدل القسمة عليها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3 e^(-3x) + c",
+     "reason": "إشارة وخطأ في المعامل"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-(1/3) e^(-3x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫2 e^(5x) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "(5/2) e^(5x) + c",
+    "(2/5) e^(5x) + c",
+    "10 e^(5x) + c",
+    "2 e^(5x) + c"
+   ],
+   "correct_index": 1,
+   "answer": "(2/5) e^(5x) + c",
+   "explanation": "قاعدة صفحة ١٦٤: الثابت ٢ يخرج ثم (1/5) من الأس، إذن (2/5)e^(5x) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(5/2) e^(5x) + c",
+     "reason": "مقلوب مقلوب: 5/2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10 e^(5x) + c",
+     "reason": "ضرب الثابت في الأس بدل القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2 e^(5x) + c",
+     "reason": "نسيان القسمة على ٥"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(2/5) e^(5x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫e^(x/2) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "e^(x/2) + c",
+    "2 e^(2x) + c",
+    "2 e^(x/2) + c",
+    "(1/2) e^(x/2) + c"
+   ],
+   "correct_index": 2,
+   "answer": "2 e^(x/2) + c",
+   "explanation": "قاعدة صفحة ١٦٤: k = 1/2 فمقلوبه ٢، إذن ∫e^(x/2)dx = 2e^(x/2) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "e^(x/2) + c",
+     "reason": "نسيان ضرب المقلوب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2 e^(2x) + c",
+     "reason": "الأس خطأ: الأس x/2"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1/2) e^(x/2) + c",
+     "reason": "استخدام k نفسها بدل مقلوبها"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "2 e^(x/2) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫π e^x dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "π e^(πx) + c",
+    "e^x + c",
+    "π x e^x + c",
+    "π e^x + c"
+   ],
+   "correct_index": 3,
+   "answer": "π e^x + c",
+   "explanation": "قاعدة صفحة ١٦٤–١٦٥: الثابت π يخرج خارج التكامل، إذن πe^x + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "π e^(πx) + c",
+     "reason": "إدخال π في الأس خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^x + c",
+     "reason": "إسقاط الثابت π"
+    },
+    {
+     "option_index": 2,
+     "option_text": "π x e^x + c",
+     "reason": "ضرب في x خطأ في التكامل"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "π e^x + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫-6 e^(0.2y) dy is:",
+   "source_pages": "page 164",
+   "options": [
+    "-30 e^(0.2y) + c",
+    "-6 e^(0.2y) + c",
+    "-1.2 e^(0.2y) + c",
+    "30 e^(0.2y) + c"
+   ],
+   "correct_index": 0,
+   "answer": "-30 e^(0.2y) + c",
+   "explanation": "قاعدة صفحة ١٦٥ (تدرب ١ج): -6 ÷ 0.2 = -30، إذن الناتج -30e^(0.2y) + c.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "-6 e^(0.2y) + c",
+     "reason": "نسيان القسمة على 0.2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-1.2 e^(0.2y) + c",
+     "reason": "ضرب في 0.2 بدل القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "30 e^(0.2y) + c",
+     "reason": "إسقاط الإشارة السالبة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "-30 e^(0.2y) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫-e^(-5z) dz is:",
+   "source_pages": "page 164",
+   "options": [
+    "-5 e^(-5z) + c",
+    "(1/5) e^(-5z) + c",
+    "-(1/5) e^(-5z) + c",
+    "5 e^(-5z) + c"
+   ],
+   "correct_index": 1,
+   "answer": "(1/5) e^(-5z) + c",
+   "explanation": "قاعدة صفحة ١٦٥ (تدرب ١ب): مقلوب -5 هو -1/5، والسالبتان تضربان فتصبح (1/5)e^(-5z) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-5 e^(-5z) + c",
+     "reason": "إشارة ومعامل خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "-(1/5) e^(-5z) + c",
+     "reason": "إبقاء الإشارة السالبة بعد ضرب سالبتين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5 e^(-5z) + c",
+     "reason": "ضرب في ٥ بدل القسمة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/5) e^(-5z) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫3√2 e^(√2 n) dn is:",
+   "source_pages": "page 164",
+   "options": [
+    "(3/√2) e^(√2 n) + c",
+    "6 e^(√2 n) + c",
+    "3 e^(√2 n) + c",
+    "3√2 e^(√2 n) + c"
+   ],
+   "correct_index": 2,
+   "answer": "3 e^(√2 n) + c",
+   "explanation": "قاعدة صفحة ١٦٥ (تدرب ١د): المعامل 3√2 مقسوم على الأس √2 يساوي ٣، إذن 3e^(√2 n) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(3/√2) e^(√2 n) + c",
+     "reason": "القسمة على 3√2 بدل √2"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6 e^(√2 n) + c",
+     "reason": "المضاعفة بدل القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3√2 e^(√2 n) + c",
+     "reason": "نسيان القسمة على √2"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "3 e^(√2 n) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "The value of ∫(1/3) e^(3x) dx is:",
+   "source_pages": "page 164",
+   "options": [
+    "(1/3) e^(3x) + c",
+    "e^(3x) + c",
+    "3 e^(3x) + c",
+    "(1/9) e^(3x) + c"
+   ],
+   "correct_index": 3,
+   "answer": "(1/9) e^(3x) + c",
+   "explanation": "قاعدة صفحة ١٦٤: الثابت 1/3 مضروب في مقلوب الأس 1/3 فيصبح 1/9، إذن (1/9)e^(3x) + c.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "(1/3) e^(3x) + c",
+     "reason": "نسيان ضرب الثابت في مقلوب الأس"
+    },
+    {
+     "option_index": 1,
+     "option_text": "e^(3x) + c",
+     "reason": "إسقاط الثابت 1/3"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3 e^(3x) + c",
+     "reason": "ضرب في ٣ بدل القسمة"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "(1/9) e^(3x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "An antiderivative of the function 5 e^(5x) is:",
+   "source_pages": "page 164",
+   "options": [
+    "e^(5x) + c",
+    "5 e^(5x) + c",
+    "25 e^(5x) + c",
+    "(1/5) e^(5x) + c"
+   ],
+   "correct_index": 0,
+   "answer": "e^(5x) + c",
+   "explanation": "قاعدة صفحة ١٦٤ (Explore): 5e^(5x) مشتقة e^(5x) + c لأن مشتقة e^(5x) هي 5e^(5x).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5 e^(5x) + c",
+     "reason": "الدالة نفسها ليست مشتقة عكسية لنفسها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25 e^(5x) + c",
+     "reason": "الضرب في ٥ زيادة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(1/5) e^(5x) + c",
+     "reason": "القسمة على ٥ بدل الضرب"
+    }
+   ],
+   "key_check": {
+    "method": "sympy",
+    "spec": "e^(5x) + c",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If F(x) = e^x + c, then F′(x) equals:",
+   "source_pages": "page 164",
+   "options": [
+    "1",
+    "e^x",
+    "e^x + c",
+    "c e^x"
+   ],
+   "correct_index": 1,
+   "answer": "e^x",
+   "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة الثابت c صفر، إذن F′(x) = e^x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "مشتقة e^x ليست ١"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e^x + c",
+     "reason": "الثابت c مشتقته صفر فيسقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "c e^x",
+     "reason": "c لا تبقى معاملًا"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "e^x",
+    "page": 164
+   }
+  },
+  {
+   "id": "pm-c3-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For any function f and any real number a, the value of ∫_a^a f(x) dx is:",
+   "source_pages": "page 162",
+   "options": [
+    "2∫_0^a f(x)dx",
+    "f(a)",
+    "0",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "قاعدة صفحة ١٦٢ (أهداف الوحدة): ∫_a^a f(x)dx = 0 لأن الفترة طولها صفر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2∫_0^a f(x)dx",
+     "reason": "هذه حالة الدالة الزوجية على فترة متناظرة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "f(a)",
+     "reason": "الناتج عدد لا قيمة دالة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "الناتج ليس ١ دائمًا"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For any function f, the relation between ∫_a^b f(x)dx and ∫_b^a f(x)dx is:",
+   "source_pages": "page 162",
+   "options": [
+    "∫_a^b f(x)dx = ∫_b^a f(x)dx",
+    "both are always zero",
+    "∫_a^b = 2∫_b^a",
+    "∫_a^b f(x)dx = -∫_b^a f(x)dx"
+   ],
+   "correct_index": 3,
+   "answer": "∫_a^b f(x)dx = -∫_b^a f(x)dx",
+   "explanation": "قاعدة صفحة ١٦٢: عكس حدود التكامل يغيّر إشارة الناتج، أي ∫_a^b f = -∫_b^a f.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "∫_a^b f(x)dx = ∫_b^a f(x)dx",
+     "reason": "عكس الحدود يغيّر الإشارة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "both are always zero",
+     "reason": "ليستا صفرًا إلا في حالات خاصة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∫_a^b = 2∫_b^a",
+     "reason": "المضاعفة بلا سبب"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "∫_a^b f(x)dx = -∫_b^a f(x)dx",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f is an odd function, then ∫ from -a to a of f(x) dx equals:",
+   "source_pages": "page 162",
+   "options": [
+    "0",
+    "2∫_0^a f(x)dx",
+    "∫_0^a f(x)dx",
+    "a f(a)"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "قاعدة صفحة ١٦٢: للدالة الفردية ∫ من -a إلى a يساوي صفرًا لأن المساحتين متساويتان في المقدار ومختلفتان في الإشارة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2∫_0^a f(x)dx",
+     "reason": "المضاعفة خاصية الدالة الزوجية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∫_0^a f(x)dx",
+     "reason": "نصف القيمة خاصية أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "a f(a)",
+     "reason": "ليست قيمة دالة عند نقطة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "0",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f is an even function, then ∫ from -a to a of f(x) dx equals:",
+   "source_pages": "page 162",
+   "options": [
+    "-2∫_0^a f(x)dx",
+    "2∫_0^a f(x)dx",
+    "0",
+    "∫_0^a f(x)dx"
+   ],
+   "correct_index": 1,
+   "answer": "2∫_0^a f(x)dx",
+   "explanation": "قاعدة صفحة ١٦٢: للدالة الزوجية التكامل على فترة متناظرة يساوي ضعف التكامل من ٠ إلى a.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "-2∫_0^a f(x)dx",
+     "reason": "الإشارة السالبة خطأ في التماثل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "الصفر خاصية الدالة الفردية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∫_0^a f(x)dx",
+     "reason": "النصف خطأ في التماثل"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "2∫_0^a f(x)dx",
+    "page": 162
+   }
+  },
+  {
+   "id": "pm-c3-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The two methods of integration studied in this unit are:",
+   "source_pages": "page 163",
+   "options": [
+    "areas and volumes",
+    "addition and multiplication",
+    "integration by substitution and integration by parts",
+    "differentiation and integration"
+   ],
+   "correct_index": 2,
+   "answer": "integration by substitution and integration by parts",
+   "explanation": "قاعدة صفحة ١٦٣: دروس الوحدة تشمل التكامل بالتعويض والتكامل بالأجزاء.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "areas and volumes",
+     "reason": "المساحات والحجوم تطبيقات لا طرق تكامل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "addition and multiplication",
+     "reason": "الجمع والضرب عمليات حسابية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "differentiation and integration",
+     "reason": "التفاضل عملية عكسية لا طريقة تكامل"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "integration by substitution and integration by parts",
+    "page": 163
+   }
+  },
+  {
+   "id": "pm-c3-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The geometric applications of the definite integral in this unit are:",
+   "source_pages": "page 163",
+   "options": [
+    "slopes of tangents and normals",
+    "lengths of curves and angles",
+    "maxima and minima of functions",
+    "areas of plane regions and volumes of revolution solids"
+   ],
+   "correct_index": 3,
+   "answer": "areas of plane regions and volumes of revolution solids",
+   "explanation": "قاعدة صفحة ١٦٣ (خريطة الوحدة): التطبيقات الهندسية هي المساحات في المستوى وحجوم الأجسام الدورانية حول محور x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "slopes of tangents and normals",
+     "reason": "الميل من تطبيقات المشتقة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "lengths of curves and angles",
+     "reason": "الأطوال والزوايا ليست من تطبيقات الوحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "maxima and minima of functions",
+     "reason": "القيم المتطرفة من تطبيقات المشتقة"
+    }
+   ],
+   "key_check": {
+    "method": "book_text",
+    "spec": "areas of plane regions and volumes of revolution solids",
+    "page": 163
+   }
+  },
+  {
+   "id": "pm-c3-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Integration is the inverse operation of differentiation.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل، ولهذا نسمي F مشتقة عكسية لـf."
+  },
+  {
+   "id": "pm-c3-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The symbol ∫ is the first letter of the word Sum.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٢: الرمز ∫ مأخوذ من أول حرف في كلمة Sum أي المجموع."
+  },
+  {
+   "id": "pm-c3-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the indefinite integral the constant c must be equal to zero.",
+   "source_pages": "page 164",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري وليس بالضرورة صفرًا، وكل قيمة له تعطي مشتقة عكسية صحيحة."
+  },
+  {
+   "id": "pm-c3-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The derivative of the function e^x + 5 equals e^x.",
+   "source_pages": "page 164",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة ٥ صفر، إذن المشتقة e^x."
+  },
+  {
+   "id": "pm-c3-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For k ≠ 0 we have ∫e^(kx)dx = k e^(kx) + c.",
+   "source_pages": "page 164",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٤: الصحيح ∫e^(kx)dx = (1/k)e^(kx) + c أي القسمة على k لا الضرب فيها."
+  },
+  {
+   "id": "pm-c3-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The value of ∫e^(-2x)dx is -(1/2)e^(-2x) + c.",
+   "source_pages": "page 164",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٤: k = -2 فمقلوبه -1/2، إذن الناتج -(1/2)e^(-2x) + c."
+  },
+  {
+   "id": "pm-c3-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The antiderivatives of the same function differ from each other by a constant.",
+   "source_pages": "page 164",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٤: مجموعة المشتقات العكسية هي F(x) + c وتختلف بقيمة الثابت c فقط."
+  },
+  {
+   "id": "pm-c3-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "For any function f, ∫_a^a f(x)dx equals 1.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "قاعدة صفحة ١٦٢: ∫_a^a f(x)dx = 0 لأن طول الفترة صفر."
+  },
+  {
+   "id": "pm-c3-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Reversing the limits of a definite integral changes the sign of the result.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٢: ∫_a^b f(x)dx = -∫_b^a f(x)dx."
+  },
+  {
+   "id": "pm-c3-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "If f is an odd function then ∫ from -a to a of f(x)dx equals zero.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٢: للدالة الفردية التكامل على فترة متناظرة يساوي صفرًا."
+  },
+  {
+   "id": "pm-c3-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Integration by substitution and integration by parts are both studied in this unit.",
+   "source_pages": "page 163",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٣: الوحدة تشمل طريقتي التكامل بالتعويض وبالأجزاء."
+  },
+  {
+   "id": "pm-c3-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The definite integral is used to find the volumes of revolution solids.",
+   "source_pages": "page 162",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "قاعدة صفحة ١٦٢–١٦٣: من تطبيقات التكامل المحدد حساب المساحات وحجوم الأجسام الدورانية حول محور x."
+  },
+  {
+   "id": "pm-c3-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Integration is the inverse operation of .............. .",
+   "source_pages": "page 162",
+   "options": [],
+   "answers": [
+    "differentiation",
+    "التفاضل"
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل."
+  },
+  {
+   "id": "pm-c3-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The symbol ∫ is the first letter of the word .............. .",
+   "source_pages": "page 162",
+   "options": [],
+   "answers": [
+    "Sum",
+    "sum",
+    "المجموع"
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: الرمز ∫ من أول حرف في كلمة Sum بمعنى المجموع."
+  },
+  {
+   "id": "pm-c3-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫f(x)dx = F(x) + c where F′(x) = .............. .",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "f(x)"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: F مشتقة عكسية لـf أي F′(x) = f(x)."
+  },
+  {
+   "id": "pm-c3-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "In the indefinite integral, c is called an .............. constant.",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "arbitrary",
+    "arbitrary constant"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري (arbitrary constant)."
+  },
+  {
+   "id": "pm-c3-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫e^x dx = .............. .",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "e^x + c",
+    "e^x+c"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: ∫e^x dx = e^x + c."
+  },
+  {
+   "id": "pm-c3-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For k ≠ 0, ∫e^(kx)dx = .............. + c.",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "(1/k)e^(kx)",
+    "e^(kx)/k",
+    "(1/k) e^(kx)"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: القسمة على k ثم e^(kx) مع الثابت c."
+  },
+  {
+   "id": "pm-c3-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫e^(7x)dx = .............. + c.",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "(1/7)e^(7x)",
+    "e^(7x)/7"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١أ): (1/7)e^(7x) + c."
+  },
+  {
+   "id": "pm-c3-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫8e^(2z)dz = .............. + c.",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "4e^(2z)"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١ج): 8 ÷ 2 = 4 إذن 4e^(2z) + c."
+  },
+  {
+   "id": "pm-c3-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "∫e^((4/3)y)dy = .............. + c.",
+   "source_pages": "page 164",
+   "options": [],
+   "answers": [
+    "(3/4)e^((4/3)y)",
+    "3e^((4/3)y)/4"
+   ],
+   "explanation": "قاعدة صفحة ١٦٤ (المثال ١ب): مقلوب 4/3 هو 3/4."
+  },
+  {
+   "id": "pm-c3-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "For any real number a, ∫_a^a f(x)dx = .............. .",
+   "source_pages": "page 162",
+   "options": [],
+   "answers": [
+    "0",
+    "zero",
+    "صفر"
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: طول الفترة صفر فالناتج صفر."
+  },
+  {
+   "id": "pm-c3-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "If f is an even function, then ∫ from -a to a of f(x)dx = .............. .",
+   "source_pages": "page 162",
+   "options": [],
+   "answers": [
+    "2∫_0^a f(x)dx",
+    "2∫0a f(x)dx",
+    "2 ∫_0^a f(x) dx"
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: للدالة الزوجية الناتج ضعف التكامل من ٠ إلى a."
+  },
+  {
+   "id": "pm-c3-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "The two methods of integration studied in this unit are integration by substitution and integration by .............. .",
+   "source_pages": "page 163",
+   "options": [],
+   "answers": [
+    "parts",
+    "الأجزاء"
+   ],
+   "explanation": "قاعدة صفحة ١٦٣: التكامل بالتعويض والتكامل بالأجزاء."
+  },
+  {
+   "id": "pm-c3-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why integration is called the inverse operation of differentiation.",
+   "source_pages": "page 164",
+   "options": [],
+   "correct_answer": "لأن التكامل يبحث عن الدالة التي مشتقتها هي الدالة المعطاة f، أي يبحث عن F حيث F′ = f. ولهذا نسمي F مشتقة عكسية لـf، والعلاقة بين العمليتين عكسية: التفاضل ينتقل من F إلى f والتكامل ينتقل من f إلى F مع ثابت اختياري c.",
+   "rubric": [
+    {
+     "criterion": "يذكر أن التكامل يبحث عن المشتقة العكسية",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر الشرط F′(x) = f(x)",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر الثابت الاختياري c",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Show that the set e^x + c represents all the antiderivatives of the function e^x.",
+   "source_pages": "page 164",
+   "options": [],
+   "correct_answer": "مشتقة e^x هي e^x، ومشتقة أي ثابت c صفر، إذن مشتقة e^x + c هي e^x لكل قيمة لـc. وبما أن الدالتين تختلفان بثابت فإن e^x + c تمثل كل المشتقات العكسية لـe^x.",
+   "rubric": [
+    {
+     "criterion": "يحسب مشتقة e^x + c",
+     "points": 2
+    },
+    {
+     "criterion": "يوضح أن الثابت مشتقته صفر",
+     "points": 1
+    },
+    {
+     "criterion": "يستنتج أن كل المشتقات تختلف بثابت",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "State the rule for integrating e^(kx) and use it to find ∫e^(5x)dx.",
+   "source_pages": "page 164",
+   "options": [],
+   "correct_answer": "القاعدة: لأي k حقيقي لا يساوي صفرًا، ∫e^(kx)dx = (1/k)e^(kx) + c. وبتطبيقها على k = 5 نحصل على ∫e^(5x)dx = (1/5)e^(5x) + c، والتحقق بالتفاضل: مشتقة (1/5)e^(5x) هي e^(5x).",
+   "rubric": [
+    {
+     "criterion": "يذكر القاعدة بالقسمة على k",
+     "points": 2
+    },
+    {
+     "criterion": "يعوّض k = 5",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر الثابت c والتحقق بالتفاضل",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Find ∫8e^(2z)dz and ∫e^((4/3)y)dy showing the steps.",
+   "source_pages": "page 164",
+   "options": [],
+   "correct_answer": "في الأولى: الثابت ٨ يخرج، ثم k = 2 فمقلوبه 1/2، إذن الناتج 8 × (1/2)e^(2z) + c = 4e^(2z) + c. وفي الثانية: k = 4/3 فمقلوبه 3/4، إذن الناتج (3/4)e^((4/3)y) + c. والتحقق في الحالتين بتفاضل الناتج يعطي الدالة الأصلية.",
+   "rubric": [
+    {
+     "criterion": "يخرج الثابت ثم يقسم على معامل الأس",
+     "points": 2
+    },
+    {
+     "criterion": "يحسب 8 ÷ 2 = 4",
+     "points": 1
+    },
+    {
+     "criterion": "يستخدم مقلوب 4/3 وهو 3/4",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "List four properties of the definite integral stated in the unit objectives.",
+   "source_pages": "page 162",
+   "options": [],
+   "correct_answer": "من خواص التكامل المحدد: ∫_a^a f(x)dx = 0، و∫_a^b f(x)dx = -∫_b^a f(x)dx، و∫_a^b k f(x)dx = k∫_a^b f(x)dx لأي ثابت k، و∫_a^b [f(x) ± g(x)]dx = ∫_a^b f(x)dx ± ∫_a^b g(x)dx، وكذلك جمع الفترات ∫_a^b f + ∫_b^c f = ∫_a^c f.",
+   "rubric": [
+    {
+     "criterion": "يذكر خاصية الطول الصفر",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر تغير الإشارة بعكس الحدود",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر إخراج الثابت أو جمع الفترات",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the two special cases of the integral from -a to a for odd and even functions.",
+   "source_pages": "page 162",
+   "options": [],
+   "correct_answer": "إذا كانت f فردية فإن ∫ من -a إلى a يساوي صفرًا، لأن الجزأين على يمين الصفر ويساره متساويان في المقدار ومختلفان في الإشارة فيتطاحنان. وإذا كانت f زوجية فإن التكامل يساوي ضعف التكامل من ٠ إلى a، لأن التماثل يجعل المساحتين متساويتين في الإشارة.",
+   "rubric": [
+    {
+     "criterion": "يفرق بين الفردية والزوجية",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر أن الفردية تعطي صفرًا",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر أن الزوجية تعطي الضعف",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Describe the chart of the unit: the two branches of integration and the methods used.",
+   "source_pages": "page 163",
+   "options": [],
+   "correct_answer": "الخريطة تبدأ من التكامل وتتفرع إلى تكامل غير محدد وتكامل محدد. وغير المحدد يعتمد على صيغ التكامل ثم طرق التكامل: التعويض والأجزاء، وتطبق على الدوال الجبرية والأسية واللوغاريتمية، وينتهي بتحديد ثابت التكامل. أما المحدد فيعتمد على خواص التكامل المحدد والنظرية الأساسية للتكامل، ثم التطبيقات الهندسية: المساحات والحجوم.",
+   "rubric": [
+    {
+     "criterion": "يفرق بين الفرعين",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر طريقتَي التعويض والأجزاء",
+     "points": 1
+    },
+    {
+     "criterion": "يربط المحدد بالتطبيقات الهندسية",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٣: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  },
+  {
+   "id": "pm-c3-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Mention three applications of the definite integral in this unit.",
+   "source_pages": "page 162",
+   "options": [],
+   "correct_answer": "من تطبيقات التكامل المحدد في الوحدة: حساب مساحة منطقة مستوية تحت منحنى وفوق محور x، وحساب حجم جسم دوراني ناتج عن دوران منطقة حول محور x، واستخدام التكامل في حل مسائل التطبيقات الاقتصادية والنمذجة الرياضية للمسائل الحياتية.",
+   "rubric": [
+    {
+     "criterion": "يذكر المساحات في المستوى",
+     "points": 2
+    },
+    {
+     "criterion": "يذكر حجوم الأجسام الدورانية",
+     "points": 1
+    },
+    {
+     "criterion": "يذكر تطبيقًا اقتصاديًا أو نمذجة",
+     "points": 1
+    }
+   ],
+   "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm-c3-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Integration is the inverse operation of:",
+      "source_pages": "page 162",
+      "options": [
+       "differentiation",
+       "multiplication",
+       "addition",
+       "substitution"
+      ],
+      "correct_index": 0,
+      "answer": "differentiation",
+      "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل (المشتقة)، والرمز ∫ أول حرف من كلمة Sum أي المجموع.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "multiplication",
+        "reason": "الضرب عملية حسابية لا علاقة لها بالتكامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "addition",
+        "reason": "الجمع عملية حسابية لا علاقة لها بالتكامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "substitution",
+        "reason": "التعويض طريقة داخل التكامل نفسه لا عكسه"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "differentiation",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^x dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "e^(x+1) + c",
+       "ln x + c",
+       "e^x + c",
+       "e^x"
+      ],
+      "correct_index": 2,
+      "answer": "e^x + c",
+      "explanation": "قاعدة صفحة ١٦٤: ∫e^x dx = e^x + c حيث c ثابت اختياري.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(x+1) + c",
+        "reason": "e^(x+1) ليست المشتقة العكسية لـe^x"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ln x + c",
+        "reason": "ln x مشتقة عكسية لـ1/x"
+       },
+       {
+        "option_index": 3,
+        "option_text": "e^x",
+        "reason": "نسيان الثابت الاختياري c"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "e^x + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^(-3x) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "-(1/3) e^(-3x) + c",
+       "(1/3) e^(-3x) + c",
+       "-3 e^(-3x) + c",
+       "3 e^(-3x) + c"
+      ],
+      "correct_index": 0,
+      "answer": "-(1/3) e^(-3x) + c",
+      "explanation": "قاعدة صفحة ١٦٤: k = -3 إذن ∫e^(-3x)dx = -(1/3)e^(-3x) + c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "(1/3) e^(-3x) + c",
+        "reason": "إسقاط الإشارة السالبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-3 e^(-3x) + c",
+        "reason": "الضرب في ٣ بدل القسمة عليها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3 e^(-3x) + c",
+        "reason": "إشارة وخطأ في المعامل"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-(1/3) e^(-3x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫3√2 e^(√2 n) dn is:",
+      "source_pages": "page 164",
+      "options": [
+       "(3/√2) e^(√2 n) + c",
+       "6 e^(√2 n) + c",
+       "3 e^(√2 n) + c",
+       "3√2 e^(√2 n) + c"
+      ],
+      "correct_index": 2,
+      "answer": "3 e^(√2 n) + c",
+      "explanation": "قاعدة صفحة ١٦٥ (تدرب ١د): المعامل 3√2 مقسوم على الأس √2 يساوي ٣، إذن 3e^(√2 n) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(3/√2) e^(√2 n) + c",
+        "reason": "القسمة على 3√2 بدل √2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6 e^(√2 n) + c",
+        "reason": "المضاعفة بدل القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3√2 e^(√2 n) + c",
+        "reason": "نسيان القسمة على √2"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "3 e^(√2 n) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f is an odd function, then ∫ from -a to a of f(x) dx equals:",
+      "source_pages": "page 162",
+      "options": [
+       "0",
+       "2∫_0^a f(x)dx",
+       "∫_0^a f(x)dx",
+       "a f(a)"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "قاعدة صفحة ١٦٢: للدالة الفردية ∫ من -a إلى a يساوي صفرًا لأن المساحتين متساويتان في المقدار ومختلفتان في الإشارة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2∫_0^a f(x)dx",
+        "reason": "المضاعفة خاصية الدالة الزوجية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∫_0^a f(x)dx",
+        "reason": "نصف القيمة خاصية أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "a f(a)",
+        "reason": "ليست قيمة دالة عند نقطة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the indefinite integral the constant c must be equal to zero.",
+      "source_pages": "page 164",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري وليس بالضرورة صفرًا، وكل قيمة له تعطي مشتقة عكسية صحيحة."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Reversing the limits of a definite integral changes the sign of the result.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٢: ∫_a^b f(x)dx = -∫_b^a f(x)dx."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫f(x)dx = F(x) + c where F′(x) = .............. .",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "f(x)"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: F مشتقة عكسية لـf أي F′(x) = f(x)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫e^((4/3)y)dy = .............. + c.",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "(3/4)e^((4/3)y)",
+       "3e^((4/3)y)/4"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١ب): مقلوب 4/3 هو 3/4."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "State the rule for integrating e^(kx) and use it to find ∫e^(5x)dx.",
+      "source_pages": "page 164",
+      "options": [],
+      "correct_answer": "القاعدة: لأي k حقيقي لا يساوي صفرًا، ∫e^(kx)dx = (1/k)e^(kx) + c. وبتطبيقها على k = 5 نحصل على ∫e^(5x)dx = (1/5)e^(5x) + c، والتحقق بالتفاضل: مشتقة (1/5)e^(5x) هي e^(5x).",
+      "rubric": [
+       {
+        "criterion": "يذكر القاعدة بالقسمة على k",
+        "points": 2
+       },
+       {
+        "criterion": "يعوّض k = 5",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر الثابت c والتحقق بالتفاضل",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The symbol of integration is taken from the first letter of the word:",
+      "source_pages": "page 162",
+      "options": [
+       "Series",
+       "Sum",
+       "Sine",
+       "Slope"
+      ],
+      "correct_index": 1,
+      "answer": "Sum",
+      "explanation": "قاعدة صفحة ١٦٢: رمز التكامل ∫ هو أول حرف من كلمة Sum بمعنى المجموع.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Series",
+        "reason": "Series بمعنى المتسلسلة ولا علاقة له بالرمز"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Sine",
+        "reason": "Sine دالة مثلثية ورمزها sin"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Slope",
+        "reason": "Slope بمعنى الميل ولا علاقة له بالرمز"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "Sum",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "For any real number k ≠ 0, the value of ∫e^(kx) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "k e^(kx) + c",
+       "e^(kx) + c",
+       "(1/k) e^(x/k) + c",
+       "(1/k) e^(kx) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/k) e^(kx) + c",
+      "explanation": "قاعدة صفحة ١٦٤: ∫e^(kx)dx = (1/k)e^(kx) + c لأي k حقيقي لا يساوي صفرًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "k e^(kx) + c",
+        "reason": "الضرب في k بدل القسمة عليها"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(kx) + c",
+        "reason": "نسيان القسمة على k"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/k) e^(x/k) + c",
+        "reason": "الأس خطأ: الأس kx لا x/k"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "(1/k) e^(kx) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫2 e^(5x) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "(5/2) e^(5x) + c",
+       "(2/5) e^(5x) + c",
+       "10 e^(5x) + c",
+       "2 e^(5x) + c"
+      ],
+      "correct_index": 1,
+      "answer": "(2/5) e^(5x) + c",
+      "explanation": "قاعدة صفحة ١٦٤: الثابت ٢ يخرج ثم (1/5) من الأس، إذن (2/5)e^(5x) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(5/2) e^(5x) + c",
+        "reason": "مقلوب مقلوب: 5/2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "10 e^(5x) + c",
+        "reason": "ضرب الثابت في الأس بدل القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2 e^(5x) + c",
+        "reason": "نسيان القسمة على ٥"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(2/5) e^(5x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫(1/3) e^(3x) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "(1/3) e^(3x) + c",
+       "e^(3x) + c",
+       "3 e^(3x) + c",
+       "(1/9) e^(3x) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/9) e^(3x) + c",
+      "explanation": "قاعدة صفحة ١٦٤: الثابت 1/3 مضروب في مقلوب الأس 1/3 فيصبح 1/9، إذن (1/9)e^(3x) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1/3) e^(3x) + c",
+        "reason": "نسيان ضرب الثابت في مقلوب الأس"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(3x) + c",
+        "reason": "إسقاط الثابت 1/3"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3 e^(3x) + c",
+        "reason": "ضرب في ٣ بدل القسمة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/9) e^(3x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f is an even function, then ∫ from -a to a of f(x) dx equals:",
+      "source_pages": "page 162",
+      "options": [
+       "-2∫_0^a f(x)dx",
+       "2∫_0^a f(x)dx",
+       "0",
+       "∫_0^a f(x)dx"
+      ],
+      "correct_index": 1,
+      "answer": "2∫_0^a f(x)dx",
+      "explanation": "قاعدة صفحة ١٦٢: للدالة الزوجية التكامل على فترة متناظرة يساوي ضعف التكامل من ٠ إلى a.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-2∫_0^a f(x)dx",
+        "reason": "الإشارة السالبة خطأ في التماثل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "الصفر خاصية الدالة الفردية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∫_0^a f(x)dx",
+        "reason": "النصف خطأ في التماثل"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "2∫_0^a f(x)dx",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The derivative of the function e^x + 5 equals e^x.",
+      "source_pages": "page 164",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة ٥ صفر، إذن المشتقة e^x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If f is an odd function then ∫ from -a to a of f(x)dx equals zero.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٢: للدالة الفردية التكامل على فترة متناظرة يساوي صفرًا."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "In the indefinite integral, c is called an .............. constant.",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "arbitrary",
+       "arbitrary constant"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري (arbitrary constant)."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For any real number a, ∫_a^a f(x)dx = .............. .",
+      "source_pages": "page 162",
+      "options": [],
+      "answers": [
+       "0",
+       "zero",
+       "صفر"
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: طول الفترة صفر فالناتج صفر."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Find ∫8e^(2z)dz and ∫e^((4/3)y)dy showing the steps.",
+      "source_pages": "page 164",
+      "options": [],
+      "correct_answer": "في الأولى: الثابت ٨ يخرج، ثم k = 2 فمقلوبه 1/2، إذن الناتج 8 × (1/2)e^(2z) + c = 4e^(2z) + c. وفي الثانية: k = 4/3 فمقلوبه 3/4، إذن الناتج (3/4)e^((4/3)y) + c. والتحقق في الحالتين بتفاضل الناتج يعطي الدالة الأصلية.",
+      "rubric": [
+       {
+        "criterion": "يخرج الثابت ثم يقسم على معامل الأس",
+        "points": 2
+       },
+       {
+        "criterion": "يحسب 8 ÷ 2 = 4",
+        "points": 1
+       },
+       {
+        "criterion": "يستخدم مقلوب 4/3 وهو 3/4",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The indefinite integral of f is written as:",
+      "source_pages": "page 164",
+      "options": [
+       "f(x) + c",
+       "f′(x) + c",
+       "F(x) + c where F′(x) = f(x)",
+       "F(x) where F′(x) = f(x) only"
+      ],
+      "correct_index": 2,
+      "answer": "F(x) + c where F′(x) = f(x)",
+      "explanation": "قاعدة صفحة ١٦٤: ∫f(x)dx = F(x) + c حيث F′(x) = f(x) وc ثابت اختياري.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) + c",
+        "reason": "هذه الدالة نفسها لا المشتقة العكسية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "f′(x) + c",
+        "reason": "هذه المشتقة لا الدالة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "F(x) where F′(x) = f(x) only",
+        "reason": "نسيان الثابت الاختياري c"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "F(x) + c where F′(x) = f(x)",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^(7x) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "(1/7) e^(7x) + c",
+       "7 e^(7x) + c",
+       "e^(7x) + c",
+       "(1/7) e^(x/7) + c"
+      ],
+      "correct_index": 0,
+      "answer": "(1/7) e^(7x) + c",
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١أ): ∫e^(7x)dx = (1/7)e^(7x) + c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "7 e^(7x) + c",
+        "reason": "الضرب في ٧ بدل القسمة عليها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^(7x) + c",
+        "reason": "نسيان القسمة على ٧"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1/7) e^(x/7) + c",
+        "reason": "الأس خطأ: الأس 7x لا x/7"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/7) e^(7x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^(x/2) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "e^(x/2) + c",
+       "2 e^(2x) + c",
+       "2 e^(x/2) + c",
+       "(1/2) e^(x/2) + c"
+      ],
+      "correct_index": 2,
+      "answer": "2 e^(x/2) + c",
+      "explanation": "قاعدة صفحة ١٦٤: k = 1/2 فمقلوبه ٢، إذن ∫e^(x/2)dx = 2e^(x/2) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(x/2) + c",
+        "reason": "نسيان ضرب المقلوب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2 e^(2x) + c",
+        "reason": "الأس خطأ: الأس x/2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1/2) e^(x/2) + c",
+        "reason": "استخدام k نفسها بدل مقلوبها"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "2 e^(x/2) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "An antiderivative of the function 5 e^(5x) is:",
+      "source_pages": "page 164",
+      "options": [
+       "e^(5x) + c",
+       "5 e^(5x) + c",
+       "25 e^(5x) + c",
+       "(1/5) e^(5x) + c"
+      ],
+      "correct_index": 0,
+      "answer": "e^(5x) + c",
+      "explanation": "قاعدة صفحة ١٦٤ (Explore): 5e^(5x) مشتقة e^(5x) + c لأن مشتقة e^(5x) هي 5e^(5x).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5 e^(5x) + c",
+        "reason": "الدالة نفسها ليست مشتقة عكسية لنفسها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25 e^(5x) + c",
+        "reason": "الضرب في ٥ زيادة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(1/5) e^(5x) + c",
+        "reason": "القسمة على ٥ بدل الضرب"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "e^(5x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The two methods of integration studied in this unit are:",
+      "source_pages": "page 163",
+      "options": [
+       "areas and volumes",
+       "addition and multiplication",
+       "integration by substitution and integration by parts",
+       "differentiation and integration"
+      ],
+      "correct_index": 2,
+      "answer": "integration by substitution and integration by parts",
+      "explanation": "قاعدة صفحة ١٦٣: دروس الوحدة تشمل التكامل بالتعويض والتكامل بالأجزاء.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "areas and volumes",
+        "reason": "المساحات والحجوم تطبيقات لا طرق تكامل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "addition and multiplication",
+        "reason": "الجمع والضرب عمليات حسابية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "differentiation and integration",
+        "reason": "التفاضل عملية عكسية لا طريقة تكامل"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "integration by substitution and integration by parts",
+       "page": 163
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For k ≠ 0 we have ∫e^(kx)dx = k e^(kx) + c.",
+      "source_pages": "page 164",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٤: الصحيح ∫e^(kx)dx = (1/k)e^(kx) + c أي القسمة على k لا الضرب فيها."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Integration by substitution and integration by parts are both studied in this unit.",
+      "source_pages": "page 163",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٣: الوحدة تشمل طريقتي التكامل بالتعويض وبالأجزاء."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫e^x dx = .............. .",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "e^x + c",
+       "e^x+c"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: ∫e^x dx = e^x + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "If f is an even function, then ∫ from -a to a of f(x)dx = .............. .",
+      "source_pages": "page 162",
+      "options": [],
+      "answers": [
+       "2∫_0^a f(x)dx",
+       "2∫0a f(x)dx",
+       "2 ∫_0^a f(x) dx"
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: للدالة الزوجية الناتج ضعف التكامل من ٠ إلى a."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "List four properties of the definite integral stated in the unit objectives.",
+      "source_pages": "page 162",
+      "options": [],
+      "correct_answer": "من خواص التكامل المحدد: ∫_a^a f(x)dx = 0، و∫_a^b f(x)dx = -∫_b^a f(x)dx، و∫_a^b k f(x)dx = k∫_a^b f(x)dx لأي ثابت k، و∫_a^b [f(x) ± g(x)]dx = ∫_a^b f(x)dx ± ∫_a^b g(x)dx، وكذلك جمع الفترات ∫_a^b f + ∫_b^c f = ∫_a^c f.",
+      "rubric": [
+       {
+        "criterion": "يذكر خاصية الطول الصفر",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر تغير الإشارة بعكس الحدود",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر إخراج الثابت أو جمع الفترات",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the expression ∫f(x)dx = F(x) + c, the letter c is:",
+      "source_pages": "page 164",
+      "options": [
+       "a constant that must equal zero",
+       "the constant of differentiation",
+       "the coefficient of x",
+       "an arbitrary constant"
+      ],
+      "correct_index": 3,
+      "answer": "an arbitrary constant",
+      "explanation": "قاعدة صفحة ١٦٤: c ثابت اختياري (arbitrary constant) لأن كل المشتقات العكسية تختلف بثابت.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a constant that must equal zero",
+        "reason": "الثابت لا يلزم أن يكون صفرًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "the constant of differentiation",
+        "reason": "التفاضل يحذف الثابت ولا يعطيه"
+       },
+       {
+        "option_index": 2,
+        "option_text": "the coefficient of x",
+        "reason": "c ليس معامل x"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "an arbitrary constant",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫8 e^(2z) dz is:",
+      "source_pages": "page 164",
+      "options": [
+       "2 e^(2z) + c",
+       "4 e^(2z) + c",
+       "8 e^(2z) + c",
+       "16 e^(2z) + c"
+      ],
+      "correct_index": 1,
+      "answer": "4 e^(2z) + c",
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١ج): 8 ÷ 2 = 4 إذن ∫8e^(2z)dz = 4e^(2z) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2 e^(2z) + c",
+        "reason": "القسمة على ٤ بدل ٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "8 e^(2z) + c",
+        "reason": "نسيان القسمة على معامل الأس ٢"
+       },
+       {
+        "option_index": 3,
+        "option_text": "16 e^(2z) + c",
+        "reason": "الضرب في ٢ بدل القسمة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "4 e^(2z) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫π e^x dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "π e^(πx) + c",
+       "e^x + c",
+       "π x e^x + c",
+       "π e^x + c"
+      ],
+      "correct_index": 3,
+      "answer": "π e^x + c",
+      "explanation": "قاعدة صفحة ١٦٤–١٦٥: الثابت π يخرج خارج التكامل، إذن πe^x + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "π e^(πx) + c",
+        "reason": "إدخال π في الأس خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^x + c",
+        "reason": "إسقاط الثابت π"
+       },
+       {
+        "option_index": 2,
+        "option_text": "π x e^x + c",
+        "reason": "ضرب في x خطأ في التكامل"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "π e^x + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "If F(x) = e^x + c, then F′(x) equals:",
+      "source_pages": "page 164",
+      "options": [
+       "1",
+       "e^x",
+       "e^x + c",
+       "c e^x"
+      ],
+      "correct_index": 1,
+      "answer": "e^x",
+      "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة الثابت c صفر، إذن F′(x) = e^x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "مشتقة e^x ليست ١"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^x + c",
+        "reason": "الثابت c مشتقته صفر فيسقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "c e^x",
+        "reason": "c لا تبقى معاملًا"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "e^x",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The geometric applications of the definite integral in this unit are:",
+      "source_pages": "page 163",
+      "options": [
+       "slopes of tangents and normals",
+       "lengths of curves and angles",
+       "maxima and minima of functions",
+       "areas of plane regions and volumes of revolution solids"
+      ],
+      "correct_index": 3,
+      "answer": "areas of plane regions and volumes of revolution solids",
+      "explanation": "قاعدة صفحة ١٦٣ (خريطة الوحدة): التطبيقات الهندسية هي المساحات في المستوى وحجوم الأجسام الدورانية حول محور x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "slopes of tangents and normals",
+        "reason": "الميل من تطبيقات المشتقة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "lengths of curves and angles",
+        "reason": "الأطوال والزوايا ليست من تطبيقات الوحدة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "maxima and minima of functions",
+        "reason": "القيم المتطرفة من تطبيقات المشتقة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "areas of plane regions and volumes of revolution solids",
+       "page": 163
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The value of ∫e^(-2x)dx is -(1/2)e^(-2x) + c.",
+      "source_pages": "page 164",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٤: k = -2 فمقلوبه -1/2، إذن الناتج -(1/2)e^(-2x) + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The definite integral is used to find the volumes of revolution solids.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٢–١٦٣: من تطبيقات التكامل المحدد حساب المساحات وحجوم الأجسام الدورانية حول محور x."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "For k ≠ 0, ∫e^(kx)dx = .............. + c.",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "(1/k)e^(kx)",
+       "e^(kx)/k",
+       "(1/k) e^(kx)"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: القسمة على k ثم e^(kx) مع الثابت c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The two methods of integration studied in this unit are integration by substitution and integration by .............. .",
+      "source_pages": "page 163",
+      "options": [],
+      "answers": [
+       "parts",
+       "الأجزاء"
+      ],
+      "explanation": "قاعدة صفحة ١٦٣: التكامل بالتعويض والتكامل بالأجزاء."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the two special cases of the integral from -a to a for odd and even functions.",
+      "source_pages": "page 162",
+      "options": [],
+      "correct_answer": "إذا كانت f فردية فإن ∫ من -a إلى a يساوي صفرًا، لأن الجزأين على يمين الصفر ويساره متساويان في المقدار ومختلفان في الإشارة فيتطاحنان. وإذا كانت f زوجية فإن التكامل يساوي ضعف التكامل من ٠ إلى a، لأن التماثل يجعل المساحتين متساويتين في الإشارة.",
+      "rubric": [
+       {
+        "criterion": "يفرق بين الفردية والزوجية",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر أن الفردية تعطي صفرًا",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر أن الزوجية تعطي الضعف",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "If h(x) = e^x + 5, then h′(x) equals:",
+      "source_pages": "page 164",
+      "options": [
+       "e^x",
+       "e^x + 5",
+       "5 e^x",
+       "e^x - 5"
+      ],
+      "correct_index": 0,
+      "answer": "e^x",
+      "explanation": "قاعدة صفحة ١٦٤: مشتقة e^x هي e^x ومشتقة العدد ٥ صفر، إذن h′(x) = e^x.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "e^x + 5",
+        "reason": "الثابت ٥ مشتقته صفر فيسقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5 e^x",
+        "reason": "المعامل ٥ لا يظهر في المشتقة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "e^x - 5",
+        "reason": "إشارة الثابت لا تدخل في المشتقة"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "e^x",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^((4/3)y) dy is:",
+      "source_pages": "page 164",
+      "options": [
+       "e^((4/3)y) + c",
+       "(3/4) e^((3/4)y) + c",
+       "(3/4) e^((4/3)y) + c",
+       "(4/3) e^((4/3)y) + c"
+      ],
+      "correct_index": 2,
+      "answer": "(3/4) e^((4/3)y) + c",
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١ب): مقلوب الأس 4/3 هو 3/4، إذن الناتج (3/4)e^((4/3)y) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^((4/3)y) + c",
+        "reason": "نسيان ضرب المقلوب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(3/4) e^((3/4)y) + c",
+        "reason": "الأس خطأ: الأس (4/3)y"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(4/3) e^((4/3)y) + c",
+        "reason": "استخدام الأس نفسه بدل مقلوبه"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(3/4) e^((4/3)y) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫-6 e^(0.2y) dy is:",
+      "source_pages": "page 164",
+      "options": [
+       "-30 e^(0.2y) + c",
+       "-6 e^(0.2y) + c",
+       "-1.2 e^(0.2y) + c",
+       "30 e^(0.2y) + c"
+      ],
+      "correct_index": 0,
+      "answer": "-30 e^(0.2y) + c",
+      "explanation": "قاعدة صفحة ١٦٥ (تدرب ١ج): -6 ÷ 0.2 = -30، إذن الناتج -30e^(0.2y) + c.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "-6 e^(0.2y) + c",
+        "reason": "نسيان القسمة على 0.2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-1.2 e^(0.2y) + c",
+        "reason": "ضرب في 0.2 بدل القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "30 e^(0.2y) + c",
+        "reason": "إسقاط الإشارة السالبة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "-30 e^(0.2y) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For any function f and any real number a, the value of ∫_a^a f(x) dx is:",
+      "source_pages": "page 162",
+      "options": [
+       "2∫_0^a f(x)dx",
+       "f(a)",
+       "0",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "قاعدة صفحة ١٦٢ (أهداف الوحدة): ∫_a^a f(x)dx = 0 لأن الفترة طولها صفر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2∫_0^a f(x)dx",
+        "reason": "هذه حالة الدالة الزوجية على فترة متناظرة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "f(a)",
+        "reason": "الناتج عدد لا قيمة دالة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "الناتج ليس ١ دائمًا"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "0",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Integration is the inverse operation of differentiation.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل، ولهذا نسمي F مشتقة عكسية لـf."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The antiderivatives of the same function differ from each other by a constant.",
+      "source_pages": "page 164",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٤: مجموعة المشتقات العكسية هي F(x) + c وتختلف بقيمة الثابت c فقط."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Integration is the inverse operation of .............. .",
+      "source_pages": "page 162",
+      "options": [],
+      "answers": [
+       "differentiation",
+       "التفاضل"
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: التكامل عملية عكسية للتفاضل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫e^(7x)dx = .............. + c.",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "(1/7)e^(7x)",
+       "e^(7x)/7"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١أ): (1/7)e^(7x) + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why integration is called the inverse operation of differentiation.",
+      "source_pages": "page 164",
+      "options": [],
+      "correct_answer": "لأن التكامل يبحث عن الدالة التي مشتقتها هي الدالة المعطاة f، أي يبحث عن F حيث F′ = f. ولهذا نسمي F مشتقة عكسية لـf، والعلاقة بين العمليتين عكسية: التفاضل ينتقل من F إلى f والتكامل ينتقل من f إلى F مع ثابت اختياري c.",
+      "rubric": [
+       {
+        "criterion": "يذكر أن التكامل يبحث عن المشتقة العكسية",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر الشرط F′(x) = f(x)",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر الثابت الاختياري c",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Describe the chart of the unit: the two branches of integration and the methods used.",
+      "source_pages": "page 163",
+      "options": [],
+      "correct_answer": "الخريطة تبدأ من التكامل وتتفرع إلى تكامل غير محدد وتكامل محدد. وغير المحدد يعتمد على صيغ التكامل ثم طرق التكامل: التعويض والأجزاء، وتطبق على الدوال الجبرية والأسية واللوغاريتمية، وينتهي بتحديد ثابت التكامل. أما المحدد فيعتمد على خواص التكامل المحدد والنظرية الأساسية للتكامل، ثم التطبيقات الهندسية: المساحات والحجوم.",
+      "rubric": [
+       {
+        "criterion": "يفرق بين الفرعين",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر طريقتَي التعويض والأجزاء",
+        "points": 1
+       },
+       {
+        "criterion": "يربط المحدد بالتطبيقات الهندسية",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٣: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm-c3-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm-c3-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The set of antiderivatives of f(x) = e^x is:",
+      "source_pages": "page 164",
+      "options": [
+       "e^(x+1) + c",
+       "e^x + c",
+       "e^x only",
+       "x e^x + c"
+      ],
+      "correct_index": 1,
+      "answer": "e^x + c",
+      "explanation": "قاعدة صفحة ١٦٤: كل دالة على الصورة e^x + c مشتقتها e^x، فهي مجموعة المشتقات العكسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "e^(x+1) + c",
+        "reason": "e^(x+1) = e·e^x وليست e^x"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e^x only",
+        "reason": "نسيان الثابت الاختياري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "x e^x + c",
+        "reason": "ضرب في x خطأ في التكامل"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "e^x + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫e^(4x) dx is:",
+      "source_pages": "page 164",
+      "options": [
+       "4 e^(4x) + c",
+       "e^(4x) + c",
+       "(1/4) e^(x/4) + c",
+       "(1/4) e^(4x) + c"
+      ],
+      "correct_index": 3,
+      "answer": "(1/4) e^(4x) + c",
+      "explanation": "قاعدة صفحة ١٦٤: k = 4 إذن ∫e^(4x)dx = (1/4)e^(4x) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4 e^(4x) + c",
+        "reason": "الضرب في ٤ بدل القسمة عليها"
+       },
+       {
+        "option_index": 1,
+        "option_text": "e^(4x) + c",
+        "reason": "نسيان القسمة على ٤"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(1/4) e^(x/4) + c",
+        "reason": "الأس خطأ: الأس 4x"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/4) e^(4x) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "The value of ∫-e^(-5z) dz is:",
+      "source_pages": "page 164",
+      "options": [
+       "-5 e^(-5z) + c",
+       "(1/5) e^(-5z) + c",
+       "-(1/5) e^(-5z) + c",
+       "5 e^(-5z) + c"
+      ],
+      "correct_index": 1,
+      "answer": "(1/5) e^(-5z) + c",
+      "explanation": "قاعدة صفحة ١٦٥ (تدرب ١ب): مقلوب -5 هو -1/5، والسالبتان تضربان فتصبح (1/5)e^(-5z) + c.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "-5 e^(-5z) + c",
+        "reason": "إشارة ومعامل خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "-(1/5) e^(-5z) + c",
+        "reason": "إبقاء الإشارة السالبة بعد ضرب سالبتين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5 e^(-5z) + c",
+        "reason": "ضرب في ٥ بدل القسمة"
+       }
+      ],
+      "key_check": {
+       "method": "sympy",
+       "spec": "(1/5) e^(-5z) + c",
+       "page": 164
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For any function f, the relation between ∫_a^b f(x)dx and ∫_b^a f(x)dx is:",
+      "source_pages": "page 162",
+      "options": [
+       "∫_a^b f(x)dx = ∫_b^a f(x)dx",
+       "both are always zero",
+       "∫_a^b = 2∫_b^a",
+       "∫_a^b f(x)dx = -∫_b^a f(x)dx"
+      ],
+      "correct_index": 3,
+      "answer": "∫_a^b f(x)dx = -∫_b^a f(x)dx",
+      "explanation": "قاعدة صفحة ١٦٢: عكس حدود التكامل يغيّر إشارة الناتج، أي ∫_a^b f = -∫_b^a f.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "∫_a^b f(x)dx = ∫_b^a f(x)dx",
+        "reason": "عكس الحدود يغيّر الإشارة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "both are always zero",
+        "reason": "ليستا صفرًا إلا في حالات خاصة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∫_a^b = 2∫_b^a",
+        "reason": "المضاعفة بلا سبب"
+       }
+      ],
+      "key_check": {
+       "method": "book_text",
+       "spec": "∫_a^b f(x)dx = -∫_b^a f(x)dx",
+       "page": 162
+      }
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The symbol ∫ is the first letter of the word Sum.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "قاعدة صفحة ١٦٢: الرمز ∫ مأخوذ من أول حرف في كلمة Sum أي المجموع."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "For any function f, ∫_a^a f(x)dx equals 1.",
+      "source_pages": "page 162",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "قاعدة صفحة ١٦٢: ∫_a^a f(x)dx = 0 لأن طول الفترة صفر."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "The symbol ∫ is the first letter of the word .............. .",
+      "source_pages": "page 162",
+      "options": [],
+      "answers": [
+       "Sum",
+       "sum",
+       "المجموع"
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: الرمز ∫ من أول حرف في كلمة Sum بمعنى المجموع."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "∫8e^(2z)dz = .............. + c.",
+      "source_pages": "page 164",
+      "options": [],
+      "answers": [
+       "4e^(2z)"
+      ],
+      "explanation": "قاعدة صفحة ١٦٤ (المثال ١ج): 8 ÷ 2 = 4 إذن 4e^(2z) + c."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Show that the set e^x + c represents all the antiderivatives of the function e^x.",
+      "source_pages": "page 164",
+      "options": [],
+      "correct_answer": "مشتقة e^x هي e^x، ومشتقة أي ثابت c صفر، إذن مشتقة e^x + c هي e^x لكل قيمة لـc. وبما أن الدالتين تختلفان بثابت فإن e^x + c تمثل كل المشتقات العكسية لـe^x.",
+      "rubric": [
+       {
+        "criterion": "يحسب مشتقة e^x + c",
+        "points": 2
+       },
+       {
+        "criterion": "يوضح أن الثابت مشتقته صفر",
+        "points": 1
+       },
+       {
+        "criterion": "يستنتج أن كل المشتقات تختلف بثابت",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٤: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    },
+    {
+     "question_id": "pm-c3-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "pm-c3-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Mention three applications of the definite integral in this unit.",
+      "source_pages": "page 162",
+      "options": [],
+      "correct_answer": "من تطبيقات التكامل المحدد في الوحدة: حساب مساحة منطقة مستوية تحت منحنى وفوق محور x، وحساب حجم جسم دوراني ناتج عن دوران منطقة حول محور x، واستخدام التكامل في حل مسائل التطبيقات الاقتصادية والنمذجة الرياضية للمسائل الحياتية.",
+      "rubric": [
+       {
+        "criterion": "يذكر المساحات في المستوى",
+        "points": 2
+       },
+       {
+        "criterion": "يذكر حجوم الأجسام الدورانية",
+        "points": 1
+       },
+       {
+        "criterion": "يذكر تطبيقًا اقتصاديًا أو نمذجة",
+        "points": 1
+       }
+      ],
+      "explanation": "قاعدة صفحة ١٦٢: الإجابة النموذجية مبنية على نص الكتاب في هذه الصفحة ومعايير التصحيح موضحة في الحل."
+     }
+    }
+   ]
+  }
+ ]
+}
