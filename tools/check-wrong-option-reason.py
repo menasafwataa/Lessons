@@ -30,6 +30,65 @@ def norm(s):
     return re.sub(r'\s+', ' ', str(s or '')).strip()
 
 
+# ---------------------------------------------------------------- نوع السؤال
+AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+
+def opts_of(q):
+    for k in ('options', 'choices'):
+        v = q.get(k)
+        if isinstance(v, list) and v:
+            return [norm(x) for x in v]
+    return []
+
+
+def correct_index(q, opts):
+    ci = q.get('correct_index')
+    if isinstance(ci, int) and 0 <= ci < len(opts):
+        return ci
+    for k in ('answer', 'correct_answer', 'answer_text'):
+        a = norm(q.get(k))
+        if a:
+            for i, o in enumerate(opts):
+                if norm(o) == a:
+                    return i
+    return None
+
+
+def is_mcq(q):
+    """اختيار من متعدد = فيه اختيارات (٣ أو أكتر) + إجابة صح معروفة.
+
+    مش بنعتمد على حقل type خالص: كتير من الأسئلة في المحتوى من غير type،
+    وكانت بتفلت من الفحص كله.
+    """
+    opts = opts_of(q)
+    if len(opts) < 3:
+        return False
+    return correct_index(q, opts) is not None
+
+
+# ---------------------------------------------------------------- أسباب ضعيفة
+WEAK_RX = [
+    re.compile(r'^(?:مش|غير|ليس|مش\s+بس)\s*(?:صح|صحيح|صحيحة|مضبوط|مناسب|مطلوب|اللي)\b'),
+    re.compile(r'^ترتيب\s*(?:غلط|تالف|خطأ|مقلوب)\b'),
+    re.compile(r'^ناقص\w*\s*(?:حرف|كلمة|كلمتين)\b'),
+    re.compile(r'^دي\s*(?:مش|غلط|عكس)'),
+    re.compile(r'^(?:غلط|خطأ|خاطئ|خاطئة|مش\s*صح|wrong|false|no)\b'),
+    re.compile(r'^(?:الإجابة|الاجابة|الجواب)\s*(?:الصحيحة|الصح|هو|هي)\b'),
+    re.compile(r'^(?:هذا|ده|دي)\s*(?:الاختيار)?\s*(?:الصح|الصحيح|الغلط|الخطأ)'),
+    re.compile(r'^(?:صح|صواب|صحيح|correct|true|right)\b'),
+]
+
+
+def weak(reason):
+    t = norm(reason).strip(' .:،؛!«»"\'()').lower()
+    if not t:
+        return False
+    for rx in WEAK_RX:
+        if rx.search(t):
+            return True
+    return False
+
+
 def bare(s):
     t = norm(s).strip(' .:،؛!«»"\'()')
     return t.lower() in CORRECT_WORDS
@@ -48,11 +107,16 @@ def copies(doc):
 def check_question(q):
     """يرجّع قائمة (كود، تفصيل) للمشاكل في سؤال اختيار من متعدد."""
     out = []
-    if str(q.get('type') or '').lower() != 'mcq':
+    if not is_mcq(q):
         return out
-    opts = [norm(x) for x in (q.get('options') or [])]
-    ci = q.get('correct_index')
+    opts = opts_of(q)
+    ci = correct_index(q, opts)
+    n_wrong = len([i for i in range(len(opts)) if i != ci])
     wrong = q.get('wrong_options') or []
+    if not wrong:
+        return [('٥/مفيش-أسباب', 'السؤال مالوش أسباب للاختيارات الغلط (%d اختيار)' % n_wrong)]
+    if len(wrong) < n_wrong:
+        out.append(('٥/أسباب-ناقصة', '%d أسباب لـ%d اختيار غلط' % (len(wrong), n_wrong)))
     seen = {}
     for k, w in enumerate(wrong):
         if isinstance(w, dict):
@@ -66,6 +130,12 @@ def check_question(q):
             continue
         if not reason or len(reason) < MIN_LEN:
             out.append(('٣/سبب-فاضي-أو-قصير', '%s: «%s»' % (tag, reason)))
+            continue
+        if ci is not None and opts and norm(reason) == norm(opts[ci]):
+            out.append(('٦/بيعيد-الإجابة-الصح', '%s: «%s»' % (tag, reason[:60])))
+            continue
+        if weak(reason):
+            out.append(('٧/سبب-عام', '%s: «%s»' % (tag, reason[:60])))
             continue
         for j, o in enumerate(opts):
             if j == ci or not o or len(o) < 12:
@@ -101,7 +171,7 @@ def main():
         rel = os.path.relpath(f, ROOT)
         subj = '/'.join(rel.split('/')[2:4]) if rel.startswith('content/eg/') else rel
         for q in copies(doc):
-            if str(q.get('type') or '').lower() != 'mcq':
+            if not is_mcq(q):
                 continue
             qid = (rel, q.get('id'))
             if qid in seen_ids:
