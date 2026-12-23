@@ -1,0 +1,3502 @@
+{
+ "id": "pm2-u1-l1",
+ "unit": "pm2-u1",
+ "order": 1,
+ "type": "درس",
+ "title": "1-1 The real functions — الدالة الحقيقية",
+ "concept": "تعريف الدالة الحقيقية واختبار الخط الرأسي والدالة المعرّفة على أجزاء ومجال الدالة والعمليات على الدوال.",
+ "objectives": [
+  "يعرّف الدالة الحقيقية ويحدد مجالها ومجالها المقابل.",
+  "يطبق اختبار الخط الرأسي على الرسوم.",
+  "يحدد مجال الدالة من قاعدتها.",
+  "يجد مجال العمليات على الدوال ويقيّم قيمها."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u1-l1.json",
+ "page_book": "4-9",
+ "source_pages": "book page 4-9",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 4,
+   "body": [
+    "ده الجزء الأول من درس «1-1 The real functions» من كتاب Pure Mathematics للصف الثاني الثانوي (Scientific) — ص٤-٩، وهو أول درس في الوحدة الأولى «Functions of a real variable and drawing curves».",
+    "في الدرس ده بنتعلم: معنى الدالة الحقيقية (real function)، واختبار الخط الرأسي (vertical line test) اللي بيفرّق بين العلاقة اللي دالة واللي مش دالة، وإزاي نقرأ المجال (domain) والمدى (range) من الرسم، والدالة المعرّفة على أجزاء (piecewise function)، وإزاي نحدد مجال الدالة من قاعدتها، والعمليات على الدوال (operations on functions) ومجال كل عملية.",
+    "الدرس مبني على صفحات الكتاب نفسها، وكل قسم وجملة في الشرح ليه رقم الصفحة اللي اتاخد منها."
+   ]
+  },
+  {
+   "heading": "الدالة الحقيقية Real Function",
+   "page": 4,
+   "body": [
+    "الدالة (function) من المجموعة X إلى المجموعة Y هي قاعدة بتربط كل عنصر x في X بعنصر واحد فقط y في Y، وبنكتب f: X → Y أو y = f(x).",
+    "المصطلحات: X اسمها المجال (domain)، وY اسمها المجال المقابل (co-domain)، ومجموعة الصور y اللي بتطلع فعلًا اسمها المدى (range).",
+    "الدالة f بتتسمى **دالة حقيقية (real function)** لو كان كل من مجالها ومجالها المقابل مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها. يعني f: X → R حيث X ⊆ R.",
+    "الكتاب بيمثل الدالة بطريقتين: مخطط السهم (arrow diagram) ومخطط كارتيان (Cartesian diagram)، ومصطلحات الدرس في الكتاب: Function · Domain · Co-domain · Range · Arrow Diagram · Cartesian Diagram · Vertical Line · Piecewise Function.",
+    "مثال من الكتاب ص٥: f: [1, 5] → R حيث f(x) = x + 1. الدالة خطية ومجالها [1,5]، فبنتحصل عليها كقطعة مستقيمة طرفاها (1, f(1)) = (1, 2) و(5, f(5)) = (5, 6)."
+   ]
+  },
+  {
+   "heading": "اختبار الخط الرأسي Vertical Line Test",
+   "page": 5,
+   "body": [
+    "اختبار الخط الرأسي قاعدة بتحكم بيها إذا كانت العلاقة دالة ولا لأ: لو كل خط رأسي بيمر بعنصر من عناصر المجال بيقطع الرسم في **نقطة واحدة فقط**، تبقى العلاقة دالة من X إلى Y.",
+    "ولو فيه خط رأسي واحد بيقطع الرسم في أكتر من نقطة، العلاقة مش دالة؛ لأن العنصر الواحد من المجال بيبقى ليه أكتر من صورة، وده بيخالف تعريف الدالة.",
+    "تطبيق الكتاب ص٥: الشكل (1) دالة، والشكل (2) مش دالة لأن الخط الرأسي المار بالنقطة (1, 0) بيقطع المنحنى في عدد لا نهائي من النقاط، والشكل (3) دالة، والشكل (4) مش دالة لأن فيه خط رأسي بيقطع المنحنى في أكتر من نقطة.",
+    "لاحظ إن الاختبار ده بيعتمد على الرسم مش على القاعدة، وعشان كده بيستخدم مع العلاقات اللي معطاة بيانيًا."
+   ]
+  },
+  {
+   "heading": "الدالة المعرّفة على أجزاء Piecewise Function",
+   "page": 6,
+   "body": [
+    "الدالة المعرّفة على أجزاء هي دالة حقيقية كل مجموعة جزئية من مجالها ليها قاعدة تعريف مختلفة.",
+    "مثال الكتاب ص٦: f(x) = 3 − x عندما −2 < x < 2، وf(x) = x عندما 2 ≤ x ≤ 5. القاعدة الأولى دالة خطية بتترسم قطعة مستقيمة طرفاها (−2, 5) و(2, 1)، وعند النقطة (2, 1) بنحط دايرة مفتوحة لأن 2 ∉ ]−2, 2[.",
+    "القاعدة الثانية كمان خطية، قطعة مستقيمة طرفاها (2, 2) و(5, 5).",
+    "مجال الدالة = ]−2, 2[ ∪ [2, 5] = [−2, 5]، ومن الرسم المدى = ]1, 5].",
+    "قاعدة مهمة: عند رسم دالة على أجزاء بنرسم كل قاعدة على الفترة بتاعتها بس، والدايرة المفتوحة معناها إن النقطة مش داخلة، والدايرة المغلقة معناها إنها داخلة."
+   ]
+  },
+  {
+   "heading": "إيجاد مجال الدالة من قاعدتها Domain of a Function",
+   "page": 7,
+   "body": [
+    "مجال الدالة بيتحدد من رسمها أو من قاعدة تعريفها. الكتاب بيعرض ثلاث حالات في مثال ص٧:",
+    "أولًا: لو الدالة كسرية، المجال كل الأعداد الحقيقية ما عدا القيم اللي بتخلي المقام = صفر. مثال: f₁(x) = (x + 3)/(x² − 9)؛ بنحل x² − 9 = 0 فيطلع x = ±3، فالمجال = R − {−3, 3}.",
+    "ثانيًا: لو فيه جذر تربيعي (أو جذر دليله زوجي)، اللي تحت الجذر لازم يكون غير سالب. مثال: f₂(x) = √(x − 3)؛ بنحل x − 3 ≥ 0 فيطلع x ≥ 3، فالمجال = [3, ∞[.",
+    "ثالثًا: لو الجذر دليله فردي، المجال = R. مثال: f(x) = ∛(x − 5) مجالها R لأن دليل الجذر عدد فردي.",
+    "وقاعدة عامة في الكتاب: لو f(x) = ⁿ√(g(x)) وn عدد صحيح موجب أكبر من ١ وg كثيرة حدود: لو n فردي فالمجال R، ولو n زوجي فالمجال هو قيم x اللي بتحقق g(x) ≥ 0.",
+    "ومجال الدالة كثيرة الحدود (polynomial function) هو R إلا إذا كانت معرّفة على مجموعة جزئية منه."
+   ]
+  },
+  {
+   "heading": "العمليات على الدوال Operations on Functions",
+   "page": 8,
+   "body": [
+    "لو f₁ وf₂ دالتين مجالاهما D₁ وD₂: (f₁ + f₂)(x) = f₁(x) + f₂(x) ومجالها D₁ ∩ D₂، و(f₁ · f₂)(x) = f₁(x) · f₂(x) ومجالها D₁ ∩ D₂.",
+    "وفي القسمة: (f₁/f₂)(x) = f₁(x)/f₂(x) ومجالها (D₁ ∩ D₂) − Z(f₂)، حيث Z(f₂) هي مجموعة أصفار الدالة f₂ (القيم اللي بتخلي f₂(x) = 0).",
+    "القاعدة الجامعة: مجال الدالة الجديدة = تقاطع المجالين، ما عدا في القسمة بنشيل كمان أصفار المقام.",
+    "مثال الكتاب ص٨: f(x) = x² − 4x ومجالها R، وg(x) = √(x + 2) ومجالها [−2, ∞[، وz(x) = √(4 − x) ومجالها ]−∞, 4].",
+    "إذن مجال (f + g) = R ∩ [−2, ∞[ = [−2, ∞[، ومجال (g − z) = [−2, ∞[ ∩ ]−∞, 4] = [−2, 4]، ومجال (f · z) = R ∩ ]−∞, 4] = ]−∞, 4].",
+    "وللقسمة: أصفار f هي {0, 4} لأن x² − 4x = x(x − 4) = 0، فمجال (z/f) = ]−∞, 4] − {0, 4}."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 9,
+   "body": [
+    "خلصنا ص٤-٩ من درس 1-1: الدالة الحقيقية تعريفها ومصطلحاتها (domain · co-domain · range)، واختبار الخط الرأسي للتفريق بين العلاقة والدالة، وقراءة المجال والمدى من الرسم، والدالة المعرّفة على أجزاء ورسمها بالدايرة المفتوحة والمغلقة، وتحديد المجال من القاعدة (مقام ≠ 0 · جذر زوجي ≥ 0 · جذر فردي = R · كثيرة الحدود = R)، والعمليات على الدوال ومجال كل عملية.",
+    "اللي جاي في ص١٠: تركيب الدوال (composition of functions) وتطبيق المصنع على الإنتاج والتصدير.",
+    "أهم قاعدة لازم تفضل في دماغك: مجال أي دالة جديدة من العمليات الأربعة = تقاطع المجالين، وناقص أصفار المقام في القسمة."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u1-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الدالة f تسمى دالة حقيقية (real function) إذا كان كل من مجالها ومجالها المقابل:",
+   "source_pages": "page 4",
+   "options": [
+    "مجموعة الأعداد الطبيعية N فقط",
+    "مجموعة الأعداد النسبية Q فقط",
+    "مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها",
+    "مجموعة الأعداد الصحيحة Z فقط"
+   ],
+   "correct_index": 2,
+   "answer": "مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها",
+   "explanation": "ص٤: الدالة الحقيقية هي اللي مجالها ومجالها المقابل R أو مجموعة جزئية منها.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "مجموعة الأعداد الطبيعية N فقط",
+     "reason": "ده تعريف الأعداد الصحيحة مش الدالة الحقيقية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مجموعة الأعداد النسبية Q فقط",
+     "reason": "الأعداد الطبيعية حالة خاصة مش شرط التعريف"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مجموعة الأعداد الصحيحة Z فقط",
+     "reason": "الأعداد النسبية أضيق من المطلوب في التعريف"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "اختبار الخط الرأسي (vertical line test) بيحكم إن العلاقة دالة إذا كان كل خط رأسي يمر بعنصر من المجال:",
+   "source_pages": "page 5",
+   "options": [
+    "يقطع الرسم في نقطتين على الأقل",
+    "ما يقطعش الرسم خالص",
+    "يقطع الرسم في عدد لا نهائي من النقاط",
+    "يقطع الرسم في نقطة واحدة فقط"
+   ],
+   "correct_index": 3,
+   "answer": "يقطع الرسم في نقطة واحدة فقط",
+   "explanation": "ص٥: العلاقة دالة إذا قطع كل خط رأسي الرسم في نقطة واحدة فقط.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يقطع الرسم في نقطتين على الأقل",
+     "reason": "أكتر من نقطة معناه إن العنصر له أكتر من صورة فمش دالة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ما يقطعش الرسم خالص",
+     "reason": "عدم القطع معناه إن العنصر مالوش صورة فمش دالة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يقطع الرسم في عدد لا نهائي من النقاط",
+     "reason": "ده عكس الشرط تمامًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في الشكل (2) من الكتاب ص٥، العلاقة مش دالة لأن الخط الرأسي المار بالنقطة (1, 0):",
+   "source_pages": "page 5",
+   "options": [
+    "يقطع المنحنى في نقطتين فقط",
+    "يمر بنقطة واحدة فقط",
+    "يقطع المنحنى في عدد لا نهائي من النقاط",
+    "ما يقطعش المنحنى"
+   ],
+   "correct_index": 2,
+   "answer": "يقطع المنحنى في عدد لا نهائي من النقاط",
+   "explanation": "ص٥: الشكل (2) مش دالة لأن الخط الرأسي عند (1,0) يقطع المنحنى في عدد لا نهائي من النقاط.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يقطع المنحنى في نقطتين فقط",
+     "reason": "لو ما قطعش يبقى العنصر مالوش صورة وده مش سبب الرفض هنا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "يمر بنقطة واحدة فقط",
+     "reason": "السبب المذكور في الكتاب هو عدد لا نهائي من النقاط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ما يقطعش المنحنى",
+     "reason": "القطع في نقطة واحدة هو شرط الدالة مش سبب الرفض"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f: [1, 5] → R حيث f(x) = x + 1، فإن مدى الدالة من الرسم:",
+   "source_pages": "page 5",
+   "options": [
+    "[2, 6]",
+    "[1, 5]",
+    "[2, 5]",
+    "[1, 6]"
+   ],
+   "correct_index": 0,
+   "answer": "[2, 6]",
+   "explanation": "ص٥: طرفا القطعة (1,2) و(5,6) فالمدى [2,6].",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "[1, 5]",
+     "reason": "[1,5] هو المجال مش المدى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[2, 5]",
+     "reason": "الطرف الأعلى بيجي من f(5)=6 مش 5"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[1, 6]",
+     "reason": "الطرف الأدنى بيجي من f(1)=2 مش 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الدالة المعرّفة على أجزاء (piecewise function) هي دالة حقيقية:",
+   "source_pages": "page 5",
+   "options": [
+    "معرّفة على الأعداد الصحيحة فقط",
+    "مجالها دائمًا فترة واحدة",
+    "كل مجموعة جزئية من مجالها ليها قاعدة تعريف مختلفة",
+    "قاعدتها واحدة على كل المجال"
+   ],
+   "correct_index": 2,
+   "answer": "كل مجموعة جزئية من مجالها ليها قاعدة تعريف مختلفة",
+   "explanation": "ص٥: التعريف حرفيًا: كل مجموعة جزئية من مجالها لها قاعدة مختلفة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "معرّفة على الأعداد الصحيحة فقط",
+     "reason": "قاعدة واحدة على كل المجال دي الدالة العادية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مجالها دائمًا فترة واحدة",
+     "reason": "التعريف مش مشروط بالأعداد الصحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "قاعدتها واحدة على كل المجال",
+     "reason": "المجال ممكن يكون اتحاد فترات زي مثال ص٦"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ص٦: f(x) = 3 − x عندما −2 < x < 2 وf(x) = x عندما 2 ≤ x ≤ 5، فإن مجال الدالة:",
+   "source_pages": "page 6",
+   "options": [
+    "[−2, 5]",
+    "]−2, 5[",
+    "[−2, 2[ ∪ [2, 5] فقط بدون دمج",
+    "]−2, 5]"
+   ],
+   "correct_index": 0,
+   "answer": "[−2, 5]",
+   "explanation": "ص٦: المجال = ]−2,2[ ∪ [2,5] = [−2,5].",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "]−2, 5[",
+     "reason": "الطرفان −2 و5 داخلان لأن الفترتين تشملانها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[−2, 2[ ∪ [2, 5] فقط بدون دمج",
+     "reason": "الدمج صحيح لكن الناتج [−2,5] لأن الفترتين متصلتان"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]−2, 5]",
+     "reason": "−2 مش داخلة (الشرط −2 < x)"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في نفس المثال ص٦، مدى الدالة من الرسم:",
+   "source_pages": "page 6",
+   "options": [
+    "]1, 5]",
+    "[1, 5]",
+    "[2, 5]",
+    "]1, 5["
+   ],
+   "correct_index": 0,
+   "answer": "]1, 5]",
+   "explanation": "ص٦: المدى = ]1,5]؛ القيمة 1 مفتوحة و5 مغلقة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "[1, 5]",
+     "reason": "القيمة 5 متحققة عند x=5 فتدخل في المدى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[2, 5]",
+     "reason": "القيمة 1 غير متحققة (الدايرة مفتوحة عند (2,1))"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]1, 5[",
+     "reason": "المدى بيبدأ من 1 مش من 2"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند النقطة (2, 1) في رسم المثال ص٦ بنحط دايرة مفتوحة لأن:",
+   "source_pages": "page 6",
+   "options": [
+    "2 ∉ ]−2, 2[ فالنقطة مش داخلة في القاعدة الأولى",
+    "2 ∈ [2, 5] فالنقطة مكررة",
+    "الدالة غير معرّفة عند 2",
+    "القاعدة الأولى خطية"
+   ],
+   "correct_index": 0,
+   "answer": "2 ∉ ]−2, 2[ فالنقطة مش داخلة في القاعدة الأولى",
+   "explanation": "ص٦: 2 ∉ ]−2,2[ فدايرة مفتوحة عند (2,1).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2 ∈ [2, 5] فالنقطة مكررة",
+     "reason": "الدخول في القاعدة الثانية مش سبب فتح الدايرة في الأولى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الدالة غير معرّفة عند 2",
+     "reason": "الدالة معرّفة عند 2 بالقاعدة الثانية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "القاعدة الأولى خطية",
+     "reason": "كون القاعدة خطية مش سبب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = (x + 3)/(x² − 9):",
+   "source_pages": "page 7",
+   "options": [
+    "R − {3}",
+    "R − {−3}",
+    "R",
+    "R − {−3, 3}"
+   ],
+   "correct_index": 3,
+   "answer": "R − {−3, 3}",
+   "explanation": "ص٧: x²−9=0 → x=±3 فالمجال R−{−3,3}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R − {3}",
+     "reason": "نسينا الجذر السالب x=−3"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R − {−3}",
+     "reason": "نسينا الجذر الموجب x=3"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R",
+     "reason": "المقام بيصفّر عند ±3 فالمجال مش R"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(x − 3):",
+   "source_pages": "page 7",
+   "options": [
+    "]−∞, 3]",
+    "R",
+    "[3, ∞[",
+    "]3, ∞["
+   ],
+   "correct_index": 2,
+   "answer": "[3, ∞[",
+   "explanation": "ص٧: x−3 ≥ 0 → x ≥ 3 فالمجال [3,∞[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]−∞, 3]",
+     "reason": "عند x=3 الجذر = 0 وهو مسموح فالفترة مغلقة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R",
+     "reason": "الإشارة معكوسة؛ المطلوب x−3 ≥ 0"
+    },
+    {
+     "option_index": 3,
+     "option_text": "]3, ∞[",
+     "reason": "الجذر الزوجي بيحدد المجال مش بيخليه R"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = ∛(x − 5):",
+   "source_pages": "page 7",
+   "options": [
+    "[5, ∞[",
+    "R − {5}",
+    "]5, ∞[",
+    "R"
+   ],
+   "correct_index": 3,
+   "answer": "R",
+   "explanation": "ص٧: دليل الجذر فردي فالمجال R.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[5, ∞[",
+     "reason": "[5,∞[ حالة الجذر الزوجي مش الفردي"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R − {5}",
+     "reason": "المقام مش موجود فمفيش استبعاد"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]5, ∞[",
+     "reason": "الجذر الفردي معرّف لكل الأعداد الحقيقية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة كثيرة الحدود (polynomial function):",
+   "source_pages": "page 7",
+   "options": [
+    "R إلا إذا كانت معرّفة على مجموعة جزئية منه",
+    "R − {0}",
+    "[0, ∞[",
+    "مش ممكن تحديده"
+   ],
+   "correct_index": 0,
+   "answer": "R إلا إذا كانت معرّفة على مجموعة جزئية منه",
+   "explanation": "ص٧ (تذكّر): مجال كثيرة الحدود R إلا إذا عُرّفت على مجموعة جزئية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "R − {0}",
+     "reason": "الاستبعاد في الدوال الكسرية مش كثيرة الحدود"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[0, ∞[",
+     "reason": "ده مجال الجذر الزوجي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مش ممكن تحديده",
+     "reason": "كثيرة الحدود معرّفة دائمًا على R أو جزء منه"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f₁ وf₂ دالتين مجالاهما D₁ وD₂، فإن مجال (f₁ + f₂):",
+   "source_pages": "page 8",
+   "options": [
+    "D₁ ∩ D₂",
+    "D₁ ∪ D₂",
+    "D₁ − D₂",
+    "D₁ × D₂"
+   ],
+   "correct_index": 0,
+   "answer": "D₁ ∩ D₂",
+   "explanation": "ص٨: مجال (f₁+f₂) هو D₁ ∩ D₂.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "D₁ ∪ D₂",
+     "reason": "الاتحاد بيدي قيم مش معرّفة في إحدى الدالتين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "D₁ − D₂",
+     "reason": "الفرق مش عملية على المجالين هنا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "D₁ × D₂",
+     "reason": "الضرب الديكارتي مش مجال المجموع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة (f₁/f₂) هو:",
+   "source_pages": "page 8",
+   "options": [
+    "D₁ ∩ D₂ − Z(f₁)",
+    "(D₁ ∩ D₂) − Z(f₂)",
+    "D₁ ∩ D₂",
+    "D₁ ∪ D₂ − Z(f₁)"
+   ],
+   "correct_index": 1,
+   "answer": "(D₁ ∩ D₂) − Z(f₂)",
+   "explanation": "ص٨: مجال القسمة (D₁∩D₂) − Z(f₂).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "D₁ ∩ D₂ − Z(f₁)",
+     "reason": "لازم نشيل أصفار المقام f₂"
+    },
+    {
+     "option_index": 2,
+     "option_text": "D₁ ∩ D₂",
+     "reason": "الاتحاد غلط في العمليات كلها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "D₁ ∪ D₂ − Z(f₁)",
+     "reason": "بنشيل أصفار المقام مش أصفار البسط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الرمز Z(f) في الكتاب يعني:",
+   "source_pages": "page 8",
+   "options": [
+    "مجال الدالة f",
+    "مدى الدالة f",
+    "مجموعة الأعداد الصحيحة المرتبطة بـf",
+    "مجموعة أصفار الدالة f"
+   ],
+   "correct_index": 3,
+   "answer": "مجموعة أصفار الدالة f",
+   "explanation": "ص٨: Z(f₁) هي مجموعة أصفار الدالة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "مجال الدالة f",
+     "reason": "المجال رمزه D"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مدى الدالة f",
+     "reason": "المدى رمزه R أو range"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مجموعة الأعداد الصحيحة المرتبطة بـf",
+     "reason": "Z هنا أصفار الدالة مش الأعداد الصحيحة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال ص٨: f(x) = x² − 4x وg(x) = √(x + 2)، فإن مجال (f + g):",
+   "source_pages": "page 8",
+   "options": [
+    "]−∞, 4]",
+    "[−2, ∞[",
+    "R",
+    "[−2, 0]"
+   ],
+   "correct_index": 1,
+   "answer": "[−2, ∞[",
+   "explanation": "ص٨: R ∩ [−2,∞[ = [−2,∞[.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "]−∞, 4]",
+     "reason": "R مجال f لوحده؛ لازم التقاطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R",
+     "reason": "[−2,0] مش تقاطع المجالين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[−2, 0]",
+     "reason": "]−∞,4] مجال z مش g"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في نفس المثال ص٨، مجال (g − z) حيث z(x) = √(4 − x):",
+   "source_pages": "page 8",
+   "options": [
+    "[−2, ∞[",
+    "]−∞, 4]",
+    "R",
+    "[−2, 4]"
+   ],
+   "correct_index": 3,
+   "answer": "[−2, 4]",
+   "explanation": "ص٨: [−2,∞[ ∩ ]−∞,4] = [−2,4].",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[−2, ∞[",
+     "reason": "ده مجال g لوحده"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]−∞, 4]",
+     "reason": "ده مجال z لوحده"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R",
+     "reason": "R مجال f مش تقاطع g وz"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أصفار الدالة f(x) = x² − 4x هي:",
+   "source_pages": "page 9",
+   "options": [
+    "{4}",
+    "{−4, 0}",
+    "{0, 4}",
+    "{0}"
+   ],
+   "correct_index": 2,
+   "answer": "{0, 4}",
+   "explanation": "ص٩: x²−4x = x(x−4) = 0 → x = 0 أو x = 4.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{4}",
+     "reason": "نسينا الجذر x=4"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{−4, 0}",
+     "reason": "نسينا الجذر x=0"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{0}",
+     "reason": "الإشارة غلط: x(x−4)=0 تعطي 0 و4"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال (z/f) في المثال ص٩ هو:",
+   "source_pages": "page 9",
+   "options": [
+    "[−2, 4]",
+    "R − {0, 4}",
+    " ]−∞, 4[",
+    "]−∞, 4] − {0, 4}"
+   ],
+   "correct_index": 3,
+   "answer": "]−∞, 4] − {0, 4}",
+   "explanation": "ص٩: المجال = ]−∞,4] − {0,4}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[−2, 4]",
+     "reason": "[−2,4] مجال (g−z) مش (z/f)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R − {0, 4}",
+     "reason": "لازم نبدأ من مجال z = ]−∞,4]"
+    },
+    {
+     "option_index": 2,
+     "option_text": " ]−∞, 4[",
+     "reason": "لازم نشيل 4 كمان لأنها من أصفار f"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة (g − z)(1) في المثال ص٩:",
+   "source_pages": "page 9",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "غير معرّفة"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "ص٩: (g−z)(1) = √3 − √3 = 0.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "√3 − √3 = 0 مش 2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "الطرح بيدي صفر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير معرّفة",
+     "reason": "1 ∈ [−2,4] فالقيمة معرّفة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة (f · z)(5) في المثال ص٩:",
+   "source_pages": "page 9",
+   "options": [
+    "غير معرّفة لأن 5 ∉ ]−∞, 4]",
+    "0",
+    "5",
+    "−5"
+   ],
+   "correct_index": 0,
+   "answer": "غير معرّفة لأن 5 ∉ ]−∞, 4]",
+   "explanation": "ص٩: 5 ∉ ]−∞,4] فالقيمة غير معرّفة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "5 بره مجال z فالناتج مش معرّف"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5",
+     "reason": "حساب f(5) وحده مش كفاية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−5",
+     "reason": "الإشارة مش موضوع السؤال"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عند رسم دالة خطية على مجال مغلق [a, b]، الرسم بيكون:",
+   "source_pages": "page 5",
+   "options": [
+    "قطعة مستقيمة طرفاها (a, f(a)) و(b, f(b))",
+    "خط مستقيم لا نهائي",
+    "شعاع من a",
+    "منحنى مكافئ"
+   ],
+   "correct_index": 0,
+   "answer": "قطعة مستقيمة طرفاها (a, f(a)) و(b, f(b))",
+   "explanation": "ص٥: الدالة الخطية على [1,5] بتترسم قطعة مستقيمة بين طرفيها.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "خط مستقيم لا نهائي",
+     "reason": "الخط اللانهائي لو المجال R"
+    },
+    {
+     "option_index": 2,
+     "option_text": "شعاع من a",
+     "reason": "الشعاع لو المجال نصف مغلق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "منحنى مكافئ",
+     "reason": "المكافئ للدالة التربيعية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي العبارات دي بيوصف العلاقة بين المجال المقابل (co-domain) والمدى (range):",
+   "source_pages": "page 4",
+   "options": [
+    "المدى = المجال المقابل دائمًا",
+    "مفيش علاقة بينهم",
+    "المدى مجموعة جزئية من المجال المقابل",
+    "المجال المقابل مجموعة جزئية من المدى"
+   ],
+   "correct_index": 2,
+   "answer": "المدى مجموعة جزئية من المجال المقابل",
+   "explanation": "ص٤: المدى هو مجموعة الصور داخل المجال المقابل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "المدى = المجال المقابل دائمًا",
+     "reason": "العكس هو الصحيح: كل صورة في المجال المقابل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مفيش علاقة بينهم",
+     "reason": "التساوي مش شرط؛ فيه عناصر مش بتحقق صورة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "المجال المقابل مجموعة جزئية من المدى",
+     "reason": "فيه علاقة واضحة في التعريف"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان مجال الدالة f(x) = k/(x² − 6x + k) هو R − {3}، فإن k =",
+   "source_pages": "page 7",
+   "options": [
+    "3",
+    "6",
+    "−9",
+    "9"
+   ],
+   "correct_index": 3,
+   "answer": "9",
+   "explanation": "ص٧ (تفكير نقدي): المقام بيصفّر عند 3 → 9 − 18 + k = 0 → k = 9.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "k=3 بيدي مقامًا بأصفار أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6",
+     "reason": "k=6 ما بيحققش الجذر المزدوج 3"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−9",
+     "reason": "الإشارة غلط: 9−18−9 ≠ 0"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الشرط اللي بيدخل في تحديد مجال الدالة الجذرية ذات الدليل الزوجي:",
+   "source_pages": "page 7",
+   "options": [
+    "ما تحت الجذر > 0 فقط",
+    "ما تحت الجذر ≠ 0",
+    "ما تحت الجذر عدد صحيح",
+    "ما تحت الجذر ≥ 0"
+   ],
+   "correct_index": 3,
+   "answer": "ما تحت الجذر ≥ 0",
+   "explanation": "ص٧: الشرط g(x) ≥ 0 للجذر الزوجي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ما تحت الجذر > 0 فقط",
+     "reason": "الصفر مسموح (الجذر = 0)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ما تحت الجذر ≠ 0",
+     "reason": "الاستبعاد عند المقام مش عند الجذر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ما تحت الجذر عدد صحيح",
+     "reason": "الشرط مش على كون العدد صحيحًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "العملية (f₁ · f₂)(x) بتساوي:",
+   "source_pages": "page 8",
+   "options": [
+    "f₁(x) · f₂(x)",
+    "f₁(x) + f₂(x)",
+    "f₁(x) − f₂(x)",
+    "f₁(f₂(x))"
+   ],
+   "correct_index": 0,
+   "answer": "f₁(x) · f₂(x)",
+   "explanation": "ص٨: (f₁·f₂)(x) = f₁(x)·f₂(x).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "f₁(x) + f₂(x)",
+     "reason": "ده تعريف الجمع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f₁(x) − f₂(x)",
+     "reason": "ده تعريف الطرح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "f₁(f₂(x))",
+     "reason": "ده تركيب الدوال مش الضرب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لو f(x) = √(x − 3) وg(x) = √(4 − x)، فإن مجال (f + g) هو:",
+   "source_pages": "page 8",
+   "options": [
+    "[3, 4]",
+    "[3, ∞[",
+    "]−∞, 4]",
+    "R"
+   ],
+   "correct_index": 0,
+   "answer": "[3, 4]",
+   "explanation": "ص٨ (تطبيق قاعدة التقاطع): [3,∞[ ∩ ]−∞,4] = [3,4].",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "[3, ∞[",
+     "reason": "[3,∞[ مجال f لوحده"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]−∞, 4]",
+     "reason": "]−∞,4] مجال g لوحده"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R",
+     "reason": "R مش تقاطع المجالين"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x² − 4x وz(x) = √(4 − x)، فإن مجال (f · z):",
+   "source_pages": "page 8",
+   "options": [
+    " ]−∞, 4]",
+    "R",
+    "[−2, 4]",
+    "[0, 4]"
+   ],
+   "correct_index": 0,
+   "answer": " ]−∞, 4]",
+   "explanation": "ص٨: مجال (f·z) = R ∩ ]−∞,4] = ]−∞,4].",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "R",
+     "reason": "R مجال f لوحده مش تقاطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[−2, 4]",
+     "reason": "[−2,4] مجال (g−z) مش (f·z)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[0, 4]",
+     "reason": "[0,4] بتحصر المجال في غير موضعه"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة الكسرية هو كل الأعداد الحقيقية ما عدا القيم اللي بتخلي المقام = صفر.",
+   "source_pages": "page 7",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧: المجال = R ناقص أصفار المقام."
+  },
+  {
+   "id": "pm2-u1-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الخط الرأسي اللي بيقطع المنحنى في أكتر من نقطة يدل إن العلاقة دالة.",
+   "source_pages": "page 5",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٥: القطع في أكتر من نقطة معناه إن العلاقة مش دالة."
+  },
+  {
+   "id": "pm2-u1-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الدالة f(x) = ∛(x − 5) مجالها [5, ∞[.",
+   "source_pages": "page 7",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧: دليل الجذر فردي فالمجال R."
+  },
+  {
+   "id": "pm2-u1-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مدى الدالة f(x) = x + 1 على [1, 5] هو [2, 6].",
+   "source_pages": "page 5",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥: الطرفان (1,2) و(5,6)."
+  },
+  {
+   "id": "pm2-u1-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في الدالة المعرّفة على أجزاء ممكن يكون للدالة الواحدة أكتر من قاعدة تعريف.",
+   "source_pages": "page 5",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥: ده تعريف الدالة المعرّفة على أجزاء."
+  },
+  {
+   "id": "pm2-u1-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال مجموع دالتين هو اتحاد المجالين.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٨: المجال هو التقاطع D₁ ∩ D₂."
+  },
+  {
+   "id": "pm2-u1-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في القسمة على دالة، بنشيل من المجال أصفار البسط.",
+   "source_pages": "page 8",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٨: بنشيل أصفار المقام f₂."
+  },
+  {
+   "id": "pm2-u1-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الدالة كثيرة الحدود مجالها R إلا إذا عُرّفت على مجموعة جزئية منها.",
+   "source_pages": "page 7",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧: نص القاعدة في الكتاب."
+  },
+  {
+   "id": "pm2-u1-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "عند النقطة (2, 1) في مثال ص٦ القيمة 1 غير داخلة في المدى.",
+   "source_pages": "page 6",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٦: الدايرة مفتوحة عند (2,1) فالمدى ]1,5]."
+  },
+  {
+   "id": "pm2-u1-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "القيمة (f · z)(5) في مثال ص٩ معرّفة لأن f معرّفة عند 5.",
+   "source_pages": "page 9",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩: 5 بره مجال z فالناتج غير معرّف."
+  },
+  {
+   "id": "pm2-u1-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الدالة الحقيقية لازم يكون مجالها ومجالها المقابل مجموعتين من الأعداد الحقيقية.",
+   "source_pages": "page 4",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٤: ده تعريف الدالة الحقيقية."
+  },
+  {
+   "id": "pm2-u1-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة (z/f) في مثال ص٩ هو ]−∞, 4] − {0, 4}.",
+   "source_pages": "page 9",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩: بعد استبعاد أصفار f = {0,4}."
+  },
+  {
+   "id": "pm2-u1-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الدالة f: X → Y بتسمى دالة حقيقية إذا كان كل من مجالها ومجالها ______ مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها.",
+   "source_pages": "page 4",
+   "options": [],
+   "answers": [
+    "المقابل"
+   ],
+   "explanation": "ص٤: المجال والمجال المقابل (co-domain)."
+  },
+  {
+   "id": "pm2-u1-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اختبار ______ بيستخدم للتفريق بين العلاقة التي تمثل دالة والعلاقة التي لا تمثل دالة.",
+   "source_pages": "page 5",
+   "options": [],
+   "answers": [
+    "الخط الرأسي"
+   ],
+   "explanation": "ص٥: vertical line test."
+  },
+  {
+   "id": "pm2-u1-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(x − 3) هو ______.",
+   "source_pages": "page 7",
+   "options": [],
+   "answers": [
+    "[3, ∞["
+   ],
+   "explanation": "ص٧: x − 3 ≥ 0 → x ≥ 3."
+  },
+  {
+   "id": "pm2-u1-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = ∛(x − 5) هو ______.",
+   "source_pages": "page 7",
+   "options": [],
+   "answers": [
+    "R"
+   ],
+   "explanation": "ص٧: دليل الجذر فردي."
+  },
+  {
+   "id": "pm2-u1-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = (x + 3)/(x² − 9) هو ______.",
+   "source_pages": "page 7",
+   "options": [],
+   "answers": [
+    "R − {−3, 3}"
+   ],
+   "explanation": "ص٧: أصفار المقام ±3."
+  },
+  {
+   "id": "pm2-u1-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال ص٦، مدى الدالة = ______.",
+   "source_pages": "page 6",
+   "options": [],
+   "answers": [
+    "]1, 5]"
+   ],
+   "explanation": "ص٦: من الرسم، القيمة 1 مفتوحة و5 مغلقة."
+  },
+  {
+   "id": "pm2-u1-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال (g − z) في مثال ص٨ هو ______.",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "[−2, 4]"
+   ],
+   "explanation": "ص٨: [−2,∞[ ∩ ]−∞,4] = [−2,4]."
+  },
+  {
+   "id": "pm2-u1-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أصفار الدالة f(x) = x² − 4x هي ______.",
+   "source_pages": "page 9",
+   "options": [],
+   "answers": [
+    "{0, 4}"
+   ],
+   "explanation": "ص٩: x(x−4)=0."
+  },
+  {
+   "id": "pm2-u1-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة (f₁/f₂) هو (D₁ ∩ D₂) ناقص ______.",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "Z(f₂)"
+   ],
+   "explanation": "ص٨: أصفار المقام."
+  },
+  {
+   "id": "pm2-u1-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال (f + g) في مثال ص٨ هو ______.",
+   "source_pages": "page 8",
+   "options": [],
+   "answers": [
+    "[−2, ∞["
+   ],
+   "explanation": "ص٨: R ∩ [−2,∞[."
+  },
+  {
+   "id": "pm2-u1-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة (g − z)(1) في مثال ص٩ = ______.",
+   "source_pages": "page 9",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "ص٩: √3 − √3 = 0."
+  },
+  {
+   "id": "pm2-u1-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان مجال f(x) = k/(x² − 6x + k) هو R − {3} فإن k = ______.",
+   "source_pages": "page 7",
+   "options": [],
+   "answers": [
+    "9"
+   ],
+   "explanation": "ص٧: 9 − 18 + k = 0."
+  },
+  {
+   "id": "pm2-u1-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح بأسلوبك معنى «الدالة الحقيقية»، واذكر الشرط اللي لازم يتحقق في المجال والمجال المقابل.",
+   "source_pages": "page 4",
+   "options": [],
+   "correct_answer": "الدالة الحقيقية هي دالة يكون فيها المجال والمجال المقابل مجموعتين من الأعداد الحقيقية أو مجموعتين جزئيتين منها، وكل عنصر في المجال ليه صورة واحدة فقط في المجال المقابل.",
+   "rubric": [
+    {
+     "criterion": "ذكر الشرط: المجال والمجال المقابل من R",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر أن كل عنصر له صورة واحدة",
+     "points": 1
+    },
+    {
+     "criterion": "الاستشهاد بصفحة ٤",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٤: تعريف الدالة الحقيقية."
+  },
+  {
+   "id": "pm2-u1-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح إزاي اختبار الخط الرأسي بيفرّق بين العلاقة اللي دالة واللي مش دالة، وادّي مثالًا من الكتاب.",
+   "source_pages": "page 5",
+   "options": [],
+   "correct_answer": "بنرسم خطوط رأسية على الرسم؛ لو كل خط قطع الرسم في نقطة واحدة بس فالعلاقة دالة، ولو فيه خط قطع الرسم في أكتر من نقطة فالعلاقة مش دالة. مثال الكتاب: الشكل (2) مش دالة لأن الخط الرأسي المار بـ(1,0) بيقطع المنحنى في عدد لا نهائي من النقاط.",
+   "rubric": [
+    {
+     "criterion": "شرح الاختبار بشكل صحيح",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر معيار نقطة واحدة",
+     "points": 1
+    },
+    {
+     "criterion": "مثال من ص٥",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥: vertical line test والأشكال الأربعة."
+  },
+  {
+   "id": "pm2-u1-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "فسّر إزاي بنحدد مجال دالة جذرية دليلها زوجي، وادّي مثالًا بحل.",
+   "source_pages": "page 7",
+   "options": [],
+   "correct_answer": "بنحط الشرط إن اللي تحت الجذر أكبر من أو يساوي صفر، وبعدين بنحل المتباينة. مثال: f(x) = √(x − 3) → x − 3 ≥ 0 → x ≥ 3 → المجال = [3, ∞[.",
+   "rubric": [
+    {
+     "criterion": "الشرط ≥ 0",
+     "points": 2
+    },
+    {
+     "criterion": "حل المتباينة",
+     "points": 1
+    },
+    {
+     "criterion": "كتابة المجال بفترة صحيحة",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧: حالة الجذر الزوجي."
+  },
+  {
+   "id": "pm2-u1-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح الفرق بين مجال الجذر الزوجي ومجال الجذر الفردي، واذكر مثالًا لكل حالة من الكتاب.",
+   "source_pages": "page 7",
+   "options": [],
+   "correct_answer": "الجذر الزوجي مجاله القيم اللي تحقق g(x) ≥ 0، زي f(x) = √(x − 3) ومجالها [3,∞[. أما الجذر الفردي فمجاله R، زي f(x) = ∛(x − 5) ومجالها R.",
+   "rubric": [
+    {
+     "criterion": "الشرط الصحيح للزوجي",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر أن الفردي مجاله R",
+     "points": 1
+    },
+    {
+     "criterion": "مثال لكل حالة",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧: القاعدة العامة للجذور."
+  },
+  {
+   "id": "pm2-u1-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح إزاي نرسم دالة معرّفة على أجزاء، وإيه معنى الدايرة المفتوحة والمغلقة.",
+   "source_pages": "page 6",
+   "options": [],
+   "correct_answer": "بنرسم كل قاعدة على الفترة بتاعتها بس. الدايرة المفتوحة عند نقطة معناها إن النقطة مش داخلة في الفترة (زي (2,1) لأن 2 ∉ ]−2,2[)، والدايرة المغلقة معناها إن النقطة داخلة، زي (2,2) و(5,5).",
+   "rubric": [
+    {
+     "criterion": "رسم كل قاعدة على فترتها",
+     "points": 2
+    },
+    {
+     "criterion": "معنى المفتوحة",
+     "points": 1
+    },
+    {
+     "criterion": "معنى المغلقة",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٦: مثال الدالة المعرّفة على أجزاء."
+  },
+  {
+   "id": "pm2-u1-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "استنتج مجال الدالة (g − z) في مثال ص٨ موضحًا الخطوات.",
+   "source_pages": "page 8",
+   "options": [],
+   "correct_answer": "مجال g = [−2, ∞[ لأن x + 2 ≥ 0، ومجال z = ]−∞, 4] لأن 4 − x ≥ 0. وبقاعدة التقاطع: [−2,∞[ ∩ ]−∞,4] = [−2, 4].",
+   "rubric": [
+    {
+     "criterion": "مجال g",
+     "points": 2
+    },
+    {
+     "criterion": "مجال z",
+     "points": 1
+    },
+    {
+     "criterion": "التقاطع والناتج",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨: مثال العمليات على الدوال."
+  },
+  {
+   "id": "pm2-u1-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح ليه مجال (f₁/f₂) بيختلف عن مجال (f₁ · f₂).",
+   "source_pages": "page 8",
+   "options": [],
+   "correct_answer": "مجال (f₁·f₂) هو D₁ ∩ D₂ فقط، أما مجال القسمة فهو (D₁ ∩ D₂) − Z(f₂) لأن القسمة على صفر غير معرّفة، فبنستبعد القيم اللي بتخلي المقام f₂(x) = 0.",
+   "rubric": [
+    {
+     "criterion": "ذكر مجال الضرب",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر استبعاد أصفار المقام",
+     "points": 1
+    },
+    {
+     "criterion": "ربط الاستبعاد بعدم التعريف",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨: قاعدة القسمة."
+  },
+  {
+   "id": "pm2-u1-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "من مثال ص٦، اشرح إزاي المدى اتحدد من الرسم، وليه القيمة 1 مش داخلة.",
+   "source_pages": "page 6",
+   "options": [],
+   "correct_answer": "من الرسم بنقرأ أقل قيمة وأكبر قيمة للمحور الرأسي. أقل قيمة بتقرب من 1 عند النقطة (2,1) لكن الدايرة مفتوحة فالقيمة 1 نفسها غير متحققة، وأكبر قيمة 5 متحققة عند x=5، فالمدى = ]1, 5].",
+   "rubric": [
+    {
+     "criterion": "قراءة المدى من المحور الرأسي",
+     "points": 2
+    },
+    {
+     "criterion": "سبب استبعاد 1",
+     "points": 1
+    },
+    {
+     "criterion": "الناتج ]1,5]",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٦: استنتاج المدى من الرسم."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u1-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الدالة f تسمى دالة حقيقية (real function) إذا كان كل من مجالها ومجالها المقابل:",
+      "source_pages": "page 4",
+      "options": [
+       "مجموعة الأعداد الطبيعية N فقط",
+       "مجموعة الأعداد النسبية Q فقط",
+       "مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها",
+       "مجموعة الأعداد الصحيحة Z فقط"
+      ],
+      "correct_index": 2,
+      "answer": "مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها",
+      "explanation": "ص٤: الدالة الحقيقية هي اللي مجالها ومجالها المقابل R أو مجموعة جزئية منها.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مجموعة الأعداد الطبيعية N فقط",
+        "reason": "ده تعريف الأعداد الصحيحة مش الدالة الحقيقية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مجموعة الأعداد النسبية Q فقط",
+        "reason": "الأعداد الطبيعية حالة خاصة مش شرط التعريف"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مجموعة الأعداد الصحيحة Z فقط",
+        "reason": "الأعداد النسبية أضيق من المطلوب في التعريف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "اختبار الخط الرأسي (vertical line test) بيحكم إن العلاقة دالة إذا كان كل خط رأسي يمر بعنصر من المجال:",
+      "source_pages": "page 5",
+      "options": [
+       "يقطع الرسم في نقطتين على الأقل",
+       "ما يقطعش الرسم خالص",
+       "يقطع الرسم في عدد لا نهائي من النقاط",
+       "يقطع الرسم في نقطة واحدة فقط"
+      ],
+      "correct_index": 3,
+      "answer": "يقطع الرسم في نقطة واحدة فقط",
+      "explanation": "ص٥: العلاقة دالة إذا قطع كل خط رأسي الرسم في نقطة واحدة فقط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يقطع الرسم في نقطتين على الأقل",
+        "reason": "أكتر من نقطة معناه إن العنصر له أكتر من صورة فمش دالة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ما يقطعش الرسم خالص",
+        "reason": "عدم القطع معناه إن العنصر مالوش صورة فمش دالة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يقطع الرسم في عدد لا نهائي من النقاط",
+        "reason": "ده عكس الشرط تمامًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في الشكل (2) من الكتاب ص٥، العلاقة مش دالة لأن الخط الرأسي المار بالنقطة (1, 0):",
+      "source_pages": "page 5",
+      "options": [
+       "يقطع المنحنى في نقطتين فقط",
+       "يمر بنقطة واحدة فقط",
+       "يقطع المنحنى في عدد لا نهائي من النقاط",
+       "ما يقطعش المنحنى"
+      ],
+      "correct_index": 2,
+      "answer": "يقطع المنحنى في عدد لا نهائي من النقاط",
+      "explanation": "ص٥: الشكل (2) مش دالة لأن الخط الرأسي عند (1,0) يقطع المنحنى في عدد لا نهائي من النقاط.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يقطع المنحنى في نقطتين فقط",
+        "reason": "لو ما قطعش يبقى العنصر مالوش صورة وده مش سبب الرفض هنا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "يمر بنقطة واحدة فقط",
+        "reason": "السبب المذكور في الكتاب هو عدد لا نهائي من النقاط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ما يقطعش المنحنى",
+        "reason": "القطع في نقطة واحدة هو شرط الدالة مش سبب الرفض"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f: [1, 5] → R حيث f(x) = x + 1، فإن مدى الدالة من الرسم:",
+      "source_pages": "page 5",
+      "options": [
+       "[2, 6]",
+       "[1, 5]",
+       "[2, 5]",
+       "[1, 6]"
+      ],
+      "correct_index": 0,
+      "answer": "[2, 6]",
+      "explanation": "ص٥: طرفا القطعة (1,2) و(5,6) فالمدى [2,6].",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "[1, 5]",
+        "reason": "[1,5] هو المجال مش المدى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[2, 5]",
+        "reason": "الطرف الأعلى بيجي من f(5)=6 مش 5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[1, 6]",
+        "reason": "الطرف الأدنى بيجي من f(1)=2 مش 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الدالة المعرّفة على أجزاء (piecewise function) هي دالة حقيقية:",
+      "source_pages": "page 5",
+      "options": [
+       "معرّفة على الأعداد الصحيحة فقط",
+       "مجالها دائمًا فترة واحدة",
+       "كل مجموعة جزئية من مجالها ليها قاعدة تعريف مختلفة",
+       "قاعدتها واحدة على كل المجال"
+      ],
+      "correct_index": 2,
+      "answer": "كل مجموعة جزئية من مجالها ليها قاعدة تعريف مختلفة",
+      "explanation": "ص٥: التعريف حرفيًا: كل مجموعة جزئية من مجالها لها قاعدة مختلفة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "معرّفة على الأعداد الصحيحة فقط",
+        "reason": "قاعدة واحدة على كل المجال دي الدالة العادية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مجالها دائمًا فترة واحدة",
+        "reason": "التعريف مش مشروط بالأعداد الصحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "قاعدتها واحدة على كل المجال",
+        "reason": "المجال ممكن يكون اتحاد فترات زي مثال ص٦"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ص٦: f(x) = 3 − x عندما −2 < x < 2 وf(x) = x عندما 2 ≤ x ≤ 5، فإن مجال الدالة:",
+      "source_pages": "page 6",
+      "options": [
+       "[−2, 5]",
+       "]−2, 5[",
+       "[−2, 2[ ∪ [2, 5] فقط بدون دمج",
+       "]−2, 5]"
+      ],
+      "correct_index": 0,
+      "answer": "[−2, 5]",
+      "explanation": "ص٦: المجال = ]−2,2[ ∪ [2,5] = [−2,5].",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "]−2, 5[",
+        "reason": "الطرفان −2 و5 داخلان لأن الفترتين تشملانها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[−2, 2[ ∪ [2, 5] فقط بدون دمج",
+        "reason": "الدمج صحيح لكن الناتج [−2,5] لأن الفترتين متصلتان"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]−2, 5]",
+        "reason": "−2 مش داخلة (الشرط −2 < x)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في نفس المثال ص٦، مدى الدالة من الرسم:",
+      "source_pages": "page 6",
+      "options": [
+       "]1, 5]",
+       "[1, 5]",
+       "[2, 5]",
+       "]1, 5["
+      ],
+      "correct_index": 0,
+      "answer": "]1, 5]",
+      "explanation": "ص٦: المدى = ]1,5]؛ القيمة 1 مفتوحة و5 مغلقة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "[1, 5]",
+        "reason": "القيمة 5 متحققة عند x=5 فتدخل في المدى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[2, 5]",
+        "reason": "القيمة 1 غير متحققة (الدايرة مفتوحة عند (2,1))"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]1, 5[",
+        "reason": "المدى بيبدأ من 1 مش من 2"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند النقطة (2, 1) في رسم المثال ص٦ بنحط دايرة مفتوحة لأن:",
+      "source_pages": "page 6",
+      "options": [
+       "2 ∉ ]−2, 2[ فالنقطة مش داخلة في القاعدة الأولى",
+       "2 ∈ [2, 5] فالنقطة مكررة",
+       "الدالة غير معرّفة عند 2",
+       "القاعدة الأولى خطية"
+      ],
+      "correct_index": 0,
+      "answer": "2 ∉ ]−2, 2[ فالنقطة مش داخلة في القاعدة الأولى",
+      "explanation": "ص٦: 2 ∉ ]−2,2[ فدايرة مفتوحة عند (2,1).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2 ∈ [2, 5] فالنقطة مكررة",
+        "reason": "الدخول في القاعدة الثانية مش سبب فتح الدايرة في الأولى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الدالة غير معرّفة عند 2",
+        "reason": "الدالة معرّفة عند 2 بالقاعدة الثانية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "القاعدة الأولى خطية",
+        "reason": "كون القاعدة خطية مش سبب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = (x + 3)/(x² − 9):",
+      "source_pages": "page 7",
+      "options": [
+       "R − {3}",
+       "R − {−3}",
+       "R",
+       "R − {−3, 3}"
+      ],
+      "correct_index": 3,
+      "answer": "R − {−3, 3}",
+      "explanation": "ص٧: x²−9=0 → x=±3 فالمجال R−{−3,3}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R − {3}",
+        "reason": "نسينا الجذر السالب x=−3"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R − {−3}",
+        "reason": "نسينا الجذر الموجب x=3"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R",
+        "reason": "المقام بيصفّر عند ±3 فالمجال مش R"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(x − 3):",
+      "source_pages": "page 7",
+      "options": [
+       "]−∞, 3]",
+       "R",
+       "[3, ∞[",
+       "]3, ∞["
+      ],
+      "correct_index": 2,
+      "answer": "[3, ∞[",
+      "explanation": "ص٧: x−3 ≥ 0 → x ≥ 3 فالمجال [3,∞[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]−∞, 3]",
+        "reason": "عند x=3 الجذر = 0 وهو مسموح فالفترة مغلقة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R",
+        "reason": "الإشارة معكوسة؛ المطلوب x−3 ≥ 0"
+       },
+       {
+        "option_index": 3,
+        "option_text": "]3, ∞[",
+        "reason": "الجذر الزوجي بيحدد المجال مش بيخليه R"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = ∛(x − 5):",
+      "source_pages": "page 7",
+      "options": [
+       "[5, ∞[",
+       "R − {5}",
+       "]5, ∞[",
+       "R"
+      ],
+      "correct_index": 3,
+      "answer": "R",
+      "explanation": "ص٧: دليل الجذر فردي فالمجال R.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[5, ∞[",
+        "reason": "[5,∞[ حالة الجذر الزوجي مش الفردي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R − {5}",
+        "reason": "المقام مش موجود فمفيش استبعاد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]5, ∞[",
+        "reason": "الجذر الفردي معرّف لكل الأعداد الحقيقية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة كثيرة الحدود (polynomial function):",
+      "source_pages": "page 7",
+      "options": [
+       "R إلا إذا كانت معرّفة على مجموعة جزئية منه",
+       "R − {0}",
+       "[0, ∞[",
+       "مش ممكن تحديده"
+      ],
+      "correct_index": 0,
+      "answer": "R إلا إذا كانت معرّفة على مجموعة جزئية منه",
+      "explanation": "ص٧ (تذكّر): مجال كثيرة الحدود R إلا إذا عُرّفت على مجموعة جزئية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "R − {0}",
+        "reason": "الاستبعاد في الدوال الكسرية مش كثيرة الحدود"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[0, ∞[",
+        "reason": "ده مجال الجذر الزوجي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مش ممكن تحديده",
+        "reason": "كثيرة الحدود معرّفة دائمًا على R أو جزء منه"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f₁ وf₂ دالتين مجالاهما D₁ وD₂، فإن مجال (f₁ + f₂):",
+      "source_pages": "page 8",
+      "options": [
+       "D₁ ∩ D₂",
+       "D₁ ∪ D₂",
+       "D₁ − D₂",
+       "D₁ × D₂"
+      ],
+      "correct_index": 0,
+      "answer": "D₁ ∩ D₂",
+      "explanation": "ص٨: مجال (f₁+f₂) هو D₁ ∩ D₂.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "D₁ ∪ D₂",
+        "reason": "الاتحاد بيدي قيم مش معرّفة في إحدى الدالتين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "D₁ − D₂",
+        "reason": "الفرق مش عملية على المجالين هنا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "D₁ × D₂",
+        "reason": "الضرب الديكارتي مش مجال المجموع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة (f₁/f₂) هو:",
+      "source_pages": "page 8",
+      "options": [
+       "D₁ ∩ D₂ − Z(f₁)",
+       "(D₁ ∩ D₂) − Z(f₂)",
+       "D₁ ∩ D₂",
+       "D₁ ∪ D₂ − Z(f₁)"
+      ],
+      "correct_index": 1,
+      "answer": "(D₁ ∩ D₂) − Z(f₂)",
+      "explanation": "ص٨: مجال القسمة (D₁∩D₂) − Z(f₂).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "D₁ ∩ D₂ − Z(f₁)",
+        "reason": "لازم نشيل أصفار المقام f₂"
+       },
+       {
+        "option_index": 2,
+        "option_text": "D₁ ∩ D₂",
+        "reason": "الاتحاد غلط في العمليات كلها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "D₁ ∪ D₂ − Z(f₁)",
+        "reason": "بنشيل أصفار المقام مش أصفار البسط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الرمز Z(f) في الكتاب يعني:",
+      "source_pages": "page 8",
+      "options": [
+       "مجال الدالة f",
+       "مدى الدالة f",
+       "مجموعة الأعداد الصحيحة المرتبطة بـf",
+       "مجموعة أصفار الدالة f"
+      ],
+      "correct_index": 3,
+      "answer": "مجموعة أصفار الدالة f",
+      "explanation": "ص٨: Z(f₁) هي مجموعة أصفار الدالة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مجال الدالة f",
+        "reason": "المجال رمزه D"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مدى الدالة f",
+        "reason": "المدى رمزه R أو range"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مجموعة الأعداد الصحيحة المرتبطة بـf",
+        "reason": "Z هنا أصفار الدالة مش الأعداد الصحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال ص٨: f(x) = x² − 4x وg(x) = √(x + 2)، فإن مجال (f + g):",
+      "source_pages": "page 8",
+      "options": [
+       "]−∞, 4]",
+       "[−2, ∞[",
+       "R",
+       "[−2, 0]"
+      ],
+      "correct_index": 1,
+      "answer": "[−2, ∞[",
+      "explanation": "ص٨: R ∩ [−2,∞[ = [−2,∞[.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "]−∞, 4]",
+        "reason": "R مجال f لوحده؛ لازم التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R",
+        "reason": "[−2,0] مش تقاطع المجالين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[−2, 0]",
+        "reason": "]−∞,4] مجال z مش g"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في نفس المثال ص٨، مجال (g − z) حيث z(x) = √(4 − x):",
+      "source_pages": "page 8",
+      "options": [
+       "[−2, ∞[",
+       "]−∞, 4]",
+       "R",
+       "[−2, 4]"
+      ],
+      "correct_index": 3,
+      "answer": "[−2, 4]",
+      "explanation": "ص٨: [−2,∞[ ∩ ]−∞,4] = [−2,4].",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[−2, ∞[",
+        "reason": "ده مجال g لوحده"
+       },
+       {
+        "option_index": 1,
+        "option_text": "]−∞, 4]",
+        "reason": "ده مجال z لوحده"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R",
+        "reason": "R مجال f مش تقاطع g وz"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أصفار الدالة f(x) = x² − 4x هي:",
+      "source_pages": "page 9",
+      "options": [
+       "{4}",
+       "{−4, 0}",
+       "{0, 4}",
+       "{0}"
+      ],
+      "correct_index": 2,
+      "answer": "{0, 4}",
+      "explanation": "ص٩: x²−4x = x(x−4) = 0 → x = 0 أو x = 4.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{4}",
+        "reason": "نسينا الجذر x=4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{−4, 0}",
+        "reason": "نسينا الجذر x=0"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{0}",
+        "reason": "الإشارة غلط: x(x−4)=0 تعطي 0 و4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال (z/f) في المثال ص٩ هو:",
+      "source_pages": "page 9",
+      "options": [
+       "[−2, 4]",
+       "R − {0, 4}",
+       " ]−∞, 4[",
+       "]−∞, 4] − {0, 4}"
+      ],
+      "correct_index": 3,
+      "answer": "]−∞, 4] − {0, 4}",
+      "explanation": "ص٩: المجال = ]−∞,4] − {0,4}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[−2, 4]",
+        "reason": "[−2,4] مجال (g−z) مش (z/f)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R − {0, 4}",
+        "reason": "لازم نبدأ من مجال z = ]−∞,4]"
+       },
+       {
+        "option_index": 2,
+        "option_text": " ]−∞, 4[",
+        "reason": "لازم نشيل 4 كمان لأنها من أصفار f"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة (g − z)(1) في المثال ص٩:",
+      "source_pages": "page 9",
+      "options": [
+       "0",
+       "2",
+       "1",
+       "غير معرّفة"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "ص٩: (g−z)(1) = √3 − √3 = 0.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "√3 − √3 = 0 مش 2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "الطرح بيدي صفر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير معرّفة",
+        "reason": "1 ∈ [−2,4] فالقيمة معرّفة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة (f · z)(5) في المثال ص٩:",
+      "source_pages": "page 9",
+      "options": [
+       "غير معرّفة لأن 5 ∉ ]−∞, 4]",
+       "0",
+       "5",
+       "−5"
+      ],
+      "correct_index": 0,
+      "answer": "غير معرّفة لأن 5 ∉ ]−∞, 4]",
+      "explanation": "ص٩: 5 ∉ ]−∞,4] فالقيمة غير معرّفة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "5 بره مجال z فالناتج مش معرّف"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5",
+        "reason": "حساب f(5) وحده مش كفاية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−5",
+        "reason": "الإشارة مش موضوع السؤال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عند رسم دالة خطية على مجال مغلق [a, b]، الرسم بيكون:",
+      "source_pages": "page 5",
+      "options": [
+       "قطعة مستقيمة طرفاها (a, f(a)) و(b, f(b))",
+       "خط مستقيم لا نهائي",
+       "شعاع من a",
+       "منحنى مكافئ"
+      ],
+      "correct_index": 0,
+      "answer": "قطعة مستقيمة طرفاها (a, f(a)) و(b, f(b))",
+      "explanation": "ص٥: الدالة الخطية على [1,5] بتترسم قطعة مستقيمة بين طرفيها.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "خط مستقيم لا نهائي",
+        "reason": "الخط اللانهائي لو المجال R"
+       },
+       {
+        "option_index": 2,
+        "option_text": "شعاع من a",
+        "reason": "الشعاع لو المجال نصف مغلق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "منحنى مكافئ",
+        "reason": "المكافئ للدالة التربيعية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي العبارات دي بيوصف العلاقة بين المجال المقابل (co-domain) والمدى (range):",
+      "source_pages": "page 4",
+      "options": [
+       "المدى = المجال المقابل دائمًا",
+       "مفيش علاقة بينهم",
+       "المدى مجموعة جزئية من المجال المقابل",
+       "المجال المقابل مجموعة جزئية من المدى"
+      ],
+      "correct_index": 2,
+      "answer": "المدى مجموعة جزئية من المجال المقابل",
+      "explanation": "ص٤: المدى هو مجموعة الصور داخل المجال المقابل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "المدى = المجال المقابل دائمًا",
+        "reason": "العكس هو الصحيح: كل صورة في المجال المقابل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مفيش علاقة بينهم",
+        "reason": "التساوي مش شرط؛ فيه عناصر مش بتحقق صورة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "المجال المقابل مجموعة جزئية من المدى",
+        "reason": "فيه علاقة واضحة في التعريف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان مجال الدالة f(x) = k/(x² − 6x + k) هو R − {3}، فإن k =",
+      "source_pages": "page 7",
+      "options": [
+       "3",
+       "6",
+       "−9",
+       "9"
+      ],
+      "correct_index": 3,
+      "answer": "9",
+      "explanation": "ص٧ (تفكير نقدي): المقام بيصفّر عند 3 → 9 − 18 + k = 0 → k = 9.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "k=3 بيدي مقامًا بأصفار أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "k=6 ما بيحققش الجذر المزدوج 3"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−9",
+        "reason": "الإشارة غلط: 9−18−9 ≠ 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الشرط اللي بيدخل في تحديد مجال الدالة الجذرية ذات الدليل الزوجي:",
+      "source_pages": "page 7",
+      "options": [
+       "ما تحت الجذر > 0 فقط",
+       "ما تحت الجذر ≠ 0",
+       "ما تحت الجذر عدد صحيح",
+       "ما تحت الجذر ≥ 0"
+      ],
+      "correct_index": 3,
+      "answer": "ما تحت الجذر ≥ 0",
+      "explanation": "ص٧: الشرط g(x) ≥ 0 للجذر الزوجي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ما تحت الجذر > 0 فقط",
+        "reason": "الصفر مسموح (الجذر = 0)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ما تحت الجذر ≠ 0",
+        "reason": "الاستبعاد عند المقام مش عند الجذر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ما تحت الجذر عدد صحيح",
+        "reason": "الشرط مش على كون العدد صحيحًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "العملية (f₁ · f₂)(x) بتساوي:",
+      "source_pages": "page 8",
+      "options": [
+       "f₁(x) · f₂(x)",
+       "f₁(x) + f₂(x)",
+       "f₁(x) − f₂(x)",
+       "f₁(f₂(x))"
+      ],
+      "correct_index": 0,
+      "answer": "f₁(x) · f₂(x)",
+      "explanation": "ص٨: (f₁·f₂)(x) = f₁(x)·f₂(x).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "f₁(x) + f₂(x)",
+        "reason": "ده تعريف الجمع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f₁(x) − f₂(x)",
+        "reason": "ده تعريف الطرح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "f₁(f₂(x))",
+        "reason": "ده تركيب الدوال مش الضرب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لو f(x) = √(x − 3) وg(x) = √(4 − x)، فإن مجال (f + g) هو:",
+      "source_pages": "page 8",
+      "options": [
+       "[3, 4]",
+       "[3, ∞[",
+       "]−∞, 4]",
+       "R"
+      ],
+      "correct_index": 0,
+      "answer": "[3, 4]",
+      "explanation": "ص٨ (تطبيق قاعدة التقاطع): [3,∞[ ∩ ]−∞,4] = [3,4].",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "[3, ∞[",
+        "reason": "[3,∞[ مجال f لوحده"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]−∞, 4]",
+        "reason": "]−∞,4] مجال g لوحده"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R",
+        "reason": "R مش تقاطع المجالين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x² − 4x وz(x) = √(4 − x)، فإن مجال (f · z):",
+      "source_pages": "page 8",
+      "options": [
+       " ]−∞, 4]",
+       "R",
+       "[−2, 4]",
+       "[0, 4]"
+      ],
+      "correct_index": 0,
+      "answer": " ]−∞, 4]",
+      "explanation": "ص٨: مجال (f·z) = R ∩ ]−∞,4] = ]−∞,4].",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "R",
+        "reason": "R مجال f لوحده مش تقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[−2, 4]",
+        "reason": "[−2,4] مجال (g−z) مش (f·z)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[0, 4]",
+        "reason": "[0,4] بتحصر المجال في غير موضعه"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة الكسرية هو كل الأعداد الحقيقية ما عدا القيم اللي بتخلي المقام = صفر.",
+      "source_pages": "page 7",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧: المجال = R ناقص أصفار المقام."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الخط الرأسي اللي بيقطع المنحنى في أكتر من نقطة يدل إن العلاقة دالة.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٥: القطع في أكتر من نقطة معناه إن العلاقة مش دالة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الدالة f(x) = ∛(x − 5) مجالها [5, ∞[.",
+      "source_pages": "page 7",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧: دليل الجذر فردي فالمجال R."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مدى الدالة f(x) = x + 1 على [1, 5] هو [2, 6].",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥: الطرفان (1,2) و(5,6)."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في الدالة المعرّفة على أجزاء ممكن يكون للدالة الواحدة أكتر من قاعدة تعريف.",
+      "source_pages": "page 5",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥: ده تعريف الدالة المعرّفة على أجزاء."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال مجموع دالتين هو اتحاد المجالين.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٨: المجال هو التقاطع D₁ ∩ D₂."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في القسمة على دالة، بنشيل من المجال أصفار البسط.",
+      "source_pages": "page 8",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٨: بنشيل أصفار المقام f₂."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الدالة كثيرة الحدود مجالها R إلا إذا عُرّفت على مجموعة جزئية منها.",
+      "source_pages": "page 7",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧: نص القاعدة في الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "عند النقطة (2, 1) في مثال ص٦ القيمة 1 غير داخلة في المدى.",
+      "source_pages": "page 6",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٦: الدايرة مفتوحة عند (2,1) فالمدى ]1,5]."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "القيمة (f · z)(5) في مثال ص٩ معرّفة لأن f معرّفة عند 5.",
+      "source_pages": "page 9",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩: 5 بره مجال z فالناتج غير معرّف."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الدالة الحقيقية لازم يكون مجالها ومجالها المقابل مجموعتين من الأعداد الحقيقية.",
+      "source_pages": "page 4",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٤: ده تعريف الدالة الحقيقية."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة (z/f) في مثال ص٩ هو ]−∞, 4] − {0, 4}.",
+      "source_pages": "page 9",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩: بعد استبعاد أصفار f = {0,4}."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الدالة f: X → Y بتسمى دالة حقيقية إذا كان كل من مجالها ومجالها ______ مجموعة الأعداد الحقيقية R أو مجموعة جزئية منها.",
+      "source_pages": "page 4",
+      "options": [],
+      "answers": [
+       "المقابل"
+      ],
+      "explanation": "ص٤: المجال والمجال المقابل (co-domain)."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اختبار ______ بيستخدم للتفريق بين العلاقة التي تمثل دالة والعلاقة التي لا تمثل دالة.",
+      "source_pages": "page 5",
+      "options": [],
+      "answers": [
+       "الخط الرأسي"
+      ],
+      "explanation": "ص٥: vertical line test."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(x − 3) هو ______.",
+      "source_pages": "page 7",
+      "options": [],
+      "answers": [
+       "[3, ∞["
+      ],
+      "explanation": "ص٧: x − 3 ≥ 0 → x ≥ 3."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = ∛(x − 5) هو ______.",
+      "source_pages": "page 7",
+      "options": [],
+      "answers": [
+       "R"
+      ],
+      "explanation": "ص٧: دليل الجذر فردي."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = (x + 3)/(x² − 9) هو ______.",
+      "source_pages": "page 7",
+      "options": [],
+      "answers": [
+       "R − {−3, 3}"
+      ],
+      "explanation": "ص٧: أصفار المقام ±3."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال ص٦، مدى الدالة = ______.",
+      "source_pages": "page 6",
+      "options": [],
+      "answers": [
+       "]1, 5]"
+      ],
+      "explanation": "ص٦: من الرسم، القيمة 1 مفتوحة و5 مغلقة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال (g − z) في مثال ص٨ هو ______.",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "[−2, 4]"
+      ],
+      "explanation": "ص٨: [−2,∞[ ∩ ]−∞,4] = [−2,4]."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أصفار الدالة f(x) = x² − 4x هي ______.",
+      "source_pages": "page 9",
+      "options": [],
+      "answers": [
+       "{0, 4}"
+      ],
+      "explanation": "ص٩: x(x−4)=0."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة (f₁/f₂) هو (D₁ ∩ D₂) ناقص ______.",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "Z(f₂)"
+      ],
+      "explanation": "ص٨: أصفار المقام."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال (f + g) في مثال ص٨ هو ______.",
+      "source_pages": "page 8",
+      "options": [],
+      "answers": [
+       "[−2, ∞["
+      ],
+      "explanation": "ص٨: R ∩ [−2,∞[."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة (g − z)(1) في مثال ص٩ = ______.",
+      "source_pages": "page 9",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "ص٩: √3 − √3 = 0."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان مجال f(x) = k/(x² − 6x + k) هو R − {3} فإن k = ______.",
+      "source_pages": "page 7",
+      "options": [],
+      "answers": [
+       "9"
+      ],
+      "explanation": "ص٧: 9 − 18 + k = 0."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح بأسلوبك معنى «الدالة الحقيقية»، واذكر الشرط اللي لازم يتحقق في المجال والمجال المقابل.",
+      "source_pages": "page 4",
+      "options": [],
+      "correct_answer": "الدالة الحقيقية هي دالة يكون فيها المجال والمجال المقابل مجموعتين من الأعداد الحقيقية أو مجموعتين جزئيتين منها، وكل عنصر في المجال ليه صورة واحدة فقط في المجال المقابل.",
+      "rubric": [
+       {
+        "criterion": "ذكر الشرط: المجال والمجال المقابل من R",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر أن كل عنصر له صورة واحدة",
+        "points": 1
+       },
+       {
+        "criterion": "الاستشهاد بصفحة ٤",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٤: تعريف الدالة الحقيقية."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح إزاي اختبار الخط الرأسي بيفرّق بين العلاقة اللي دالة واللي مش دالة، وادّي مثالًا من الكتاب.",
+      "source_pages": "page 5",
+      "options": [],
+      "correct_answer": "بنرسم خطوط رأسية على الرسم؛ لو كل خط قطع الرسم في نقطة واحدة بس فالعلاقة دالة، ولو فيه خط قطع الرسم في أكتر من نقطة فالعلاقة مش دالة. مثال الكتاب: الشكل (2) مش دالة لأن الخط الرأسي المار بـ(1,0) بيقطع المنحنى في عدد لا نهائي من النقاط.",
+      "rubric": [
+       {
+        "criterion": "شرح الاختبار بشكل صحيح",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر معيار نقطة واحدة",
+        "points": 1
+       },
+       {
+        "criterion": "مثال من ص٥",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥: vertical line test والأشكال الأربعة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "فسّر إزاي بنحدد مجال دالة جذرية دليلها زوجي، وادّي مثالًا بحل.",
+      "source_pages": "page 7",
+      "options": [],
+      "correct_answer": "بنحط الشرط إن اللي تحت الجذر أكبر من أو يساوي صفر، وبعدين بنحل المتباينة. مثال: f(x) = √(x − 3) → x − 3 ≥ 0 → x ≥ 3 → المجال = [3, ∞[.",
+      "rubric": [
+       {
+        "criterion": "الشرط ≥ 0",
+        "points": 2
+       },
+       {
+        "criterion": "حل المتباينة",
+        "points": 1
+       },
+       {
+        "criterion": "كتابة المجال بفترة صحيحة",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧: حالة الجذر الزوجي."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح الفرق بين مجال الجذر الزوجي ومجال الجذر الفردي، واذكر مثالًا لكل حالة من الكتاب.",
+      "source_pages": "page 7",
+      "options": [],
+      "correct_answer": "الجذر الزوجي مجاله القيم اللي تحقق g(x) ≥ 0، زي f(x) = √(x − 3) ومجالها [3,∞[. أما الجذر الفردي فمجاله R، زي f(x) = ∛(x − 5) ومجالها R.",
+      "rubric": [
+       {
+        "criterion": "الشرط الصحيح للزوجي",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر أن الفردي مجاله R",
+        "points": 1
+       },
+       {
+        "criterion": "مثال لكل حالة",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧: القاعدة العامة للجذور."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح إزاي نرسم دالة معرّفة على أجزاء، وإيه معنى الدايرة المفتوحة والمغلقة.",
+      "source_pages": "page 6",
+      "options": [],
+      "correct_answer": "بنرسم كل قاعدة على الفترة بتاعتها بس. الدايرة المفتوحة عند نقطة معناها إن النقطة مش داخلة في الفترة (زي (2,1) لأن 2 ∉ ]−2,2[)، والدايرة المغلقة معناها إن النقطة داخلة، زي (2,2) و(5,5).",
+      "rubric": [
+       {
+        "criterion": "رسم كل قاعدة على فترتها",
+        "points": 2
+       },
+       {
+        "criterion": "معنى المفتوحة",
+        "points": 1
+       },
+       {
+        "criterion": "معنى المغلقة",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٦: مثال الدالة المعرّفة على أجزاء."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "استنتج مجال الدالة (g − z) في مثال ص٨ موضحًا الخطوات.",
+      "source_pages": "page 8",
+      "options": [],
+      "correct_answer": "مجال g = [−2, ∞[ لأن x + 2 ≥ 0، ومجال z = ]−∞, 4] لأن 4 − x ≥ 0. وبقاعدة التقاطع: [−2,∞[ ∩ ]−∞,4] = [−2, 4].",
+      "rubric": [
+       {
+        "criterion": "مجال g",
+        "points": 2
+       },
+       {
+        "criterion": "مجال z",
+        "points": 1
+       },
+       {
+        "criterion": "التقاطع والناتج",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨: مثال العمليات على الدوال."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح ليه مجال (f₁/f₂) بيختلف عن مجال (f₁ · f₂).",
+      "source_pages": "page 8",
+      "options": [],
+      "correct_answer": "مجال (f₁·f₂) هو D₁ ∩ D₂ فقط، أما مجال القسمة فهو (D₁ ∩ D₂) − Z(f₂) لأن القسمة على صفر غير معرّفة، فبنستبعد القيم اللي بتخلي المقام f₂(x) = 0.",
+      "rubric": [
+       {
+        "criterion": "ذكر مجال الضرب",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر استبعاد أصفار المقام",
+        "points": 1
+       },
+       {
+        "criterion": "ربط الاستبعاد بعدم التعريف",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨: قاعدة القسمة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "من مثال ص٦، اشرح إزاي المدى اتحدد من الرسم، وليه القيمة 1 مش داخلة.",
+      "source_pages": "page 6",
+      "options": [],
+      "correct_answer": "من الرسم بنقرأ أقل قيمة وأكبر قيمة للمحور الرأسي. أقل قيمة بتقرب من 1 عند النقطة (2,1) لكن الدايرة مفتوحة فالقيمة 1 نفسها غير متحققة، وأكبر قيمة 5 متحققة عند x=5، فالمدى = ]1, 5].",
+      "rubric": [
+       {
+        "criterion": "قراءة المدى من المحور الرأسي",
+        "points": 2
+       },
+       {
+        "criterion": "سبب استبعاد 1",
+        "points": 1
+       },
+       {
+        "criterion": "الناتج ]1,5]",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٦: استنتاج المدى من الرسم."
+     }
+    }
+   ]
+  }
+ ]
+}

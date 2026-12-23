@@ -1,0 +1,3494 @@
+{
+ "id": "pm2-u1-l2",
+ "unit": "pm2-u1",
+ "order": 2,
+ "type": "درس",
+ "title": "Exercises (1-1) — تركيب الدوال وتدريبات ١-١",
+ "concept": "تركيب الدوال وشرطه، وحل تدريبات ١-١ كاملة.",
+ "objectives": [
+  "يكوّن دالة مركبة ويحسب قيمها.",
+  "يوضح أن التركيب ليس إبداليًا.",
+  "يحدد مجال الدوال ويقيّم دوال على أجزاء."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u1-l2.json",
+ "page_book": "10-12",
+ "source_pages": "book page 10-12",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 10,
+   "body": [
+    "ده الجزء التاني من درس «1-1 The real functions» — ص١٠-١٢ من كتاب Pure Mathematics للصف الثاني الثانوي، وهو درس التدريبات (Exercises 1-1) مع شرح تركيب الدوال اللي الكتاب بيقدمه في أول ص١٠.",
+    "هنشرح تركيب الدوال (composition of functions) وإزاي بنكوّن دالة مركبة z = g∘f، وبعدها نحل تدريبات ١-١: اختيار من متعدد، وإيجاد مجال الدوال ورسمها واستنتاج المدى، وتقييم دوال على أجزاء في مسائل تطبيقية (سرعة موتوسيكل وتكلفة شركة)، والعمليات على الدوال وتركيبها."
+   ]
+  },
+  {
+   "heading": "تركيب الدوال Composition of Functions",
+   "page": 10,
+   "body": [
+    "لو تقاطع مدى الدالة f مع مجال الدالة g مش مجموعة خالية، نقدر نكوّن دالة جديدة z مركبة من الدالتين: z = g∘f، وتتقرأ «g composed f» أو «g after f».",
+    "الترتيب مهم: بنطبق f الأول وبعدين g، والقاعدة z(x) = (g∘f)(x) = g(f(x)).",
+    "مثال المصنع في الكتاب: عدد الوحدات المنتجة في السنة الأولى x، والوحدات المصدّرة f(x) = x/4، والوحدات المصدّرة في السنة التانية g(f) = f + 1500. فلو الإنتاج 20000 وحدة: f(20000) = 5000، وبعدها g(5000) = 5000 + 1500 = 6500 وحدة. ولو الإنتاج 80000: f(80000) = 20000 ثم g(20000) = 21500 وحدة.",
+    "سؤال التفكير في الكتاب: هل تركيب الدوال عملية إبدالية؟ الإجابة لا؛ (f∘g)(x) ≠ (g∘f)(x) في الغالب. مثال الكتاب: f(x) = 4x² وg(x) = 2x، فـ(f∘g)(x) = 4(2x)² = 16x² بينما (g∘f)(x) = 2(4x²) = 8x².",
+    "مثال «Try to solve» ص١٠: لو f(x) = x² + 6 وg(x) = 3x، فإن (f∘g)(3) = f(9) = 81 + 6 = 87. والقيم اللي بتحقق (f∘g)(x) = 42 هي حل 9x² + 6 = 42 أي x² = 4 فـx = ±2."
+   ]
+  },
+  {
+   "heading": "اختيار من متعدد في تدريبات ١-١",
+   "page": 10,
+   "body": [
+    "السؤال الأول في التدريبات بيطلب الرسم اللي مش دالة، والحكم هنا باختبار الخط الرأسي: أي رسم فيه خط رأسي بيقطع المنحنى في أكتر من نقطة يبقى مش دالة.",
+    "السؤال التاني بيطلب العلاقة اللي فيها y مش دالة في x. الاختيارات: y = 3x + 1 وy = x² − 4 وx = y² − 2 وy = sin x. الإجابة الصحيحة x = y² − 2 لأن فيها y² فكل قيمة لـx بتقابلها قيمتين لـy، فـx هنا مش متغير مستقل بيعطي صورة واحدة.",
+    "القاعدة اللي بنمشي عليها: y دالة في x لو كل x ليه قيمة واحدة لـy، وده بيتحقق في y = 3x + 1 وy = x² − 4 وy = sin x."
+   ]
+  },
+  {
+   "heading": "مجال الدوال ورسمها واستنتاج المدى",
+   "page": 11,
+   "body": [
+    "تدريب ص١١ بيطلب تحديد مجال دالة على أجزاء ورسمها واستنتاج المدى من الرسم، زي f(x) = x − 1 عندما 2 ≤ x < 4 وf(x) = −1 عندما 2 < x < 2 (كما هي مطبوعة)، والحل بقراءة الفترات من الشروط ورسم كل قاعدة على فترتها.",
+    "تدريب تانٍ: f(x) = x + 3 عندما x > 2 وf(x) = 2x − 1 عندما x ≤ 2؛ الرسم قطعتان، والمدى بيتقرأ من أقل قيمة وأكبر قيمة على المحور الرأسي.",
+    "تدريب تالت: f(x) = 2x + 3 عندما −2 < x < 0 وf(x) = 1 − x عندما 0 ≤ x < 4.",
+    "وفي تدريب تقييم دالة على أجزاء: f(x) = −4x + 3 عندما x < 3، وf(x) = x − 8 عندما 3 < x < 8، وf(x) = 3x + 1 عندما x ≥ 8. المطلوب f(2) وf(3) وf(10)."
+   ]
+  },
+  {
+   "heading": "تطبيقات على الدوال المعرّفة على أجزاء",
+   "page": 11,
+   "body": [
+    "مسألة الميكانيكا: سرعة موتوسيكل v(t) = 8t عندما 0 ≤ t < 10، وv(t) = 80 عندما 10 ≤ t < 200، وv(t) = −4t + 880 عندما 200 ≤ t ≤ 220، والزمن t بالثواني والسرعة v بالسنتيمتر/ثانية. المطلوب v(10) وv(150) وv(210).",
+    "الحل باختيار القاعدة اللي بيحققها الزمن: v(10) = 80، وv(150) = 80 (القاعدة التانية)، وv(210) = −840 + 880 = 40.",
+    "مسألة الشركة: f(x) = 3x عندما 0 < x ≤ 5000، وf(x) = 2x + 2500 عندما 5000 < x ≤ 15000، وf(x) = 3x − 10000 (كما هي مطبوعة) عندما 15000 < x ≤ 60000، وf(x) بالجنيه المصري وx عدد الأجهزة الموزعة. المطلوب f(5000) وf(10000) وf(50000).",
+    "الدرس هنا إن كل قيمة بنعوّض بيها بنشوف الأول هي داخلة في أنهي فترة، وبعدها نستخدم قاعدتها هي بس."
+   ]
+  },
+  {
+   "heading": "العمليات على الدوال وتركيبها في التدريبات",
+   "page": 12,
+   "body": [
+    "تدريب ص١٢ بيطلب مجال ٦ دوال بقواعد مختلفة: f(x) = (x−2)/(x²−5x+6) وf(x) = (x−1)/(x²+1) وf(x) = √(x−2) وf(x) = √(4−x) وf(x) = ∛(2x−1) وf(x) = (x+2)/(x²−4)... وكل واحدة بنطبق عليها قواعد ص٧: المقام ≠ 0، والجذر الزوجي ≥ 0، والجذر الفردي R.",
+    "تدريب على العمليات: f₁: R → R حيث f₁(x) = 3x − 1 وf₂: [−2, 3] → R حيث f₂(x) = 2x + 4؛ المطلوب (f₁ + f₂)(x) و(f₁ − f₂)(x) واستنتاج مجال كل دالة (وهو [−2, 3]).",
+    "وتدريب تاني على التركيب: f(x) = x + 2 ومجالها [−3, a]، وg(x) = x² + 2x ومجالها [−1, 3]، المطلوب (f + g)(x) و(f − g)(x) و(f/g)(x) و(g/f)(x) ومجال كل واحدة.",
+    "وتدريبات تركيب بالأرقام: f(x) = 3x + 1 وg(x) = 2 − x/5 وh(x) = 1/x، المطلوب (f∘g)(2) و(g∘f)(−3) و(g∘h)(1) و(h∘f)(−2).",
+    "وتركيب رمزي: f(x) = √(x−3) وg(x) = 4x − 2، المطلوب (f∘g)(x) في أبسط صورة ثم (f∘g)(3)."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 12,
+   "body": [
+    "خلصنا ص١٠-١٢: تركيب الدوال z = g∘f بترتيب f الأول ثم g وشرط تقاطع المدى مع المجال، وإن التركيب مش إبدالي، وحل تدريبات ١-١ كاملة: اختيار من متعدد، ومجال الدوال على أجزاء ورسمها واستنتاج المدى، وتقييم الدوال على أجزاء في مسائل السرعة والتكلفة، ومجال الدوال الجذرية والكسرية، والعمليات على الدوال وتركيبها بالأرقام وبالرموز.",
+    "أهم حاجة نفتكرها: في التركيب الترتيب مش بيتبدل، وفي الدالة على أجزاء بنختار القاعدة بالفترة اللي الزمن أو العدد بيحققها."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u1-l2-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تركيب الدوال z = g∘f ممكن نكوّنه إذا كان:",
+   "source_pages": "page 10",
+   "options": [
+    "f وg دالتين خطيتين",
+    "تقاطع مدى f مع مجال g ≠ ∅",
+    "مجال f = مجال g",
+    "مدى f = مدى g"
+   ],
+   "correct_index": 1,
+   "answer": "تقاطع مدى f مع مجال g ≠ ∅",
+   "explanation": "ص١٠: الشرط تقاطع مدى f مع مجال g لا يكون خاليًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f وg دالتين خطيتين",
+     "reason": "ده الشرط الوحيد المذكور في الكتاب ص١٠"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مجال f = مجال g",
+     "reason": "تساوي المجالين مش شرط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مدى f = مدى g",
+     "reason": "تساوي المدى مش شرط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في (g∘f)(x) بنطبق:",
+   "source_pages": "page 10",
+   "options": [
+    "الأكبر مجالًا أولًا",
+    "f الأول ثم g",
+    "g الأول ثم f",
+    "الدالتين في نفس الوقت"
+   ],
+   "correct_index": 1,
+   "answer": "f الأول ثم g",
+   "explanation": "ص١٠: f تُطبق أولًا ثم g.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الأكبر مجالًا أولًا",
+     "reason": "العكس هو معنى g after f"
+    },
+    {
+     "option_index": 2,
+     "option_text": "g الأول ثم f",
+     "reason": "الترتيب بيحدده رمز التركيب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "الدالتين في نفس الوقت",
+     "reason": "التركيب عملية متتابعة مش متزامنة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x/4 وg(f) = f + 1500، فإن (g∘f)(20000):",
+   "source_pages": "page 10",
+   "options": [
+    "5000",
+    "21500",
+    "20000",
+    "6500"
+   ],
+   "correct_index": 3,
+   "answer": "6500",
+   "explanation": "ص١٠: f(20000)=5000 ثم g(5000)=6500.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5000",
+     "reason": "5000 هي f(20000) قبل إضافة 1500"
+    },
+    {
+     "option_index": 1,
+     "option_text": "21500",
+     "reason": "21500 نتيجة 80000 مش 20000"
+    },
+    {
+     "option_index": 2,
+     "option_text": "20000",
+     "reason": "20000 هي الإنتاج الداخل مش الناتج"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "(g∘f)(80000) في مثال المصنع:",
+   "source_pages": "page 10",
+   "options": [
+    "6500",
+    "80000",
+    "21500",
+    "20000"
+   ],
+   "correct_index": 2,
+   "answer": "21500",
+   "explanation": "ص١٠: f(80000)=20000 ثم g(20000)=21500.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6500",
+     "reason": "20000 هي f(80000) قبل الإضافة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "80000",
+     "reason": "6500 نتيجة 20000 وحدة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "20000",
+     "reason": "80000 هي المدخل"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 4x² وg(x) = 2x، فإن (f∘g)(x):",
+   "source_pages": "page 10",
+   "options": [
+    "4x² + 2x",
+    "16x²",
+    "8x²",
+    "8x"
+   ],
+   "correct_index": 1,
+   "answer": "16x²",
+   "explanation": "ص١٠: (f∘g)(x) = 4(2x)² = 16x².",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4x² + 2x",
+     "reason": "8x² هي (g∘f)(x) مش (f∘g)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "8x²",
+     "reason": "8x نتيجة ضرب بسيط مش تركيب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8x",
+     "reason": "الجمع مش تركيب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "وفي نفس المثال (g∘f)(x):",
+   "source_pages": "page 10",
+   "options": [
+    "8x²",
+    "16x²",
+    "2x",
+    "8x"
+   ],
+   "correct_index": 0,
+   "answer": "8x²",
+   "explanation": "ص١٠: (g∘f)(x) = 2(4x²) = 8x².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "16x²",
+     "reason": "16x² هي (f∘g)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2x",
+     "reason": "2x هي g نفسها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8x",
+     "reason": "8x مش ناتج التركيب هنا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تركيب الدوال عملية:",
+   "source_pages": "page 10",
+   "options": [
+    "إبدالية دائمًا",
+    "غير معرّفة إلا للدوال الخطية",
+    "إبدالية للدوال الزوجية فقط",
+    "غير إبدالية في الغالب"
+   ],
+   "correct_index": 3,
+   "answer": "غير إبدالية في الغالب",
+   "explanation": "ص١٠: سؤال التفكير يوضح أن التركيب ليس إبداليًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "إبدالية دائمًا",
+     "reason": "المثال في ص١٠ يوضح اختلاف الناتج"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير معرّفة إلا للدوال الخطية",
+     "reason": "f∘g ≠ g∘f في المثال"
+    },
+    {
+     "option_index": 2,
+     "option_text": "إبدالية للدوال الزوجية فقط",
+     "reason": "التركيب معرّف لأي دالتين بشرط التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x² + 6 وg(x) = 3x، فإن (f∘g)(3):",
+   "source_pages": "page 10",
+   "options": [
+    "87",
+    "42",
+    "15",
+    "33"
+   ],
+   "correct_index": 0,
+   "answer": "87",
+   "explanation": "ص١٠: g(3)=9 ثم f(9)=87.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "42",
+     "reason": "42 هي قيمة المطلوب في الجزء التاني مش (f∘g)(3)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "15",
+     "reason": "15 = f(3) لو حسبنا غلط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "33",
+     "reason": "33 مش ناتج التركيب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "القيم اللي بتحقق (f∘g)(x) = 42 في المثال السابق:",
+   "source_pages": "page 10",
+   "options": [
+    "x = 2 فقط",
+    "x = ±3",
+    "x = 6",
+    "x = ±2"
+   ],
+   "correct_index": 3,
+   "answer": "x = ±2",
+   "explanation": "ص١٠: 9x² + 6 = 42 → x² = 4 → x = ±2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x = 2 فقط",
+     "reason": "الحل التربيعي بيدي جذرين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "x = ±3",
+     "reason": "x=3 بيدي 87 مش 42"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x = 6",
+     "reason": "x=6 بيدي 330"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "العلاقة اللي فيها y مش دالة في x من تدريبات ١-١:",
+   "source_pages": "page 10",
+   "options": [
+    "y = x² − 4",
+    "y = sin x",
+    "x = y² − 2",
+    "y = 3x + 1"
+   ],
+   "correct_index": 2,
+   "answer": "x = y² − 2",
+   "explanation": "ص١٠: x = y² − 2 لأن لكل x قيمتين لـy.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "y = x² − 4",
+     "reason": "y = 3x + 1 خطية وكل x له صورة واحدة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "y = sin x",
+     "reason": "y = x² − 4 دالة تربيعية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "y = 3x + 1",
+     "reason": "y = sin x دالة مثلثية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في الدالة f(x) = −4x + 3 عندما x < 3 وf(x) = x − 8 عندما 3 < x < 8 وf(x) = 3x + 1 عندما x ≥ 8، فإن f(2):",
+   "source_pages": "page 11",
+   "options": [
+    "3",
+    "−5",
+    "−6",
+    "7"
+   ],
+   "correct_index": 1,
+   "answer": "−5",
+   "explanation": "ص١١: 2 < 3 فـf(2) = −8 + 3 = −5.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "−6 نتيجة 2 − 8 وهي قاعدة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−6",
+     "reason": "7 نتيجة 3x+1"
+    },
+    {
+     "option_index": 3,
+     "option_text": "7",
+     "reason": "3 هي f(3) من القاعدة الأولى"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "وفي نفس الدالة f(10):",
+   "source_pages": "page 11",
+   "options": [
+    "31",
+    "2",
+    "−5",
+    "18"
+   ],
+   "correct_index": 0,
+   "answer": "31",
+   "explanation": "ص١١: 10 ≥ 8 فـf(10) = 30 + 1 = 31.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "2 من قاعدة x−8 وهي لا تنطبق"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−5",
+     "reason": "−5 هي f(2)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "18",
+     "reason": "18 مش ناتج أي قاعدة هنا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "سرعة الموتوسيكل v(t) = 8t عندما 0 ≤ t < 10 وv(t) = 80 عندما 10 ≤ t < 200، فإن v(150):",
+   "source_pages": "page 11",
+   "options": [
+    "280",
+    "40",
+    "80",
+    "1200"
+   ],
+   "correct_index": 2,
+   "answer": "80",
+   "explanation": "ص١١: 150 في الفترة [10,200[ فـv = 80.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "280",
+     "reason": "1200 من 8×150 وهي قاعدة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "40",
+     "reason": "280 مش من قواعد المسألة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1200",
+     "reason": "40 هي v(210)"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "وفي نفس المسألة v(210):",
+   "source_pages": "page 11",
+   "options": [
+    "40",
+    "80",
+    "−40",
+    "0"
+   ],
+   "correct_index": 0,
+   "answer": "40",
+   "explanation": "ص١١: v(210) = −4(210) + 880 = 40.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "80",
+     "reason": "80 للفترة [10,200["
+    },
+    {
+     "option_index": 2,
+     "option_text": "−40",
+     "reason": "الإشارة غلط: −840+880 = 40"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "الزمن داخل الفترة فالقيمة ليست صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مسألة الشركة f(x) = 3x عندما 0 < x ≤ 5000، فإن f(5000):",
+   "source_pages": "page 11",
+   "options": [
+    "10000",
+    "12500",
+    "5000",
+    "15000"
+   ],
+   "correct_index": 3,
+   "answer": "15000",
+   "explanation": "ص١١: 5000 في الفترة الأولى فـf = 3×5000 = 15000.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10000",
+     "reason": "10000 من 2x للفترة التانية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "12500",
+     "reason": "12500 مش ناتج القاعدة الأولى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5000",
+     "reason": "5000 هي x نفسها"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "f(10000) في نفس المسألة (f(x) = 2x + 2500 للفترة 5000 < x ≤ 15000):",
+   "source_pages": "page 11",
+   "options": [
+    "20000",
+    "12500",
+    "25000",
+    "22500"
+   ],
+   "correct_index": 3,
+   "answer": "22500",
+   "explanation": "ص١١: f(10000) = 20000 + 2500 = 22500.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "20000",
+     "reason": "20000 من 2x بدون إضافة 2500"
+    },
+    {
+     "option_index": 1,
+     "option_text": "12500",
+     "reason": "12500 من قاعدة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25000",
+     "reason": "25000 مش ناتج القاعدة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(x − 2):",
+   "source_pages": "page 12",
+   "options": [
+    "[2, ∞[",
+    "]2, ∞[",
+    "R − {2}",
+    "R"
+   ],
+   "correct_index": 0,
+   "answer": "[2, ∞[",
+   "explanation": "ص١٢: x − 2 ≥ 0 → x ≥ 2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "]2, ∞[",
+     "reason": "القيمة 2 مسموحة لأن الجذر = 0"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R − {2}",
+     "reason": "الاستبعاد يكون للمقام"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R",
+     "reason": "الجذر الزوجي لا يكون مجاله R"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(4 − x):",
+   "source_pages": "page 12",
+   "options": [
+    " ]−∞, 4]",
+    "[4, ∞[",
+    "R − {4}",
+    "[−4, 4]"
+   ],
+   "correct_index": 0,
+   "answer": " ]−∞, 4]",
+   "explanation": "ص١٢: 4 − x ≥ 0 → x ≤ 4.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "[4, ∞[",
+     "reason": "الإشارة معكوسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R − {4}",
+     "reason": "الاستبعاد للمقام مش للجذر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[−4, 4]",
+     "reason": "المجال مش محدود بـ−4"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = ∛(2x − 1):",
+   "source_pages": "page 12",
+   "options": [
+    "R",
+    "[1/2, ∞[",
+    "R − {1/2}",
+    "[2, ∞["
+   ],
+   "correct_index": 0,
+   "answer": "R",
+   "explanation": "ص١٢: دليل الجذر فردي فالمجال R.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "[1/2, ∞[",
+     "reason": "[1/2,∞[ تنطبق على الجذر الزوجي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R − {1/2}",
+     "reason": "الاستبعاد للمقام"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[2, ∞[",
+     "reason": "الشرط مش على 2x"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f₁(x) = 3x − 1 على R وf₂(x) = 2x + 4 على [−2, 3]، فإن مجال (f₁ + f₂):",
+   "source_pages": "page 12",
+   "options": [
+    "[−2, ∞[",
+    "R − {−2}",
+    "[−2, 3]",
+    "R"
+   ],
+   "correct_index": 2,
+   "answer": "[−2, 3]",
+   "explanation": "ص١٢: التقاطع R ∩ [−2,3] = [−2,3].",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[−2, ∞[",
+     "reason": "R مجال f₁ لوحده"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R − {−2}",
+     "reason": "الاتحاد مش التقاطع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R",
+     "reason": "الاستبعاد للمقام مش للجمع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "(f₁ + f₂)(x) في التدريب السابق:",
+   "source_pages": "page 12",
+   "options": [
+    "5x − 5",
+    "x + 5",
+    "6x + 3",
+    "5x + 3"
+   ],
+   "correct_index": 3,
+   "answer": "5x + 3",
+   "explanation": "ص١٢: (3x−1)+(2x+4) = 5x+3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5x − 5",
+     "reason": "5x−5 ناتج الطرح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "x + 5",
+     "reason": "x+5 مش ناتج الجمع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6x + 3",
+     "reason": "6x من جمع المعاملات غلط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 3x + 1 وg(x) = 2 − x/5، فإن (f∘g)(2):",
+   "source_pages": "page 12",
+   "options": [
+    "7",
+    "6",
+    "5.8",
+    "5.2"
+   ],
+   "correct_index": 2,
+   "answer": "5.8",
+   "explanation": "ص١٢: g(2)=2−0.4=1.6 ثم f(1.6)=3(1.6)+1=5.8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "7",
+     "reason": "5.2 ناتج جمع 3+2.2 غلط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6",
+     "reason": "7 هي f(2) مباشرة بدون تركيب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5.2",
+     "reason": "6 مش ناتج التركيب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في التركيب (g∘f)(x) حيث f(x) = √(x − 3) وg(x) = 4x − 2، فإن (g∘f)(x):",
+   "source_pages": "page 12",
+   "options": [
+    "4√(x−3) + 2",
+    "4√(x − 3) − 2",
+    "4x − 2√(x−3)",
+    "√(4x − 5)"
+   ],
+   "correct_index": 1,
+   "answer": "4√(x − 3) − 2",
+   "explanation": "ص١٢: (g∘f)(x) = 4√(x−3) − 2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4√(x−3) + 2",
+     "reason": "الطرح مش جوه الجذر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4x − 2√(x−3)",
+     "reason": "التركيب مش توزيع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "√(4x − 5)",
+     "reason": "الإشارة غلط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ومنها (g∘f)(3):",
+   "source_pages": "page 12",
+   "options": [
+    "−2",
+    "2",
+    "0",
+    "4"
+   ],
+   "correct_index": 0,
+   "answer": "−2",
+   "explanation": "ص١٢: √0 = 0 ثم 0 − 2 = −2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "الإشارة غلط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "2 من 4−2 بدون الجذر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "0 لو حسبنا الجذر غلط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قاعدة اختيار القاعدة في الدالة المعرّفة على أجزاء:",
+   "source_pages": "page 11",
+   "options": [
+    "نختار القاعدة التي تحققها قيمة المدخل",
+    "نختار القاعدة الأولى دائمًا",
+    "نختار القاعدة الأخيرة دائمًا",
+    "نجمع القاعدتين"
+   ],
+   "correct_index": 0,
+   "answer": "نختار القاعدة التي تحققها قيمة المدخل",
+   "explanation": "ص١١: كل قيمة تُعوّض في القاعدة التي تحققها.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "نختار القاعدة الأولى دائمًا",
+     "reason": "الاختيار يعتمد على الفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "نختار القاعدة الأخيرة دائمًا",
+     "reason": "الاختيار مش بالترتيب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نجمع القاعدتين",
+     "reason": "الاختيار مش بالأخير"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مسألة الميكانيكا v(10):",
+   "source_pages": "page 11",
+   "options": [
+    "80",
+    "0",
+    "40",
+    "800"
+   ],
+   "correct_index": 0,
+   "answer": "80",
+   "explanation": "ص١١: 10 في [10,200[ فـv = 80.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "t=10 في الفترة الثانية فالقاعدة 80"
+    },
+    {
+     "option_index": 2,
+     "option_text": "40",
+     "reason": "40 هي v(210)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "800",
+     "reason": "800 من 8×10 وهي قاعدة لا تنطبق"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الفرق بين (f∘g)(x) و(f·g)(x):",
+   "source_pages": "page 10",
+   "options": [
+    "لا فرق بينهما",
+    "التركيب للدوال الخطية فقط",
+    "الضرب يحتاج تقاطع المدى",
+    "التركيب تعويض g داخل f والضرب حاصل ضرب القيمتين"
+   ],
+   "correct_index": 3,
+   "answer": "التركيب تعويض g داخل f والضرب حاصل ضرب القيمتين",
+   "explanation": "ص١٠: التركيب z(x)=g(f(x)) أما الضرب f(x)·g(x).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لا فرق بينهما",
+     "reason": "الرمز ∘ مش ×"
+    },
+    {
+     "option_index": 1,
+     "option_text": "التركيب للدوال الخطية فقط",
+     "reason": "الفرق موجود في التعريف"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الضرب يحتاج تقاطع المدى",
+     "reason": "التركيب لأي دالتين بشرط التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لو f(x) = x + 2 على [−3, a] وg(x) = x² + 2x على [−1, 3]، فإن مجال (f + g):",
+   "source_pages": "page 12",
+   "options": [
+    "R",
+    "[−1, 3]",
+    "[−3, 3]",
+    "[−3, a]"
+   ],
+   "correct_index": 1,
+   "answer": "[−1, 3]",
+   "explanation": "ص١٢: التقاطع [−3,a] ∩ [−1,3] = [−1,3] بشرط a ≥ −1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R",
+     "reason": "[−3,3] لو تجاهلنا مجال g"
+    },
+    {
+     "option_index": 2,
+     "option_text": "[−3, 3]",
+     "reason": "[−3,a] مجال f لوحده"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[−3, a]",
+     "reason": "R مش تقاطع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تركيب الدوال عملية إبدالية، أي (f∘g)(x) = (g∘f)(x) دائمًا.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١٠: المثال يوضح اختلاف الناتجين."
+  },
+  {
+   "id": "pm2-u1-l2-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في (g∘f)(x) الدالة f هي التي تُطبق أولًا.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٠: g after f."
+  },
+  {
+   "id": "pm2-u1-l2-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "شرط تكوين الدالة المركبة أن تقاطع مدى f مع مجال g لا يكون خاليًا.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٠: نص الشرط في الكتاب."
+  },
+  {
+   "id": "pm2-u1-l2-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "(f∘g)(3) حيث f(x) = x² + 6 وg(x) = 3x يساوي 87.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٠: g(3)=9 وf(9)=87."
+  },
+  {
+   "id": "pm2-u1-l2-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(4 − x) هو [4, ∞[.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١٢: الشرط 4 − x ≥ 0 يعطي x ≤ 4."
+  },
+  {
+   "id": "pm2-u1-l2-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة ∛(2x − 1) هو R.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٢: الجذر الفردي مجاله R."
+  },
+  {
+   "id": "pm2-u1-l2-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مسألة الميكانيكا v(150) = 80.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١: 150 في [10,200[ فالقاعدة الثابتة."
+  },
+  {
+   "id": "pm2-u1-l2-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مسألة الشركة f(10000) = 20000.",
+   "source_pages": "page 11",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١: f(10000) = 2(10000)+2500 = 22500."
+  },
+  {
+   "id": "pm2-u1-l2-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "العلاقة x = y² − 2 تمثل y دالة في x.",
+   "source_pages": "page 10",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١٠: لكل x قيمتان لـy."
+  },
+  {
+   "id": "pm2-u1-l2-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال (f₁ + f₂) هو تقاطع مجالَي الدالتين.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٢: قاعدة العمليات."
+  },
+  {
+   "id": "pm2-u1-l2-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "(g∘f)(x) حيث f(x)=√(x−3) وg(x)=4x−2 تساوي 4√(x−3) − 2.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١٢: تعويض f داخل g."
+  },
+  {
+   "id": "pm2-u1-l2-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "القيمة (g∘f)(3) في المثال السابق تساوي 2.",
+   "source_pages": "page 12",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١٢: √0 = 0 فالناتج −2."
+  },
+  {
+   "id": "pm2-u1-l2-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الدالة المركبة z = g∘f تتقرأ g ______ f.",
+   "source_pages": "page 10",
+   "options": [],
+   "answers": [
+    "composed"
+   ],
+   "explanation": "ص١٠: g composed f أو g after f."
+  },
+  {
+   "id": "pm2-u1-l2-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "(g∘f)(x) = g(______).",
+   "source_pages": "page 10",
+   "options": [],
+   "answers": [
+    "f(x)"
+   ],
+   "explanation": "ص١٠: تعريف التركيب."
+  },
+  {
+   "id": "pm2-u1-l2-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "(f∘g)(3) حيث f(x)=x²+6 وg(x)=3x تساوي ______.",
+   "source_pages": "page 10",
+   "options": [],
+   "answers": [
+    "87"
+   ],
+   "explanation": "ص١٠: g(3)=9 ثم f(9)=87."
+  },
+  {
+   "id": "pm2-u1-l2-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "القيم التي تحقق (f∘g)(x)=42 في المثال هي ______.",
+   "source_pages": "page 10",
+   "options": [],
+   "answers": [
+    "x = ±2"
+   ],
+   "explanation": "ص١٠: 9x²+6=42."
+  },
+  {
+   "id": "pm2-u1-l2-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = √(x − 2) هو ______.",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "[2, ∞["
+   ],
+   "explanation": "ص١٢: x−2 ≥ 0."
+  },
+  {
+   "id": "pm2-u1-l2-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = ∛(2x − 1) هو ______.",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "R"
+   ],
+   "explanation": "ص١٢: جذر فردي."
+  },
+  {
+   "id": "pm2-u1-l2-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مسألة الميكانيكا v(210) = ______.",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "40"
+   ],
+   "explanation": "ص١١: −4(210)+880."
+  },
+  {
+   "id": "pm2-u1-l2-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مسألة الشركة f(5000) = ______.",
+   "source_pages": "page 11",
+   "options": [],
+   "answers": [
+    "15000"
+   ],
+   "explanation": "ص١١: 3×5000."
+  },
+  {
+   "id": "pm2-u1-l2-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "(f₁ + f₂)(x) حيث f₁(x)=3x−1 وf₂(x)=2x+4 تساوي ______.",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "5x + 3"
+   ],
+   "explanation": "ص١٢: جمع القاعدتين."
+  },
+  {
+   "id": "pm2-u1-l2-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "(g∘f)(x) حيث f(x)=√(x−3) وg(x)=4x−2 تساوي ______.",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "4√(x − 3) − 2"
+   ],
+   "explanation": "ص١٢: تعويض مباشر."
+  },
+  {
+   "id": "pm2-u1-l2-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت f(x)=x+2 على [−3,a] وg(x)=x²+2x على [−1,3] فمجال (f+g) هو ______.",
+   "source_pages": "page 12",
+   "options": [],
+   "answers": [
+    "[−1, 3]"
+   ],
+   "explanation": "ص١٢: تقاطع المجالين."
+  },
+  {
+   "id": "pm2-u1-l2-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال المصنع (g∘f)(80000) = ______ وحدة.",
+   "source_pages": "page 10",
+   "options": [],
+   "answers": [
+    "21500"
+   ],
+   "explanation": "ص١٠: 20000 + 1500."
+  },
+  {
+   "id": "pm2-u1-l2-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح بخطوات إزاي نكوّن دالة مركبة من دالتين، واذكر الشرط اللازم.",
+   "source_pages": "page 10",
+   "options": [],
+   "correct_answer": "بنأخذ الدالتين f وg، ونتأكد إن تقاطع مدى f مع مجال g مش خالي. بعدها نكتب z(x) = (g∘f)(x) = g(f(x))، ونعوّض ناتج f داخل قاعدة g. مثال: f(x)=x/4 وg(f)=f+1500، فـ(g∘f)(20000)=g(5000)=6500.",
+   "rubric": [
+    {
+     "criterion": "ذكر الشرط",
+     "points": 2
+    },
+    {
+     "criterion": "الترتيب الصحيح للتعويض",
+     "points": 1
+    },
+    {
+     "criterion": "مثال عددي",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٠: تركيب الدوال."
+  },
+  {
+   "id": "pm2-u1-l2-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بيّن إن تركيب الدوال ليس إبداليًا بمثال من الكتاب.",
+   "source_pages": "page 10",
+   "options": [],
+   "correct_answer": "نأخذ f(x)=4x² وg(x)=2x. إذن (f∘g)(x)=4(2x)²=16x²، بينما (g∘f)(x)=2(4x²)=8x². الناتجان مختلفان، فالتركيب ليس إبداليًا.",
+   "rubric": [
+    {
+     "criterion": "حساب (f∘g)",
+     "points": 2
+    },
+    {
+     "criterion": "حساب (g∘f)",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٠: سؤال التفكير."
+  },
+  {
+   "id": "pm2-u1-l2-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح إزاي نقيّم دالة معرّفة على أجزاء، وطبّق على f(10) من تدريب ص١١.",
+   "source_pages": "page 11",
+   "options": [],
+   "correct_answer": "بنشوف قيمة المدخل تقع في أنهي فترة من شروط التعريف، وبعدها نستخدم قاعدة تلك الفترة فقط. في الدالة: f(x)=−4x+3 عند x<3، وf(x)=x−8 عند 3<x<8، وf(x)=3x+1 عند x≥8. وبما أن 10 ≥ 8 فـf(10)=3(10)+1=31.",
+   "rubric": [
+    {
+     "criterion": "تحديد الفترة",
+     "points": 2
+    },
+    {
+     "criterion": "اختيار القاعدة",
+     "points": 1
+    },
+    {
+     "criterion": "الناتج 31",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١: تدريب تقييم الدالة."
+  },
+  {
+   "id": "pm2-u1-l2-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل مسألة الميكانيكا ص١١: أوجد v(10) وv(150) وv(210) مع بيان القاعدة المستخدمة.",
+   "source_pages": "page 11",
+   "options": [],
+   "correct_answer": "v(10): الزمن 10 في الفترة [10,200[ فـv=80. v(150): في نفس الفترة فـv=80. v(210): في الفترة [200,220] فـv=−4(210)+880=40 سم/ث.",
+   "rubric": [
+    {
+     "criterion": "اختيار القاعدة لكل قيمة",
+     "points": 2
+    },
+    {
+     "criterion": "نتيجة v(10) وv(150) = 80",
+     "points": 1
+    },
+    {
+     "criterion": "نتيجة v(210) = 40",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١: مسألة السرعة."
+  },
+  {
+   "id": "pm2-u1-l2-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح إزاي نحدد مجال دالة كسرية، وطبّق على f(x) = (x−1)/(x²+1).",
+   "source_pages": "page 12",
+   "options": [],
+   "correct_answer": "المجال كل الأعداد الحقيقية ما عدا القيم التي تجعل المقام صفرًا. في f(x)=(x−1)/(x²+1) نحل x²+1=0، وليس لها حل حقيقي، فالمقام لا يصفّر أبدًا، إذن المجال = R.",
+   "rubric": [
+    {
+     "criterion": "قاعدة المقام ≠ 0",
+     "points": 2
+    },
+    {
+     "criterion": "حل المعادلة",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة R",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٢: تدريب المجالات."
+  },
+  {
+   "id": "pm2-u1-l2-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب (f∘g)(2) و(g∘f)(−3) حيث f(x)=3x+1 وg(x)=2−x/5.",
+   "source_pages": "page 12",
+   "options": [],
+   "correct_answer": "(f∘g)(2): g(2)=2−0.4=1.6 ثم f(1.6)=3(1.6)+1=5.8. (g∘f)(−3): f(−3)=−9+1=−8 ثم g(−8)=2+1.6=3.6.",
+   "rubric": [
+    {
+     "criterion": "ترتيب التعويض",
+     "points": 2
+    },
+    {
+     "criterion": "نتيجة الأولى",
+     "points": 1
+    },
+    {
+     "criterion": "نتيجة الثانية",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٢: تدريب التركيب بالأرقام."
+  },
+  {
+   "id": "pm2-u1-l2-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "وضّح الفرق بين (f∘g)(x) و(f·g)(x) بمثال.",
+   "source_pages": "page 10",
+   "options": [],
+   "correct_answer": "(f∘g)(x) تعني تعويض g(x) داخل قاعدة f أي f(g(x))، أما (f·g)(x) فتعني حاصل ضرب القيمتين f(x)·g(x). مثال: f(x)=x²، g(x)=3x → (f∘g)(x)=9x² بينما (f·g)(x)=3x³.",
+   "rubric": [
+    {
+     "criterion": "تعريف التركيب",
+     "points": 2
+    },
+    {
+     "criterion": "تعريف الضرب",
+     "points": 1
+    },
+    {
+     "criterion": "مثال يوضح الفرق",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٠: تعريف التركيب مقابل العمليات."
+  },
+  {
+   "id": "pm2-u1-l2-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح ليه لازم نتأكد من المجال والمدى قبل التركيب، مستعينًا بمثال المصنع.",
+   "source_pages": "page 10",
+   "options": [],
+   "correct_answer": "لأن التركيب معناه أن ناتج f يصبح مدخلًا لـg، فلازم كل ناتج ممكن لـf يكون داخل مجال g. في مثال المصنع f تعطي عدد الوحدات المصدّرة (5000 أو 20000) وهذه القيم داخلة في مجال g التي تضيف 1500، فكان التركيب ممكنًا وأعطى 6500 و21500.",
+   "rubric": [
+    {
+     "criterion": "ربط ناتج f بمدخل g",
+     "points": 2
+    },
+    {
+     "criterion": "شرط التقاطع",
+     "points": 1
+    },
+    {
+     "criterion": "تطبيق على المثال",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١٠: شرط التركيب ومثال المصنع."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u1-l2-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تركيب الدوال z = g∘f ممكن نكوّنه إذا كان:",
+      "source_pages": "page 10",
+      "options": [
+       "f وg دالتين خطيتين",
+       "تقاطع مدى f مع مجال g ≠ ∅",
+       "مجال f = مجال g",
+       "مدى f = مدى g"
+      ],
+      "correct_index": 1,
+      "answer": "تقاطع مدى f مع مجال g ≠ ∅",
+      "explanation": "ص١٠: الشرط تقاطع مدى f مع مجال g لا يكون خاليًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f وg دالتين خطيتين",
+        "reason": "ده الشرط الوحيد المذكور في الكتاب ص١٠"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مجال f = مجال g",
+        "reason": "تساوي المجالين مش شرط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مدى f = مدى g",
+        "reason": "تساوي المدى مش شرط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في (g∘f)(x) بنطبق:",
+      "source_pages": "page 10",
+      "options": [
+       "الأكبر مجالًا أولًا",
+       "f الأول ثم g",
+       "g الأول ثم f",
+       "الدالتين في نفس الوقت"
+      ],
+      "correct_index": 1,
+      "answer": "f الأول ثم g",
+      "explanation": "ص١٠: f تُطبق أولًا ثم g.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الأكبر مجالًا أولًا",
+        "reason": "العكس هو معنى g after f"
+       },
+       {
+        "option_index": 2,
+        "option_text": "g الأول ثم f",
+        "reason": "الترتيب بيحدده رمز التركيب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "الدالتين في نفس الوقت",
+        "reason": "التركيب عملية متتابعة مش متزامنة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x/4 وg(f) = f + 1500، فإن (g∘f)(20000):",
+      "source_pages": "page 10",
+      "options": [
+       "5000",
+       "21500",
+       "20000",
+       "6500"
+      ],
+      "correct_index": 3,
+      "answer": "6500",
+      "explanation": "ص١٠: f(20000)=5000 ثم g(5000)=6500.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5000",
+        "reason": "5000 هي f(20000) قبل إضافة 1500"
+       },
+       {
+        "option_index": 1,
+        "option_text": "21500",
+        "reason": "21500 نتيجة 80000 مش 20000"
+       },
+       {
+        "option_index": 2,
+        "option_text": "20000",
+        "reason": "20000 هي الإنتاج الداخل مش الناتج"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "(g∘f)(80000) في مثال المصنع:",
+      "source_pages": "page 10",
+      "options": [
+       "6500",
+       "80000",
+       "21500",
+       "20000"
+      ],
+      "correct_index": 2,
+      "answer": "21500",
+      "explanation": "ص١٠: f(80000)=20000 ثم g(20000)=21500.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6500",
+        "reason": "20000 هي f(80000) قبل الإضافة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "80000",
+        "reason": "6500 نتيجة 20000 وحدة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "20000",
+        "reason": "80000 هي المدخل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 4x² وg(x) = 2x، فإن (f∘g)(x):",
+      "source_pages": "page 10",
+      "options": [
+       "4x² + 2x",
+       "16x²",
+       "8x²",
+       "8x"
+      ],
+      "correct_index": 1,
+      "answer": "16x²",
+      "explanation": "ص١٠: (f∘g)(x) = 4(2x)² = 16x².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4x² + 2x",
+        "reason": "8x² هي (g∘f)(x) مش (f∘g)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "8x²",
+        "reason": "8x نتيجة ضرب بسيط مش تركيب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "8x",
+        "reason": "الجمع مش تركيب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "وفي نفس المثال (g∘f)(x):",
+      "source_pages": "page 10",
+      "options": [
+       "8x²",
+       "16x²",
+       "2x",
+       "8x"
+      ],
+      "correct_index": 0,
+      "answer": "8x²",
+      "explanation": "ص١٠: (g∘f)(x) = 2(4x²) = 8x².",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "16x²",
+        "reason": "16x² هي (f∘g)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2x",
+        "reason": "2x هي g نفسها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "8x",
+        "reason": "8x مش ناتج التركيب هنا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تركيب الدوال عملية:",
+      "source_pages": "page 10",
+      "options": [
+       "إبدالية دائمًا",
+       "غير معرّفة إلا للدوال الخطية",
+       "إبدالية للدوال الزوجية فقط",
+       "غير إبدالية في الغالب"
+      ],
+      "correct_index": 3,
+      "answer": "غير إبدالية في الغالب",
+      "explanation": "ص١٠: سؤال التفكير يوضح أن التركيب ليس إبداليًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "إبدالية دائمًا",
+        "reason": "المثال في ص١٠ يوضح اختلاف الناتج"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير معرّفة إلا للدوال الخطية",
+        "reason": "f∘g ≠ g∘f في المثال"
+       },
+       {
+        "option_index": 2,
+        "option_text": "إبدالية للدوال الزوجية فقط",
+        "reason": "التركيب معرّف لأي دالتين بشرط التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x² + 6 وg(x) = 3x، فإن (f∘g)(3):",
+      "source_pages": "page 10",
+      "options": [
+       "87",
+       "42",
+       "15",
+       "33"
+      ],
+      "correct_index": 0,
+      "answer": "87",
+      "explanation": "ص١٠: g(3)=9 ثم f(9)=87.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "42",
+        "reason": "42 هي قيمة المطلوب في الجزء التاني مش (f∘g)(3)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "15",
+        "reason": "15 = f(3) لو حسبنا غلط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "33",
+        "reason": "33 مش ناتج التركيب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "القيم اللي بتحقق (f∘g)(x) = 42 في المثال السابق:",
+      "source_pages": "page 10",
+      "options": [
+       "x = 2 فقط",
+       "x = ±3",
+       "x = 6",
+       "x = ±2"
+      ],
+      "correct_index": 3,
+      "answer": "x = ±2",
+      "explanation": "ص١٠: 9x² + 6 = 42 → x² = 4 → x = ±2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x = 2 فقط",
+        "reason": "الحل التربيعي بيدي جذرين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "x = ±3",
+        "reason": "x=3 بيدي 87 مش 42"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x = 6",
+        "reason": "x=6 بيدي 330"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "العلاقة اللي فيها y مش دالة في x من تدريبات ١-١:",
+      "source_pages": "page 10",
+      "options": [
+       "y = x² − 4",
+       "y = sin x",
+       "x = y² − 2",
+       "y = 3x + 1"
+      ],
+      "correct_index": 2,
+      "answer": "x = y² − 2",
+      "explanation": "ص١٠: x = y² − 2 لأن لكل x قيمتين لـy.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "y = x² − 4",
+        "reason": "y = 3x + 1 خطية وكل x له صورة واحدة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "y = sin x",
+        "reason": "y = x² − 4 دالة تربيعية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "y = 3x + 1",
+        "reason": "y = sin x دالة مثلثية"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في الدالة f(x) = −4x + 3 عندما x < 3 وf(x) = x − 8 عندما 3 < x < 8 وf(x) = 3x + 1 عندما x ≥ 8، فإن f(2):",
+      "source_pages": "page 11",
+      "options": [
+       "3",
+       "−5",
+       "−6",
+       "7"
+      ],
+      "correct_index": 1,
+      "answer": "−5",
+      "explanation": "ص١١: 2 < 3 فـf(2) = −8 + 3 = −5.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "−6 نتيجة 2 − 8 وهي قاعدة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−6",
+        "reason": "7 نتيجة 3x+1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "7",
+        "reason": "3 هي f(3) من القاعدة الأولى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "وفي نفس الدالة f(10):",
+      "source_pages": "page 11",
+      "options": [
+       "31",
+       "2",
+       "−5",
+       "18"
+      ],
+      "correct_index": 0,
+      "answer": "31",
+      "explanation": "ص١١: 10 ≥ 8 فـf(10) = 30 + 1 = 31.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "2 من قاعدة x−8 وهي لا تنطبق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−5",
+        "reason": "−5 هي f(2)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "18",
+        "reason": "18 مش ناتج أي قاعدة هنا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "سرعة الموتوسيكل v(t) = 8t عندما 0 ≤ t < 10 وv(t) = 80 عندما 10 ≤ t < 200، فإن v(150):",
+      "source_pages": "page 11",
+      "options": [
+       "280",
+       "40",
+       "80",
+       "1200"
+      ],
+      "correct_index": 2,
+      "answer": "80",
+      "explanation": "ص١١: 150 في الفترة [10,200[ فـv = 80.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "280",
+        "reason": "1200 من 8×150 وهي قاعدة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "40",
+        "reason": "280 مش من قواعد المسألة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1200",
+        "reason": "40 هي v(210)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "وفي نفس المسألة v(210):",
+      "source_pages": "page 11",
+      "options": [
+       "40",
+       "80",
+       "−40",
+       "0"
+      ],
+      "correct_index": 0,
+      "answer": "40",
+      "explanation": "ص١١: v(210) = −4(210) + 880 = 40.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "80",
+        "reason": "80 للفترة [10,200["
+       },
+       {
+        "option_index": 2,
+        "option_text": "−40",
+        "reason": "الإشارة غلط: −840+880 = 40"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "الزمن داخل الفترة فالقيمة ليست صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مسألة الشركة f(x) = 3x عندما 0 < x ≤ 5000، فإن f(5000):",
+      "source_pages": "page 11",
+      "options": [
+       "10000",
+       "12500",
+       "5000",
+       "15000"
+      ],
+      "correct_index": 3,
+      "answer": "15000",
+      "explanation": "ص١١: 5000 في الفترة الأولى فـf = 3×5000 = 15000.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10000",
+        "reason": "10000 من 2x للفترة التانية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "12500",
+        "reason": "12500 مش ناتج القاعدة الأولى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5000",
+        "reason": "5000 هي x نفسها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "f(10000) في نفس المسألة (f(x) = 2x + 2500 للفترة 5000 < x ≤ 15000):",
+      "source_pages": "page 11",
+      "options": [
+       "20000",
+       "12500",
+       "25000",
+       "22500"
+      ],
+      "correct_index": 3,
+      "answer": "22500",
+      "explanation": "ص١١: f(10000) = 20000 + 2500 = 22500.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "20000",
+        "reason": "20000 من 2x بدون إضافة 2500"
+       },
+       {
+        "option_index": 1,
+        "option_text": "12500",
+        "reason": "12500 من قاعدة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25000",
+        "reason": "25000 مش ناتج القاعدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(x − 2):",
+      "source_pages": "page 12",
+      "options": [
+       "[2, ∞[",
+       "]2, ∞[",
+       "R − {2}",
+       "R"
+      ],
+      "correct_index": 0,
+      "answer": "[2, ∞[",
+      "explanation": "ص١٢: x − 2 ≥ 0 → x ≥ 2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "]2, ∞[",
+        "reason": "القيمة 2 مسموحة لأن الجذر = 0"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R − {2}",
+        "reason": "الاستبعاد يكون للمقام"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R",
+        "reason": "الجذر الزوجي لا يكون مجاله R"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(4 − x):",
+      "source_pages": "page 12",
+      "options": [
+       " ]−∞, 4]",
+       "[4, ∞[",
+       "R − {4}",
+       "[−4, 4]"
+      ],
+      "correct_index": 0,
+      "answer": " ]−∞, 4]",
+      "explanation": "ص١٢: 4 − x ≥ 0 → x ≤ 4.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "[4, ∞[",
+        "reason": "الإشارة معكوسة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R − {4}",
+        "reason": "الاستبعاد للمقام مش للجذر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[−4, 4]",
+        "reason": "المجال مش محدود بـ−4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = ∛(2x − 1):",
+      "source_pages": "page 12",
+      "options": [
+       "R",
+       "[1/2, ∞[",
+       "R − {1/2}",
+       "[2, ∞["
+      ],
+      "correct_index": 0,
+      "answer": "R",
+      "explanation": "ص١٢: دليل الجذر فردي فالمجال R.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "[1/2, ∞[",
+        "reason": "[1/2,∞[ تنطبق على الجذر الزوجي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R − {1/2}",
+        "reason": "الاستبعاد للمقام"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[2, ∞[",
+        "reason": "الشرط مش على 2x"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f₁(x) = 3x − 1 على R وf₂(x) = 2x + 4 على [−2, 3]، فإن مجال (f₁ + f₂):",
+      "source_pages": "page 12",
+      "options": [
+       "[−2, ∞[",
+       "R − {−2}",
+       "[−2, 3]",
+       "R"
+      ],
+      "correct_index": 2,
+      "answer": "[−2, 3]",
+      "explanation": "ص١٢: التقاطع R ∩ [−2,3] = [−2,3].",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[−2, ∞[",
+        "reason": "R مجال f₁ لوحده"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R − {−2}",
+        "reason": "الاتحاد مش التقاطع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R",
+        "reason": "الاستبعاد للمقام مش للجمع"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "(f₁ + f₂)(x) في التدريب السابق:",
+      "source_pages": "page 12",
+      "options": [
+       "5x − 5",
+       "x + 5",
+       "6x + 3",
+       "5x + 3"
+      ],
+      "correct_index": 3,
+      "answer": "5x + 3",
+      "explanation": "ص١٢: (3x−1)+(2x+4) = 5x+3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5x − 5",
+        "reason": "5x−5 ناتج الطرح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "x + 5",
+        "reason": "x+5 مش ناتج الجمع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6x + 3",
+        "reason": "6x من جمع المعاملات غلط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 3x + 1 وg(x) = 2 − x/5، فإن (f∘g)(2):",
+      "source_pages": "page 12",
+      "options": [
+       "7",
+       "6",
+       "5.8",
+       "5.2"
+      ],
+      "correct_index": 2,
+      "answer": "5.8",
+      "explanation": "ص١٢: g(2)=2−0.4=1.6 ثم f(1.6)=3(1.6)+1=5.8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "7",
+        "reason": "5.2 ناتج جمع 3+2.2 غلط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "7 هي f(2) مباشرة بدون تركيب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5.2",
+        "reason": "6 مش ناتج التركيب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في التركيب (g∘f)(x) حيث f(x) = √(x − 3) وg(x) = 4x − 2، فإن (g∘f)(x):",
+      "source_pages": "page 12",
+      "options": [
+       "4√(x−3) + 2",
+       "4√(x − 3) − 2",
+       "4x − 2√(x−3)",
+       "√(4x − 5)"
+      ],
+      "correct_index": 1,
+      "answer": "4√(x − 3) − 2",
+      "explanation": "ص١٢: (g∘f)(x) = 4√(x−3) − 2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4√(x−3) + 2",
+        "reason": "الطرح مش جوه الجذر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4x − 2√(x−3)",
+        "reason": "التركيب مش توزيع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "√(4x − 5)",
+        "reason": "الإشارة غلط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ومنها (g∘f)(3):",
+      "source_pages": "page 12",
+      "options": [
+       "−2",
+       "2",
+       "0",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "−2",
+      "explanation": "ص١٢: √0 = 0 ثم 0 − 2 = −2.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "الإشارة غلط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "2 من 4−2 بدون الجذر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "0 لو حسبنا الجذر غلط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قاعدة اختيار القاعدة في الدالة المعرّفة على أجزاء:",
+      "source_pages": "page 11",
+      "options": [
+       "نختار القاعدة التي تحققها قيمة المدخل",
+       "نختار القاعدة الأولى دائمًا",
+       "نختار القاعدة الأخيرة دائمًا",
+       "نجمع القاعدتين"
+      ],
+      "correct_index": 0,
+      "answer": "نختار القاعدة التي تحققها قيمة المدخل",
+      "explanation": "ص١١: كل قيمة تُعوّض في القاعدة التي تحققها.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "نختار القاعدة الأولى دائمًا",
+        "reason": "الاختيار يعتمد على الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "نختار القاعدة الأخيرة دائمًا",
+        "reason": "الاختيار مش بالترتيب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "نجمع القاعدتين",
+        "reason": "الاختيار مش بالأخير"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مسألة الميكانيكا v(10):",
+      "source_pages": "page 11",
+      "options": [
+       "80",
+       "0",
+       "40",
+       "800"
+      ],
+      "correct_index": 0,
+      "answer": "80",
+      "explanation": "ص١١: 10 في [10,200[ فـv = 80.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "t=10 في الفترة الثانية فالقاعدة 80"
+       },
+       {
+        "option_index": 2,
+        "option_text": "40",
+        "reason": "40 هي v(210)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "800",
+        "reason": "800 من 8×10 وهي قاعدة لا تنطبق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الفرق بين (f∘g)(x) و(f·g)(x):",
+      "source_pages": "page 10",
+      "options": [
+       "لا فرق بينهما",
+       "التركيب للدوال الخطية فقط",
+       "الضرب يحتاج تقاطع المدى",
+       "التركيب تعويض g داخل f والضرب حاصل ضرب القيمتين"
+      ],
+      "correct_index": 3,
+      "answer": "التركيب تعويض g داخل f والضرب حاصل ضرب القيمتين",
+      "explanation": "ص١٠: التركيب z(x)=g(f(x)) أما الضرب f(x)·g(x).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لا فرق بينهما",
+        "reason": "الرمز ∘ مش ×"
+       },
+       {
+        "option_index": 1,
+        "option_text": "التركيب للدوال الخطية فقط",
+        "reason": "الفرق موجود في التعريف"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الضرب يحتاج تقاطع المدى",
+        "reason": "التركيب لأي دالتين بشرط التقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لو f(x) = x + 2 على [−3, a] وg(x) = x² + 2x على [−1, 3]، فإن مجال (f + g):",
+      "source_pages": "page 12",
+      "options": [
+       "R",
+       "[−1, 3]",
+       "[−3, 3]",
+       "[−3, a]"
+      ],
+      "correct_index": 1,
+      "answer": "[−1, 3]",
+      "explanation": "ص١٢: التقاطع [−3,a] ∩ [−1,3] = [−1,3] بشرط a ≥ −1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R",
+        "reason": "[−3,3] لو تجاهلنا مجال g"
+       },
+       {
+        "option_index": 2,
+        "option_text": "[−3, 3]",
+        "reason": "[−3,a] مجال f لوحده"
+       },
+       {
+        "option_index": 3,
+        "option_text": "[−3, a]",
+        "reason": "R مش تقاطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تركيب الدوال عملية إبدالية، أي (f∘g)(x) = (g∘f)(x) دائمًا.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١٠: المثال يوضح اختلاف الناتجين."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في (g∘f)(x) الدالة f هي التي تُطبق أولًا.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٠: g after f."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "شرط تكوين الدالة المركبة أن تقاطع مدى f مع مجال g لا يكون خاليًا.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٠: نص الشرط في الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "(f∘g)(3) حيث f(x) = x² + 6 وg(x) = 3x يساوي 87.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٠: g(3)=9 وf(9)=87."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(4 − x) هو [4, ∞[.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١٢: الشرط 4 − x ≥ 0 يعطي x ≤ 4."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة ∛(2x − 1) هو R.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٢: الجذر الفردي مجاله R."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مسألة الميكانيكا v(150) = 80.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١: 150 في [10,200[ فالقاعدة الثابتة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مسألة الشركة f(10000) = 20000.",
+      "source_pages": "page 11",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١: f(10000) = 2(10000)+2500 = 22500."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "العلاقة x = y² − 2 تمثل y دالة في x.",
+      "source_pages": "page 10",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١٠: لكل x قيمتان لـy."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال (f₁ + f₂) هو تقاطع مجالَي الدالتين.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٢: قاعدة العمليات."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "(g∘f)(x) حيث f(x)=√(x−3) وg(x)=4x−2 تساوي 4√(x−3) − 2.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١٢: تعويض f داخل g."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "القيمة (g∘f)(3) في المثال السابق تساوي 2.",
+      "source_pages": "page 12",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١٢: √0 = 0 فالناتج −2."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الدالة المركبة z = g∘f تتقرأ g ______ f.",
+      "source_pages": "page 10",
+      "options": [],
+      "answers": [
+       "composed"
+      ],
+      "explanation": "ص١٠: g composed f أو g after f."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "(g∘f)(x) = g(______).",
+      "source_pages": "page 10",
+      "options": [],
+      "answers": [
+       "f(x)"
+      ],
+      "explanation": "ص١٠: تعريف التركيب."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "(f∘g)(3) حيث f(x)=x²+6 وg(x)=3x تساوي ______.",
+      "source_pages": "page 10",
+      "options": [],
+      "answers": [
+       "87"
+      ],
+      "explanation": "ص١٠: g(3)=9 ثم f(9)=87."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "القيم التي تحقق (f∘g)(x)=42 في المثال هي ______.",
+      "source_pages": "page 10",
+      "options": [],
+      "answers": [
+       "x = ±2"
+      ],
+      "explanation": "ص١٠: 9x²+6=42."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = √(x − 2) هو ______.",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "[2, ∞["
+      ],
+      "explanation": "ص١٢: x−2 ≥ 0."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = ∛(2x − 1) هو ______.",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "R"
+      ],
+      "explanation": "ص١٢: جذر فردي."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مسألة الميكانيكا v(210) = ______.",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "40"
+      ],
+      "explanation": "ص١١: −4(210)+880."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مسألة الشركة f(5000) = ______.",
+      "source_pages": "page 11",
+      "options": [],
+      "answers": [
+       "15000"
+      ],
+      "explanation": "ص١١: 3×5000."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "(f₁ + f₂)(x) حيث f₁(x)=3x−1 وf₂(x)=2x+4 تساوي ______.",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "5x + 3"
+      ],
+      "explanation": "ص١٢: جمع القاعدتين."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "(g∘f)(x) حيث f(x)=√(x−3) وg(x)=4x−2 تساوي ______.",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "4√(x − 3) − 2"
+      ],
+      "explanation": "ص١٢: تعويض مباشر."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u1-l2-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u1-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت f(x)=x+2 على [−3,a] وg(x)=x²+2x على [−1,3] فمجال (f+g) هو ______.",
+      "source_pages": "page 12",
+      "options": [],
+      "answers": [
+       "[−1, 3]"
+      ],
+      "explanation": "ص١٢: تقاطع المجالين."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال المصنع (g∘f)(80000) = ______ وحدة.",
+      "source_pages": "page 10",
+      "options": [],
+      "answers": [
+       "21500"
+      ],
+      "explanation": "ص١٠: 20000 + 1500."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح بخطوات إزاي نكوّن دالة مركبة من دالتين، واذكر الشرط اللازم.",
+      "source_pages": "page 10",
+      "options": [],
+      "correct_answer": "بنأخذ الدالتين f وg، ونتأكد إن تقاطع مدى f مع مجال g مش خالي. بعدها نكتب z(x) = (g∘f)(x) = g(f(x))، ونعوّض ناتج f داخل قاعدة g. مثال: f(x)=x/4 وg(f)=f+1500، فـ(g∘f)(20000)=g(5000)=6500.",
+      "rubric": [
+       {
+        "criterion": "ذكر الشرط",
+        "points": 2
+       },
+       {
+        "criterion": "الترتيب الصحيح للتعويض",
+        "points": 1
+       },
+       {
+        "criterion": "مثال عددي",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٠: تركيب الدوال."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بيّن إن تركيب الدوال ليس إبداليًا بمثال من الكتاب.",
+      "source_pages": "page 10",
+      "options": [],
+      "correct_answer": "نأخذ f(x)=4x² وg(x)=2x. إذن (f∘g)(x)=4(2x)²=16x²، بينما (g∘f)(x)=2(4x²)=8x². الناتجان مختلفان، فالتركيب ليس إبداليًا.",
+      "rubric": [
+       {
+        "criterion": "حساب (f∘g)",
+        "points": 2
+       },
+       {
+        "criterion": "حساب (g∘f)",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٠: سؤال التفكير."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح إزاي نقيّم دالة معرّفة على أجزاء، وطبّق على f(10) من تدريب ص١١.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "بنشوف قيمة المدخل تقع في أنهي فترة من شروط التعريف، وبعدها نستخدم قاعدة تلك الفترة فقط. في الدالة: f(x)=−4x+3 عند x<3، وf(x)=x−8 عند 3<x<8، وf(x)=3x+1 عند x≥8. وبما أن 10 ≥ 8 فـf(10)=3(10)+1=31.",
+      "rubric": [
+       {
+        "criterion": "تحديد الفترة",
+        "points": 2
+       },
+       {
+        "criterion": "اختيار القاعدة",
+        "points": 1
+       },
+       {
+        "criterion": "الناتج 31",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١: تدريب تقييم الدالة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل مسألة الميكانيكا ص١١: أوجد v(10) وv(150) وv(210) مع بيان القاعدة المستخدمة.",
+      "source_pages": "page 11",
+      "options": [],
+      "correct_answer": "v(10): الزمن 10 في الفترة [10,200[ فـv=80. v(150): في نفس الفترة فـv=80. v(210): في الفترة [200,220] فـv=−4(210)+880=40 سم/ث.",
+      "rubric": [
+       {
+        "criterion": "اختيار القاعدة لكل قيمة",
+        "points": 2
+       },
+       {
+        "criterion": "نتيجة v(10) وv(150) = 80",
+        "points": 1
+       },
+       {
+        "criterion": "نتيجة v(210) = 40",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١: مسألة السرعة."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح إزاي نحدد مجال دالة كسرية، وطبّق على f(x) = (x−1)/(x²+1).",
+      "source_pages": "page 12",
+      "options": [],
+      "correct_answer": "المجال كل الأعداد الحقيقية ما عدا القيم التي تجعل المقام صفرًا. في f(x)=(x−1)/(x²+1) نحل x²+1=0، وليس لها حل حقيقي، فالمقام لا يصفّر أبدًا، إذن المجال = R.",
+      "rubric": [
+       {
+        "criterion": "قاعدة المقام ≠ 0",
+        "points": 2
+       },
+       {
+        "criterion": "حل المعادلة",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة R",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٢: تدريب المجالات."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب (f∘g)(2) و(g∘f)(−3) حيث f(x)=3x+1 وg(x)=2−x/5.",
+      "source_pages": "page 12",
+      "options": [],
+      "correct_answer": "(f∘g)(2): g(2)=2−0.4=1.6 ثم f(1.6)=3(1.6)+1=5.8. (g∘f)(−3): f(−3)=−9+1=−8 ثم g(−8)=2+1.6=3.6.",
+      "rubric": [
+       {
+        "criterion": "ترتيب التعويض",
+        "points": 2
+       },
+       {
+        "criterion": "نتيجة الأولى",
+        "points": 1
+       },
+       {
+        "criterion": "نتيجة الثانية",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٢: تدريب التركيب بالأرقام."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "وضّح الفرق بين (f∘g)(x) و(f·g)(x) بمثال.",
+      "source_pages": "page 10",
+      "options": [],
+      "correct_answer": "(f∘g)(x) تعني تعويض g(x) داخل قاعدة f أي f(g(x))، أما (f·g)(x) فتعني حاصل ضرب القيمتين f(x)·g(x). مثال: f(x)=x²، g(x)=3x → (f∘g)(x)=9x² بينما (f·g)(x)=3x³.",
+      "rubric": [
+       {
+        "criterion": "تعريف التركيب",
+        "points": 2
+       },
+       {
+        "criterion": "تعريف الضرب",
+        "points": 1
+       },
+       {
+        "criterion": "مثال يوضح الفرق",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٠: تعريف التركيب مقابل العمليات."
+     }
+    },
+    {
+     "question_id": "pm2-u1-l2-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u1-l2-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح ليه لازم نتأكد من المجال والمدى قبل التركيب، مستعينًا بمثال المصنع.",
+      "source_pages": "page 10",
+      "options": [],
+      "correct_answer": "لأن التركيب معناه أن ناتج f يصبح مدخلًا لـg، فلازم كل ناتج ممكن لـf يكون داخل مجال g. في مثال المصنع f تعطي عدد الوحدات المصدّرة (5000 أو 20000) وهذه القيم داخلة في مجال g التي تضيف 1500، فكان التركيب ممكنًا وأعطى 6500 و21500.",
+      "rubric": [
+       {
+        "criterion": "ربط ناتج f بمدخل g",
+        "points": 2
+       },
+       {
+        "criterion": "شرط التقاطع",
+        "points": 1
+       },
+       {
+        "criterion": "تطبيق على المثال",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١٠: شرط التركيب ومثال المصنع."
+     }
+    }
+   ]
+  }
+ ]
+}
