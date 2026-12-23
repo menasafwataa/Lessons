@@ -10,6 +10,7 @@
   const termPick = {};   // subjectId -> termId المختار
   let gradeMoreOpen = false;   // «باقي الصفوف» في شاشة اختيار الصف
   let soonOpen = false;        // «مواد بتتجهّز» في الرئيسية
+  let trackSel = 'general';    // المسار المختار: عام / أزهر
   DR._preloading = DR._preloading || {};
   DR._lessonMiss = DR._lessonMiss || {};
 
@@ -69,7 +70,9 @@
   DR.screens.grades = function () {
     const st = S.state;
     const country = currentCountry();
-    const grades = country ? country.grades : [];
+    const tracks = (window.STRUCTURE && STRUCTURE.TRACKS) || [];
+    const allGradesOfCountry = country ? country.grades : [];
+    const grades = allGradesOfCountry.filter(function (g) { return (g.track || 'general') === trackSel; });
     const multi = (C.selectableCountries || []).length > 1;
 
     let html = '<div class="screen">' +
@@ -82,19 +85,28 @@
         ? '<button class="country-chip" data-act="open-countries">' + (country.icon || '🌍') + ' ' + esc(country.name) + ' <i>تغيير الدولة</i></button>'
         : '') +
       DR.offlineChip() +
+      (tracks.length > 1
+        ? '<div class="track-row">' + tracks.map(function (t) {
+            return '<button class="track-chip' + (t.id === trackSel ? ' cur' : '') + '" data-act="pick-track" data-track="' + t.id + '">' +
+              (t.icon || '') + ' ' + esc(t.name) + '</button>';
+          }).join('') + '</div>' +
+          '<p class="track-note">' + esc(((tracks.filter(function (t) { return t.id === trackSel; })[0]) || {}).note || '') + '</p>'
+        : '') +
       '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>';
 
     function tile(g) {
       const cur = st.gradeId === g.id;
       const ready = g.subjects.filter(s => s.ready);
-      return '<button class="grade-tile' + (cur ? ' cur' : '') + (ready.length ? '' : ' soon') + '" ' +
-        'data-act="pick-grade" data-id="' + g.id + '" data-ready="' + (ready.length ? '1' : '0') + '" style="--c:' + g.color + '">' +
+      const azhar = g.track === 'azhar';
+      const openable = ready.length > 0 || azhar;
+      return '<button class="grade-tile' + (cur ? ' cur' : '') + (openable ? '' : ' soon') + '" ' +
+        'data-act="pick-grade" data-id="' + g.id + '" data-ready="' + (openable ? '1' : '0') + '" style="--c:' + g.color + '">' +
         '<span class="g-ico">' + g.icon + '</span>' +
         '<span class="g-name">' + esc(g.name) + '</span>' +
         (ready.length
           ? '<span class="g-meta">' + DR.plural(ready.length, 'مادة واحدة جاهزة', 'مادتان جاهزتان', 'مواد جاهزة', 'مادة جاهزة') + '</span>'
           : '<span class="g-meta">' + g.subjects.length + ' مواد</span>' +
-            '<span class="g-meta" style="background:#eef2ff;color:#4338ca;border-radius:999px;padding:2px 8px;font-size:11px">قريبًا</span>') +
+            '<span class="g-meta ' + (azhar ? 'g-meta-az' : '') + '">' + (azhar ? 'مش منشور' : 'قريبًا') + '</span>') +
         (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +
         '</button>';
     }
@@ -139,6 +151,7 @@
       return;
     }
     S.setGrade(id);
+    if (g.track === 'azhar') { DR.go('/azhar/' + id); return; }
     const readyTerms = DR.gradeTerms(g).filter(function (t) { return t.ready; });
     if (readyTerms.length > 1) { S.setTerm(''); DR.go('/terms'); }
     else { S.setTerm(readyTerms.length ? readyTerms[0].id : ''); DR.go('/home'); }
@@ -147,6 +160,74 @@
   DR.actions['toggle-grade-more'] = function () {
     gradeMoreOpen = !gradeMoreOpen;
     DR.render();
+  };
+
+  DR.actions['pick-track'] = function (el) {
+    const id = el.getAttribute('data-track');
+    if (!id || id === trackSel) return;
+    trackSel = id;
+    const g = C.gradeById[S.state.gradeId];
+    if (g && (g.track || 'general') !== id) S.setGrade('');
+    DR.render();
+  };
+
+  /* ---------------- منهج الأزهر: مواد الصف وخططها ---------------- */
+  function planUnits(plan) {
+    const units = (plan && plan.units) || [];
+    if (!units.length) return '';
+    let out = '<div class="plan-units">';
+    units.forEach(function (u, i) {
+      const lessons = u.lessons || [];
+      out += '<div class="plan-unit">' +
+        '<div class="pu-h"><b>' + esc(u.title || ('الوحدة ' + (i + 1))) + '</b>' +
+        (lessons.length ? '<span>' + DR.plural(lessons.length, 'درس واحد', 'درسان', 'دروس', 'درس') + '</span>' : '') + '</div>' +
+        (lessons.length ? '<ul class="pu-l">' + lessons.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : '') +
+        (u.note ? '<p class="pu-n">' + esc(u.note) + '</p>' : '') +
+        '</div>';
+    });
+    return out + '</div>';
+  }
+
+  function planBlock(sub, plan) {
+    const units = (plan && plan.units) || [];
+    let html = '<section class="card plan-card">' +
+      '<div class="pc-h"><span class="soon-chip big">مش منشور من الأزهر</span>' +
+      '<b>' + esc(sub.name) + '</b></div>' +
+      '<p class="pc-r">' + esc(plan.reason || 'المحتوى مش منشور من الأزهر لحد الآن.') + '</p>' +
+      (units.length
+        ? '<p class="pc-m">الخطة فيها ' + DR.plural(units.length, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' — دي وحدات الخطة زي ما هي، من غير دروس منشورة.</p>'
+        : '') +
+      (plan.source ? '<p class="pc-s">المصدر: خطة توزيع مقررات الأزهر ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م — ' + esc(plan.source) + '</p>' : '') +
+      (plan.note ? '<p class="pc-s">' + esc(plan.note) + '</p>' : '') +
+      '</section>' + planUnits(plan);
+    return html;
+  }
+
+  DR.screens.azhar = function (gradeId) {
+    const g = C.gradeById[gradeId];
+    if (!g) return '';
+    const subs = g.subjects || [];
+    const withUnits = subs.filter(function (s) { return s.plan && (s.plan.units || []).length; }).length;
+    let html = '<div class="screen">' +
+      DR.topbar({ title: g.name, sub: 'منهج الأزهر — الترم الأول' }) +
+      '<div class="pad">' +
+      '<section class="card hero"><div class="hero-t"><b>' + esc(g.name) + '</b>' +
+      '<span>' + DR.plural(subs.length, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' في الخطة · ' +
+      DR.plural(withUnits, 'مادة واحدة اتقرأت وحداتها', 'مادتان اتقرأت وحداتهما', 'مواد اتقرأت وحداتها', 'مادة اتقرأت وحداتها') + '</span>' +
+      '<span class="hero-hint">مبني على خطط توزيع مقررات الأزهر ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م. اللي مش منشور من الأزهر مكتوب جنبه السبب — مفيش دروس فاضية.</span>' +
+      '</div></section>';
+
+    subs.forEach(function (sub) {
+      const units = (sub.plan && sub.plan.units) || [];
+      html += '<a class="card subj" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
+        '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
+        '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
+        '<span>' + (units.length ? DR.plural(units.length, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') : 'الخطة بدون وحدات') + '</span></span>' +
+        '<span class="soon-chip">مش منشور</span></a>';
+    });
+
+    html += '</div></div>';
+    return html;
   };
 
   DR.actions['go-settings'] = function () { DR.go('/settings'); };
@@ -341,10 +422,14 @@
       (sub.ready ? DR.ring(pct, 64) : '') +
       '<div class="subj-stats">' + (sub.ready
         ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
-        : 'المنهج قيد التجهيز') + '</div>' +
+        : (sub.plan
+            ? 'مش منشور من الأزهر · ' + (((sub.plan.units || []).length) ? DR.plural((sub.plan.units || []).length, 'وحدة واحدة في الخطة', 'وحدتان في الخطة', 'وحدات في الخطة', 'وحدة في الخطة') : 'الخطة بدون وحدات')
+            : 'المنهج قيد التجهيز')) + '</div>' +
       '</section>';
 
-    if (!sub.ready) {
+    if (sub.plan) {
+      html += planBlock(sub, sub.plan);
+    } else if (!sub.ready) {
       const readyInGrade = grade.subjects.filter(s => s.ready);
       html += '<div class="card empty big"><span class="e-ico">🚧</span>' +
         '<b>منهج ' + esc(sub.name) + ' قيد التجهيز</b>' +

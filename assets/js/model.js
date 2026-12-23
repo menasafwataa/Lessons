@@ -120,6 +120,7 @@
         return {
           id: cid + '-' + g.id, rawId: g.id, countryId: cid,
           name: g.name, stage: g.stage, icon: g.icon, color: g.color,
+          track: g.track || 'general',
           subjects: [], stats: emptyStats(), hasContent: false
         };
       });
@@ -134,6 +135,12 @@
             name: name, icon: meta.icon, color: meta.color,
             terms: [], stats: emptyStats(), ready: false, hasContent: false
           };
+          // خطة الأزهر: الوحدات من خطط المقررات الرسمية، واللي مش منشور بيبان بسببه
+          const plan = (ST.AZHAR_PLAN || {})[grade.rawId];
+          if (plan && plan[name]) {
+            subject.plan = plan[name];
+            subject.missing = !!plan[name].missing;
+          }
           grade.subjects.push(subject);
           subjectsById[subject.id] = subject;
         });
@@ -207,6 +214,7 @@
     });
 
     C.countries = countries;
+    C.tracks = ST.TRACKS || [];
     C.countryById = countryById;
     C.selectableCountries = countries.filter(function (c) { return c.hasContent; });
     C.grades = allGrades;
