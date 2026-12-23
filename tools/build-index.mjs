@@ -182,6 +182,17 @@ function termStats(file) {
       }
     }
   }
+  /* بنك امتحانات الشهور والسنين السابقة: بيُقرأ من past-exams.json جانب ملف الترم،
+     ومش داخل في stats.exams (ده عدّاد امتحانات الدروس اللي الطالب بيشوفه في الدرس). */
+  const bankPath = path.join(ROOT, String(file).replace(/\.json$/, ''), 'past-exams.json');
+  if (fs.existsSync(bankPath)) {
+    try {
+      const bk = JSON.parse(readText(bankPath) ?? '');
+      const arr = Array.isArray(bk.exams) ? bk.exams : [];
+      stats.bankExams = arr.length;
+      stats.bankQuestions = arr.reduce((n, e) => n + (Array.isArray(e.questions) ? e.questions.length : 0), 0);
+    } catch (e) { /* ملف بنك مش مقروء: مش بنوقف البناء */ }
+  }
   return stats;
 }
 
@@ -226,12 +237,14 @@ function scanTree() {
 const tree = scanTree();
 const added = [];
   const NAME_CHANGES = [];
-const zero = () => ({ units: 0, lessons: 0, ready: 0, questions: 0, exams: 0, extraExams: 0, extraLessons: 0 });
+const zero = () => ({ units: 0, lessons: 0, ready: 0, questions: 0, exams: 0, extraExams: 0, extraLessons: 0, bankExams: 0, bankQuestions: 0 });
 const addStats = (a, b) => ({
   units: a.units + b.units, lessons: a.lessons + b.lessons, ready: a.ready + b.ready,
   questions: a.questions + b.questions, exams: a.exams + b.exams,
   extraExams: (a.extraExams || 0) + (b.extraExams || 0),
-  extraLessons: (a.extraLessons || 0) + (b.extraLessons || 0)
+  extraLessons: (a.extraLessons || 0) + (b.extraLessons || 0),
+  bankExams: (a.bankExams || 0) + (b.bankExams || 0),
+  bankQuestions: (a.bankQuestions || 0) + (b.bankQuestions || 0)
 });
 
 for (const country of base.countries || []) {
@@ -396,7 +409,7 @@ if (CHECK) {
   console.log(`المواد المسجلة: ${subsCount} · الجديدة: ${newSubs}`);
   if (!idxChanged) console.log('index.json ما اتلمسش (محتواه زي ما هو)');
   if (!metaChanged) console.log('_meta.json ما اتلمسش (محتواه زي ما هو)');
-  console.log(`TOTAL: ${tot.questions} سؤال · ${tot.ready} درس جاهز`);
+  console.log(`TOTAL: ${tot.questions} سؤال · ${tot.ready} درس جاهز · ${tot.exams || 0} امتحان درس · ${tot.bankExams || 0} امتحان بنك`);
   for (const country of base.countries || []) {
     for (const g of country.grades || []) {
       const s = g.stats || zero();
