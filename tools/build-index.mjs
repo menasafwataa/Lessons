@@ -154,7 +154,7 @@ function termStats(file) {
   const p = path.join(ROOT, file);
   if (!fs.existsSync(p)) return null;
   let d;
-  try { d = JSON.parse(readText(p) ?? ''); } catch (e) { return null; }
+  try { d = JSON.parse(readText(p) ?? ''); } catch (e) { throw new Error('JSON مكسور في ' + file + ' — البناء وقف وما كتبش الفهرس: ' + e.message); }
   const units = (d.term && d.term.units) || d.units || [];
   const stats = { units: units.length, lessons: 0, ready: 0, questions: 0, exams: 0 };
   for (const u of units) {
