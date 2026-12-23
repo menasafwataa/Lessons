@@ -427,7 +427,7 @@
             : 'المنهج قيد التجهيز')) + '</div>' +
       '</section>';
 
-    if (sub.plan) {
+    if (sub.plan && !sub.ready) {
       html += planBlock(sub, sub.plan);
     } else if (!sub.ready) {
       const readyInGrade = grade.subjects.filter(s => s.ready);
