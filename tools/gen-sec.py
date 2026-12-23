@@ -20,6 +20,8 @@ SUBJECT_DIRS = {
     'math': 'الرياضيات', 'math-en': 'Mathematics', 'integrated-science': 'العلوم المتكاملة', 'integrated-science-en': 'Integrated Science',
     'pure-math-en': 'Pure Mathematics', 'general-math-en': 'General Mathematics', 'applied-math-en': 'Applied Mathematics',
     'physics-en': 'Physics', 'chemistry-en': 'Chemistry', 'biology-en': 'Biology', 'statistics-en': 'Statistics',
+    'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء', 'statistics': 'الإحصاء',
+    'pure-math': 'الرياضيات البحتة', 'applied-math': 'الرياضيات التطبيقية',
     'history': 'التاريخ', 'geography': 'جغرافيا التنمية', 'political-geography': 'الجغرافيا السياسية',
     'philosophy': 'الفلسفة والمنطق', 'psychology-sociology': 'علم النفس والاجتماع',
     'citizenship': 'المواطنة وحقوق الإنسان', 'national-education': 'التربية الوطنية',
