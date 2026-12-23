@@ -1,0 +1,2635 @@
+{
+ "format_version": "4.0",
+ "id": "ict3-l6",
+ "unit": "u2",
+ "order": 1,
+ "type": "درس",
+ "title": "التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+ "concept": "الدرس السادس: التنبؤ والبيانات السابقة والنمط، والفرق بين البرمجة التقليدية ونموذج الذكاء الاصطناعي، والنموذج الخطي y = w × x + b ودالة predict_grade.",
+ "objectives": [
+  "يوضح معنى التنبؤ والبيانات السابقة والنمط.",
+  "يميز بين البرمجة التقليدية ونموذج الذكاء الاصطناعي.",
+  "يفسر النموذج الخطي ومعاني رموزه.",
+  "يكتب دالة تنبؤ بسيطة بلغة Python.",
+  "يحسب القيمة المتوقعة من معادلة خطية."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/prep3/ict/term1/ict3-l6.json",
+ "page_book": 65,
+ "source_pages": [
+  65,
+  68,
+  69,
+  70,
+  72,
+  75
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 65,
+   "body": [
+    "نتعلم في هذا الدرس التنبؤ Prediction باستخدام نموذج الذكاء الاصطناعي: معنى التنبؤ والبيانات السابقة والنمط، والفرق بين البرمجة التقليدية ونموذج الذكاء الاصطناعي.",
+    "ونتعلم النموذج الخطي y = w × x + b ومعنى كل رمز فيه، ونكتب دالة predict_grade(x) تتوقع الدرجة من عدد ساعات المذاكرة."
+   ]
+  },
+  {
+   "heading": "البرمجة التقليدية ونموذج الذكاء الاصطناعي",
+   "page": 68,
+   "body": [
+    "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا، ويحلل البيانات التاريخية ليكتشف الأنماط المخفية ويتوقع النتائج المستقبلية.",
+    "ومن الفروق: البرنامج التقليدي لا يتعلم من البيانات ولا يتحسن مع الوقت، ونموذج الذكاء الاصطناعي يتعلم من البيانات ويحسن أداءه مع الوقت، والآلة الحاسبة ليست مثالًا على نموذج الذكاء الاصطناعي لأنها تنفذ أوامر ثابتة."
+   ]
+  },
+  {
+   "heading": "التنبؤ والبيانات السابقة والنمط",
+   "page": 69,
+   "body": [
+    "التنبؤ هو توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط معين، والبيانات السابقة تعني معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ.",
+    "والنمط Pattern هو قانون أو علاقة متكررة بين البيانات، وتوقع الدرجات بناءً على ساعات المذاكرة تطبيق للتنبؤ في الذكاء الاصطناعي."
+   ]
+  },
+  {
+   "heading": "النموذج الخطي y = w × x + b",
+   "page": 70,
+   "body": [
+    "النموذج الخطي يستخدم المعادلة الرياضية y = w × x + b، حيث x هو المدخل (مثل عدد ساعات المذاكرة) و y هو القيمة المتوقعة (مثل الدرجة المتوقعة).",
+    "والقيمة w تمثل مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، والقيمة b تُسمى الانحياز Bias وهي الدرجة عندما x = 0، فإذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما لا يذاكر، وإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات.",
+    "وفي النموذج الخطي إذا زادت ساعات المذاكرة بمقدار 1 تزيد الدرجة بمقدار ثابت w، وكلما زادت ساعات المذاكرة زادت الدرجة في النموذج."
+   ]
+  },
+  {
+   "heading": "دالة predict_grade والخطوات",
+   "page": 70,
+   "body": [
+    "خطوات التنبؤ: تعريف النموذج بمعادلة، وتحديد قيم w و b، وتطبيق المعادلة، وإرجاع النتيجة، واختبار النموذج، وعرض النتيجة.",
+    "والكود: def predict_grade(x): ثم m = 5 ثم b = 10 ثم y = m * x + b ثم return y، ثم hours = 3 ثم grade = predict_grade(hours) ثم طباعة عدد ساعات المذاكرة والدرجة المتوقعة. والناتج: عدد ساعات المذاكرة 3 والدرجة المتوقعة 25."
+   ]
+  },
+  {
+   "heading": "تطبيقات التنبؤ وأمثلته",
+   "page": 72,
+   "body": [
+    "من أمثلة التنبؤ: توقع درجة الطالب من عدد ساعات المذاكرة، وتوقع نتائج أخرى بناءً على بيانات سابقة ونمط متكرر.",
+    "والمهم في النموذج أنه قابل للتجربة: نغيّر قيمة المدخل x فنحصل على قيمة متوقعة مختلفة، ويمكن اختبار النموذج بمقارنة نتائجه بالواقع لتحسين قيم w و b."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 75,
+   "body": [
+    "تعلمنا الفرق بين البرمجة التقليدية (أوامر ثابتة يكتبها المبرمج) ونموذج الذكاء الاصطناعي (يتعلم من البيانات ويحسن أداءه مع الوقت).",
+    "وتعلمنا أن التنبؤ توقع قيمة غير معروفة بناءً على بيانات سابقة ونمط، وأن النمط قانون أو علاقة متكررة بين البيانات.",
+    "وتعلمنا النموذج الخطي y = w × x + b ومعنى w (الزيادة لكل وحدة) و b (الانحياز أي القيمة عند x = 0)، وكتبنا دالة predict_grade(x) وحسبنا الدرجة المتوقعة لثلاث ساعات مذاكرة = 25."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "البرمجة التقليدية تعتمد على:",
+   "options": [
+    "أوامر ثابتة يكتبها المبرمج خطوة بخطوة",
+    "التعلم من البيانات",
+    "الأنماط المخفية",
+    "الشبكات العصبية"
+   ],
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "أوامر ثابتة يكتبها المبرمج خطوة بخطوة"
+  },
+  {
+   "type": "mcq",
+   "question": "نموذج الذكاء الاصطناعي:",
+   "options": [
+    "يحتاج لكتابة كل قاعدة يدويًا",
+    "يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا",
+    "لا يحتاج بيانات",
+    "لا يتغير أبدًا"
+   ],
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا"
+  },
+  {
+   "type": "mcq",
+   "question": "البرنامج التقليدي بالنسبة للتعلم من البيانات:",
+   "options": [
+    "يتعلم منها ويحسن أداءه",
+    "يتعلم منها مرة واحدة",
+    "لا يتعلم منها ولا يتحسن مع الوقت",
+    "يتعلم منها بعد سنة"
+   ],
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لا يتعلم منها ولا يتحسن مع الوقت"
+  },
+  {
+   "type": "mcq",
+   "question": "نموذج الذكاء الاصطناعي مع الوقت:",
+   "options": [
+    "يسوء أداؤه",
+    "لا يتغير",
+    "يتوقف",
+    "يحسن أداءه"
+   ],
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "يحسن أداءه"
+  },
+  {
+   "type": "mcq",
+   "question": "التنبؤ هو:",
+   "options": [
+    "توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط",
+    "تسجيل البيانات القديمة",
+    "حذف البيانات",
+    "طباعة البيانات"
+   ],
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط"
+  },
+  {
+   "type": "mcq",
+   "question": "البيانات السابقة تعني:",
+   "options": [
+    "بيانات مستقبلية",
+    "معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ",
+    "بيانات محذوفة",
+    "بيانات غير صحيحة"
+   ],
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ"
+  },
+  {
+   "type": "mcq",
+   "question": "النمط Pattern هو:",
+   "options": [
+    "خطأ في البيانات",
+    "قيمة ثابتة",
+    "قانون أو علاقة متكررة بين البيانات",
+    "اسم برنامج"
+   ],
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "قانون أو علاقة متكررة بين البيانات"
+  },
+  {
+   "type": "mcq",
+   "question": "توقع الدرجات بناءً على ساعات المذاكرة يُعد:",
+   "options": [
+    "برمجة تقليدية فقط",
+    "خطأ برمجي",
+    "نوعًا من قواعد البيانات",
+    "تطبيقًا للتنبؤ في الذكاء الاصطناعي"
+   ],
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "تطبيقًا للتنبؤ في الذكاء الاصطناعي"
+  },
+  {
+   "type": "mcq",
+   "question": "المعادلة الرياضية للنموذج الخطي في الدرس:",
+   "options": [
+    "y = w × x + b",
+    "y = x + b",
+    "y = w + x",
+    "y = w × b"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "y = w × x + b"
+  },
+  {
+   "type": "mcq",
+   "question": "في المعادلة y = w × x + b فإن x يمثل:",
+   "options": [
+    "الدرجة المتوقعة",
+    "المدخل مثل عدد ساعات المذاكرة",
+    "الانحياز",
+    "مقدار الزيادة"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "المدخل مثل عدد ساعات المذاكرة"
+  },
+  {
+   "type": "mcq",
+   "question": "في المعادلة y = w × x + b فإن y يمثل:",
+   "options": [
+    "عدد الساعات",
+    "الانحياز",
+    "القيمة المتوقعة مثل الدرجة",
+    "معامل الزيادة"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "القيمة المتوقعة مثل الدرجة"
+  },
+  {
+   "type": "mcq",
+   "question": "القيمة w في النموذج الخطي تمثل:",
+   "options": [
+    "الدرجة عند x = 0",
+    "عدد الساعات",
+    "اسم الدالة",
+    "مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية"
+  },
+  {
+   "type": "mcq",
+   "question": "القيمة b في النموذج الخطي تُسمى:",
+   "options": [
+    "الانحياز Bias",
+    "المدخل",
+    "النمط",
+    "التنبؤ"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "الانحياز Bias"
+  },
+  {
+   "type": "mcq",
+   "question": "الانحياز b يمثل:",
+   "options": [
+    "الدرجة عندما x = 10",
+    "الدرجة عندما x = 0",
+    "مقدار الزيادة لكل ساعة",
+    "عدد ساعات المذاكرة"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "الدرجة عندما x = 0"
+  },
+  {
+   "type": "mcq",
+   "question": "إذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما:",
+   "options": [
+    "يذاكر ساعة واحدة",
+    "يذاكر 4 ساعات",
+    "لا يذاكر (x = 0)",
+    "يذاكر 10 ساعات"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لا يذاكر (x = 0)"
+  },
+  {
+   "type": "mcq",
+   "question": "إذا كانت w = 5 فإن كل ساعة مذاكرة تعادل:",
+   "options": [
+    "10 درجات",
+    "40 درجة",
+    "25 درجة",
+    "5 درجات"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "5 درجات"
+  },
+  {
+   "type": "mcq",
+   "question": "في النموذج الخطي إذا زادت ساعات المذاكرة بمقدار 1 فإن الدرجة تزيد بمقدار:",
+   "options": [
+    "ثابت w",
+    "متغير عشوائي",
+    "صفر",
+    "b"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "ثابت w"
+  },
+  {
+   "type": "mcq",
+   "question": "في النموذج الخطي كلما زادت ساعات المذاكرة فإن الدرجة:",
+   "options": [
+    "تقل",
+    "تزيد",
+    "تثبت",
+    "تصبح صفرًا"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تزيد"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم الدالة التي تتوقع الدرجة في الدرس:",
+   "options": [
+    "circle_area",
+    "add_numbers",
+    "predict_grade",
+    "try_except"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "predict_grade"
+  },
+  {
+   "type": "mcq",
+   "question": "دالة predict_grade(x) تُرجع:",
+   "options": [
+    "عدد ساعات المذاكرة",
+    "قيمة π",
+    "رسالة خطأ",
+    "الدرجة المتوقعة بناءً على عدد ساعات المذاكرة"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "الدرجة المتوقعة بناءً على عدد ساعات المذاكرة"
+  },
+  {
+   "type": "mcq",
+   "question": "في كود الدالة predict_grade، قيمة m =",
+   "options": [
+    "5",
+    "10",
+    "3",
+    "25"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "5"
+  },
+  {
+   "type": "mcq",
+   "question": "في كود الدالة predict_grade، قيمة b =",
+   "options": [
+    "5",
+    "10",
+    "3",
+    "25"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "10"
+  },
+  {
+   "type": "mcq",
+   "question": "المعادلة داخل دالة predict_grade هي:",
+   "options": [
+    "y = m + x + b",
+    "y = m * b",
+    "y = m * x + b",
+    "y = x / m"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "y = m * x + b"
+  },
+  {
+   "type": "mcq",
+   "question": "عند hours = 3 في الدرس، الدرجة المتوقعة هي:",
+   "options": [
+    "15",
+    "30",
+    "40",
+    "25"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "25"
+  },
+  {
+   "type": "mcq",
+   "question": "الآلة الحاسبة بالنسبة لنماذج الذكاء الاصطناعي:",
+   "options": [
+    "ليست مثالًا على نموذج ذكاء اصطناعي",
+    "مثال أساسي على نموذج ذكاء اصطناعي",
+    "نموذج تعلم عميق",
+    "شبكة عصبية"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict3-l6-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "ليست مثالًا على نموذج ذكاء اصطناعي"
+  },
+  {
+   "type": "mcq",
+   "question": "نموذج الذكاء الاصطناعي يحلل البيانات التاريخية لـ:",
+   "options": [
+    "يحذف البيانات القديمة",
+    "يكتشف الأنماط المخفية ويتوقع النتائج المستقبلية",
+    "يطبع البيانات",
+    "يخزن الصور"
+   ],
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "يكتشف الأنماط المخفية ويتوقع النتائج المستقبلية"
+  },
+  {
+   "type": "mcq",
+   "question": "من خطوات التنبؤ في الدرس:",
+   "options": [
+    "حذف النموذج",
+    "طباعة البيانات فقط",
+    "تعريف النموذج وتطبيق المعادلة وإرجاع النتيجة واختبار النموذج",
+    "إغلاق البرنامج"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "تعريف النموذج وتطبيق المعادلة وإرجاع النتيجة واختبار النموذج"
+  },
+  {
+   "type": "mcq",
+   "question": "إذا كان عدد ساعات المذاكرة صفرًا في النموذج y = 10x + 40 فالدرجة المتوقعة:",
+   "options": [
+    "0",
+    "10",
+    "50",
+    "40"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "40"
+  },
+  {
+   "type": "tf",
+   "question": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "نموذج الذكاء الاصطناعي يحتاج لكتابة كل القواعد يدويًا.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "البرنامج التقليدي يتعلم من البيانات ويحسن أداءه مع الوقت.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: نموذج الذكاء الاصطناعي هو الذي يتعلم ويحسن أداءه.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "التنبؤ هو توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "النمط هو قانون أو علاقة متكررة بين البيانات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "النموذج الخطي يستخدم المعادلة y = w × x + b.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في المعادلة y = w × x + b فإن x يمثل الدرجة المتوقعة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: x هو المدخل مثل عدد ساعات المذاكرة، وy هي الدرجة المتوقعة.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "القيمة b تُسمى الانحياز وهي الدرجة عندما x = 0.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "إذا كانت w = 5 فإن كل ساعة مذاكرة تعادل 10 درجات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: كل ساعة تعادل 5 درجات.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "كلما زادت ساعات المذاكرة زادت الدرجة في النموذج الخطي.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الآلة الحاسبة تُعد مثالًا على نموذج الذكاء الاصطناعي.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: الآلة الحاسبة تنفذ أوامر ثابتة وليست نموذج ذكاء اصطناعي.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict3-l6-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "دالة predict_grade(x) تُرجع الدرجة المتوقعة بناءً على ساعات المذاكرة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "البرمجة التقليدية تعتمد على أوامر ...... يكتبها المبرمج.",
+   "options": [],
+   "answers": [
+    "ثابتة"
+   ],
+   "answer": "ثابتة",
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "id": "ict3-l6-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "التنبؤ هو توقع قيمة غير معروفة بناءً على بيانات ...... ونمط.",
+   "options": [],
+   "answers": [
+    "سابقة"
+   ],
+   "answer": "سابقة",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "النمط هو قانون أو علاقة ...... بين البيانات.",
+   "options": [],
+   "answers": [
+    "متكررة"
+   ],
+   "answer": "متكررة",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict3-l6-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "النموذج الخطي: y = w × x + ...... .",
+   "options": [],
+   "answers": [
+    "b"
+   ],
+   "answer": "b",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "القيمة w تمثل مقدار ...... الدرجة لكل ساعة مذاكرة إضافية.",
+   "options": [],
+   "answers": [
+    "زيادة"
+   ],
+   "answer": "زيادة",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "القيمة b تُسمى ...... (Bias).",
+   "options": [],
+   "answers": [
+    "الانحياز"
+   ],
+   "answer": "الانحياز",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الانحياز هو الدرجة عندما x = ...... .",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "answer": "0",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "اسم الدالة التي تتوقع الدرجة في الدرس هو ...... .",
+   "options": [],
+   "answers": [
+    "predict_grade"
+   ],
+   "answer": "predict_grade",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "في الدالة predict_grade قيمة m = ...... .",
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "answer": "5",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "في الدالة predict_grade قيمة b = ...... .",
+   "options": [],
+   "answers": [
+    "10"
+   ],
+   "answer": "10",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "عند hours = 3 تكون الدرجة المتوقعة ...... .",
+   "options": [],
+   "answers": [
+    "25"
+   ],
+   "answer": "25",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المعادلة y = 10x + 40 تعني أن الطالب يحصل على ...... درجة إذا لم يذاكر.",
+   "options": [],
+   "answers": [
+    "40"
+   ],
+   "answer": "40",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict3-l6-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "فرّق بين البرمجة التقليدية ونموذج الذكاء الاصطناعي.",
+   "options": [],
+   "correct_answer": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تتحسن مع الوقت، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا، ويحلل البيانات التاريخية ليكتشف الأنماط المخفية ويتوقع النتائج المستقبلية، ويحسن أداءه مع الوقت.",
+   "answer": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تتحسن مع الوقت، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا، ويحلل البيانات التاريخية ليكتشف الأنماط المخفية ويتوقع النتائج المستقبلية، ويحسن أداءه مع الوقت.",
+   "explanation": "من ص٦٨.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما التنبؤ؟ وما البيانات السابقة؟ وما النمط؟",
+   "options": [],
+   "correct_answer": "التنبؤ توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط معين. والبيانات السابقة معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ. والنمط قانون أو علاقة متكررة بين البيانات.",
+   "answer": "التنبؤ توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط معين. والبيانات السابقة معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ. والنمط قانون أو علاقة متكررة بين البيانات.",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح النموذج الخطي y = w × x + b ومعنى كل رمز.",
+   "options": [],
+   "correct_answer": "x هو المدخل مثل عدد ساعات المذاكرة، وy القيمة المتوقعة مثل الدرجة، وw مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، وb الانحياز وهو الدرجة عندما x = 0. فإذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما لا يذاكر، وإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات.",
+   "answer": "x هو المدخل مثل عدد ساعات المذاكرة، وy القيمة المتوقعة مثل الدرجة، وw مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، وb الانحياز وهو الدرجة عندما x = 0. فإذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما لا يذاكر، وإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات.",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اكتب دالة predict_grade(x) واحسب الدرجة المتوقعة لثلاث ساعات مذاكرة.",
+   "options": [],
+   "correct_answer": "def predict_grade(x): ثم m = 5 ثم b = 10 ثم y = m * x + b ثم return y، ثم hours = 3 ثم grade = predict_grade(hours) ثم طباعة النتيجة. وبالتعويض: y = 5 × 3 + 10 = 25، فالدرجة المتوقعة 25.",
+   "answer": "def predict_grade(x): ثم m = 5 ثم b = 10 ثم y = m * x + b ثم return y، ثم hours = 3 ثم grade = predict_grade(hours) ثم طباعة النتيجة. وبالتعويض: y = 5 × 3 + 10 = 25، فالدرجة المتوقعة 25.",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر خطوات التنبؤ باستخدام نموذج الذكاء الاصطناعي في الدرس.",
+   "options": [],
+   "correct_answer": "تعريف النموذج بمعادلة، وتحديد قيم w و b، وتطبيق المعادلة، وإرجاع النتيجة، واختبار النموذج، وعرض النتيجة.",
+   "answer": "تعريف النموذج بمعادلة، وتحديد قيم w و b، وتطبيق المعادلة، وإرجاع النتيجة، واختبار النموذج، وعرض النتيجة.",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "لماذا لا تُعد الآلة الحاسبة نموذج ذكاء اصطناعي؟",
+   "options": [],
+   "correct_answer": "لأن الآلة الحاسبة تنفذ أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تكتشف أنماطًا، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ويحسن أداءه مع الوقت.",
+   "answer": "لأن الآلة الحاسبة تنفذ أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تكتشف أنماطًا، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ويحسن أداءه مع الوقت.",
+   "explanation": "من ص٦٨ و٧٥.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح معنى w و b بمثال رقمي.",
+   "options": [],
+   "correct_answer": "w مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، فإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات. وb الانحياز وهو الدرجة عندما x = 0، ففي المعادلة y = 10x + 40 يكون b = 40 أي أن الطالب يحصل على 40 درجة إذا لم يذاكر.",
+   "answer": "w مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، فإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات. وb الانحياز وهو الدرجة عندما x = 0، ففي المعادلة y = 10x + 40 يكون b = 40 أي أن الطالب يحصل على 40 درجة إذا لم يذاكر.",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "كيف يتوقع نموذج الذكاء الاصطناعي النتائج المستقبلية؟",
+   "options": [],
+   "correct_answer": "يحلل البيانات التاريخية لاكتشاف الأنماط المخفية فيها، ثم يستخدم هذه الأنماط في نموذج رياضي مثل y = w × x + b ليتوقع قيمة غير معروفة، ويحسن أداءه كلما تعلم من بيانات أكثر.",
+   "answer": "يحلل البيانات التاريخية لاكتشاف الأنماط المخفية فيها، ثم يستخدم هذه الأنماط في نموذج رياضي مثل y = w × x + b ليتوقع قيمة غير معروفة، ويحسن أداءه كلما تعلم من بيانات أكثر.",
+   "explanation": "من ص٦٨-٧٠.",
+   "source_pages": "صفحة 68",
+   "book_page": 68,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l6-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict3-l6-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في المعادلة y = w × x + b فإن y يمثل:",
+      "options": [
+       "عدد الساعات",
+       "معامل الزيادة",
+       "القيمة المتوقعة مثل الدرجة",
+       "الانحياز"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "القيمة المتوقعة مثل الدرجة"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "توقع الدرجات بناءً على ساعات المذاكرة يُعد:",
+      "options": [
+       "برمجة تقليدية فقط",
+       "نوعًا من قواعد البيانات",
+       "خطأ برمجي",
+       "تطبيقًا للتنبؤ في الذكاء الاصطناعي"
+      ],
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تطبيقًا للتنبؤ في الذكاء الاصطناعي"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "النمط Pattern هو:",
+      "options": [
+       "قيمة ثابتة",
+       "خطأ في البيانات",
+       "اسم برنامج",
+       "قانون أو علاقة متكررة بين البيانات"
+      ],
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "قانون أو علاقة متكررة بين البيانات"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في المعادلة y = w × x + b فإن x يمثل:",
+      "options": [
+       "مقدار الزيادة",
+       "الانحياز",
+       "المدخل مثل عدد ساعات المذاكرة",
+       "الدرجة المتوقعة"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "المدخل مثل عدد ساعات المذاكرة"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "البرمجة التقليدية تعتمد على أوامر ...... يكتبها المبرمج.",
+      "options": [],
+      "answers": [
+       "ثابتة"
+      ],
+      "answer": "ثابتة",
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "القيمة w في النموذج الخطي تمثل:",
+      "options": [
+       "الدرجة عند x = 0",
+       "عدد الساعات",
+       "اسم الدالة",
+       "مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعادلة الرياضية للنموذج الخطي في الدرس:",
+      "options": [
+       "y = w × b",
+       "y = w + x",
+       "y = w × x + b",
+       "y = x + b"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "y = w × x + b"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "فرّق بين البرمجة التقليدية ونموذج الذكاء الاصطناعي.",
+      "options": [],
+      "correct_answer": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تتحسن مع الوقت، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا، ويحلل البيانات التاريخية ليكتشف الأنماط المخفية ويتوقع النتائج المستقبلية، ويحسن أداءه مع الوقت.",
+      "answer": "البرمجة التقليدية تعتمد على أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تتحسن مع الوقت، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا، ويحلل البيانات التاريخية ليكتشف الأنماط المخفية ويتوقع النتائج المستقبلية، ويحسن أداءه مع الوقت.",
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "البرمجة التقليدية تعتمد على:",
+      "options": [
+       "التعلم من البيانات",
+       "الأنماط المخفية",
+       "أوامر ثابتة يكتبها المبرمج خطوة بخطوة",
+       "الشبكات العصبية"
+      ],
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "أوامر ثابتة يكتبها المبرمج خطوة بخطوة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l6-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "القيمة b في النموذج الخطي تُسمى:",
+      "options": [
+       "الانحياز Bias",
+       "التنبؤ",
+       "النمط",
+       "المدخل"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "الانحياز Bias"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "نموذج الذكاء الاصطناعي:",
+      "options": [
+       "لا يتغير أبدًا",
+       "لا يحتاج بيانات",
+       "يحتاج لكتابة كل قاعدة يدويًا",
+       "يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا"
+      ],
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما التنبؤ؟ وما البيانات السابقة؟ وما النمط؟",
+      "options": [],
+      "correct_answer": "التنبؤ توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط معين. والبيانات السابقة معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ. والنمط قانون أو علاقة متكررة بين البيانات.",
+      "answer": "التنبؤ توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط معين. والبيانات السابقة معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ. والنمط قانون أو علاقة متكررة بين البيانات.",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "التنبؤ هو توقع قيمة غير معروفة بناءً على بيانات ...... ونمط.",
+      "options": [],
+      "answers": [
+       "سابقة"
+      ],
+      "answer": "سابقة",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في النموذج الخطي إذا زادت ساعات المذاكرة بمقدار 1 فإن الدرجة تزيد بمقدار:",
+      "options": [
+       "ثابت w",
+       "متغير عشوائي",
+       "b",
+       "صفر"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "ثابت w"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في النموذج الخطي كلما زادت ساعات المذاكرة فإن الدرجة:",
+      "options": [
+       "تصبح صفرًا",
+       "تثبت",
+       "تقل",
+       "تزيد"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تزيد"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الانحياز b يمثل:",
+      "options": [
+       "مقدار الزيادة لكل ساعة",
+       "عدد ساعات المذاكرة",
+       "الدرجة عندما x = 10",
+       "الدرجة عندما x = 0"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "الدرجة عندما x = 0"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا كانت w = 5 فإن كل ساعة مذاكرة تعادل:",
+      "options": [
+       "25 درجة",
+       "5 درجات",
+       "10 درجات",
+       "40 درجة"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "5 درجات"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما:",
+      "options": [
+       "يذاكر 4 ساعات",
+       "يذاكر ساعة واحدة",
+       "لا يذاكر (x = 0)",
+       "يذاكر 10 ساعات"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "لا يذاكر (x = 0)"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "نموذج الذكاء الاصطناعي يحتاج لكتابة كل القواعد يدويًا.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يتعلم من البيانات ولا يحتاج لكتابة القواعد يدويًا.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l6-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عند hours = 3 في الدرس، الدرجة المتوقعة هي:",
+      "options": [
+       "15",
+       "25",
+       "30",
+       "40"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "25"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في كود الدالة predict_grade، قيمة b =",
+      "options": [
+       "10",
+       "5",
+       "3",
+       "25"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "10"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعادلة داخل دالة predict_grade هي:",
+      "options": [
+       "y = x / m",
+       "y = m * x + b",
+       "y = m * b",
+       "y = m + x + b"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "y = m * x + b"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم الدالة التي تتوقع الدرجة في الدرس:",
+      "options": [
+       "circle_area",
+       "predict_grade",
+       "try_except",
+       "add_numbers"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "predict_grade"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في كود الدالة predict_grade، قيمة m =",
+      "options": [
+       "5",
+       "3",
+       "25",
+       "10"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "5"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح النموذج الخطي y = w × x + b ومعنى كل رمز.",
+      "options": [],
+      "correct_answer": "x هو المدخل مثل عدد ساعات المذاكرة، وy القيمة المتوقعة مثل الدرجة، وw مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، وb الانحياز وهو الدرجة عندما x = 0. فإذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما لا يذاكر، وإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات.",
+      "answer": "x هو المدخل مثل عدد ساعات المذاكرة، وy القيمة المتوقعة مثل الدرجة، وw مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، وb الانحياز وهو الدرجة عندما x = 0. فإذا كانت المعادلة y = 10x + 40 فإن الطالب يحصل على 40 درجة عندما لا يذاكر، وإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات.",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "البرنامج التقليدي بالنسبة للتعلم من البيانات:",
+      "options": [
+       "يتعلم منها مرة واحدة",
+       "يتعلم منها بعد سنة",
+       "يتعلم منها ويحسن أداءه",
+       "لا يتعلم منها ولا يتحسن مع الوقت"
+      ],
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "لا يتعلم منها ولا يتحسن مع الوقت"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "دالة predict_grade(x) تُرجع:",
+      "options": [
+       "قيمة π",
+       "الدرجة المتوقعة بناءً على عدد ساعات المذاكرة",
+       "عدد ساعات المذاكرة",
+       "رسالة خطأ"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "الدرجة المتوقعة بناءً على عدد ساعات المذاكرة"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "البرنامج التقليدي يتعلم من البيانات ويحسن أداءه مع الوقت.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: نموذج الذكاء الاصطناعي هو الذي يتعلم ويحسن أداءه.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "النمط هو قانون أو علاقة ...... بين البيانات.",
+      "options": [],
+      "answers": [
+       "متكررة"
+      ],
+      "answer": "متكررة",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l6-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "التنبؤ هو توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من خطوات التنبؤ في الدرس:",
+      "options": [
+       "إغلاق البرنامج",
+       "طباعة البيانات فقط",
+       "حذف النموذج",
+       "تعريف النموذج وتطبيق المعادلة وإرجاع النتيجة واختبار النموذج"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تعريف النموذج وتطبيق المعادلة وإرجاع النتيجة واختبار النموذج"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الآلة الحاسبة بالنسبة لنماذج الذكاء الاصطناعي:",
+      "options": [
+       "شبكة عصبية",
+       "ليست مثالًا على نموذج ذكاء اصطناعي",
+       "مثال أساسي على نموذج ذكاء اصطناعي",
+       "نموذج تعلم عميق"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "ليست مثالًا على نموذج ذكاء اصطناعي"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا كان عدد ساعات المذاكرة صفرًا في النموذج y = 10x + 40 فالدرجة المتوقعة:",
+      "options": [
+       "40",
+       "50",
+       "0",
+       "10"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "40"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اكتب دالة predict_grade(x) واحسب الدرجة المتوقعة لثلاث ساعات مذاكرة.",
+      "options": [],
+      "correct_answer": "def predict_grade(x): ثم m = 5 ثم b = 10 ثم y = m * x + b ثم return y، ثم hours = 3 ثم grade = predict_grade(hours) ثم طباعة النتيجة. وبالتعويض: y = 5 × 3 + 10 = 25، فالدرجة المتوقعة 25.",
+      "answer": "def predict_grade(x): ثم m = 5 ثم b = 10 ثم y = m * x + b ثم return y، ثم hours = 3 ثم grade = predict_grade(hours) ثم طباعة النتيجة. وبالتعويض: y = 5 × 3 + 10 = 25، فالدرجة المتوقعة 25.",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "نموذج الذكاء الاصطناعي يحلل البيانات التاريخية لـ:",
+      "options": [
+       "يخزن الصور",
+       "يحذف البيانات القديمة",
+       "يطبع البيانات",
+       "يكتشف الأنماط المخفية ويتوقع النتائج المستقبلية"
+      ],
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "يكتشف الأنماط المخفية ويتوقع النتائج المستقبلية"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "النموذج الخطي: y = w × x + ...... .",
+      "options": [],
+      "answers": [
+       "b"
+      ],
+      "answer": "b",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في المعادلة y = w × x + b فإن x يمثل الدرجة المتوقعة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: x هو المدخل مثل عدد ساعات المذاكرة، وy هي الدرجة المتوقعة.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "القيمة b تُسمى الانحياز وهي الدرجة عندما x = 0.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "نموذج الذكاء الاصطناعي مع الوقت:",
+      "options": [
+       "يتوقف",
+       "يسوء أداؤه",
+       "لا يتغير",
+       "يحسن أداءه"
+      ],
+      "explanation": "من ص٦٨.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "يحسن أداءه"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l6-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "القيمة w تمثل مقدار ...... الدرجة لكل ساعة مذاكرة إضافية.",
+      "options": [],
+      "answers": [
+       "زيادة"
+      ],
+      "answer": "زيادة",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الانحياز هو الدرجة عندما x = ...... .",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "answer": "0",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "كلما زادت ساعات المذاكرة زادت الدرجة في النموذج الخطي.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "اسم الدالة التي تتوقع الدرجة في الدرس هو ...... .",
+      "options": [],
+      "answers": [
+       "predict_grade"
+      ],
+      "answer": "predict_grade",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التنبؤ هو:",
+      "options": [
+       "توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط",
+       "حذف البيانات",
+       "تسجيل البيانات القديمة",
+       "طباعة البيانات"
+      ],
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "توقع قيمة غير معروفة بناءً على بيانات سابقة ووجود نمط"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "إذا كانت w = 5 فإن كل ساعة مذاكرة تعادل 10 درجات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: كل ساعة تعادل 5 درجات.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "النمط هو قانون أو علاقة متكررة بين البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الآلة الحاسبة تُعد مثالًا على نموذج الذكاء الاصطناعي.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: الآلة الحاسبة تنفذ أوامر ثابتة وليست نموذج ذكاء اصطناعي.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر خطوات التنبؤ باستخدام نموذج الذكاء الاصطناعي في الدرس.",
+      "options": [],
+      "correct_answer": "تعريف النموذج بمعادلة، وتحديد قيم w و b، وتطبيق المعادلة، وإرجاع النتيجة، واختبار النموذج، وعرض النتيجة.",
+      "answer": "تعريف النموذج بمعادلة، وتحديد قيم w و b، وتطبيق المعادلة، وإرجاع النتيجة، واختبار النموذج، وعرض النتيجة.",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "دالة predict_grade(x) تُرجع الدرجة المتوقعة بناءً على ساعات المذاكرة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l6-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — التنبؤ باستخدام نموذج الذكاء الاصطناعي",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l6-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "عند hours = 3 تكون الدرجة المتوقعة ...... .",
+      "options": [],
+      "answers": [
+       "25"
+      ],
+      "answer": "25",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "في الدالة predict_grade قيمة b = ...... .",
+      "options": [],
+      "answers": [
+       "10"
+      ],
+      "answer": "10",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "القيمة b تُسمى ...... (Bias).",
+      "options": [],
+      "answers": [
+       "الانحياز"
+      ],
+      "answer": "الانحياز",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المعادلة y = 10x + 40 تعني أن الطالب يحصل على ...... درجة إذا لم يذاكر.",
+      "options": [],
+      "answers": [
+       "40"
+      ],
+      "answer": "40",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "في الدالة predict_grade قيمة m = ...... .",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "answer": "5",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "كيف يتوقع نموذج الذكاء الاصطناعي النتائج المستقبلية؟",
+      "options": [],
+      "correct_answer": "يحلل البيانات التاريخية لاكتشاف الأنماط المخفية فيها، ثم يستخدم هذه الأنماط في نموذج رياضي مثل y = w × x + b ليتوقع قيمة غير معروفة، ويحسن أداءه كلما تعلم من بيانات أكثر.",
+      "answer": "يحلل البيانات التاريخية لاكتشاف الأنماط المخفية فيها، ثم يستخدم هذه الأنماط في نموذج رياضي مثل y = w × x + b ليتوقع قيمة غير معروفة، ويحسن أداءه كلما تعلم من بيانات أكثر.",
+      "explanation": "من ص٦٨-٧٠.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح معنى w و b بمثال رقمي.",
+      "options": [],
+      "correct_answer": "w مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، فإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات. وb الانحياز وهو الدرجة عندما x = 0، ففي المعادلة y = 10x + 40 يكون b = 40 أي أن الطالب يحصل على 40 درجة إذا لم يذاكر.",
+      "answer": "w مقدار زيادة الدرجة لكل ساعة مذاكرة إضافية، فإذا كانت w = 5 فكل ساعة مذاكرة تعادل 5 درجات. وb الانحياز وهو الدرجة عندما x = 0، ففي المعادلة y = 10x + 40 يكون b = 40 أي أن الطالب يحصل على 40 درجة إذا لم يذاكر.",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "النموذج الخطي يستخدم المعادلة y = w × x + b.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "البيانات السابقة تعني:",
+      "options": [
+       "بيانات غير صحيحة",
+       "بيانات مستقبلية",
+       "بيانات محذوفة",
+       "معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ"
+      ],
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "معلومات قديمة حدثت بالفعل ويمكن استخدامها للتنبؤ"
+     }
+    },
+    {
+     "question_id": "ict3-l6-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "لماذا لا تُعد الآلة الحاسبة نموذج ذكاء اصطناعي؟",
+      "options": [],
+      "correct_answer": "لأن الآلة الحاسبة تنفذ أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تكتشف أنماطًا، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ويحسن أداءه مع الوقت.",
+      "answer": "لأن الآلة الحاسبة تنفذ أوامر ثابتة يكتبها المبرمج خطوة بخطوة ولا تتعلم من البيانات ولا تكتشف أنماطًا، أما نموذج الذكاء الاصطناعي فيتعلم من البيانات ويحسن أداءه مع الوقت.",
+      "explanation": "من ص٦٨ و٧٥.",
+      "source_pages": "صفحة 68",
+      "book_page": 68,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2636 @@
+{
+ "format_version": "4.0",
+ "id": "ict3-l3",
+ "unit": "u1",
+ "order": 3,
+ "type": "درس",
+ "title": "السلاسل النصية Strings والقوائم Lists في Python",
+ "concept": "الدرس الثالث: السلاسل النصية وتعريفها وlen والفهرسة، والقوائم وإضافة العناصر وحذفها والحلقات عليها، والفرق بينهما، وتطبيقات عملية.",
+ "objectives": [
+  "يفهم معنى السلاسل النصية والقوائم.",
+  "يفرق بين التعامل مع النصوص والحروف.",
+  "يكتب برنامجًا بسيطًا باستخدام الحلقات التكرارية مع النصوص والقوائم.",
+  "يستخدم len وIndex وappend وremove.",
+  "يفرق بين Mutable وImmutable."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/prep3/ict/term1/ict3-l3.json",
+ "page_book": 31,
+ "source_pages": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  42
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 31,
+   "body": [
+    "نتعلم في هذا الدرس السلاسل النصية Strings والقوائم Lists في لغة Python: تعريف كل منهما، والعمليات التي نجريها عليها، والفرق بينهما.",
+    "ونتدرب على برامج بسيطة تربط بين النصوص والقوائم والحلقات التكرارية، مثل فحص قوة كلمة المرور وطباعة الأسماء التي تبدأ بحرف معين."
+   ]
+  },
+  {
+   "heading": "السلاسل النصية Strings",
+   "page": 32,
+   "body": [
+    "السلسلة النصية هي مجموعة من (حروف، أرقام، رموز) داخل علامتي تنصيص مزدوجتين \" \" أو مفردتين ' '، مثل name = \"Ahmed\".",
+    "وفي الدروس السابقة تعلمنا استخدام المتغيرات لتخزين قيمة واحدة، والآن نتعامل مع النصوص الطويلة ونخزن مجموعة من القيم داخل متغير واحد باستخدام القوائم."
+   ]
+  },
+  {
+   "heading": "عمليات على السلاسل النصية: الطول والفهرسة",
+   "page": 32,
+   "body": [
+    "طول النص len(): الدالة len(text) تُرجع عدد حروف النص، فمثلًا len(\"hello\") ناتجها 5 لأن الكلمة تحتوي على 5 حروف.",
+    "الوصول للحروف Index: يمكن الوصول لأي حرف داخل النص باستخدام الرقم Index، والعد يبدأ من صفر، ففي \"hello\" الحرف h رقمه 0 و e رقمه 1 و l رقمه 2 و l رقمه 3 و o رقمه 4.",
+    "والترقيم السالب كذلك: o رقمه -1 و l رقمه -2 و l رقمه -3 و e رقمه -4 و h رقمه -5، فإذا استخدمنا Index(-1) نحصل على آخر حرف في النص."
+   ]
+  },
+  {
+   "heading": "القوائم Lists",
+   "page": 33,
+   "body": [
+    "القائمة List تخزن مجموعة من القيم داخل متغير واحد، وتُكتب بين قوسين مربعين [ ]، مثل: names = [\"Ahmed\", \"Ali\", \"Sara\"].",
+    "والوصول لعنصر داخل القائمة يتم بالفهرس أيضًا مثل print(names[0])، ويمكن إضافة عنصر جديد بدالة append مثل names.append(\"Sara\")، وحذف عنصر بدالة remove مثل names.remove(\"Ali\").",
+    "وبنفس الطريقة التي استخدمناها مع النصوص يمكن استخدام الحلقات للتكرار على عناصر القائمة: numbers = [1, 2, 3] ثم for num in numbers: print(num)."
+   ]
+  },
+  {
+   "heading": "الربط بين Strings و Lists والفرق بينهما",
+   "page": 34,
+   "body": [
+    "يمكن الربط بين النصوص والقوائم، مثل تحويل النص إلى قائمة من الحروف لتسهيل التعامل معه: text = \"hello\" ثم letters = list(text) فيكون الناتج ['h', 'e', 'l', 'l', 'o'].",
+    "والفرق بين السلسلة النصية والقائمة: نوع البيانات في السلسلة حروف فقط وفي القائمة أي نوع · القابلية للتعديل: القائمة قابلة للتعديل Mutable والسلسلة غير قابلة للتعديل Immutable · الإحاطة: القائمة بين [ ] والسلسلة بين \" \" أو ' ' · تغيير عنصر: مسموح في القائمة وغير مسموح في السلسلة."
+   ]
+  },
+  {
+   "heading": "تطبيقات عملية (إثرائي)",
+   "page": 35,
+   "body": [
+    "مثال فحص قوة كلمة المرور: الخوارزمية — إدخال كلمة المرور · تحويلها إلى قائمة حروف · فحص الشروط · حساب score · عرض النتيجة. وفي الكود نستخدم chars = list(password) للتعامل مع كل حرف بسهولة، ونستخدم for ch in chars للدوران على كل حرف، و break للتوقف عند أول تحقق للشرط.",
+    "مثال طباعة الأسماء التي تبدأ بحرف A: الخوارزمية — البداية · إنشاء قائمة تحتوي على أسماء مثل [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] · تكرار Loop لكل اسم داخل القائمة مع فحص الشرط: هل الحرف الأول من الاسم يساوي \"A\"؟ فإن تحقق الشرط يُطبع الاسم، وإلا ينتقل للاسم التالي دون فعل شيء · تكرار الخطوة حتى الانتهاء من جميع الأسماء · النهاية. والكود: names = [...] ثم for name in names: if name[0] == \"A\": print(name)."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 42,
+   "body": [
+    "تعلمنا أن السلسلة النصية مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص، وأن len() تُرجع طول النص، وأن الفهرسة Index تبدأ من صفر ويمكن استخدام الترقيم السالب.",
+    "وتعلمنا أن القائمة List تخزن مجموعة قيم بين قوسين مربعين، وأن append تضيف عنصرًا و remove تحذف عنصرًا، وأن الحلقة for تمر على عناصر القائمة، وأن list() تحول النص إلى قائمة حروف.",
+    "وتعلمنا الفرق بين السلسلة والقائمة في نوع البيانات والقابلية للتعديل Mutable و Immutable والإحاطة وتغيير العناصر، وطبقنا ذلك في فحص قوة كلمة المرور وطباعة الأسماء التي تبدأ بحرف A مع break."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "السلسلة النصية هي:",
+   "options": [
+    "مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص",
+    "مجموعة من الأرقام بين قوسين مربعين",
+    "نوع من أنواع الحلقات",
+    "دالة من دوال Python"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص"
+  },
+  {
+   "type": "mcq",
+   "question": "تُكتب السلسلة النصية داخل:",
+   "options": [
+    "قوسين مربعين",
+    "علامتي تنصيص مزدوجتين أو مفردتين",
+    "قوسين معقوفين",
+    "أقواس دائرية"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "علامتي تنصيص مزدوجتين أو مفردتين"
+  },
+  {
+   "type": "mcq",
+   "question": "الدالة التي تُرجع طول النص هي:",
+   "options": [
+    "list()",
+    "append()",
+    "len()",
+    "remove()"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "len()"
+  },
+  {
+   "type": "mcq",
+   "question": "ناتج len(\"hello\") يساوي:",
+   "options": [
+    "4",
+    "6",
+    "0",
+    "5"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "5"
+  },
+  {
+   "type": "mcq",
+   "question": "الفهرسة Index في النص تبدأ من:",
+   "options": [
+    "صفر",
+    "واحد",
+    "اثنين",
+    "آخر حرف"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "صفر"
+  },
+  {
+   "type": "mcq",
+   "question": "في النص \"hello\" الحرف h رقمه:",
+   "options": [
+    "1",
+    "0",
+    "5",
+    "-0"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "0"
+  },
+  {
+   "type": "mcq",
+   "question": "في النص \"hello\" الحرف o بالترقيم الموجب رقمه:",
+   "options": [
+    "5",
+    "0",
+    "4",
+    "1"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "4"
+  },
+  {
+   "type": "mcq",
+   "question": "Index(-1) في النص يعطي:",
+   "options": [
+    "أول حرف في النص",
+    "الحرف الأوسط",
+    "لا شيء",
+    "آخر حرف في النص"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "آخر حرف في النص"
+  },
+  {
+   "type": "mcq",
+   "question": "القائمة List تُكتب بين:",
+   "options": [
+    "قوسين مربعين [ ]",
+    "علامتي تنصيص",
+    "قوسين معقوفين",
+    "أقواس دائرية"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "قوسين مربعين [ ]"
+  },
+  {
+   "type": "mcq",
+   "question": "لإضافة عنصر جديد إلى القائمة نستخدم:",
+   "options": [
+    "remove",
+    "append",
+    "len",
+    "list"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "append"
+  },
+  {
+   "type": "mcq",
+   "question": "لحذف عنصر من القائمة نستخدم:",
+   "options": [
+    "append",
+    "print",
+    "remove",
+    "len"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "remove"
+  },
+  {
+   "type": "mcq",
+   "question": "للوصول إلى أول عنصر في القائمة names نكتب:",
+   "options": [
+    "names[1]",
+    "names[-0]",
+    "names()",
+    "names[0]"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "names[0]"
+  },
+  {
+   "type": "mcq",
+   "question": "للتكرار على عناصر القائمة numbers نستخدم:",
+   "options": [
+    "for num in numbers",
+    "if num in numbers",
+    "len(numbers)",
+    "append(numbers)"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "for num in numbers"
+  },
+  {
+   "type": "mcq",
+   "question": "الدالة list(text) تقوم بـ:",
+   "options": [
+    "حذف النص",
+    "تحويل النص إلى قائمة من الحروف",
+    "طباعة النص",
+    "حساب طول النص"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تحويل النص إلى قائمة من الحروف"
+  },
+  {
+   "type": "mcq",
+   "question": "ناتج list(\"hello\") هو:",
+   "options": [
+    "\"hello\"",
+    "5",
+    "['h', 'e', 'l', 'l', 'o']",
+    "[hello]"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "['h', 'e', 'l', 'l', 'o']"
+  },
+  {
+   "type": "mcq",
+   "question": "نوع البيانات في السلسلة النصية:",
+   "options": [
+    "أي نوع",
+    "أرقام فقط",
+    "قيم منطقية فقط",
+    "حروف فقط"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "حروف فقط"
+  },
+  {
+   "type": "mcq",
+   "question": "نوع البيانات في القائمة:",
+   "options": [
+    "أي نوع",
+    "حروف فقط",
+    "أرقام فقط",
+    "نصوص فقط"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "أي نوع"
+  },
+  {
+   "type": "mcq",
+   "question": "القائمة List بالنسبة للتعديل:",
+   "options": [
+    "غير قابلة للتعديل Immutable",
+    "قابلة للتعديل Mutable",
+    "لا يمكن قراءتها",
+    "يمكن قراءتها فقط"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "قابلة للتعديل Mutable"
+  },
+  {
+   "type": "mcq",
+   "question": "السلسلة النصية String بالنسبة للتعديل:",
+   "options": [
+    "قابلة للتعديل Mutable",
+    "يمكن حذفها فقط",
+    "غير قابلة للتعديل Immutable",
+    "لا يمكن طباعتها"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "غير قابلة للتعديل Immutable"
+  },
+  {
+   "type": "mcq",
+   "question": "تغيير عنصر داخل السلسلة النصية:",
+   "options": [
+    "مسموح",
+    "مسموح بعد الحذف",
+    "مسموح في Python 3 فقط",
+    "غير مسموح"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "غير مسموح"
+  },
+  {
+   "type": "mcq",
+   "question": "تغيير عنصر داخل القائمة:",
+   "options": [
+    "مسموح",
+    "غير مسموح",
+    "مسموح بعد الطباعة",
+    "غير مسموح إطلاقًا"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "مسموح"
+  },
+  {
+   "type": "mcq",
+   "question": "في مثال فحص قوة كلمة المرور، أول خطوة في الخوارزمية هي:",
+   "options": [
+    "حساب score",
+    "إدخال كلمة المرور",
+    "عرض النتيجة",
+    "تحويلها إلى قائمة حروف"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "إدخال كلمة المرور"
+  },
+  {
+   "type": "mcq",
+   "question": "لتحويل كلمة المرور إلى قائمة حروف نستخدم:",
+   "options": [
+    "chars = len(password)",
+    "chars = password.append()",
+    "chars = list(password)",
+    "chars = password[0]"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "chars = list(password)"
+  },
+  {
+   "type": "mcq",
+   "question": "للدوران على كل حرف في قائمة الحروف نستخدم:",
+   "options": [
+    "if ch in chars",
+    "len(chars)",
+    "print(chars)",
+    "for ch in chars"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "for ch in chars"
+  },
+  {
+   "type": "mcq",
+   "question": "الأمر break يُستخدم لـ:",
+   "options": [
+    "التوقف عن الحلقة عند أول تحقق للشرط",
+    "حذف عنصر من القائمة",
+    "طباعة النتيجة",
+    "إضافة عنصر للقائمة"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "التوقف عن الحلقة عند أول تحقق للشرط"
+  },
+  {
+   "type": "mcq",
+   "question": "في مثال طباعة الأسماء التي تبدأ بحرف A، الشرط المستخدم هو:",
+   "options": [
+    "name == \"A\"",
+    "name[0] == \"A\"",
+    "name[1] == \"A\"",
+    "name[-1] == \"A\""
+   ],
+   "explanation": "من ص٣٦.",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "id": "ict3-l3-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "name[0] == \"A\""
+  },
+  {
+   "type": "mcq",
+   "question": "إذا لم يتحقق الشرط في مثال الأسماء، فإن البرنامج:",
+   "options": [
+    "يتوقف",
+    "يطبع كل الأسماء",
+    "ينتقل إلى الاسم التالي دون فعل شيء",
+    "يحذف الاسم"
+   ],
+   "explanation": "من ص٣٦.",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "id": "ict3-l3-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "ينتقل إلى الاسم التالي دون فعل شيء"
+  },
+  {
+   "type": "mcq",
+   "question": "لطباعة عدد حروف كلمة يدخلها المستخدم نستخدم:",
+   "options": [
+    "list()",
+    "append()",
+    "remove()",
+    "len()"
+   ],
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "len()"
+  },
+  {
+   "type": "tf",
+   "question": "السلسلة النصية تُكتب بين علامتي تنصيص مزدوجتين أو مفردتين.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الفهرسة Index في النص تبدأ من واحد.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: تبدأ من صفر.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "len(\"hello\") يساوي 5.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "Index(-1) يعطي أول حرف في النص.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يعطي آخر حرف في النص.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "القائمة List تُكتب بين قوسين مربعين.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "append تُستخدم لحذف عنصر من القائمة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: append تضيف عنصرًا، وremove تحذفه.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "يمكن استخدام الحلقة for للتكرار على عناصر القائمة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "list(\"hello\") تعطي قائمة من خمسة حروف.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "القائمة قابلة للتعديل Mutable والسلسلة النصية غير قابلة للتعديل Immutable.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "تغيير عنصر داخل القائمة غير مسموح.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: مسموح في القائمة وغير مسموح في السلسلة.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "break يوقف الحلقة عند أول تحقق للشرط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في مثال الأسماء يُطبع كل اسم حتى لو لم يبدأ بحرف A.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يُطبع الاسم فقط إذا تحقق الشرط name[0] == \"A\".",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "id": "ict3-l3-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "السلسلة النصية هي مجموعة من الحروف والأرقام والرموز داخل علامتي ...... .",
+   "options": [],
+   "answers": [
+    "تنصيص"
+   ],
+   "answer": "تنصيص",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تُرجع طول النص.",
+   "options": [],
+   "answers": [
+    "len"
+   ],
+   "answer": "len",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "عدد حروف الكلمة \"hello\" يساوي ...... .",
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "answer": "5",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الفهرسة في النص تبدأ من ...... .",
+   "options": [],
+   "answers": [
+    "صفر"
+   ],
+   "answer": "صفر",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "Index(-1) يعطي ...... حرف في النص.",
+   "options": [],
+   "answers": [
+    "آخر"
+   ],
+   "answer": "آخر",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "id": "ict3-l3-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "القائمة تُكتب بين قوسين ...... .",
+   "options": [],
+   "answers": [
+    "مربعين"
+   ],
+   "answer": "مربعين",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة التي تضيف عنصرًا جديدًا إلى نهاية القائمة هي ...... .",
+   "options": [],
+   "answers": [
+    "append"
+   ],
+   "answer": "append",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة التي تحذف عنصرًا بعينه من القائمة هي ...... .",
+   "options": [],
+   "answers": [
+    "remove"
+   ],
+   "answer": "remove",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict3-l3-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تحول النص إلى قائمة من الحروف.",
+   "options": [],
+   "answers": [
+    "list"
+   ],
+   "answer": "list",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "القائمة بالنسبة للتعديل ...... للتعديل (Mutable).",
+   "options": [],
+   "answers": [
+    "قابلة"
+   ],
+   "answer": "قابلة",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict3-l3-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الأمر ...... يوقف الحلقة عند أول تحقق للشرط.",
+   "options": [],
+   "answers": [
+    "break"
+   ],
+   "answer": "break",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict3-l3-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "في مثال الأسماء، الشرط هو name[0] == \"......\" .",
+   "options": [],
+   "answers": [
+    "A"
+   ],
+   "answer": "A",
+   "explanation": "من ص٣٦.",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "id": "ict3-l3-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "عرّف السلسلة النصية واذكر خصائصها الأساسية في Python.",
+   "options": [],
+   "correct_answer": "السلسلة النصية مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص مزدوجتين \" \" أو مفردتين ' '. ومن خصائصها: طولها يُحسب بالدالة len()، ويمكن الوصول لأي حرف فيها بالفهرسة Index التي تبدأ من صفر ويمكن أن تكون سالبة مثل Index(-1) الذي يعطي آخر حرف، وهي غير قابلة للتعديل Immutable فلا يمكن تغيير عنصر داخلها.",
+   "answer": "السلسلة النصية مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص مزدوجتين \" \" أو مفردتين ' '. ومن خصائصها: طولها يُحسب بالدالة len()، ويمكن الوصول لأي حرف فيها بالفهرسة Index التي تبدأ من صفر ويمكن أن تكون سالبة مثل Index(-1) الذي يعطي آخر حرف، وهي غير قابلة للتعديل Immutable فلا يمكن تغيير عنصر داخلها.",
+   "explanation": "من ص٣٢ و٣٤.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح الفرق بين السلسلة النصية والقائمة في أربعة أوجه.",
+   "options": [],
+   "correct_answer": "نوع البيانات: حروف فقط في السلسلة وأي نوع في القائمة · القابلية للتعديل: السلسلة غير قابلة للتعديل Immutable والقائمة قابلة للتعديل Mutable · الإحاطة: السلسلة بين \" \" أو ' ' والقائمة بين [ ] · تغيير عنصر: غير مسموح في السلسلة ومسموح في القائمة.",
+   "answer": "نوع البيانات: حروف فقط في السلسلة وأي نوع في القائمة · القابلية للتعديل: السلسلة غير قابلة للتعديل Immutable والقائمة قابلة للتعديل Mutable · الإحاطة: السلسلة بين \" \" أو ' ' والقائمة بين [ ] · تغيير عنصر: غير مسموح في السلسلة ومسموح في القائمة.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر العمليات التي يمكن إجراؤها على القائمة مع مثال لكل عملية.",
+   "options": [],
+   "correct_answer": "الوصول لعنصر بالفهرس مثل print(names[0]) · إضافة عنصر بـ names.append(\"Sara\") · حذف عنصر بـ names.remove(\"Ali\") · التكرار على العناصر بالحلقة for مثل for num in numbers: print(num).",
+   "answer": "الوصول لعنصر بالفهرس مثل print(names[0]) · إضافة عنصر بـ names.append(\"Sara\") · حذف عنصر بـ names.remove(\"Ali\") · التكرار على العناصر بالحلقة for مثل for num in numbers: print(num).",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح كيف نحول النص إلى قائمة حروف وما فائدة ذلك.",
+   "options": [],
+   "correct_answer": "نستخدم الدالة list مثل text = \"hello\" ثم letters = list(text) فيكون الناتج ['h', 'e', 'l', 'l', 'o']. وفائدتها أننا نتعامل مع كل حرف بسهولة عند الفحص أو الدوران عليه بحلقة.",
+   "answer": "نستخدم الدالة list مثل text = \"hello\" ثم letters = list(text) فيكون الناتج ['h', 'e', 'l', 'l', 'o']. وفائدتها أننا نتعامل مع كل حرف بسهولة عند الفحص أو الدوران عليه بحلقة.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح خوارزمية فحص قوة كلمة المرور.",
+   "options": [],
+   "correct_answer": "الخوارزمية: إدخال كلمة المرور · تحويلها إلى قائمة حروف بـ chars = list(password) · فحص الشروط بالدوران على كل حرف بـ for ch in chars · حساب score · عرض النتيجة، مع استخدام break للتوقف عند أول تحقق للشرط.",
+   "answer": "الخوارزمية: إدخال كلمة المرور · تحويلها إلى قائمة حروف بـ chars = list(password) · فحص الشروط بالدوران على كل حرف بـ for ch in chars · حساب score · عرض النتيجة، مع استخدام break للتوقف عند أول تحقق للشرط.",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح خوارزمية طباعة الأسماء التي تبدأ بحرف A.",
+   "options": [],
+   "correct_answer": "البداية · إنشاء قائمة تحتوي على أسماء مثل [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] · تكرار Loop لكل اسم داخل القائمة مع فحص الشرط هل الحرف الأول من الاسم يساوي \"A\"؟ فإن تحقق الشرط يُطبع الاسم، وإلا ينتقل للاسم التالي دون فعل شيء · تكرار الخطوة حتى الانتهاء من جميع الأسماء · النهاية.",
+   "answer": "البداية · إنشاء قائمة تحتوي على أسماء مثل [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] · تكرار Loop لكل اسم داخل القائمة مع فحص الشرط هل الحرف الأول من الاسم يساوي \"A\"؟ فإن تحقق الشرط يُطبع الاسم، وإلا ينتقل للاسم التالي دون فعل شيء · تكرار الخطوة حتى الانتهاء من جميع الأسماء · النهاية.",
+   "explanation": "من ص٣٦.",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اكتب كودًا يطبع الأسماء التي تبدأ بحرف A من قائمة أسماء.",
+   "options": [],
+   "correct_answer": "names = [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] ثم for name in names: ثم if name[0] == \"A\": ثم print(name) بمسافة بادئة صحيحة داخل الحلقة والشرط.",
+   "answer": "names = [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] ثم for name in names: ثم if name[0] == \"A\": ثم print(name) بمسافة بادئة صحيحة داخل الحلقة والشرط.",
+   "explanation": "من ص٣٦.",
+   "source_pages": "صفحة 36",
+   "book_page": 36,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما فائدة الفهرسة السالبة في السلاسل النصية؟",
+   "options": [],
+   "correct_answer": "الفهرسة السالبة تسمح بالوصول إلى الحروف من نهاية النص، ففي \"hello\" الحرف o رقمه -1 و l رقمه -2 و l رقمه -3 و e رقمه -4 و h رقمه -5، ولذلك Index(-1) يعطي آخر حرف مباشرة.",
+   "answer": "الفهرسة السالبة تسمح بالوصول إلى الحروف من نهاية النص، ففي \"hello\" الحرف o رقمه -1 و l رقمه -2 و l رقمه -3 و e رقمه -4 و h رقمه -5، ولذلك Index(-1) يعطي آخر حرف مباشرة.",
+   "explanation": "من ص٣٢.",
+   "source_pages": "صفحة 32",
+   "book_page": 32,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l3-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict3-l3-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "للوصول إلى أول عنصر في القائمة names نكتب:",
+      "options": [
+       "names[1]",
+       "names()",
+       "names[0]",
+       "names[-0]"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "names[0]"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "السلسلة النصية تُكتب بين علامتي تنصيص مزدوجتين أو مفردتين.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "السلسلة النصية هي:",
+      "options": [
+       "نوع من أنواع الحلقات",
+       "دالة من دوال Python",
+       "مجموعة من الأرقام بين قوسين مربعين",
+       "مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Index(-1) في النص يعطي:",
+      "options": [
+       "الحرف الأوسط",
+       "آخر حرف في النص",
+       "أول حرف في النص",
+       "لا شيء"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "آخر حرف في النص"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في النص \"hello\" الحرف o بالترقيم الموجب رقمه:",
+      "options": [
+       "0",
+       "4",
+       "5",
+       "1"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "4"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لإضافة عنصر جديد إلى القائمة نستخدم:",
+      "options": [
+       "len",
+       "remove",
+       "list",
+       "append"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "append"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "القائمة List تُكتب بين:",
+      "options": [
+       "علامتي تنصيص",
+       "قوسين مربعين [ ]",
+       "قوسين معقوفين",
+       "أقواس دائرية"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "قوسين مربعين [ ]"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "السلسلة النصية هي مجموعة من الحروف والأرقام والرموز داخل علامتي ...... .",
+      "options": [],
+      "answers": [
+       "تنصيص"
+      ],
+      "answer": "تنصيص",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لحذف عنصر من القائمة نستخدم:",
+      "options": [
+       "append",
+       "remove",
+       "len",
+       "print"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "remove"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "عرّف السلسلة النصية واذكر خصائصها الأساسية في Python.",
+      "options": [],
+      "correct_answer": "السلسلة النصية مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص مزدوجتين \" \" أو مفردتين ' '. ومن خصائصها: طولها يُحسب بالدالة len()، ويمكن الوصول لأي حرف فيها بالفهرسة Index التي تبدأ من صفر ويمكن أن تكون سالبة مثل Index(-1) الذي يعطي آخر حرف، وهي غير قابلة للتعديل Immutable فلا يمكن تغيير عنصر داخلها.",
+      "answer": "السلسلة النصية مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص مزدوجتين \" \" أو مفردتين ' '. ومن خصائصها: طولها يُحسب بالدالة len()، ويمكن الوصول لأي حرف فيها بالفهرسة Index التي تبدأ من صفر ويمكن أن تكون سالبة مثل Index(-1) الذي يعطي آخر حرف، وهي غير قابلة للتعديل Immutable فلا يمكن تغيير عنصر داخلها.",
+      "explanation": "من ص٣٢ و٣٤.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l3-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الفهرسة Index في النص تبدأ من واحد.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: تبدأ من صفر.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "نوع البيانات في القائمة:",
+      "options": [
+       "أرقام فقط",
+       "حروف فقط",
+       "نصوص فقط",
+       "أي نوع"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "أي نوع"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "القائمة List بالنسبة للتعديل:",
+      "options": [
+       "يمكن قراءتها فقط",
+       "قابلة للتعديل Mutable",
+       "لا يمكن قراءتها",
+       "غير قابلة للتعديل Immutable"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "قابلة للتعديل Mutable"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "للتكرار على عناصر القائمة numbers نستخدم:",
+      "options": [
+       "len(numbers)",
+       "if num in numbers",
+       "append(numbers)",
+       "for num in numbers"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "for num in numbers"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "نوع البيانات في السلسلة النصية:",
+      "options": [
+       "حروف فقط",
+       "قيم منطقية فقط",
+       "أرقام فقط",
+       "أي نوع"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "حروف فقط"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "ناتج list(\"hello\") هو:",
+      "options": [
+       "5",
+       "['h', 'e', 'l', 'l', 'o']",
+       "[hello]",
+       "\"hello\""
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "['h', 'e', 'l', 'l', 'o']"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح الفرق بين السلسلة النصية والقائمة في أربعة أوجه.",
+      "options": [],
+      "correct_answer": "نوع البيانات: حروف فقط في السلسلة وأي نوع في القائمة · القابلية للتعديل: السلسلة غير قابلة للتعديل Immutable والقائمة قابلة للتعديل Mutable · الإحاطة: السلسلة بين \" \" أو ' ' والقائمة بين [ ] · تغيير عنصر: غير مسموح في السلسلة ومسموح في القائمة.",
+      "answer": "نوع البيانات: حروف فقط في السلسلة وأي نوع في القائمة · القابلية للتعديل: السلسلة غير قابلة للتعديل Immutable والقائمة قابلة للتعديل Mutable · الإحاطة: السلسلة بين \" \" أو ' ' والقائمة بين [ ] · تغيير عنصر: غير مسموح في السلسلة ومسموح في القائمة.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تُرجع طول النص.",
+      "options": [],
+      "answers": [
+       "len"
+      ],
+      "answer": "len",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الدالة list(text) تقوم بـ:",
+      "options": [
+       "طباعة النص",
+       "حساب طول النص",
+       "حذف النص",
+       "تحويل النص إلى قائمة من الحروف"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تحويل النص إلى قائمة من الحروف"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تُكتب السلسلة النصية داخل:",
+      "options": [
+       "قوسين مربعين",
+       "قوسين معقوفين",
+       "علامتي تنصيص مزدوجتين أو مفردتين",
+       "أقواس دائرية"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "علامتي تنصيص مزدوجتين أو مفردتين"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l3-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "للدوران على كل حرف في قائمة الحروف نستخدم:",
+      "options": [
+       "print(chars)",
+       "for ch in chars",
+       "if ch in chars",
+       "len(chars)"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "for ch in chars"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر العمليات التي يمكن إجراؤها على القائمة مع مثال لكل عملية.",
+      "options": [],
+      "correct_answer": "الوصول لعنصر بالفهرس مثل print(names[0]) · إضافة عنصر بـ names.append(\"Sara\") · حذف عنصر بـ names.remove(\"Ali\") · التكرار على العناصر بالحلقة for مثل for num in numbers: print(num).",
+      "answer": "الوصول لعنصر بالفهرس مثل print(names[0]) · إضافة عنصر بـ names.append(\"Sara\") · حذف عنصر بـ names.remove(\"Ali\") · التكرار على العناصر بالحلقة for مثل for num in numbers: print(num).",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "len(\"hello\") يساوي 5.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "عدد حروف الكلمة \"hello\" يساوي ...... .",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "answer": "5",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في مثال فحص قوة كلمة المرور، أول خطوة في الخوارزمية هي:",
+      "options": [
+       "إدخال كلمة المرور",
+       "تحويلها إلى قائمة حروف",
+       "حساب score",
+       "عرض النتيجة"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "إدخال كلمة المرور"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الدالة التي تُرجع طول النص هي:",
+      "options": [
+       "len()",
+       "remove()",
+       "list()",
+       "append()"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "len()"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تغيير عنصر داخل القائمة:",
+      "options": [
+       "مسموح بعد الطباعة",
+       "مسموح",
+       "غير مسموح إطلاقًا",
+       "غير مسموح"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "مسموح"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تغيير عنصر داخل السلسلة النصية:",
+      "options": [
+       "مسموح في Python 3 فقط",
+       "غير مسموح",
+       "مسموح بعد الحذف",
+       "مسموح"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "غير مسموح"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لتحويل كلمة المرور إلى قائمة حروف نستخدم:",
+      "options": [
+       "chars = list(password)",
+       "chars = password[0]",
+       "chars = len(password)",
+       "chars = password.append()"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "chars = list(password)"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "السلسلة النصية String بالنسبة للتعديل:",
+      "options": [
+       "لا يمكن طباعتها",
+       "يمكن حذفها فقط",
+       "قابلة للتعديل Mutable",
+       "غير قابلة للتعديل Immutable"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "غير قابلة للتعديل Immutable"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l3-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لطباعة عدد حروف كلمة يدخلها المستخدم نستخدم:",
+      "options": [
+       "len()",
+       "list()",
+       "append()",
+       "remove()"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "len()"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح كيف نحول النص إلى قائمة حروف وما فائدة ذلك.",
+      "options": [],
+      "correct_answer": "نستخدم الدالة list مثل text = \"hello\" ثم letters = list(text) فيكون الناتج ['h', 'e', 'l', 'l', 'o']. وفائدتها أننا نتعامل مع كل حرف بسهولة عند الفحص أو الدوران عليه بحلقة.",
+      "answer": "نستخدم الدالة list مثل text = \"hello\" ثم letters = list(text) فيكون الناتج ['h', 'e', 'l', 'l', 'o']. وفائدتها أننا نتعامل مع كل حرف بسهولة عند الفحص أو الدوران عليه بحلقة.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "ناتج len(\"hello\") يساوي:",
+      "options": [
+       "6",
+       "4",
+       "0",
+       "5"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "5"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "Index(-1) يعطي أول حرف في النص.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يعطي آخر حرف في النص.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا لم يتحقق الشرط في مثال الأسماء، فإن البرنامج:",
+      "options": [
+       "يطبع كل الأسماء",
+       "يحذف الاسم",
+       "يتوقف",
+       "ينتقل إلى الاسم التالي دون فعل شيء"
+      ],
+      "explanation": "من ص٣٦.",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "ينتقل إلى الاسم التالي دون فعل شيء"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "list(\"hello\") تعطي قائمة من خمسة حروف.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الأمر break يُستخدم لـ:",
+      "options": [
+       "طباعة النتيجة",
+       "حذف عنصر من القائمة",
+       "إضافة عنصر للقائمة",
+       "التوقف عن الحلقة عند أول تحقق للشرط"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "التوقف عن الحلقة عند أول تحقق للشرط"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "يمكن استخدام الحلقة for للتكرار على عناصر القائمة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الفهرسة في النص تبدأ من ...... .",
+      "options": [],
+      "answers": [
+       "صفر"
+      ],
+      "answer": "صفر",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في مثال طباعة الأسماء التي تبدأ بحرف A، الشرط المستخدم هو:",
+      "options": [
+       "name[-1] == \"A\"",
+       "name == \"A\"",
+       "name[0] == \"A\"",
+       "name[1] == \"A\""
+      ],
+      "explanation": "من ص٣٦.",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "name[0] == \"A\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l3-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الفهرسة Index في النص تبدأ من:",
+      "options": [
+       "آخر حرف",
+       "اثنين",
+       "واحد",
+       "صفر"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "صفر"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "القائمة List تُكتب بين قوسين مربعين.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "Index(-1) يعطي ...... حرف في النص.",
+      "options": [],
+      "answers": [
+       "آخر"
+      ],
+      "answer": "آخر",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة التي تضيف عنصرًا جديدًا إلى نهاية القائمة هي ...... .",
+      "options": [],
+      "answers": [
+       "append"
+      ],
+      "answer": "append",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "تغيير عنصر داخل القائمة غير مسموح.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: مسموح في القائمة وغير مسموح في السلسلة.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة التي تحذف عنصرًا بعينه من القائمة هي ...... .",
+      "options": [],
+      "answers": [
+       "remove"
+      ],
+      "answer": "remove",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح خوارزمية فحص قوة كلمة المرور.",
+      "options": [],
+      "correct_answer": "الخوارزمية: إدخال كلمة المرور · تحويلها إلى قائمة حروف بـ chars = list(password) · فحص الشروط بالدوران على كل حرف بـ for ch in chars · حساب score · عرض النتيجة، مع استخدام break للتوقف عند أول تحقق للشرط.",
+      "answer": "الخوارزمية: إدخال كلمة المرور · تحويلها إلى قائمة حروف بـ chars = list(password) · فحص الشروط بالدوران على كل حرف بـ for ch in chars · حساب score · عرض النتيجة، مع استخدام break للتوقف عند أول تحقق للشرط.",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "القائمة قابلة للتعديل Mutable والسلسلة النصية غير قابلة للتعديل Immutable.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "break يوقف الحلقة عند أول تحقق للشرط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في مثال الأسماء يُطبع كل اسم حتى لو لم يبدأ بحرف A.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يُطبع الاسم فقط إذا تحقق الشرط name[0] == \"A\".",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l3-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — السلاسل النصية Strings والقوائم Lists في Python",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l3-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الأمر ...... يوقف الحلقة عند أول تحقق للشرط.",
+      "options": [],
+      "answers": [
+       "break"
+      ],
+      "answer": "break",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تحول النص إلى قائمة من الحروف.",
+      "options": [],
+      "answers": [
+       "list"
+      ],
+      "answer": "list",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح خوارزمية طباعة الأسماء التي تبدأ بحرف A.",
+      "options": [],
+      "correct_answer": "البداية · إنشاء قائمة تحتوي على أسماء مثل [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] · تكرار Loop لكل اسم داخل القائمة مع فحص الشرط هل الحرف الأول من الاسم يساوي \"A\"؟ فإن تحقق الشرط يُطبع الاسم، وإلا ينتقل للاسم التالي دون فعل شيء · تكرار الخطوة حتى الانتهاء من جميع الأسماء · النهاية.",
+      "answer": "البداية · إنشاء قائمة تحتوي على أسماء مثل [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] · تكرار Loop لكل اسم داخل القائمة مع فحص الشرط هل الحرف الأول من الاسم يساوي \"A\"؟ فإن تحقق الشرط يُطبع الاسم، وإلا ينتقل للاسم التالي دون فعل شيء · تكرار الخطوة حتى الانتهاء من جميع الأسماء · النهاية.",
+      "explanation": "من ص٣٦.",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما فائدة الفهرسة السالبة في السلاسل النصية؟",
+      "options": [],
+      "correct_answer": "الفهرسة السالبة تسمح بالوصول إلى الحروف من نهاية النص، ففي \"hello\" الحرف o رقمه -1 و l رقمه -2 و l رقمه -3 و e رقمه -4 و h رقمه -5، ولذلك Index(-1) يعطي آخر حرف مباشرة.",
+      "answer": "الفهرسة السالبة تسمح بالوصول إلى الحروف من نهاية النص، ففي \"hello\" الحرف o رقمه -1 و l رقمه -2 و l رقمه -3 و e رقمه -4 و h رقمه -5، ولذلك Index(-1) يعطي آخر حرف مباشرة.",
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في النص \"hello\" الحرف h رقمه:",
+      "options": [
+       "5",
+       "1",
+       "-0",
+       "0"
+      ],
+      "explanation": "من ص٣٢.",
+      "source_pages": "صفحة 32",
+      "book_page": 32,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "0"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "القائمة بالنسبة للتعديل ...... للتعديل (Mutable).",
+      "options": [],
+      "answers": [
+       "قابلة"
+      ],
+      "answer": "قابلة",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "في مثال الأسماء، الشرط هو name[0] == \"......\" .",
+      "options": [],
+      "answers": [
+       "A"
+      ],
+      "answer": "A",
+      "explanation": "من ص٣٦.",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "القائمة تُكتب بين قوسين ...... .",
+      "options": [],
+      "answers": [
+       "مربعين"
+      ],
+      "answer": "مربعين",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "append تُستخدم لحذف عنصر من القائمة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: append تضيف عنصرًا، وremove تحذفه.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l3-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اكتب كودًا يطبع الأسماء التي تبدأ بحرف A من قائمة أسماء.",
+      "options": [],
+      "correct_answer": "names = [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] ثم for name in names: ثم if name[0] == \"A\": ثم print(name) بمسافة بادئة صحيحة داخل الحلقة والشرط.",
+      "answer": "names = [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"] ثم for name in names: ثم if name[0] == \"A\": ثم print(name) بمسافة بادئة صحيحة داخل الحلقة والشرط.",
+      "explanation": "من ص٣٦.",
+      "source_pages": "صفحة 36",
+      "book_page": 36,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}
