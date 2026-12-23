@@ -1,0 +1,3502 @@
+{
+ "id": "pm2-u3-l8",
+ "unit": "pm2-u3",
+ "order": 32,
+ "type": "درس",
+ "title": "3-5 Existence of the limit of a function at a point — وجود النهاية عند نقطة",
+ "concept": "النهاية اليمنى والنهاية اليسرى، وشرط وجود النهاية، ومناقشة الوجود في الدوال المعرفة بقاعدتين وفي الدوال التي ينتهي مجالها عند النقطة.",
+ "objectives": [
+  "يعرّف النهاية اليمنى والنهاية اليسرى.",
+  "يطبق شرط وجود النهاية بتساوي النهايتين.",
+  "يناقش وجود النهاية في دالة معرفة بقاعدتين.",
+  "يناقش الوجود عندما ينتهي مجال الدالة عند النقطة.",
+  "يميز بين قيمة الدالة عند النقطة ونهايتها."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u3-l8.json",
+ "page_book": "114-116",
+ "source_pages": "book page 114-116",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 114,
+   "body": [
+    "ده درس «3-5 Existence of Limit of a Function at a Point» — ص١١٤-١١٦ من كتاب Pure Mathematics للصف الثاني الثانوي.",
+    "في الدروس اللي فاتت كنا بنحسب النهاية لما تكون موجودة. هنا نسأل: هل النهاية موجودة أصلًا؟ الأدوات: النهاية اليمنى (right limit) والنهاية اليسرى (left limit)، وشرط وجود النهاية، ثم مناقشة الوجود في دوال معرفة بقاعدتين مختلفتين على جانبي النقطة.",
+    "الفكرة المحورية: النهاية توجد إذا وفقط إذا اقتربت الدالة من نفس العدد من الجهتين، وقيمة الدالة عند النقطة نفسها لا علاقة لها بوجود النهاية."
+   ]
+  },
+  {
+   "heading": "النهاية اليمنى والنهاية اليسرى",
+   "page": 114,
+   "body": [
+    "النهاية اليمنى: f(a⁺) = Lim_{x→a⁺} f(x)، وهي نهاية الدالة عندما يقترب x من a من القيم الأكبر من a.",
+    "النهاية اليسرى: f(a⁻) = Lim_{x→a⁻} f(x)، وهي نهاية الدالة عندما يقترب x من a من القيم الأصغر من a.",
+    "الكتاب يرمز لهما أحيانًا بالرمز f(a⁺) و f(a⁻) وأحيانًا بالرمز Lim مع إشارة + أو − أعلى a.",
+    "حساب كل واحدة يتم بقاعدة الدالة المناسبة للجهة: القاعدة الخاصة بـ x > a للنهاية اليمنى، والقاعدة الخاصة بـ x < a للنهاية اليسرى."
+   ]
+  },
+  {
+   "heading": "شرط وجود النهاية",
+   "page": 114,
+   "body": [
+    "النظرية: Lim_{x→a} f(x) = L إذا وفقط إذا كانت f(a⁺) = f(a⁻) = L، أي أن النهايتين اليمنى واليسرى موجودتان ومتساويتان.",
+    "إذا اختلفت النهايتان فالحد الأيسر لا يساوي الأيمن، والنهاية غير موجودة (does not exist).",
+    "وإذا كانت إحدى النهايتين غير موجودة (لأن الدالة غير معرّفة من هذه الجهة) فالنهاية غير موجودة أيضًا.",
+    "مثال ص١١٥: من الشكل (١) نجد f(1⁺) = 3 و f(1⁻) = −1، وبما أنهما مختلفتان فالدالة ليس لها نهاية عندما x → 1.",
+    "ومن الشكل (٢): f(−1⁺) = 3 و f(−1⁻) = 3، وبما أنهما متساويتان فإن Lim_{x→−1} f(x) = 3."
+   ]
+  },
+  {
+   "heading": "دوال معرفة بقاعدتين",
+   "page": 115,
+   "body": [
+    "الطريقة: نأخذ النهاية اليمنى بقاعدة x > a، والنهاية اليسرى بقاعدة x < a، ثم نقارن.",
+    "مثال: f(x) = { x² إذا x < 1 ؛ 2x − 1 إذا x ≥ 1 }. عند x = 1: اليسرى = 1² = 1، واليمنى = 2(1) − 1 = 1، فالنهاية = 1.",
+    "مثال: f(x) = { x − 1 إذا x < 1 ؛ 3 − x إذا x ≥ 1 }. اليسرى = 0 واليمنى = 2، فالنهاية غير موجودة.",
+    "مثال ص١١٥: f(x) = { (x|x| − 1)/x إذا x < 0 ؛ 2 إذا x > 0 }. لاحظ أن |x| = −x عندما x < 0، فتصبح القاعدة اليسرى في صورة كثيرة حدود، ونهايتها اليسرى = −1، والنهاية اليمنى = −1، فالنهاية = −1.",
+    "مثال ص١١٦: f(x) = { (x² + tan 2x)/x إذا x < 0 ؛ (x + tan 2x)/(3x − sin 2x) إذا x > 0 }. اليسرى: نقسم على x فنحصل على x + (tan 2x)/x → 0 + 2 = 2. واليمنى: نقسم على x فنحصل على (1 + (tan 2x)/x)/(3 − (sin 2x)/x) → (1 + 2)/(3 − 2) = 3. وبما أن 2 ≠ 3 فالنهاية عند الصفر غير موجودة."
+   ]
+  },
+  {
+   "heading": "عندما ينتهي مجال الدالة عند النقطة",
+   "page": 116,
+   "body": [
+    "مثال ص١١٦: f(x) = √(x − 1) عند x = 1. الدالة معرفة فقط عندما x − 1 ≥ 0 أي x ≥ 1، فمجالها [1, ∞[.",
+    "النهاية اليمنى موجودة: Lim_{x→1⁺} √(x − 1) = 0. أما النهاية اليسرى فغير موجودة لأن الدالة غير معرّفة على يسار ١.",
+    "وبما أن إحدى النهايتين غير موجودة فالنهاية عند 1 غير موجودة.",
+    "بنفس الطريقة: f(x) = √(3 − x) عند x = 3. المجال ]−∞, 3]، فاليسرى موجودة وتساوي صفرًا، واليمنى غير موجودة، فالنهاية غير موجودة.",
+    "القاعدة: إذا كانت النقطة في طرف مجال الدالة (بداية أو نهاية فترة المجال) فالنهاية عندها غير موجودة بالمعنى ثنائي الجهة، حتى لو كانت النهاية من جهة واحدة موجودة."
+   ]
+  },
+  {
+   "heading": "قيمة الدالة والنهاية",
+   "page": 116,
+   "body": [
+    "وجود النهاية لا يتأثر بقيمة الدالة عند النقطة. مثال: f(x) = (sin x)/x لكل x ≠ 0 و f(0) = 2. النهاية عند الصفر تساوي 1 لأن الدالة تقترب من 1 من الجهتين، وقيمة 2 عند الصفر لا تغيّر النهاية.",
+    "كذلك إذا كانت الدالة غير معرّفة عند النقطة أصلًا فالنهاية قد تكون موجودة، مثل (x² − 1)/(x − 1) عند x = 1 فالنهاية 2.",
+    "لكن لو كانت النهايتان اليمنى واليسرى مختلفتين، فالنهاية غير موجودة حتى لو كانت الدالة معرّفة عند النقطة بقيمة محددة.",
+    "مثال على الاختلاف: f(x) = |x − 3|/(x − 3). عندما x > 3 يكون المقدار 1، وعندما x < 3 يكون −1، فالنهاية عند 3 غير موجودة."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 116,
+   "body": [
+    "النهاية توجد إذا وفقط إذا تساوت النهاية اليمنى والنهاية اليسرى.",
+    "في الدالة المعرفة بقاعدتين نحسب كل جهة بقاعدتها.",
+    "إذا كانت إحدى النهايتين غير موجودة فالنهاية غير موجودة.",
+    "عند طرف المجال لا توجد نهاية ثنائية الجهة.",
+    "قيمة الدالة عند النقطة لا تؤثر في وجود النهاية ولا في قيمتها."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u3-l8-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "النهاية اليمنى للدالة f عند a تُكتب:",
+   "source_pages": "page 114",
+   "options": [
+    "Lim_{x→a⁺} f(x)",
+    "Lim_{x→a⁻} f(x)",
+    "f(a)",
+    "Lim_{x→∞} f(x)"
+   ],
+   "correct_index": 0,
+   "answer": "Lim_{x→a⁺} f(x)",
+   "explanation": "ص١١٤: تعريف النهاية اليمنى.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Lim_{x→a⁻} f(x)",
+     "reason": "هذه النهاية اليسرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(a)",
+     "reason": "هذه قيمة الدالة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Lim_{x→∞} f(x)",
+     "reason": "هذه النهاية عند ∞"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "شرط وجود Lim_{x→a} f(x) هو:",
+   "source_pages": "page 114",
+   "options": [
+    "أن تكون الدالة متصلة",
+    "تساوي النهاية اليمنى والنهاية اليسرى",
+    "أن تكون الدالة معرّفة عند a",
+    "أن تكون النهاية اليمنى موجودة فقط"
+   ],
+   "correct_index": 1,
+   "answer": "تساوي النهاية اليمنى والنهاية اليسرى",
+   "explanation": "ص١١٤: شرط الوجود.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أن تكون الدالة متصلة",
+     "reason": "التعريف عند النقطة ليس شرطًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أن تكون الدالة معرّفة عند a",
+     "reason": "لا بد من الجهتين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أن تكون النهاية اليمنى موجودة فقط",
+     "reason": "الشرط هو الوجود من الجهتين"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان f(1⁺) = 3 و f(1⁻) = −1 فإن Lim_{x→1} f(x):",
+   "source_pages": "page 115",
+   "options": [
+    "تساوي −1",
+    "تساوي 1",
+    "غير موجودة",
+    "تساوي 3"
+   ],
+   "correct_index": 2,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٥: الشكل (١).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تساوي −1",
+     "reason": "النهايتان مختلفتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "تساوي 1",
+     "reason": "لا تُؤخذ اليمنى وحدها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تساوي 3",
+     "reason": "لا تُؤخذ اليسرى وحدها"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان f(−1⁺) = 3 و f(−1⁻) = 3 فإن Lim_{x→−1} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "غير موجودة",
+    "0",
+    "6",
+    "3"
+   ],
+   "correct_index": 3,
+   "answer": "3",
+   "explanation": "ص١١٥: الشكل (٢).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "النهايتان متساويتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "الوجود متحقق"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "لا تُجمع النهايتان"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} |x − 3|/(x − 3):",
+   "source_pages": "page 116",
+   "options": [
+    "غير موجودة",
+    "−1",
+    "0",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: نمط الاختلاف.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−1",
+     "reason": "النهايتان 1 و −1 مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "اليمنى فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "اليسرى فقط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→π} f(x) حيث f(x) = sin x/(x − π) إذا x < π و f(x) = cos x إذا x > π:",
+   "source_pages": "page 116",
+   "options": [
+    "0",
+    "−1",
+    "غير موجودة",
+    "1"
+   ],
+   "correct_index": 1,
+   "answer": "−1",
+   "explanation": "ص١١٦: مثال النسب المثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهايتان متساويتان وتساويان −1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} √(x − 1):",
+   "source_pages": "page 116",
+   "options": [
+    "1",
+    "∞",
+    "غير موجودة",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: مثال المجال.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "النهاية اليسرى غير موجودة لأن المجال يبدأ من 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "∞",
+     "reason": "النهاية من جهة واحدة فقط لا تكفي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "النهاية ليست ∞"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} √(3 − x):",
+   "source_pages": "page 116",
+   "options": [
+    "0",
+    "3",
+    "∞",
+    "غير موجودة"
+   ],
+   "correct_index": 3,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: تدريب الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهاية اليمنى غير موجودة لأن المجال ينتهي عند 3"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "النهاية من جهة واحدة فقط لا تكفي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∞",
+     "reason": "النهاية ليست ∞"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان f(0⁻) = 2 و f(0⁺) = 3 فإن Lim_{x→0} f(x):",
+   "source_pages": "page 116",
+   "options": [
+    "غير موجودة",
+    "تساوي 2",
+    "تساوي 3",
+    "تساوي 5"
+   ],
+   "correct_index": 0,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "تساوي 2",
+     "reason": "النهايتان مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تساوي 3",
+     "reason": "لا تُؤخذ اليسرى وحدها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تساوي 5",
+     "reason": "لا تُؤخذ اليمنى وحدها"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} x/|x|:",
+   "source_pages": "page 116",
+   "options": [
+    "0",
+    "غير موجودة",
+    "1",
+    "−1"
+   ],
+   "correct_index": 1,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: نمط الاختلاف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهايتان 1 و −1 مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "اليمنى فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−1",
+     "reason": "اليسرى فقط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x² عندما x < 1 و 2x − 1 عندما x ≥ 1 فإن Lim_{x→1} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "2",
+    "غير موجودة",
+    "1",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "النهايتان متساويتان وتساويان 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x + 1 عندما x < 0 و x² + 1 عندما x ≥ 0 فإن Lim_{x→0} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "0",
+    "2",
+    "غير موجودة",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهايتان متساويتان وتساويان 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 2x عندما x < 2 و x + 2 عندما x ≥ 2 فإن Lim_{x→2} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "4",
+    "0",
+    "غير موجودة",
+    "2"
+   ],
+   "correct_index": 0,
+   "answer": "4",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "النهايتان متساويتان وتساويان 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x − 1 عندما x < 1 و 3 − x عندما x ≥ 1 فإن Lim_{x→1} f(x):",
+   "source_pages": "page 115",
+   "options": [
+    "1",
+    "غير موجودة",
+    "0",
+    "2"
+   ],
+   "correct_index": 1,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "النهايتان 0 و 2 مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "اليسرى فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "اليمنى فقط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 1 − x عندما x < 0 و 1 + x عندما x ≥ 0 فإن Lim_{x→0} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "غير موجودة"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهايتان متساويتان وتساويان 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت f(x) = (sin x)/x لكل x ≠ 0 و f(0) = 2 فإن Lim_{x→0} f(x) تساوي:",
+   "source_pages": "page 116",
+   "options": [
+    "2",
+    "غير موجودة",
+    "0",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "ص١١٦: قيمة الدالة والنهاية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "قيمة الدالة عند النقطة لا تؤثر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "قيمة الدالة ليست النهاية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2⁺} x² تساوي:",
+   "source_pages": "page 114",
+   "options": [
+    "4",
+    "0",
+    "غير موجودة",
+    "2"
+   ],
+   "correct_index": 0,
+   "answer": "4",
+   "explanation": "ص١١٤: النهاية اليمنى.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "التعويض المباشر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في التربيع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2⁻} (3x − 1) تساوي:",
+   "source_pages": "page 114",
+   "options": [
+    "1",
+    "5",
+    "6",
+    "4"
+   ],
+   "correct_index": 1,
+   "answer": "5",
+   "explanation": "ص١١٤: النهاية اليسرى.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "خطأ في الطرح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "خطأ في الطرح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "خطأ في التعويض"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان f(a⁺) = f(a⁻) = 5 فإن Lim_{x→a} f(x) تساوي:",
+   "source_pages": "page 114",
+   "options": [
+    "غير موجودة",
+    "0",
+    "5",
+    "10"
+   ],
+   "correct_index": 2,
+   "answer": "5",
+   "explanation": "ص١١٤: شرط الوجود.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "الشرط متحقق والقيمة 5"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "الشرط متحقق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "10",
+     "reason": "لا تُجمع النهايتان"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان f(a⁺) = 2 و f(a⁻) = 3 فإن Lim_{x→a} f(x):",
+   "source_pages": "page 114",
+   "options": [
+    "تساوي 2.5",
+    "تساوي 2",
+    "تساوي 3",
+    "غير موجودة"
+   ],
+   "correct_index": 3,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٤: شرط الوجود.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تساوي 2.5",
+     "reason": "النهايتان مختلفتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "تساوي 2",
+     "reason": "لا تُؤخذ اليمنى وحدها"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تساوي 3",
+     "reason": "لا تُؤخذ اليسرى وحدها"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) مع أن الدالة غير معرّفة عند 3 تساوي:",
+   "source_pages": "page 116",
+   "options": [
+    "6",
+    "0",
+    "3",
+    "غير موجودة"
+   ],
+   "correct_index": 0,
+   "answer": "6",
+   "explanation": "ص١١٦: قيمة الدالة والنهاية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "الدالة غير معرّفة عند 3 لكن النهاية موجودة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3",
+     "reason": "النهاية موجودة بعد الاختصار"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = √(x − 2) فإن Lim_{x→2} f(x):",
+   "source_pages": "page 116",
+   "options": [
+    "0",
+    "غير موجودة",
+    "2",
+    "∞"
+   ],
+   "correct_index": 1,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: مثال المجال.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "النهاية اليسرى غير موجودة لأن المجال [2, ∞["
+    },
+    {
+     "option_index": 2,
+     "option_text": "2",
+     "reason": "النهاية من جهة واحدة لا تكفي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∞",
+     "reason": "النهاية ليست ∞"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x² + 1 عندما x < 1 و f(x) = 2 عندما x = 1 و f(x) = 3x − 1 عندما x > 1 فإن Lim_{x→1} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "غير موجودة",
+    "3",
+    "2",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "النهايتان متساويتان وتساويان 2"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "قيمة الدالة لا تغيّر النهاية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 2x + 1 عندما x < 3 و f(x) = 7 عندما x = 3 و f(x) = x + 4 عندما x > 3 فإن Lim_{x→3} f(x) تساوي:",
+   "source_pages": "page 115",
+   "options": [
+    "3",
+    "6",
+    "غير موجودة",
+    "7"
+   ],
+   "correct_index": 3,
+   "answer": "7",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "النهايتان متساويتان وتساويان 7"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} |x| تساوي:",
+   "source_pages": "page 114",
+   "options": [
+    "0",
+    "غير موجودة",
+    "1",
+    "−1"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "ص١١٤: النهاية اليمنى واليسرى.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "النهايتان متساويتان وتساويان 0"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−1",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x عندما x < 1 و f(x) = x + 1 عندما x > 1 فإن Lim_{x→1} f(x):",
+   "source_pages": "page 115",
+   "options": [
+    "2",
+    "غير موجودة",
+    "0",
+    "1"
+   ],
+   "correct_index": 1,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٥: دوال بقاعدتين.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "النهايتان 1 و 2 مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "اليسرى فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "اليمنى فقط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = |x|/x لكل x ≠ 0 و f(0) = 0 فإن Lim_{x→0} f(x):",
+   "source_pages": "page 116",
+   "options": [
+    "1",
+    "−1",
+    "غير موجودة",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "غير موجودة",
+   "explanation": "ص١١٦: نمط الاختلاف.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "النهايتان 1 و −1 مختلفتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "−1",
+     "reason": "قيمة الدالة لا تؤثر لكن النهاية غير موجودة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "اليمنى فقط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الدالة التي نهايتها عند نقطة غير موجودة هي:",
+   "source_pages": "page 116",
+   "options": [
+    "f(x) = x² عند x = 1",
+    "f(x) = 3x − 1 عند x = 2",
+    "f(x) = √x عند x = 4",
+    "f(x) = |x|/x عند x = 0"
+   ],
+   "correct_index": 3,
+   "answer": "f(x) = |x|/x عند x = 0",
+   "explanation": "ص١١٦: مناقشة الوجود.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) = x² عند x = 1",
+     "reason": "النهايتان مختلفتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "f(x) = 3x − 1 عند x = 2",
+     "reason": "نهايتها 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) = √x عند x = 4",
+     "reason": "نهايتها 5"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "النهاية توجد إذا وفقط إذا تساوت النهاية اليمنى والنهاية اليسرى.",
+   "source_pages": "page 114",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٤: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت النهاية اليمنى موجودة فالنهاية موجودة بالضرورة.",
+   "source_pages": "page 114",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٤: لا بد من الجهتين."
+  },
+  {
+   "id": "pm2-u3-l8-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} |x − 3|/(x − 3) غير موجودة.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٦: النهايتان 1 و −1."
+  },
+  {
+   "id": "pm2-u3-l8-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} √(x − 1) تساوي صفرًا.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٦: غير موجودة لأن النهاية اليسرى غير معرّفة."
+  },
+  {
+   "id": "pm2-u3-l8-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} √(3 − x) غير موجودة.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٦: المجال ينتهي عند 3."
+  },
+  {
+   "id": "pm2-u3-l8-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة الدالة عند النقطة تؤثر في وجود النهاية.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٦: النهاية تعتمد على الاقتراب فقط."
+  },
+  {
+   "id": "pm2-u3-l8-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x² لكل x < 1 و 2x − 1 لكل x ≥ 1 فإن Lim_{x→1} f(x) = 1.",
+   "source_pages": "page 115",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٥: النهايتان متساويتان."
+  },
+  {
+   "id": "pm2-u3-l8-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x − 1 لكل x < 1 و 3 − x لكل x ≥ 1 فإن النهاية عند 1 موجودة.",
+   "source_pages": "page 115",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٥: 0 ≠ 2 فالنهاية غير موجودة."
+  },
+  {
+   "id": "pm2-u3-l8-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} x/|x| تساوي 1.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٦: غير موجودة لأن النهايتين مختلفتان."
+  },
+  {
+   "id": "pm2-u3-l8-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت f(a⁺) = f(a⁻) = 5 فإن Lim_{x→a} f(x) = 5.",
+   "source_pages": "page 114",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٤: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2} √(x − 2) تساوي صفرًا.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٦: غير موجودة لأن النهاية اليسرى غير معرّفة."
+  },
+  {
+   "id": "pm2-u3-l8-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال f(x) = (sin x)/x مع f(0) = 2 فإن النهاية عند الصفر تساوي 1.",
+   "source_pages": "page 116",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٦: قيمة الدالة لا تغيّر النهاية."
+  },
+  {
+   "id": "pm2-u3-l8-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت f(a⁺) = f(a⁻) = L فإن Lim_{x→a} f(x) = ______.",
+   "source_pages": "page 114",
+   "options": [],
+   "answers": [
+    "L"
+   ],
+   "explanation": "ص١١٤: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان f(2⁺) = 5 و f(2⁻) = 1 فإن Lim_{x→2} f(x) ______.",
+   "source_pages": "page 114",
+   "options": [],
+   "answers": [
+    "غير موجودة"
+   ],
+   "explanation": "ص١١٤: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} |x| = ______.",
+   "source_pages": "page 114",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "ص١١٤: النهايتان متساويتان."
+  },
+  {
+   "id": "pm2-u3-l8-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} |x − 3|/(x − 3) ______.",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": [
+    "غير موجودة"
+   ],
+   "explanation": "ص١١٦: النهايتان مختلفتان."
+  },
+  {
+   "id": "pm2-u3-l8-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} √(x − 1) ______ لأن المجال يبدأ من 1.",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": [
+    "غير موجودة"
+   ],
+   "explanation": "ص١١٦: طرف المجال."
+  },
+  {
+   "id": "pm2-u3-l8-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} √(3 − x) ______ لأن المجال ينتهي عند 3.",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": [
+    "غير موجودة"
+   ],
+   "explanation": "ص١١٦: طرف المجال."
+  },
+  {
+   "id": "pm2-u3-l8-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت f(x) = x + 1 لكل x < 0 و x² + 1 لكل x ≥ 0 فإن Lim_{x→0} f(x) = ______.",
+   "source_pages": "page 115",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "ص١١٥: دوال بقاعدتين."
+  },
+  {
+   "id": "pm2-u3-l8-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 2x لكل x < 2 و x + 2 لكل x ≥ 2 فإن Lim_{x→2} f(x) = ______.",
+   "source_pages": "page 115",
+   "options": [],
+   "answers": [
+    "4"
+   ],
+   "explanation": "ص١١٥: دوال بقاعدتين."
+  },
+  {
+   "id": "pm2-u3-l8-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 1 − x لكل x < 0 و 1 + x لكل x ≥ 0 فإن Lim_{x→0} f(x) = ______.",
+   "source_pages": "page 115",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "ص١١٥: دوال بقاعدتين."
+  },
+  {
+   "id": "pm2-u3-l8-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (x² − 1)/(x − 1) = ______ مع أن الدالة غير معرّفة عند 1.",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "ص١١٦: قيمة الدالة والنهاية."
+  },
+  {
+   "id": "pm2-u3-l8-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "النهاية عند نقطة توجد إذا تساوت النهاية ______ والنهاية اليسرى.",
+   "source_pages": "page 114",
+   "options": [],
+   "answers": [
+    "اليمنى"
+   ],
+   "explanation": "ص١١٤: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال f(x) = (sin x)/x مع f(0) = 2، قيمة Lim_{x→0} f(x) = ______.",
+   "source_pages": "page 116",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "ص١١٦: قيمة الدالة لا تؤثر."
+  },
+  {
+   "id": "pm2-u3-l8-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح شرط وجود النهاية عند نقطة، وطبّقه على دالة تعرفها بقاعدتين مختلفتين على جانبي 1.",
+   "source_pages": "page 114",
+   "options": [],
+   "correct_answer": "الشرط: Lim_{x→a} f(x) = L إذا وفقط إذا كانت النهاية اليمنى والنهاية اليسرى موجودتين ومتساويتين وتساويان L. مثال: f(x) = x² لكل x < 1 و 2x − 1 لكل x ≥ 1. اليسرى = 1، واليمنى = 1، فالنهاية = 1. ولو كانت القاعدة اليمنى 3 − x لكانت اليمنى 2 واليسرى 1 فالنهاية غير موجودة.",
+   "rubric": [
+    {
+     "criterion": "شرط التساوي",
+     "points": 2
+    },
+    {
+     "criterion": "حساب النهايتين",
+     "points": 1
+    },
+    {
+     "criterion": "مثال صحيح",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٤-١١٥: شرط الوجود."
+  },
+  {
+   "id": "pm2-u3-l8-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "لماذا Lim_{x→1} √(x − 1) غير موجودة مع أن النهاية اليمنى موجودة؟",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "لأن مجال الدالة هو [1, ∞[ فقط، فالدالة غير معرّفة عندما x < 1. إذن النهاية اليسرى غير موجودة، وشرط وجود النهاية يتطلب وجود النهايتين معًا وتساويهما. ووجود النهاية اليمنى وحدها لا يكفي.",
+   "rubric": [
+    {
+     "criterion": "تحديد المجال",
+     "points": 2
+    },
+    {
+     "criterion": "غياب النهاية اليسرى",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: مثال المجال."
+  },
+  {
+   "id": "pm2-u3-l8-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ناقش وجود Lim_{x→0} f(x) حيث f(x) = (x² + tan 2x)/x لكل x < 0 و f(x) = (x + tan 2x)/(3x − sin 2x) لكل x > 0.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "النهاية اليسرى: نقسم على x فنحصل على x + (tan 2x)/x، ونهايتها 0 + 2 = 2. والنهاية اليمنى: نقسم على x فنحصل على (1 + (tan 2x)/x)/(3 − (sin 2x)/x)، ونهايتها (1 + 2)/(3 − 2) = 3. وبما أن 2 ≠ 3 فالنهاية عند الصفر غير موجودة.",
+   "rubric": [
+    {
+     "criterion": "النهاية اليسرى 2",
+     "points": 2
+    },
+    {
+     "criterion": "النهاية اليمنى 3",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج بعدم الوجود",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u3-l8-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ناقش وجود Lim_{x→π} f(x) حيث f(x) = sin x/(x − π) لكل x < π و f(x) = cos x لكل x > π.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "النهاية اليسرى: نضع u = x − π فيصبح sin x = sin(u + π) = −sin u، والمقدار −sin u/u → −1. والنهاية اليمنى: cos x → cos π = −1. وبما أن النهايتين متساويتان وتساويان −1 فالنهاية موجودة وتساوي −1.",
+   "rubric": [
+    {
+     "criterion": "تعويض u = x − π في اليسرى",
+     "points": 2
+    },
+    {
+     "criterion": "النهاية اليمنى cos π",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة −1",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: مثال النسب المثلثية."
+  },
+  {
+   "id": "pm2-u3-l8-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بيّن أن قيمة الدالة عند النقطة لا تؤثر في نهايتها، بمثالين.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "المثال الأول: f(x) = (sin x)/x لكل x ≠ 0 و f(0) = 2. النهاية عند الصفر تساوي 1 لأن الدالة تقترب من 1 من الجهتين، وقيمة 2 لا تغيّرها. المثال الثاني: f(x) = (x² − 1)/(x − 1) غير معرّفة عند 1، ومع ذلك نهايتها عند 1 تساوي 2 بعد الاختصار. في الحالتين النهاية تعتمد على سلوك الدالة قرب النقطة لا عندها.",
+   "rubric": [
+    {
+     "criterion": "مثال تغيير القيمة",
+     "points": 2
+    },
+    {
+     "criterion": "مثال عدم التعريف",
+     "points": 1
+    },
+    {
+     "criterion": "تفسير الاعتماد على الاقتراب",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: قيمة الدالة والنهاية."
+  },
+  {
+   "id": "pm2-u3-l8-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ناقش وجود Lim_{x→3} |x − 3|/(x − 3).",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "نستخدم تعريف القيمة المطلقة: عندما x > 3 يكون |x − 3| = x − 3 فالمقدار يساوي 1، والنهاية اليمنى 1. وعندما x < 3 يكون |x − 3| = −(x − 3) فالمقدار يساوي −1، والنهاية اليسرى −1. وبما أن 1 ≠ −1 فالنهاية غير موجودة.",
+   "rubric": [
+    {
+     "criterion": "تحليل القيمة المطلقة من اليمين",
+     "points": 2
+    },
+    {
+     "criterion": "تحليلها من اليسار",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج بعدم الوجود",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: نمط الاختلاف."
+  },
+  {
+   "id": "pm2-u3-l8-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "لماذا لا توجد نهاية ثنائية الجهة عند طرف مجال الدالة؟ اشرح بمثال √(3 − x) عند 3.",
+   "source_pages": "page 116",
+   "options": [],
+   "correct_answer": "عند طرف المجال تكون الدالة معرّفة من جهة واحدة فقط. في f(x) = √(3 − x) المجال ]−∞, 3]، فالنهاية اليسرى عند 3 موجودة وتساوي صفرًا، لكن النهاية اليمنى غير موجودة لأن الدالة غير معرّفة عندما x > 3. ولأن شرط الوجود يتطلب النهايتين معًا، فالنهاية غير موجودة.",
+   "rubric": [
+    {
+     "criterion": "تحديد المجال",
+     "points": 2
+    },
+    {
+     "criterion": "النهاية اليسرى فقط",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٦: طرف المجال."
+  },
+  {
+   "id": "pm2-u3-l8-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "إذا كانت f(x) = 2x + 1 لكل x < 3 و f(3) = 7 و f(x) = x + 4 لكل x > 3، فهل Lim_{x→3} f(x) موجودة؟ واذكر قيمتها.",
+   "source_pages": "page 115",
+   "options": [],
+   "correct_answer": "نحسب النهاية اليسرى: 2(3) + 1 = 7. والنهاية اليمنى: 3 + 4 = 7. وبما أنهما متساويتان فالنهاية موجودة وتساوي 7. وقيمة f(3) = 7 هنا متوافقة مع النهاية لكن وجودها أو اختلافها لا يغيّر وجود النهاية.",
+   "rubric": [
+    {
+     "criterion": "حساب النهايتين",
+     "points": 2
+    },
+    {
+     "criterion": "تساويهما",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 7",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٥: دوال بقاعدتين."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u3-l8-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "النهاية اليمنى للدالة f عند a تُكتب:",
+      "source_pages": "page 114",
+      "options": [
+       "Lim_{x→a⁺} f(x)",
+       "Lim_{x→a⁻} f(x)",
+       "f(a)",
+       "Lim_{x→∞} f(x)"
+      ],
+      "correct_index": 0,
+      "answer": "Lim_{x→a⁺} f(x)",
+      "explanation": "ص١١٤: تعريف النهاية اليمنى.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Lim_{x→a⁻} f(x)",
+        "reason": "هذه النهاية اليسرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(a)",
+        "reason": "هذه قيمة الدالة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Lim_{x→∞} f(x)",
+        "reason": "هذه النهاية عند ∞"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "شرط وجود Lim_{x→a} f(x) هو:",
+      "source_pages": "page 114",
+      "options": [
+       "أن تكون الدالة متصلة",
+       "تساوي النهاية اليمنى والنهاية اليسرى",
+       "أن تكون الدالة معرّفة عند a",
+       "أن تكون النهاية اليمنى موجودة فقط"
+      ],
+      "correct_index": 1,
+      "answer": "تساوي النهاية اليمنى والنهاية اليسرى",
+      "explanation": "ص١١٤: شرط الوجود.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن تكون الدالة متصلة",
+        "reason": "التعريف عند النقطة ليس شرطًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن تكون الدالة معرّفة عند a",
+        "reason": "لا بد من الجهتين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن تكون النهاية اليمنى موجودة فقط",
+        "reason": "الشرط هو الوجود من الجهتين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان f(1⁺) = 3 و f(1⁻) = −1 فإن Lim_{x→1} f(x):",
+      "source_pages": "page 115",
+      "options": [
+       "تساوي −1",
+       "تساوي 1",
+       "غير موجودة",
+       "تساوي 3"
+      ],
+      "correct_index": 2,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٥: الشكل (١).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تساوي −1",
+        "reason": "النهايتان مختلفتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "تساوي 1",
+        "reason": "لا تُؤخذ اليمنى وحدها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تساوي 3",
+        "reason": "لا تُؤخذ اليسرى وحدها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان f(−1⁺) = 3 و f(−1⁻) = 3 فإن Lim_{x→−1} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "غير موجودة",
+       "0",
+       "6",
+       "3"
+      ],
+      "correct_index": 3,
+      "answer": "3",
+      "explanation": "ص١١٥: الشكل (٢).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "النهايتان متساويتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "الوجود متحقق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6",
+        "reason": "لا تُجمع النهايتان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} |x − 3|/(x − 3):",
+      "source_pages": "page 116",
+      "options": [
+       "غير موجودة",
+       "−1",
+       "0",
+       "1"
+      ],
+      "correct_index": 0,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: نمط الاختلاف.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−1",
+        "reason": "النهايتان 1 و −1 مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "اليمنى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "اليسرى فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→π} f(x) حيث f(x) = sin x/(x − π) إذا x < π و f(x) = cos x إذا x > π:",
+      "source_pages": "page 116",
+      "options": [
+       "0",
+       "−1",
+       "غير موجودة",
+       "1"
+      ],
+      "correct_index": 1,
+      "answer": "−1",
+      "explanation": "ص١١٦: مثال النسب المثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهايتان متساويتان وتساويان −1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} √(x − 1):",
+      "source_pages": "page 116",
+      "options": [
+       "1",
+       "∞",
+       "غير موجودة",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: مثال المجال.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "النهاية اليسرى غير موجودة لأن المجال يبدأ من 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "∞",
+        "reason": "النهاية من جهة واحدة فقط لا تكفي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "النهاية ليست ∞"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} √(3 − x):",
+      "source_pages": "page 116",
+      "options": [
+       "0",
+       "3",
+       "∞",
+       "غير موجودة"
+      ],
+      "correct_index": 3,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: تدريب الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهاية اليمنى غير موجودة لأن المجال ينتهي عند 3"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "النهاية من جهة واحدة فقط لا تكفي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∞",
+        "reason": "النهاية ليست ∞"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان f(0⁻) = 2 و f(0⁺) = 3 فإن Lim_{x→0} f(x):",
+      "source_pages": "page 116",
+      "options": [
+       "غير موجودة",
+       "تساوي 2",
+       "تساوي 3",
+       "تساوي 5"
+      ],
+      "correct_index": 0,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "تساوي 2",
+        "reason": "النهايتان مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تساوي 3",
+        "reason": "لا تُؤخذ اليسرى وحدها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تساوي 5",
+        "reason": "لا تُؤخذ اليمنى وحدها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} x/|x|:",
+      "source_pages": "page 116",
+      "options": [
+       "0",
+       "غير موجودة",
+       "1",
+       "−1"
+      ],
+      "correct_index": 1,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: نمط الاختلاف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهايتان 1 و −1 مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "اليمنى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−1",
+        "reason": "اليسرى فقط"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x² عندما x < 1 و 2x − 1 عندما x ≥ 1 فإن Lim_{x→1} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "2",
+       "غير موجودة",
+       "1",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "النهايتان متساويتان وتساويان 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x + 1 عندما x < 0 و x² + 1 عندما x ≥ 0 فإن Lim_{x→0} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "0",
+       "2",
+       "غير موجودة",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهايتان متساويتان وتساويان 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 2x عندما x < 2 و x + 2 عندما x ≥ 2 فإن Lim_{x→2} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "4",
+       "0",
+       "غير موجودة",
+       "2"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "النهايتان متساويتان وتساويان 4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x − 1 عندما x < 1 و 3 − x عندما x ≥ 1 فإن Lim_{x→1} f(x):",
+      "source_pages": "page 115",
+      "options": [
+       "1",
+       "غير موجودة",
+       "0",
+       "2"
+      ],
+      "correct_index": 1,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "النهايتان 0 و 2 مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "اليسرى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "اليمنى فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 1 − x عندما x < 0 و 1 + x عندما x ≥ 0 فإن Lim_{x→0} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "0",
+       "2",
+       "1",
+       "غير موجودة"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهايتان متساويتان وتساويان 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت f(x) = (sin x)/x لكل x ≠ 0 و f(0) = 2 فإن Lim_{x→0} f(x) تساوي:",
+      "source_pages": "page 116",
+      "options": [
+       "2",
+       "غير موجودة",
+       "0",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "ص١١٦: قيمة الدالة والنهاية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "قيمة الدالة عند النقطة لا تؤثر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "قيمة الدالة ليست النهاية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2⁺} x² تساوي:",
+      "source_pages": "page 114",
+      "options": [
+       "4",
+       "0",
+       "غير موجودة",
+       "2"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "ص١١٤: النهاية اليمنى.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "التعويض المباشر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في التربيع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2⁻} (3x − 1) تساوي:",
+      "source_pages": "page 114",
+      "options": [
+       "1",
+       "5",
+       "6",
+       "4"
+      ],
+      "correct_index": 1,
+      "answer": "5",
+      "explanation": "ص١١٤: النهاية اليسرى.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "خطأ في الطرح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6",
+        "reason": "خطأ في الطرح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "خطأ في التعويض"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان f(a⁺) = f(a⁻) = 5 فإن Lim_{x→a} f(x) تساوي:",
+      "source_pages": "page 114",
+      "options": [
+       "غير موجودة",
+       "0",
+       "5",
+       "10"
+      ],
+      "correct_index": 2,
+      "answer": "5",
+      "explanation": "ص١١٤: شرط الوجود.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "الشرط متحقق والقيمة 5"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "الشرط متحقق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "10",
+        "reason": "لا تُجمع النهايتان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان f(a⁺) = 2 و f(a⁻) = 3 فإن Lim_{x→a} f(x):",
+      "source_pages": "page 114",
+      "options": [
+       "تساوي 2.5",
+       "تساوي 2",
+       "تساوي 3",
+       "غير موجودة"
+      ],
+      "correct_index": 3,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٤: شرط الوجود.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تساوي 2.5",
+        "reason": "النهايتان مختلفتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "تساوي 2",
+        "reason": "لا تُؤخذ اليمنى وحدها"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تساوي 3",
+        "reason": "لا تُؤخذ اليسرى وحدها"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) مع أن الدالة غير معرّفة عند 3 تساوي:",
+      "source_pages": "page 116",
+      "options": [
+       "6",
+       "0",
+       "3",
+       "غير موجودة"
+      ],
+      "correct_index": 0,
+      "answer": "6",
+      "explanation": "ص١١٦: قيمة الدالة والنهاية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "الدالة غير معرّفة عند 3 لكن النهاية موجودة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "النهاية موجودة بعد الاختصار"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = √(x − 2) فإن Lim_{x→2} f(x):",
+      "source_pages": "page 116",
+      "options": [
+       "0",
+       "غير موجودة",
+       "2",
+       "∞"
+      ],
+      "correct_index": 1,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: مثال المجال.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "النهاية اليسرى غير موجودة لأن المجال [2, ∞["
+       },
+       {
+        "option_index": 2,
+        "option_text": "2",
+        "reason": "النهاية من جهة واحدة لا تكفي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∞",
+        "reason": "النهاية ليست ∞"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x² + 1 عندما x < 1 و f(x) = 2 عندما x = 1 و f(x) = 3x − 1 عندما x > 1 فإن Lim_{x→1} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "غير موجودة",
+       "3",
+       "2",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "2",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "النهايتان متساويتان وتساويان 2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "قيمة الدالة لا تغيّر النهاية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 2x + 1 عندما x < 3 و f(x) = 7 عندما x = 3 و f(x) = x + 4 عندما x > 3 فإن Lim_{x→3} f(x) تساوي:",
+      "source_pages": "page 115",
+      "options": [
+       "3",
+       "6",
+       "غير موجودة",
+       "7"
+      ],
+      "correct_index": 3,
+      "answer": "7",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "النهايتان متساويتان وتساويان 7"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} |x| تساوي:",
+      "source_pages": "page 114",
+      "options": [
+       "0",
+       "غير موجودة",
+       "1",
+       "−1"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "ص١١٤: النهاية اليمنى واليسرى.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "النهايتان متساويتان وتساويان 0"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−1",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x عندما x < 1 و f(x) = x + 1 عندما x > 1 فإن Lim_{x→1} f(x):",
+      "source_pages": "page 115",
+      "options": [
+       "2",
+       "غير موجودة",
+       "0",
+       "1"
+      ],
+      "correct_index": 1,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٥: دوال بقاعدتين.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "النهايتان 1 و 2 مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "اليسرى فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "اليمنى فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = |x|/x لكل x ≠ 0 و f(0) = 0 فإن Lim_{x→0} f(x):",
+      "source_pages": "page 116",
+      "options": [
+       "1",
+       "−1",
+       "غير موجودة",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "غير موجودة",
+      "explanation": "ص١١٦: نمط الاختلاف.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "النهايتان 1 و −1 مختلفتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "−1",
+        "reason": "قيمة الدالة لا تؤثر لكن النهاية غير موجودة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "اليمنى فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الدالة التي نهايتها عند نقطة غير موجودة هي:",
+      "source_pages": "page 116",
+      "options": [
+       "f(x) = x² عند x = 1",
+       "f(x) = 3x − 1 عند x = 2",
+       "f(x) = √x عند x = 4",
+       "f(x) = |x|/x عند x = 0"
+      ],
+      "correct_index": 3,
+      "answer": "f(x) = |x|/x عند x = 0",
+      "explanation": "ص١١٦: مناقشة الوجود.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) = x² عند x = 1",
+        "reason": "النهايتان مختلفتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "f(x) = 3x − 1 عند x = 2",
+        "reason": "نهايتها 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) = √x عند x = 4",
+        "reason": "نهايتها 5"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "النهاية توجد إذا وفقط إذا تساوت النهاية اليمنى والنهاية اليسرى.",
+      "source_pages": "page 114",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٤: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت النهاية اليمنى موجودة فالنهاية موجودة بالضرورة.",
+      "source_pages": "page 114",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٤: لا بد من الجهتين."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} |x − 3|/(x − 3) غير موجودة.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٦: النهايتان 1 و −1."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} √(x − 1) تساوي صفرًا.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٦: غير موجودة لأن النهاية اليسرى غير معرّفة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} √(3 − x) غير موجودة.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٦: المجال ينتهي عند 3."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة الدالة عند النقطة تؤثر في وجود النهاية.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٦: النهاية تعتمد على الاقتراب فقط."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x² لكل x < 1 و 2x − 1 لكل x ≥ 1 فإن Lim_{x→1} f(x) = 1.",
+      "source_pages": "page 115",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٥: النهايتان متساويتان."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x − 1 لكل x < 1 و 3 − x لكل x ≥ 1 فإن النهاية عند 1 موجودة.",
+      "source_pages": "page 115",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٥: 0 ≠ 2 فالنهاية غير موجودة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} x/|x| تساوي 1.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٦: غير موجودة لأن النهايتين مختلفتان."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت f(a⁺) = f(a⁻) = 5 فإن Lim_{x→a} f(x) = 5.",
+      "source_pages": "page 114",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٤: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2} √(x − 2) تساوي صفرًا.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٦: غير موجودة لأن النهاية اليسرى غير معرّفة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال f(x) = (sin x)/x مع f(0) = 2 فإن النهاية عند الصفر تساوي 1.",
+      "source_pages": "page 116",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٦: قيمة الدالة لا تغيّر النهاية."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت f(a⁺) = f(a⁻) = L فإن Lim_{x→a} f(x) = ______.",
+      "source_pages": "page 114",
+      "options": [],
+      "answers": [
+       "L"
+      ],
+      "explanation": "ص١١٤: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان f(2⁺) = 5 و f(2⁻) = 1 فإن Lim_{x→2} f(x) ______.",
+      "source_pages": "page 114",
+      "options": [],
+      "answers": [
+       "غير موجودة"
+      ],
+      "explanation": "ص١١٤: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} |x| = ______.",
+      "source_pages": "page 114",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "ص١١٤: النهايتان متساويتان."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} |x − 3|/(x − 3) ______.",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": [
+       "غير موجودة"
+      ],
+      "explanation": "ص١١٦: النهايتان مختلفتان."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} √(x − 1) ______ لأن المجال يبدأ من 1.",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": [
+       "غير موجودة"
+      ],
+      "explanation": "ص١١٦: طرف المجال."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} √(3 − x) ______ لأن المجال ينتهي عند 3.",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": [
+       "غير موجودة"
+      ],
+      "explanation": "ص١١٦: طرف المجال."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت f(x) = x + 1 لكل x < 0 و x² + 1 لكل x ≥ 0 فإن Lim_{x→0} f(x) = ______.",
+      "source_pages": "page 115",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "ص١١٥: دوال بقاعدتين."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 2x لكل x < 2 و x + 2 لكل x ≥ 2 فإن Lim_{x→2} f(x) = ______.",
+      "source_pages": "page 115",
+      "options": [],
+      "answers": [
+       "4"
+      ],
+      "explanation": "ص١١٥: دوال بقاعدتين."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 1 − x لكل x < 0 و 1 + x لكل x ≥ 0 فإن Lim_{x→0} f(x) = ______.",
+      "source_pages": "page 115",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "ص١١٥: دوال بقاعدتين."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (x² − 1)/(x − 1) = ______ مع أن الدالة غير معرّفة عند 1.",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "ص١١٦: قيمة الدالة والنهاية."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l8-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l8-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "النهاية عند نقطة توجد إذا تساوت النهاية ______ والنهاية اليسرى.",
+      "source_pages": "page 114",
+      "options": [],
+      "answers": [
+       "اليمنى"
+      ],
+      "explanation": "ص١١٤: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال f(x) = (sin x)/x مع f(0) = 2، قيمة Lim_{x→0} f(x) = ______.",
+      "source_pages": "page 116",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "ص١١٦: قيمة الدالة لا تؤثر."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح شرط وجود النهاية عند نقطة، وطبّقه على دالة تعرفها بقاعدتين مختلفتين على جانبي 1.",
+      "source_pages": "page 114",
+      "options": [],
+      "correct_answer": "الشرط: Lim_{x→a} f(x) = L إذا وفقط إذا كانت النهاية اليمنى والنهاية اليسرى موجودتين ومتساويتين وتساويان L. مثال: f(x) = x² لكل x < 1 و 2x − 1 لكل x ≥ 1. اليسرى = 1، واليمنى = 1، فالنهاية = 1. ولو كانت القاعدة اليمنى 3 − x لكانت اليمنى 2 واليسرى 1 فالنهاية غير موجودة.",
+      "rubric": [
+       {
+        "criterion": "شرط التساوي",
+        "points": 2
+       },
+       {
+        "criterion": "حساب النهايتين",
+        "points": 1
+       },
+       {
+        "criterion": "مثال صحيح",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٤-١١٥: شرط الوجود."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "لماذا Lim_{x→1} √(x − 1) غير موجودة مع أن النهاية اليمنى موجودة؟",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "لأن مجال الدالة هو [1, ∞[ فقط، فالدالة غير معرّفة عندما x < 1. إذن النهاية اليسرى غير موجودة، وشرط وجود النهاية يتطلب وجود النهايتين معًا وتساويهما. ووجود النهاية اليمنى وحدها لا يكفي.",
+      "rubric": [
+       {
+        "criterion": "تحديد المجال",
+        "points": 2
+       },
+       {
+        "criterion": "غياب النهاية اليسرى",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: مثال المجال."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ناقش وجود Lim_{x→0} f(x) حيث f(x) = (x² + tan 2x)/x لكل x < 0 و f(x) = (x + tan 2x)/(3x − sin 2x) لكل x > 0.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "النهاية اليسرى: نقسم على x فنحصل على x + (tan 2x)/x، ونهايتها 0 + 2 = 2. والنهاية اليمنى: نقسم على x فنحصل على (1 + (tan 2x)/x)/(3 − (sin 2x)/x)، ونهايتها (1 + 2)/(3 − 2) = 3. وبما أن 2 ≠ 3 فالنهاية عند الصفر غير موجودة.",
+      "rubric": [
+       {
+        "criterion": "النهاية اليسرى 2",
+        "points": 2
+       },
+       {
+        "criterion": "النهاية اليمنى 3",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج بعدم الوجود",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ناقش وجود Lim_{x→π} f(x) حيث f(x) = sin x/(x − π) لكل x < π و f(x) = cos x لكل x > π.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "النهاية اليسرى: نضع u = x − π فيصبح sin x = sin(u + π) = −sin u، والمقدار −sin u/u → −1. والنهاية اليمنى: cos x → cos π = −1. وبما أن النهايتين متساويتان وتساويان −1 فالنهاية موجودة وتساوي −1.",
+      "rubric": [
+       {
+        "criterion": "تعويض u = x − π في اليسرى",
+        "points": 2
+       },
+       {
+        "criterion": "النهاية اليمنى cos π",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة −1",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: مثال النسب المثلثية."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بيّن أن قيمة الدالة عند النقطة لا تؤثر في نهايتها، بمثالين.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "المثال الأول: f(x) = (sin x)/x لكل x ≠ 0 و f(0) = 2. النهاية عند الصفر تساوي 1 لأن الدالة تقترب من 1 من الجهتين، وقيمة 2 لا تغيّرها. المثال الثاني: f(x) = (x² − 1)/(x − 1) غير معرّفة عند 1، ومع ذلك نهايتها عند 1 تساوي 2 بعد الاختصار. في الحالتين النهاية تعتمد على سلوك الدالة قرب النقطة لا عندها.",
+      "rubric": [
+       {
+        "criterion": "مثال تغيير القيمة",
+        "points": 2
+       },
+       {
+        "criterion": "مثال عدم التعريف",
+        "points": 1
+       },
+       {
+        "criterion": "تفسير الاعتماد على الاقتراب",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: قيمة الدالة والنهاية."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ناقش وجود Lim_{x→3} |x − 3|/(x − 3).",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "نستخدم تعريف القيمة المطلقة: عندما x > 3 يكون |x − 3| = x − 3 فالمقدار يساوي 1، والنهاية اليمنى 1. وعندما x < 3 يكون |x − 3| = −(x − 3) فالمقدار يساوي −1، والنهاية اليسرى −1. وبما أن 1 ≠ −1 فالنهاية غير موجودة.",
+      "rubric": [
+       {
+        "criterion": "تحليل القيمة المطلقة من اليمين",
+        "points": 2
+       },
+       {
+        "criterion": "تحليلها من اليسار",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج بعدم الوجود",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: نمط الاختلاف."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "لماذا لا توجد نهاية ثنائية الجهة عند طرف مجال الدالة؟ اشرح بمثال √(3 − x) عند 3.",
+      "source_pages": "page 116",
+      "options": [],
+      "correct_answer": "عند طرف المجال تكون الدالة معرّفة من جهة واحدة فقط. في f(x) = √(3 − x) المجال ]−∞, 3]، فالنهاية اليسرى عند 3 موجودة وتساوي صفرًا، لكن النهاية اليمنى غير موجودة لأن الدالة غير معرّفة عندما x > 3. ولأن شرط الوجود يتطلب النهايتين معًا، فالنهاية غير موجودة.",
+      "rubric": [
+       {
+        "criterion": "تحديد المجال",
+        "points": 2
+       },
+       {
+        "criterion": "النهاية اليسرى فقط",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٦: طرف المجال."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l8-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l8-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "إذا كانت f(x) = 2x + 1 لكل x < 3 و f(3) = 7 و f(x) = x + 4 لكل x > 3، فهل Lim_{x→3} f(x) موجودة؟ واذكر قيمتها.",
+      "source_pages": "page 115",
+      "options": [],
+      "correct_answer": "نحسب النهاية اليسرى: 2(3) + 1 = 7. والنهاية اليمنى: 3 + 4 = 7. وبما أنهما متساويتان فالنهاية موجودة وتساوي 7. وقيمة f(3) = 7 هنا متوافقة مع النهاية لكن وجودها أو اختلافها لا يغيّر وجود النهاية.",
+      "rubric": [
+       {
+        "criterion": "حساب النهايتين",
+        "points": 2
+       },
+       {
+        "criterion": "تساويهما",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 7",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٥: دوال بقاعدتين."
+     }
+    }
+   ]
+  }
+ ]
+}

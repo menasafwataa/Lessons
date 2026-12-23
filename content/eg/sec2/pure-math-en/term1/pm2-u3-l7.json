@@ -1,0 +1,3500 @@
+{
+ "id": "pm2-u3-l7",
+ "unit": "pm2-u3",
+ "order": 31,
+ "type": "درس",
+ "title": "Exercises (3-4) — تدريبات نهايات الدوال المثلثية",
+ "concept": "تدريبات القسم 3-4: صور sin ax/x و tan ax/x، ونسب الدوال المثلثية، ونهايات 1 − cos x و sin²x، وحالات مركبة.",
+ "objectives": [
+  "يحسب نهايات على صورة sin ax/x و tan ax/x.",
+  "يحسب نسبًا بين دوال مثلثية عند الصفر.",
+  "يحسب نهايات تحتوي 1 − cos x و sin²x.",
+  "يستخدم القسمة على x² في المقادير المركبة.",
+  "يتحقق من النتائج بمقارنة الدرجات في البسط والمقام."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u3-l7.json",
+ "page_book": "112-113",
+ "source_pages": "book page 112-113",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 112,
+   "body": [
+    "ده درس «Exercises (3-4)» — ص١١٢-١١٣ من كتاب Pure Mathematics للصف الثاني الثانوي، تدريبات القسم 3-4 على نهايات الدوال المثلثية.",
+    "التدريبات نوعان: صفحة ١١٢ فيها «أكمل» و«اختر الإجابة الصحيحة» بصور بسيطة، وصفحة ١١٣ فيها قائمة طويلة من النهايات المركبة.",
+    "كل قيمة في هذا الدرس تحققت منها حسابيًا قبل كتابتها. والقاعدة العامة: نرتّب المقدار ليظهر فيه (sin u)/u أو (tan u)/u بنفس u في البسط والمقام، والباقي يتعوّض عند الصفر."
+   ]
+  },
+  {
+   "heading": "مراجعة القواعد الأساسية",
+   "page": 112,
+   "body": [
+    "القواعد التي نبني عليها: Lim_{x→0} (sin x)/x = 1 · Lim_{x→0} (tan x)/x = 1 · Lim_{x→0} (sin ax)/x = a · Lim_{x→0} (tan ax)/x = a.",
+    "Lim_{x→0} (1 − cos x)/x = 0 · Lim_{x→0} (1 − cos x)/x² = 1/2 · Lim_{x→0} (sin²x)/x² = 1 · Lim_{x→0} (tan²x)/x² = 1.",
+    "وأيضًا: cos x عند الصفر يساوي ١، فيمكن استبداله بـ ١ مباشرة في البسط أو المقام.",
+    "وفي النسب: Lim (sin ax)/(sin bx) = a/b، و Lim (tan ax)/(tan bx) = a/b، و Lim (sin ax)/(tan bx) = a/b."
+   ]
+  },
+  {
+   "heading": "صور بسيطة",
+   "page": 112,
+   "body": [
+    "من صفحة ١١٢: Lim_{x→0} (sin 7x)/x = 7 · Lim_{x→5} sin(x − 5)/(x − 5) = 1 · Lim_{x→0} (sin 3x)/(2x) = 3/2.",
+    "Lim_{x→0} (3 + 2x)/cos 4x = 3/1 = 3، لأن البسط يقترب من ٣ والمقام من ١.",
+    "Lim_{x→0} (tan 3x)/(5x) = 3/5 · Lim_{x→0} (tan 2x)/(5x) = 2/5 · Lim_{x→0} (sin 5x)/(3x) = 5/3 · Lim_{x→0} (sin 3x)/(4x) = 3/4.",
+    "Lim_{x→0} (sin x)/(sin 3x) = 1/3 · Lim_{x→0} (sin x)/(tan x) = 1 · Lim_{x→0} (tan x)/(sin x) = 1."
+   ]
+  },
+  {
+   "heading": "نسب مركبة والقسمة على x²",
+   "page": 112,
+   "body": [
+    "Lim_{x→0} (sin²x)/(4x²) = 1/4 · Lim_{x→0} (sin²2x)/(3x²) = 4/3 · Lim_{x→0} (sin²3x)/(9x²) = 1.",
+    "Lim_{x→0} (sin²x · tan 3x)/(5x³) = (3/5) لأن sin²x ≈ x² و tan 3x ≈ 3x، فيصبح البسط 3x³ على 5x³.",
+    "Lim_{x→0} (x tan 2x)/(4x² + sin²3x) = 2/13، لأن البسط ≈ 2x² والمقام ≈ 4x² + 9x² = 13x².",
+    "Lim_{x→0} (tan 3x² + sin²5x)/x² = 3 + 25 = 28، لأن tan 3x² ≈ 3x² و sin²5x ≈ 25x²."
+   ]
+  },
+  {
+   "heading": "نهايات 1 − cos x و sin²x",
+   "page": 112,
+   "body": [
+    "Lim_{x→0} (1 − cos x)/(3x) = 0 · Lim_{x→0} (1 − cos x)/(4x²) = 1/8 · Lim_{x→0} 3(1 − cos x)/x = 0.",
+    "Lim_{x→0} (1 − cos 2x)/(3x²) = 2/3 · Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) = −9/8، لأن المقام = −sin²2x ≈ −4x² والبسط ≈ 9x²/2.",
+    "Lim_{x→0} (sin²x)/x = 0 · Lim_{x→0} sin x(1 − cos x)/x² = 0، لأن (sin x/x) × [(1 − cos x)/x] = 1 × 0.",
+    "Lim_{x→0} (cos x − 1)/(sin x) = 0، وهي سالب (1 − cos x)/sin x."
+   ]
+  },
+  {
+   "heading": "حالات مركبة من ص١١٣",
+   "page": 113,
+   "body": [
+    "Lim_{x→0} sin(sin x)/(5 sin x) = 1/5، بالتعويض y = sin x حيث y → 0.",
+    "Lim_{x→0} (cos x · tan x)/x = 1، لأن cos x · tan x = sin x.",
+    "Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) = −1. المقارنة: البسط ≈ x²/2 + x والمقام ≈ x²/2 − x، وبالقسمة على x نحصل على (x/2 + 1)/(x/2 − 1) → 1/(−1) = −1.",
+    "Lim_{x→0} (sin x · cos x)/x = 1 · Lim_{x→0} (1 − cos x)/(sin x) = 0 · Lim_{x→0} (x)/(tan x) = 1.",
+    "في المقادير المركبة ننتبه إلى الرتبة: لو كان البسط والمقام من نفس رتبة x فالنتيجة عدد، ولو اختلفت الرتبة فالنتيجة صفر أو ∞."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 113,
+   "body": [
+    "كل نهاية مثلثية تُختصر إلى (sin u)/u أو (tan u)/u ثم تعوّض.",
+    "cos x عند الصفر يساوي ١، فلا يؤثر في النهاية.",
+    "1 − cos x ≈ x²/2، و sin²x ≈ x²، و tan ax ≈ ax، وهذه المقارنات تسرّع الحل.",
+    "في النسب بين دالتين مثلثيتين النتيجة نسبة المعاملين.",
+    "التحقق النهائي يكون بمقارنة رتبة البسط والمقام."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u3-l7-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 7x)/x تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "7",
+    "0",
+    "1",
+    "1/7"
+   ],
+   "correct_index": 0,
+   "answer": "7",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "المعامل يخرج من النهاية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/7",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→5} sin(x − 5)/(x − 5) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "5",
+    "1",
+    "0",
+    "غير موجودة"
+   ],
+   "correct_index": 1,
+   "answer": "1",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "النهاية الأساسية بعد التعويض u = x − 5"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "المعامل لا يبقى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x)/x تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "∞",
+    "غير موجودة",
+    "0",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "∞",
+     "reason": "(sin x/x) × sin x → 1 × 0"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "النهاية منتهية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/(3x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1",
+    "1/3",
+    "3",
+    "0"
+   ],
+   "correct_index": 3,
+   "answer": "0",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "1 − cos x يقترب من صفر أسرع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/3",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3",
+     "reason": "النهاية صفر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x)/(4x²) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1/4",
+    "1",
+    "0",
+    "4"
+   ],
+   "correct_index": 0,
+   "answer": "1/4",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "مربع النهاية مقسوم على 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "النتيجة ليست 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x · tan 3x)/(5x³) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "3",
+    "3/5",
+    "5/3",
+    "1/5"
+   ],
+   "correct_index": 1,
+   "answer": "3/5",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/3",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/5",
+     "reason": "خطأ في المعامل"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (3 + 2x)/cos 4x تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "غير موجودة"
+   ],
+   "correct_index": 2,
+   "answer": "3",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "البسط يقترب من 3 والمقام من 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 3x)/(5x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "3",
+    "0",
+    "5/3",
+    "3/5"
+   ],
+   "correct_index": 3,
+   "answer": "3/5",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/3",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²2x)/(3x²) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "4/3",
+    "3/4",
+    "2/3",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "4/3",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3/4",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/3",
+     "reason": "خطأ في التربيع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "التربيع يغيّر النتيجة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1/4",
+    "1/8",
+    "0",
+    "8"
+   ],
+   "correct_index": 1,
+   "answer": "1/8",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/4",
+     "reason": "(1/2) ÷ 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8",
+     "reason": "النهاية ليست صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} sin x(1 − cos x)/x² تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1",
+    "1/2",
+    "0",
+    "غير موجودة"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "(sin x/x) × [(1−cos x)/x] → 1 × 0"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية صفر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin x)/(tan x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "غير موجودة",
+    "0",
+    "∞",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "sin/tan = cos → 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "النسبة ليست صفرًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "∞",
+     "reason": "النهاية منتهية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (cos x − 1)/(sin x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "0",
+    "غير موجودة",
+    "1",
+    "−1"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "البسط يقترب من صفر والمقام من صفر بسرعة أعلى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−1",
+     "reason": "النهاية صفر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "−1",
+    "−9/8",
+    "0",
+    "9/8"
+   ],
+   "correct_index": 1,
+   "answer": "−9/8",
+   "explanation": "ص١١٢: اختر الإجابة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−1",
+     "reason": "المقام سالب والإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في النسبة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "9/8",
+     "reason": "النهاية ليست صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "2/9",
+    "1",
+    "2/13",
+    "13/2"
+   ],
+   "correct_index": 2,
+   "answer": "2/13",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2/9",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "نسينا 4x²"
+    },
+    {
+     "option_index": 3,
+     "option_text": "13/2",
+     "reason": "النتيجة ليست 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "5",
+    "1",
+    "0",
+    "1/5"
+   ],
+   "correct_index": 3,
+   "answer": "1/5",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "بالتعويض y = sin x"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية ليست 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} 3(1 − cos x)/x تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "0",
+    "1/3",
+    "3/2",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/3",
+     "reason": "1 − cos x يقترب من صفر أسرع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/2",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "النهاية صفر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (cos x · tan x)/x تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "غير موجودة",
+    "1",
+    "0",
+    "∞"
+   ],
+   "correct_index": 1,
+   "answer": "1",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "cos x · tan x = sin x"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في التبسيط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∞",
+     "reason": "النهاية منتهية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "0",
+    "غير موجودة",
+    "−1",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "−1",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في المقارنة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "3",
+    "8",
+    "25",
+    "28"
+   ],
+   "correct_index": 3,
+   "answer": "28",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "نجمع 3 و 25"
+    },
+    {
+     "option_index": 1,
+     "option_text": "8",
+     "reason": "نسينا حد الظل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25",
+     "reason": "نسينا حد الجيب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/(2x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "3/2",
+    "0",
+    "2/3",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "3/2",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/3",
+     "reason": "نسينا القسمة على 2"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 2x)/(5x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "0",
+    "2/5",
+    "5/2",
+    "2"
+   ],
+   "correct_index": 1,
+   "answer": "2/5",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/2",
+     "reason": "نسينا القسمة على 5"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 5x)/(3x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "3/5",
+    "5",
+    "5/3",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "5/3",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/5",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "نسينا القسمة على 3"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/(4x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "4/3",
+    "3",
+    "0",
+    "3/4"
+   ],
+   "correct_index": 3,
+   "answer": "3/4",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4/3",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "نسينا القسمة على 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "المعامل لا يختفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²3x)/(9x²) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "1",
+    "1/9",
+    "0",
+    "9"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/9",
+     "reason": "مربع (sin3x/3x)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في التربيع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "9",
+     "reason": "النتيجة ليست صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos 2x)/(3x²) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "0",
+    "2/3",
+    "3/2",
+    "1/3"
+   ],
+   "correct_index": 1,
+   "answer": "2/3",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "1 − cos 2x ≈ 2x²"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/2",
+     "reason": "خطأ في الحساب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/3",
+     "reason": "النهاية ليست صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin x)/(sin 3x) تساوي:",
+   "source_pages": "page 112",
+   "options": [
+    "0",
+    "3",
+    "1/3",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "1/3",
+   "explanation": "ص١١٢: أكمل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "نسبة المعاملين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "خطأ في النسبة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "النسبة ليست 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 2x · cos 2x)/x تساوي:",
+   "source_pages": "page 113",
+   "options": [
+    "4",
+    "0",
+    "1",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "ص١١٣: حالات مركبة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "sin 2x·cos 2x = sin 4x/2"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "المعامل 2 لا 4"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 7x)/x تساوي 7.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→5} sin(x − 5)/(x − 5) تساوي 5.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٢: تساوي 1."
+  },
+  {
+   "id": "pm2-u3-l7-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x)/x تساوي صفرًا.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: (sin x/x) × sin x."
+  },
+  {
+   "id": "pm2-u3-l7-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) تساوي 1/8.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: (1/2) ÷ 4."
+  },
+  {
+   "id": "pm2-u3-l7-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x · tan 3x)/(5x³) تساوي 3/5.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: مقارنة الرتب."
+  },
+  {
+   "id": "pm2-u3-l7-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (3 + 2x)/cos 4x تساوي صفرًا.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٢: تساوي 3."
+  },
+  {
+   "id": "pm2-u3-l7-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin x)/(tan x) تساوي 1.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: sin/tan = cos."
+  },
+  {
+   "id": "pm2-u3-l7-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (cos x − 1)/(sin x) تساوي 1.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٢: تساوي 0."
+  },
+  {
+   "id": "pm2-u3-l7-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) تساوي −9/8.",
+   "source_pages": "page 112",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٢: المقام سالب."
+  },
+  {
+   "id": "pm2-u3-l7-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) تساوي 2/13.",
+   "source_pages": "page 113",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٣: القسمة على x²."
+  },
+  {
+   "id": "pm2-u3-l7-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) تساوي 1/5.",
+   "source_pages": "page 113",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص١١٣: التعويض y = sin x."
+  },
+  {
+   "id": "pm2-u3-l7-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² تساوي 8.",
+   "source_pages": "page 113",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص١١٣: تساوي 28."
+  },
+  {
+   "id": "pm2-u3-l7-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 7x)/x = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "7"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²x)/(4x²) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "1/4"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 3x)/(5x) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "3/5"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin²2x)/(3x²) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "4/3"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "1/8"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/(2x) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "3/2"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos 2x)/(3x²) = ______.",
+   "source_pages": "page 112",
+   "options": [],
+   "answers": [
+    "2/3"
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) = ______.",
+   "source_pages": "page 113",
+   "options": [],
+   "answers": [
+    "2/13"
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) = ______.",
+   "source_pages": "page 113",
+   "options": [],
+   "answers": [
+    "1/5"
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² = ______.",
+   "source_pages": "page 113",
+   "options": [],
+   "answers": [
+    "28"
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (cos x · tan x)/x = ______.",
+   "source_pages": "page 113",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) = ______.",
+   "source_pages": "page 113",
+   "options": [],
+   "answers": [
+    "−1"
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (sin²x · tan 3x)/(5x³) موضحًا كيف قارنت رتب البسط والمقام.",
+   "source_pages": "page 112",
+   "options": [],
+   "correct_answer": "نستخدم المقارنات: sin²x ≈ x² و tan 3x ≈ 3x. إذن البسط ≈ x² × 3x = 3x³، والمقام = 5x³، فالنسبة تقترب من 3/5. وبصورة أدق: (sin x/x)² × (tan 3x)/(3x) × (3/5) → 1 × 1 × 3/5 = 3/5.",
+   "rubric": [
+    {
+     "criterion": "المقارنة sin²x ≈ x²",
+     "points": 2
+    },
+    {
+     "criterion": "المقارنة tan 3x ≈ 3x",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 3/5",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٢: أكمل."
+  },
+  {
+   "id": "pm2-u3-l7-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) موضحًا إشارة الناتج.",
+   "source_pages": "page 112",
+   "options": [],
+   "correct_answer": "نستخدم 1 − cos 3x ≈ (3x)²/2 = 9x²/2. والمقام cos²2x − 1 = −sin²2x ≈ −4x². إذن النسبة ≈ (9x²/2)/(−4x²) = −9/8. الناتج سالب لأن المقام سالب دائمًا.",
+   "rubric": [
+    {
+     "criterion": "مقارنة البسط",
+     "points": 2
+    },
+    {
+     "criterion": "تحويل المقام إلى −sin²2x",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة −9/8",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٢: اختر الإجابة."
+  },
+  {
+   "id": "pm2-u3-l7-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (x tan 2x)/(4x² + sin²3x) بالقسمة على x².",
+   "source_pages": "page 113",
+   "options": [],
+   "correct_answer": "نقسم البسط والمقام على x²: البسط يصبح (tan 2x)/x → 2، والمقام 4 + (sin²3x)/x² → 4 + 9 = 13. إذن النهاية = 2/13.",
+   "rubric": [
+    {
+     "criterion": "القسمة على x²",
+     "points": 2
+    },
+    {
+     "criterion": "نهاية كل حد",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 2/13",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) موضحًا الطريقة.",
+   "source_pages": "page 113",
+   "options": [],
+   "correct_answer": "بالتعويض المباشر نحصل على 0/0. نستخدم المقارنات: 1 − cos x ≈ x²/2 و sin x ≈ x. فالبسط ≈ x + x²/2 والمقام ≈ −x + x²/2. نقسم على x: (1 + x/2)/(−1 + x/2)، وبأخذ النهاية عند 0 نحصل على 1/(−1) = −1.",
+   "rubric": [
+    {
+     "criterion": "تشخيص 0/0",
+     "points": 2
+    },
+    {
+     "criterion": "المقارنة عند الصفر",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة −1",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} sin(sin x)/(5 sin x) موضحًا لماذا يصلح التعويض.",
+   "source_pages": "page 113",
+   "options": [],
+   "correct_answer": "نضع y = sin x. عندما x → 0 فإن sin x → 0، أي y → 0. يصبح المقدار (sin y)/(5y) = (1/5) × (sin y)/y، ونهايته (1/5) × 1 = 1/5. التعويض صالح لأن y يغطي القيم قرب الصفر عندما يمر x بالقيم قرب الصفر.",
+   "rubric": [
+    {
+     "criterion": "التعويض y = sin x",
+     "points": 2
+    },
+    {
+     "criterion": "التحقق من y → 0",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 1/5",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (tan 3x² + sin²5x)/x² موضحًا مصدر كل حد.",
+   "source_pages": "page 113",
+   "options": [],
+   "correct_answer": "نقسم على x²: الحد الأول (tan 3x²)/x² → 3 لأن tan 3x² ≈ 3x²، والحد الثاني (sin²5x)/x² = [(sin 5x)/(5x)]² × 25 → 1 × 25 = 25. إذن النهاية = 3 + 25 = 28.",
+   "rubric": [
+    {
+     "criterion": "نهاية حد الظل",
+     "points": 2
+    },
+    {
+     "criterion": "نهاية حد الجيب",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 28",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بسّط Lim_{x→0} (cos x · tan x)/x موضحًا التبسيط قبل التعويض.",
+   "source_pages": "page 113",
+   "options": [],
+   "correct_answer": "بما أن tan x = sin x/cos x فإن cos x · tan x = sin x. يصبح المقدار (sin x)/x ونهايته 1. التبسيط قبل التعويض أفضل لأنه يمنع ظهور 0/0.",
+   "rubric": [
+    {
+     "criterion": "تبسيط cos x · tan x",
+     "points": 2
+    },
+    {
+     "criterion": "استخدام النهاية الأساسية",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 1",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٣: حالات مركبة."
+  },
+  {
+   "id": "pm2-u3-l7-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر ثلاث مقارنات تقريبية عند الصفر تستخدمها في نهايات الدوال المثلثية، وطبّقها على Lim_{x→0} (1 − cos x)/(4x²).",
+   "source_pages": "page 112",
+   "options": [],
+   "correct_answer": "المقارنات: sin x ≈ x، و tan x ≈ x، و 1 − cos x ≈ x²/2. وبتطبيق الثالثة على المقدار: 1 − cos x ≈ x²/2، إذن (1 − cos x)/(4x²) ≈ (x²/2)/(4x²) = 1/8، والنهاية 1/8.",
+   "rubric": [
+    {
+     "criterion": "ذكر المقارنات الثلاث",
+     "points": 2
+    },
+    {
+     "criterion": "تطبيق 1 − cos x ≈ x²/2",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 1/8",
+     "points": 1
+    }
+   ],
+   "explanation": "ص١١٢: مقارنات الحل."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u3-l7-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 7x)/x تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "7",
+       "0",
+       "1",
+       "1/7"
+      ],
+      "correct_index": 0,
+      "answer": "7",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "المعامل يخرج من النهاية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/7",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→5} sin(x − 5)/(x − 5) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "5",
+       "1",
+       "0",
+       "غير موجودة"
+      ],
+      "correct_index": 1,
+      "answer": "1",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "النهاية الأساسية بعد التعويض u = x − 5"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "المعامل لا يبقى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x)/x تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "∞",
+       "غير موجودة",
+       "0",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "∞",
+        "reason": "(sin x/x) × sin x → 1 × 0"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "النهاية منتهية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/(3x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1",
+       "1/3",
+       "3",
+       "0"
+      ],
+      "correct_index": 3,
+      "answer": "0",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "1 − cos x يقترب من صفر أسرع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/3",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "النهاية صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x)/(4x²) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1/4",
+       "1",
+       "0",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "1/4",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "مربع النهاية مقسوم على 4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "النتيجة ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x · tan 3x)/(5x³) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "3",
+       "3/5",
+       "5/3",
+       "1/5"
+      ],
+      "correct_index": 1,
+      "answer": "3/5",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/3",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/5",
+        "reason": "خطأ في المعامل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (3 + 2x)/cos 4x تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1",
+       "0",
+       "3",
+       "غير موجودة"
+      ],
+      "correct_index": 2,
+      "answer": "3",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "البسط يقترب من 3 والمقام من 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 3x)/(5x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "3",
+       "0",
+       "5/3",
+       "3/5"
+      ],
+      "correct_index": 3,
+      "answer": "3/5",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/3",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²2x)/(3x²) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "4/3",
+       "3/4",
+       "2/3",
+       "1"
+      ],
+      "correct_index": 0,
+      "answer": "4/3",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3/4",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/3",
+        "reason": "خطأ في التربيع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "التربيع يغيّر النتيجة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1/4",
+       "1/8",
+       "0",
+       "8"
+      ],
+      "correct_index": 1,
+      "answer": "1/8",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/4",
+        "reason": "(1/2) ÷ 4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "8",
+        "reason": "النهاية ليست صفرًا"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} sin x(1 − cos x)/x² تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1",
+       "1/2",
+       "0",
+       "غير موجودة"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "(sin x/x) × [(1−cos x)/x] → 1 × 0"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin x)/(tan x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "غير موجودة",
+       "0",
+       "∞",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "sin/tan = cos → 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "النسبة ليست صفرًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "∞",
+        "reason": "النهاية منتهية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (cos x − 1)/(sin x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "0",
+       "غير موجودة",
+       "1",
+       "−1"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "البسط يقترب من صفر والمقام من صفر بسرعة أعلى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−1",
+        "reason": "النهاية صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "−1",
+       "−9/8",
+       "0",
+       "9/8"
+      ],
+      "correct_index": 1,
+      "answer": "−9/8",
+      "explanation": "ص١١٢: اختر الإجابة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−1",
+        "reason": "المقام سالب والإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في النسبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9/8",
+        "reason": "النهاية ليست صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "2/9",
+       "1",
+       "2/13",
+       "13/2"
+      ],
+      "correct_index": 2,
+      "answer": "2/13",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/9",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "نسينا 4x²"
+       },
+       {
+        "option_index": 3,
+        "option_text": "13/2",
+        "reason": "النتيجة ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "5",
+       "1",
+       "0",
+       "1/5"
+      ],
+      "correct_index": 3,
+      "answer": "1/5",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "بالتعويض y = sin x"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} 3(1 − cos x)/x تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "0",
+       "1/3",
+       "3/2",
+       "3"
+      ],
+      "correct_index": 0,
+      "answer": "0",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/3",
+        "reason": "1 − cos x يقترب من صفر أسرع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/2",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "النهاية صفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (cos x · tan x)/x تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "غير موجودة",
+       "1",
+       "0",
+       "∞"
+      ],
+      "correct_index": 1,
+      "answer": "1",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "cos x · tan x = sin x"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في التبسيط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∞",
+        "reason": "النهاية منتهية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "0",
+       "غير موجودة",
+       "−1",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "−1",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في المقارنة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "3",
+       "8",
+       "25",
+       "28"
+      ],
+      "correct_index": 3,
+      "answer": "28",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "نجمع 3 و 25"
+       },
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "نسينا حد الظل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25",
+        "reason": "نسينا حد الجيب"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/(2x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "3/2",
+       "0",
+       "2/3",
+       "3"
+      ],
+      "correct_index": 0,
+      "answer": "3/2",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/3",
+        "reason": "نسينا القسمة على 2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 2x)/(5x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "0",
+       "2/5",
+       "5/2",
+       "2"
+      ],
+      "correct_index": 1,
+      "answer": "2/5",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/2",
+        "reason": "نسينا القسمة على 5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 5x)/(3x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "3/5",
+       "5",
+       "5/3",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "5/3",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3/5",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "نسينا القسمة على 3"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/(4x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "4/3",
+       "3",
+       "0",
+       "3/4"
+      ],
+      "correct_index": 3,
+      "answer": "3/4",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4/3",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "نسينا القسمة على 4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "المعامل لا يختفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²3x)/(9x²) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "1",
+       "1/9",
+       "0",
+       "9"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/9",
+        "reason": "مربع (sin3x/3x)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في التربيع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9",
+        "reason": "النتيجة ليست صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos 2x)/(3x²) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "0",
+       "2/3",
+       "3/2",
+       "1/3"
+      ],
+      "correct_index": 1,
+      "answer": "2/3",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "1 − cos 2x ≈ 2x²"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/2",
+        "reason": "خطأ في الحساب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "النهاية ليست صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin x)/(sin 3x) تساوي:",
+      "source_pages": "page 112",
+      "options": [
+       "0",
+       "3",
+       "1/3",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "1/3",
+      "explanation": "ص١١٢: أكمل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "نسبة المعاملين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "خطأ في النسبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "النسبة ليست 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 2x · cos 2x)/x تساوي:",
+      "source_pages": "page 113",
+      "options": [
+       "4",
+       "0",
+       "1",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "ص١١٣: حالات مركبة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "sin 2x·cos 2x = sin 4x/2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "المعامل 2 لا 4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 7x)/x تساوي 7.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→5} sin(x − 5)/(x − 5) تساوي 5.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٢: تساوي 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x)/x تساوي صفرًا.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: (sin x/x) × sin x."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) تساوي 1/8.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: (1/2) ÷ 4."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x · tan 3x)/(5x³) تساوي 3/5.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: مقارنة الرتب."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (3 + 2x)/cos 4x تساوي صفرًا.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٢: تساوي 3."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin x)/(tan x) تساوي 1.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: sin/tan = cos."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (cos x − 1)/(sin x) تساوي 1.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٢: تساوي 0."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) تساوي −9/8.",
+      "source_pages": "page 112",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٢: المقام سالب."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) تساوي 2/13.",
+      "source_pages": "page 113",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٣: القسمة على x²."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) تساوي 1/5.",
+      "source_pages": "page 113",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص١١٣: التعويض y = sin x."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² تساوي 8.",
+      "source_pages": "page 113",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص١١٣: تساوي 28."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 7x)/x = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "7"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²x)/(4x²) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "1/4"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 3x)/(5x) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "3/5"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin²2x)/(3x²) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "4/3"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/(4x²) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "1/8"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/(2x) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "3/2"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos 2x)/(3x²) = ______.",
+      "source_pages": "page 112",
+      "options": [],
+      "answers": [
+       "2/3"
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (x tan 2x)/(4x² + sin²3x) = ______.",
+      "source_pages": "page 113",
+      "options": [],
+      "answers": [
+       "2/13"
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} sin(sin x)/(5 sin x) = ______.",
+      "source_pages": "page 113",
+      "options": [],
+      "answers": [
+       "1/5"
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan 3x² + sin²5x)/x² = ______.",
+      "source_pages": "page 113",
+      "options": [],
+      "answers": [
+       "28"
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l7-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l7-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (cos x · tan x)/x = ______.",
+      "source_pages": "page 113",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) = ______.",
+      "source_pages": "page 113",
+      "options": [],
+      "answers": [
+       "−1"
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (sin²x · tan 3x)/(5x³) موضحًا كيف قارنت رتب البسط والمقام.",
+      "source_pages": "page 112",
+      "options": [],
+      "correct_answer": "نستخدم المقارنات: sin²x ≈ x² و tan 3x ≈ 3x. إذن البسط ≈ x² × 3x = 3x³، والمقام = 5x³، فالنسبة تقترب من 3/5. وبصورة أدق: (sin x/x)² × (tan 3x)/(3x) × (3/5) → 1 × 1 × 3/5 = 3/5.",
+      "rubric": [
+       {
+        "criterion": "المقارنة sin²x ≈ x²",
+        "points": 2
+       },
+       {
+        "criterion": "المقارنة tan 3x ≈ 3x",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 3/5",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٢: أكمل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (1 − cos 3x)/(cos²2x − 1) موضحًا إشارة الناتج.",
+      "source_pages": "page 112",
+      "options": [],
+      "correct_answer": "نستخدم 1 − cos 3x ≈ (3x)²/2 = 9x²/2. والمقام cos²2x − 1 = −sin²2x ≈ −4x². إذن النسبة ≈ (9x²/2)/(−4x²) = −9/8. الناتج سالب لأن المقام سالب دائمًا.",
+      "rubric": [
+       {
+        "criterion": "مقارنة البسط",
+        "points": 2
+       },
+       {
+        "criterion": "تحويل المقام إلى −sin²2x",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة −9/8",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٢: اختر الإجابة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (x tan 2x)/(4x² + sin²3x) بالقسمة على x².",
+      "source_pages": "page 113",
+      "options": [],
+      "correct_answer": "نقسم البسط والمقام على x²: البسط يصبح (tan 2x)/x → 2، والمقام 4 + (sin²3x)/x² → 4 + 9 = 13. إذن النهاية = 2/13.",
+      "rubric": [
+       {
+        "criterion": "القسمة على x²",
+        "points": 2
+       },
+       {
+        "criterion": "نهاية كل حد",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 2/13",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (1 − cos x + sin x)/(1 − cos x − sin x) موضحًا الطريقة.",
+      "source_pages": "page 113",
+      "options": [],
+      "correct_answer": "بالتعويض المباشر نحصل على 0/0. نستخدم المقارنات: 1 − cos x ≈ x²/2 و sin x ≈ x. فالبسط ≈ x + x²/2 والمقام ≈ −x + x²/2. نقسم على x: (1 + x/2)/(−1 + x/2)، وبأخذ النهاية عند 0 نحصل على 1/(−1) = −1.",
+      "rubric": [
+       {
+        "criterion": "تشخيص 0/0",
+        "points": 2
+       },
+       {
+        "criterion": "المقارنة عند الصفر",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة −1",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} sin(sin x)/(5 sin x) موضحًا لماذا يصلح التعويض.",
+      "source_pages": "page 113",
+      "options": [],
+      "correct_answer": "نضع y = sin x. عندما x → 0 فإن sin x → 0، أي y → 0. يصبح المقدار (sin y)/(5y) = (1/5) × (sin y)/y، ونهايته (1/5) × 1 = 1/5. التعويض صالح لأن y يغطي القيم قرب الصفر عندما يمر x بالقيم قرب الصفر.",
+      "rubric": [
+       {
+        "criterion": "التعويض y = sin x",
+        "points": 2
+       },
+       {
+        "criterion": "التحقق من y → 0",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 1/5",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (tan 3x² + sin²5x)/x² موضحًا مصدر كل حد.",
+      "source_pages": "page 113",
+      "options": [],
+      "correct_answer": "نقسم على x²: الحد الأول (tan 3x²)/x² → 3 لأن tan 3x² ≈ 3x²، والحد الثاني (sin²5x)/x² = [(sin 5x)/(5x)]² × 25 → 1 × 25 = 25. إذن النهاية = 3 + 25 = 28.",
+      "rubric": [
+       {
+        "criterion": "نهاية حد الظل",
+        "points": 2
+       },
+       {
+        "criterion": "نهاية حد الجيب",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 28",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بسّط Lim_{x→0} (cos x · tan x)/x موضحًا التبسيط قبل التعويض.",
+      "source_pages": "page 113",
+      "options": [],
+      "correct_answer": "بما أن tan x = sin x/cos x فإن cos x · tan x = sin x. يصبح المقدار (sin x)/x ونهايته 1. التبسيط قبل التعويض أفضل لأنه يمنع ظهور 0/0.",
+      "rubric": [
+       {
+        "criterion": "تبسيط cos x · tan x",
+        "points": 2
+       },
+       {
+        "criterion": "استخدام النهاية الأساسية",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 1",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٣: حالات مركبة."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l7-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l7-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر ثلاث مقارنات تقريبية عند الصفر تستخدمها في نهايات الدوال المثلثية، وطبّقها على Lim_{x→0} (1 − cos x)/(4x²).",
+      "source_pages": "page 112",
+      "options": [],
+      "correct_answer": "المقارنات: sin x ≈ x، و tan x ≈ x، و 1 − cos x ≈ x²/2. وبتطبيق الثالثة على المقدار: 1 − cos x ≈ x²/2، إذن (1 − cos x)/(4x²) ≈ (x²/2)/(4x²) = 1/8، والنهاية 1/8.",
+      "rubric": [
+       {
+        "criterion": "ذكر المقارنات الثلاث",
+        "points": 2
+       },
+       {
+        "criterion": "تطبيق 1 − cos x ≈ x²/2",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 1/8",
+        "points": 1
+       }
+      ],
+      "explanation": "ص١١٢: مقارنات الحل."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3502 @@
+{
+ "id": "pm2-u3-l2",
+ "unit": "pm2-u3",
+ "order": 26,
+ "type": "درس",
+ "title": "Exercises (3-1) — تدريبات مقدمة في النهايات",
+ "concept": "تدريبات القسم 3-1: تقدير النهايات عدديًا وبالجدول والآلة البيانية، والتعويض المباشر والتحليل.",
+ "objectives": [
+  "يقدّر نهاية دالة من جدول قيم قرب نقطة.",
+  "يحسب نهاية بالتعويض المباشر.",
+  "يحسب نهاية بالتحليل والاختصار.",
+  "يحسب نهايات تحتوي دوال مثلثية.",
+  "يميز الحالة التي تكون فيها النهاية غير موجودة.",
+  "يتحقق من النتائج بالآلة البيانية."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u3-l2.json",
+ "page_book": "92-94",
+ "source_pages": "book page 92-94",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 92,
+   "body": [
+    "ده درس «Exercises (3-1)» — ص٩٢-٩٤ من كتاب Pure Mathematics للصف الثاني الثانوي، تدريبات القسم 3-1 على مقدمة النهايات.",
+    "التدريبات فيها أربعة أنواع: تقدير النهاية من جدول قيم، وقراءة النهاية من رسم بياني، وحساب النهاية بالتعويض المباشر أو بالتحليل، ثم استخدام الآلة البيانية في التقدير والتحقق.",
+    "أغلب الأسئلة في الكتاب مبنية على رسوم بيانية؛ وهنا نغطي نفس المهارات بمسائل حسابية واضحة، مع نفس أنواع الدوال ونفس الأفكار."
+   ]
+  },
+  {
+   "heading": "تقدير النهاية من جدول قيم",
+   "page": 92,
+   "body": [
+    "الطريقة: نختار قيم x قريبة من النقطة a من اليمين ومن اليسار، نحسب f عندها، ثم نقرأ العدد الذي تقترب منه القيم.",
+    "مثال الكتاب (١): f(x) = 5x + 4 و x → 2. الجدول: 1.9 ⇒ 13.5 · 1.99 ⇒ 13.95 · 1.999 ⇒ 13.995 · 2.001 ⇒ 14.005 · 2.01 ⇒ 14.05 · 2.1 ⇒ 14.5. القيم تقترب من 14، إذن Lim_{x→2} (5x + 4) = 14.",
+    "مثال الكتاب (٢): Lim_{x→−1} (3x + 1). الجدول يعطي −1.7 ، −1.97 ، −1.997 من اليسار و −2.003 ، −2.03 ، −2.3 من اليمين، فالنهاية = −2.",
+    "ملاحظة: لو اقتربت القيم من عددين مختلفين من الجهتين فالنهاية غير موجودة."
+   ]
+  },
+  {
+   "heading": "حساب النهاية بالتعويض المباشر",
+   "page": 92,
+   "body": [
+    "لو كانت الدالة كثيرة حدود أو كسرية والمقام لا يساوي صفرًا عند النقطة، فالنهاية = قيمة الدالة عند النقطة (تعويض مباشر).",
+    "أمثلة من نشاط ص٩٢: Lim_{x→0} (2 − x²) = 2 − 0 = 2 · Lim_{x→1} (3x − 4) = 3 − 4 = −1 · Lim_{x→0} (x + sin x) = 0 + 0 = 0.",
+    "ومن ص٩٤: Lim_{x→2} (x³ + 8)/(x² − 2) = (8 + 8)/(4 − 2) = 16/2 = 8، لأن المقام لا يساوي صفرًا عند 2.",
+    "لكن لو كان المقام صفرًا والبسط لا يساوي صفرًا فالنهاية غير موجودة، مثل Lim_{x→−1} (x² + 1)/(x + 1) لأن البسط 2 والمقام 0."
+   ]
+  },
+  {
+   "heading": "حساب النهاية بالتحليل والاختصار",
+   "page": 92,
+   "body": [
+    "لو أعطى التعويض 0/0 (كمية غير معينة) نحلل البسط أو المقام ونختصر العامل المشترك، لأن x ≠ a عند الاقتراب.",
+    "مثال من نشاط ص٩٢: Lim_{x→−2} (x³ + 8)/(x + 2). البسط = (x + 2)(x² − 2x + 4)، وبالاختصار يبقى x² − 2x + 4، وبالتعويض عند −2 نحصل على 4 + 4 + 4 = 12.",
+    "مثال من ص٩٤: Lim_{x→2} (x² − 4)/(x − 2) = Lim (x + 2) = 4 بعد تحليل فرق مربعين.",
+    "أمثلة إضافية بنفس النمط: Lim_{x→3} (x² − 9)/(x − 3) = 6 · Lim_{x→5} (x² − 25)/(x − 5) = 10 · Lim_{x→1} (x³ − 1)/(x − 1) = 3 · Lim_{x→2} (x² + x − 6)/(x − 2) = 5.",
+    "وفي حالة الجذور نضرب في المرافق: Lim_{x→4} (√x − 2)/(x − 4) = Lim 1/(√x + 2) = ¼."
+   ]
+  },
+  {
+   "heading": "نهايات الدوال المثلثية",
+   "page": 92,
+   "body": [
+    "أساس كل نهايات الدوال المثلثية في هذا القسم هو Lim_{x→0} (sin x)/x = 1 و Lim_{x→0} (tan x)/x = 1، بشرط أن يكون x بالقياس الدائري (radian).",
+    "منها: Lim_{x→0} (sin ax)/x = a، و Lim_{x→0} (sin ax)/(sin bx) = a/b.",
+    "أمثلة: Lim_{x→0} (sin 3x)/x = 3 · Lim_{x→0} (sin 2x)/x = 2 · Lim_{x→0} (sin 4x)/(sin 2x) = 2.",
+    "وأيضًا Lim_{x→0} (1 − cos x)/x = 0، لأن 1 − cos x يقترب من صفر أسرع من x."
+   ]
+  },
+  {
+   "heading": "الآلة البيانية ومتى تكون النهاية غير موجودة",
+   "page": 94,
+   "body": [
+    "تدريب الكتاب (٤): استخدم الآلة البيانية أو برنامجًا بيانيًا لتقدير النهاية ثم تحقق بقيم إرشادية.",
+    "منه: Lim_{x→1} (3x − 4) = −1 · Lim_{x→2} (x² − 4)/(x − 2) = 4 · Lim_{x→0} (x + sin x) = 0 · Lim_{x→0} (sin x)/x = 1.",
+    "والحالة التي لا توجد فيها النهاية: Lim_{x→−1} (x² + 1)/(x + 1) غير موجودة لأن البسط لا يساوي صفرًا والمقام يقترب من الصفر، والدالة تذهب إلى ∞ من جهة وإلى −∞ من الجهة الأخرى.",
+    "كذلك Lim_{x→0} 1/x غير موجودة لنفس السبب: النهاية اليمنى ∞ والنهاية اليسرى −∞.",
+    "القاعدة العملية: عوّض أولًا. لو أعطاك عددًا فالنهاية موجودة وتساوي هذا العدد. لو أعطاك 0/0 فحلّل واختصر. ولو أعطاك عددًا غير صفري على صفر فالنهاية غير موجودة."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 94,
+   "body": [
+    "التقدير من جدول قيم يحتاج قيمًا من اليمين ومن اليسار، والنهاية هي العدد الذي تقترب منه القيم من الجهتين.",
+    "التعويض المباشر يكفي عندما تكون الدالة معرّفة عند النقطة.",
+    "0/0 كمية غير معينة تُحل بالتحليل والاختصار أو بالضرب في المرافق.",
+    "عدد غير صفري على صفر يعني أن النهاية غير موجودة.",
+    "نهايات الدوال المثلثية تُبنى على Lim (sin x)/x = 1 و Lim (tan x)/x = 1."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u3-l2-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (2 − x²) تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "2",
+    "−2",
+    "4",
+    "0"
+   ],
+   "correct_index": 0,
+   "answer": "2",
+   "explanation": "ص٩٢: نشاط ص٩٢.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−2",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "خطأ في التربيع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "غير موجودة",
+    "12",
+    "0",
+    "8"
+   ],
+   "correct_index": 1,
+   "answer": "12",
+   "explanation": "ص٩٢: نشاط ص٩٢.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "0/0 غير معينة والنهاية 12"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8",
+     "reason": "النهاية موجودة بعد الاختصار"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/(2x) تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "1",
+    "3",
+    "3/2",
+    "2/3"
+   ],
+   "correct_index": 2,
+   "answer": "3/2",
+   "explanation": "ص٩٢: نهايات مثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "خطأ في المعاملين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/3",
+     "reason": "خطأ في المعاملين"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من جدول القيم للدالة f(x) = 5x + 4 قرب x = 2 تكون النهاية:",
+   "source_pages": "page 94",
+   "options": [
+    "4",
+    "10",
+    "13.5",
+    "14"
+   ],
+   "correct_index": 3,
+   "answer": "14",
+   "explanation": "ص٩٤: تدريب ١.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 1,
+     "option_text": "10",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 2,
+     "option_text": "13.5",
+     "reason": "قيمة الجدول عند 1.9 لا النهاية"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−1} (3x + 1) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "−2",
+    "−1",
+    "4",
+    "2"
+   ],
+   "correct_index": 0,
+   "answer": "−2",
+   "explanation": "ص٩٤: تدريب ٢.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "−1",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "خطأ في التعويض"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (3x − 4) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "−7",
+    "−1",
+    "1",
+    "7"
+   ],
+   "correct_index": 1,
+   "answer": "−1",
+   "explanation": "ص٩٤: تدريب ٤.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−7",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "7",
+     "reason": "خطأ في التعويض"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} (x² − 4x + 3)/(x − 3) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "3",
+    "غير موجودة",
+    "2",
+    "0"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "0/0 غير معينة والنهاية 2"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−1} (x² + 1)/(x + 1):",
+   "source_pages": "page 94",
+   "options": [
+    "0",
+    "2",
+    "−2",
+    "غير موجودة"
+   ],
+   "correct_index": 3,
+   "answer": "غير موجودة",
+   "explanation": "ص٩٤: تدريب ٤.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "البسط 2 والمقام 0"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "البسط لا يساوي صفرًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2",
+     "reason": "الإشارة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2} (x³ + 8)/(x² − 2) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "8",
+    "0",
+    "16",
+    "غير موجودة"
+   ],
+   "correct_index": 0,
+   "answer": "8",
+   "explanation": "ص٩٤: تدريب ٤.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خطأ في القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "16",
+     "reason": "المقام لا يساوي صفرًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (x + sin x) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "غير موجودة",
+    "0",
+    "1",
+    "2"
+   ],
+   "correct_index": 1,
+   "answer": "0",
+   "explanation": "ص٩٤: تدريب ٤.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في نهاية sin x"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في الجمع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 5x)/(3x) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "1",
+    "5",
+    "5/3",
+    "3/5"
+   ],
+   "correct_index": 2,
+   "answer": "5/3",
+   "explanation": "ص٩٤: نهايات مثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "خطأ في المعاملين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3/5",
+     "reason": "خطأ في المعاملين"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} 1/x:",
+   "source_pages": "page 94",
+   "options": [
+    "∞",
+    "0",
+    "1",
+    "غير موجودة"
+   ],
+   "correct_index": 3,
+   "answer": "غير موجودة",
+   "explanation": "ص٩٤: تدريب ٤.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "∞",
+     "reason": "النهايتان من الجهتين مختلفتان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "الدالة لا تقترب من صفر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "الدالة لا تقترب من 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "6",
+    "3",
+    "0",
+    "غير موجودة"
+   ],
+   "correct_index": 0,
+   "answer": "6",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "خطأ في الاختصار"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "رسم موصوف: منحنى الدالة يقترب من 3 من اليمين ومن 3 من اليسار عند x = 1، والنقطة عند (1, 3) مفتوحة. قيمة Lim_{x→1} f(x) تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "1",
+    "3",
+    "غير موجودة",
+    "غير معرّفة"
+   ],
+   "correct_index": 1,
+   "answer": "3",
+   "explanation": "ص٩٢: قراءة الرسم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "النهايتان متساويتان وتساويان 3"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير موجودة",
+     "reason": "1 هو إحداثي x"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير معرّفة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "4",
+    "0",
+    "¼",
+    "غير موجودة"
+   ],
+   "correct_index": 2,
+   "answer": "¼",
+   "explanation": "ص٩٤: نمط المرافق.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خطأ في المرافق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 2x)/x تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "1",
+    "½",
+    "0",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "ص٩٢: نمط الدوال المثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "المعامل يخرج من النهاية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "½",
+     "reason": "خطأ في المعامل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية لا تساوي صفرًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan x)/x تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "1",
+    "غير موجودة",
+    "0",
+    "∞"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "ص٩٢: نهايات مثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في النهاية الشهيرة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية منتهية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "∞",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "رسم موصوف: منحنى الدالة يقترب من 2 من اليمين ومن −2 من اليسار عند x = 0. قيمة Lim_{x→0} f(x):",
+   "source_pages": "page 93",
+   "options": [
+    "2",
+    "غير موجودة",
+    "−2",
+    "0"
+   ],
+   "correct_index": 1,
+   "answer": "غير موجودة",
+   "explanation": "ص٩٣: قراءة الرسم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "النهايتان مختلفتان"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2",
+     "reason": "لا تُؤخذ اليمنى وحدها"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "لا تُؤخذ اليسرى وحدها"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "رسم موصوف: منحنى الدالة يقترب من 5 من الجهتين عند x = 3، والنقطة عند (3, 5) مفتوحة مع نقطة مقفولة عند (3, 1). قيمة f(3) تساوي:",
+   "source_pages": "page 93",
+   "options": [
+    "3",
+    "غير معرّفة",
+    "1",
+    "5"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "ص٩٣: قراءة الرسم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "النقطة المقفولة هي قيمة الدالة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير معرّفة",
+     "reason": "5 هي النهاية لا القيمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "3 هو إحداثي x"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Lim_{x→5} (x² − 25)/(x − 5) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "غير موجودة",
+    "5",
+    "0",
+    "10"
+   ],
+   "correct_index": 3,
+   "answer": "10",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في التعويض بعد الاختصار"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (3x² − x)/x تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "−1",
+    "1",
+    "0",
+    "غير موجودة"
+   ],
+   "correct_index": 0,
+   "answer": "−1",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "خطأ في الاختصار"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير موجودة",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (x³ − 1)/(x − 1) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "غير موجودة",
+    "3",
+    "1",
+    "0"
+   ],
+   "correct_index": 1,
+   "answer": "3",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "خطأ في التعويض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/x تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "½",
+    "غير موجودة",
+    "0",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "ص٩٤: نهايات مثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "½",
+     "reason": "خطأ في النهاية الشهيرة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير موجودة",
+     "reason": "خطأ في النهاية الشهيرة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "رسم موصوف: منحنى الدالة يقترب من 0 من اليمين ومن 0 من اليسار عند x = −2، والنقطة عند (−2, 0) مفتوحة. قيمة Lim_{x→−2} f(x) تساوي:",
+   "source_pages": "page 93",
+   "options": [
+    "غير موجودة",
+    "غير معرّفة",
+    "−2",
+    "0"
+   ],
+   "correct_index": 3,
+   "answer": "0",
+   "explanation": "ص٩٣: قراءة الرسم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "النهايتان متساويتان وتساويان 0"
+    },
+    {
+     "option_index": 1,
+     "option_text": "غير معرّفة",
+     "reason": "−2 هو إحداثي x"
+    },
+    {
+     "option_index": 2,
+     "option_text": "−2",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا أعطى التعويض المباشر كمية من الشكل 0/0 فإننا:",
+   "source_pages": "page 92",
+   "options": [
+    "نحلل ونختصر ثم نعوّض",
+    "نقول النهاية صفر",
+    "نقول النهاية ∞",
+    "نقول النهاية غير موجودة"
+   ],
+   "correct_index": 0,
+   "answer": "نحلل ونختصر ثم نعوّض",
+   "explanation": "ص٩٢-٩٤: استراتيجية الحل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "نقول النهاية صفر",
+     "reason": "0/0 غير معينة وتحل بالتحليل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "نقول النهاية ∞",
+     "reason": "قد تكون موجودة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نقول النهاية غير موجودة",
+     "reason": "الرمز ∞ وحده لا يكفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−2} (x² − 4)/(x + 2) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "غير موجودة",
+    "−4",
+    "4",
+    "0"
+   ],
+   "correct_index": 1,
+   "answer": "−4",
+   "explanation": "ص٩٤: نمط التحليل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "خطأ في التحليل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 4x)/(sin 2x) تساوي:",
+   "source_pages": "page 92",
+   "options": [
+    "1",
+    "4",
+    "2",
+    "½"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "ص٩٢: نهايات مثلثية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "قلب النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "خطأ في المعاملين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "½",
+     "reason": "خطأ في المعاملين"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (√x − 1)/(x − 1) تساوي:",
+   "source_pages": "page 94",
+   "options": [
+    "غير موجودة",
+    "2",
+    "0",
+    "½"
+   ],
+   "correct_index": 3,
+   "answer": "½",
+   "explanation": "ص٩٤: نمط المرافق.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "غير موجودة",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "خطأ في المرافق"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "النهاية موجودة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (2 − x²) تساوي 2.",
+   "source_pages": "page 92",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٢: تعويض مباشر."
+  },
+  {
+   "id": "pm2-u3-l2-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) تساوي صفرًا.",
+   "source_pages": "page 92",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٢: تساوي 12 بعد التحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/x تساوي 3.",
+   "source_pages": "page 92",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٢: نهاية مثلثية."
+  },
+  {
+   "id": "pm2-u3-l2-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−1} (3x + 1) تساوي 2.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٤: تساوي −2."
+  },
+  {
+   "id": "pm2-u3-l2-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2} (2x² − 8)/(x − 2) تساوي 8.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٤: تحليل فرق مربعين مع المعامل 2."
+  },
+  {
+   "id": "pm2-u3-l2-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−1} (x² + 1)/(x + 1) موجودة وتساوي صفرًا.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٤: غير موجودة لأن البسط 2 والمقام 0."
+  },
+  {
+   "id": "pm2-u3-l2-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} 1/x غير موجودة.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٤: النهايتان مختلفتان من الجهتين."
+  },
+  {
+   "id": "pm2-u3-l2-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا أعطى التعويض المباشر 0/0 فالنهاية غير موجودة بالضرورة.",
+   "source_pages": "page 92",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٢-٩٤: 0/0 كمية غير معينة تُحل بالتحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) تساوي 6.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٤: بعد الاختصار x + 3."
+  },
+  {
+   "id": "pm2-u3-l2-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (tan x)/x تساوي صفرًا.",
+   "source_pages": "page 92",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٢: تساوي 1."
+  },
+  {
+   "id": "pm2-u3-l2-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) تساوي ¼.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٩٤: الضرب في المرافق."
+  },
+  {
+   "id": "pm2-u3-l2-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (1 − cos x)/x تساوي 1.",
+   "source_pages": "page 94",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٩٤: تساوي 0."
+  },
+  {
+   "id": "pm2-u3-l2-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (2 − x²) = ______.",
+   "source_pages": "page 92",
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "ص٩٢: تعويض مباشر."
+  },
+  {
+   "id": "pm2-u3-l2-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) = ______.",
+   "source_pages": "page 92",
+   "options": [],
+   "answers": [
+    "12"
+   ],
+   "explanation": "ص٩٢: بعد التحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 3x)/x = ______.",
+   "source_pages": "page 92",
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "ص٩٢: نهاية مثلثية."
+  },
+  {
+   "id": "pm2-u3-l2-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2} (5x + 4) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "14"
+   ],
+   "explanation": "ص٩٤: تدريب ١."
+  },
+  {
+   "id": "pm2-u3-l2-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→−1} (3x + 1) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "−2"
+   ],
+   "explanation": "ص٩٤: تدريب ٢."
+  },
+  {
+   "id": "pm2-u3-l2-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (3x − 4) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "−1"
+   ],
+   "explanation": "ص٩٤: تدريب ٤."
+  },
+  {
+   "id": "pm2-u3-l2-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→2} (x³ + 8)/(x² − 2) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "8"
+   ],
+   "explanation": "ص٩٤: تعويض مباشر."
+  },
+  {
+   "id": "pm2-u3-l2-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→5} (x² − 25)/(x − 5) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "10"
+   ],
+   "explanation": "ص٩٤: بعد التحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→1} (x³ − 1)/(x − 1) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "ص٩٤: بعد التحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→0} (sin 2x)/x = ______.",
+   "source_pages": "page 92",
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "ص٩٢: نهاية مثلثية."
+  },
+  {
+   "id": "pm2-u3-l2-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) = ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "1/4"
+   ],
+   "explanation": "ص٩٤: الضرب في المرافق."
+  },
+  {
+   "id": "pm2-u3-l2-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان البسط عند النقطة غير صفري والمقام صفرًا فالنهاية ______.",
+   "source_pages": "page 94",
+   "options": [],
+   "answers": [
+    "غير موجودة"
+   ],
+   "explanation": "ص٩٤: استراتيجية الحل."
+  },
+  {
+   "id": "pm2-u3-l2-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "قدّر Lim_{x→2} (5x + 4) من جدول قيم، واكتب خطوات التقدير.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "نختار قيم x قريبة من 2: 1.9 ، 1.99 ، 1.999 من اليسار و 2.001 ، 2.01 ، 2.1 من اليمين. قيم الدالة تكون 13.5 ، 13.95 ، 13.995 و 14.005 ، 14.05 ، 14.5 على الترتيب. القيم تقترب من 14 من الجهتين، إذن Lim_{x→2} (5x + 4) = 14.",
+   "rubric": [
+    {
+     "criterion": "اختيار قيم من الجهتين",
+     "points": 2
+    },
+    {
+     "criterion": "حساب قيم الدالة",
+     "points": 1
+    },
+    {
+     "criterion": "الاستنتاج 14",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: تدريب ١."
+  },
+  {
+   "id": "pm2-u3-l2-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أوجد Lim_{x→−2} (x³ + 8)/(x + 2) موضحًا سبب ظهور الكمية غير المعينة وكيف تخلصت منها.",
+   "source_pages": "page 92",
+   "options": [],
+   "correct_answer": "بالتعويض المباشر نحصل على (−8 + 8)/(−2 + 2) = 0/0 وهي كمية غير معينة. نحلل مجموع مكعبين: x³ + 8 = (x + 2)(x² − 2x + 4). بعد الاختصار (لأن x ≠ −2) يبقى x² − 2x + 4، وبالتعويض عند −2: 4 + 4 + 4 = 12.",
+   "rubric": [
+    {
+     "criterion": "تشخيص 0/0",
+     "points": 2
+    },
+    {
+     "criterion": "تحليل مجموع مكعبين",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 12",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٢: نشاط ص٩٢."
+  },
+  {
+   "id": "pm2-u3-l2-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→4} (√x − 2)/(x − 4) بالضرب في المرافق.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "نضرب البسط والمقام في (√x + 2): يصبح المقدار (x − 4)/[(x − 4)(√x + 2)] = 1/(√x + 2) بعد الاختصار. وبالتعويض عند 4 نحصل على 1/(2 + 2) = ¼.",
+   "rubric": [
+    {
+     "criterion": "الضرب في المرافق",
+     "points": 2
+    },
+    {
+     "criterion": "الاختصار",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة ¼",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: نمط المرافق."
+  },
+  {
+   "id": "pm2-u3-l2-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بيّن متى تكون النهاية غير موجودة، مع مثالين من التدريبات.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "النهاية تكون غير موجودة إذا اقتربت الدالة من عددين مختلفين من الجهتين، أو إذا كان البسط غير صفري والمقام يقترب من الصفر فتذهب الدالة إلى ∞ من جهة وإلى −∞ من الأخرى. مثالان: Lim_{x→−1} (x² + 1)/(x + 1) لأن البسط 2 والمقام 0، و Lim_{x→0} 1/x لأن النهاية اليمنى ∞ واليسرى −∞.",
+   "rubric": [
+    {
+     "criterion": "شرطا عدم الوجود",
+     "points": 2
+    },
+    {
+     "criterion": "المثال الأول",
+     "points": 1
+    },
+    {
+     "criterion": "المثال الثاني",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: تدريب ٤."
+  },
+  {
+   "id": "pm2-u3-l2-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→0} (sin 4x)/(sin 2x) موضحًا الخطوات.",
+   "source_pages": "page 92",
+   "options": [],
+   "correct_answer": "نكتب النسبة على صورة [(sin 4x)/(4x)] × [(2x)/(sin 2x)] × (4x/2x). الحد الأول يقترب من 1 والثاني يقترب من 1، ويبقى 4x/2x = 2. إذن النهاية = 2.",
+   "rubric": [
+    {
+     "criterion": "إدخال المعاملات",
+     "points": 2
+    },
+    {
+     "criterion": "استخدام Lim (sin u)/u = 1",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 2",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٢: نهايات مثلثية."
+  },
+  {
+   "id": "pm2-u3-l2-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احسب Lim_{x→2} (x² + x − 6)/(x − 2) وبيّن نوع الكمية غير المعينة قبل الحل.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "بالتعويض المباشر: (4 + 2 − 6)/(2 − 2) = 0/0 وهي كمية غير معينة. نحلل البسط: x² + x − 6 = (x − 2)(x + 3). بعد الاختصار يبقى x + 3، وبالتعويض عند 2 نحصل على 5. إذن النهاية = 5.",
+   "rubric": [
+    {
+     "criterion": "تشخيص 0/0",
+     "points": 2
+    },
+    {
+     "criterion": "تحليل البسط",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 5",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: نمط التحليل."
+  },
+  {
+   "id": "pm2-u3-l2-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح خطوات حساب نهاية دالة كسرية بالتعويض المباشر، ثم احسب Lim_{x→2} (x³ + 8)/(x² − 2).",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "الخطوة الأولى: نعوّض x = a في البسط والمقام. لو كان المقام غير صفري فالنهاية تساوي قيمة الدالة. هنا المقام عند 2 يساوي 4 − 2 = 2 وهو غير صفري، والبسط 8 + 8 = 16، إذن النهاية = 16/2 = 8.",
+   "rubric": [
+    {
+     "criterion": "خطوة التعويض المباشر",
+     "points": 2
+    },
+    {
+     "criterion": "التحقق من المقام",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 8",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: تدريب ٤."
+  },
+  {
+   "id": "pm2-u3-l2-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "قارن بين Lim_{x→0} (sin x)/x و Lim_{x→0} (1 − cos x)/x من حيث القيمة وطريقة الحساب.",
+   "source_pages": "page 94",
+   "options": [],
+   "correct_answer": "كلتاهما من نهايات الدوال المثلثية عند الصفر. الأولى تساوي 1 وهي النهاية الأساسية التي تُبنى عليها نهايات مثل sin ax/x. والثانية تساوي 0 لأن 1 − cos x يقترب من صفر أسرع من x؛ وبضرب البسط والمقام في (1 + cos x) نحصل على sin²x/[x(1 + cos x)] الذي يقترب من 0.",
+   "rubric": [
+    {
+     "criterion": "قيمة كل نهاية",
+     "points": 2
+    },
+    {
+     "criterion": "الربط بالنهاية الأساسية",
+     "points": 1
+    },
+    {
+     "criterion": "طريقة الحساب",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٩٤: نهايات مثلثية."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u3-l2-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (2 − x²) تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "2",
+       "−2",
+       "4",
+       "0"
+      ],
+      "correct_index": 0,
+      "answer": "2",
+      "explanation": "ص٩٢: نشاط ص٩٢.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−2",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "خطأ في التربيع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "غير موجودة",
+       "12",
+       "0",
+       "8"
+      ],
+      "correct_index": 1,
+      "answer": "12",
+      "explanation": "ص٩٢: نشاط ص٩٢.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "0/0 غير معينة والنهاية 12"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "8",
+        "reason": "النهاية موجودة بعد الاختصار"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/(2x) تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "1",
+       "3",
+       "3/2",
+       "2/3"
+      ],
+      "correct_index": 2,
+      "answer": "3/2",
+      "explanation": "ص٩٢: نهايات مثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "خطأ في المعاملين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2/3",
+        "reason": "خطأ في المعاملين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من جدول القيم للدالة f(x) = 5x + 4 قرب x = 2 تكون النهاية:",
+      "source_pages": "page 94",
+      "options": [
+       "4",
+       "10",
+       "13.5",
+       "14"
+      ],
+      "correct_index": 3,
+      "answer": "14",
+      "explanation": "ص٩٤: تدريب ١.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 2,
+        "option_text": "13.5",
+        "reason": "قيمة الجدول عند 1.9 لا النهاية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−1} (3x + 1) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "−2",
+       "−1",
+       "4",
+       "2"
+      ],
+      "correct_index": 0,
+      "answer": "−2",
+      "explanation": "ص٩٤: تدريب ٢.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "−1",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "خطأ في التعويض"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (3x − 4) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "−7",
+       "−1",
+       "1",
+       "7"
+      ],
+      "correct_index": 1,
+      "answer": "−1",
+      "explanation": "ص٩٤: تدريب ٤.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−7",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "7",
+        "reason": "خطأ في التعويض"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} (x² − 4x + 3)/(x − 3) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "3",
+       "غير موجودة",
+       "2",
+       "0"
+      ],
+      "correct_index": 2,
+      "answer": "2",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "0/0 غير معينة والنهاية 2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−1} (x² + 1)/(x + 1):",
+      "source_pages": "page 94",
+      "options": [
+       "0",
+       "2",
+       "−2",
+       "غير موجودة"
+      ],
+      "correct_index": 3,
+      "answer": "غير موجودة",
+      "explanation": "ص٩٤: تدريب ٤.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "البسط 2 والمقام 0"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "البسط لا يساوي صفرًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2",
+        "reason": "الإشارة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2} (x³ + 8)/(x² − 2) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "8",
+       "0",
+       "16",
+       "غير موجودة"
+      ],
+      "correct_index": 0,
+      "answer": "8",
+      "explanation": "ص٩٤: تدريب ٤.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خطأ في القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "16",
+        "reason": "المقام لا يساوي صفرًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (x + sin x) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "غير موجودة",
+       "0",
+       "1",
+       "2"
+      ],
+      "correct_index": 1,
+      "answer": "0",
+      "explanation": "ص٩٤: تدريب ٤.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في نهاية sin x"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في الجمع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 5x)/(3x) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "1",
+       "5",
+       "5/3",
+       "3/5"
+      ],
+      "correct_index": 2,
+      "answer": "5/3",
+      "explanation": "ص٩٤: نهايات مثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "خطأ في المعاملين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/5",
+        "reason": "خطأ في المعاملين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} 1/x:",
+      "source_pages": "page 94",
+      "options": [
+       "∞",
+       "0",
+       "1",
+       "غير موجودة"
+      ],
+      "correct_index": 3,
+      "answer": "غير موجودة",
+      "explanation": "ص٩٤: تدريب ٤.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "∞",
+        "reason": "النهايتان من الجهتين مختلفتان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "الدالة لا تقترب من صفر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "الدالة لا تقترب من 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "6",
+       "3",
+       "0",
+       "غير موجودة"
+      ],
+      "correct_index": 0,
+      "answer": "6",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "خطأ في الاختصار"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "رسم موصوف: منحنى الدالة يقترب من 3 من اليمين ومن 3 من اليسار عند x = 1، والنقطة عند (1, 3) مفتوحة. قيمة Lim_{x→1} f(x) تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "1",
+       "3",
+       "غير موجودة",
+       "غير معرّفة"
+      ],
+      "correct_index": 1,
+      "answer": "3",
+      "explanation": "ص٩٢: قراءة الرسم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "النهايتان متساويتان وتساويان 3"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير موجودة",
+        "reason": "1 هو إحداثي x"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير معرّفة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "4",
+       "0",
+       "¼",
+       "غير موجودة"
+      ],
+      "correct_index": 2,
+      "answer": "¼",
+      "explanation": "ص٩٤: نمط المرافق.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خطأ في المرافق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 2x)/x تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "1",
+       "½",
+       "0",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "ص٩٢: نمط الدوال المثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "المعامل يخرج من النهاية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "½",
+        "reason": "خطأ في المعامل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية لا تساوي صفرًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan x)/x تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "1",
+       "غير موجودة",
+       "0",
+       "∞"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "ص٩٢: نهايات مثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في النهاية الشهيرة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية منتهية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "∞",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "رسم موصوف: منحنى الدالة يقترب من 2 من اليمين ومن −2 من اليسار عند x = 0. قيمة Lim_{x→0} f(x):",
+      "source_pages": "page 93",
+      "options": [
+       "2",
+       "غير موجودة",
+       "−2",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "غير موجودة",
+      "explanation": "ص٩٣: قراءة الرسم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "النهايتان مختلفتان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2",
+        "reason": "لا تُؤخذ اليمنى وحدها"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "لا تُؤخذ اليسرى وحدها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "رسم موصوف: منحنى الدالة يقترب من 5 من الجهتين عند x = 3، والنقطة عند (3, 5) مفتوحة مع نقطة مقفولة عند (3, 1). قيمة f(3) تساوي:",
+      "source_pages": "page 93",
+      "options": [
+       "3",
+       "غير معرّفة",
+       "1",
+       "5"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "ص٩٣: قراءة الرسم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "النقطة المقفولة هي قيمة الدالة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير معرّفة",
+        "reason": "5 هي النهاية لا القيمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "3 هو إحداثي x"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Lim_{x→5} (x² − 25)/(x − 5) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "غير موجودة",
+       "5",
+       "0",
+       "10"
+      ],
+      "correct_index": 3,
+      "answer": "10",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في التعويض بعد الاختصار"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (3x² − x)/x تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "−1",
+       "1",
+       "0",
+       "غير موجودة"
+      ],
+      "correct_index": 0,
+      "answer": "−1",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "خطأ في الاختصار"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير موجودة",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (x³ − 1)/(x − 1) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "غير موجودة",
+       "3",
+       "1",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "3",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "خطأ في التعويض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/x تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "½",
+       "غير موجودة",
+       "0",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "ص٩٤: نهايات مثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "½",
+        "reason": "خطأ في النهاية الشهيرة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير موجودة",
+        "reason": "خطأ في النهاية الشهيرة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "رسم موصوف: منحنى الدالة يقترب من 0 من اليمين ومن 0 من اليسار عند x = −2، والنقطة عند (−2, 0) مفتوحة. قيمة Lim_{x→−2} f(x) تساوي:",
+      "source_pages": "page 93",
+      "options": [
+       "غير موجودة",
+       "غير معرّفة",
+       "−2",
+       "0"
+      ],
+      "correct_index": 3,
+      "answer": "0",
+      "explanation": "ص٩٣: قراءة الرسم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "النهايتان متساويتان وتساويان 0"
+       },
+       {
+        "option_index": 1,
+        "option_text": "غير معرّفة",
+        "reason": "−2 هو إحداثي x"
+       },
+       {
+        "option_index": 2,
+        "option_text": "−2",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا أعطى التعويض المباشر كمية من الشكل 0/0 فإننا:",
+      "source_pages": "page 92",
+      "options": [
+       "نحلل ونختصر ثم نعوّض",
+       "نقول النهاية صفر",
+       "نقول النهاية ∞",
+       "نقول النهاية غير موجودة"
+      ],
+      "correct_index": 0,
+      "answer": "نحلل ونختصر ثم نعوّض",
+      "explanation": "ص٩٢-٩٤: استراتيجية الحل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "نقول النهاية صفر",
+        "reason": "0/0 غير معينة وتحل بالتحليل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "نقول النهاية ∞",
+        "reason": "قد تكون موجودة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "نقول النهاية غير موجودة",
+        "reason": "الرمز ∞ وحده لا يكفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−2} (x² − 4)/(x + 2) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "غير موجودة",
+       "−4",
+       "4",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "−4",
+      "explanation": "ص٩٤: نمط التحليل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "خطأ في التحليل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 4x)/(sin 2x) تساوي:",
+      "source_pages": "page 92",
+      "options": [
+       "1",
+       "4",
+       "2",
+       "½"
+      ],
+      "correct_index": 2,
+      "answer": "2",
+      "explanation": "ص٩٢: نهايات مثلثية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "قلب النسبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "خطأ في المعاملين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "½",
+        "reason": "خطأ في المعاملين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (√x − 1)/(x − 1) تساوي:",
+      "source_pages": "page 94",
+      "options": [
+       "غير موجودة",
+       "2",
+       "0",
+       "½"
+      ],
+      "correct_index": 3,
+      "answer": "½",
+      "explanation": "ص٩٤: نمط المرافق.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "غير موجودة",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "خطأ في المرافق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "النهاية موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (2 − x²) تساوي 2.",
+      "source_pages": "page 92",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٢: تعويض مباشر."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) تساوي صفرًا.",
+      "source_pages": "page 92",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٢: تساوي 12 بعد التحليل."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/x تساوي 3.",
+      "source_pages": "page 92",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٢: نهاية مثلثية."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−1} (3x + 1) تساوي 2.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٤: تساوي −2."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2} (2x² − 8)/(x − 2) تساوي 8.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٤: تحليل فرق مربعين مع المعامل 2."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−1} (x² + 1)/(x + 1) موجودة وتساوي صفرًا.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٤: غير موجودة لأن البسط 2 والمقام 0."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} 1/x غير موجودة.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٤: النهايتان مختلفتان من الجهتين."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا أعطى التعويض المباشر 0/0 فالنهاية غير موجودة بالضرورة.",
+      "source_pages": "page 92",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٢-٩٤: 0/0 كمية غير معينة تُحل بالتحليل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→3} (x² − 9)/(x − 3) تساوي 6.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٤: بعد الاختصار x + 3."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (tan x)/x تساوي صفرًا.",
+      "source_pages": "page 92",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٢: تساوي 1."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) تساوي ¼.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٩٤: الضرب في المرافق."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (1 − cos x)/x تساوي 1.",
+      "source_pages": "page 94",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٩٤: تساوي 0."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (2 − x²) = ______.",
+      "source_pages": "page 92",
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "ص٩٢: تعويض مباشر."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−2} (x³ + 8)/(x + 2) = ______.",
+      "source_pages": "page 92",
+      "options": [],
+      "answers": [
+       "12"
+      ],
+      "explanation": "ص٩٢: بعد التحليل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 3x)/x = ______.",
+      "source_pages": "page 92",
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "ص٩٢: نهاية مثلثية."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2} (5x + 4) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "14"
+      ],
+      "explanation": "ص٩٤: تدريب ١."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→−1} (3x + 1) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "−2"
+      ],
+      "explanation": "ص٩٤: تدريب ٢."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (3x − 4) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "−1"
+      ],
+      "explanation": "ص٩٤: تدريب ٤."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→2} (x³ + 8)/(x² − 2) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "8"
+      ],
+      "explanation": "ص٩٤: تعويض مباشر."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→5} (x² − 25)/(x − 5) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "10"
+      ],
+      "explanation": "ص٩٤: بعد التحليل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→1} (x³ − 1)/(x − 1) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "ص٩٤: بعد التحليل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→0} (sin 2x)/x = ______.",
+      "source_pages": "page 92",
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "ص٩٢: نهاية مثلثية."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u3-l2-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u3-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Lim_{x→4} (√x − 2)/(x − 4) = ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "1/4"
+      ],
+      "explanation": "ص٩٤: الضرب في المرافق."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان البسط عند النقطة غير صفري والمقام صفرًا فالنهاية ______.",
+      "source_pages": "page 94",
+      "options": [],
+      "answers": [
+       "غير موجودة"
+      ],
+      "explanation": "ص٩٤: استراتيجية الحل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "قدّر Lim_{x→2} (5x + 4) من جدول قيم، واكتب خطوات التقدير.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "نختار قيم x قريبة من 2: 1.9 ، 1.99 ، 1.999 من اليسار و 2.001 ، 2.01 ، 2.1 من اليمين. قيم الدالة تكون 13.5 ، 13.95 ، 13.995 و 14.005 ، 14.05 ، 14.5 على الترتيب. القيم تقترب من 14 من الجهتين، إذن Lim_{x→2} (5x + 4) = 14.",
+      "rubric": [
+       {
+        "criterion": "اختيار قيم من الجهتين",
+        "points": 2
+       },
+       {
+        "criterion": "حساب قيم الدالة",
+        "points": 1
+       },
+       {
+        "criterion": "الاستنتاج 14",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: تدريب ١."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أوجد Lim_{x→−2} (x³ + 8)/(x + 2) موضحًا سبب ظهور الكمية غير المعينة وكيف تخلصت منها.",
+      "source_pages": "page 92",
+      "options": [],
+      "correct_answer": "بالتعويض المباشر نحصل على (−8 + 8)/(−2 + 2) = 0/0 وهي كمية غير معينة. نحلل مجموع مكعبين: x³ + 8 = (x + 2)(x² − 2x + 4). بعد الاختصار (لأن x ≠ −2) يبقى x² − 2x + 4، وبالتعويض عند −2: 4 + 4 + 4 = 12.",
+      "rubric": [
+       {
+        "criterion": "تشخيص 0/0",
+        "points": 2
+       },
+       {
+        "criterion": "تحليل مجموع مكعبين",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 12",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٢: نشاط ص٩٢."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→4} (√x − 2)/(x − 4) بالضرب في المرافق.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "نضرب البسط والمقام في (√x + 2): يصبح المقدار (x − 4)/[(x − 4)(√x + 2)] = 1/(√x + 2) بعد الاختصار. وبالتعويض عند 4 نحصل على 1/(2 + 2) = ¼.",
+      "rubric": [
+       {
+        "criterion": "الضرب في المرافق",
+        "points": 2
+       },
+       {
+        "criterion": "الاختصار",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة ¼",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: نمط المرافق."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بيّن متى تكون النهاية غير موجودة، مع مثالين من التدريبات.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "النهاية تكون غير موجودة إذا اقتربت الدالة من عددين مختلفين من الجهتين، أو إذا كان البسط غير صفري والمقام يقترب من الصفر فتذهب الدالة إلى ∞ من جهة وإلى −∞ من الأخرى. مثالان: Lim_{x→−1} (x² + 1)/(x + 1) لأن البسط 2 والمقام 0، و Lim_{x→0} 1/x لأن النهاية اليمنى ∞ واليسرى −∞.",
+      "rubric": [
+       {
+        "criterion": "شرطا عدم الوجود",
+        "points": 2
+       },
+       {
+        "criterion": "المثال الأول",
+        "points": 1
+       },
+       {
+        "criterion": "المثال الثاني",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: تدريب ٤."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→0} (sin 4x)/(sin 2x) موضحًا الخطوات.",
+      "source_pages": "page 92",
+      "options": [],
+      "correct_answer": "نكتب النسبة على صورة [(sin 4x)/(4x)] × [(2x)/(sin 2x)] × (4x/2x). الحد الأول يقترب من 1 والثاني يقترب من 1، ويبقى 4x/2x = 2. إذن النهاية = 2.",
+      "rubric": [
+       {
+        "criterion": "إدخال المعاملات",
+        "points": 2
+       },
+       {
+        "criterion": "استخدام Lim (sin u)/u = 1",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 2",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٢: نهايات مثلثية."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احسب Lim_{x→2} (x² + x − 6)/(x − 2) وبيّن نوع الكمية غير المعينة قبل الحل.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "بالتعويض المباشر: (4 + 2 − 6)/(2 − 2) = 0/0 وهي كمية غير معينة. نحلل البسط: x² + x − 6 = (x − 2)(x + 3). بعد الاختصار يبقى x + 3، وبالتعويض عند 2 نحصل على 5. إذن النهاية = 5.",
+      "rubric": [
+       {
+        "criterion": "تشخيص 0/0",
+        "points": 2
+       },
+       {
+        "criterion": "تحليل البسط",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 5",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: نمط التحليل."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح خطوات حساب نهاية دالة كسرية بالتعويض المباشر، ثم احسب Lim_{x→2} (x³ + 8)/(x² − 2).",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "الخطوة الأولى: نعوّض x = a في البسط والمقام. لو كان المقام غير صفري فالنهاية تساوي قيمة الدالة. هنا المقام عند 2 يساوي 4 − 2 = 2 وهو غير صفري، والبسط 8 + 8 = 16، إذن النهاية = 16/2 = 8.",
+      "rubric": [
+       {
+        "criterion": "خطوة التعويض المباشر",
+        "points": 2
+       },
+       {
+        "criterion": "التحقق من المقام",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 8",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: تدريب ٤."
+     }
+    },
+    {
+     "question_id": "pm2-u3-l2-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u3-l2-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "قارن بين Lim_{x→0} (sin x)/x و Lim_{x→0} (1 − cos x)/x من حيث القيمة وطريقة الحساب.",
+      "source_pages": "page 94",
+      "options": [],
+      "correct_answer": "كلتاهما من نهايات الدوال المثلثية عند الصفر. الأولى تساوي 1 وهي النهاية الأساسية التي تُبنى عليها نهايات مثل sin ax/x. والثانية تساوي 0 لأن 1 − cos x يقترب من صفر أسرع من x؛ وبضرب البسط والمقام في (1 + cos x) نحصل على sin²x/[x(1 + cos x)] الذي يقترب من 0.",
+      "rubric": [
+       {
+        "criterion": "قيمة كل نهاية",
+        "points": 2
+       },
+       {
+        "criterion": "الربط بالنهاية الأساسية",
+        "points": 1
+       },
+       {
+        "criterion": "طريقة الحساب",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٩٤: نهايات مثلثية."
+     }
+    }
+   ]
+  }
+ ]
+}
