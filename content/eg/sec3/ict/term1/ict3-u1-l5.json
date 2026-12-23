@@ -1,0 +1,3787 @@
+{
+ "id": "ict3-u1-l5",
+ "unit": "ict3-u1",
+ "order": 5,
+ "type": "درس",
+ "title": "إنتاج المشروع باستخدام لغة VB.NET",
+ "concept": "الإجراءات العامة لتنفيذ المشروع، وعناصر التحكم وخصائصها في نافذة النموذج، وأجزاء الكود الخمسة التي تحول عددًا بين النظم العددية، وتنفيذ المشروع واختباره.",
+ "objectives": [
+  "يذكر الإجراءات العامة لتنفيذ المشروع.",
+  "يحدد عناصر التحكم المناسبة.",
+  "يضبط خصائص عناصر التحكم.",
+  "يفسر أجزاء الكود الخمسة.",
+  "ينفذ المشروع ويختبره."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/ict/term1/ict3-u1-l5.json",
+ "page_book": "27-36",
+ "source_pages": "ص٢٧-٣٦ من كتاب مشروعات برمجية — تكنولوجيا المعلومات والاتصالات للصف الثالث الثانوي، الوحدة الأولى، الفصل الدراسي الأول",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 27,
+   "body": [
+    "درس «إنتاج المشروع باستخدام لغة VB.NET» هو الدرس الخامس في الوحدة الأولى، ويمتد من صفحة ٢٧ إلى صفحة ٣٦.",
+    "يعرض الإجراءات العامة لتنفيذ مشروع تحويل عدد من نظام عددي إلى آخر.",
+    "ثم يعرض عناصر التحكم المناسبة وخصائصها في نافذة النموذج.",
+    "ويشرح أجزاء الكود الخمسة التي يكتبها الطالب، ثم تنفيذ المشروع والتأكد من صحته."
+   ]
+  },
+  {
+   "heading": "الإجراءات العامة لتنفيذ المشروع",
+   "page": 28,
+   "body": [
+    "اعتمدنا في بداية الوحدة على هدف المشروع ومتطلبات تنفيذه ومراجعة ما سبق دراسته في الرياضيات عن مفهوم النظم العددية وكيفية تحويل الأعداد من نظام لآخر كخلفية معرفية للمشروع.",
+    "ويعتمد تنفيذ المشروع على تحديد لغة البرمجة التي يمكن استخدامها لإنتاج المشروع، ويمكن الاستفادة مما سبق دراسته في لغة Visual Basic .NET.",
+    "والإجراءات العامة لتنفيذ المشروع هي: أولًا تصميم واجهة تفاعل المستخدم مع المشروع Graphic User Interface GUI، وذلك بتحديد عناصر التحكم المناسبة لكل استخدام بغرض إنتاج المشروع بصورة مناسبة، وبضبط خصائص عناصر التحكم بحسب احتياجات إنتاج المشروع.",
+    "وثانيًا كتابة كود البرمجة، وثالثًا تنفيذ المشروع والتأكد من صحته."
+   ]
+  },
+  {
+   "heading": "تحديد عناصر التحكم المناسبة",
+   "page": 29,
+   "body": [
+    "نافذة النموذج Form1 هي الكائن الأساسي الذي نحصل عليه جميع عناصر التحكم المستخدمة في واجهة المستخدم.",
+    "وأداة العنوان Label1 كائن يستخدم في عرض عنوان معين، حيث يمكن من خلالها إرشاد المستخدم بإعطائه رسالة توضيحية لما هو مطلوب إدخاله في مربع النص المجاور لها.",
+    "وأداة مربع النص TextBox1 كائن يستخدم في إدخال العدد المراد تحويله إلى نظام عددي آخر.",
+    "وأداة مربع المجموعة GroupBox1 وGroupBox2 تستخدم في تجميع عدد من عناصر التحكم مثل أزرار الاختيار RadioButtons أو مربعات الاختيار CheckBox.",
+    "وأداة الاختيار RadioButton كائن يستخدم في حالة اختيار عنصر أو تحديد اختيار واحد فقط من عدد من الاختيارات، مثل أن يختار المستخدم اختيارًا واحدًا فقط من الاختيارات الثلاثة المعروضة في مربع المجموعة الأول، وأيضًا اختيار عنصر واحد فقط من الاختيارات الثلاثة في مربع المجموعة الثاني.",
+    "وأداة زر الأمر Button1 كائن يستخدم في تنفيذ كود معين عند النقر عليه Click."
+   ]
+  },
+  {
+   "heading": "ضبط الخصائص وخطوات العمل",
+   "page": 31,
+   "body": [
+    "الخطوات التي يذكرها الدرس هي: فتح Visual Studio.NET، واختيار اللغة المستخدمة Visual Basic.NET، وفتح مشروع جديد Solution، وإدراج عناصر التحكم Controls على نافذة النموذج Form1.",
+    "ثم ضبط خصائص عناصر التحكم حتى يمكن كتابة كود البرمجة اللازم لتوظيفها وتحقيق الهدف من المشروع.",
+    "فخاصية Text للنموذج Form1 تأخذ قيمة «التحويل بين النظم العددية»، وخاصية RightToLeft تأخذ القيمة Yes.",
+    "وخاصية Text لأداة العنوان Label1 تأخذ قيمة «ادخل قيمة عددية لتحويلها» وخاصية AutoSize تأخذ القيمة False وخاصية BorderStyle تأخذ القيمة FixedSingle.",
+    "وخاصية Text لمربع النص TextBox1 تكون فارغة، وخاصية Text لمربع المجموعة الأول هي «النظام المحول منه» وللثاني «النظام المحول إليه».",
+    "وأزرار الاختيار الثلاثة في المجموعة الأولى تحمل النصوص: عشري وسداسي عشر وثنائي، وكذلك الثلاثة في المجموعة الثانية، ونص زر الأمر Button1 هو «تحويل».",
+    "ثم يعرض الدرس نشاط رقم ١ لإدراج عناصر التحكم وضبط خصائصها في كتاب الأنشطة والتدريبات صفحة ١٨."
+   ]
+  },
+  {
+   "heading": "أجزاء الكود الخمسة",
+   "page": 32,
+   "body": [
+    "تتلخص فكرة الكود في تحديد الكائن أو العنصر object المسؤول عن تنفيذ الكود عند وقوع حدث معين عليه، ثم تحديد متغيرات البرنامج والإعلان عنها، ثم تحديد النظام العددي المراد التحويل منه، ثم تحديد النظام العددي المراد التحويل إليه.",
+    "ثم كتابة الكود الخاص بتحويل عدد من نظام عددي إلى نظام عددي آخر بإحدى الطرق الآتية: استخدام الإنترنت للبحث عن كود مفتوح المصدر Open Source مع تطويره أو تعديله في ضوء متطلبات المشروع، أو استخدام دالة جاهزة توفرها لغة البرمجة، أو بكود جديد من إعداد الطالب.",
+    "والجزء الأول من الكود هو معالج الحدث Event Handle وهدفه إسناد كود البرمجة لزر الأمر «تحويل» الذي يحمل الاسم Button1 بحيث ينفذ الكود عند الضغط على الزر Click.",
+    "والجزء الثاني هو الإعلان عن المتغيرات Declaration باستخدام الأمر Dim، وفيه متغير حرفي باسم value يخصص له القيمة التي تم إدخالها في مربع النص TextBox1، ومتغير عددي صحيح باسم baseType يستخدم في تحديد نوع النظام العددي المحول منه سواء كان ١٠ عشري أو ١٦ سداسي عشر أو ٢ ثنائي، ومتغير عددي صحيح باسم toBase يستخدم في تحديد النظام المحول إليه، ومتغير عددي صحيح باسم fromBase يخصص له ناتج تحويل العدد.",
+    "والجزء الثالث هو تحديد النظام العددي المراد التحويل منه، وفيه اختبار أزرار الاختيار في مربع المجموعة الأول وتخصيص القيمة المناسبة للمتغير baseType.",
+    "والجزء الرابع هو تحديد النظام العددي المحول إليه، وفيه اختبار أزرار الاختيار في مربع المجموعة الثاني وتخصيص القيمة المناسبة للمتغير toBase.",
+    "والجزء الخامس هو استخدام دالة التحويل بين النظم العددية، وفيه استخدام الدالة ToInt32 من التصنيف Convert لتحويل القيمة النصية في المتغير value إلى صورة النظام العددي المطلوب التحويل منه والمخزن في المتغير baseType وتخصيص الناتج للمتغير fromBase، ثم استخدام الدالة Convert.ToString لتحويل القيمة بالمفتاح fromBase إلى النظام المطلوب التحويل إليه والمخزن في المتغير toBase وعرض الناتج في مربع رسالة MsgBox."
+   ]
+  },
+  {
+   "heading": "تنفيذ المشروع واختباره",
+   "page": 36,
+   "body": [
+    "بعد إدراج عناصر التحكم وضبط خصائصها وكتابة الكود ينبغي تنفيذ المشروع بالضغط على زر Start Debugging.",
+    "ثم إدخال قيمة عددية بنظام عددي معين ومشاهدة تحويلها إلى ما يناظرها في النظم العددية الأخرى.",
+    "ويذكر الدرس ملاحظة بأنه يمكن استخدام الأرقام من الأمثلة السابقة للتأكد من صحة نتائج تنفيذ البرنامج.",
+    "ثم يعرض نشاط رقم ٢ لكتابة كود المشروع في كتاب الأنشطة صفحة ٢٠، ونشاط رقم ٣ لتنفيذ البرنامج واختباره في صفحة ٢١."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 36,
+   "body": [
+    "تعلمنا أن الإجراءات العامة لتنفيذ المشروع هي تصميم واجهة المستخدم بتحديد عناصر التحكم وضبط خصائصها، ثم كتابة كود البرمجة، ثم تنفيذ المشروع والتأكد من صحته.",
+    "وتعلمنا أن عناصر التحكم هي نافذة النموذج وأداة العنوان ومربع النص ومربع المجموعة وأزرار الاختيار وزر الأمر، وأن لكل عنصر خصائص تضبط قبل كتابة الكود.",
+    "وتعلمنا أن الكود يتكون من خمسة أجزاء: معالج الحدث، والإعلان عن المتغيرات، وتحديد النظام المحول منه، وتحديد النظام المحول إليه، واستخدام دالة التحويل.",
+    "وتعلمنا أن تنفيذ المشروع يتم بالضغط على زر Start Debugging ثم إدخال قيمة عددية ومشاهدة الناتج والتأكد من صحته بمقارنته بأمثلة الدرس."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ict3-u1-l5-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما أول إجراء من الإجراءات العامة لتنفيذ المشروع؟",
+   "source_pages": 28,
+   "options": [
+    "تصميم واجهة تفاعل المستخدم GUI",
+    "تنفيذ المشروع",
+    "اختبار المشروع",
+    "كتابة كود البرمجة"
+   ],
+   "correct_index": 0,
+   "answer": "تصميم واجهة تفاعل المستخدم GUI",
+   "explanation": [
+    "هذا أول الإجراءات في الدرس.",
+    "كتابة الكود تأتي بعد التصميم.",
+    "التنفيذ يأتي أخيرًا.",
+    "الاختبار جزء من التنفيذ."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "تنفيذ المشروع",
+     "reason": "التنفيذ يأتي أخيرًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "اختبار المشروع",
+     "reason": "الاختبار جزء من التنفيذ."
+    },
+    {
+     "option_index": 3,
+     "option_text": "كتابة كود البرمجة",
+     "reason": "كتابة الكود تأتي بعد التصميم."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما آخر إجراء من الإجراءات العامة لتنفيذ المشروع؟",
+   "source_pages": 28,
+   "options": [
+    "تصميم الواجهة",
+    "تنفيذ المشروع والتأكد من صحته",
+    "ضبط الخصائص",
+    "إدراج عناصر التحكم"
+   ],
+   "correct_index": 1,
+   "answer": "تنفيذ المشروع والتأكد من صحته",
+   "explanation": [
+    "هذا آخر الإجراءات في الدرس.",
+    "التصميم أولًا.",
+    "ضبط الخصائص جزء من التصميم.",
+    "الإدراج جزء من التصميم."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تصميم الواجهة",
+     "reason": "التصميم أولًا."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ضبط الخصائص",
+     "reason": "ضبط الخصائص جزء من التصميم."
+    },
+    {
+     "option_index": 3,
+     "option_text": "إدراج عناصر التحكم",
+     "reason": "الإدراج جزء من التصميم."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "بأي لغة ينتج المشروع في هذا الموضوع؟",
+   "source_pages": 28,
+   "options": [
+    "Python",
+    "Java",
+    "Visual Basic .NET",
+    "PHP"
+   ],
+   "correct_index": 2,
+   "answer": "Visual Basic .NET",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "PHP في الموضوع التالي.",
+    "Python ليست لغة المشروع.",
+    "Java ليست لغة المشروع."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Python",
+     "reason": "Python ليست لغة المشروع."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Java",
+     "reason": "Java ليست لغة المشروع."
+    },
+    {
+     "option_index": 3,
+     "option_text": "PHP",
+     "reason": "PHP في الموضوع التالي."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما اسم النافذة الأساسية التي تحصل عليها عناصر التحكم؟",
+   "source_pages": 29,
+   "options": [
+    "Label1",
+    "TextBox1",
+    "Button1",
+    "Form1"
+   ],
+   "correct_index": 3,
+   "answer": "Form1",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "Label1 أداة عنوان.",
+    "TextBox1 مربع نص.",
+    "Button1 زر أمر."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Label1",
+     "reason": "Label1 أداة عنوان."
+    },
+    {
+     "option_index": 1,
+     "option_text": "TextBox1",
+     "reason": "TextBox1 مربع نص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Button1",
+     "reason": "Button1 زر أمر."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة أداة العنوان Label1؟",
+   "source_pages": 29,
+   "options": [
+    "عرض عنوان وإرشاد المستخدم برسالة توضيحية",
+    "تنفيذ الكود عند النقر",
+    "تجميع أزرار الاختيار",
+    "إدخال العدد المراد تحويله"
+   ],
+   "correct_index": 0,
+   "answer": "عرض عنوان وإرشاد المستخدم برسالة توضيحية",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "الإدخال وظيفة مربع النص.",
+    "النقر وظيفة زر الأمر.",
+    "التجميع وظيفة مربع المجموعة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "تنفيذ الكود عند النقر",
+     "reason": "النقر وظيفة زر الأمر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تجميع أزرار الاختيار",
+     "reason": "التجميع وظيفة مربع المجموعة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "إدخال العدد المراد تحويله",
+     "reason": "الإدخال وظيفة مربع النص."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة مربع النص TextBox1؟",
+   "source_pages": 29,
+   "options": [
+    "اختيار نظام واحد من ثلاثة",
+    "إدخال العدد المراد تحويله إلى نظام عددي آخر",
+    "عرض عنوان المشروع",
+    "تجميع عناصر التحكم"
+   ],
+   "correct_index": 1,
+   "answer": "إدخال العدد المراد تحويله إلى نظام عددي آخر",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "العنوان وظيفة أداة العنوان.",
+    "التجميع وظيفة مربع المجموعة.",
+    "الاختيار وظيفة أزرار الاختيار."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "اختيار نظام واحد من ثلاثة",
+     "reason": "الاختيار وظيفة أزرار الاختيار."
+    },
+    {
+     "option_index": 2,
+     "option_text": "عرض عنوان المشروع",
+     "reason": "العنوان وظيفة أداة العنوان."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تجميع عناصر التحكم",
+     "reason": "التجميع وظيفة مربع المجموعة."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة مربع المجموعة GroupBox؟",
+   "source_pages": 29,
+   "options": [
+    "عرض الناتج في مربع رسالة",
+    "إدخال العدد",
+    "تجميع عدد من عناصر التحكم مثل أزرار الاختيار",
+    "تنفيذ الكود"
+   ],
+   "correct_index": 2,
+   "answer": "تجميع عدد من عناصر التحكم مثل أزرار الاختيار",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "الإدخال وظيفة مربع النص.",
+    "التنفيذ وظيفة زر الأمر.",
+    "العرض وظيفة MsgBox."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "عرض الناتج في مربع رسالة",
+     "reason": "العرض وظيفة MsgBox."
+    },
+    {
+     "option_index": 1,
+     "option_text": "إدخال العدد",
+     "reason": "الإدخال وظيفة مربع النص."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تنفيذ الكود",
+     "reason": "التنفيذ وظيفة زر الأمر."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة زر الاختيار RadioButton؟",
+   "source_pages": 29,
+   "options": [
+    "تشغيل البرنامج",
+    "إدخال قيمة نصية",
+    "عرض عنوان",
+    "اختيار عنصر واحد فقط من عدد من الاختيارات"
+   ],
+   "correct_index": 3,
+   "answer": "اختيار عنصر واحد فقط من عدد من الاختيارات",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "الإدخال وظيفة مربع النص.",
+    "العنوان وظيفة أداة العنوان.",
+    "التشغيل من قائمة التشغيل."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تشغيل البرنامج",
+     "reason": "التشغيل من قائمة التشغيل."
+    },
+    {
+     "option_index": 1,
+     "option_text": "إدخال قيمة نصية",
+     "reason": "الإدخال وظيفة مربع النص."
+    },
+    {
+     "option_index": 2,
+     "option_text": "عرض عنوان",
+     "reason": "العنوان وظيفة أداة العنوان."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة زر الأمر Button1؟",
+   "source_pages": 29,
+   "options": [
+    "تنفيذ كود معين عند النقر عليه",
+    "عرض رسالة توضيحية",
+    "تجميع أزرار الاختيار",
+    "إدخال العدد"
+   ],
+   "correct_index": 0,
+   "answer": "تنفيذ كود معين عند النقر عليه",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "التجميع وظيفة مربع المجموعة.",
+    "الإدخال وظيفة مربع النص.",
+    "الرسالة وظيفة أداة العنوان."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "عرض رسالة توضيحية",
+     "reason": "الرسالة وظيفة أداة العنوان."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تجميع أزرار الاختيار",
+     "reason": "التجميع وظيفة مربع المجموعة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "إدخال العدد",
+     "reason": "الإدخال وظيفة مربع النص."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما أول خطوة من خطوات العمل في الدرس؟",
+   "source_pages": 31,
+   "options": [
+    "اختيار اللغة",
+    "فتح Visual Studio.NET",
+    "فتح مشروع جديد",
+    "إدراج عناصر التحكم"
+   ],
+   "correct_index": 1,
+   "answer": "فتح Visual Studio.NET",
+   "explanation": [
+    "هذا أول الخطوات في الدرس.",
+    "اختيار اللغة بعد الفتح.",
+    "فتح المشروع بعد اختيار اللغة.",
+    "الإدراج بعد فتح المشروع."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "اختيار اللغة",
+     "reason": "اختيار اللغة بعد الفتح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "فتح مشروع جديد",
+     "reason": "فتح المشروع بعد اختيار اللغة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "إدراج عناصر التحكم",
+     "reason": "الإدراج بعد فتح المشروع."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة خاصية Text للنموذج Form1؟",
+   "source_pages": 31,
+   "options": [
+    "عشري",
+    "تحويل",
+    "التحويل بين النظم العددية",
+    "ادخل قيمة عددية لتحويلها"
+   ],
+   "correct_index": 2,
+   "answer": "التحويل بين النظم العددية",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "هذه قيمة أداة العنوان.",
+    "هذه قيمة زر اختيار.",
+    "هذه قيمة زر الأمر."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "عشري",
+     "reason": "هذه قيمة زر اختيار."
+    },
+    {
+     "option_index": 1,
+     "option_text": "تحويل",
+     "reason": "هذه قيمة زر الأمر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ادخل قيمة عددية لتحويلها",
+     "reason": "هذه قيمة أداة العنوان."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة خاصية Text لأداة العنوان Label1؟",
+   "source_pages": 31,
+   "options": [
+    "التحويل بين النظم العددية",
+    "ثنائي",
+    "سداسي عشر",
+    "ادخل قيمة عددية لتحويلها"
+   ],
+   "correct_index": 3,
+   "answer": "ادخل قيمة عددية لتحويلها",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "هذه قيمة النموذج.",
+    "هذه قيمة زر اختيار.",
+    "هذه قيمة زر اختيار."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "التحويل بين النظم العددية",
+     "reason": "هذه قيمة النموذج."
+    },
+    {
+     "option_index": 1,
+     "option_text": "ثنائي",
+     "reason": "هذه قيمة زر اختيار."
+    },
+    {
+     "option_index": 2,
+     "option_text": "سداسي عشر",
+     "reason": "الخيار «سداسي عشر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة خاصية RightToLeft للنموذج؟",
+   "source_pages": 31,
+   "options": [
+    "Yes",
+    "False",
+    "No",
+    "FixedSingle"
+   ],
+   "correct_index": 0,
+   "answer": "Yes",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "القيمة المذكورة Yes.",
+    "FixedSingle قيمة BorderStyle.",
+    "False قيمة AutoSize."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "False",
+     "reason": "False قيمة AutoSize."
+    },
+    {
+     "option_index": 2,
+     "option_text": "No",
+     "reason": "القيمة المذكورة Yes."
+    },
+    {
+     "option_index": 3,
+     "option_text": "FixedSingle",
+     "reason": "FixedSingle قيمة BorderStyle."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة خاصية BorderStyle لأداة العنوان؟",
+   "source_pages": 31,
+   "options": [
+    "0",
+    "FixedSingle",
+    "Yes",
+    "True"
+   ],
+   "correct_index": 1,
+   "answer": "FixedSingle",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "Yes قيمة RightToLeft.",
+    "True ليست القيمة المذكورة.",
+    "٠ ليست القيمة المذكورة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "٠ ليست القيمة المذكورة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Yes",
+     "reason": "Yes قيمة RightToLeft."
+    },
+    {
+     "option_index": 3,
+     "option_text": "True",
+     "reason": "True ليست القيمة المذكورة."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما قيمة خاصية AutoSize لأداة العنوان؟",
+   "source_pages": 31,
+   "options": [
+    "Yes",
+    "FixedSingle",
+    "False",
+    "True"
+   ],
+   "correct_index": 2,
+   "answer": "False",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "القيمة المذكورة False.",
+    "Yes قيمة RightToLeft.",
+    "FixedSingle قيمة BorderStyle."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Yes",
+     "reason": "Yes قيمة RightToLeft."
+    },
+    {
+     "option_index": 1,
+     "option_text": "FixedSingle",
+     "reason": "FixedSingle قيمة BorderStyle."
+    },
+    {
+     "option_index": 3,
+     "option_text": "True",
+     "reason": "القيمة المذكورة False."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما نص زر الأمر Button1؟",
+   "source_pages": 31,
+   "options": [
+    "ثنائي",
+    "النظام المحول منه",
+    "عشري",
+    "تحويل"
+   ],
+   "correct_index": 3,
+   "answer": "تحويل",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "عشري نص زر اختيار.",
+    "ثنائي نص زر اختيار.",
+    "هذا نص مربع مجموعة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ثنائي",
+     "reason": "ثنائي نص زر اختيار."
+    },
+    {
+     "option_index": 1,
+     "option_text": "النظام المحول منه",
+     "reason": "هذا نص مربع مجموعة."
+    },
+    {
+     "option_index": 2,
+     "option_text": "عشري",
+     "reason": "عشري نص زر اختيار."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "كم عدد أزرار الاختيار في مربع المجموعة الأول؟",
+   "source_pages": 31,
+   "options": [
+    "ثلاثة",
+    "اثنان",
+    "أربعة",
+    "ستة"
+   ],
+   "correct_index": 0,
+   "answer": "ثلاثة",
+   "explanation": [
+    "هذا جدول الدرس.",
+    "العدد ثلاثة.",
+    "العدد ثلاثة.",
+    "العدد ثلاثة في كل مجموعة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "اثنان",
+     "reason": "الخيار «اثنان» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أربعة",
+     "reason": "الخيار «أربعة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ستة",
+     "reason": "العدد ثلاثة في كل مجموعة."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما أول جزء من أجزاء الكود الخمسة؟",
+   "source_pages": 33,
+   "options": [
+    "الإعلان عن المتغيرات",
+    "معالج الحدث Event Handle",
+    "تحديد النظام المحول إليه",
+    "استخدام دالة التحويل"
+   ],
+   "correct_index": 1,
+   "answer": "معالج الحدث Event Handle",
+   "explanation": [
+    "هذا الجزء الأول في الدرس.",
+    "الجزء الثاني.",
+    "الجزء الرابع.",
+    "الجزء الخامس."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الإعلان عن المتغيرات",
+     "reason": "الخيار «الإعلان عن المتغيرات» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تحديد النظام المحول إليه",
+     "reason": "الخيار «تحديد النظام المحول إليه» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "استخدام دالة التحويل",
+     "reason": "الخيار «استخدام دالة التحويل» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما وظيفة الجزء الأول من الكود؟",
+   "source_pages": 33,
+   "options": [
+    "تحديد النظام المحول منه",
+    "عرض الناتج",
+    "إسناد كود البرمجة لزر الأمر لينفذ عند الضغط عليه",
+    "الإعلان عن المتغيرات"
+   ],
+   "correct_index": 2,
+   "answer": "إسناد كود البرمجة لزر الأمر لينفذ عند الضغط عليه",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "الإعلان في الجزء الثاني.",
+    "التحديد في الجزء الثالث.",
+    "العرض في الجزء الخامس."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تحديد النظام المحول منه",
+     "reason": "التحديد في الجزء الثالث."
+    },
+    {
+     "option_index": 1,
+     "option_text": "عرض الناتج",
+     "reason": "العرض في الجزء الخامس."
+    },
+    {
+     "option_index": 3,
+     "option_text": "الإعلان عن المتغيرات",
+     "reason": "الإعلان في الجزء الثاني."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "بأي أمر يتم الإعلان عن المتغيرات في الجزء الثاني؟",
+   "source_pages": 33,
+   "options": [
+    "MsgBox",
+    "If",
+    "Else",
+    "Dim"
+   ],
+   "correct_index": 3,
+   "answer": "Dim",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "If للشرط.",
+    "Else للفرع الآخر.",
+    "MsgBox لعرض الرسالة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "MsgBox",
+     "reason": "MsgBox لعرض الرسالة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "If",
+     "reason": "الخيار «If» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Else",
+     "reason": "Else للفرع الآخر."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما نوع المتغير value في الكود؟",
+   "source_pages": 33,
+   "options": [
+    "متغير حرفي String",
+    "متغير عشري Double",
+    "متغير عددي صحيح Integer",
+    "متغير منطقي Boolean"
+   ],
+   "correct_index": 0,
+   "answer": "متغير حرفي String",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "العددي الصحيح هو baseType.",
+    "المنطقي ليس من المتغيرات.",
+    "العشري ليس من المتغيرات."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "متغير عشري Double",
+     "reason": "العشري ليس من المتغيرات."
+    },
+    {
+     "option_index": 2,
+     "option_text": "متغير عددي صحيح Integer",
+     "reason": "العددي الصحيح هو baseType."
+    },
+    {
+     "option_index": 3,
+     "option_text": "متغير منطقي Boolean",
+     "reason": "المنطقي ليس من المتغيرات."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما وظيفة المتغير baseType؟",
+   "source_pages": 34,
+   "options": [
+    "تخزين القيمة المدخلة",
+    "تحديد نوع النظام العددي المحول منه",
+    "تحديد النظام المحول إليه",
+    "تخزين ناتج التحويل"
+   ],
+   "correct_index": 1,
+   "answer": "تحديد نوع النظام العددي المحول منه",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "المحول إليه هو toBase.",
+    "ناتج التحويل في fromBase.",
+    "القيمة المدخلة في value."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تخزين القيمة المدخلة",
+     "reason": "القيمة المدخلة في value."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تحديد النظام المحول إليه",
+     "reason": "المحول إليه هو toBase."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تخزين ناتج التحويل",
+     "reason": "ناتج التحويل في fromBase."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما وظيفة المتغير toBase؟",
+   "source_pages": 34,
+   "options": [
+    "عرض الرسالة",
+    "تحديد النظام المحول منه",
+    "تحديد نوع النظام العددي المحول إليه",
+    "تخزين القيمة المدخلة"
+   ],
+   "correct_index": 2,
+   "answer": "تحديد نوع النظام العددي المحول إليه",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "المحول منه هو baseType.",
+    "القيمة المدخلة في value.",
+    "العرض وظيفة MsgBox."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "عرض الرسالة",
+     "reason": "العرض وظيفة MsgBox."
+    },
+    {
+     "option_index": 1,
+     "option_text": "تحديد النظام المحول منه",
+     "reason": "المحول منه هو baseType."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تخزين القيمة المدخلة",
+     "reason": "القيمة المدخلة في value."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما وظيفة المتغير fromBase؟",
+   "source_pages": 34,
+   "options": [
+    "تخزين نص الزر",
+    "تحديد النظام المحول منه",
+    "تحديد النظام المحول إليه",
+    "تخزين ناتج تحويل العدد"
+   ],
+   "correct_index": 3,
+   "answer": "تخزين ناتج تحويل العدد",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "المحول منه baseType.",
+    "المحول إليه toBase.",
+    "نص الزر خاصية Text."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تخزين نص الزر",
+     "reason": "نص الزر خاصية Text."
+    },
+    {
+     "option_index": 1,
+     "option_text": "تحديد النظام المحول منه",
+     "reason": "المحول منه baseType."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تحديد النظام المحول إليه",
+     "reason": "المحول إليه toBase."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الدالة المستخدمة لتحويل القيمة النصية إلى النظام المحول منه؟",
+   "source_pages": 35,
+   "options": [
+    "Convert.ToInt32",
+    "Convert.ToString",
+    "MsgBox",
+    "Dim"
+   ],
+   "correct_index": 0,
+   "answer": "Convert.ToInt32",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "ToString تستخدم لعرض الناتج.",
+    "MsgBox تعرض الرسالة.",
+    "Dim يعلن المتغيرات."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Convert.ToString",
+     "reason": "ToString تستخدم لعرض الناتج."
+    },
+    {
+     "option_index": 2,
+     "option_text": "MsgBox",
+     "reason": "MsgBox تعرض الرسالة."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Dim",
+     "reason": "Dim يعلن المتغيرات."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الدالة المستخدمة لعرض الناتج في النظام المحول إليه؟",
+   "source_pages": 35,
+   "options": [
+    "Start Debugging",
+    "Convert.ToString",
+    "Dim",
+    "Convert.ToInt32"
+   ],
+   "correct_index": 1,
+   "answer": "Convert.ToString",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "ToInt32 للتحويل من النظام المحول منه.",
+    "Start Debugging لتشغيل المشروع.",
+    "Dim للإعلان."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Start Debugging",
+     "reason": "Start Debugging لتشغيل المشروع."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Dim",
+     "reason": "الخيار «Dim» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Convert.ToInt32",
+     "reason": "ToInt32 للتحويل من النظام المحول منه."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بأي زر يتم تنفيذ المشروع واختباره؟",
+   "source_pages": 36,
+   "options": [
+    "TextBox1",
+    "RadioButton1",
+    "Start Debugging",
+    "Button1"
+   ],
+   "correct_index": 2,
+   "answer": "Start Debugging",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "Button1 جزء من واجهة المشروع.",
+    "TextBox1 لإدخال العدد.",
+    "RadioButton1 لاختيار النظام."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "TextBox1",
+     "reason": "TextBox1 لإدخال العدد."
+    },
+    {
+     "option_index": 1,
+     "option_text": "RadioButton1",
+     "reason": "RadioButton1 لاختيار النظام."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Button1",
+     "reason": "Button1 جزء من واجهة المشروع."
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-q28",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الإجراءات العامة لتنفيذ المشروع تبدأ بتصميم واجهة المستخدم GUI.",
+   "source_pages": 28,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "نافذة النموذج Form1 هي الكائن الأساسي الذي نحصل عليه عناصر التحكم.",
+   "source_pages": 29,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مربع النص TextBox1 يستخدم في إدخال العدد المراد تحويله.",
+   "source_pages": 29,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "زر الاختيار RadioButton يسمح باختيار أكثر من عنصر في الوقت نفسه.",
+   "source_pages": 29,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يسمح باختيار واحد فقط."
+  },
+  {
+   "id": "ict3-u1-l5-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الكود يتكون من خمسة أجزاء.",
+   "source_pages": 33,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الجزء الثاني من الكود هو الإعلان عن المتغيرات.",
+   "source_pages": 33,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المتغير value متغير عددي صحيح.",
+   "source_pages": 33,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "value متغير حرفي String."
+  },
+  {
+   "id": "ict3-u1-l5-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المتغير baseType يحدد النظام العددي المحول منه.",
+   "source_pages": 34,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الدالة Convert.ToString تستخدم لعرض الناتج في النظام المحول إليه.",
+   "source_pages": 35,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تنفيذ المشروع يتم بالضغط على زر Start Debugging.",
+   "source_pages": 36,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "نشاط إدراج عناصر التحكم وضبط خصائصها في كتاب الأنشطة صفحة ١٨.",
+   "source_pages": 31,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يذكر الدرس أن الكود يمكن كتابته بكود جديد من إعداد الطالب فقط دون غيره.",
+   "source_pages": 32,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يذكر ثلاث طرق منها كود مفتوح المصدر ودالة جاهزة."
+  },
+  {
+   "id": "ict3-u1-l5-q40",
+   "type": "fill",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أكمل: الإجراءات العامة لتنفيذ المشروع تبدأ بتصميم .......... المستخدم.",
+   "source_pages": 28,
+   "options": [],
+   "answers": [
+    "واجهة"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: النافذة الأساسية في المشروع اسمها .......... .",
+   "source_pages": 29,
+   "options": [],
+   "answers": [
+    "Form1"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: أداة .......... تستخدم في إدخال العدد المراد تحويله.",
+   "source_pages": 29,
+   "options": [],
+   "answers": [
+    "مربع النص"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: أداة .......... تستخدم في تنفيذ كود معين عند النقر عليها.",
+   "source_pages": 29,
+   "options": [],
+   "answers": [
+    "زر الأمر"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: يستخدم الأمر .......... للإعلان عن المتغيرات.",
+   "source_pages": 33,
+   "options": [],
+   "answers": [
+    "Dim"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: المتغير .......... يخصص له ناتج تحويل العدد.",
+   "source_pages": 34,
+   "options": [],
+   "answers": [
+    "fromBase"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: المتغير .......... يحدد النظام العددي المحول إليه.",
+   "source_pages": 34,
+   "options": [],
+   "answers": [
+    "toBase"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: الدالة .......... تستخدم لتحويل القيمة النصية إلى صورة النظام المحول منه.",
+   "source_pages": 35,
+   "options": [],
+   "answers": [
+    "Convert.ToInt32"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: الناتج يعرض في مربع رسالة .......... .",
+   "source_pages": 35,
+   "options": [],
+   "answers": [
+    "MsgBox"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: يتم تنفيذ المشروع بالضغط على زر .......... .",
+   "source_pages": 36,
+   "options": [],
+   "answers": [
+    "Start Debugging"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: نص زر الأمر Button1 هو .......... .",
+   "source_pages": 31,
+   "options": [],
+   "answers": [
+    "تحويل"
+   ],
+   "explanation": "هذا جدول الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: الكود يتكون من .......... أجزاء.",
+   "source_pages": 33,
+   "options": [],
+   "answers": [
+    "خمسة"
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q52",
+   "type": "open",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اذكر الإجراءات العامة لتنفيذ المشروع.",
+   "source_pages": 28,
+   "options": [],
+   "correct_answer": "الإجراء الأول هو تصميم واجهة تفاعل المستخدم GUI بتحديد عناصر التحكم المناسبة وضبط خصائصها بحسب احتياجات إنتاج المشروع، والثاني كتابة كود البرمجة، والثالث تنفيذ المشروع والتأكد من صحته.",
+   "rubric": [
+    {
+     "criterion": "ذكر تصميم الواجهة",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر كتابة الكود",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر التنفيذ والتأكد من الصحة",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر عناصر التحكم المستخدمة في المشروع ووظيفة كل منها.",
+   "source_pages": 29,
+   "options": [],
+   "correct_answer": "نافذة النموذج Form1 هي الكائن الأساسي الذي نحصل عليه العناصر، وأداة العنوان Label1 تعرض عنوانًا يرشد المستخدم لما هو مطلوب إدخاله، ومربع النص TextBox1 لإدخال العدد المراد تحويله، ومربع المجموعة GroupBox1 وGroupBox2 لتجميع عناصر التحكم، وزر الاختيار RadioButton لاختيار عنصر واحد من عدة اختيارات، وزر الأمر Button1 لتنفيذ كود معين عند النقر عليه.",
+   "rubric": [
+    {
+     "criterion": "ذكر النافذة وأداة العنوان",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر مربع النص ومربع المجموعة",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر زر الاختيار وزر الأمر",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح خطوات ضبط خصائص عناصر التحكم في المشروع.",
+   "source_pages": 31,
+   "options": [],
+   "correct_answer": "الخطوات هي فتح Visual Studio.NET ثم اختيار اللغة Visual Basic.NET ثم فتح مشروع جديد Solution ثم إدراج عناصر التحكم على نافذة النموذج Form1، وبعد ذلك ضبط خصائص كل عنصر من جدول الخصائص، فخاصية Text للنموذج «التحويل بين النظم العددية» وخاصية RightToLeft له Yes، وخاصية Text لأداة العنوان «ادخل قيمة عددية لتحويلها» وAutoSize لها False وBorderStyle لها FixedSingle، ومربع النص فارغ، ومربعا المجموعة بعنوان «النظام المحول منه» و«النظام المحول إليه»، وأزرار الاختيار بنصوص عشري وسداسي عشر وثنائي، ونص زر الأمر «تحويل».",
+   "rubric": [
+    {
+     "criterion": "ذكر خطوات الفتح والإدراج",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر خصائص النموذج وأداة العنوان",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر خصائص المربعات والأزرار",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح أجزاء الكود الخمسة.",
+   "source_pages": 35,
+   "options": [],
+   "correct_answer": "الجزء الأول معالج الحدث Event Handle وهدفه إسناد الكود لزر الأمر لينفذ عند الضغط عليه، والجزء الثاني الإعلان عن المتغيرات بأمر Dim وهي value وbaseType وtoBase وfromBase، والجزء الثالث تحديد النظام العددي المحول منه باختبار أزرار المجموعة الأولى وتخصيص القيمة لـ baseType، والجزء الرابع تحديد النظام المحول إليه باختبار أزرار المجموعة الثانية وتخصيص القيمة لـ toBase، والجزء الخامس استخدام دالة التحويل Convert.ToInt32 ثم Convert.ToString وعرض الناتج في MsgBox.",
+   "rubric": [
+    {
+     "criterion": "ذكر الجزء الأول والثاني",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الجزأين الثالث والرابع",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر الجزء الخامس والدوال",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح وظيفة كل متغير في الكود.",
+   "source_pages": 34,
+   "options": [],
+   "correct_answer": "المتغير value حرفي ويخصص له القيمة المدخلة في مربع النص، والمتغير baseType عددي صحيح يحدد نوع النظام المحول منه سواء ١٠ أو ١٦ أو ٢، والمتغير toBase عددي صحيح يحدد نوع النظام المحول إليه، والمتغير fromBase عددي صحيح يخصص له ناتج تحويل العدد.",
+   "rubric": [
+    {
+     "criterion": "ذكر value",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر baseType وtoBase",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر fromBase",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح كيف ينفذ المشروع ويختبر.",
+   "source_pages": 36,
+   "options": [],
+   "correct_answer": "بعد إدراج عناصر التحكم وضبط خصائصها وكتابة الكود ينفذ المشروع بالضغط على زر Start Debugging، ثم يدخل المستخدم قيمة عددية بنظام عددي معين ويشاهد تحويلها إلى ما يناظرها في النظم الأخرى، ويؤكد صحة النتائج باستخدام أرقام الأمثلة السابقة التي شرحها الدرس.",
+   "rubric": [
+    {
+     "criterion": "ذكر زر التشغيل",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر إدخال القيمة ومشاهدة الناتج",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر التأكد بالأمثلة السابقة",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر الطرق الثلاث لكتابة كود التحويل.",
+   "source_pages": 32,
+   "options": [],
+   "correct_answer": "الطريقة الأولى استخدام الإنترنت للبحث عن كود مفتوح المصدر Open Source مع تطويره أو تعديله في ضوء متطلبات المشروع، والثانية استخدام دالة جاهزة توفرها لغة البرمجة المستخدمة، والثالثة كتابة كود جديد من إعداد الطالب.",
+   "rubric": [
+    {
+     "criterion": "ذكر الكود مفتوح المصدر",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الدالة الجاهزة",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر الكود الجديد",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا ما يذكره الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "فسر لماذا تستخدم أزرار الاختيار في مجموعتين منفصلتين.",
+   "source_pages": 29,
+   "options": [],
+   "correct_answer": "لأن المشروع يحتاج تحديد نظامين مختلفين: النظام المحول منه والنظام المحول إليه، ولو كانت الأزرار في مجموعة واحدة لكان الاختيار واحدًا فقط بين النظامين، فتوضع أزرار النظام المحول منه في مربع المجموعة الأول وأزرار النظام المحول إليه في مربع المجموعة الثاني ليختار المستخدم واحدًا من كل مجموعة.",
+   "rubric": [
+    {
+     "criterion": "ذكر حاجة المشروع إلى نظامين",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر أن الاختيار واحد في كل مجموعة",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر توزيع المجموعتين",
+     "points": 1
+    }
+   ],
+   "explanation": "هذا مبني على الدرس."
+  },
+  {
+   "id": "ict3-u1-l5-q60",
+   "type": "mcq",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ما اسم اللغة التي يختارها الطالب داخل Visual Studio.NET؟",
+   "source_pages": 31,
+   "options": [
+    "PHP",
+    "Python",
+    "C#",
+    "Visual Basic.NET"
+   ],
+   "correct_index": 3,
+   "answer": "Visual Basic.NET",
+   "explanation": [
+    "هذا ما يذكره الدرس.",
+    "PHP لغة الموضوع التالي.",
+    "Python ليست لغة المشروع.",
+    "C# ليست المذكورة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "PHP",
+     "reason": "PHP لغة الموضوع التالي."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Python",
+     "reason": "Python ليست لغة المشروع."
+    },
+    {
+     "option_index": 2,
+     "option_text": "C#",
+     "reason": "C# ليست المذكورة."
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict3-u1-l5-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q01",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما أول إجراء من الإجراءات العامة لتنفيذ المشروع؟",
+      "source_pages": 28,
+      "options": [
+       "تصميم واجهة تفاعل المستخدم GUI",
+       "تنفيذ المشروع",
+       "اختبار المشروع",
+       "كتابة كود البرمجة"
+      ],
+      "correct_index": 0,
+      "answer": "تصميم واجهة تفاعل المستخدم GUI",
+      "explanation": [
+       "هذا أول الإجراءات في الدرس.",
+       "كتابة الكود تأتي بعد التصميم.",
+       "التنفيذ يأتي أخيرًا.",
+       "الاختبار جزء من التنفيذ."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "تنفيذ المشروع",
+        "reason": "التنفيذ يأتي أخيرًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "اختبار المشروع",
+        "reason": "الاختبار جزء من التنفيذ."
+       },
+       {
+        "option_index": 3,
+        "option_text": "كتابة كود البرمجة",
+        "reason": "كتابة الكود تأتي بعد التصميم."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q02",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما آخر إجراء من الإجراءات العامة لتنفيذ المشروع؟",
+      "source_pages": 28,
+      "options": [
+       "تصميم الواجهة",
+       "تنفيذ المشروع والتأكد من صحته",
+       "ضبط الخصائص",
+       "إدراج عناصر التحكم"
+      ],
+      "correct_index": 1,
+      "answer": "تنفيذ المشروع والتأكد من صحته",
+      "explanation": [
+       "هذا آخر الإجراءات في الدرس.",
+       "التصميم أولًا.",
+       "ضبط الخصائص جزء من التصميم.",
+       "الإدراج جزء من التصميم."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تصميم الواجهة",
+        "reason": "التصميم أولًا."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ضبط الخصائص",
+        "reason": "ضبط الخصائص جزء من التصميم."
+       },
+       {
+        "option_index": 3,
+        "option_text": "إدراج عناصر التحكم",
+        "reason": "الإدراج جزء من التصميم."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q03",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "بأي لغة ينتج المشروع في هذا الموضوع؟",
+      "source_pages": 28,
+      "options": [
+       "Python",
+       "Java",
+       "Visual Basic .NET",
+       "PHP"
+      ],
+      "correct_index": 2,
+      "answer": "Visual Basic .NET",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "PHP في الموضوع التالي.",
+       "Python ليست لغة المشروع.",
+       "Java ليست لغة المشروع."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Python",
+        "reason": "Python ليست لغة المشروع."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Java",
+        "reason": "Java ليست لغة المشروع."
+       },
+       {
+        "option_index": 3,
+        "option_text": "PHP",
+        "reason": "PHP في الموضوع التالي."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q04",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما اسم النافذة الأساسية التي تحصل عليها عناصر التحكم؟",
+      "source_pages": 29,
+      "options": [
+       "Label1",
+       "TextBox1",
+       "Button1",
+       "Form1"
+      ],
+      "correct_index": 3,
+      "answer": "Form1",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "Label1 أداة عنوان.",
+       "TextBox1 مربع نص.",
+       "Button1 زر أمر."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Label1",
+        "reason": "Label1 أداة عنوان."
+       },
+       {
+        "option_index": 1,
+        "option_text": "TextBox1",
+        "reason": "TextBox1 مربع نص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Button1",
+        "reason": "Button1 زر أمر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q05",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة أداة العنوان Label1؟",
+      "source_pages": 29,
+      "options": [
+       "عرض عنوان وإرشاد المستخدم برسالة توضيحية",
+       "تنفيذ الكود عند النقر",
+       "تجميع أزرار الاختيار",
+       "إدخال العدد المراد تحويله"
+      ],
+      "correct_index": 0,
+      "answer": "عرض عنوان وإرشاد المستخدم برسالة توضيحية",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "الإدخال وظيفة مربع النص.",
+       "النقر وظيفة زر الأمر.",
+       "التجميع وظيفة مربع المجموعة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "تنفيذ الكود عند النقر",
+        "reason": "النقر وظيفة زر الأمر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تجميع أزرار الاختيار",
+        "reason": "التجميع وظيفة مربع المجموعة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "إدخال العدد المراد تحويله",
+        "reason": "الإدخال وظيفة مربع النص."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q06",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة مربع النص TextBox1؟",
+      "source_pages": 29,
+      "options": [
+       "اختيار نظام واحد من ثلاثة",
+       "إدخال العدد المراد تحويله إلى نظام عددي آخر",
+       "عرض عنوان المشروع",
+       "تجميع عناصر التحكم"
+      ],
+      "correct_index": 1,
+      "answer": "إدخال العدد المراد تحويله إلى نظام عددي آخر",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "العنوان وظيفة أداة العنوان.",
+       "التجميع وظيفة مربع المجموعة.",
+       "الاختيار وظيفة أزرار الاختيار."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "اختيار نظام واحد من ثلاثة",
+        "reason": "الاختيار وظيفة أزرار الاختيار."
+       },
+       {
+        "option_index": 2,
+        "option_text": "عرض عنوان المشروع",
+        "reason": "العنوان وظيفة أداة العنوان."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تجميع عناصر التحكم",
+        "reason": "التجميع وظيفة مربع المجموعة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q07",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة مربع المجموعة GroupBox؟",
+      "source_pages": 29,
+      "options": [
+       "عرض الناتج في مربع رسالة",
+       "إدخال العدد",
+       "تجميع عدد من عناصر التحكم مثل أزرار الاختيار",
+       "تنفيذ الكود"
+      ],
+      "correct_index": 2,
+      "answer": "تجميع عدد من عناصر التحكم مثل أزرار الاختيار",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "الإدخال وظيفة مربع النص.",
+       "التنفيذ وظيفة زر الأمر.",
+       "العرض وظيفة MsgBox."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عرض الناتج في مربع رسالة",
+        "reason": "العرض وظيفة MsgBox."
+       },
+       {
+        "option_index": 1,
+        "option_text": "إدخال العدد",
+        "reason": "الإدخال وظيفة مربع النص."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تنفيذ الكود",
+        "reason": "التنفيذ وظيفة زر الأمر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q08",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة زر الاختيار RadioButton؟",
+      "source_pages": 29,
+      "options": [
+       "تشغيل البرنامج",
+       "إدخال قيمة نصية",
+       "عرض عنوان",
+       "اختيار عنصر واحد فقط من عدد من الاختيارات"
+      ],
+      "correct_index": 3,
+      "answer": "اختيار عنصر واحد فقط من عدد من الاختيارات",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "الإدخال وظيفة مربع النص.",
+       "العنوان وظيفة أداة العنوان.",
+       "التشغيل من قائمة التشغيل."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تشغيل البرنامج",
+        "reason": "التشغيل من قائمة التشغيل."
+       },
+       {
+        "option_index": 1,
+        "option_text": "إدخال قيمة نصية",
+        "reason": "الإدخال وظيفة مربع النص."
+       },
+       {
+        "option_index": 2,
+        "option_text": "عرض عنوان",
+        "reason": "العنوان وظيفة أداة العنوان."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q09",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة زر الأمر Button1؟",
+      "source_pages": 29,
+      "options": [
+       "تنفيذ كود معين عند النقر عليه",
+       "عرض رسالة توضيحية",
+       "تجميع أزرار الاختيار",
+       "إدخال العدد"
+      ],
+      "correct_index": 0,
+      "answer": "تنفيذ كود معين عند النقر عليه",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "التجميع وظيفة مربع المجموعة.",
+       "الإدخال وظيفة مربع النص.",
+       "الرسالة وظيفة أداة العنوان."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عرض رسالة توضيحية",
+        "reason": "الرسالة وظيفة أداة العنوان."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تجميع أزرار الاختيار",
+        "reason": "التجميع وظيفة مربع المجموعة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "إدخال العدد",
+        "reason": "الإدخال وظيفة مربع النص."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q10",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما أول خطوة من خطوات العمل في الدرس؟",
+      "source_pages": 31,
+      "options": [
+       "اختيار اللغة",
+       "فتح Visual Studio.NET",
+       "فتح مشروع جديد",
+       "إدراج عناصر التحكم"
+      ],
+      "correct_index": 1,
+      "answer": "فتح Visual Studio.NET",
+      "explanation": [
+       "هذا أول الخطوات في الدرس.",
+       "اختيار اللغة بعد الفتح.",
+       "فتح المشروع بعد اختيار اللغة.",
+       "الإدراج بعد فتح المشروع."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "اختيار اللغة",
+        "reason": "اختيار اللغة بعد الفتح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "فتح مشروع جديد",
+        "reason": "فتح المشروع بعد اختيار اللغة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "إدراج عناصر التحكم",
+        "reason": "الإدراج بعد فتح المشروع."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q11",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة خاصية Text للنموذج Form1؟",
+      "source_pages": 31,
+      "options": [
+       "عشري",
+       "تحويل",
+       "التحويل بين النظم العددية",
+       "ادخل قيمة عددية لتحويلها"
+      ],
+      "correct_index": 2,
+      "answer": "التحويل بين النظم العددية",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "هذه قيمة أداة العنوان.",
+       "هذه قيمة زر اختيار.",
+       "هذه قيمة زر الأمر."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عشري",
+        "reason": "هذه قيمة زر اختيار."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تحويل",
+        "reason": "هذه قيمة زر الأمر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ادخل قيمة عددية لتحويلها",
+        "reason": "هذه قيمة أداة العنوان."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q12",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة خاصية Text لأداة العنوان Label1؟",
+      "source_pages": 31,
+      "options": [
+       "التحويل بين النظم العددية",
+       "ثنائي",
+       "سداسي عشر",
+       "ادخل قيمة عددية لتحويلها"
+      ],
+      "correct_index": 3,
+      "answer": "ادخل قيمة عددية لتحويلها",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "هذه قيمة النموذج.",
+       "هذه قيمة زر اختيار.",
+       "هذه قيمة زر اختيار."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "التحويل بين النظم العددية",
+        "reason": "هذه قيمة النموذج."
+       },
+       {
+        "option_index": 1,
+        "option_text": "ثنائي",
+        "reason": "هذه قيمة زر اختيار."
+       },
+       {
+        "option_index": 2,
+        "option_text": "سداسي عشر",
+        "reason": "الخيار «سداسي عشر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q13",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة خاصية RightToLeft للنموذج؟",
+      "source_pages": 31,
+      "options": [
+       "Yes",
+       "False",
+       "No",
+       "FixedSingle"
+      ],
+      "correct_index": 0,
+      "answer": "Yes",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "القيمة المذكورة Yes.",
+       "FixedSingle قيمة BorderStyle.",
+       "False قيمة AutoSize."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "False",
+        "reason": "False قيمة AutoSize."
+       },
+       {
+        "option_index": 2,
+        "option_text": "No",
+        "reason": "القيمة المذكورة Yes."
+       },
+       {
+        "option_index": 3,
+        "option_text": "FixedSingle",
+        "reason": "FixedSingle قيمة BorderStyle."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q14",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة خاصية BorderStyle لأداة العنوان؟",
+      "source_pages": 31,
+      "options": [
+       "0",
+       "FixedSingle",
+       "Yes",
+       "True"
+      ],
+      "correct_index": 1,
+      "answer": "FixedSingle",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "Yes قيمة RightToLeft.",
+       "True ليست القيمة المذكورة.",
+       "٠ ليست القيمة المذكورة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "٠ ليست القيمة المذكورة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Yes",
+        "reason": "Yes قيمة RightToLeft."
+       },
+       {
+        "option_index": 3,
+        "option_text": "True",
+        "reason": "True ليست القيمة المذكورة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q15",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما قيمة خاصية AutoSize لأداة العنوان؟",
+      "source_pages": 31,
+      "options": [
+       "Yes",
+       "FixedSingle",
+       "False",
+       "True"
+      ],
+      "correct_index": 2,
+      "answer": "False",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "القيمة المذكورة False.",
+       "Yes قيمة RightToLeft.",
+       "FixedSingle قيمة BorderStyle."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Yes",
+        "reason": "Yes قيمة RightToLeft."
+       },
+       {
+        "option_index": 1,
+        "option_text": "FixedSingle",
+        "reason": "FixedSingle قيمة BorderStyle."
+       },
+       {
+        "option_index": 3,
+        "option_text": "True",
+        "reason": "القيمة المذكورة False."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q16",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما نص زر الأمر Button1؟",
+      "source_pages": 31,
+      "options": [
+       "ثنائي",
+       "النظام المحول منه",
+       "عشري",
+       "تحويل"
+      ],
+      "correct_index": 3,
+      "answer": "تحويل",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "عشري نص زر اختيار.",
+       "ثنائي نص زر اختيار.",
+       "هذا نص مربع مجموعة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ثنائي",
+        "reason": "ثنائي نص زر اختيار."
+       },
+       {
+        "option_index": 1,
+        "option_text": "النظام المحول منه",
+        "reason": "هذا نص مربع مجموعة."
+       },
+       {
+        "option_index": 2,
+        "option_text": "عشري",
+        "reason": "عشري نص زر اختيار."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q17",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "كم عدد أزرار الاختيار في مربع المجموعة الأول؟",
+      "source_pages": 31,
+      "options": [
+       "ثلاثة",
+       "اثنان",
+       "أربعة",
+       "ستة"
+      ],
+      "correct_index": 0,
+      "answer": "ثلاثة",
+      "explanation": [
+       "هذا جدول الدرس.",
+       "العدد ثلاثة.",
+       "العدد ثلاثة.",
+       "العدد ثلاثة في كل مجموعة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "اثنان",
+        "reason": "الخيار «اثنان» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أربعة",
+        "reason": "الخيار «أربعة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ستة",
+        "reason": "العدد ثلاثة في كل مجموعة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q18",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما أول جزء من أجزاء الكود الخمسة؟",
+      "source_pages": 33,
+      "options": [
+       "الإعلان عن المتغيرات",
+       "معالج الحدث Event Handle",
+       "تحديد النظام المحول إليه",
+       "استخدام دالة التحويل"
+      ],
+      "correct_index": 1,
+      "answer": "معالج الحدث Event Handle",
+      "explanation": [
+       "هذا الجزء الأول في الدرس.",
+       "الجزء الثاني.",
+       "الجزء الرابع.",
+       "الجزء الخامس."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الإعلان عن المتغيرات",
+        "reason": "الخيار «الإعلان عن المتغيرات» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تحديد النظام المحول إليه",
+        "reason": "الخيار «تحديد النظام المحول إليه» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "استخدام دالة التحويل",
+        "reason": "الخيار «استخدام دالة التحويل» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q19",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما وظيفة الجزء الأول من الكود؟",
+      "source_pages": 33,
+      "options": [
+       "تحديد النظام المحول منه",
+       "عرض الناتج",
+       "إسناد كود البرمجة لزر الأمر لينفذ عند الضغط عليه",
+       "الإعلان عن المتغيرات"
+      ],
+      "correct_index": 2,
+      "answer": "إسناد كود البرمجة لزر الأمر لينفذ عند الضغط عليه",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "الإعلان في الجزء الثاني.",
+       "التحديد في الجزء الثالث.",
+       "العرض في الجزء الخامس."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تحديد النظام المحول منه",
+        "reason": "التحديد في الجزء الثالث."
+       },
+       {
+        "option_index": 1,
+        "option_text": "عرض الناتج",
+        "reason": "العرض في الجزء الخامس."
+       },
+       {
+        "option_index": 3,
+        "option_text": "الإعلان عن المتغيرات",
+        "reason": "الإعلان في الجزء الثاني."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q20",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "بأي أمر يتم الإعلان عن المتغيرات في الجزء الثاني؟",
+      "source_pages": 33,
+      "options": [
+       "MsgBox",
+       "If",
+       "Else",
+       "Dim"
+      ],
+      "correct_index": 3,
+      "answer": "Dim",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "If للشرط.",
+       "Else للفرع الآخر.",
+       "MsgBox لعرض الرسالة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "MsgBox",
+        "reason": "MsgBox لعرض الرسالة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "If",
+        "reason": "الخيار «If» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Else",
+        "reason": "Else للفرع الآخر."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q21",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما نوع المتغير value في الكود؟",
+      "source_pages": 33,
+      "options": [
+       "متغير حرفي String",
+       "متغير عشري Double",
+       "متغير عددي صحيح Integer",
+       "متغير منطقي Boolean"
+      ],
+      "correct_index": 0,
+      "answer": "متغير حرفي String",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "العددي الصحيح هو baseType.",
+       "المنطقي ليس من المتغيرات.",
+       "العشري ليس من المتغيرات."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "متغير عشري Double",
+        "reason": "العشري ليس من المتغيرات."
+       },
+       {
+        "option_index": 2,
+        "option_text": "متغير عددي صحيح Integer",
+        "reason": "العددي الصحيح هو baseType."
+       },
+       {
+        "option_index": 3,
+        "option_text": "متغير منطقي Boolean",
+        "reason": "المنطقي ليس من المتغيرات."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q22",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما وظيفة المتغير baseType؟",
+      "source_pages": 34,
+      "options": [
+       "تخزين القيمة المدخلة",
+       "تحديد نوع النظام العددي المحول منه",
+       "تحديد النظام المحول إليه",
+       "تخزين ناتج التحويل"
+      ],
+      "correct_index": 1,
+      "answer": "تحديد نوع النظام العددي المحول منه",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "المحول إليه هو toBase.",
+       "ناتج التحويل في fromBase.",
+       "القيمة المدخلة في value."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تخزين القيمة المدخلة",
+        "reason": "القيمة المدخلة في value."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تحديد النظام المحول إليه",
+        "reason": "المحول إليه هو toBase."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تخزين ناتج التحويل",
+        "reason": "ناتج التحويل في fromBase."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q23",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما وظيفة المتغير toBase؟",
+      "source_pages": 34,
+      "options": [
+       "عرض الرسالة",
+       "تحديد النظام المحول منه",
+       "تحديد نوع النظام العددي المحول إليه",
+       "تخزين القيمة المدخلة"
+      ],
+      "correct_index": 2,
+      "answer": "تحديد نوع النظام العددي المحول إليه",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "المحول منه هو baseType.",
+       "القيمة المدخلة في value.",
+       "العرض وظيفة MsgBox."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عرض الرسالة",
+        "reason": "العرض وظيفة MsgBox."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تحديد النظام المحول منه",
+        "reason": "المحول منه هو baseType."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تخزين القيمة المدخلة",
+        "reason": "القيمة المدخلة في value."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q24",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما وظيفة المتغير fromBase؟",
+      "source_pages": 34,
+      "options": [
+       "تخزين نص الزر",
+       "تحديد النظام المحول منه",
+       "تحديد النظام المحول إليه",
+       "تخزين ناتج تحويل العدد"
+      ],
+      "correct_index": 3,
+      "answer": "تخزين ناتج تحويل العدد",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "المحول منه baseType.",
+       "المحول إليه toBase.",
+       "نص الزر خاصية Text."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تخزين نص الزر",
+        "reason": "نص الزر خاصية Text."
+       },
+       {
+        "option_index": 1,
+        "option_text": "تحديد النظام المحول منه",
+        "reason": "المحول منه baseType."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تحديد النظام المحول إليه",
+        "reason": "المحول إليه toBase."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q25",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الدالة المستخدمة لتحويل القيمة النصية إلى النظام المحول منه؟",
+      "source_pages": 35,
+      "options": [
+       "Convert.ToInt32",
+       "Convert.ToString",
+       "MsgBox",
+       "Dim"
+      ],
+      "correct_index": 0,
+      "answer": "Convert.ToInt32",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "ToString تستخدم لعرض الناتج.",
+       "MsgBox تعرض الرسالة.",
+       "Dim يعلن المتغيرات."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Convert.ToString",
+        "reason": "ToString تستخدم لعرض الناتج."
+       },
+       {
+        "option_index": 2,
+        "option_text": "MsgBox",
+        "reason": "MsgBox تعرض الرسالة."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Dim",
+        "reason": "Dim يعلن المتغيرات."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q26",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الدالة المستخدمة لعرض الناتج في النظام المحول إليه؟",
+      "source_pages": 35,
+      "options": [
+       "Start Debugging",
+       "Convert.ToString",
+       "Dim",
+       "Convert.ToInt32"
+      ],
+      "correct_index": 1,
+      "answer": "Convert.ToString",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "ToInt32 للتحويل من النظام المحول منه.",
+       "Start Debugging لتشغيل المشروع.",
+       "Dim للإعلان."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Start Debugging",
+        "reason": "Start Debugging لتشغيل المشروع."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Dim",
+        "reason": "الخيار «Dim» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Convert.ToInt32",
+        "reason": "ToInt32 للتحويل من النظام المحول منه."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q27",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بأي زر يتم تنفيذ المشروع واختباره؟",
+      "source_pages": 36,
+      "options": [
+       "TextBox1",
+       "RadioButton1",
+       "Start Debugging",
+       "Button1"
+      ],
+      "correct_index": 2,
+      "answer": "Start Debugging",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "Button1 جزء من واجهة المشروع.",
+       "TextBox1 لإدخال العدد.",
+       "RadioButton1 لاختيار النظام."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "TextBox1",
+        "reason": "TextBox1 لإدخال العدد."
+       },
+       {
+        "option_index": 1,
+        "option_text": "RadioButton1",
+        "reason": "RadioButton1 لاختيار النظام."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Button1",
+        "reason": "Button1 جزء من واجهة المشروع."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q60",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q60",
+      "type": "mcq",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ما اسم اللغة التي يختارها الطالب داخل Visual Studio.NET؟",
+      "source_pages": 31,
+      "options": [
+       "PHP",
+       "Python",
+       "C#",
+       "Visual Basic.NET"
+      ],
+      "correct_index": 3,
+      "answer": "Visual Basic.NET",
+      "explanation": [
+       "هذا ما يذكره الدرس.",
+       "PHP لغة الموضوع التالي.",
+       "Python ليست لغة المشروع.",
+       "C# ليست المذكورة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "PHP",
+        "reason": "PHP لغة الموضوع التالي."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Python",
+        "reason": "Python ليست لغة المشروع."
+       },
+       {
+        "option_index": 2,
+        "option_text": "C#",
+        "reason": "C# ليست المذكورة."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q28",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q28",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الإجراءات العامة لتنفيذ المشروع تبدأ بتصميم واجهة المستخدم GUI.",
+      "source_pages": 28,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q29",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "نافذة النموذج Form1 هي الكائن الأساسي الذي نحصل عليه عناصر التحكم.",
+      "source_pages": 29,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q30",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مربع النص TextBox1 يستخدم في إدخال العدد المراد تحويله.",
+      "source_pages": 29,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q31",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "زر الاختيار RadioButton يسمح باختيار أكثر من عنصر في الوقت نفسه.",
+      "source_pages": 29,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يسمح باختيار واحد فقط."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q32",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الكود يتكون من خمسة أجزاء.",
+      "source_pages": 33,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q33",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الجزء الثاني من الكود هو الإعلان عن المتغيرات.",
+      "source_pages": 33,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q34",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتغير value متغير عددي صحيح.",
+      "source_pages": 33,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "value متغير حرفي String."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q35",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتغير baseType يحدد النظام العددي المحول منه.",
+      "source_pages": 34,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q36",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الدالة Convert.ToString تستخدم لعرض الناتج في النظام المحول إليه.",
+      "source_pages": 35,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q37",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تنفيذ المشروع يتم بالضغط على زر Start Debugging.",
+      "source_pages": 36,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q38",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "نشاط إدراج عناصر التحكم وضبط خصائصها في كتاب الأنشطة صفحة ١٨.",
+      "source_pages": 31,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q39",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يذكر الدرس أن الكود يمكن كتابته بكود جديد من إعداد الطالب فقط دون غيره.",
+      "source_pages": 32,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يذكر ثلاث طرق منها كود مفتوح المصدر ودالة جاهزة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q40",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q40",
+      "type": "fill",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أكمل: الإجراءات العامة لتنفيذ المشروع تبدأ بتصميم .......... المستخدم.",
+      "source_pages": 28,
+      "options": [],
+      "answers": [
+       "واجهة"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q41",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: النافذة الأساسية في المشروع اسمها .......... .",
+      "source_pages": 29,
+      "options": [],
+      "answers": [
+       "Form1"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q42",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: أداة .......... تستخدم في إدخال العدد المراد تحويله.",
+      "source_pages": 29,
+      "options": [],
+      "answers": [
+       "مربع النص"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q43",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: أداة .......... تستخدم في تنفيذ كود معين عند النقر عليها.",
+      "source_pages": 29,
+      "options": [],
+      "answers": [
+       "زر الأمر"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q44",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: يستخدم الأمر .......... للإعلان عن المتغيرات.",
+      "source_pages": 33,
+      "options": [],
+      "answers": [
+       "Dim"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q45",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: المتغير .......... يخصص له ناتج تحويل العدد.",
+      "source_pages": 34,
+      "options": [],
+      "answers": [
+       "fromBase"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q46",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: المتغير .......... يحدد النظام العددي المحول إليه.",
+      "source_pages": 34,
+      "options": [],
+      "answers": [
+       "toBase"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q47",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: الدالة .......... تستخدم لتحويل القيمة النصية إلى صورة النظام المحول منه.",
+      "source_pages": 35,
+      "options": [],
+      "answers": [
+       "Convert.ToInt32"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q48",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: الناتج يعرض في مربع رسالة .......... .",
+      "source_pages": 35,
+      "options": [],
+      "answers": [
+       "MsgBox"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q49",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: يتم تنفيذ المشروع بالضغط على زر .......... .",
+      "source_pages": 36,
+      "options": [],
+      "answers": [
+       "Start Debugging"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-u1-l5-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict3-u1-l5-q50",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: نص زر الأمر Button1 هو .......... .",
+      "source_pages": 31,
+      "options": [],
+      "answers": [
+       "تحويل"
+      ],
+      "explanation": "هذا جدول الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q51",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: الكود يتكون من .......... أجزاء.",
+      "source_pages": 33,
+      "options": [],
+      "answers": [
+       "خمسة"
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q52",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q52",
+      "type": "open",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اذكر الإجراءات العامة لتنفيذ المشروع.",
+      "source_pages": 28,
+      "options": [],
+      "correct_answer": "الإجراء الأول هو تصميم واجهة تفاعل المستخدم GUI بتحديد عناصر التحكم المناسبة وضبط خصائصها بحسب احتياجات إنتاج المشروع، والثاني كتابة كود البرمجة، والثالث تنفيذ المشروع والتأكد من صحته.",
+      "rubric": [
+       {
+        "criterion": "ذكر تصميم الواجهة",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر كتابة الكود",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر التنفيذ والتأكد من الصحة",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q53",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر عناصر التحكم المستخدمة في المشروع ووظيفة كل منها.",
+      "source_pages": 29,
+      "options": [],
+      "correct_answer": "نافذة النموذج Form1 هي الكائن الأساسي الذي نحصل عليه العناصر، وأداة العنوان Label1 تعرض عنوانًا يرشد المستخدم لما هو مطلوب إدخاله، ومربع النص TextBox1 لإدخال العدد المراد تحويله، ومربع المجموعة GroupBox1 وGroupBox2 لتجميع عناصر التحكم، وزر الاختيار RadioButton لاختيار عنصر واحد من عدة اختيارات، وزر الأمر Button1 لتنفيذ كود معين عند النقر عليه.",
+      "rubric": [
+       {
+        "criterion": "ذكر النافذة وأداة العنوان",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر مربع النص ومربع المجموعة",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر زر الاختيار وزر الأمر",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q54",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح خطوات ضبط خصائص عناصر التحكم في المشروع.",
+      "source_pages": 31,
+      "options": [],
+      "correct_answer": "الخطوات هي فتح Visual Studio.NET ثم اختيار اللغة Visual Basic.NET ثم فتح مشروع جديد Solution ثم إدراج عناصر التحكم على نافذة النموذج Form1، وبعد ذلك ضبط خصائص كل عنصر من جدول الخصائص، فخاصية Text للنموذج «التحويل بين النظم العددية» وخاصية RightToLeft له Yes، وخاصية Text لأداة العنوان «ادخل قيمة عددية لتحويلها» وAutoSize لها False وBorderStyle لها FixedSingle، ومربع النص فارغ، ومربعا المجموعة بعنوان «النظام المحول منه» و«النظام المحول إليه»، وأزرار الاختيار بنصوص عشري وسداسي عشر وثنائي، ونص زر الأمر «تحويل».",
+      "rubric": [
+       {
+        "criterion": "ذكر خطوات الفتح والإدراج",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر خصائص النموذج وأداة العنوان",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر خصائص المربعات والأزرار",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q55",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح أجزاء الكود الخمسة.",
+      "source_pages": 35,
+      "options": [],
+      "correct_answer": "الجزء الأول معالج الحدث Event Handle وهدفه إسناد الكود لزر الأمر لينفذ عند الضغط عليه، والجزء الثاني الإعلان عن المتغيرات بأمر Dim وهي value وbaseType وtoBase وfromBase، والجزء الثالث تحديد النظام العددي المحول منه باختبار أزرار المجموعة الأولى وتخصيص القيمة لـ baseType، والجزء الرابع تحديد النظام المحول إليه باختبار أزرار المجموعة الثانية وتخصيص القيمة لـ toBase، والجزء الخامس استخدام دالة التحويل Convert.ToInt32 ثم Convert.ToString وعرض الناتج في MsgBox.",
+      "rubric": [
+       {
+        "criterion": "ذكر الجزء الأول والثاني",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الجزأين الثالث والرابع",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر الجزء الخامس والدوال",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q56",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح وظيفة كل متغير في الكود.",
+      "source_pages": 34,
+      "options": [],
+      "correct_answer": "المتغير value حرفي ويخصص له القيمة المدخلة في مربع النص، والمتغير baseType عددي صحيح يحدد نوع النظام المحول منه سواء ١٠ أو ١٦ أو ٢، والمتغير toBase عددي صحيح يحدد نوع النظام المحول إليه، والمتغير fromBase عددي صحيح يخصص له ناتج تحويل العدد.",
+      "rubric": [
+       {
+        "criterion": "ذكر value",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر baseType وtoBase",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر fromBase",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q57",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح كيف ينفذ المشروع ويختبر.",
+      "source_pages": 36,
+      "options": [],
+      "correct_answer": "بعد إدراج عناصر التحكم وضبط خصائصها وكتابة الكود ينفذ المشروع بالضغط على زر Start Debugging، ثم يدخل المستخدم قيمة عددية بنظام عددي معين ويشاهد تحويلها إلى ما يناظرها في النظم الأخرى، ويؤكد صحة النتائج باستخدام أرقام الأمثلة السابقة التي شرحها الدرس.",
+      "rubric": [
+       {
+        "criterion": "ذكر زر التشغيل",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر إدخال القيمة ومشاهدة الناتج",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر التأكد بالأمثلة السابقة",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q58",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر الطرق الثلاث لكتابة كود التحويل.",
+      "source_pages": 32,
+      "options": [],
+      "correct_answer": "الطريقة الأولى استخدام الإنترنت للبحث عن كود مفتوح المصدر Open Source مع تطويره أو تعديله في ضوء متطلبات المشروع، والثانية استخدام دالة جاهزة توفرها لغة البرمجة المستخدمة، والثالثة كتابة كود جديد من إعداد الطالب.",
+      "rubric": [
+       {
+        "criterion": "ذكر الكود مفتوح المصدر",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الدالة الجاهزة",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر الكود الجديد",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا ما يذكره الدرس."
+     }
+    },
+    {
+     "question_id": "ict3-u1-l5-q59",
+     "score": 10,
+     "question": {
+      "id": "ict3-u1-l5-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "فسر لماذا تستخدم أزرار الاختيار في مجموعتين منفصلتين.",
+      "source_pages": 29,
+      "options": [],
+      "correct_answer": "لأن المشروع يحتاج تحديد نظامين مختلفين: النظام المحول منه والنظام المحول إليه، ولو كانت الأزرار في مجموعة واحدة لكان الاختيار واحدًا فقط بين النظامين، فتوضع أزرار النظام المحول منه في مربع المجموعة الأول وأزرار النظام المحول إليه في مربع المجموعة الثاني ليختار المستخدم واحدًا من كل مجموعة.",
+      "rubric": [
+       {
+        "criterion": "ذكر حاجة المشروع إلى نظامين",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر أن الاختيار واحد في كل مجموعة",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر توزيع المجموعتين",
+        "points": 1
+       }
+      ],
+      "explanation": "هذا مبني على الدرس."
+     }
+    }
+   ]
+  }
+ ]
+}
