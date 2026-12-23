@@ -1,0 +1,3776 @@
+{
+ "id": "ict1-u13-l3",
+ "unit": "ict1-u13",
+ "order": 3,
+ "type": "درس",
+ "title": "HTML, JS",
+ "concept": "لغة JavaScript وتفاعلية الصفحة، والفرق بين المحتوى والتغيير، واستخدام المعرّف id والخاصية textContent، والتفاعل مع الأزرار لتغيير النص وحجمه.",
+ "objectives": [
+  "يعرّف JavaScript ووظيفتها في الصفحة.",
+  "يفرق بين دور HTML ودور JavaScript.",
+  "يستخدم id والخاصية textContent للوصول إلى النص وتغييره.",
+  "يشرح تفاعل الصفحة مع ضغط زر لتغيير النص أو حجمه."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec1/ict/term1/ict1-u13-l3.json",
+ "page_book": "196-200",
+ "source_pages": "ص١٩٦-٢٠٠ من كتاب البرمجة والذكاء الاصطناعي — مقدمة في تكنولوجيا المعلومات والاتصالات للصف الأول الثانوي — الفصل الدراسي الأول",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 196,
+   "body": [
+    "درس «HTML, JS» هو الدرس الثالث في الوحدة الثالثة عشرة، ويمتد في الكتاب من صفحة ١٩٦ إلى صفحة ٢٠٠.",
+    "ويعرض لغة JavaScript ودورها في إضفاء التفاعلية على صفحة الويب.",
+    "ثم يعرض الفرق بين المحتوى الذي تحدده HTML والتغيير الذي تحدثه JavaScript.",
+    "ثم يعرض المعرّف id والخاصية textContent.",
+    "ثم يعرض التفاعل مع الأزرار لتغيير النص وتغيير حجمه."
+   ]
+  },
+  {
+   "heading": "لغة JavaScript والتفاعلية",
+   "page": 196,
+   "body": [
+    "JavaScript هي لغة برمجة تعمل داخل متصفحات الويب.",
+    "ومن خلال دمجها في صفحات الويب يمكنك إضفاء تفاعلية على الصفحة أو إحداث تغييرات استجابةً لإجراءات المستخدم.",
+    "فمن خلال تضمينها في صفحات الويب يمكنك تحويل الصفحة إلى تفاعلية (Interactive) بحيث تتغير وتستجيب لإجراءات المستخدم (User Action).",
+    "تمثل HTML الهيكل والمحتوى (Structure and Content) مثل العناوين والنص.",
+    "وتمثل JavaScript التلاعب (Manipulation) مثل التحريك والتكبير والتغيير.",
+    "فالصفحة تُبنى بـ HTML وتُغيَّر عناصرها بـ JavaScript."
+   ]
+  },
+  {
+   "heading": "المعرّف id والخاصية textContent",
+   "page": 196,
+   "body": [
+    "في المثال السابق حُدد الوسم <p> في لغة HTML باستخدام محدد فريد id، وتستخدم لغة JavaScript هذا الـ id للوصول إلى تلك الفقرة وتغيير النص الموجود بداخلها.",
+    "والخاصية textContent هي الأداة المستخدمة خصيصًا لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم (tag)."
+   ]
+  },
+  {
+   "heading": "تحدي معلوماتك: تغيير الاسم بـ JavaScript",
+   "page": 197,
+   "body": [
+    "لنحاول تعديل صفحة التعريف بالنفس باستخدام JavaScript.",
+    "فكود HTML يجعل وسم العنوان <h1 id=\"name\">Adam</h1>، وكود JavaScript هو document.getElementById(\"name\").textContent = \"Omar\";.",
+    "وبنسخ الكود في WebDen وتشغيله تصبح النتيجة أن الاسم قد تغير."
+   ]
+  },
+  {
+   "heading": "التفاعل مع الأزرار وتغيير حجم النص",
+   "page": 198,
+   "body": [
+    "للتفاعل مع الأزرار نستخدم زرًا لتغيير النص من خلال النقر عليه: كود HTML فيه <p id=\"name\">Adam</p> و<button id=\"btn\">Change Text</button>، وكود JavaScript فيه const p = document.getElementById(\"name\"); وconst btn = document.getElementById(\"btn\"); ثم btn.onclick = () => { p.textContent = \"Omar\"; };.",
+    "فعند تشغيل الكود في WebDen والضغط على الزر يتغير الاسم فورًا.",
+    "ولتغيير حجم النص يكون الزر <button id=\"btn\">Change Size</button>، وكود JavaScript فيه const text = document.getElementById(\"name\"); ثم btn.onclick = () => { text.style.fontSize = 50 + \"px\"; };، وعند الضغط على الزر سيصبح حجم خط الاسم أكبر."
+   ]
+  },
+  {
+   "heading": "جرِّب بنفسك والتمرين",
+   "page": 200,
+   "body": [
+    "يعرض «جرِّب بنفسك» محاولة جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر، وإضافة عنصر جديد للعرض ومحاولة إنشاء دالة (Function) تقوم بدمج نصوص العنصرين معًا عند النقر على الزر.",
+    "ويعرض «تمرين» محاولة جعل لون النص يتبادل بين اللونين الأحمر والأزرق في كل مرة يتم فيها الضغط على الزر.",
+    "والكتاب لا يطبع حلولًا لهذين التدريبين، فالمطلوب فيهما تطبيق قاعدة onclick والخاصية textContent والخاصية style كما وردت في الدرس."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 200,
+   "body": [
+    "تعلّمنا أن JavaScript لغة برمجة تعمل داخل متصفحات الويب، وأن دمجها في الصفحة يضفي تفاعلية ويحدث تغييرات استجابةً لإجراءات المستخدم.",
+    "وتعلّمنا أن HTML تبني الهيكل والمحتوى وأن JavaScript تتلاعب بالصفحة فتغير عناصرها.",
+    "وتعلّمنا أن id محدد فريد يُستخدم للوصول إلى وسم بعينه، وأن textContent هي الأداة المخصصة لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم.",
+    "وتعلّمنا تغيير النص وتغيير حجمه بالتفاعل مع زر عبر onclick، وأن الاسم تغير إلى Omar وحجم الخط صار أكبر في أمثلة الدرس."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ict1-u13-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما لغة JavaScript؟",
+   "source_pages": 196,
+   "options": [
+    "لغة برمجة تعمل داخل متصفحات الويب",
+    "لغة لتصميم شكل الصفحة",
+    "لغة لتخزين بيانات الموقع",
+    "لغة لبناء الهيكل الإنشائي للصفحة"
+   ],
+   "correct_index": 0,
+   "answer": "لغة برمجة تعمل داخل متصفحات الويب",
+   "explanation": [
+    "هذا تعريفها في الدرس.",
+    "هذا وصف HTML.",
+    "هذا وصف CSS.",
+    "تخزين البيانات موضوع آخر."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "لغة لتصميم شكل الصفحة",
+     "reason": "الخيار «لغة لتصميم شكل الصفحة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لغة لتخزين بيانات الموقع",
+     "reason": "تخزين البيانات موضوع آخر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "لغة لبناء الهيكل الإنشائي للصفحة",
+     "reason": "الخيار «لغة لبناء الهيكل الإنشائي للصفحة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما فائدة دمج JavaScript في صفحة الويب؟",
+   "source_pages": 196,
+   "options": [
+    "بناء الهيكل الإنشائي للصفحة",
+    "إضفاء تفاعلية على الصفحة وإحداث تغييرات استجابةً لإجراءات المستخدم",
+    "تحديد ألوان الخلفيات",
+    "ربط ملف التصميم بالصفحة"
+   ],
+   "correct_index": 1,
+   "answer": "إضفاء تفاعلية على الصفحة وإحداث تغييرات استجابةً لإجراءات المستخدم",
+   "explanation": [
+    "هذا نص الدرس.",
+    "الهيكل من HTML.",
+    "الألوان من CSS.",
+    "الربط بالسطر link."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "بناء الهيكل الإنشائي للصفحة",
+     "reason": "الهيكل من HTML."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تحديد ألوان الخلفيات",
+     "reason": "الألوان من CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ربط ملف التصميم بالصفحة",
+     "reason": "الربط بالسطر link."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ماذا يعني أن الصفحة تفاعلية Interactive؟",
+   "source_pages": 196,
+   "options": [
+    "أنها تُحفظ في ملف واحد",
+    "أنها تُعرض دون تصميم",
+    "أنها تتغير وتستجيب لإجراءات المستخدم",
+    "أنها تعمل دون متصفح"
+   ],
+   "correct_index": 2,
+   "answer": "أنها تتغير وتستجيب لإجراءات المستخدم",
+   "explanation": [
+    "هذا نص الدرس.",
+    "التصميم من CSS.",
+    "الصفحة تُعرض في المتصفح.",
+    "الحفظ في ملف واحد ليس معناه."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أنها تُحفظ في ملف واحد",
+     "reason": "الحفظ في ملف واحد ليس معناه."
+    },
+    {
+     "option_index": 1,
+     "option_text": "أنها تُعرض دون تصميم",
+     "reason": "التصميم من CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "أنها تعمل دون متصفح",
+     "reason": "الصفحة تُعرض في المتصفح."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي تمثله HTML في العلاقة مع JavaScript؟",
+   "source_pages": 196,
+   "options": [
+    "الوصول إلى عناصر الصفحة",
+    "التلاعب مثل التحريك والتكبير",
+    "الاستجابة لإجراءات المستخدم",
+    "الهيكل والمحتوى مثل العناوين والنص"
+   ],
+   "correct_index": 3,
+   "answer": "الهيكل والمحتوى مثل العناوين والنص",
+   "explanation": [
+    "هذا نص الدرس.",
+    "التلاعب من JavaScript.",
+    "الاستجابة من JavaScript.",
+    "الوصول من JavaScript."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الوصول إلى عناصر الصفحة",
+     "reason": "الوصول من JavaScript."
+    },
+    {
+     "option_index": 1,
+     "option_text": "التلاعب مثل التحريك والتكبير",
+     "reason": "التلاعب من JavaScript."
+    },
+    {
+     "option_index": 2,
+     "option_text": "الاستجابة لإجراءات المستخدم",
+     "reason": "الاستجابة من JavaScript."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي تمثله JavaScript في العلاقة مع HTML؟",
+   "source_pages": 196,
+   "options": [
+    "التلاعب مثل التحريك والتكبير والتغيير",
+    "الهيكل والمحتوى",
+    "التصميم مثل لون النص",
+    "ترميز الأحرف"
+   ],
+   "correct_index": 0,
+   "answer": "التلاعب مثل التحريك والتكبير والتغيير",
+   "explanation": [
+    "هذا نص الدرس.",
+    "الهيكل والمحتوى من HTML.",
+    "التصميم من CSS.",
+    "الترميز من meta charset."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "الهيكل والمحتوى",
+     "reason": "الهيكل والمحتوى من HTML."
+    },
+    {
+     "option_index": 2,
+     "option_text": "التصميم مثل لون النص",
+     "reason": "التصميم من CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ترميز الأحرف",
+     "reason": "الترميز من meta charset."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما المعرّف id؟",
+   "source_pages": 196,
+   "options": [
+    "دالة تعرض الصفحة",
+    "محدد فريد يُستخدم للوصول إلى وسم بعينه",
+    "ملف تصميم منفصل",
+    "خاصية تعرض النص داخل الوسم"
+   ],
+   "correct_index": 1,
+   "answer": "محدد فريد يُستخدم للوصول إلى وسم بعينه",
+   "explanation": [
+    "هذا دوره في الدرس.",
+    "هذه خاصية textContent.",
+    "العرض عمل المتصفح.",
+    "ملف التصميم هو CSS."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "دالة تعرض الصفحة",
+     "reason": "العرض عمل المتصفح."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ملف تصميم منفصل",
+     "reason": "ملف التصميم هو CSS."
+    },
+    {
+     "option_index": 3,
+     "option_text": "خاصية تعرض النص داخل الوسم",
+     "reason": "هذه خاصية textContent."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الخاصية المخصصة لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم؟",
+   "source_pages": 196,
+   "options": [
+    "getElementById",
+    "fontSize",
+    "textContent",
+    "onclick"
+   ],
+   "correct_index": 2,
+   "answer": "textContent",
+   "explanation": [
+    "هذا نص الدرس.",
+    "fontSize للحجم.",
+    "onclick للتفاعل مع النقر.",
+    "getElementById للوصول إلى العنصر."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "getElementById",
+     "reason": "getElementById للوصول إلى العنصر."
+    },
+    {
+     "option_index": 1,
+     "option_text": "fontSize",
+     "reason": "fontSize للحجم."
+    },
+    {
+     "option_index": 3,
+     "option_text": "onclick",
+     "reason": "onclick للتفاعل مع النقر."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما نتيجة تنفيذ document.getElementById(\"name\").textContent = \"Omar\"؟",
+   "source_pages": 197,
+   "options": [
+    "تختفي الصفحة",
+    "يتغير لون النص إلى الأزرق",
+    "يكبر حجم الخط",
+    "يتغير نص العنصر الذي يحمل id بالقيمة Omar"
+   ],
+   "correct_index": 3,
+   "answer": "يتغير نص العنصر الذي يحمل id بالقيمة Omar",
+   "explanation": [
+    "هذه نتيجة الدرس.",
+    "اللون من CSS.",
+    "الحجم من خاصية fontSize.",
+    "الصفحة تبقى معروضة."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تختفي الصفحة",
+     "reason": "الصفحة تبقى معروضة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "يتغير لون النص إلى الأزرق",
+     "reason": "الخيار «يتغير لون النص إلى الأزرق» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يكبر حجم الخط",
+     "reason": "الحجم من خاصية fontSize."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يحدد العنصر المطلوب في document.getElementById؟",
+   "source_pages": 196,
+   "options": [
+    "قيمة id الموجودة في وسم HTML",
+    "حجم خط العنصر",
+    "ترتيب العنصر في الصفحة",
+    "لون العنصر"
+   ],
+   "correct_index": 0,
+   "answer": "قيمة id الموجودة في وسم HTML",
+   "explanation": [
+    "هذا نص الدرس.",
+    "اللون من CSS.",
+    "الحجم من style.",
+    "الترتيب لا يحدد الوصول."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "حجم خط العنصر",
+     "reason": "الحجم من style."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ترتيب العنصر في الصفحة",
+     "reason": "الترتيب لا يحدد الوصول."
+    },
+    {
+     "option_index": 3,
+     "option_text": "لون العنصر",
+     "reason": "الخيار «لون العنصر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الوسم المستخدم لإضافة زر في صفحة الدرس؟",
+   "source_pages": 198,
+   "options": [
+    "<p>",
+    "<button>",
+    "<h1>",
+    "<link>"
+   ],
+   "correct_index": 1,
+   "answer": "<button>",
+   "explanation": [
+    "هذا وسم الزر في الكود.",
+    "p وسم فقرة.",
+    "h1 وسم عنوان.",
+    "link يربط ملف التصميم."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "<p>",
+     "reason": "الخيار «<p>» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "<h1>",
+     "reason": "الخيار «<h1>» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "<link>",
+     "reason": "link يربط ملف التصميم."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يحدث عند الضغط على الزر في مثال تغيير النص؟",
+   "source_pages": 198,
+   "options": [
+    "تُغلق الصفحة",
+    "يُضاف عنصر جديد",
+    "يتغير الاسم فورًا",
+    "يتغير لون الخلفية"
+   ],
+   "correct_index": 2,
+   "answer": "يتغير الاسم فورًا",
+   "explanation": [
+    "هذه نتيجة الدرس.",
+    "لون الخلفية في درس لاحق.",
+    "الصفحة تبقى مفتوحة.",
+    "الإضافة ليست من المثال."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تُغلق الصفحة",
+     "reason": "الصفحة تبقى مفتوحة."
+    },
+    {
+     "option_index": 1,
+     "option_text": "يُضاف عنصر جديد",
+     "reason": "الإضافة ليست من المثال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "يتغير لون الخلفية",
+     "reason": "لون الخلفية في درس لاحق."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الخاصية التي تُستخدم لتنفيذ كود عند النقر على الزر؟",
+   "source_pages": 198,
+   "options": [
+    "fontSize",
+    "getElementById",
+    "textContent",
+    "onclick"
+   ],
+   "correct_index": 3,
+   "answer": "onclick",
+   "explanation": [
+    "هذا نص الكود في الدرس.",
+    "textContent للنص.",
+    "fontSize للحجم.",
+    "getElementById للوصول."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "fontSize",
+     "reason": "fontSize للحجم."
+    },
+    {
+     "option_index": 1,
+     "option_text": "getElementById",
+     "reason": "getElementById للوصول."
+    },
+    {
+     "option_index": 2,
+     "option_text": "textContent",
+     "reason": "textContent للنص."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما نتيجة الكود text.style.fontSize = 50 + \"px\"؟",
+   "source_pages": 199,
+   "options": [
+    "يصبح حجم خط النص أكبر",
+    "يتغير نص العنصر",
+    "يختفي الزر",
+    "يتغير لون النص"
+   ],
+   "correct_index": 0,
+   "answer": "يصبح حجم خط النص أكبر",
+   "explanation": [
+    "هذه نتيجة الدرس.",
+    "اللون خاصية أخرى.",
+    "النص يبقى كما هو.",
+    "الزر يبقى معروضًا."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "يتغير نص العنصر",
+     "reason": "النص يبقى كما هو."
+    },
+    {
+     "option_index": 2,
+     "option_text": "يختفي الزر",
+     "reason": "الزر يبقى معروضًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "يتغير لون النص",
+     "reason": "اللون خاصية أخرى."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يحدده const في كود الدرس؟",
+   "source_pages": 198,
+   "options": [
+    "لون النص",
+    "متغيرًا يحمل عنصرًا من الصفحة",
+    "حجم الخط",
+    "ملف التصميم"
+   ],
+   "correct_index": 1,
+   "answer": "متغيرًا يحمل عنصرًا من الصفحة",
+   "explanation": [
+    "هذا دور const في الكود.",
+    "اللون من style.",
+    "الحجم من fontSize.",
+    "ملف التصميم من link."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لون النص",
+     "reason": "اللون من style."
+    },
+    {
+     "option_index": 2,
+     "option_text": "حجم الخط",
+     "reason": "الحجم من fontSize."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ملف التصميم",
+     "reason": "ملف التصميم من link."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما العنصر الذي يحدده الكود document.getElementById(\"btn\")؟",
+   "source_pages": 198,
+   "options": [
+    "الفقرة",
+    "العنوان",
+    "الزر",
+    "ملف التصميم"
+   ],
+   "correct_index": 2,
+   "answer": "الزر",
+   "explanation": [
+    "btn هو معرّف الزر في الكود.",
+    "الفقرة معرّفها name.",
+    "العنوان معرّفه name في مثال آخر.",
+    "ملف التصميم ليس عنصرًا."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الفقرة",
+     "reason": "الفقرة معرّفها name."
+    },
+    {
+     "option_index": 1,
+     "option_text": "العنوان",
+     "reason": "العنوان معرّفه name في مثال آخر."
+    },
+    {
+     "option_index": 3,
+     "option_text": "ملف التصميم",
+     "reason": "ملف التصميم ليس عنصرًا."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "لماذا تُستخدم لغة JavaScript مع HTML في الصفحة؟",
+   "source_pages": 196,
+   "options": [
+    "لترميز الأحرف",
+    "لبناء الهيكل الإنشائي",
+    "لتحديد نوع الخط",
+    "لجعل الصفحة تستجيب لإجراءات المستخدم وتتغير"
+   ],
+   "correct_index": 3,
+   "answer": "لجعل الصفحة تستجيب لإجراءات المستخدم وتتغير",
+   "explanation": [
+    "هذا هدف الدمج في الدرس.",
+    "الهيكل من HTML.",
+    "الخط من CSS.",
+    "الترميز من meta."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لترميز الأحرف",
+     "reason": "الترميز من meta."
+    },
+    {
+     "option_index": 1,
+     "option_text": "لبناء الهيكل الإنشائي",
+     "reason": "الهيكل من HTML."
+    },
+    {
+     "option_index": 2,
+     "option_text": "لتحديد نوع الخط",
+     "reason": "الخيار «لتحديد نوع الخط» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يعرضه الزر Change Text في المثال؟",
+   "source_pages": 198,
+   "options": [
+    "زرًا يغير النص عند النقر",
+    "زرًا يغير حجم الخط",
+    "زرًا يغير لون الخلفية",
+    "زرًا يحذف الصفحة"
+   ],
+   "correct_index": 0,
+   "answer": "زرًا يغير النص عند النقر",
+   "explanation": [
+    "هذا نص الزر في الدرس.",
+    "تغيير الحجم زر آخر.",
+    "لون الخلفية ليس من المثال.",
+    "الحذف ليس من المثال."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "زرًا يغير حجم الخط",
+     "reason": "تغيير الحجم زر آخر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "زرًا يغير لون الخلفية",
+     "reason": "لون الخلفية ليس من المثال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "زرًا يحذف الصفحة",
+     "reason": "الحذف ليس من المثال."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يعرضه الزر Change Size في المثال؟",
+   "source_pages": 199,
+   "options": [
+    "زرًا يغير النص",
+    "زرًا يجعل حجم خط الاسم أكبر عند النقر",
+    "زرًا يغير لون النص",
+    "زرًا يضيف فقرة"
+   ],
+   "correct_index": 1,
+   "answer": "زرًا يجعل حجم خط الاسم أكبر عند النقر",
+   "explanation": [
+    "هذا نص الزر في الدرس.",
+    "تغيير النص زر آخر.",
+    "اللون ليس من هذا المثال.",
+    "الإضافة من جرب بنفسك."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "زرًا يغير النص",
+     "reason": "تغيير النص زر آخر."
+    },
+    {
+     "option_index": 2,
+     "option_text": "زرًا يغير لون النص",
+     "reason": "اللون ليس من هذا المثال."
+    },
+    {
+     "option_index": 3,
+     "option_text": "زرًا يضيف فقرة",
+     "reason": "الإضافة من جرب بنفسك."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي مما يلي يصف العلاقة بين id وgetElementById؟",
+   "source_pages": 196,
+   "options": [
+    "id تُغير حجم الخط",
+    "id تبحث عن الدالة",
+    "getElementById تبحث عن العنصر بقيمة id",
+    "getElementById تحدد لون العنصر"
+   ],
+   "correct_index": 2,
+   "answer": "getElementById تبحث عن العنصر بقيمة id",
+   "explanation": [
+    "هذا ما يوضحه الكود.",
+    "id معرّف لا دالة بحث.",
+    "اللون من style.",
+    "الحجم من fontSize."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "id تُغير حجم الخط",
+     "reason": "الحجم من fontSize."
+    },
+    {
+     "option_index": 1,
+     "option_text": "id تبحث عن الدالة",
+     "reason": "id معرّف لا دالة بحث."
+    },
+    {
+     "option_index": 3,
+     "option_text": "getElementById تحدد لون العنصر",
+     "reason": "اللون من style."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "ما الذي يطلبه «جرِّب بنفسك» أولًا؟",
+   "source_pages": 200,
+   "options": [
+    "إنشاء صفحة إخبارية",
+    "توليد اختبار عن مصر",
+    "تغيير اسم المحادثة",
+    "جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر"
+   ],
+   "correct_index": 3,
+   "answer": "جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر",
+   "explanation": [
+    "هذا أول مطلب في الدرس.",
+    "الصفحة الإخبارية في درس لاحق.",
+    "الاختبار في الدرس الأول.",
+    "تغيير الاسم في درس لاحق."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "إنشاء صفحة إخبارية",
+     "reason": "الصفحة الإخبارية في درس لاحق."
+    },
+    {
+     "option_index": 1,
+     "option_text": "توليد اختبار عن مصر",
+     "reason": "الاختبار في الدرس الأول."
+    },
+    {
+     "option_index": 2,
+     "option_text": "تغيير اسم المحادثة",
+     "reason": "تغيير الاسم في درس لاحق."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الذي يطلبه «تمرين» في الدرس؟",
+   "source_pages": 200,
+   "options": [
+    "جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة",
+    "إضافة زر جديد فقط",
+    "حذف عنصر من الصفحة",
+    "تغيير حجم الخط مرة واحدة"
+   ],
+   "correct_index": 0,
+   "answer": "جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة",
+   "explanation": [
+    "هذا نص التمرين.",
+    "التمرين يطلب تبادل الألوان.",
+    "إضافة زر ليست المطلوب.",
+    "الحذف ليس مطلوبًا."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "إضافة زر جديد فقط",
+     "reason": "إضافة زر ليست المطلوب."
+    },
+    {
+     "option_index": 2,
+     "option_text": "حذف عنصر من الصفحة",
+     "reason": "الحذف ليس مطلوبًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تغيير حجم الخط مرة واحدة",
+     "reason": "التمرين يطلب تبادل الألوان."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما دلالة استجابة الصفحة لإجراء المستخدم في الدرس؟",
+   "source_pages": 196,
+   "options": [
+    "أن CSS تحدد الألوان",
+    "أن JavaScript تحدث تغييرًا عند النقر على الزر",
+    "أن المتصفح يعرض الصفحة",
+    "أن HTML تبني الهيكل"
+   ],
+   "correct_index": 1,
+   "answer": "أن JavaScript تحدث تغييرًا عند النقر على الزر",
+   "explanation": [
+    "هذا دور JavaScript في الدرس.",
+    "HTML للهيكل.",
+    "CSS للتصميم.",
+    "العرض وظيفة المتصفح عمومًا."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أن CSS تحدد الألوان",
+     "reason": "الخيار «أن CSS تحدد الألوان» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "أن المتصفح يعرض الصفحة",
+     "reason": "العرض وظيفة المتصفح عمومًا."
+    },
+    {
+     "option_index": 3,
+     "option_text": "أن HTML تبني الهيكل",
+     "reason": "الخيار «أن HTML تبني الهيكل» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الفرق بين تغيير النص وتغيير الحجم في كود الدرس؟",
+   "source_pages": 199,
+   "options": [
+    "كلاهما بـ getElementById",
+    "كلاهما بـ textContent",
+    "تغيير النص بـ textContent وتغيير الحجم بـ style.fontSize",
+    "تغيير الحجم بـ textContent وتغيير النص بـ onclick"
+   ],
+   "correct_index": 2,
+   "answer": "تغيير النص بـ textContent وتغيير الحجم بـ style.fontSize",
+   "explanation": [
+    "هذا ما يوضحه الكودان.",
+    "textContent للنص فقط.",
+    "الخلط بين الخاصيتين خطأ.",
+    "getElementById للوصول فقط."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كلاهما بـ getElementById",
+     "reason": "getElementById للوصول فقط."
+    },
+    {
+     "option_index": 1,
+     "option_text": "كلاهما بـ textContent",
+     "reason": "textContent للنص فقط."
+    },
+    {
+     "option_index": 3,
+     "option_text": "تغيير الحجم بـ textContent وتغيير النص بـ onclick",
+     "reason": "الخلط بين الخاصيتين خطأ."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الذي يحدده السطر btn.onclick في الكود؟",
+   "source_pages": 198,
+   "options": [
+    "حجم الزر",
+    "لون الزر",
+    "نص الزر المعروض",
+    "الكود الذي ينفذ عند النقر على الزر"
+   ],
+   "correct_index": 3,
+   "answer": "الكود الذي ينفذ عند النقر على الزر",
+   "explanation": [
+    "هذا دور onclick.",
+    "نص الزر بين الوسمين.",
+    "الحجم من style.",
+    "اللون من CSS."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حجم الزر",
+     "reason": "الحجم من style."
+    },
+    {
+     "option_index": 1,
+     "option_text": "لون الزر",
+     "reason": "الخيار «لون الزر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "نص الزر المعروض",
+     "reason": "نص الزر بين الوسمين."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي مما يلي يعدل محتوى الفقرة نصيًا؟",
+   "source_pages": 198,
+   "options": [
+    "p.textContent = \"Omar\"",
+    "p.style.fontSize = 50",
+    "p.onclick = ...",
+    "p = document"
+   ],
+   "correct_index": 0,
+   "answer": "p.textContent = \"Omar\"",
+   "explanation": [
+    "هذا تعديل النص في الدرس.",
+    "هذا تعديل الحجم.",
+    "هذا ربط حدث.",
+    "هذا ليس تعديل محتوى."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "p.style.fontSize = 50",
+     "reason": "هذا تعديل الحجم."
+    },
+    {
+     "option_index": 2,
+     "option_text": "p.onclick = ...",
+     "reason": "الخيار «p.onclick = ...» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "p = document",
+     "reason": "هذا ليس تعديل محتوى."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "لماذا يُعد المعرّف الفريد id ضروريًا في كود JavaScript؟",
+   "source_pages": 196,
+   "options": [
+    "لأنه يحدد لون العنصر",
+    "لأنه يميز العنصر المطلوب عن غيره من العناصر",
+    "لأنه يحدد حجم الصفحة",
+    "لأنه يربط ملف CSS"
+   ],
+   "correct_index": 1,
+   "answer": "لأنه يميز العنصر المطلوب عن غيره من العناصر",
+   "explanation": [
+    "هذا معنى كونه فريدًا في الدرس.",
+    "اللون من CSS.",
+    "الحجم من style.",
+    "ربط CSS بالسطر link."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لأنه يحدد لون العنصر",
+     "reason": "الخيار «لأنه يحدد لون العنصر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لأنه يحدد حجم الصفحة",
+     "reason": "الحجم من style."
+    },
+    {
+     "option_index": 3,
+     "option_text": "لأنه يربط ملف CSS",
+     "reason": "ربط CSS بالسطر link."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الذي يحدث للنص إذا غُيّر حجم خطه بـ fontSize؟",
+   "source_pages": 199,
+   "options": [
+    "يتغير نصه إلى Omar",
+    "يتغير لونه إلى الأزرق",
+    "يبقى نصه كما هو ويتغير حجمه فقط",
+    "يُحذف من الصفحة"
+   ],
+   "correct_index": 2,
+   "answer": "يبقى نصه كما هو ويتغير حجمه فقط",
+   "explanation": [
+    "هذا ما يوضحه الكود.",
+    "تغيير النص بـ textContent.",
+    "اللون خاصية أخرى.",
+    "النص يبقى معروضًا."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يتغير نصه إلى Omar",
+     "reason": "تغيير النص بـ textContent."
+    },
+    {
+     "option_index": 1,
+     "option_text": "يتغير لونه إلى الأزرق",
+     "reason": "اللون خاصية أخرى."
+    },
+    {
+     "option_index": 3,
+     "option_text": "يُحذف من الصفحة",
+     "reason": "النص يبقى معروضًا."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "ما الذي يجب أن يطابقه معرّف العنصر في كود JavaScript مع كود HTML؟",
+   "source_pages": 196,
+   "options": [
+    "لون العنصر في CSS",
+    "حجم خط العنصر",
+    "ترتيب الوسم في الصفحة",
+    "قيمة id المكتوبة في الوسم"
+   ],
+   "correct_index": 3,
+   "answer": "قيمة id المكتوبة في الوسم",
+   "explanation": [
+    "الكود يبحث بالمعرّف نفسه.",
+    "اللون لا يدخل في البحث.",
+    "الحجم لا يدخل في البحث.",
+    "الترتيب لا يحدد العنصر."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لون العنصر في CSS",
+     "reason": "اللون لا يدخل في البحث."
+    },
+    {
+     "option_index": 1,
+     "option_text": "حجم خط العنصر",
+     "reason": "الحجم لا يدخل في البحث."
+    },
+    {
+     "option_index": 2,
+     "option_text": "ترتيب الوسم في الصفحة",
+     "reason": "الترتيب لا يحدد العنصر."
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "JavaScript لغة برمجة تعمل داخل متصفحات الويب.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا تعريفها."
+  },
+  {
+   "id": "ict1-u13-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "دمج JavaScript في الصفحة يجعلها تستجيب لإجراءات المستخدم.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "HTML تمثل التلاعب بالصفحة مثل التحريك والتكبير.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "HTML للهيكل والمحتوى، والتلاعب من JavaScript."
+  },
+  {
+   "id": "ict1-u13-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الخاصية textContent للوصول إلى المحتوى النصي داخل أي وسم.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "id محدد فريد يستخدمه كود JavaScript للوصول إلى العنصر.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الاسم في مثال الدرس تغير إلى Omar بكود JavaScript.",
+   "source_pages": 197,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذه نتيجة الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الضغط على الزر في مثال الدرس لا يغير شيئًا في الصفحة.",
+   "source_pages": 198,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الاسم يتغير فورًا."
+  },
+  {
+   "id": "ict1-u13-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الخاصية fontSize تُستخدم لتغيير حجم الخط.",
+   "source_pages": 199,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الكود."
+  },
+  {
+   "id": "ict1-u13-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "onclick تُستخدم لتنفيذ كود عند النقر على العنصر.",
+   "source_pages": 198,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذا نص الكود."
+  },
+  {
+   "id": "ict1-u13-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الخاصية textContent تغيّر لون النص.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "تحدد المحتوى النصي لا اللون."
+  },
+  {
+   "id": "ict1-u13-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يمكن تغيير حجم خط الاسم بالضغط على زر كما في الدرس.",
+   "source_pages": 199,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "هذه نتيجة الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "JavaScript تحدد ألوان الخلفيات في الدرس.",
+   "source_pages": 196,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التصميم والألوان من CSS."
+  },
+  {
+   "id": "ict1-u13-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: JavaScript لغة برمجة تعمل داخل .......... الويب.",
+   "source_pages": 196,
+   "options": [],
+   "answers": [
+    "متصفحات"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: دمج JavaScript في الصفحة يحولها إلى صفحة ..........",
+   "source_pages": 196,
+   "options": [],
+   "answers": [
+    "تفاعلية"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: تمثل HTML الهيكل والمحتوى وتمثل JavaScript ..........",
+   "source_pages": 196,
+   "options": [],
+   "answers": [
+    "التلاعب"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: الخاصية المخصصة للمحتوى النصي داخل أي وسم هي ..........",
+   "source_pages": 196,
+   "options": [],
+   "answers": [
+    "textContent"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: المحدد الفريد الذي يستخدمه كود JavaScript للوصول إلى العنصر هو ..........",
+   "source_pages": 196,
+   "options": [],
+   "answers": [
+    "id"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: في مثال الدرس يتغير الاسم من Adam إلى ..........",
+   "source_pages": 197,
+   "options": [],
+   "answers": [
+    "Omar"
+   ],
+   "explanation": "هذه نتيجة الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: الخاصية التي تنفذ كودًا عند النقر على الزر هي ..........",
+   "source_pages": 198,
+   "options": [],
+   "answers": [
+    "onclick"
+   ],
+   "explanation": "هذا نص الكود."
+  },
+  {
+   "id": "ict1-u13-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: لتغيير حجم الخط تُستخدم الخاصية style. ..........",
+   "source_pages": 199,
+   "options": [],
+   "answers": [
+    "fontSize"
+   ],
+   "explanation": "هذا نص الكود."
+  },
+  {
+   "id": "ict1-u13-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: وسم الزر في HTML هو ..........",
+   "source_pages": 198,
+   "options": [],
+   "answers": [
+    "button"
+   ],
+   "explanation": "هذا نص الكود."
+  },
+  {
+   "id": "ict1-u13-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: يُنسخ الكود ويُشغَّل في موقع ..........",
+   "source_pages": 197,
+   "options": [],
+   "answers": [
+    "WebDen"
+   ],
+   "explanation": "هذا نص الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: في مثال تغيير الحجم يصبح حجم خط الاسم ..........",
+   "source_pages": 199,
+   "options": [],
+   "answers": [
+    "أكبر"
+   ],
+   "explanation": "هذه نتيجة الدرس."
+  },
+  {
+   "id": "ict1-u13-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "أكمل: يطلب التمرين جعل لون النص يتبادل بين الأحمر و..........",
+   "source_pages": 200,
+   "options": [],
+   "answers": [
+    "الأزرق"
+   ],
+   "explanation": "هذا نص التمرين."
+  },
+  {
+   "id": "ict1-u13-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف JavaScript وبيّن فائدتها في صفحة الويب.",
+   "source_pages": 196,
+   "options": [],
+   "correct_answer": "JavaScript لغة برمجة تعمل داخل متصفحات الويب، ومن خلال دمجها في صفحات الويب يمكنك إضفاء تفاعلية على الصفحة أو إحداث تغييرات استجابةً لإجراءات المستخدم، فتصبح الصفحة تفاعلية Interactive تتغير وتستجيب لإجراءات المستخدم User Action.",
+   "rubric": [
+    {
+     "criterion": "ذكر تعريف JavaScript",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر إضفاء التفاعلية",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر الاستجابة لإجراءات المستخدم",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس ذلك."
+  },
+  {
+   "id": "ict1-u13-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "فرّق بين دور HTML ودور JavaScript في الصفحة.",
+   "source_pages": 196,
+   "options": [],
+   "correct_answer": "HTML تمثل الهيكل والمحتوى Structure and Content مثل العناوين والنص، أما JavaScript فتمثل التلاعب Manipulation مثل التحريك والتكبير والتغيير، فالصفحة تُبنى بـ HTML ثم تُغيَّر عناصرها بـ JavaScript.",
+   "rubric": [
+    {
+     "criterion": "ذكر دور HTML",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر دور JavaScript",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر العلاقة بينهما",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس ذلك."
+  },
+  {
+   "id": "ict1-u13-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح دور id والخاصية textContent.",
+   "source_pages": 196,
+   "options": [],
+   "correct_answer": "يُحدد الوسم في HTML بمحدد فريد id، ويستخدم كود JavaScript هذا الـ id للوصول إلى ذلك العنصر وتغيير النص الموجود بداخله، والخاصية textContent هي الأداة المستخدمة خصيصًا لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم.",
+   "rubric": [
+    {
+     "criterion": "ذكر دور id",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الوصول إلى العنصر",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر دور textContent",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس ذلك."
+  },
+  {
+   "id": "ict1-u13-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح مثال تغيير الاسم إلى Omar.",
+   "source_pages": 197,
+   "options": [],
+   "correct_answer": "كود HTML يجعل وسم العنوان <h1 id=\"name\">Adam</h1>، وكود JavaScript هو document.getElementById(\"name\").textContent = \"Omar\";، فالبحث يجري بالمعرّف name ثم تُحدد الخاصية textContent بالقيمة الجديدة، وبعد التشغيل في WebDen يتغير الاسم.",
+   "rubric": [
+    {
+     "criterion": "ذكر كود HTML",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر كود JavaScript",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر النتيجة",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس المثال."
+  },
+  {
+   "id": "ict1-u13-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح مثال التفاعل مع زر تغيير النص.",
+   "source_pages": 198,
+   "options": [],
+   "correct_answer": "كود HTML فيه <p id=\"name\">Adam</p> و<button id=\"btn\">Change Text</button>، وكود JavaScript يعرّف المتغيرين p وbtn بالوصول إليهما بالمعرّف، ثم يربط btn.onclick بدالة تغيّر p.textContent إلى Omar، فعند تشغيل الكود في WebDen والضغط على الزر يتغير الاسم فورًا.",
+   "rubric": [
+    {
+     "criterion": "ذكر كود HTML بالفقرة والزر",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الوصول بالمعرّف",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر ربط onclick والنتيجة",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس المثال."
+  },
+  {
+   "id": "ict1-u13-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح مثال تغيير حجم النص.",
+   "source_pages": 199,
+   "options": [],
+   "correct_answer": "الزر في هذا المثال هو <button id=\"btn\">Change Size</button>، وكود JavaScript يعرّف text بالوصول إلى العنصر بالمعرّف name ثم يربط btn.onclick بدالة تجعل text.style.fontSize = 50 + \"px\"، فعند الضغط على الزر يصبح حجم خط الاسم أكبر.",
+   "rubric": [
+    {
+     "criterion": "ذكر الزر",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الخاصية fontSize",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر النتيجة",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس المثال."
+  },
+  {
+   "id": "ict1-u13-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "لماذا تُعد JavaScript ضرورية لجعل الصفحة تفاعلية؟",
+   "source_pages": 196,
+   "options": [],
+   "correct_answer": "لأن HTML تبني الهيكل والمحتوى فقط، أما JavaScript فتستطيع الوصول إلى عناصر الصفحة بالمعرّف id وتغيير نصها بـ textContent أو تصميمها بـ style، وربط ذلك بإجراء المستخدم مثل النقر على زر عبر onclick، فتتغير الصفحة وتستجيب.",
+   "rubric": [
+    {
+     "criterion": "ذكر حدود HTML",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر أدوات JavaScript للوصول والتغيير",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر ربط الإجراء بالنقر",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس ذلك."
+  },
+  {
+   "id": "ict1-u13-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر تجارب «جرِّب بنفسك» وتمرين الدرس.",
+   "source_pages": 200,
+   "options": [],
+   "correct_answer": "يعرض «جرِّب بنفسك» جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر، وإضافة عنصر جديد للعرض وإنشاء دالة تدمج نصوص العنصرين عند النقر، ويعرض «تمرين» جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة، والكتاب لا يطبع حلولًا لهما.",
+   "rubric": [
+    {
+     "criterion": "ذكر تغيير اللون والحجم معًا",
+     "points": 2
+    },
+    {
+     "criterion": "ذكر الدمج بين عنصرين",
+     "points": 1
+    },
+    {
+     "criterion": "ذكر تمرين تبادل الألوان",
+     "points": 1
+    }
+   ],
+   "explanation": "يعرض الدرس ذلك."
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict1-u13-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما لغة JavaScript؟",
+      "source_pages": 196,
+      "options": [
+       "لغة برمجة تعمل داخل متصفحات الويب",
+       "لغة لتصميم شكل الصفحة",
+       "لغة لتخزين بيانات الموقع",
+       "لغة لبناء الهيكل الإنشائي للصفحة"
+      ],
+      "correct_index": 0,
+      "answer": "لغة برمجة تعمل داخل متصفحات الويب",
+      "explanation": [
+       "هذا تعريفها في الدرس.",
+       "هذا وصف HTML.",
+       "هذا وصف CSS.",
+       "تخزين البيانات موضوع آخر."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لغة لتصميم شكل الصفحة",
+        "reason": "الخيار «لغة لتصميم شكل الصفحة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لغة لتخزين بيانات الموقع",
+        "reason": "تخزين البيانات موضوع آخر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لغة لبناء الهيكل الإنشائي للصفحة",
+        "reason": "الخيار «لغة لبناء الهيكل الإنشائي للصفحة» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما فائدة دمج JavaScript في صفحة الويب؟",
+      "source_pages": 196,
+      "options": [
+       "بناء الهيكل الإنشائي للصفحة",
+       "إضفاء تفاعلية على الصفحة وإحداث تغييرات استجابةً لإجراءات المستخدم",
+       "تحديد ألوان الخلفيات",
+       "ربط ملف التصميم بالصفحة"
+      ],
+      "correct_index": 1,
+      "answer": "إضفاء تفاعلية على الصفحة وإحداث تغييرات استجابةً لإجراءات المستخدم",
+      "explanation": [
+       "هذا نص الدرس.",
+       "الهيكل من HTML.",
+       "الألوان من CSS.",
+       "الربط بالسطر link."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "بناء الهيكل الإنشائي للصفحة",
+        "reason": "الهيكل من HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تحديد ألوان الخلفيات",
+        "reason": "الألوان من CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ربط ملف التصميم بالصفحة",
+        "reason": "الربط بالسطر link."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ماذا يعني أن الصفحة تفاعلية Interactive؟",
+      "source_pages": 196,
+      "options": [
+       "أنها تُحفظ في ملف واحد",
+       "أنها تُعرض دون تصميم",
+       "أنها تتغير وتستجيب لإجراءات المستخدم",
+       "أنها تعمل دون متصفح"
+      ],
+      "correct_index": 2,
+      "answer": "أنها تتغير وتستجيب لإجراءات المستخدم",
+      "explanation": [
+       "هذا نص الدرس.",
+       "التصميم من CSS.",
+       "الصفحة تُعرض في المتصفح.",
+       "الحفظ في ملف واحد ليس معناه."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أنها تُحفظ في ملف واحد",
+        "reason": "الحفظ في ملف واحد ليس معناه."
+       },
+       {
+        "option_index": 1,
+        "option_text": "أنها تُعرض دون تصميم",
+        "reason": "التصميم من CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "أنها تعمل دون متصفح",
+        "reason": "الصفحة تُعرض في المتصفح."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي تمثله HTML في العلاقة مع JavaScript؟",
+      "source_pages": 196,
+      "options": [
+       "الوصول إلى عناصر الصفحة",
+       "التلاعب مثل التحريك والتكبير",
+       "الاستجابة لإجراءات المستخدم",
+       "الهيكل والمحتوى مثل العناوين والنص"
+      ],
+      "correct_index": 3,
+      "answer": "الهيكل والمحتوى مثل العناوين والنص",
+      "explanation": [
+       "هذا نص الدرس.",
+       "التلاعب من JavaScript.",
+       "الاستجابة من JavaScript.",
+       "الوصول من JavaScript."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الوصول إلى عناصر الصفحة",
+        "reason": "الوصول من JavaScript."
+       },
+       {
+        "option_index": 1,
+        "option_text": "التلاعب مثل التحريك والتكبير",
+        "reason": "التلاعب من JavaScript."
+       },
+       {
+        "option_index": 2,
+        "option_text": "الاستجابة لإجراءات المستخدم",
+        "reason": "الاستجابة من JavaScript."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي تمثله JavaScript في العلاقة مع HTML؟",
+      "source_pages": 196,
+      "options": [
+       "التلاعب مثل التحريك والتكبير والتغيير",
+       "الهيكل والمحتوى",
+       "التصميم مثل لون النص",
+       "ترميز الأحرف"
+      ],
+      "correct_index": 0,
+      "answer": "التلاعب مثل التحريك والتكبير والتغيير",
+      "explanation": [
+       "هذا نص الدرس.",
+       "الهيكل والمحتوى من HTML.",
+       "التصميم من CSS.",
+       "الترميز من meta charset."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "الهيكل والمحتوى",
+        "reason": "الهيكل والمحتوى من HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "التصميم مثل لون النص",
+        "reason": "التصميم من CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ترميز الأحرف",
+        "reason": "الترميز من meta charset."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما المعرّف id؟",
+      "source_pages": 196,
+      "options": [
+       "دالة تعرض الصفحة",
+       "محدد فريد يُستخدم للوصول إلى وسم بعينه",
+       "ملف تصميم منفصل",
+       "خاصية تعرض النص داخل الوسم"
+      ],
+      "correct_index": 1,
+      "answer": "محدد فريد يُستخدم للوصول إلى وسم بعينه",
+      "explanation": [
+       "هذا دوره في الدرس.",
+       "هذه خاصية textContent.",
+       "العرض عمل المتصفح.",
+       "ملف التصميم هو CSS."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "دالة تعرض الصفحة",
+        "reason": "العرض عمل المتصفح."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ملف تصميم منفصل",
+        "reason": "ملف التصميم هو CSS."
+       },
+       {
+        "option_index": 3,
+        "option_text": "خاصية تعرض النص داخل الوسم",
+        "reason": "هذه خاصية textContent."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الخاصية المخصصة لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم؟",
+      "source_pages": 196,
+      "options": [
+       "getElementById",
+       "fontSize",
+       "textContent",
+       "onclick"
+      ],
+      "correct_index": 2,
+      "answer": "textContent",
+      "explanation": [
+       "هذا نص الدرس.",
+       "fontSize للحجم.",
+       "onclick للتفاعل مع النقر.",
+       "getElementById للوصول إلى العنصر."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "getElementById",
+        "reason": "getElementById للوصول إلى العنصر."
+       },
+       {
+        "option_index": 1,
+        "option_text": "fontSize",
+        "reason": "fontSize للحجم."
+       },
+       {
+        "option_index": 3,
+        "option_text": "onclick",
+        "reason": "onclick للتفاعل مع النقر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما نتيجة تنفيذ document.getElementById(\"name\").textContent = \"Omar\"؟",
+      "source_pages": 197,
+      "options": [
+       "تختفي الصفحة",
+       "يتغير لون النص إلى الأزرق",
+       "يكبر حجم الخط",
+       "يتغير نص العنصر الذي يحمل id بالقيمة Omar"
+      ],
+      "correct_index": 3,
+      "answer": "يتغير نص العنصر الذي يحمل id بالقيمة Omar",
+      "explanation": [
+       "هذه نتيجة الدرس.",
+       "اللون من CSS.",
+       "الحجم من خاصية fontSize.",
+       "الصفحة تبقى معروضة."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تختفي الصفحة",
+        "reason": "الصفحة تبقى معروضة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "يتغير لون النص إلى الأزرق",
+        "reason": "الخيار «يتغير لون النص إلى الأزرق» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يكبر حجم الخط",
+        "reason": "الحجم من خاصية fontSize."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يحدد العنصر المطلوب في document.getElementById؟",
+      "source_pages": 196,
+      "options": [
+       "قيمة id الموجودة في وسم HTML",
+       "حجم خط العنصر",
+       "ترتيب العنصر في الصفحة",
+       "لون العنصر"
+      ],
+      "correct_index": 0,
+      "answer": "قيمة id الموجودة في وسم HTML",
+      "explanation": [
+       "هذا نص الدرس.",
+       "اللون من CSS.",
+       "الحجم من style.",
+       "الترتيب لا يحدد الوصول."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "حجم خط العنصر",
+        "reason": "الحجم من style."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ترتيب العنصر في الصفحة",
+        "reason": "الترتيب لا يحدد الوصول."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لون العنصر",
+        "reason": "الخيار «لون العنصر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الوسم المستخدم لإضافة زر في صفحة الدرس؟",
+      "source_pages": 198,
+      "options": [
+       "<p>",
+       "<button>",
+       "<h1>",
+       "<link>"
+      ],
+      "correct_index": 1,
+      "answer": "<button>",
+      "explanation": [
+       "هذا وسم الزر في الكود.",
+       "p وسم فقرة.",
+       "h1 وسم عنوان.",
+       "link يربط ملف التصميم."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "<p>",
+        "reason": "الخيار «<p>» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "<h1>",
+        "reason": "الخيار «<h1>» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "<link>",
+        "reason": "link يربط ملف التصميم."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يحدث عند الضغط على الزر في مثال تغيير النص؟",
+      "source_pages": 198,
+      "options": [
+       "تُغلق الصفحة",
+       "يُضاف عنصر جديد",
+       "يتغير الاسم فورًا",
+       "يتغير لون الخلفية"
+      ],
+      "correct_index": 2,
+      "answer": "يتغير الاسم فورًا",
+      "explanation": [
+       "هذه نتيجة الدرس.",
+       "لون الخلفية في درس لاحق.",
+       "الصفحة تبقى مفتوحة.",
+       "الإضافة ليست من المثال."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تُغلق الصفحة",
+        "reason": "الصفحة تبقى مفتوحة."
+       },
+       {
+        "option_index": 1,
+        "option_text": "يُضاف عنصر جديد",
+        "reason": "الإضافة ليست من المثال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "يتغير لون الخلفية",
+        "reason": "لون الخلفية في درس لاحق."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الخاصية التي تُستخدم لتنفيذ كود عند النقر على الزر؟",
+      "source_pages": 198,
+      "options": [
+       "fontSize",
+       "getElementById",
+       "textContent",
+       "onclick"
+      ],
+      "correct_index": 3,
+      "answer": "onclick",
+      "explanation": [
+       "هذا نص الكود في الدرس.",
+       "textContent للنص.",
+       "fontSize للحجم.",
+       "getElementById للوصول."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "fontSize",
+        "reason": "fontSize للحجم."
+       },
+       {
+        "option_index": 1,
+        "option_text": "getElementById",
+        "reason": "getElementById للوصول."
+       },
+       {
+        "option_index": 2,
+        "option_text": "textContent",
+        "reason": "textContent للنص."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما نتيجة الكود text.style.fontSize = 50 + \"px\"؟",
+      "source_pages": 199,
+      "options": [
+       "يصبح حجم خط النص أكبر",
+       "يتغير نص العنصر",
+       "يختفي الزر",
+       "يتغير لون النص"
+      ],
+      "correct_index": 0,
+      "answer": "يصبح حجم خط النص أكبر",
+      "explanation": [
+       "هذه نتيجة الدرس.",
+       "اللون خاصية أخرى.",
+       "النص يبقى كما هو.",
+       "الزر يبقى معروضًا."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "يتغير نص العنصر",
+        "reason": "النص يبقى كما هو."
+       },
+       {
+        "option_index": 2,
+        "option_text": "يختفي الزر",
+        "reason": "الزر يبقى معروضًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "يتغير لون النص",
+        "reason": "اللون خاصية أخرى."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يحدده const في كود الدرس؟",
+      "source_pages": 198,
+      "options": [
+       "لون النص",
+       "متغيرًا يحمل عنصرًا من الصفحة",
+       "حجم الخط",
+       "ملف التصميم"
+      ],
+      "correct_index": 1,
+      "answer": "متغيرًا يحمل عنصرًا من الصفحة",
+      "explanation": [
+       "هذا دور const في الكود.",
+       "اللون من style.",
+       "الحجم من fontSize.",
+       "ملف التصميم من link."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لون النص",
+        "reason": "اللون من style."
+       },
+       {
+        "option_index": 2,
+        "option_text": "حجم الخط",
+        "reason": "الحجم من fontSize."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ملف التصميم",
+        "reason": "ملف التصميم من link."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما العنصر الذي يحدده الكود document.getElementById(\"btn\")؟",
+      "source_pages": 198,
+      "options": [
+       "الفقرة",
+       "العنوان",
+       "الزر",
+       "ملف التصميم"
+      ],
+      "correct_index": 2,
+      "answer": "الزر",
+      "explanation": [
+       "btn هو معرّف الزر في الكود.",
+       "الفقرة معرّفها name.",
+       "العنوان معرّفه name في مثال آخر.",
+       "ملف التصميم ليس عنصرًا."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الفقرة",
+        "reason": "الفقرة معرّفها name."
+       },
+       {
+        "option_index": 1,
+        "option_text": "العنوان",
+        "reason": "العنوان معرّفه name في مثال آخر."
+       },
+       {
+        "option_index": 3,
+        "option_text": "ملف التصميم",
+        "reason": "ملف التصميم ليس عنصرًا."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "لماذا تُستخدم لغة JavaScript مع HTML في الصفحة؟",
+      "source_pages": 196,
+      "options": [
+       "لترميز الأحرف",
+       "لبناء الهيكل الإنشائي",
+       "لتحديد نوع الخط",
+       "لجعل الصفحة تستجيب لإجراءات المستخدم وتتغير"
+      ],
+      "correct_index": 3,
+      "answer": "لجعل الصفحة تستجيب لإجراءات المستخدم وتتغير",
+      "explanation": [
+       "هذا هدف الدمج في الدرس.",
+       "الهيكل من HTML.",
+       "الخط من CSS.",
+       "الترميز من meta."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لترميز الأحرف",
+        "reason": "الترميز من meta."
+       },
+       {
+        "option_index": 1,
+        "option_text": "لبناء الهيكل الإنشائي",
+        "reason": "الهيكل من HTML."
+       },
+       {
+        "option_index": 2,
+        "option_text": "لتحديد نوع الخط",
+        "reason": "الخيار «لتحديد نوع الخط» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يعرضه الزر Change Text في المثال؟",
+      "source_pages": 198,
+      "options": [
+       "زرًا يغير النص عند النقر",
+       "زرًا يغير حجم الخط",
+       "زرًا يغير لون الخلفية",
+       "زرًا يحذف الصفحة"
+      ],
+      "correct_index": 0,
+      "answer": "زرًا يغير النص عند النقر",
+      "explanation": [
+       "هذا نص الزر في الدرس.",
+       "تغيير الحجم زر آخر.",
+       "لون الخلفية ليس من المثال.",
+       "الحذف ليس من المثال."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "زرًا يغير حجم الخط",
+        "reason": "تغيير الحجم زر آخر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "زرًا يغير لون الخلفية",
+        "reason": "لون الخلفية ليس من المثال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "زرًا يحذف الصفحة",
+        "reason": "الحذف ليس من المثال."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يعرضه الزر Change Size في المثال؟",
+      "source_pages": 199,
+      "options": [
+       "زرًا يغير النص",
+       "زرًا يجعل حجم خط الاسم أكبر عند النقر",
+       "زرًا يغير لون النص",
+       "زرًا يضيف فقرة"
+      ],
+      "correct_index": 1,
+      "answer": "زرًا يجعل حجم خط الاسم أكبر عند النقر",
+      "explanation": [
+       "هذا نص الزر في الدرس.",
+       "تغيير النص زر آخر.",
+       "اللون ليس من هذا المثال.",
+       "الإضافة من جرب بنفسك."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "زرًا يغير النص",
+        "reason": "تغيير النص زر آخر."
+       },
+       {
+        "option_index": 2,
+        "option_text": "زرًا يغير لون النص",
+        "reason": "اللون ليس من هذا المثال."
+       },
+       {
+        "option_index": 3,
+        "option_text": "زرًا يضيف فقرة",
+        "reason": "الإضافة من جرب بنفسك."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي مما يلي يصف العلاقة بين id وgetElementById؟",
+      "source_pages": 196,
+      "options": [
+       "id تُغير حجم الخط",
+       "id تبحث عن الدالة",
+       "getElementById تبحث عن العنصر بقيمة id",
+       "getElementById تحدد لون العنصر"
+      ],
+      "correct_index": 2,
+      "answer": "getElementById تبحث عن العنصر بقيمة id",
+      "explanation": [
+       "هذا ما يوضحه الكود.",
+       "id معرّف لا دالة بحث.",
+       "اللون من style.",
+       "الحجم من fontSize."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "id تُغير حجم الخط",
+        "reason": "الحجم من fontSize."
+       },
+       {
+        "option_index": 1,
+        "option_text": "id تبحث عن الدالة",
+        "reason": "id معرّف لا دالة بحث."
+       },
+       {
+        "option_index": 3,
+        "option_text": "getElementById تحدد لون العنصر",
+        "reason": "اللون من style."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "ما الذي يطلبه «جرِّب بنفسك» أولًا؟",
+      "source_pages": 200,
+      "options": [
+       "إنشاء صفحة إخبارية",
+       "توليد اختبار عن مصر",
+       "تغيير اسم المحادثة",
+       "جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر"
+      ],
+      "correct_index": 3,
+      "answer": "جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر",
+      "explanation": [
+       "هذا أول مطلب في الدرس.",
+       "الصفحة الإخبارية في درس لاحق.",
+       "الاختبار في الدرس الأول.",
+       "تغيير الاسم في درس لاحق."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "إنشاء صفحة إخبارية",
+        "reason": "الصفحة الإخبارية في درس لاحق."
+       },
+       {
+        "option_index": 1,
+        "option_text": "توليد اختبار عن مصر",
+        "reason": "الاختبار في الدرس الأول."
+       },
+       {
+        "option_index": 2,
+        "option_text": "تغيير اسم المحادثة",
+        "reason": "تغيير الاسم في درس لاحق."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الذي يطلبه «تمرين» في الدرس؟",
+      "source_pages": 200,
+      "options": [
+       "جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة",
+       "إضافة زر جديد فقط",
+       "حذف عنصر من الصفحة",
+       "تغيير حجم الخط مرة واحدة"
+      ],
+      "correct_index": 0,
+      "answer": "جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة",
+      "explanation": [
+       "هذا نص التمرين.",
+       "التمرين يطلب تبادل الألوان.",
+       "إضافة زر ليست المطلوب.",
+       "الحذف ليس مطلوبًا."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "إضافة زر جديد فقط",
+        "reason": "إضافة زر ليست المطلوب."
+       },
+       {
+        "option_index": 2,
+        "option_text": "حذف عنصر من الصفحة",
+        "reason": "الحذف ليس مطلوبًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تغيير حجم الخط مرة واحدة",
+        "reason": "التمرين يطلب تبادل الألوان."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما دلالة استجابة الصفحة لإجراء المستخدم في الدرس؟",
+      "source_pages": 196,
+      "options": [
+       "أن CSS تحدد الألوان",
+       "أن JavaScript تحدث تغييرًا عند النقر على الزر",
+       "أن المتصفح يعرض الصفحة",
+       "أن HTML تبني الهيكل"
+      ],
+      "correct_index": 1,
+      "answer": "أن JavaScript تحدث تغييرًا عند النقر على الزر",
+      "explanation": [
+       "هذا دور JavaScript في الدرس.",
+       "HTML للهيكل.",
+       "CSS للتصميم.",
+       "العرض وظيفة المتصفح عمومًا."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أن CSS تحدد الألوان",
+        "reason": "الخيار «أن CSS تحدد الألوان» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أن المتصفح يعرض الصفحة",
+        "reason": "العرض وظيفة المتصفح عمومًا."
+       },
+       {
+        "option_index": 3,
+        "option_text": "أن HTML تبني الهيكل",
+        "reason": "الخيار «أن HTML تبني الهيكل» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الفرق بين تغيير النص وتغيير الحجم في كود الدرس؟",
+      "source_pages": 199,
+      "options": [
+       "كلاهما بـ getElementById",
+       "كلاهما بـ textContent",
+       "تغيير النص بـ textContent وتغيير الحجم بـ style.fontSize",
+       "تغيير الحجم بـ textContent وتغيير النص بـ onclick"
+      ],
+      "correct_index": 2,
+      "answer": "تغيير النص بـ textContent وتغيير الحجم بـ style.fontSize",
+      "explanation": [
+       "هذا ما يوضحه الكودان.",
+       "textContent للنص فقط.",
+       "الخلط بين الخاصيتين خطأ.",
+       "getElementById للوصول فقط."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كلاهما بـ getElementById",
+        "reason": "getElementById للوصول فقط."
+       },
+       {
+        "option_index": 1,
+        "option_text": "كلاهما بـ textContent",
+        "reason": "textContent للنص فقط."
+       },
+       {
+        "option_index": 3,
+        "option_text": "تغيير الحجم بـ textContent وتغيير النص بـ onclick",
+        "reason": "الخلط بين الخاصيتين خطأ."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الذي يحدده السطر btn.onclick في الكود؟",
+      "source_pages": 198,
+      "options": [
+       "حجم الزر",
+       "لون الزر",
+       "نص الزر المعروض",
+       "الكود الذي ينفذ عند النقر على الزر"
+      ],
+      "correct_index": 3,
+      "answer": "الكود الذي ينفذ عند النقر على الزر",
+      "explanation": [
+       "هذا دور onclick.",
+       "نص الزر بين الوسمين.",
+       "الحجم من style.",
+       "اللون من CSS."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "حجم الزر",
+        "reason": "الحجم من style."
+       },
+       {
+        "option_index": 1,
+        "option_text": "لون الزر",
+        "reason": "الخيار «لون الزر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "نص الزر المعروض",
+        "reason": "نص الزر بين الوسمين."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي مما يلي يعدل محتوى الفقرة نصيًا؟",
+      "source_pages": 198,
+      "options": [
+       "p.textContent = \"Omar\"",
+       "p.style.fontSize = 50",
+       "p.onclick = ...",
+       "p = document"
+      ],
+      "correct_index": 0,
+      "answer": "p.textContent = \"Omar\"",
+      "explanation": [
+       "هذا تعديل النص في الدرس.",
+       "هذا تعديل الحجم.",
+       "هذا ربط حدث.",
+       "هذا ليس تعديل محتوى."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "p.style.fontSize = 50",
+        "reason": "هذا تعديل الحجم."
+       },
+       {
+        "option_index": 2,
+        "option_text": "p.onclick = ...",
+        "reason": "الخيار «p.onclick = ...» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "p = document",
+        "reason": "هذا ليس تعديل محتوى."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "لماذا يُعد المعرّف الفريد id ضروريًا في كود JavaScript؟",
+      "source_pages": 196,
+      "options": [
+       "لأنه يحدد لون العنصر",
+       "لأنه يميز العنصر المطلوب عن غيره من العناصر",
+       "لأنه يحدد حجم الصفحة",
+       "لأنه يربط ملف CSS"
+      ],
+      "correct_index": 1,
+      "answer": "لأنه يميز العنصر المطلوب عن غيره من العناصر",
+      "explanation": [
+       "هذا معنى كونه فريدًا في الدرس.",
+       "اللون من CSS.",
+       "الحجم من style.",
+       "ربط CSS بالسطر link."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لأنه يحدد لون العنصر",
+        "reason": "الخيار «لأنه يحدد لون العنصر» لا يطابق تعريف أو حساب الدرس في هذا الموضع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لأنه يحدد حجم الصفحة",
+        "reason": "الحجم من style."
+       },
+       {
+        "option_index": 3,
+        "option_text": "لأنه يربط ملف CSS",
+        "reason": "ربط CSS بالسطر link."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الذي يحدث للنص إذا غُيّر حجم خطه بـ fontSize؟",
+      "source_pages": 199,
+      "options": [
+       "يتغير نصه إلى Omar",
+       "يتغير لونه إلى الأزرق",
+       "يبقى نصه كما هو ويتغير حجمه فقط",
+       "يُحذف من الصفحة"
+      ],
+      "correct_index": 2,
+      "answer": "يبقى نصه كما هو ويتغير حجمه فقط",
+      "explanation": [
+       "هذا ما يوضحه الكود.",
+       "تغيير النص بـ textContent.",
+       "اللون خاصية أخرى.",
+       "النص يبقى معروضًا."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يتغير نصه إلى Omar",
+        "reason": "تغيير النص بـ textContent."
+       },
+       {
+        "option_index": 1,
+        "option_text": "يتغير لونه إلى الأزرق",
+        "reason": "اللون خاصية أخرى."
+       },
+       {
+        "option_index": 3,
+        "option_text": "يُحذف من الصفحة",
+        "reason": "النص يبقى معروضًا."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "ما الذي يجب أن يطابقه معرّف العنصر في كود JavaScript مع كود HTML؟",
+      "source_pages": 196,
+      "options": [
+       "لون العنصر في CSS",
+       "حجم خط العنصر",
+       "ترتيب الوسم في الصفحة",
+       "قيمة id المكتوبة في الوسم"
+      ],
+      "correct_index": 3,
+      "answer": "قيمة id المكتوبة في الوسم",
+      "explanation": [
+       "الكود يبحث بالمعرّف نفسه.",
+       "اللون لا يدخل في البحث.",
+       "الحجم لا يدخل في البحث.",
+       "الترتيب لا يحدد العنصر."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لون العنصر في CSS",
+        "reason": "اللون لا يدخل في البحث."
+       },
+       {
+        "option_index": 1,
+        "option_text": "حجم خط العنصر",
+        "reason": "الحجم لا يدخل في البحث."
+       },
+       {
+        "option_index": 2,
+        "option_text": "ترتيب الوسم في الصفحة",
+        "reason": "الترتيب لا يحدد العنصر."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "JavaScript لغة برمجة تعمل داخل متصفحات الويب.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا تعريفها."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "دمج JavaScript في الصفحة يجعلها تستجيب لإجراءات المستخدم.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الدرس."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "HTML تمثل التلاعب بالصفحة مثل التحريك والتكبير.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "HTML للهيكل والمحتوى، والتلاعب من JavaScript."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الخاصية textContent للوصول إلى المحتوى النصي داخل أي وسم.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "id محدد فريد يستخدمه كود JavaScript للوصول إلى العنصر.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الاسم في مثال الدرس تغير إلى Omar بكود JavaScript.",
+      "source_pages": 197,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه نتيجة الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الضغط على الزر في مثال الدرس لا يغير شيئًا في الصفحة.",
+      "source_pages": 198,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الاسم يتغير فورًا."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الخاصية fontSize تُستخدم لتغيير حجم الخط.",
+      "source_pages": 199,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الكود."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "onclick تُستخدم لتنفيذ كود عند النقر على العنصر.",
+      "source_pages": 198,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذا نص الكود."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الخاصية textContent تغيّر لون النص.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "تحدد المحتوى النصي لا اللون."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن تغيير حجم خط الاسم بالضغط على زر كما في الدرس.",
+      "source_pages": 199,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "هذه نتيجة الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "JavaScript تحدد ألوان الخلفيات في الدرس.",
+      "source_pages": 196,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التصميم والألوان من CSS."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: JavaScript لغة برمجة تعمل داخل .......... الويب.",
+      "source_pages": 196,
+      "options": [],
+      "answers": [
+       "متصفحات"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: دمج JavaScript في الصفحة يحولها إلى صفحة ..........",
+      "source_pages": 196,
+      "options": [],
+      "answers": [
+       "تفاعلية"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: تمثل HTML الهيكل والمحتوى وتمثل JavaScript ..........",
+      "source_pages": 196,
+      "options": [],
+      "answers": [
+       "التلاعب"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: الخاصية المخصصة للمحتوى النصي داخل أي وسم هي ..........",
+      "source_pages": 196,
+      "options": [],
+      "answers": [
+       "textContent"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: المحدد الفريد الذي يستخدمه كود JavaScript للوصول إلى العنصر هو ..........",
+      "source_pages": 196,
+      "options": [],
+      "answers": [
+       "id"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: في مثال الدرس يتغير الاسم من Adam إلى ..........",
+      "source_pages": 197,
+      "options": [],
+      "answers": [
+       "Omar"
+      ],
+      "explanation": "هذه نتيجة الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: الخاصية التي تنفذ كودًا عند النقر على الزر هي ..........",
+      "source_pages": 198,
+      "options": [],
+      "answers": [
+       "onclick"
+      ],
+      "explanation": "هذا نص الكود."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: لتغيير حجم الخط تُستخدم الخاصية style. ..........",
+      "source_pages": 199,
+      "options": [],
+      "answers": [
+       "fontSize"
+      ],
+      "explanation": "هذا نص الكود."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: وسم الزر في HTML هو ..........",
+      "source_pages": 198,
+      "options": [],
+      "answers": [
+       "button"
+      ],
+      "explanation": "هذا نص الكود."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: يُنسخ الكود ويُشغَّل في موقع ..........",
+      "source_pages": 197,
+      "options": [],
+      "answers": [
+       "WebDen"
+      ],
+      "explanation": "هذا نص الدرس."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-u13-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-u13-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: في مثال تغيير الحجم يصبح حجم خط الاسم ..........",
+      "source_pages": 199,
+      "options": [],
+      "answers": [
+       "أكبر"
+      ],
+      "explanation": "هذه نتيجة الدرس."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "أكمل: يطلب التمرين جعل لون النص يتبادل بين الأحمر و..........",
+      "source_pages": 200,
+      "options": [],
+      "answers": [
+       "الأزرق"
+      ],
+      "explanation": "هذا نص التمرين."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف JavaScript وبيّن فائدتها في صفحة الويب.",
+      "source_pages": 196,
+      "options": [],
+      "correct_answer": "JavaScript لغة برمجة تعمل داخل متصفحات الويب، ومن خلال دمجها في صفحات الويب يمكنك إضفاء تفاعلية على الصفحة أو إحداث تغييرات استجابةً لإجراءات المستخدم، فتصبح الصفحة تفاعلية Interactive تتغير وتستجيب لإجراءات المستخدم User Action.",
+      "rubric": [
+       {
+        "criterion": "ذكر تعريف JavaScript",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر إضفاء التفاعلية",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر الاستجابة لإجراءات المستخدم",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس ذلك."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "فرّق بين دور HTML ودور JavaScript في الصفحة.",
+      "source_pages": 196,
+      "options": [],
+      "correct_answer": "HTML تمثل الهيكل والمحتوى Structure and Content مثل العناوين والنص، أما JavaScript فتمثل التلاعب Manipulation مثل التحريك والتكبير والتغيير، فالصفحة تُبنى بـ HTML ثم تُغيَّر عناصرها بـ JavaScript.",
+      "rubric": [
+       {
+        "criterion": "ذكر دور HTML",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر دور JavaScript",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر العلاقة بينهما",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس ذلك."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح دور id والخاصية textContent.",
+      "source_pages": 196,
+      "options": [],
+      "correct_answer": "يُحدد الوسم في HTML بمحدد فريد id، ويستخدم كود JavaScript هذا الـ id للوصول إلى ذلك العنصر وتغيير النص الموجود بداخله، والخاصية textContent هي الأداة المستخدمة خصيصًا لتحديد أو الوصول إلى المحتوى النصي داخل أي وسم.",
+      "rubric": [
+       {
+        "criterion": "ذكر دور id",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الوصول إلى العنصر",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر دور textContent",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس ذلك."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح مثال تغيير الاسم إلى Omar.",
+      "source_pages": 197,
+      "options": [],
+      "correct_answer": "كود HTML يجعل وسم العنوان <h1 id=\"name\">Adam</h1>، وكود JavaScript هو document.getElementById(\"name\").textContent = \"Omar\";، فالبحث يجري بالمعرّف name ثم تُحدد الخاصية textContent بالقيمة الجديدة، وبعد التشغيل في WebDen يتغير الاسم.",
+      "rubric": [
+       {
+        "criterion": "ذكر كود HTML",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر كود JavaScript",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر النتيجة",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس المثال."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح مثال التفاعل مع زر تغيير النص.",
+      "source_pages": 198,
+      "options": [],
+      "correct_answer": "كود HTML فيه <p id=\"name\">Adam</p> و<button id=\"btn\">Change Text</button>، وكود JavaScript يعرّف المتغيرين p وbtn بالوصول إليهما بالمعرّف، ثم يربط btn.onclick بدالة تغيّر p.textContent إلى Omar، فعند تشغيل الكود في WebDen والضغط على الزر يتغير الاسم فورًا.",
+      "rubric": [
+       {
+        "criterion": "ذكر كود HTML بالفقرة والزر",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الوصول بالمعرّف",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر ربط onclick والنتيجة",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس المثال."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح مثال تغيير حجم النص.",
+      "source_pages": 199,
+      "options": [],
+      "correct_answer": "الزر في هذا المثال هو <button id=\"btn\">Change Size</button>، وكود JavaScript يعرّف text بالوصول إلى العنصر بالمعرّف name ثم يربط btn.onclick بدالة تجعل text.style.fontSize = 50 + \"px\"، فعند الضغط على الزر يصبح حجم خط الاسم أكبر.",
+      "rubric": [
+       {
+        "criterion": "ذكر الزر",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الخاصية fontSize",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر النتيجة",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس المثال."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "لماذا تُعد JavaScript ضرورية لجعل الصفحة تفاعلية؟",
+      "source_pages": 196,
+      "options": [],
+      "correct_answer": "لأن HTML تبني الهيكل والمحتوى فقط، أما JavaScript فتستطيع الوصول إلى عناصر الصفحة بالمعرّف id وتغيير نصها بـ textContent أو تصميمها بـ style، وربط ذلك بإجراء المستخدم مثل النقر على زر عبر onclick، فتتغير الصفحة وتستجيب.",
+      "rubric": [
+       {
+        "criterion": "ذكر حدود HTML",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر أدوات JavaScript للوصول والتغيير",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر ربط الإجراء بالنقر",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس ذلك."
+     }
+    },
+    {
+     "question_id": "ict1-u13-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "ict1-u13-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر تجارب «جرِّب بنفسك» وتمرين الدرس.",
+      "source_pages": 200,
+      "options": [],
+      "correct_answer": "يعرض «جرِّب بنفسك» جعل لون النص وحجمه يتغيران معًا عند الضغط على الزر، وإضافة عنصر جديد للعرض وإنشاء دالة تدمج نصوص العنصرين عند النقر، ويعرض «تمرين» جعل لون النص يتبادل بين الأحمر والأزرق في كل ضغطة، والكتاب لا يطبع حلولًا لهما.",
+      "rubric": [
+       {
+        "criterion": "ذكر تغيير اللون والحجم معًا",
+        "points": 2
+       },
+       {
+        "criterion": "ذكر الدمج بين عنصرين",
+        "points": 1
+       },
+       {
+        "criterion": "ذكر تمرين تبادل الألوان",
+        "points": 1
+       }
+      ],
+      "explanation": "يعرض الدرس ذلك."
+     }
+    }
+   ]
+  }
+ ]
+}
