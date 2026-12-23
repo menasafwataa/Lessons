@@ -1,0 +1,38 @@
+import json,glob,re,hashlib,collections,sys,os
+LEVEL=sys.argv[1]; ROOT='content'
+TASH=re.compile(r'[\u064B-\u0652\u0670\u0640]')
+def norm(s):
+    t=TASH.sub('',str(s or '')).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
+    t=re.sub(r'[«»،,:;.!؟?…"\'’‘“”]',' ',t); t=re.sub(r'(?<=\d),(?=\d{3}\b)','',t)
+    return re.sub(r'\s+',' ',t).strip().lower()
+def ans_text(q):
+    a=q.get('answer')
+    if isinstance(a,str) and a.strip(): return norm(a)
+    o=q.get('options') or []; ci=q.get('correct_index')
+    if isinstance(ci,int) and 0<=ci<len(o): return norm(o[ci])
+    return ''
+def key(q):
+    o=tuple(sorted(norm(str(x)) for x in (q.get('options') or [])))
+    return hashlib.sha1((norm(q.get('question',''))+'\x1f'+'\u001e'.join(o)+'\x1f'+ans_text(q)+'\x1f'+str(q.get('image') or '')).encode()).hexdigest()
+files=[f for f in glob.glob(f'{ROOT}/eg/{LEVEL}/*/term*/*.json') if not f.endswith('-extra.json') and 'past-exams' not in f and not f.endswith('term1.json') and not f.endswith('term2.json')]
+dupb=dupe=0; bad=[]; minb=10**9; badcnt=[]
+for f in files:
+    j=json.load(open(f,encoding='utf-8')); ep=f.replace('.json','-extra.json')
+    docs=[j]+([json.load(open(ep,encoding='utf-8'))] if os.path.exists(ep) else [])
+    bank=[q for d in docs for q in (d.get('questions') or []) if isinstance(q,dict)]
+    ks=[key(q) for q in bank]; dupb+=len(ks)-len(set(ks)); minb=min(minb,len(ks))
+    if len(ks)<60: badcnt.append((f,len(ks)))
+    seen=set()
+    for d in docs:
+        for e in (d.get('exams') or []):
+            items=[it for it in (e.get('questions') or []) if isinstance(it,dict) and isinstance(it.get('question'),dict)]
+            if len(items)!=10: bad.append((f,'exam items',len(items)))
+            for it in items:
+                k=key(it['question'])
+                if k in seen: dupe+=1
+                else: seen.add(k)
+    n_ex=sum(len(d.get('exams') or []) for d in docs)
+    if n_ex!=10: bad.append((f,'exams',n_ex))
+print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)}")
+if bad[:3]: print("  e.g.",bad[:3])
+if badcnt[:3]: print("  <60:",badcnt[:3])
