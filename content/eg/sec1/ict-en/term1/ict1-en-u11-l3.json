@@ -1,0 +1,3775 @@
+{
+ "id": "ict1-en-u11-l3",
+ "unit": "ict1-en-u11",
+ "order": 3,
+ "type": "درس",
+ "title": "Simulations [2]",
+ "concept": "Random numbers and the SUM, IF and RAND functions of spreadsheet software, the Monte Carlo method for solving problems with random numbers in probabilistic models, and the simulation that approximates pi from the ratio of points inside a quarter circle.",
+ "objectives": [
+  "Explain random numbers and the SUM, IF and RAND functions.",
+  "Explain the Monte Carlo method.",
+  "Explain the simulation that approximates pi.",
+  "Calculate an approximate value of pi from the ratio."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec1/ict-en/term1/ict1-en-u11-l3.json",
+ "page_book": "149-152",
+ "source_pages": "pages 149-152 of Information and Communications Technology, First Year Secondary, Term 1",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 149,
+   "body": [
+    "Lesson 11-3 \"Simulations [2]\" runs from page 149 to page 152 of the book.",
+    "The lesson explains random numbers and the spreadsheet functions used with them.",
+    "It explains the Monte Carlo method for probabilistic models.",
+    "It ends with the simulation that approximates the value of pi and its objective."
+   ]
+  },
+  {
+   "heading": "Random numbers and the SUM and IF functions",
+   "page": 149,
+   "body": [
+    "A random number is a number that can appear with equal probability within a certain range.",
+    "The SUM function, written with a range from range1 to range2, calculates the sum for that cell range.",
+    "The IF function takes a logical expression, a value if true and a value if false, and displays the value for value_if_true when the logical expression is true and the value for value_if_false when it is not.",
+    "For example, the formula If(A2 greater than or equal to 70, Pass, Fail) displays Pass if the score is 70 or above and otherwise displays Fail."
+   ]
+  },
+  {
+   "heading": "The RAND function",
+   "page": 149,
+   "body": [
+    "The RAND function, written as =RAND(), generates a random number between 0 and 1.",
+    "It is used to place random points in the simulation of the approximate value of pi."
+   ]
+  },
+  {
+   "heading": "The Monte Carlo method",
+   "page": 149,
+   "body": [
+    "The Monte Carlo method is a method for solving problems by using random numbers in probabilistic models."
+   ]
+  },
+  {
+   "heading": "The simulation of the approximate value of pi",
+   "page": 149,
+   "body": [
+    "The first step is to use the RAND function to randomly generate 100 points, written as N, where both the X and Y coordinates are between 0 and 1.",
+    "The second step is to count the number n of points that lie within a quadrant of the circle.",
+    "The ratio of n to N is about 1 to 4, so pi is approximately 4n divided by N.",
+    "In the example the value of X squared plus Y squared is found for each point, the IF function returns 1 when that value is 1 or less and 0 otherwise, the SUM function divides the total by 100 to give the probability of a point being inside the circle, and multiplying by 4 gives the approximate value of pi, such as 3.200 in the first row.",
+    "The accuracy of the approximation of the value of pi increases as the number of points placed within the square increases."
+   ]
+  },
+  {
+   "heading": "The objective of the simulation and the Warm Up answers",
+   "page": 150,
+   "body": [
+    "The objective of the simulation is to approximate pi using random numbers without measuring the circle's circumference and diameter, by drawing random points inside a square and calculating the ratio of the points inside a quarter circle.",
+    "The Warm Up asks whether the model is deterministic or probabilistic, and the book answers that it is a probabilistic model.",
+    "It asks for the term of the method that solves problems using random numbers, and the book answers the Monte Carlo method.",
+    "It asks for the formulas in four cells, and the book answers that B3 is =RAND(), E3 is =IF(D3 less than or equal to 1, 1, 0), G3 is =SUM(E3:E102)/100 and H3 is =G3*4.",
+    "It also asks for the approximate value of pi when 750 of 1,000 points fall inside the quadrant, and the book answers that 750 divided by 1,000 multiplied by 4 gives 3."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 150,
+   "body": [
+    "We learned that a random number can appear with equal probability within a certain range, that the SUM function adds a cell range, that the IF function displays one value or another according to a logical expression, and that =RAND() generates a random number between 0 and 1.",
+    "We learned that the Monte Carlo method solves problems by using random numbers in probabilistic models.",
+    "We learned that the simulation generates 100 random points with coordinates between 0 and 1, counts the points inside the quadrant, and uses the fact that n to N is about 1 to 4 so that pi is approximately 4n divided by N, and that the accuracy increases with the number of points.",
+    "We learned that the objective is to approximate pi without measuring the circumference and the diameter, as in the Warm Up where 750 points of 1,000 give the value 3."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ict1-en-u11-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What is a random number?",
+   "source_pages": 149,
+   "options": [
+    "A number that can appear with equal probability within a certain range",
+    "A number fixed by the user",
+    "A number larger than one only",
+    "A number that always repeats in order"
+   ],
+   "correct_index": 0,
+   "answer": "A number that can appear with equal probability within a certain range",
+   "explanation": [
+    "This is the definition in the lesson.",
+    "Equal probability does not mean a fixed order.",
+    "The number is generated, not fixed.",
+    "The range is between 0 and 1 for RAND."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "A number fixed by the user",
+     "reason": "The number is generated, not fixed."
+    },
+    {
+     "option_index": 2,
+     "option_text": "A number larger than one only",
+     "reason": "The range is between 0 and 1 for RAND."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A number that always repeats in order",
+     "reason": "Equal probability does not mean a fixed order."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What does the SUM function do?",
+   "source_pages": 149,
+   "options": [
+    "It multiplies the cells",
+    "It calculates the sum for a cell range",
+    "It generates a random number",
+    "It displays a value according to a condition"
+   ],
+   "correct_index": 1,
+   "answer": "It calculates the sum for a cell range",
+   "explanation": [
+    "This is the function in the lesson.",
+    "That is RAND.",
+    "That is IF.",
+    "Multiplication is not the SUM function."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "It multiplies the cells",
+     "reason": "Multiplication is not the SUM function."
+    },
+    {
+     "option_index": 2,
+     "option_text": "It generates a random number",
+     "reason": "The option \"It generates a random number\" does not match the definition or statement of the lesson here"
+    },
+    {
+     "option_index": 3,
+     "option_text": "It displays a value according to a condition",
+     "reason": "The option \"It displays a value according to a condition\" does not match the definition or statement of the lesson here"
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What does the IF function display?",
+   "source_pages": 149,
+   "options": [
+    "The sum of a range",
+    "A random number between 0 and 1",
+    "The value for value_if_true when the logical expression is true and value_if_false when it is not",
+    "The average of the cells"
+   ],
+   "correct_index": 2,
+   "answer": "The value for value_if_true when the logical expression is true and value_if_false when it is not",
+   "explanation": [
+    "This is the function in the lesson.",
+    "That is SUM.",
+    "That is RAND.",
+    "The average is not described."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "The sum of a range",
+     "reason": "The option \"The sum of a range\" does not match the definition or statement of the lesson here"
+    },
+    {
+     "option_index": 1,
+     "option_text": "A random number between 0 and 1",
+     "reason": "The option \"A random number between 0 and 1\" does not match the definition or statement of the lesson here"
+    },
+    {
+     "option_index": 3,
+     "option_text": "The average of the cells",
+     "reason": "The average is not described."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the example, what does the formula in cell B2 display when the score is 80?",
+   "source_pages": 149,
+   "options": [
+    "Fail",
+    "80",
+    "70",
+    "Pass"
+   ],
+   "correct_index": 3,
+   "answer": "Pass",
+   "explanation": [
+    "The score is 70 or above, so it passes.",
+    "Fail appears below 70.",
+    "The formula displays text, not the score.",
+    "Seventy is the threshold."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Fail",
+     "reason": "Fail appears below 70."
+    },
+    {
+     "option_index": 1,
+     "option_text": "80",
+     "reason": "The formula displays text, not the score."
+    },
+    {
+     "option_index": 2,
+     "option_text": "70",
+     "reason": "Seventy is the threshold."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What does the formula =RAND() generate?",
+   "source_pages": 149,
+   "options": [
+    "A random number between 0 and 1",
+    "A random number between 1 and 100",
+    "A random letter",
+    "A fixed number"
+   ],
+   "correct_index": 0,
+   "answer": "A random number between 0 and 1",
+   "explanation": [
+    "This is the function in the lesson.",
+    "The range is 0 to 1.",
+    "Letters are not generated.",
+    "The value changes each time."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "A random number between 1 and 100",
+     "reason": "The range is 0 to 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "A random letter",
+     "reason": "Letters are not generated."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A fixed number",
+     "reason": "The value changes each time."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What is the Monte Carlo method?",
+   "source_pages": 149,
+   "options": [
+    "A method for sorting the data",
+    "A method for solving problems by using random numbers in probabilistic models",
+    "A method for drawing a flowchart",
+    "A method for solving problems with a fixed formula"
+   ],
+   "correct_index": 1,
+   "answer": "A method for solving problems by using random numbers in probabilistic models",
+   "explanation": [
+    "This is the definition in the lesson.",
+    "It relies on random numbers.",
+    "Sorting is separate.",
+    "Flowcharts are diagrammatic models."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A method for sorting the data",
+     "reason": "Sorting is separate."
+    },
+    {
+     "option_index": 2,
+     "option_text": "A method for drawing a flowchart",
+     "reason": "Flowcharts are diagrammatic models."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A method for solving problems with a fixed formula",
+     "reason": "It relies on random numbers."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "How many points are generated in the pi simulation?",
+   "source_pages": 149,
+   "options": [
+    "1,000",
+    "10",
+    "100",
+    "750"
+   ],
+   "correct_index": 2,
+   "answer": "100",
+   "explanation": [
+    "This is the number N in the lesson.",
+    "One thousand appears in the Warm Up question.",
+    "Ten is too few for the table.",
+    "Seven hundred and fifty is the number inside in the Warm Up."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1,000",
+     "reason": "One thousand appears in the Warm Up question."
+    },
+    {
+     "option_index": 1,
+     "option_text": "10",
+     "reason": "Ten is too few for the table."
+    },
+    {
+     "option_index": 3,
+     "option_text": "750",
+     "reason": "Seven hundred and fifty is the number inside in the Warm Up."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "Between which values are the coordinates of the generated points?",
+   "source_pages": 149,
+   "options": [
+    "Between 1 and 2",
+    "Between 0 and 100",
+    "Between minus 1 and 1",
+    "Between 0 and 1"
+   ],
+   "correct_index": 3,
+   "answer": "Between 0 and 1",
+   "explanation": [
+    "This is stated in the lesson.",
+    "The coordinates are not percentages.",
+    "The quadrant uses 0 to 1.",
+    "The coordinates start at zero."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Between 1 and 2",
+     "reason": "The coordinates start at zero."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Between 0 and 100",
+     "reason": "The coordinates are not percentages."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Between minus 1 and 1",
+     "reason": "The quadrant uses 0 to 1."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What is n in the pi simulation?",
+   "source_pages": 149,
+   "options": [
+    "The number of points that lie within a quadrant of the circle",
+    "The total number of points",
+    "The approximate value of pi",
+    "The probability of being inside the circle"
+   ],
+   "correct_index": 0,
+   "answer": "The number of points that lie within a quadrant of the circle",
+   "explanation": [
+    "This is the definition in the lesson.",
+    "The total is N.",
+    "The value of pi is computed from n and N.",
+    "The probability is n divided by N."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "The total number of points",
+     "reason": "The total is N."
+    },
+    {
+     "option_index": 2,
+     "option_text": "The approximate value of pi",
+     "reason": "The value of pi is computed from n and N."
+    },
+    {
+     "option_index": 3,
+     "option_text": "The probability of being inside the circle",
+     "reason": "The probability is n divided by N."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "How is the approximate value of pi calculated from n and N?",
+   "source_pages": 149,
+   "options": [
+    "As n multiplied by N",
+    "As 4n divided by N",
+    "As n divided by 4N",
+    "As 4N divided by n"
+   ],
+   "correct_index": 1,
+   "answer": "As 4n divided by N",
+   "explanation": [
+    "This is the relation in the lesson.",
+    "The ratio is inverted.",
+    "The ratio is inverted.",
+    "The quantities are not multiplied."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "As n multiplied by N",
+     "reason": "The quantities are not multiplied."
+    },
+    {
+     "option_index": 2,
+     "option_text": "As n divided by 4N",
+     "reason": "The ratio is inverted."
+    },
+    {
+     "option_index": 3,
+     "option_text": "As 4N divided by n",
+     "reason": "The option \"As 4N divided by n\" does not match the definition or statement of the lesson here"
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What does the IF function return in the pi simulation?",
+   "source_pages": 149,
+   "options": [
+    "The sum of the coordinates",
+    "The value of pi",
+    "1 when the value of X squared plus Y squared is 1 or less and 0 otherwise",
+    "The number of points"
+   ],
+   "correct_index": 2,
+   "answer": "1 when the value of X squared plus Y squared is 1 or less and 0 otherwise",
+   "explanation": [
+    "This is the formula in the lesson.",
+    "Pi is computed later.",
+    "The count comes from the SUM.",
+    "The sum of the coordinates is not used."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "The sum of the coordinates",
+     "reason": "The sum of the coordinates is not used."
+    },
+    {
+     "option_index": 1,
+     "option_text": "The value of pi",
+     "reason": "Pi is computed later."
+    },
+    {
+     "option_index": 3,
+     "option_text": "The number of points",
+     "reason": "The count comes from the SUM."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What does the SUM function divide in the pi simulation?",
+   "source_pages": 149,
+   "options": [
+    "The coordinates divided by the square",
+    "The value of pi divided by 4",
+    "The number of points divided by the coordinates",
+    "The total of the inside-outside column divided by 100"
+   ],
+   "correct_index": 3,
+   "answer": "The total of the inside-outside column divided by 100",
+   "explanation": [
+    "This is the formula in the lesson.",
+    "Pi is multiplied by 4 instead.",
+    "The coordinates are not divided.",
+    "The square is the region, not a divisor."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "The coordinates divided by the square",
+     "reason": "The square is the region, not a divisor."
+    },
+    {
+     "option_index": 1,
+     "option_text": "The value of pi divided by 4",
+     "reason": "Pi is multiplied by 4 instead."
+    },
+    {
+     "option_index": 2,
+     "option_text": "The number of points divided by the coordinates",
+     "reason": "The coordinates are not divided."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What happens to the accuracy of the approximation as the number of points increases?",
+   "source_pages": 149,
+   "options": [
+    "It increases",
+    "It becomes zero",
+    "It decreases",
+    "It stays the same"
+   ],
+   "correct_index": 0,
+   "answer": "It increases",
+   "explanation": [
+    "This is stated in the lesson.",
+    "More points improve the estimate.",
+    "More points change the estimate.",
+    "The estimate approaches pi."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "It becomes zero",
+     "reason": "The estimate approaches pi."
+    },
+    {
+     "option_index": 2,
+     "option_text": "It decreases",
+     "reason": "More points improve the estimate."
+    },
+    {
+     "option_index": 3,
+     "option_text": "It stays the same",
+     "reason": "More points change the estimate."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "What is the objective of the pi simulation?",
+   "source_pages": 149,
+   "options": [
+    "To draw a perfect circle",
+    "To approximate pi using random numbers without measuring the circumference and diameter",
+    "To sort the points by size",
+    "To measure the circumference exactly"
+   ],
+   "correct_index": 1,
+   "answer": "To approximate pi using random numbers without measuring the circumference and diameter",
+   "explanation": [
+    "This is the objective in the lesson.",
+    "Measuring is what the simulation avoids.",
+    "The circle is already drawn.",
+    "Sorting is not the objective."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "To draw a perfect circle",
+     "reason": "The circle is already drawn."
+    },
+    {
+     "option_index": 2,
+     "option_text": "To sort the points by size",
+     "reason": "Sorting is not the objective."
+    },
+    {
+     "option_index": 3,
+     "option_text": "To measure the circumference exactly",
+     "reason": "Measuring is what the simulation avoids."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what kind of model is the pi simulation?",
+   "source_pages": 150,
+   "options": [
+    "A static model",
+    "A physical model",
+    "A probabilistic model",
+    "A deterministic model"
+   ],
+   "correct_index": 2,
+   "answer": "A probabilistic model",
+   "explanation": [
+    "This is the Warm Up answer.",
+    "The points are random.",
+    "The points vary with each run.",
+    "It is a table of numbers."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A static model",
+     "reason": "The points vary with each run."
+    },
+    {
+     "option_index": 1,
+     "option_text": "A physical model",
+     "reason": "It is a table of numbers."
+    },
+    {
+     "option_index": 3,
+     "option_text": "A deterministic model",
+     "reason": "The points are random."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what is the formula in cell B3?",
+   "source_pages": 150,
+   "options": [
+    "=G3*4",
+    "=IF(D3<=1,1,0)",
+    "=SUM(E3:E102)/100",
+    "=RAND()"
+   ],
+   "correct_index": 3,
+   "answer": "=RAND()",
+   "explanation": [
+    "This is the Warm Up answer.",
+    "That is the formula in E3.",
+    "That is the formula in G3.",
+    "That is the formula in H3."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "=G3*4",
+     "reason": "That is the formula in H3."
+    },
+    {
+     "option_index": 1,
+     "option_text": "=IF(D3<=1,1,0)",
+     "reason": "That is the formula in E3."
+    },
+    {
+     "option_index": 2,
+     "option_text": "=SUM(E3:E102)/100",
+     "reason": "That is the formula in G3."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what is the formula in cell E3?",
+   "source_pages": 150,
+   "options": [
+    "=IF(D3<=1,1,0)",
+    "=RAND()",
+    "=SUM(E3:E102)/100",
+    "=G3*4"
+   ],
+   "correct_index": 0,
+   "answer": "=IF(D3<=1,1,0)",
+   "explanation": [
+    "This is the Warm Up answer.",
+    "That is the formula in B3.",
+    "That is the formula in G3.",
+    "That is the formula in H3."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "=RAND()",
+     "reason": "That is the formula in B3."
+    },
+    {
+     "option_index": 2,
+     "option_text": "=SUM(E3:E102)/100",
+     "reason": "That is the formula in G3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "=G3*4",
+     "reason": "That is the formula in H3."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what is the formula in cell G3?",
+   "source_pages": 150,
+   "options": [
+    "=G3*4",
+    "=SUM(E3:E102)/100",
+    "=RAND()",
+    "=IF(D3<=1,1,0)"
+   ],
+   "correct_index": 1,
+   "answer": "=SUM(E3:E102)/100",
+   "explanation": [
+    "This is the Warm Up answer.",
+    "That is the formula in B3.",
+    "That is the formula in E3.",
+    "That is the formula in H3."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "=G3*4",
+     "reason": "That is the formula in H3."
+    },
+    {
+     "option_index": 2,
+     "option_text": "=RAND()",
+     "reason": "That is the formula in B3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "=IF(D3<=1,1,0)",
+     "reason": "That is the formula in E3."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what is the formula in cell H3?",
+   "source_pages": 150,
+   "options": [
+    "=IF(D3<=1,1,0)",
+    "=SUM(E3:E102)/100",
+    "=G3*4",
+    "=RAND()"
+   ],
+   "correct_index": 2,
+   "answer": "=G3*4",
+   "explanation": [
+    "This is the Warm Up answer.",
+    "That is the formula in B3.",
+    "That is the formula in E3.",
+    "That is the formula in G3."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "=IF(D3<=1,1,0)",
+     "reason": "That is the formula in E3."
+    },
+    {
+     "option_index": 1,
+     "option_text": "=SUM(E3:E102)/100",
+     "reason": "That is the formula in G3."
+    },
+    {
+     "option_index": 3,
+     "option_text": "=RAND()",
+     "reason": "That is the formula in B3."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "In the Warm Up, what is the approximate value of pi when 750 of 1,000 points fall inside the quadrant?",
+   "source_pages": 150,
+   "options": [
+    "3.14",
+    "2.5",
+    "4",
+    "3"
+   ],
+   "correct_index": 3,
+   "answer": "3",
+   "explanation": [
+    "750 divided by 1,000 times 4 is 3.",
+    "The estimate from these points is 3.",
+    "Two and a half would need a different ratio.",
+    "Four would need every point inside."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3.14",
+     "reason": "The estimate from these points is 3."
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.5",
+     "reason": "Two and a half would need a different ratio."
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "Four would need every point inside."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Why does the pi simulation divide by 100 in cell G3?",
+   "source_pages": 150,
+   "options": [
+    "Because 100 points were generated, so the ratio is the count divided by the total",
+    "Because pi is about 100",
+    "Because the coordinates are between 0 and 100",
+    "Because the square has 100 sides"
+   ],
+   "correct_index": 0,
+   "answer": "Because 100 points were generated, so the ratio is the count divided by the total",
+   "explanation": [
+    "This is the total N in the lesson.",
+    "Pi is not about 100.",
+    "The coordinates are between 0 and 1.",
+    "A square has four sides."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Because pi is about 100",
+     "reason": "Pi is not about 100."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Because the coordinates are between 0 and 100",
+     "reason": "The coordinates are between 0 and 1."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Because the square has 100 sides",
+     "reason": "A square has four sides."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Why is the value in cell D3 the sum of the squares of the coordinates?",
+   "source_pages": 149,
+   "options": [
+    "Because the IF function requires a square",
+    "Because a point is inside the quadrant when X squared plus Y squared is 1 or less",
+    "Because the coordinates are added to pi",
+    "Because the square of the point is the count"
+   ],
+   "correct_index": 1,
+   "answer": "Because a point is inside the quadrant when X squared plus Y squared is 1 or less",
+   "explanation": [
+    "This is the condition in the lesson.",
+    "Pi is computed later.",
+    "The count comes from the IF.",
+    "The IF compares with 1."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Because the IF function requires a square",
+     "reason": "The IF compares with 1."
+    },
+    {
+     "option_index": 2,
+     "option_text": "Because the coordinates are added to pi",
+     "reason": "Pi is computed later."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Because the square of the point is the count",
+     "reason": "The count comes from the IF."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Why is the quadrant ratio about one quarter?",
+   "source_pages": 149,
+   "options": [
+    "Because the coordinates are quartered",
+    "Because the number of points is a quarter of 100",
+    "Because the quadrant is a quarter of the circle inside the square of side one",
+    "Because pi is about four"
+   ],
+   "correct_index": 2,
+   "answer": "Because the quadrant is a quarter of the circle inside the square of side one",
+   "explanation": [
+    "This is the geometry of the simulation.",
+    "The count is not fixed at a quarter.",
+    "Pi being about four would be wrong.",
+    "The coordinates are not quartered."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Because the coordinates are quartered",
+     "reason": "The coordinates are not quartered."
+    },
+    {
+     "option_index": 1,
+     "option_text": "Because the number of points is a quarter of 100",
+     "reason": "The count is not fixed at a quarter."
+    },
+    {
+     "option_index": 3,
+     "option_text": "Because pi is about four",
+     "reason": "Pi being about four would be wrong."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "What is the relation between n and N in the simulation?",
+   "source_pages": 149,
+   "options": [
+    "n to N is approximately 4 to 1",
+    "n equals N",
+    "n to N is approximately 1 to 2",
+    "n to N is approximately 1 to 4"
+   ],
+   "correct_index": 3,
+   "answer": "n to N is approximately 1 to 4",
+   "explanation": [
+    "This is the relation in the lesson.",
+    "The quadrant is a quarter of the square.",
+    "The ratio is the other way round.",
+    "Only some points fall inside."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "n to N is approximately 4 to 1",
+     "reason": "The ratio is the other way round."
+    },
+    {
+     "option_index": 1,
+     "option_text": "n equals N",
+     "reason": "Only some points fall inside."
+    },
+    {
+     "option_index": 2,
+     "option_text": "n to N is approximately 1 to 2",
+     "reason": "The quadrant is a quarter of the square."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example table, what is the probability of being inside a circle in the first row?",
+   "source_pages": 149,
+   "options": [
+    "0.800",
+    "3.200",
+    "1.6876",
+    "0.9066"
+   ],
+   "correct_index": 0,
+   "answer": "0.800",
+   "explanation": [
+    "This is the value in the example table.",
+    "Three point two is the value of pi in that row.",
+    "That is the value of X squared plus Y squared.",
+    "That is the X coordinate."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3.200",
+     "reason": "Three point two is the value of pi in that row."
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.6876",
+     "reason": "That is the value of X squared plus Y squared."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.9066",
+     "reason": "That is the X coordinate."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the example table, what is the value of pi in the first row?",
+   "source_pages": 149,
+   "options": [
+    "0.9304",
+    "3.200",
+    "0.800",
+    "0.9066"
+   ],
+   "correct_index": 1,
+   "answer": "3.200",
+   "explanation": [
+    "This is the value in the example table.",
+    "That is the probability inside the circle.",
+    "That is the X coordinate.",
+    "That is the Y coordinate."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9304",
+     "reason": "That is the Y coordinate."
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.800",
+     "reason": "That is the probability inside the circle."
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.9066",
+     "reason": "That is the X coordinate."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which function would you use to add a column of 100 values?",
+   "source_pages": 149,
+   "options": [
+    "RAND",
+    "CORREL",
+    "SUM",
+    "IF"
+   ],
+   "correct_index": 2,
+   "answer": "SUM",
+   "explanation": [
+    "SUM adds a range.",
+    "IF chooses between two values.",
+    "RAND generates a random number.",
+    "CORREL gives a correlation coefficient."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "RAND",
+     "reason": "RAND generates a random number."
+    },
+    {
+     "option_index": 1,
+     "option_text": "CORREL",
+     "reason": "CORREL gives a correlation coefficient."
+    },
+    {
+     "option_index": 3,
+     "option_text": "IF",
+     "reason": "IF chooses between two values."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Which function would you use to display Pass or Fail according to a score?",
+   "source_pages": 149,
+   "options": [
+    "SUM",
+    "RAND",
+    "AVERAGE",
+    "IF"
+   ],
+   "correct_index": 3,
+   "answer": "IF",
+   "explanation": [
+    "IF tests the logical expression.",
+    "SUM adds values.",
+    "RAND generates a random number.",
+    "AVERAGE gives the mean."
+   ],
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "SUM",
+     "reason": "SUM adds values."
+    },
+    {
+     "option_index": 1,
+     "option_text": "RAND",
+     "reason": "RAND generates a random number."
+    },
+    {
+     "option_index": 2,
+     "option_text": "AVERAGE",
+     "reason": "AVERAGE gives the mean."
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A random number can appear with equal probability within a certain range.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the definition in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The SUM function generates a random number between 0 and 1.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "That is the RAND function; SUM adds a cell range."
+  },
+  {
+   "id": "ict1-en-u11-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The IF function displays one value when the logical expression is true and another when it is false.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the function in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The RAND function generates a random number between 0 and 1.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the function in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The Monte Carlo method solves problems using random numbers.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the definition in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The pi simulation generates 100 points with coordinates between 0 and 1.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the first step in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The approximate value of pi is N divided by 4n.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "It is 4n divided by N."
+  },
+  {
+   "id": "ict1-en-u11-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The accuracy of the approximation increases as the number of points increases.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is stated in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the Warm Up the pi simulation is a deterministic model.",
+   "source_pages": 150,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "The Warm Up answer is a probabilistic model."
+  },
+  {
+   "id": "ict1-en-u11-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the Warm Up the formula in cell B3 is =RAND().",
+   "source_pages": 150,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the Warm Up answer."
+  },
+  {
+   "id": "ict1-en-u11-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "In the Warm Up 750 points of 1,000 give an approximate value of pi of 3.",
+   "source_pages": 150,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "This is the Warm Up answer."
+  },
+  {
+   "id": "ict1-en-u11-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "The objective of the simulation is to measure the circumference exactly.",
+   "source_pages": 149,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "The objective is to approximate pi without measuring the circumference and diameter."
+  },
+  {
+   "id": "ict1-en-u11-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: a number that can appear with equal probability within a range is a .......... number.",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "random"
+   ],
+   "explanation": "This is the definition in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the function that calculates the sum of a range is ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "SUM"
+   ],
+   "explanation": "This is the function in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the function that displays a value according to a logical expression is ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "IF"
+   ],
+   "explanation": "This is the function in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the function that generates a random number between 0 and 1 is ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "RAND"
+   ],
+   "explanation": "This is the function in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the method that solves problems using random numbers in probabilistic models is the .......... method.",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "Monte Carlo"
+   ],
+   "explanation": "This is the definition in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: in the pi simulation the number of points inside the quadrant is written as ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "n"
+   ],
+   "explanation": "This is the notation in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: in the pi simulation the total number of points is written as ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "N"
+   ],
+   "explanation": "This is the notation in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the approximate value of pi equals 4n divided by ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "N"
+   ],
+   "explanation": "This is the relation in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: in the Warm Up the formula in cell E3 is =IF(D3<=1,1,..........)",
+   "source_pages": 150,
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "This is the Warm Up answer."
+  },
+  {
+   "id": "ict1-en-u11-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: in the Warm Up the formula in cell H3 is =G3*..........",
+   "source_pages": 150,
+   "options": [],
+   "answers": [
+    "4"
+   ],
+   "explanation": "This is the Warm Up answer."
+  },
+  {
+   "id": "ict1-en-u11-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: in the Warm Up 750 points of 1,000 give an approximate value of pi of ..........",
+   "source_pages": 150,
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "This is the Warm Up answer."
+  },
+  {
+   "id": "ict1-en-u11-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Complete: the accuracy of the approximation increases as the number of points ..........",
+   "source_pages": 149,
+   "options": [],
+   "answers": [
+    "increases"
+   ],
+   "explanation": "This is stated in the lesson."
+  },
+  {
+   "id": "ict1-en-u11-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain random numbers and the SUM, IF and RAND functions.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "A random number is a number that can appear with equal probability within a certain range. The SUM function calculates the sum for a cell range, the IF function displays the value for value_if_true when the logical expression is true and the value for value_if_false when it is not, and the RAND function generates a random number between 0 and 1.",
+   "rubric": [
+    {
+     "criterion": "Defines the random number",
+     "points": 2
+    },
+    {
+     "criterion": "Explains SUM and IF",
+     "points": 1
+    },
+    {
+     "criterion": "Explains RAND",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson explains them."
+  },
+  {
+   "id": "ict1-en-u11-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the Monte Carlo method.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "The Monte Carlo method is a method for solving problems by using random numbers in probabilistic models, and the simulation of the approximate value of pi is an example of it.",
+   "rubric": [
+    {
+     "criterion": "Defines the method",
+     "points": 2
+    },
+    {
+     "criterion": "Mentions probabilistic models",
+     "points": 1
+    },
+    {
+     "criterion": "Gives the pi example",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson explains it."
+  },
+  {
+   "id": "ict1-en-u11-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the steps of the pi simulation.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "First the RAND function randomly generates 100 points, written as N, where both the X and Y coordinates are between 0 and 1. Then the number n of points that lie within a quadrant of the circle is counted, using the condition that X squared plus Y squared is 1 or less. Since n to N is about 1 to 4, pi is approximately 4n divided by N.",
+   "rubric": [
+    {
+     "criterion": "Gives the generation step",
+     "points": 2
+    },
+    {
+     "criterion": "Gives the counting step",
+     "points": 1
+    },
+    {
+     "criterion": "Gives the ratio and the formula",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson explains the steps."
+  },
+  {
+   "id": "ict1-en-u11-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the spreadsheet formulas used in the pi simulation.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "Cell B3 uses =RAND() to generate the coordinates, cell D3 computes the value of X squared plus Y squared, cell E3 uses =IF(D3 less than or equal to 1, 1, 0) to decide whether the point is inside the quadrant, cell G3 uses =SUM(E3:E102)/100 to give the probability of being inside the circle, and cell H3 uses =G3*4 to give the approximate value of pi.",
+   "rubric": [
+    {
+     "criterion": "Gives the RAND formula",
+     "points": 2
+    },
+    {
+     "criterion": "Gives the IF and SUM formulas",
+     "points": 1
+    },
+    {
+     "criterion": "Gives the multiplication by four",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson shows these formulas."
+  },
+  {
+   "id": "ict1-en-u11-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the objective of the simulation.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "The objective is to simulate approximating pi using random numbers without measuring the circle's circumference and diameter, by drawing random points inside a square and calculating the ratio of the points inside a quarter circle to the total number of points in the square.",
+   "rubric": [
+    {
+     "criterion": "Mentions approximating pi",
+     "points": 2
+    },
+    {
+     "criterion": "Mentions avoiding the measurement",
+     "points": 1
+    },
+    {
+     "criterion": "Mentions the ratio of the points",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson states the objective."
+  },
+  {
+   "id": "ict1-en-u11-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the Warm Up answers.",
+   "source_pages": 150,
+   "options": [],
+   "correct_answer": "The model is a probabilistic model because the points are random, the method that solves problems with random numbers is the Monte Carlo method, the formulas are =RAND() in B3, =IF(D3 less than or equal to 1, 1, 0) in E3, =SUM(E3:E102)/100 in G3 and =G3*4 in H3, and 750 points of 1,000 give an approximate value of pi of 3.",
+   "rubric": [
+    {
+     "criterion": "Gives the model and method answers",
+     "points": 2
+    },
+    {
+     "criterion": "Gives the four formulas",
+     "points": 1
+    },
+    {
+     "criterion": "Gives the value of pi",
+     "points": 1
+    }
+   ],
+   "explanation": "The book prints these answers."
+  },
+  {
+   "id": "ict1-en-u11-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain the Warm Up calculation of the approximate value of pi.",
+   "source_pages": 150,
+   "options": [],
+   "correct_answer": "There are 1,000 points in the entire square and 750 of them are inside the quadrant, so the ratio is 750 divided by 1,000, and multiplying by 4 gives the approximate value of pi, which is 3.",
+   "rubric": [
+    {
+     "criterion": "Gives the ratio",
+     "points": 2
+    },
+    {
+     "criterion": "Multiplies by four",
+     "points": 1
+    },
+    {
+     "criterion": "Gives the value 3",
+     "points": 1
+    }
+   ],
+   "explanation": "The book prints this calculation."
+  },
+  {
+   "id": "ict1-en-u11-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "Explain why the simulation gives an approximate rather than an exact value of pi.",
+   "source_pages": 149,
+   "options": [],
+   "correct_answer": "Because the points are placed at random, the count inside the quadrant varies from one run to another, so the ratio only estimates the quarter and the value of pi is approximate, and the accuracy increases as the number of points placed within the square increases.",
+   "rubric": [
+    {
+     "criterion": "Mentions the random placement",
+     "points": 2
+    },
+    {
+     "criterion": "Mentions the varying count",
+     "points": 1
+    },
+    {
+     "criterion": "Mentions the increasing accuracy",
+     "points": 1
+    }
+   ],
+   "explanation": "The lesson states this."
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict1-en-u11-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is a random number?",
+      "source_pages": 149,
+      "options": [
+       "A number that can appear with equal probability within a certain range",
+       "A number fixed by the user",
+       "A number larger than one only",
+       "A number that always repeats in order"
+      ],
+      "correct_index": 0,
+      "answer": "A number that can appear with equal probability within a certain range",
+      "explanation": [
+       "This is the definition in the lesson.",
+       "Equal probability does not mean a fixed order.",
+       "The number is generated, not fixed.",
+       "The range is between 0 and 1 for RAND."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "A number fixed by the user",
+        "reason": "The number is generated, not fixed."
+       },
+       {
+        "option_index": 2,
+        "option_text": "A number larger than one only",
+        "reason": "The range is between 0 and 1 for RAND."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A number that always repeats in order",
+        "reason": "Equal probability does not mean a fixed order."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What does the SUM function do?",
+      "source_pages": 149,
+      "options": [
+       "It multiplies the cells",
+       "It calculates the sum for a cell range",
+       "It generates a random number",
+       "It displays a value according to a condition"
+      ],
+      "correct_index": 1,
+      "answer": "It calculates the sum for a cell range",
+      "explanation": [
+       "This is the function in the lesson.",
+       "That is RAND.",
+       "That is IF.",
+       "Multiplication is not the SUM function."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "It multiplies the cells",
+        "reason": "Multiplication is not the SUM function."
+       },
+       {
+        "option_index": 2,
+        "option_text": "It generates a random number",
+        "reason": "The option \"It generates a random number\" does not match the definition or statement of the lesson here"
+       },
+       {
+        "option_index": 3,
+        "option_text": "It displays a value according to a condition",
+        "reason": "The option \"It displays a value according to a condition\" does not match the definition or statement of the lesson here"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What does the IF function display?",
+      "source_pages": 149,
+      "options": [
+       "The sum of a range",
+       "A random number between 0 and 1",
+       "The value for value_if_true when the logical expression is true and value_if_false when it is not",
+       "The average of the cells"
+      ],
+      "correct_index": 2,
+      "answer": "The value for value_if_true when the logical expression is true and value_if_false when it is not",
+      "explanation": [
+       "This is the function in the lesson.",
+       "That is SUM.",
+       "That is RAND.",
+       "The average is not described."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "The sum of a range",
+        "reason": "The option \"The sum of a range\" does not match the definition or statement of the lesson here"
+       },
+       {
+        "option_index": 1,
+        "option_text": "A random number between 0 and 1",
+        "reason": "The option \"A random number between 0 and 1\" does not match the definition or statement of the lesson here"
+       },
+       {
+        "option_index": 3,
+        "option_text": "The average of the cells",
+        "reason": "The average is not described."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the example, what does the formula in cell B2 display when the score is 80?",
+      "source_pages": 149,
+      "options": [
+       "Fail",
+       "80",
+       "70",
+       "Pass"
+      ],
+      "correct_index": 3,
+      "answer": "Pass",
+      "explanation": [
+       "The score is 70 or above, so it passes.",
+       "Fail appears below 70.",
+       "The formula displays text, not the score.",
+       "Seventy is the threshold."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Fail",
+        "reason": "Fail appears below 70."
+       },
+       {
+        "option_index": 1,
+        "option_text": "80",
+        "reason": "The formula displays text, not the score."
+       },
+       {
+        "option_index": 2,
+        "option_text": "70",
+        "reason": "Seventy is the threshold."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What does the formula =RAND() generate?",
+      "source_pages": 149,
+      "options": [
+       "A random number between 0 and 1",
+       "A random number between 1 and 100",
+       "A random letter",
+       "A fixed number"
+      ],
+      "correct_index": 0,
+      "answer": "A random number between 0 and 1",
+      "explanation": [
+       "This is the function in the lesson.",
+       "The range is 0 to 1.",
+       "Letters are not generated.",
+       "The value changes each time."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "A random number between 1 and 100",
+        "reason": "The range is 0 to 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "A random letter",
+        "reason": "Letters are not generated."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A fixed number",
+        "reason": "The value changes each time."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is the Monte Carlo method?",
+      "source_pages": 149,
+      "options": [
+       "A method for sorting the data",
+       "A method for solving problems by using random numbers in probabilistic models",
+       "A method for drawing a flowchart",
+       "A method for solving problems with a fixed formula"
+      ],
+      "correct_index": 1,
+      "answer": "A method for solving problems by using random numbers in probabilistic models",
+      "explanation": [
+       "This is the definition in the lesson.",
+       "It relies on random numbers.",
+       "Sorting is separate.",
+       "Flowcharts are diagrammatic models."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A method for sorting the data",
+        "reason": "Sorting is separate."
+       },
+       {
+        "option_index": 2,
+        "option_text": "A method for drawing a flowchart",
+        "reason": "Flowcharts are diagrammatic models."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A method for solving problems with a fixed formula",
+        "reason": "It relies on random numbers."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "How many points are generated in the pi simulation?",
+      "source_pages": 149,
+      "options": [
+       "1,000",
+       "10",
+       "100",
+       "750"
+      ],
+      "correct_index": 2,
+      "answer": "100",
+      "explanation": [
+       "This is the number N in the lesson.",
+       "One thousand appears in the Warm Up question.",
+       "Ten is too few for the table.",
+       "Seven hundred and fifty is the number inside in the Warm Up."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1,000",
+        "reason": "One thousand appears in the Warm Up question."
+       },
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "Ten is too few for the table."
+       },
+       {
+        "option_index": 3,
+        "option_text": "750",
+        "reason": "Seven hundred and fifty is the number inside in the Warm Up."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "Between which values are the coordinates of the generated points?",
+      "source_pages": 149,
+      "options": [
+       "Between 1 and 2",
+       "Between 0 and 100",
+       "Between minus 1 and 1",
+       "Between 0 and 1"
+      ],
+      "correct_index": 3,
+      "answer": "Between 0 and 1",
+      "explanation": [
+       "This is stated in the lesson.",
+       "The coordinates are not percentages.",
+       "The quadrant uses 0 to 1.",
+       "The coordinates start at zero."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Between 1 and 2",
+        "reason": "The coordinates start at zero."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Between 0 and 100",
+        "reason": "The coordinates are not percentages."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Between minus 1 and 1",
+        "reason": "The quadrant uses 0 to 1."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is n in the pi simulation?",
+      "source_pages": 149,
+      "options": [
+       "The number of points that lie within a quadrant of the circle",
+       "The total number of points",
+       "The approximate value of pi",
+       "The probability of being inside the circle"
+      ],
+      "correct_index": 0,
+      "answer": "The number of points that lie within a quadrant of the circle",
+      "explanation": [
+       "This is the definition in the lesson.",
+       "The total is N.",
+       "The value of pi is computed from n and N.",
+       "The probability is n divided by N."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "The total number of points",
+        "reason": "The total is N."
+       },
+       {
+        "option_index": 2,
+        "option_text": "The approximate value of pi",
+        "reason": "The value of pi is computed from n and N."
+       },
+       {
+        "option_index": 3,
+        "option_text": "The probability of being inside the circle",
+        "reason": "The probability is n divided by N."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "How is the approximate value of pi calculated from n and N?",
+      "source_pages": 149,
+      "options": [
+       "As n multiplied by N",
+       "As 4n divided by N",
+       "As n divided by 4N",
+       "As 4N divided by n"
+      ],
+      "correct_index": 1,
+      "answer": "As 4n divided by N",
+      "explanation": [
+       "This is the relation in the lesson.",
+       "The ratio is inverted.",
+       "The ratio is inverted.",
+       "The quantities are not multiplied."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "As n multiplied by N",
+        "reason": "The quantities are not multiplied."
+       },
+       {
+        "option_index": 2,
+        "option_text": "As n divided by 4N",
+        "reason": "The ratio is inverted."
+       },
+       {
+        "option_index": 3,
+        "option_text": "As 4N divided by n",
+        "reason": "The option \"As 4N divided by n\" does not match the definition or statement of the lesson here"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What does the IF function return in the pi simulation?",
+      "source_pages": 149,
+      "options": [
+       "The sum of the coordinates",
+       "The value of pi",
+       "1 when the value of X squared plus Y squared is 1 or less and 0 otherwise",
+       "The number of points"
+      ],
+      "correct_index": 2,
+      "answer": "1 when the value of X squared plus Y squared is 1 or less and 0 otherwise",
+      "explanation": [
+       "This is the formula in the lesson.",
+       "Pi is computed later.",
+       "The count comes from the SUM.",
+       "The sum of the coordinates is not used."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "The sum of the coordinates",
+        "reason": "The sum of the coordinates is not used."
+       },
+       {
+        "option_index": 1,
+        "option_text": "The value of pi",
+        "reason": "Pi is computed later."
+       },
+       {
+        "option_index": 3,
+        "option_text": "The number of points",
+        "reason": "The count comes from the SUM."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What does the SUM function divide in the pi simulation?",
+      "source_pages": 149,
+      "options": [
+       "The coordinates divided by the square",
+       "The value of pi divided by 4",
+       "The number of points divided by the coordinates",
+       "The total of the inside-outside column divided by 100"
+      ],
+      "correct_index": 3,
+      "answer": "The total of the inside-outside column divided by 100",
+      "explanation": [
+       "This is the formula in the lesson.",
+       "Pi is multiplied by 4 instead.",
+       "The coordinates are not divided.",
+       "The square is the region, not a divisor."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "The coordinates divided by the square",
+        "reason": "The square is the region, not a divisor."
+       },
+       {
+        "option_index": 1,
+        "option_text": "The value of pi divided by 4",
+        "reason": "Pi is multiplied by 4 instead."
+       },
+       {
+        "option_index": 2,
+        "option_text": "The number of points divided by the coordinates",
+        "reason": "The coordinates are not divided."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What happens to the accuracy of the approximation as the number of points increases?",
+      "source_pages": 149,
+      "options": [
+       "It increases",
+       "It becomes zero",
+       "It decreases",
+       "It stays the same"
+      ],
+      "correct_index": 0,
+      "answer": "It increases",
+      "explanation": [
+       "This is stated in the lesson.",
+       "More points improve the estimate.",
+       "More points change the estimate.",
+       "The estimate approaches pi."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "It becomes zero",
+        "reason": "The estimate approaches pi."
+       },
+       {
+        "option_index": 2,
+        "option_text": "It decreases",
+        "reason": "More points improve the estimate."
+       },
+       {
+        "option_index": 3,
+        "option_text": "It stays the same",
+        "reason": "More points change the estimate."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "What is the objective of the pi simulation?",
+      "source_pages": 149,
+      "options": [
+       "To draw a perfect circle",
+       "To approximate pi using random numbers without measuring the circumference and diameter",
+       "To sort the points by size",
+       "To measure the circumference exactly"
+      ],
+      "correct_index": 1,
+      "answer": "To approximate pi using random numbers without measuring the circumference and diameter",
+      "explanation": [
+       "This is the objective in the lesson.",
+       "Measuring is what the simulation avoids.",
+       "The circle is already drawn.",
+       "Sorting is not the objective."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "To draw a perfect circle",
+        "reason": "The circle is already drawn."
+       },
+       {
+        "option_index": 2,
+        "option_text": "To sort the points by size",
+        "reason": "Sorting is not the objective."
+       },
+       {
+        "option_index": 3,
+        "option_text": "To measure the circumference exactly",
+        "reason": "Measuring is what the simulation avoids."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what kind of model is the pi simulation?",
+      "source_pages": 150,
+      "options": [
+       "A static model",
+       "A physical model",
+       "A probabilistic model",
+       "A deterministic model"
+      ],
+      "correct_index": 2,
+      "answer": "A probabilistic model",
+      "explanation": [
+       "This is the Warm Up answer.",
+       "The points are random.",
+       "The points vary with each run.",
+       "It is a table of numbers."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A static model",
+        "reason": "The points vary with each run."
+       },
+       {
+        "option_index": 1,
+        "option_text": "A physical model",
+        "reason": "It is a table of numbers."
+       },
+       {
+        "option_index": 3,
+        "option_text": "A deterministic model",
+        "reason": "The points are random."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what is the formula in cell B3?",
+      "source_pages": 150,
+      "options": [
+       "=G3*4",
+       "=IF(D3<=1,1,0)",
+       "=SUM(E3:E102)/100",
+       "=RAND()"
+      ],
+      "correct_index": 3,
+      "answer": "=RAND()",
+      "explanation": [
+       "This is the Warm Up answer.",
+       "That is the formula in E3.",
+       "That is the formula in G3.",
+       "That is the formula in H3."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "=G3*4",
+        "reason": "That is the formula in H3."
+       },
+       {
+        "option_index": 1,
+        "option_text": "=IF(D3<=1,1,0)",
+        "reason": "That is the formula in E3."
+       },
+       {
+        "option_index": 2,
+        "option_text": "=SUM(E3:E102)/100",
+        "reason": "That is the formula in G3."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what is the formula in cell E3?",
+      "source_pages": 150,
+      "options": [
+       "=IF(D3<=1,1,0)",
+       "=RAND()",
+       "=SUM(E3:E102)/100",
+       "=G3*4"
+      ],
+      "correct_index": 0,
+      "answer": "=IF(D3<=1,1,0)",
+      "explanation": [
+       "This is the Warm Up answer.",
+       "That is the formula in B3.",
+       "That is the formula in G3.",
+       "That is the formula in H3."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "=RAND()",
+        "reason": "That is the formula in B3."
+       },
+       {
+        "option_index": 2,
+        "option_text": "=SUM(E3:E102)/100",
+        "reason": "That is the formula in G3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "=G3*4",
+        "reason": "That is the formula in H3."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what is the formula in cell G3?",
+      "source_pages": 150,
+      "options": [
+       "=G3*4",
+       "=SUM(E3:E102)/100",
+       "=RAND()",
+       "=IF(D3<=1,1,0)"
+      ],
+      "correct_index": 1,
+      "answer": "=SUM(E3:E102)/100",
+      "explanation": [
+       "This is the Warm Up answer.",
+       "That is the formula in B3.",
+       "That is the formula in E3.",
+       "That is the formula in H3."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "=G3*4",
+        "reason": "That is the formula in H3."
+       },
+       {
+        "option_index": 2,
+        "option_text": "=RAND()",
+        "reason": "That is the formula in B3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "=IF(D3<=1,1,0)",
+        "reason": "That is the formula in E3."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what is the formula in cell H3?",
+      "source_pages": 150,
+      "options": [
+       "=IF(D3<=1,1,0)",
+       "=SUM(E3:E102)/100",
+       "=G3*4",
+       "=RAND()"
+      ],
+      "correct_index": 2,
+      "answer": "=G3*4",
+      "explanation": [
+       "This is the Warm Up answer.",
+       "That is the formula in B3.",
+       "That is the formula in E3.",
+       "That is the formula in G3."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "=IF(D3<=1,1,0)",
+        "reason": "That is the formula in E3."
+       },
+       {
+        "option_index": 1,
+        "option_text": "=SUM(E3:E102)/100",
+        "reason": "That is the formula in G3."
+       },
+       {
+        "option_index": 3,
+        "option_text": "=RAND()",
+        "reason": "That is the formula in B3."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "In the Warm Up, what is the approximate value of pi when 750 of 1,000 points fall inside the quadrant?",
+      "source_pages": 150,
+      "options": [
+       "3.14",
+       "2.5",
+       "4",
+       "3"
+      ],
+      "correct_index": 3,
+      "answer": "3",
+      "explanation": [
+       "750 divided by 1,000 times 4 is 3.",
+       "The estimate from these points is 3.",
+       "Two and a half would need a different ratio.",
+       "Four would need every point inside."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3.14",
+        "reason": "The estimate from these points is 3."
+       },
+       {
+        "option_index": 1,
+        "option_text": "2.5",
+        "reason": "Two and a half would need a different ratio."
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "Four would need every point inside."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Why does the pi simulation divide by 100 in cell G3?",
+      "source_pages": 150,
+      "options": [
+       "Because 100 points were generated, so the ratio is the count divided by the total",
+       "Because pi is about 100",
+       "Because the coordinates are between 0 and 100",
+       "Because the square has 100 sides"
+      ],
+      "correct_index": 0,
+      "answer": "Because 100 points were generated, so the ratio is the count divided by the total",
+      "explanation": [
+       "This is the total N in the lesson.",
+       "Pi is not about 100.",
+       "The coordinates are between 0 and 1.",
+       "A square has four sides."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Because pi is about 100",
+        "reason": "Pi is not about 100."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Because the coordinates are between 0 and 100",
+        "reason": "The coordinates are between 0 and 1."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Because the square has 100 sides",
+        "reason": "A square has four sides."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Why is the value in cell D3 the sum of the squares of the coordinates?",
+      "source_pages": 149,
+      "options": [
+       "Because the IF function requires a square",
+       "Because a point is inside the quadrant when X squared plus Y squared is 1 or less",
+       "Because the coordinates are added to pi",
+       "Because the square of the point is the count"
+      ],
+      "correct_index": 1,
+      "answer": "Because a point is inside the quadrant when X squared plus Y squared is 1 or less",
+      "explanation": [
+       "This is the condition in the lesson.",
+       "Pi is computed later.",
+       "The count comes from the IF.",
+       "The IF compares with 1."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Because the IF function requires a square",
+        "reason": "The IF compares with 1."
+       },
+       {
+        "option_index": 2,
+        "option_text": "Because the coordinates are added to pi",
+        "reason": "Pi is computed later."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Because the square of the point is the count",
+        "reason": "The count comes from the IF."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Why is the quadrant ratio about one quarter?",
+      "source_pages": 149,
+      "options": [
+       "Because the coordinates are quartered",
+       "Because the number of points is a quarter of 100",
+       "Because the quadrant is a quarter of the circle inside the square of side one",
+       "Because pi is about four"
+      ],
+      "correct_index": 2,
+      "answer": "Because the quadrant is a quarter of the circle inside the square of side one",
+      "explanation": [
+       "This is the geometry of the simulation.",
+       "The count is not fixed at a quarter.",
+       "Pi being about four would be wrong.",
+       "The coordinates are not quartered."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Because the coordinates are quartered",
+        "reason": "The coordinates are not quartered."
+       },
+       {
+        "option_index": 1,
+        "option_text": "Because the number of points is a quarter of 100",
+        "reason": "The count is not fixed at a quarter."
+       },
+       {
+        "option_index": 3,
+        "option_text": "Because pi is about four",
+        "reason": "Pi being about four would be wrong."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "What is the relation between n and N in the simulation?",
+      "source_pages": 149,
+      "options": [
+       "n to N is approximately 4 to 1",
+       "n equals N",
+       "n to N is approximately 1 to 2",
+       "n to N is approximately 1 to 4"
+      ],
+      "correct_index": 3,
+      "answer": "n to N is approximately 1 to 4",
+      "explanation": [
+       "This is the relation in the lesson.",
+       "The quadrant is a quarter of the square.",
+       "The ratio is the other way round.",
+       "Only some points fall inside."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "n to N is approximately 4 to 1",
+        "reason": "The ratio is the other way round."
+       },
+       {
+        "option_index": 1,
+        "option_text": "n equals N",
+        "reason": "Only some points fall inside."
+       },
+       {
+        "option_index": 2,
+        "option_text": "n to N is approximately 1 to 2",
+        "reason": "The quadrant is a quarter of the square."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example table, what is the probability of being inside a circle in the first row?",
+      "source_pages": 149,
+      "options": [
+       "0.800",
+       "3.200",
+       "1.6876",
+       "0.9066"
+      ],
+      "correct_index": 0,
+      "answer": "0.800",
+      "explanation": [
+       "This is the value in the example table.",
+       "Three point two is the value of pi in that row.",
+       "That is the value of X squared plus Y squared.",
+       "That is the X coordinate."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3.200",
+        "reason": "Three point two is the value of pi in that row."
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.6876",
+        "reason": "That is the value of X squared plus Y squared."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9066",
+        "reason": "That is the X coordinate."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the example table, what is the value of pi in the first row?",
+      "source_pages": 149,
+      "options": [
+       "0.9304",
+       "3.200",
+       "0.800",
+       "0.9066"
+      ],
+      "correct_index": 1,
+      "answer": "3.200",
+      "explanation": [
+       "This is the value in the example table.",
+       "That is the probability inside the circle.",
+       "That is the X coordinate.",
+       "That is the Y coordinate."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.9304",
+        "reason": "That is the Y coordinate."
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.800",
+        "reason": "That is the probability inside the circle."
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9066",
+        "reason": "That is the X coordinate."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which function would you use to add a column of 100 values?",
+      "source_pages": 149,
+      "options": [
+       "RAND",
+       "CORREL",
+       "SUM",
+       "IF"
+      ],
+      "correct_index": 2,
+      "answer": "SUM",
+      "explanation": [
+       "SUM adds a range.",
+       "IF chooses between two values.",
+       "RAND generates a random number.",
+       "CORREL gives a correlation coefficient."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "RAND",
+        "reason": "RAND generates a random number."
+       },
+       {
+        "option_index": 1,
+        "option_text": "CORREL",
+        "reason": "CORREL gives a correlation coefficient."
+       },
+       {
+        "option_index": 3,
+        "option_text": "IF",
+        "reason": "IF chooses between two values."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Which function would you use to display Pass or Fail according to a score?",
+      "source_pages": 149,
+      "options": [
+       "SUM",
+       "RAND",
+       "AVERAGE",
+       "IF"
+      ],
+      "correct_index": 3,
+      "answer": "IF",
+      "explanation": [
+       "IF tests the logical expression.",
+       "SUM adds values.",
+       "RAND generates a random number.",
+       "AVERAGE gives the mean."
+      ],
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "SUM",
+        "reason": "SUM adds values."
+       },
+       {
+        "option_index": 1,
+        "option_text": "RAND",
+        "reason": "RAND generates a random number."
+       },
+       {
+        "option_index": 2,
+        "option_text": "AVERAGE",
+        "reason": "AVERAGE gives the mean."
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A random number can appear with equal probability within a certain range.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the definition in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The SUM function generates a random number between 0 and 1.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "That is the RAND function; SUM adds a cell range."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The IF function displays one value when the logical expression is true and another when it is false.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the function in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The RAND function generates a random number between 0 and 1.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the function in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The Monte Carlo method solves problems using random numbers.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the definition in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The pi simulation generates 100 points with coordinates between 0 and 1.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the first step in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The approximate value of pi is N divided by 4n.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "It is 4n divided by N."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The accuracy of the approximation increases as the number of points increases.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is stated in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the Warm Up the pi simulation is a deterministic model.",
+      "source_pages": 150,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "The Warm Up answer is a probabilistic model."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the Warm Up the formula in cell B3 is =RAND().",
+      "source_pages": 150,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the Warm Up answer."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "In the Warm Up 750 points of 1,000 give an approximate value of pi of 3.",
+      "source_pages": 150,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "This is the Warm Up answer."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "The objective of the simulation is to measure the circumference exactly.",
+      "source_pages": 149,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "The objective is to approximate pi without measuring the circumference and diameter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: a number that can appear with equal probability within a range is a .......... number.",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "random"
+      ],
+      "explanation": "This is the definition in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the function that calculates the sum of a range is ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "SUM"
+      ],
+      "explanation": "This is the function in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the function that displays a value according to a logical expression is ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "IF"
+      ],
+      "explanation": "This is the function in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the function that generates a random number between 0 and 1 is ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "RAND"
+      ],
+      "explanation": "This is the function in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the method that solves problems using random numbers in probabilistic models is the .......... method.",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "Monte Carlo"
+      ],
+      "explanation": "This is the definition in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: in the pi simulation the number of points inside the quadrant is written as ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "n"
+      ],
+      "explanation": "This is the notation in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: in the pi simulation the total number of points is written as ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "N"
+      ],
+      "explanation": "This is the notation in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the approximate value of pi equals 4n divided by ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "N"
+      ],
+      "explanation": "This is the relation in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: in the Warm Up the formula in cell E3 is =IF(D3<=1,1,..........)",
+      "source_pages": 150,
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "This is the Warm Up answer."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: in the Warm Up the formula in cell H3 is =G3*..........",
+      "source_pages": 150,
+      "options": [],
+      "answers": [
+       "4"
+      ],
+      "explanation": "This is the Warm Up answer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict1-en-u11-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "ict1-en-u11-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: in the Warm Up 750 points of 1,000 give an approximate value of pi of ..........",
+      "source_pages": 150,
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "This is the Warm Up answer."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Complete: the accuracy of the approximation increases as the number of points ..........",
+      "source_pages": 149,
+      "options": [],
+      "answers": [
+       "increases"
+      ],
+      "explanation": "This is stated in the lesson."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain random numbers and the SUM, IF and RAND functions.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "A random number is a number that can appear with equal probability within a certain range. The SUM function calculates the sum for a cell range, the IF function displays the value for value_if_true when the logical expression is true and the value for value_if_false when it is not, and the RAND function generates a random number between 0 and 1.",
+      "rubric": [
+       {
+        "criterion": "Defines the random number",
+        "points": 2
+       },
+       {
+        "criterion": "Explains SUM and IF",
+        "points": 1
+       },
+       {
+        "criterion": "Explains RAND",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson explains them."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the Monte Carlo method.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "The Monte Carlo method is a method for solving problems by using random numbers in probabilistic models, and the simulation of the approximate value of pi is an example of it.",
+      "rubric": [
+       {
+        "criterion": "Defines the method",
+        "points": 2
+       },
+       {
+        "criterion": "Mentions probabilistic models",
+        "points": 1
+       },
+       {
+        "criterion": "Gives the pi example",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson explains it."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the steps of the pi simulation.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "First the RAND function randomly generates 100 points, written as N, where both the X and Y coordinates are between 0 and 1. Then the number n of points that lie within a quadrant of the circle is counted, using the condition that X squared plus Y squared is 1 or less. Since n to N is about 1 to 4, pi is approximately 4n divided by N.",
+      "rubric": [
+       {
+        "criterion": "Gives the generation step",
+        "points": 2
+       },
+       {
+        "criterion": "Gives the counting step",
+        "points": 1
+       },
+       {
+        "criterion": "Gives the ratio and the formula",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson explains the steps."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the spreadsheet formulas used in the pi simulation.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "Cell B3 uses =RAND() to generate the coordinates, cell D3 computes the value of X squared plus Y squared, cell E3 uses =IF(D3 less than or equal to 1, 1, 0) to decide whether the point is inside the quadrant, cell G3 uses =SUM(E3:E102)/100 to give the probability of being inside the circle, and cell H3 uses =G3*4 to give the approximate value of pi.",
+      "rubric": [
+       {
+        "criterion": "Gives the RAND formula",
+        "points": 2
+       },
+       {
+        "criterion": "Gives the IF and SUM formulas",
+        "points": 1
+       },
+       {
+        "criterion": "Gives the multiplication by four",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson shows these formulas."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the objective of the simulation.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "The objective is to simulate approximating pi using random numbers without measuring the circle's circumference and diameter, by drawing random points inside a square and calculating the ratio of the points inside a quarter circle to the total number of points in the square.",
+      "rubric": [
+       {
+        "criterion": "Mentions approximating pi",
+        "points": 2
+       },
+       {
+        "criterion": "Mentions avoiding the measurement",
+        "points": 1
+       },
+       {
+        "criterion": "Mentions the ratio of the points",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson states the objective."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the Warm Up answers.",
+      "source_pages": 150,
+      "options": [],
+      "correct_answer": "The model is a probabilistic model because the points are random, the method that solves problems with random numbers is the Monte Carlo method, the formulas are =RAND() in B3, =IF(D3 less than or equal to 1, 1, 0) in E3, =SUM(E3:E102)/100 in G3 and =G3*4 in H3, and 750 points of 1,000 give an approximate value of pi of 3.",
+      "rubric": [
+       {
+        "criterion": "Gives the model and method answers",
+        "points": 2
+       },
+       {
+        "criterion": "Gives the four formulas",
+        "points": 1
+       },
+       {
+        "criterion": "Gives the value of pi",
+        "points": 1
+       }
+      ],
+      "explanation": "The book prints these answers."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain the Warm Up calculation of the approximate value of pi.",
+      "source_pages": 150,
+      "options": [],
+      "correct_answer": "There are 1,000 points in the entire square and 750 of them are inside the quadrant, so the ratio is 750 divided by 1,000, and multiplying by 4 gives the approximate value of pi, which is 3.",
+      "rubric": [
+       {
+        "criterion": "Gives the ratio",
+        "points": 2
+       },
+       {
+        "criterion": "Multiplies by four",
+        "points": 1
+       },
+       {
+        "criterion": "Gives the value 3",
+        "points": 1
+       }
+      ],
+      "explanation": "The book prints this calculation."
+     }
+    },
+    {
+     "question_id": "ict1-en-u11-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "ict1-en-u11-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "Explain why the simulation gives an approximate rather than an exact value of pi.",
+      "source_pages": 149,
+      "options": [],
+      "correct_answer": "Because the points are placed at random, the count inside the quadrant varies from one run to another, so the ratio only estimates the quarter and the value of pi is approximate, and the accuracy increases as the number of points placed within the square increases.",
+      "rubric": [
+       {
+        "criterion": "Mentions the random placement",
+        "points": 2
+       },
+       {
+        "criterion": "Mentions the varying count",
+        "points": 1
+       },
+       {
+        "criterion": "Mentions the increasing accuracy",
+        "points": 1
+       }
+      ],
+      "explanation": "The lesson states this."
+     }
+    }
+   ]
+  }
+ ]
+}
