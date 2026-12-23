@@ -1,0 +1,2651 @@
+{
+ "format_version": "4.0",
+ "id": "ict3-l1",
+ "unit": "u1",
+ "order": 1,
+ "type": "درس",
+ "title": "التفكير الحاسوبي وحل المشكلات",
+ "concept": "الدرس الأول: التفكير الحاسوبي وخطواته الأربع، وخطوات حل المشكلة الخمس، وتطبيقاتها في أمثلة جمع رقمين وتحديد الزوجي والفردي مع عناصر Python.",
+ "objectives": [
+  "يشرح معنى التفكير الحاسوبي.",
+  "يحدد خطوات حل المشكلة.",
+  "يكتب خوارزمية بسيطة.",
+  "يطبق التجريد وتحليل المشكلة.",
+  "يستخدم عناصر Python الأساسية في الأمثلة."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/french/term1/ict3-l1.json",
+ "page_book": 5,
+ "source_pages": [
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 5,
+   "body": [
+    "نتعلم في هذا الدرس «التفكير الحاسوبي» Computational Thinking: معناه، وخطواته الأربع، وخطوات حل المشكلة الخمس، والربط بينهما.",
+    "ونتدرب على تطبيقه عمليًا في أمثلة بسيطة مثل جمع رقمين وتحديد هل الرقم زوجي أم فردي، مع التعرف على عناصر لغة Python المستخدمة: input و int و % و == و if و else."
+   ]
+  },
+  {
+   "heading": "ما هو التفكير الحاسوبي؟",
+   "page": 6,
+   "body": [
+    "التفكير الحاسوبي هو طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر (الحاسوب)، أي أسلوب تفكير منظم يحاكي طريقة عمل الكمبيوتر في معالجة المشكلات، ويمكنك استخدامه في حياتك الشخصية.",
+    "وقبل أن نبدأ في كتابة أي برنامج يجب أولًا أن نتعلم كيف نفكر بطريقة صحيحة ومنظمة."
+   ]
+  },
+  {
+   "heading": "خطوات التفكير الحاسوبي الأربع",
+   "page": 6,
+   "body": [
+    "١. تحليل المشكلة Decomposition: تقسيم المشكلة الكبيرة إلى أجزاء صغيرة. ٢. التعرف على الأنماط Pattern Recognition: ملاحظة التشابه بين المشكلات.",
+    "٣. التجريد Abstraction: التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية. ٤. تصميم الخوارزمية Algorithm: وضع خطوات محددة ومرتبة لحل المشكلة."
+   ]
+  },
+  {
+   "heading": "خطوات حل المشكلة الخمس",
+   "page": 6,
+   "body": [
+    "أي مشكلة نحاول حلها نتبع هذه الخطوات: ١. فهم المشكلة · ٢. تحديد المدخلات والمخرجات · ٣. وضع خطوات الحل (خوارزمية) · ٤. تحويل الحل إلى كود · ٥. اختبار الحل.",
+    "وخطوات حل المشكلة ليست منفصلة عن التفكير الحاسوبي بل هي تطبيق عملي له: عند فهم المشكلة نستخدم تحليل المشكلة Decomposition، وعند تحديد المدخلات والمخرجات نستخدم التجريد Abstraction، وعند كتابة الخوارزمية نستخدم تصميم الخوارزمية Algorithm، وعند حل مشكلات متشابهة نستخدم التعرف على الأنماط. فالتفكير الحاسوبي هو الأساس الذي نعتمد عليه في كل خطوة."
+   ]
+  },
+  {
+   "heading": "المثال التمهيدي: جمع رقمين",
+   "page": 7,
+   "body": [
+    "المشكلة: حساب مجموع رقمين يدخلهما المستخدم. تحليل المشكلة: نحتاج إلى رقمين من المستخدم، وإلى عملية جمع، وإلى عرض الناتج. التعرف على الأنماط: العملية تتكرر إدخال ← معالجة ← إخراج. التجريد: نهتم فقط بالرقمين والناتج ولا نهتم بلون النافذة أو نوع الخط.",
+    "الخوارزمية: أبدأ · اقرأ الرقم الأول num1 · اقرأ الرقم الثاني num2 · احسب sum = num1 + num2 · اطبع sum.",
+    "تنبيه شائع: إذا أدخل المستخدم نصًا (مثل «خمسة») بدلًا من رقم 5 سيظهر خطأ ValueError، والسبب أن الدالة int لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام."
+   ]
+  },
+  {
+   "heading": "مثال: تحديد هل الرقم زوجي أم فردي",
+   "page": 8,
+   "body": [
+    "تفكيك المشكلة: نحتاج رقمًا من المستخدم، ونحدد هل يقبل القسمة على 2 أم لا. التعرف على الأنماط: أي رقم زوجي عندما يكون باقي قسمته على 2 = 0، وأي رقم فردي عندما يكون باقي قسمته على 2 ≠ 0. التجريد: نهتم فقط بالرقم وبنتيجة باقي القسمة.",
+    "الخوارزمية: ١. إدخال الرقم · ٢. حساب باقي القسمة على 2 · ٣. إذا كان = 0 ← زوجي · ٤. غير ذلك ← فردي.",
+    "وعناصر الكود: إدخال من المستخدم input() · تحويل إلى عدد صحيح int() · باقي القسمة num % 2 · هل يساوي صفرًا؟ == 0 · تنفيذ شرط if · وفي الحالة الأخرى else. ونلاحظ أننا بدأنا بالتفكير ثم كتبنا الكود، وهذا هو الهدف من التفكير الحاسوبي."
+   ]
+  },
+  {
+   "heading": "مفاهيم برمجية مساندة",
+   "page": 13,
+   "body": [
+    "من المفاهيم التي تظهر في تدريبات الدرس: الحلقة التكرارية for لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات · الدالة range لتوليد سلسلة أرقام مثل range(1,6) التي تولد 1, 2, 3, 4, 5 · الكلمة المحجوزة elif · الرمز == لاختبار المساواة بين قيمتين في الجمل الشرطية.",
+    "ومن القواعد الحسابية: متوسط ثلاثة أرقام يُحسب بـ (a + b + c) / 3، ومساحة المستطيل = الطول × العرض، ويُفضّل استخدام نوع البيانات float بدل int عند حساب المتوسط للحفاظ على الدقة وتجنب ضياع الكسور في الناتج. واختبار الحل هو الخطوة الأخيرة من خطوات حل المشكلة."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 17,
+   "body": [
+    "تعلمنا أن التفكير الحاسوبي طريقة منظمة للتفكير تحاكي الكمبيوتر في حل المشكلات، وخطواته الأربع: تحليل المشكلة Decomposition · التعرف على الأنماط Pattern Recognition · التجريد Abstraction · تصميم الخوارزمية Algorithm.",
+    "وتعلمنا خطوات حل المشكلة الخمس: فهم المشكلة · تحديد المدخلات والمخرجات · وضع خطوات الحل (خوارزمية) · تحويل الحل إلى كود · اختبار الحل، وأنها تطبيق عملي للتفكير الحاسوبي.",
+    "وتدربنا على مثالَي جمع رقمين وتحديد الزوجي والفردي، وعلى عناصر Python: input و int و % و == و if و else و for و range، وعلى أن إدخال نص بدل رقم يُحدث خطأ ValueError، وأن التجريد ترك للتفاصيل غير الضرورية."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "التفكير الحاسوبي هو:",
+   "options": [
+    "طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر",
+    "لغة برمجة جديدة",
+    "نوع من أنواع أجهزة الكمبيوتر",
+    "برنامج جاهز لحل المسائل"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر"
+  },
+  {
+   "type": "mcq",
+   "question": "التفكير الحاسوبي يحاكي طريقة عمل:",
+   "options": [
+    "الآلة الحاسبة فقط",
+    "الكمبيوتر في معالجة المشكلات",
+    "الطابعة",
+    "الشبكة"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "الكمبيوتر في معالجة المشكلات"
+  },
+  {
+   "type": "mcq",
+   "question": "كم خطوة أساسية يعتمد عليها التفكير الحاسوبي؟",
+   "options": [
+    "خطوتان",
+    "ثلاث خطوات",
+    "أربع خطوات",
+    "خمس خطوات"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "أربع خطوات"
+  },
+  {
+   "type": "mcq",
+   "question": "الخطوة الأولى في التفكير الحاسوبي هي:",
+   "options": [
+    "تصميم الخوارزمية",
+    "التجريد",
+    "التعرف على الأنماط",
+    "تحليل المشكلة Decomposition"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "تحليل المشكلة Decomposition"
+  },
+  {
+   "type": "mcq",
+   "question": "تحليل المشكلة Decomposition يعني:",
+   "options": [
+    "تقسيم المشكلة الكبيرة إلى أجزاء صغيرة",
+    "ترك التفاصيل المهمة",
+    "كتابة الكود مباشرة",
+    "تشغيل البرنامج"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "تقسيم المشكلة الكبيرة إلى أجزاء صغيرة"
+  },
+  {
+   "type": "mcq",
+   "question": "التعرف على الأنماط Pattern Recognition يعني:",
+   "options": [
+    "حذف المشكلة",
+    "ملاحظة التشابه بين المشكلات",
+    "تلوين النافذة",
+    "طباعة الناتج"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "ملاحظة التشابه بين المشكلات"
+  },
+  {
+   "type": "mcq",
+   "question": "التجريد Abstraction يعني:",
+   "options": [
+    "تقسيم المشكلة",
+    "كتابة الكود",
+    "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية",
+    "اختبار الحل"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية"
+  },
+  {
+   "type": "mcq",
+   "question": "تصميم الخوارزمية Algorithm يعني:",
+   "options": [
+    "تجاهل المشكلة",
+    "تلوين الشاشة",
+    "إغلاق البرنامج",
+    "وضع خطوات محددة ومرتبة لحل المشكلة"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "وضع خطوات محددة ومرتبة لحل المشكلة"
+  },
+  {
+   "type": "mcq",
+   "question": "الخطوة الأولى في خطوات حل المشكلة هي:",
+   "options": [
+    "فهم المشكلة",
+    "تحويل الحل إلى كود",
+    "اختبار الحل",
+    "وضع خطوات الحل"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "فهم المشكلة"
+  },
+  {
+   "type": "mcq",
+   "question": "الخطوة الثانية في خطوات حل المشكلة هي:",
+   "options": [
+    "اختبار الحل",
+    "تحديد المدخلات والمخرجات",
+    "فهم المشكلة",
+    "تحويل الحل إلى كود"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تحديد المدخلات والمخرجات"
+  },
+  {
+   "type": "mcq",
+   "question": "الخطوة الثالثة في خطوات حل المشكلة هي:",
+   "options": [
+    "فهم المشكلة",
+    "اختبار الحل",
+    "وضع خطوات الحل (خوارزمية)",
+    "تحديد المخرجات"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "وضع خطوات الحل (خوارزمية)"
+  },
+  {
+   "type": "mcq",
+   "question": "الخطوة الأخيرة في خطوات حل المشكلة هي:",
+   "options": [
+    "فهم المشكلة",
+    "تحديد المدخلات",
+    "وضع الخوارزمية",
+    "اختبار الحل"
+   ],
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "اختبار الحل"
+  },
+  {
+   "type": "mcq",
+   "question": "عند فهم المشكلة نستخدم مهارة:",
+   "options": [
+    "تحليل المشكلة Decomposition",
+    "تصميم الخوارزمية",
+    "تحويل الحل إلى كود",
+    "اختبار الحل"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "تحليل المشكلة Decomposition"
+  },
+  {
+   "type": "mcq",
+   "question": "عند تحديد المدخلات والمخرجات نستخدم:",
+   "options": [
+    "تصميم الخوارزمية",
+    "التجريد Abstraction",
+    "التعرف على الأنماط",
+    "اختبار الحل"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "التجريد Abstraction"
+  },
+  {
+   "type": "mcq",
+   "question": "عند حل مشكلات متشابهة نستخدم:",
+   "options": [
+    "تحليل المشكلة",
+    "التجريد",
+    "التعرف على الأنماط",
+    "تحويل الحل إلى كود"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "التعرف على الأنماط"
+  },
+  {
+   "type": "mcq",
+   "question": "في مثال جمع رقمين، ما الذي نهتم به في خطوة التجريد؟",
+   "options": [
+    "لون النافذة",
+    "نوع الخط",
+    "حجم الشاشة",
+    "الرقمان والناتج فقط"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "الرقمان والناتج فقط"
+  },
+  {
+   "type": "mcq",
+   "question": "في مثال جمع رقمين، العملية تتكرر بنمط:",
+   "options": [
+    "إدخال ← معالجة ← إخراج",
+    "إخراج ← إدخال",
+    "معالجة فقط",
+    "إدخال فقط"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "إدخال ← معالجة ← إخراج"
+  },
+  {
+   "type": "mcq",
+   "question": "إذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 عند استخدام int، فإن:",
+   "options": [
+    "يتحول النص إلى الرقم 5",
+    "يظهر خطأ ValueError",
+    "يُهمل الإدخال",
+    "يُطبع النص"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "يظهر خطأ ValueError"
+  },
+  {
+   "type": "mcq",
+   "question": "سبب خطأ ValueError عند إدخال نص هو أن الدالة int:",
+   "options": [
+    "تحذف النص",
+    "تطبع النص",
+    "لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام",
+    "تحول النص إلى صفر"
+   ],
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام"
+  },
+  {
+   "type": "mcq",
+   "question": "الرقم الزوجي هو الذي يكون باقي قسمته على 2:",
+   "options": [
+    "أكبر من صفر",
+    "لا يساوي صفرًا",
+    "يساوي 1",
+    "يساوي صفرًا"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "يساوي صفرًا"
+  },
+  {
+   "type": "mcq",
+   "question": "الرقم الفردي هو الذي يكون باقي قسمته على 2:",
+   "options": [
+    "لا يساوي صفرًا",
+    "يساوي صفرًا",
+    "يساوي 2",
+    "يساوي 4"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "لا يساوي صفرًا"
+  },
+  {
+   "type": "mcq",
+   "question": "في لغة Python، الرمز % يعني:",
+   "options": [
+    "النسبة المئوية",
+    "باقي القسمة",
+    "الضرب المتكرر",
+    "القسمة المطولة"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "باقي القسمة"
+  },
+  {
+   "type": "mcq",
+   "question": "الدالة التي تستخدم في Python لاستقبال البيانات مباشرة من المستخدم هي:",
+   "options": [
+    "print()",
+    "int()",
+    "input()",
+    "range()"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "input()"
+  },
+  {
+   "type": "mcq",
+   "question": "الدالة int() تُستخدم لـ:",
+   "options": [
+    "طباعة الناتج",
+    "توليد أرقام",
+    "تكرار الأوامر",
+    "تحويل الإدخال إلى عدد صحيح"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "تحويل الإدخال إلى عدد صحيح"
+  },
+  {
+   "type": "mcq",
+   "question": "الرمز == في الجمل الشرطية يُستخدم لـ:",
+   "options": [
+    "اختبار المساواة بين قيمتين",
+    "التخصيص",
+    "الحذف",
+    "الطباعة"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "اختبار المساواة بين قيمتين"
+  },
+  {
+   "type": "mcq",
+   "question": "لتنفيذ كتلة من الأوامر في حال كان الشرط غير صحيح نستخدم:",
+   "options": [
+    "if",
+    "else",
+    "for",
+    "input"
+   ],
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "else"
+  },
+  {
+   "type": "mcq",
+   "question": "لحساب متوسط ثلاثة أرقام a و b و c تكون الصياغة الصحيحة:",
+   "options": [
+    "a + b + c / 3",
+    "a + (b + c) / 3",
+    "(a + b + c) / 3",
+    "a * b * c / 3"
+   ],
+   "explanation": "من ص١٤.",
+   "source_pages": "صفحة 14",
+   "book_page": 14,
+   "page_type": "lesson",
+   "id": "ict3-l1-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "(a + b + c) / 3"
+  },
+  {
+   "type": "mcq",
+   "question": "يُفضّل استخدام float بدل int عند حساب المتوسط من أجل:",
+   "options": [
+    "سرعة تنفيذ أكبر",
+    "استهلاك مساحة أقل",
+    "تلوين الناتج",
+    "الحفاظ على الدقة وتجنب ضياع الكسور في الناتج"
+   ],
+   "explanation": "من ص١٤.",
+   "source_pages": "صفحة 14",
+   "book_page": 14,
+   "page_type": "lesson",
+   "id": "ict3-l1-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "الحفاظ على الدقة وتجنب ضياع الكسور في الناتج"
+  },
+  {
+   "type": "tf",
+   "question": "التفكير الحاسوبي طريقة منظمة للتفكير تحاكي الكمبيوتر في حل المشكلات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "التفكير الحاسوبي يعتمد على ثلاث خطوات أساسية.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يعتمد على أربع خطوات.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "التجريد يعني التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "تحليل المشكلة يعني تقسيم المشكلة الكبيرة إلى أجزاء صغيرة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "خطوات حل المشكلة منفصلة تمامًا عن التفكير الحاسوبي.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: هي تطبيق عملي له.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "اختبار الحل هو الخطوة الأخيرة من خطوات حل المشكلة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في مثال جمع رقمين، التجريد يعني الاهتمام بلون النافذة ونوع الخط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: التجريد يعني الاهتمام بالرقمين والناتج فقط.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الدالة int() تستطيع تحويل النصوص العربية إلى أرقام.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: لا تستطيع، ويظهر خطأ ValueError.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الرمز % في Python يعني باقي القسمة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الرمز == يُستخدم لاختبار المساواة بين قيمتين.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص١٣.",
+   "source_pages": "صفحة 13",
+   "book_page": 13,
+   "page_type": "lesson",
+   "id": "ict3-l1-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الدالة range(1,6) تولد الأرقام 1 و2 و3 و4 و5.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص١٣.",
+   "source_pages": "صفحة 13",
+   "book_page": 13,
+   "page_type": "lesson",
+   "id": "ict3-l1-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "التفكير الحاسوبي طريقة ...... للتفكير تساعدنا على حل المشكلات.",
+   "options": [],
+   "answers": [
+    "منظمة"
+   ],
+   "answer": "منظمة",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "تحليل المشكلة Decomposition يعني ...... المشكلة الكبيرة إلى أجزاء صغيرة.",
+   "options": [],
+   "answers": [
+    "تقسيم"
+   ],
+   "answer": "تقسيم",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "التعرف على الأنماط Pattern Recognition يعني ملاحظة ...... بين المشكلات.",
+   "options": [],
+   "answers": [
+    "التشابه"
+   ],
+   "answer": "التشابه",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "التجريد Abstraction يعني التركيز على المعلومات ...... وترك التفاصيل غير الضرورية.",
+   "options": [],
+   "answers": [
+    "المهمة"
+   ],
+   "answer": "المهمة",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "تصميم الخوارزمية يعني وضع خطوات ...... ومرتبة لحل المشكلة.",
+   "options": [],
+   "answers": [
+    "محددة"
+   ],
+   "answer": "محددة",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الخطوة الأخيرة في خطوات حل المشكلة هي ...... الحل.",
+   "options": [],
+   "answers": [
+    "اختبار"
+   ],
+   "answer": "اختبار",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "id": "ict3-l1-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "إذا أدخل المستخدم نصًا بدل رقم عند استخدام int يظهر خطأ ...... .",
+   "options": [],
+   "answers": [
+    "ValueError"
+   ],
+   "answer": "ValueError",
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "id": "ict3-l1-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الرمز الذي يُستخدم في Python لحساب باقي القسمة هو ...... .",
+   "options": [],
+   "answers": [
+    "%"
+   ],
+   "answer": "%",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تستخدم لاستقبال البيانات من المستخدم في Python.",
+   "options": [],
+   "answers": [
+    "input()"
+   ],
+   "answer": "input()",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تستخدم لتحويل الإدخال إلى عدد صحيح.",
+   "options": [],
+   "answers": [
+    "int()"
+   ],
+   "answer": "int()",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الرقم الزوجي باقي قسمته على 2 يساوي ...... .",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "answer": "0",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "id": "ict3-l1-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تولد سلسلة أرقام مثل 1 و2 و3 و4 و5.",
+   "options": [],
+   "answers": [
+    "range"
+   ],
+   "answer": "range",
+   "explanation": "من ص١٣.",
+   "source_pages": "صفحة 13",
+   "book_page": 13,
+   "page_type": "lesson",
+   "id": "ict3-l1-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "عرّف التفكير الحاسوبي واذكر خطواته الأربع.",
+   "options": [],
+   "correct_answer": "التفكير الحاسوبي طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر، وخطواته الأربع: تحليل المشكلة Decomposition (تقسيم المشكلة الكبيرة إلى أجزاء صغيرة)، والتعرف على الأنماط Pattern Recognition (ملاحظة التشابه بين المشكلات)، والتجريد Abstraction (التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية)، وتصميم الخوارزمية Algorithm (وضع خطوات محددة ومرتبة لحل المشكلة).",
+   "answer": "التفكير الحاسوبي طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر، وخطواته الأربع: تحليل المشكلة Decomposition (تقسيم المشكلة الكبيرة إلى أجزاء صغيرة)، والتعرف على الأنماط Pattern Recognition (ملاحظة التشابه بين المشكلات)، والتجريد Abstraction (التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية)، وتصميم الخوارزمية Algorithm (وضع خطوات محددة ومرتبة لحل المشكلة).",
+   "explanation": "من ص٦.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر خطوات حل المشكلة الخمس، وبيّن علاقتها بالتفكير الحاسوبي.",
+   "options": [],
+   "correct_answer": "الخطوات: فهم المشكلة · تحديد المدخلات والمخرجات · وضع خطوات الحل (خوارزمية) · تحويل الحل إلى كود · اختبار الحل. وهي تطبيق عملي للتفكير الحاسوبي: عند فهم المشكلة نستخدم تحليل المشكلة، وعند تحديد المدخلات والمخرجات نستخدم التجريد، وعند كتابة الخوارزمية نستخدم تصميم الخوارزمية، وعند حل مشكلات متشابهة نستخدم التعرف على الأنماط.",
+   "answer": "الخطوات: فهم المشكلة · تحديد المدخلات والمخرجات · وضع خطوات الحل (خوارزمية) · تحويل الحل إلى كود · اختبار الحل. وهي تطبيق عملي للتفكير الحاسوبي: عند فهم المشكلة نستخدم تحليل المشكلة، وعند تحديد المدخلات والمخرجات نستخدم التجريد، وعند كتابة الخوارزمية نستخدم تصميم الخوارزمية، وعند حل مشكلات متشابهة نستخدم التعرف على الأنماط.",
+   "explanation": "من ص٦-٧.",
+   "source_pages": "صفحة 6",
+   "book_page": 6,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "حل مثال جمع رقمين بالخطوات الأربع للتفكير الحاسوبي.",
+   "options": [],
+   "correct_answer": "تحليل المشكلة: نحتاج رقمين من المستخدم وعملية جمع وعرض الناتج. التعرف على الأنماط: العملية تتكرر إدخال ← معالجة ← إخراج. التجريد: نهتم فقط بالرقمين والناتج ولا نهتم بلون النافذة أو نوع الخط. الخوارزمية: أبدأ · اقرأ الرقم الأول num1 · اقرأ الرقم الثاني num2 · احسب sum = num1 + num2 · اطبع sum.",
+   "answer": "تحليل المشكلة: نحتاج رقمين من المستخدم وعملية جمع وعرض الناتج. التعرف على الأنماط: العملية تتكرر إدخال ← معالجة ← إخراج. التجريد: نهتم فقط بالرقمين والناتج ولا نهتم بلون النافذة أو نوع الخط. الخوارزمية: أبدأ · اقرأ الرقم الأول num1 · اقرأ الرقم الثاني num2 · احسب sum = num1 + num2 · اطبع sum.",
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح مثال تحديد هل الرقم زوجي أم فردي بالخطوات الأربع.",
+   "options": [],
+   "correct_answer": "تفكيك المشكلة: نحتاج رقمًا من المستخدم ونحدد هل يقبل القسمة على 2. التعرف على الأنماط: الرقم الزوجي باقي قسمته على 2 يساوي صفرًا، والفردي باقي قسمته لا يساوي صفرًا. التجريد: نهتم فقط بالرقم ونتيجة باقي القسمة. الخوارزمية: إدخال الرقم · حساب باقي القسمة على 2 · إذا كان = 0 فزوجي · غير ذلك فردي.",
+   "answer": "تفكيك المشكلة: نحتاج رقمًا من المستخدم ونحدد هل يقبل القسمة على 2. التعرف على الأنماط: الرقم الزوجي باقي قسمته على 2 يساوي صفرًا، والفردي باقي قسمته لا يساوي صفرًا. التجريد: نهتم فقط بالرقم ونتيجة باقي القسمة. الخوارزمية: إدخال الرقم · حساب باقي القسمة على 2 · إذا كان = 0 فزوجي · غير ذلك فردي.",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر عناصر الكود المستخدمة في مثال الزوجي والفردي في لغة Python.",
+   "options": [],
+   "correct_answer": "input() لإدخال البيانات من المستخدم · int() للتحويل إلى عدد صحيح · num % 2 لحساب باقي القسمة · == 0 للاختبار · if لتنفيذ الشرط · else للحالة الأخرى. وبدأنا بالتفكير ثم كتبنا الكود، وهذا هو الهدف من التفكير الحاسوبي.",
+   "answer": "input() لإدخال البيانات من المستخدم · int() للتحويل إلى عدد صحيح · num % 2 لحساب باقي القسمة · == 0 للاختبار · if لتنفيذ الشرط · else للحالة الأخرى. وبدأنا بالتفكير ثم كتبنا الكود، وهذا هو الهدف من التفكير الحاسوبي.",
+   "explanation": "من ص٨.",
+   "source_pages": "صفحة 8",
+   "book_page": 8,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "لماذا يظهر خطأ ValueError عند إدخال نص بدل رقم؟",
+   "options": [],
+   "correct_answer": "لأن الدالة int() لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام، فإذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 يظهر خطأ ValueError.",
+   "answer": "لأن الدالة int() لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام، فإذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 يظهر خطأ ValueError.",
+   "explanation": "من ص٧.",
+   "source_pages": "صفحة 7",
+   "book_page": 7,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما الفرق بين int و float ولماذا نستخدم float عند حساب المتوسط؟",
+   "options": [],
+   "correct_answer": "int نوع بيانات للأعداد الصحيحة، وfloat للأعداد التي قد تحتوي كسورًا. ويُفضّل استخدام float عند حساب المتوسط للحفاظ على الدقة وتجنب ضياع الكسور في الناتج.",
+   "answer": "int نوع بيانات للأعداد الصحيحة، وfloat للأعداد التي قد تحتوي كسورًا. ويُفضّل استخدام float عند حساب المتوسط للحفاظ على الدقة وتجنب ضياع الكسور في الناتج.",
+   "explanation": "من ص١٤.",
+   "source_pages": "صفحة 14",
+   "book_page": 14,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما دور الحلقة for والدالة range في تكرار تنفيذ الأوامر؟",
+   "options": [],
+   "correct_answer": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات لتسهيل الحل، والدالة range تولد سلسلة الأرقام المطلوبة مثل range(1,6) التي تولد 1 و2 و3 و4 و5.",
+   "answer": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات لتسهيل الحل، والدالة range تولد سلسلة الأرقام المطلوبة مثل range(1,6) التي تولد 1 و2 و3 و4 و5.",
+   "explanation": "من ص١٣.",
+   "source_pages": "صفحة 13",
+   "book_page": 13,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l1-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict3-l1-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تصميم الخوارزمية Algorithm يعني:",
+      "options": [
+       "وضع خطوات محددة ومرتبة لحل المشكلة",
+       "إغلاق البرنامج",
+       "تجاهل المشكلة",
+       "تلوين الشاشة"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "وضع خطوات محددة ومرتبة لحل المشكلة"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "التفكير الحاسوبي طريقة منظمة للتفكير تحاكي الكمبيوتر في حل المشكلات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخطوة الثالثة في خطوات حل المشكلة هي:",
+      "options": [
+       "اختبار الحل",
+       "تحديد المخرجات",
+       "وضع خطوات الحل (خوارزمية)",
+       "فهم المشكلة"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "وضع خطوات الحل (خوارزمية)"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "عرّف التفكير الحاسوبي واذكر خطواته الأربع.",
+      "options": [],
+      "correct_answer": "التفكير الحاسوبي طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر، وخطواته الأربع: تحليل المشكلة Decomposition (تقسيم المشكلة الكبيرة إلى أجزاء صغيرة)، والتعرف على الأنماط Pattern Recognition (ملاحظة التشابه بين المشكلات)، والتجريد Abstraction (التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية)، وتصميم الخوارزمية Algorithm (وضع خطوات محددة ومرتبة لحل المشكلة).",
+      "answer": "التفكير الحاسوبي طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر، وخطواته الأربع: تحليل المشكلة Decomposition (تقسيم المشكلة الكبيرة إلى أجزاء صغيرة)، والتعرف على الأنماط Pattern Recognition (ملاحظة التشابه بين المشكلات)، والتجريد Abstraction (التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية)، وتصميم الخوارزمية Algorithm (وضع خطوات محددة ومرتبة لحل المشكلة).",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخطوة الأولى في خطوات حل المشكلة هي:",
+      "options": [
+       "اختبار الحل",
+       "فهم المشكلة",
+       "وضع خطوات الحل",
+       "تحويل الحل إلى كود"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "فهم المشكلة"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التفكير الحاسوبي هو:",
+      "options": [
+       "طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر",
+       "نوع من أنواع أجهزة الكمبيوتر",
+       "لغة برمجة جديدة",
+       "برنامج جاهز لحل المسائل"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "طريقة منظمة للتفكير تساعدنا على حل المشكلات مثل الكمبيوتر"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخطوة الأخيرة في خطوات حل المشكلة هي:",
+      "options": [
+       "وضع الخوارزمية",
+       "فهم المشكلة",
+       "اختبار الحل",
+       "تحديد المدخلات"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "اختبار الحل"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "التفكير الحاسوبي طريقة ...... للتفكير تساعدنا على حل المشكلات.",
+      "options": [],
+      "answers": [
+       "منظمة"
+      ],
+      "answer": "منظمة",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخطوة الثانية في خطوات حل المشكلة هي:",
+      "options": [
+       "فهم المشكلة",
+       "تحديد المدخلات والمخرجات",
+       "تحويل الحل إلى كود",
+       "اختبار الحل"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "تحديد المدخلات والمخرجات"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التجريد Abstraction يعني:",
+      "options": [
+       "اختبار الحل",
+       "كتابة الكود",
+       "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية",
+       "تقسيم المشكلة"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l1-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عند تحديد المدخلات والمخرجات نستخدم:",
+      "options": [
+       "التجريد Abstraction",
+       "اختبار الحل",
+       "تصميم الخوارزمية",
+       "التعرف على الأنماط"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "التجريد Abstraction"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عند فهم المشكلة نستخدم مهارة:",
+      "options": [
+       "تصميم الخوارزمية",
+       "تحويل الحل إلى كود",
+       "اختبار الحل",
+       "تحليل المشكلة Decomposition"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تحليل المشكلة Decomposition"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "التفكير الحاسوبي يعتمد على ثلاث خطوات أساسية.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يعتمد على أربع خطوات.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر خطوات حل المشكلة الخمس، وبيّن علاقتها بالتفكير الحاسوبي.",
+      "options": [],
+      "correct_answer": "الخطوات: فهم المشكلة · تحديد المدخلات والمخرجات · وضع خطوات الحل (خوارزمية) · تحويل الحل إلى كود · اختبار الحل. وهي تطبيق عملي للتفكير الحاسوبي: عند فهم المشكلة نستخدم تحليل المشكلة، وعند تحديد المدخلات والمخرجات نستخدم التجريد، وعند كتابة الخوارزمية نستخدم تصميم الخوارزمية، وعند حل مشكلات متشابهة نستخدم التعرف على الأنماط.",
+      "answer": "الخطوات: فهم المشكلة · تحديد المدخلات والمخرجات · وضع خطوات الحل (خوارزمية) · تحويل الحل إلى كود · اختبار الحل. وهي تطبيق عملي للتفكير الحاسوبي: عند فهم المشكلة نستخدم تحليل المشكلة، وعند تحديد المدخلات والمخرجات نستخدم التجريد، وعند كتابة الخوارزمية نستخدم تصميم الخوارزمية، وعند حل مشكلات متشابهة نستخدم التعرف على الأنماط.",
+      "explanation": "من ص٦-٧.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في مثال جمع رقمين، العملية تتكرر بنمط:",
+      "options": [
+       "إدخال فقط",
+       "إخراج ← إدخال",
+       "معالجة فقط",
+       "إدخال ← معالجة ← إخراج"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "إدخال ← معالجة ← إخراج"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عند حل مشكلات متشابهة نستخدم:",
+      "options": [
+       "تحليل المشكلة",
+       "التجريد",
+       "تحويل الحل إلى كود",
+       "التعرف على الأنماط"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "التعرف على الأنماط"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 عند استخدام int، فإن:",
+      "options": [
+       "يظهر خطأ ValueError",
+       "يتحول النص إلى الرقم 5",
+       "يُطبع النص",
+       "يُهمل الإدخال"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "يظهر خطأ ValueError"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "تحليل المشكلة Decomposition يعني ...... المشكلة الكبيرة إلى أجزاء صغيرة.",
+      "options": [],
+      "answers": [
+       "تقسيم"
+      ],
+      "answer": "تقسيم",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في مثال جمع رقمين، ما الذي نهتم به في خطوة التجريد؟",
+      "options": [
+       "لون النافذة",
+       "حجم الشاشة",
+       "الرقمان والناتج فقط",
+       "نوع الخط"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "الرقمان والناتج فقط"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التفكير الحاسوبي يحاكي طريقة عمل:",
+      "options": [
+       "الشبكة",
+       "الكمبيوتر في معالجة المشكلات",
+       "الطابعة",
+       "الآلة الحاسبة فقط"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "الكمبيوتر في معالجة المشكلات"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l1-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الدالة int() تُستخدم لـ:",
+      "options": [
+       "توليد أرقام",
+       "طباعة الناتج",
+       "تحويل الإدخال إلى عدد صحيح",
+       "تكرار الأوامر"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "تحويل الإدخال إلى عدد صحيح"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "سبب خطأ ValueError عند إدخال نص هو أن الدالة int:",
+      "options": [
+       "تحذف النص",
+       "لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام",
+       "تطبع النص",
+       "تحول النص إلى صفر"
+      ],
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في لغة Python، الرمز % يعني:",
+      "options": [
+       "القسمة المطولة",
+       "الضرب المتكرر",
+       "النسبة المئوية",
+       "باقي القسمة"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "باقي القسمة"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "حل مثال جمع رقمين بالخطوات الأربع للتفكير الحاسوبي.",
+      "options": [],
+      "correct_answer": "تحليل المشكلة: نحتاج رقمين من المستخدم وعملية جمع وعرض الناتج. التعرف على الأنماط: العملية تتكرر إدخال ← معالجة ← إخراج. التجريد: نهتم فقط بالرقمين والناتج ولا نهتم بلون النافذة أو نوع الخط. الخوارزمية: أبدأ · اقرأ الرقم الأول num1 · اقرأ الرقم الثاني num2 · احسب sum = num1 + num2 · اطبع sum.",
+      "answer": "تحليل المشكلة: نحتاج رقمين من المستخدم وعملية جمع وعرض الناتج. التعرف على الأنماط: العملية تتكرر إدخال ← معالجة ← إخراج. التجريد: نهتم فقط بالرقمين والناتج ولا نهتم بلون النافذة أو نوع الخط. الخوارزمية: أبدأ · اقرأ الرقم الأول num1 · اقرأ الرقم الثاني num2 · احسب sum = num1 + num2 · اطبع sum.",
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الرقم الفردي هو الذي يكون باقي قسمته على 2:",
+      "options": [
+       "يساوي 2",
+       "لا يساوي صفرًا",
+       "يساوي صفرًا",
+       "يساوي 4"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لا يساوي صفرًا"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الرقم الزوجي هو الذي يكون باقي قسمته على 2:",
+      "options": [
+       "يساوي 1",
+       "لا يساوي صفرًا",
+       "يساوي صفرًا",
+       "أكبر من صفر"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "يساوي صفرًا"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "التعرف على الأنماط Pattern Recognition يعني ملاحظة ...... بين المشكلات.",
+      "options": [],
+      "answers": [
+       "التشابه"
+      ],
+      "answer": "التشابه",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "التجريد يعني التركيز على المعلومات المهمة وترك التفاصيل غير الضرورية.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كم خطوة أساسية يعتمد عليها التفكير الحاسوبي؟",
+      "options": [
+       "خطوتان",
+       "خمس خطوات",
+       "ثلاث خطوات",
+       "أربع خطوات"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "أربع خطوات"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الدالة التي تستخدم في Python لاستقبال البيانات مباشرة من المستخدم هي:",
+      "options": [
+       "int()",
+       "input()",
+       "print()",
+       "range()"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "input()"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l1-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "يُفضّل استخدام float بدل int عند حساب المتوسط من أجل:",
+      "options": [
+       "استهلاك مساحة أقل",
+       "سرعة تنفيذ أكبر",
+       "الحفاظ على الدقة وتجنب ضياع الكسور في الناتج",
+       "تلوين الناتج"
+      ],
+      "explanation": "من ص١٤.",
+      "source_pages": "صفحة 14",
+      "book_page": 14,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "الحفاظ على الدقة وتجنب ضياع الكسور في الناتج"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح مثال تحديد هل الرقم زوجي أم فردي بالخطوات الأربع.",
+      "options": [],
+      "correct_answer": "تفكيك المشكلة: نحتاج رقمًا من المستخدم ونحدد هل يقبل القسمة على 2. التعرف على الأنماط: الرقم الزوجي باقي قسمته على 2 يساوي صفرًا، والفردي باقي قسمته لا يساوي صفرًا. التجريد: نهتم فقط بالرقم ونتيجة باقي القسمة. الخوارزمية: إدخال الرقم · حساب باقي القسمة على 2 · إذا كان = 0 فزوجي · غير ذلك فردي.",
+      "answer": "تفكيك المشكلة: نحتاج رقمًا من المستخدم ونحدد هل يقبل القسمة على 2. التعرف على الأنماط: الرقم الزوجي باقي قسمته على 2 يساوي صفرًا، والفردي باقي قسمته لا يساوي صفرًا. التجريد: نهتم فقط بالرقم ونتيجة باقي القسمة. الخوارزمية: إدخال الرقم · حساب باقي القسمة على 2 · إذا كان = 0 فزوجي · غير ذلك فردي.",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخطوة الأولى في التفكير الحاسوبي هي:",
+      "options": [
+       "التجريد",
+       "تصميم الخوارزمية",
+       "تحليل المشكلة Decomposition",
+       "التعرف على الأنماط"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "تحليل المشكلة Decomposition"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لتنفيذ كتلة من الأوامر في حال كان الشرط غير صحيح نستخدم:",
+      "options": [
+       "else",
+       "if",
+       "input",
+       "for"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "else"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "تحليل المشكلة يعني تقسيم المشكلة الكبيرة إلى أجزاء صغيرة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الدالة int() تستطيع تحويل النصوص العربية إلى أرقام.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: لا تستطيع، ويظهر خطأ ValueError.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "التجريد Abstraction يعني التركيز على المعلومات ...... وترك التفاصيل غير الضرورية.",
+      "options": [],
+      "answers": [
+       "المهمة"
+      ],
+      "answer": "المهمة",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لحساب متوسط ثلاثة أرقام a و b و c تكون الصياغة الصحيحة:",
+      "options": [
+       "a + b + c / 3",
+       "(a + b + c) / 3",
+       "a + (b + c) / 3",
+       "a * b * c / 3"
+      ],
+      "explanation": "من ص١٤.",
+      "source_pages": "صفحة 14",
+      "book_page": 14,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "(a + b + c) / 3"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في مثال جمع رقمين، التجريد يعني الاهتمام بلون النافذة ونوع الخط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: التجريد يعني الاهتمام بالرقمين والناتج فقط.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الرمز == في الجمل الشرطية يُستخدم لـ:",
+      "options": [
+       "اختبار المساواة بين قيمتين",
+       "التخصيص",
+       "الطباعة",
+       "الحذف"
+      ],
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "اختبار المساواة بين قيمتين"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l1-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر عناصر الكود المستخدمة في مثال الزوجي والفردي في لغة Python.",
+      "options": [],
+      "correct_answer": "input() لإدخال البيانات من المستخدم · int() للتحويل إلى عدد صحيح · num % 2 لحساب باقي القسمة · == 0 للاختبار · if لتنفيذ الشرط · else للحالة الأخرى. وبدأنا بالتفكير ثم كتبنا الكود، وهذا هو الهدف من التفكير الحاسوبي.",
+      "answer": "input() لإدخال البيانات من المستخدم · int() للتحويل إلى عدد صحيح · num % 2 لحساب باقي القسمة · == 0 للاختبار · if لتنفيذ الشرط · else للحالة الأخرى. وبدأنا بالتفكير ثم كتبنا الكود، وهذا هو الهدف من التفكير الحاسوبي.",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الرمز الذي يُستخدم في Python لحساب باقي القسمة هو ...... .",
+      "options": [],
+      "answers": [
+       "%"
+      ],
+      "answer": "%",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص١٣.",
+      "source_pages": "صفحة 13",
+      "book_page": 13,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الرمز == يُستخدم لاختبار المساواة بين قيمتين.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "إذا أدخل المستخدم نصًا بدل رقم عند استخدام int يظهر خطأ ...... .",
+      "options": [],
+      "answers": [
+       "ValueError"
+      ],
+      "answer": "ValueError",
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "تصميم الخوارزمية يعني وضع خطوات ...... ومرتبة لحل المشكلة.",
+      "options": [],
+      "answers": [
+       "محددة"
+      ],
+      "answer": "محددة",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "خطوات حل المشكلة منفصلة تمامًا عن التفكير الحاسوبي.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: هي تطبيق عملي له.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الرمز % في Python يعني باقي القسمة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الدالة range(1,6) تولد الأرقام 1 و2 و3 و4 و5.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص١٣.",
+      "source_pages": "صفحة 13",
+      "book_page": 13,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تحليل المشكلة Decomposition يعني:",
+      "options": [
+       "تشغيل البرنامج",
+       "ترك التفاصيل المهمة",
+       "تقسيم المشكلة الكبيرة إلى أجزاء صغيرة",
+       "كتابة الكود مباشرة"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "تقسيم المشكلة الكبيرة إلى أجزاء صغيرة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l1-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — التفكير الحاسوبي وحل المشكلات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l1-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الرقم الزوجي باقي قسمته على 2 يساوي ...... .",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "answer": "0",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تستخدم لاستقبال البيانات من المستخدم في Python.",
+      "options": [],
+      "answers": [
+       "input()"
+      ],
+      "answer": "input()",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تستخدم لتحويل الإدخال إلى عدد صحيح.",
+      "options": [],
+      "answers": [
+       "int()"
+      ],
+      "answer": "int()",
+      "explanation": "من ص٨.",
+      "source_pages": "صفحة 8",
+      "book_page": 8,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التعرف على الأنماط Pattern Recognition يعني:",
+      "options": [
+       "ملاحظة التشابه بين المشكلات",
+       "تلوين النافذة",
+       "حذف المشكلة",
+       "طباعة الناتج"
+      ],
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "ملاحظة التشابه بين المشكلات"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الخطوة الأخيرة في خطوات حل المشكلة هي ...... الحل.",
+      "options": [],
+      "answers": [
+       "اختبار"
+      ],
+      "answer": "اختبار",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "لماذا يظهر خطأ ValueError عند إدخال نص بدل رقم؟",
+      "options": [],
+      "correct_answer": "لأن الدالة int() لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام، فإذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 يظهر خطأ ValueError.",
+      "answer": "لأن الدالة int() لا تستطيع تحويل النصوص العربية أو الإنجليزية إلى أرقام، فإذا أدخل المستخدم نصًا مثل «خمسة» بدل الرقم 5 يظهر خطأ ValueError.",
+      "explanation": "من ص٧.",
+      "source_pages": "صفحة 7",
+      "book_page": 7,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما دور الحلقة for والدالة range في تكرار تنفيذ الأوامر؟",
+      "options": [],
+      "correct_answer": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات لتسهيل الحل، والدالة range تولد سلسلة الأرقام المطلوبة مثل range(1,6) التي تولد 1 و2 و3 و4 و5.",
+      "answer": "الحلقة for تُستخدم لتكرار تنفيذ مقطع برمجي لعدد محدد من المرات لتسهيل الحل، والدالة range تولد سلسلة الأرقام المطلوبة مثل range(1,6) التي تولد 1 و2 و3 و4 و5.",
+      "explanation": "من ص١٣.",
+      "source_pages": "صفحة 13",
+      "book_page": 13,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تولد سلسلة أرقام مثل 1 و2 و3 و4 و5.",
+      "options": [],
+      "answers": [
+       "range"
+      ],
+      "answer": "range",
+      "explanation": "من ص١٣.",
+      "source_pages": "صفحة 13",
+      "book_page": 13,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "اختبار الحل هو الخطوة الأخيرة من خطوات حل المشكلة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦.",
+      "source_pages": "صفحة 6",
+      "book_page": 6,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l1-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما الفرق بين int و float ولماذا نستخدم float عند حساب المتوسط؟",
+      "options": [],
+      "correct_answer": "int نوع بيانات للأعداد الصحيحة، وfloat للأعداد التي قد تحتوي كسورًا. ويُفضّل استخدام float عند حساب المتوسط للحفاظ على الدقة وتجنب ضياع الكسور في الناتج.",
+      "answer": "int نوع بيانات للأعداد الصحيحة، وfloat للأعداد التي قد تحتوي كسورًا. ويُفضّل استخدام float عند حساب المتوسط للحفاظ على الدقة وتجنب ضياع الكسور في الناتج.",
+      "explanation": "من ص١٤.",
+      "source_pages": "صفحة 14",
+      "book_page": 14,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}
