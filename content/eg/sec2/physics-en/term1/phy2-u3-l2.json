@@ -1,0 +1,3504 @@
+{
+ "id": "phy2-u3-l2",
+ "unit": "phy2-u3",
+ "order": 12,
+ "type": "درس",
+ "title": "4-2 Liquid flow and the continuity equation — سريان السوائل ومعادلة الاستمرارية",
+ "concept": "السريان الصفحي والمضطرب وخطوط السريان وكثافتها، والسريان المستقر، ومعدل السريان الحجمي والكتلي، ومعادلة الاستمرارية واستنتاجها، وتطبيقاتها في الأنابيب وسريان الدم، ومبدأ برنولي.",
+ "objectives": [
+  "يفرق بين السريان الصفحي والمضطرب.",
+  "يفسر خطوط السريان وكثافتها.",
+  "يعرّف السريان المستقر.",
+  "يطبق معادلة الاستمرارية A1v1 = A2v2.",
+  "يحسب معدل السريان الحجمي والكتلي."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/physics-en/term1/phy2-u3-l2.json",
+ "page_book": "52-55",
+ "source_pages": "book page 52-55",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 52,
+   "body": [
+    "ده الجزء الثاني من الباب الرابع (Hydrodynamics) — ص٥٢-٥٥ من كتاب Physics للصف الثاني الثانوي.",
+    "الدرس بيقسم سريان السائل إلى سريان صفحي (laminar) وسريان مضطرب (turbulent)، ويشرح خطوط السريان (streamlines) وكثافتها، وبعدها السريان المستقر (steady flow).",
+    "وبعد كده معدل السريان (flow rate) ومعادلة الاستمرارية (continuity equation) واستنتاجها، مع مثالين محلولين: أنبوب ماء وأوعية الدم، وحقيقة إثرائية عن مبدأ برنولي."
+   ]
+  },
+  {
+   "heading": "السريان الصفحي وخطوط السريان",
+   "page": 52,
+   "body": [
+    "سريان السائل يمكن تصنيفه إلى سريان صفحي وسريان مضطرب.",
+    "السريان الصفحي (laminar flow): يحدث عندما يتحرك السائل بحيث تنزلق طبقاته المتجاورة فوق بعضها بسلاسة وهدوء. وفي هذا النوع يتبع كل جزء صغير من السائل مسارًا متصلًا يسمى خط السريان (streamline).",
+    "وعلى ذلك يمكن تصور حركة السائل في أنبوب حقيقي أو افتراضي برسم مجموعة من خطوط السريان التي تتعقب مسارات جزيئات السائل المختلفة.",
+    "رسم موصوف: الشكل (3) في ص٥٢ يرسم خطوط السريان داخل أنبوب، وهي خطوط تتعقب مسارات جزيئات السائل.",
+    "ومن أهم خصائص خطوط السريان في السريان الصفحي أنها لا تتقاطع، وأن المماس عند أي نقطة على خط السريان يدل على اتجاه السرعة اللحظية لكل كمية صغيرة من السائل عند تلك النقطة.",
+    "وعدد خطوط السريان التي تمر عموديًا عبر وحدة المساحة عند نقطة معينة يسمى كثافة خطوط السريان (streamline density)، وهي تحدد سرعة السريان عند ذلك الموضع؛ فخطوط السريان تقترب من بعضها عند السرعات العالية وتتباعد عند السرعات الأقل."
+   ]
+  },
+  {
+   "heading": "السريان المضطرب",
+   "page": 52,
+   "body": [
+    "عندما تتجاوز سرعة سريان السائل حدًا معينًا يصبح السريان مضطربًا (turbulent flow).",
+    "ويتميز السريان المضطرب بوجود دوامات دائرية صغيرة (vortices) كما في الشكل (4).",
+    "ويحدث الشيء نفسه في الغازات أيضًا نتيجة انتشار الغاز من حيز صغير إلى حيز أكبر، أو انتقاله من ضغط مرتفع إلى ضغط أقل، فيتحرك حركة دوامية كما في الشكل (5).",
+    "رسم موصوف: الشكل (4) في ص٥٢ يرسم دوامات ناتجة عن سريان سائل عنيف أو حركة جسم سريع داخل سائل، والشكل (5) يرسم دخانًا يتحول من سريان مستقر إلى سريان مضطرب."
+   ]
+  },
+  {
+   "heading": "السريان المستقر",
+   "page": 53,
+   "body": [
+    "السريان المستقر (steady flow): عندما تظل سرعة السائل عند كل نقطة على طول مساره ثابتة مع مرور الزمن، فإن السريان الصفحي يمكن اعتباره سريانًا مستقرًا.",
+    "وعند دراسة السريان المستقر نتخيل أنبوب سريان يتحرك فيه السائل وفق ثلاثة شروط: أن يملأ السائل الأنبوب بالكامل، وأن تكون كمية السائل الداخلة من أحد طرفيه مساوية للكمية الخارجة من الطرف الآخر خلال نفس الفترة الزمنية (أي أن معدل السريان ثابت على طول مسار الأنبوب لأن السائل غير قابل للانضغاط وكثافته لا تتغير بالمسافة أو الزمن)، وأن تكون سرعة السريان عند أي نقطة في الأنبوب ثابتة مع الزمن."
+   ]
+  },
+  {
+   "heading": "معدل السريان ومعادلة الاستمرارية",
+   "page": 53,
+   "body": [
+    "العلاقة التي تربط معدل سريان السائل بسرعته وبمساحة مقطع الأنبوب تسمى معادلة الاستمرارية (continuity equation).",
+    "ولفهمها نعتبر مقطعين عموديين على خطوط السريان عند نقطتين في الأنبوب: مساحة المقطع الأول A1 ومساحة المقطع الثاني A2.",
+    "حجم السائل المار في وحدة الزمن (معدل السريان الحجمي volumetric flow rate) عبر المساحة A1 هو Qv = A1 v1، حيث v1 سرعة السائل عند المقطع A1.",
+    "وكتلة السائل المارة في وحدة الزمن (معدل السريان الكتلي mass flow rate) مع كثافة ρ هي Qm = ρ Qv = ρ A1 v1، وعند المقطع الثاني Qm = ρ A2 v2.",
+    "وبما أن معدل السريان الكتلي يظل ثابتًا في السريان المستقر نستنتج أن ρ A1 v1 = ρ A2 v2، وباختصار الكثافة نحصل على معادلة الاستمرارية: A1 v1 = A2 v2، ومنها v2 = v1 A1/A2.",
+    "ووحدات معدل السريان: الحجمي Qv بوحدة m³/s، والكتلي Qm بوحدة kg/s، وكلاهما ثابت عند مقطع معين اعتمادًا على قانون بقاء الكتلة."
+   ]
+  },
+  {
+   "heading": "استنتاج المعادلة والتطبيقات",
+   "page": 54,
+   "body": [
+    "من العلاقة v2 = v1 A1/A2 نفهم أن سرعة السائل عند أي نقطة في الأنبوب تتناسب عكسيًا مع مساحة المقطع عند تلك النقطة؛ فيسري السائل ببطء شديد عندما تكون مساحة المقطع كبيرة (A1) وبسرعة أكبر عندما تكون مساحة المقطع صغيرة (A2).",
+    "ولفهم أفضل نعتبر كتلة صغيرة من السائل Δm، وبما أن Δm = ρ ΔVol حيث ΔVol حجم تلك الكتلة، وإذا كانت Δx1 المسافة التي يقطعها السائل في الزمن Δt فإن ΔVol = A1 Δx1، وبما أن Δx1 = v1 Δt فإن ΔVol = A1 v1 Δt.",
+    "ولأن السائل غير قابل للانضغاط فلابد أن يمر نفس الحجم من الطرف الآخر: A1 v1 Δt = A2 v2 Δt، ومنها v1/v2 = A2/A1.",
+    "رسم موصوف: الشكل (6) في ص٥٣ يرسم أنبوبًا بمقطعين A1 وA2 لاستنتاج معادلة الاستمرارية، والشكل (7) في ص٥٤ يرسم كتلة صغيرة Δm تقطع مسافة Δx1 عند المقطع الأول وΔx2 عند الثاني.",
+    "مثال ١ (ص٥٤-٥٥): أنبوب ماء قطره ٢ سم يدخل منزلًا وسرعة الماء فيه ٠٫١ m/s ثم يصبح قطره ١ سم. الحل: A1 = π(0.01)² وA2 = π(0.005)²، ومن A1 v1 = A2 v2 نحصل على v2 = 0.4 m/s. ومعدل السريان الحجمي Qv = A1 v1 ≈ 3.14 × 10⁻⁵ m³/s، فحجم الماء المتدفق في دقيقة = Qv × 60 ≈ 188.4 × 10⁻⁵ m³، ومعدل السريان الكتلي Qm = ρ Qv ≈ 3.14 × 10⁻² kg/s، فكتلة الماء في دقيقة ≈ 1.884 kg.",
+    "مثال ٢ (ص٥٥): متوسط سرعة الدم في الأورطي (نصف قطره ٠٫٧ سم) لشخص بالغ ٠٫٣٣ m/s، ويتوزع الدم على ٣٠ شريانًا رئيسيًا نصف قطر كل منها ٠٫٣٥ سم. وبما أن A1 = π(0.007)² وA2 = 30π(0.0035)² فإن v2 = A1 v1/A2 = 0.044 m/s، أي أن سرعة الدم في الشعيرات بطيئة جدًا مما يسمح بتبادل غازي الأكسجين وثاني أكسيد الكربون في الأنسجة وإيصال المواد الغذائية.",
+    "وحقيقة إثرائية من ص٥٤: مبدأ برنولي (Bernoulli's principle) يصف العلاقة بين ضغط المائع وسرعة سريانه، وينص على أن ضغط المائع يقل بزيادة سرعته؛ وجناح الطائرة مصمم بسطح علوي منحني وسطح سفلي مستوٍ فيسري الهواء أسرع فوق السطح العلوي، وبذلك يكون الضغط P1 أعلى الجناح أقل من الضغط P2 أسفله، وهذا الفرق في الضغط يولد قوة رفع لأعلى تطير الطائرة."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 55,
+   "body": [
+    "السريان الصفحي: طبقات تنزلق بسلاسة، وكل جزء يتبع خط سريان، والخطوط لا تتقاطع، والمماس يدل على اتجاه السرعة اللحظية.",
+    "كثافة خطوط السريان تحدد السرعة: تقترب الخطوط عند السرعات العالية وتتباعد عند المنخفضة. والسريان المضطرب يظهر عند تجاوز حد معين للسرعة وفيه دوامات.",
+    "السريان المستقر: السرعة عند كل نقطة ثابتة مع الزمن، والسائل يملأ الأنبوب، وكمية الداخل = كمية الخارج.",
+    "معادلة الاستمرارية: A1 v1 = A2 v2 أي ρ A1 v1 = ρ A2 v2، والسرعة تتناسب عكسيًا مع مساحة المقطع. ومعدل السريان الحجمي Qv بوحدة m³/s والكتلي Qm بوحدة kg/s.",
+    "من المثالين: سرعة الماء في المقطع الضيق ٠٫٤ m/s ومعدل سريانه الحجمي ٣٫١٤ × 10⁻⁵ m³/s، وسرعة الدم في الشرايين الرئيسية ٠٫٠٤٤ m/s. ومبدأ برنولي: الضغط يقل بزيادة السرعة."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "phy2-u3-l2-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يُصنَّف سريان السائل إلى:",
+   "source_pages": "page 52",
+   "options": [
+    "سريان صفحي وسريان مضطرب",
+    "سريان رأسي وأفقي",
+    "سريان دائم ومؤقت",
+    "سريان ساخن وبارد"
+   ],
+   "correct_index": 0,
+   "answer": "سريان صفحي وسريان مضطرب",
+   "explanation": "ص٥٢: تصنيف السريان.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "سريان رأسي وأفقي",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "سريان دائم ومؤقت",
+     "reason": "ليس تصنيفًا مطبوعًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "سريان ساخن وبارد",
+     "reason": "ليس تصنيفًا مطبوعًا"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "السريان الصفحي (laminar flow) يحدث عندما:",
+   "source_pages": "page 52",
+   "options": [
+    "تتجاوز السرعة حدًا معينًا",
+    "تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء",
+    "يتحول السائل إلى غاز",
+    "تظهر دوامات دائرية"
+   ],
+   "correct_index": 1,
+   "answer": "تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء",
+   "explanation": "ص٥٢: تعريف السريان الصفحي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تتجاوز السرعة حدًا معينًا",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يتحول السائل إلى غاز",
+     "reason": "هذا المضطرب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تظهر دوامات دائرية",
+     "reason": "هذا المضطرب"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مسار يتبعه جزء صغير من السائل في السريان الصفحي يسمى:",
+   "source_pages": "page 52",
+   "options": [
+    "كثافة السريان",
+    "دوامة (vortex)",
+    "خط السريان (streamline)",
+    "مقطعًا (cross-section)"
+   ],
+   "correct_index": 2,
+   "answer": "خط السريان (streamline)",
+   "explanation": "ص٥٢: خط السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كثافة السريان",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 1,
+     "option_text": "دوامة (vortex)",
+     "reason": "الدوامة للمضطرب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مقطعًا (cross-section)",
+     "reason": "المقطع مساحة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من خصائص خطوط السريان في السريان الصفحي أنها:",
+   "source_pages": "page 52",
+   "options": [
+    "تتحرك عشوائيًا",
+    "تُغلق على نفسها",
+    "تتقاطع دائمًا",
+    "لا تتقاطع"
+   ],
+   "correct_index": 3,
+   "answer": "لا تتقاطع",
+   "explanation": "ص٥٢: خصائص خطوط السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تتحرك عشوائيًا",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 1,
+     "option_text": "تُغلق على نفسها",
+     "reason": "عكس ذلك"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تتقاطع دائمًا",
+     "reason": "منتظمة لا عشوائية"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المماس عند أي نقطة على خط السريان يدل على:",
+   "source_pages": "page 52",
+   "options": [
+    "اتجاه السرعة اللحظية للسائل عند تلك النقطة",
+    "درجة الحرارة",
+    "مقدار الضغط",
+    "كثافة السائل"
+   ],
+   "correct_index": 0,
+   "answer": "اتجاه السرعة اللحظية للسائل عند تلك النقطة",
+   "explanation": "ص٥٢: دلالة المماس.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "درجة الحرارة",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مقدار الضغط",
+     "reason": "الضغط كمية أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "كثافة السائل",
+     "reason": "الكثافة خاصية مادة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عدد خطوط السريان المارة عموديًا عبر وحدة المساحة عند نقطة يسمى:",
+   "source_pages": "page 52",
+   "options": [
+    "اللزوجة",
+    "كثافة خطوط السريان",
+    "معدل السريان الحجمي",
+    "السريان المستقر"
+   ],
+   "correct_index": 1,
+   "answer": "كثافة خطوط السريان",
+   "explanation": "ص٥٢: كثافة خطوط السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "اللزوجة",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "معدل السريان الحجمي",
+     "reason": "هذا Qv"
+    },
+    {
+     "option_index": 3,
+     "option_text": "السريان المستقر",
+     "reason": "هذا حالة سريان"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تقترب خطوط السريان من بعضها عندما:",
+   "source_pages": "page 52",
+   "options": [
+    "تكون سرعة السائل منخفضة",
+    "يتوقف السائل",
+    "تكون سرعة السائل عالية",
+    "تقل كثافة السائل"
+   ],
+   "correct_index": 2,
+   "answer": "تكون سرعة السائل عالية",
+   "explanation": "ص٥٢: كثافة خطوط السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تكون سرعة السائل منخفضة",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 1,
+     "option_text": "يتوقف السائل",
+     "reason": "تتباعد عند السرعات الأقل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تقل كثافة السائل",
+     "reason": "عند التوقف لا سريان"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "السريان المضطرب (turbulent flow) يتميز بوجود:",
+   "source_pages": "page 52",
+   "options": [
+    "خطوط سريان متوازية",
+    "سرعة ثابتة عند كل نقطة",
+    "طبقات منزلقة بسلاسة",
+    "دوامات دائرية صغيرة"
+   ],
+   "correct_index": 3,
+   "answer": "دوامات دائرية صغيرة",
+   "explanation": "ص٥٢: السريان المضطرب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "خطوط سريان متوازية",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 1,
+     "option_text": "سرعة ثابتة عند كل نقطة",
+     "reason": "هذا الصفحي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "طبقات منزلقة بسلاسة",
+     "reason": "هذا الصفحي"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يصبح سريان السائل مضطربًا عندما:",
+   "source_pages": "page 52",
+   "options": [
+    "تتجاوز سرعته حدًا معينًا",
+    "تنخفض سرعته",
+    "تثبت سرعته",
+    "يقل قطره إلى الصفر"
+   ],
+   "correct_index": 0,
+   "answer": "تتجاوز سرعته حدًا معينًا",
+   "explanation": "ص٥٢: حد السريان المضطرب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "تنخفض سرعته",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تثبت سرعته",
+     "reason": "بالعكس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "يقل قطره إلى الصفر",
+     "reason": "الثبات يعني استقرارًا"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "السريان المستقر (steady flow) يعني أن سرعة السائل عند كل نقطة:",
+   "source_pages": "page 53",
+   "options": [
+    "تقل باستمرار",
+    "ثابتة مع مرور الزمن",
+    "تتغير عشوائيًا",
+    "تزيد باستمرار"
+   ],
+   "correct_index": 1,
+   "answer": "ثابتة مع مرور الزمن",
+   "explanation": "ص٥٣: السريان المستقر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تقل باستمرار",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تتغير عشوائيًا",
+     "reason": "هذا غير مستقر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تزيد باستمرار",
+     "reason": "هذا غير مستقر"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من شروط أنبوب السريان في السريان المستقر أن:",
+   "source_pages": "page 53",
+   "options": [
+    "يكون الأنبوب أفقيًا فقط",
+    "يكون السائل قابلًا للانضغاط",
+    "يملأ السائل الأنبوب بالكامل",
+    "تتغير الكثافة بالمسافة"
+   ],
+   "correct_index": 2,
+   "answer": "يملأ السائل الأنبوب بالكامل",
+   "explanation": "ص٥٣: شروط أنبوب السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يكون الأنبوب أفقيًا فقط",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 1,
+     "option_text": "يكون السائل قابلًا للانضغاط",
+     "reason": "لا شرط أفقي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "تتغير الكثافة بالمسافة",
+     "reason": "السائل غير قابل للانضغاط"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "العلاقة التي تربط معدل سريان السائل بسرعته ومساحة مقطع الأنبوب تسمى:",
+   "source_pages": "page 53",
+   "options": [
+    "قانون نيوتن الثاني",
+    "مبدأ برنولي",
+    "قانون الكثافة النسبية",
+    "معادلة الاستمرارية"
+   ],
+   "correct_index": 3,
+   "answer": "معادلة الاستمرارية",
+   "explanation": "ص٥٣: معادلة الاستمرارية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "قانون نيوتن الثاني",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مبدأ برنولي",
+     "reason": "برنولي عن الضغط والسرعة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "قانون الكثافة النسبية",
+     "reason": "الكثافة النسبية للمواد"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "معدل السريان الحجمي Qv عبر مقطع مساحته A1 وسرعة السائل فيه v1 يساوي:",
+   "source_pages": "page 53",
+   "options": [
+    "A1 v1",
+    "A1/v1",
+    "v1/A1",
+    "A1 v1²"
+   ],
+   "correct_index": 0,
+   "answer": "A1 v1",
+   "explanation": "ص٥٣: معدل السريان الحجمي.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "A1/v1",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 2,
+     "option_text": "v1/A1",
+     "reason": "قسمة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A1 v1²",
+     "reason": "قسمة مقلوبة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "وحدة معدل السريان الحجمي ووحدة معدل السريان الكتلي:",
+   "source_pages": "page 54",
+   "options": [
+    "m²/s و kg/m²",
+    "m³/s و kg/s",
+    "kg/s و m³/s",
+    "m/s و kg/m³"
+   ],
+   "correct_index": 1,
+   "answer": "m³/s و kg/s",
+   "explanation": "ص٥٤: وحدات معدل السريان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "m²/s و kg/m²",
+     "reason": "نص ص٥٤"
+    },
+    {
+     "option_index": 2,
+     "option_text": "kg/s و m³/s",
+     "reason": "معكوسة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "m/s و kg/m³",
+     "reason": "غير صحيحة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "معادلة الاستمرارية تُكتب:",
+   "source_pages": "page 53",
+   "options": [
+    "A1/v1 = A2/v2",
+    "A1 v2 = A2 v1",
+    "A1 v1 = A2 v2",
+    "A1 + v1 = A2 + v2"
+   ],
+   "correct_index": 2,
+   "answer": "A1 v1 = A2 v2",
+   "explanation": "ص٥٣: معادلة الاستمرارية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A1/v1 = A2/v2",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 1,
+     "option_text": "A1 v2 = A2 v1",
+     "reason": "مقلوبة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A1 + v1 = A2 + v2",
+     "reason": "جمع خطأ"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من معادلة الاستمرارية، سرعة السائل عند أي نقطة تتناسب:",
+   "source_pages": "page 54",
+   "options": [
+    "طرديًا مع مربع المساحة",
+    "لا علاقة لها بالمساحة",
+    "طرديًا مع مساحة المقطع",
+    "عكسيًا مع مساحة المقطع عند تلك النقطة"
+   ],
+   "correct_index": 3,
+   "answer": "عكسيًا مع مساحة المقطع عند تلك النقطة",
+   "explanation": "ص٥٤: دلالة المعادلة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "طرديًا مع مربع المساحة",
+     "reason": "نص ص٥٤"
+    },
+    {
+     "option_index": 1,
+     "option_text": "لا علاقة لها بالمساحة",
+     "reason": "بالعكس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "طرديًا مع مساحة المقطع",
+     "reason": "لا تربيع"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "يسري السائل ببطء عندما تكون مساحة المقطع:",
+   "source_pages": "page 54",
+   "options": [
+    "كبيرة",
+    "صغيرة",
+    "معدومة",
+    "متغيرة فقط"
+   ],
+   "correct_index": 0,
+   "answer": "كبيرة",
+   "explanation": "ص٥٤: دلالة المعادلة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "صغيرة",
+     "reason": "نص ص٥٤"
+    },
+    {
+     "option_index": 2,
+     "option_text": "معدومة",
+     "reason": "يسري أسرع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "متغيرة فقط",
+     "reason": "لا سريان"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال أنبوب الماء: قطر الأنبوب ٢ سم وسرعة الماء ٠٫١ m/s ثم يصبح القطر ١ سم. سرعة الماء في المقطع الضيق تساوي:",
+   "source_pages": "page 55",
+   "options": [
+    "٠٫١ m/s",
+    "٠٫٤ m/s",
+    "٠٫٠٥ m/s",
+    "٠٫٢ m/s"
+   ],
+   "correct_index": 1,
+   "answer": "٠٫٤ m/s",
+   "explanation": "ص٥٥: مثال ١.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "٠٫١ m/s",
+     "reason": "نص ص٥٥: v2 = 0.4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "٠٫٠٥ m/s",
+     "reason": "قسمة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "٠٫٢ m/s",
+     "reason": "ضرب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال نفسه، معدل السريان الحجمي للماء يساوي:",
+   "source_pages": "page 55",
+   "options": [
+    "≈ ١٫٥٧ × 10⁻⁵ m³/s",
+    "≈ ٦٫٢٨ × 10⁻⁵ m³/s",
+    "≈ ٣٫١٤ × 10⁻⁵ m³/s",
+    "≈ ٣٫١٤ × 10⁻² m³/s"
+   ],
+   "correct_index": 2,
+   "answer": "≈ ٣٫١٤ × 10⁻⁵ m³/s",
+   "explanation": "ص٥٥: مثال ١.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "≈ ١٫٥٧ × 10⁻⁵ m³/s",
+     "reason": "نص ص٥٥"
+    },
+    {
+     "option_index": 1,
+     "option_text": "≈ ٦٫٢٨ × 10⁻⁵ m³/s",
+     "reason": "هذا معدل كتلي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "≈ ٣٫١٤ × 10⁻² m³/s",
+     "reason": "نصف القيمة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "حجم الماء المتدفق في دقيقة واحدة في المثال يساوي:",
+   "source_pages": "page 55",
+   "options": [
+    "≈ ٣٫١٤ × 10⁻⁵ m³",
+    "≈ ٦٠ m³",
+    "≈ ١٫٨٨٤ m³",
+    "≈ ١٨٨٫٤ × 10⁻⁵ m³"
+   ],
+   "correct_index": 3,
+   "answer": "≈ ١٨٨٫٤ × 10⁻⁵ m³",
+   "explanation": "ص٥٥: مثال ١.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "≈ ٣٫١٤ × 10⁻⁵ m³",
+     "reason": "نص ص٥٥: Qv × 60"
+    },
+    {
+     "option_index": 1,
+     "option_text": "≈ ٦٠ m³",
+     "reason": "هذا في الثانية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "≈ ١٫٨٨٤ m³",
+     "reason": "أكبر بكثير"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كتلة الماء المتدفقة في دقيقة واحدة في المثال تساوي:",
+   "source_pages": "page 55",
+   "options": [
+    "≈ ١٫٨٨٤ kg",
+    "≈ ٣٫١٤ kg",
+    "≈ ١٨٨٫٤ kg",
+    "≈ ٠٫٠١٨٨ kg"
+   ],
+   "correct_index": 0,
+   "answer": "≈ ١٫٨٨٤ kg",
+   "explanation": "ص٥٥: مثال ١.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "≈ ٣٫١٤ kg",
+     "reason": "نص ص٥٥"
+    },
+    {
+     "option_index": 2,
+     "option_text": "≈ ١٨٨٫٤ kg",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "≈ ٠٫٠١٨٨ kg",
+     "reason": "خطأ في الوحدة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "معدل السريان الكتلي Qm يُحسب من:",
+   "source_pages": "page 53",
+   "options": [
+    "Qm = ρ + Qv",
+    "Qm = ρ Qv",
+    "Qm = Qv/ρ",
+    "Qm = ρ/Qv"
+   ],
+   "correct_index": 1,
+   "answer": "Qm = ρ Qv",
+   "explanation": "ص٥٣: معدل السريان الكتلي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Qm = ρ + Qv",
+     "reason": "نص ص٥٣"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Qm = Qv/ρ",
+     "reason": "قسمة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Qm = ρ/Qv",
+     "reason": "قسمة مقلوبة"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ تساوي:",
+   "source_pages": "page 55",
+   "options": [
+    "٠٫٣٣ m/s",
+    "٠٫٤ m/s",
+    "٠٫٠٤٤ m/s",
+    "٣٠ m/s"
+   ],
+   "correct_index": 2,
+   "answer": "٠٫٠٤٤ m/s",
+   "explanation": "ص٥٥: مثال ٢.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "٠٫٣٣ m/s",
+     "reason": "نص ص٥٥: v2 = 0.044"
+    },
+    {
+     "option_index": 1,
+     "option_text": "٠٫٤ m/s",
+     "reason": "هذه سرعة الأورطي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "٣٠ m/s",
+     "reason": "هذه سرعة الماء"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "بطء سرعة الدم في الشعيرات يفيد في:",
+   "source_pages": "page 55",
+   "options": [
+    "زيادة ضغط الدم",
+    "منع تدفق الدم",
+    "زيادة لزوجة الدم",
+    "تبادل غازي الأكسجين وثاني أكسيد الكربون وإيصال الغذاء"
+   ],
+   "correct_index": 3,
+   "answer": "تبادل غازي الأكسجين وثاني أكسيد الكربون وإيصال الغذاء",
+   "explanation": "ص٥٥: مثال ٢.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "زيادة ضغط الدم",
+     "reason": "نص ص٥٥"
+    },
+    {
+     "option_index": 1,
+     "option_text": "منع تدفق الدم",
+     "reason": "التبادل يحتاج وقتًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "زيادة لزوجة الدم",
+     "reason": "لا يمنع التدفق"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مبدأ برنولي ينص على أن ضغط المائع:",
+   "source_pages": "page 54",
+   "options": [
+    "يقل بزيادة سرعته",
+    "يساوي صفرًا عند السرعة العالية",
+    "يزيد بزيادة سرعته",
+    "لا يتأثر بالسرعة"
+   ],
+   "correct_index": 0,
+   "answer": "يقل بزيادة سرعته",
+   "explanation": "ص٥٤: مبدأ برنولي.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "يساوي صفرًا عند السرعة العالية",
+     "reason": "نص ص٥٤"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يزيد بزيادة سرعته",
+     "reason": "بالعكس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لا يتأثر بالسرعة",
+     "reason": "يتأثر"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "جناح الطائرة يرتفع لأن:",
+   "source_pages": "page 54",
+   "options": [
+    "الهواء يتوقف فوق الجناح",
+    "سرعة الهواء أعلى فوق السطح العلوي فيقل الضغط هناك",
+    "الجاذبية تنعدم",
+    "الضغط أعلى فوق السطح العلوي"
+   ],
+   "correct_index": 1,
+   "answer": "سرعة الهواء أعلى فوق السطح العلوي فيقل الضغط هناك",
+   "explanation": "ص٥٤: تطبيق برنولي.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الهواء يتوقف فوق الجناح",
+     "reason": "نص ص٥٤"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الجاذبية تنعدم",
+     "reason": "بالعكس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "الضغط أعلى فوق السطح العلوي",
+     "reason": "الهواء يسري أسرع"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "رسم موصوف: الشكل (3) في ص٥٢ يرسم خطوط السريان داخل أنبوب. إذا تقاربت الخطوط عند موضع معين فإن سرعة السائل هناك:",
+   "source_pages": "page 52",
+   "options": [
+    "أصغر",
+    "صفر",
+    "أكبر",
+    "لا تتغير"
+   ],
+   "correct_index": 2,
+   "answer": "أكبر",
+   "explanation": "ص٥٢: الشكل (3).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أصغر",
+     "reason": "نص ص٥٢: تقترب عند السرعات العالية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "صفر",
+     "reason": "بالعكس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "لا تتغير",
+     "reason": "السائل يسري"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "رسم موصوف: الشكل (5) في ص٥٢ يرسم دخانًا يتحول من سريان مستقر إلى سريان مضطرب. المظهر الدال على الاضطراب هو:",
+   "source_pages": "page 52",
+   "options": [
+    "خطوط متوازية منتظمة",
+    "توقف الدخان",
+    "تباعد الخطوط فقط",
+    "ظهور دوامات دائرية"
+   ],
+   "correct_index": 3,
+   "answer": "ظهور دوامات دائرية",
+   "explanation": "ص٥٢: الشكل (5).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "خطوط متوازية منتظمة",
+     "reason": "نص ص٥٢"
+    },
+    {
+     "option_index": 1,
+     "option_text": "توقف الدخان",
+     "reason": "هذا استقرار"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تباعد الخطوط فقط",
+     "reason": "التوقف ليس اضطرابًا"
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "السريان الصفحي يحدث عندما تنزلق طبقات السائل بسلاسة.",
+   "source_pages": "page 52",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٢: السريان الصفحي."
+  },
+  {
+   "id": "phy2-u3-l2-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "خطوط السريان في السريان الصفحي تتقاطع دائمًا.",
+   "source_pages": "page 52",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٥٢: لا تتقاطع."
+  },
+  {
+   "id": "phy2-u3-l2-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كثافة خطوط السريان تحدد سرعة السريان عند الموضع.",
+   "source_pages": "page 52",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٢: كثافة خطوط السريان."
+  },
+  {
+   "id": "phy2-u3-l2-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "السريان المضطرب يتميز بوجود دوامات دائرية.",
+   "source_pages": "page 52",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٢: السريان المضطرب."
+  },
+  {
+   "id": "phy2-u3-l2-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "السريان المستقر يعني أن السرعة عند كل نقطة تتغير مع الزمن.",
+   "source_pages": "page 53",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٥٣: تظل ثابتة."
+  },
+  {
+   "id": "phy2-u3-l2-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "معادلة الاستمرارية هي A1 v1 = A2 v2.",
+   "source_pages": "page 53",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٣: معادلة الاستمرارية."
+  },
+  {
+   "id": "phy2-u3-l2-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "سرعة السائل تتناسب طرديًا مع مساحة المقطع.",
+   "source_pages": "page 54",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٥٤: تتناسب عكسيًا."
+  },
+  {
+   "id": "phy2-u3-l2-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "وحدة معدل السريان الحجمي هي m³/s.",
+   "source_pages": "page 54",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٤: وحدات معدل السريان."
+  },
+  {
+   "id": "phy2-u3-l2-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال الأنبوب تكون سرعة الماء في المقطع الضيق ٠٫٤ m/s.",
+   "source_pages": "page 55",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مبدأ برنولي ينص على أن ضغط المائع يزيد بزيادة سرعته.",
+   "source_pages": "page 54",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٥٤: يقل بزيادة السرعة."
+  },
+  {
+   "id": "phy2-u3-l2-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ تساوي ٠٫٠٤٤ m/s.",
+   "source_pages": "page 55",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٥: مثال ٢."
+  },
+  {
+   "id": "phy2-u3-l2-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "كتلة الماء المتدفقة في دقيقة في مثال الأنبوب تساوي ١٫٨٨٤ kg.",
+   "source_pages": "page 55",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "السريان الذي تنزلق فيه طبقات السائل بسلاسة يسمى السريان ______.",
+   "source_pages": "page 52",
+   "options": [],
+   "answers": [
+    "الصفحي"
+   ],
+   "explanation": "ص٥٢: تعريف السريان الصفحي."
+  },
+  {
+   "id": "phy2-u3-l2-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مسار جزء صغير من السائل في السريان الصفحي يسمى ______ السريان.",
+   "source_pages": "page 52",
+   "options": [],
+   "answers": [
+    "خط"
+   ],
+   "explanation": "ص٥٢: خط السريان."
+  },
+  {
+   "id": "phy2-u3-l2-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "السريان الذي تظهر فيه دوامات دائرية يسمى السريان ______.",
+   "source_pages": "page 52",
+   "options": [],
+   "answers": [
+    "المضطرب"
+   ],
+   "explanation": "ص٥٢: السريان المضطرب."
+  },
+  {
+   "id": "phy2-u3-l2-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "السريان الذي تظل فيه السرعة عند كل نقطة ثابتة مع الزمن يسمى السريان ______.",
+   "source_pages": "page 53",
+   "options": [],
+   "answers": [
+    "المستقر"
+   ],
+   "explanation": "ص٥٣: السريان المستقر."
+  },
+  {
+   "id": "phy2-u3-l2-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "معادلة الاستمرارية: A1 v1 = ______.",
+   "source_pages": "page 53",
+   "options": [],
+   "answers": [
+    "A2 v2"
+   ],
+   "explanation": "ص٥٣: معادلة الاستمرارية."
+  },
+  {
+   "id": "phy2-u3-l2-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "معدل السريان الحجمي وحدته ______.",
+   "source_pages": "page 54",
+   "options": [],
+   "answers": [
+    "m³/s"
+   ],
+   "explanation": "ص٥٤: وحدات معدل السريان."
+  },
+  {
+   "id": "phy2-u3-l2-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "معدل السريان الكتلي = الكثافة × ______.",
+   "source_pages": "page 53",
+   "options": [],
+   "answers": [
+    "معدل السريان الحجمي"
+   ],
+   "explanation": "ص٥٣: معدل السريان الكتلي."
+  },
+  {
+   "id": "phy2-u3-l2-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال الأنبوب سرعة الماء في المقطع الضيق ______ m/s.",
+   "source_pages": "page 55",
+   "options": [],
+   "answers": [
+    "0.4"
+   ],
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال الأنبوب معدل السريان الحجمي ≈ ٣٫١٤ × 10⁻⁵ ______.",
+   "source_pages": "page 55",
+   "options": [],
+   "answers": [
+    "m³/s"
+   ],
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال الأنبوب كتلة الماء في دقيقة واحدة ≈ ______ kg.",
+   "source_pages": "page 55",
+   "options": [],
+   "answers": [
+    "1.884"
+   ],
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ ______ m/s.",
+   "source_pages": "page 55",
+   "options": [],
+   "answers": [
+    "0.044"
+   ],
+   "explanation": "ص٥٥: مثال ٢."
+  },
+  {
+   "id": "phy2-u3-l2-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مبدأ برنولي: ضغط المائع ______ بزيادة سرعته.",
+   "source_pages": "page 54",
+   "options": [],
+   "answers": [
+    "يقل"
+   ],
+   "explanation": "ص٥٤: مبدأ برنولي."
+  },
+  {
+   "id": "phy2-u3-l2-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح الفرق بين السريان الصفحي والسريان المضطرب، واذكر خصائص خطوط السريان في الصفحي.",
+   "source_pages": "page 52",
+   "options": [],
+   "correct_answer": "السريان الصفحي يحدث عندما تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء، ويتبع كل جزء من السائل خط سريان. أما السريان المضطرب فيحدث عند تجاوز سرعة السائل حدًا معينًا، ويتميز بوجود دوامات دائرية صغيرة. وخصائص خطوط السريان في الصفحي: أنها لا تتقاطع، وأن المماس عند أي نقطة يدل على اتجاه السرعة اللحظية، وأن كثافتها تحدد سرعة السريان.",
+   "rubric": [
+    {
+     "criterion": "تعريف الصفحي",
+     "points": 2
+    },
+    {
+     "criterion": "تعريف المضطرب",
+     "points": 1
+    },
+    {
+     "criterion": "خصائص خطوط السريان",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٢: أنواع السريان."
+  },
+  {
+   "id": "phy2-u3-l2-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف السريان المستقر واذكر شروط أنبوب السريان الثلاثة.",
+   "source_pages": "page 53",
+   "options": [],
+   "correct_answer": "السريان المستقر هو الذي تظل فيه سرعة السائل عند كل نقطة على طول مساره ثابتة مع مرور الزمن، ويمكن اعتبار السريان الصفحي مستقرًا. وشروط أنبوب السريان: أن يملأ السائل الأنبوب بالكامل، وأن تكون كمية السائل الداخلة من طرف مساوية للخارجة من الطرف الآخر في نفس الفترة (معدل سريان ثابت لأن السائل غير قابل للانضغاط)، وأن تكون سرعة السريان عند أي نقطة ثابتة مع الزمن.",
+   "rubric": [
+    {
+     "criterion": "تعريف السريان المستقر",
+     "points": 2
+    },
+    {
+     "criterion": "شروط الأنبوب الثلاثة",
+     "points": 1
+    },
+    {
+     "criterion": "الاستشهاد بصفحة ٥٣",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٣: السريان المستقر."
+  },
+  {
+   "id": "phy2-u3-l2-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشتق معادلة الاستمرارية من مبدأ بقاء الكتلة، وبيّن دلالتها على العلاقة بين السرعة ومساحة المقطع.",
+   "source_pages": "page 53",
+   "options": [],
+   "correct_answer": "بما أن السائل غير قابل للانضغاط فإن كتلة السائل المارة عبر المقطع الأول تساوي المارة عبر الثاني في نفس الزمن: ρ A1 v1 = ρ A2 v2، وباختصار الكثافة A1 v1 = A2 v2. ومنها v2 = v1 A1/A2، أي أن سرعة السائل عند أي نقطة تتناسب عكسيًا مع مساحة المقطع عندها، فيسري ببطء عند المقاطع الكبيرة وبسرعة أكبر عند المقاطع الصغيرة.",
+   "rubric": [
+    {
+     "criterion": "بقاء الكتلة ρ A1 v1 = ρ A2 v2",
+     "points": 2
+    },
+    {
+     "criterion": "الوصول إلى A1 v1 = A2 v2",
+     "points": 1
+    },
+    {
+     "criterion": "دلالة التناسب العكسي",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٣-٥٤: معادلة الاستمرارية."
+  },
+  {
+   "id": "phy2-u3-l2-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل مثال الأنبوب: قطر ٢ سم وسرعة ٠٫١ m/s ثم قطر ١ سم. احسب سرعة الماء في المقطع الضيق ومعدل السريان الحجمي.",
+   "source_pages": "page 55",
+   "options": [],
+   "correct_answer": "A1 = π(0.01)² = π × 10⁻⁴ m²، وA2 = π(0.005)² = π × 2.5 × 10⁻⁵ m². ومن A1 v1 = A2 v2: v2 = A1 v1/A2 = (π × 10⁻⁴ × 0.1)/(π × 2.5 × 10⁻⁵) = 0.4 m/s. ومعدل السريان الحجمي Qv = A1 v1 = π × 10⁻⁴ × 0.1 ≈ 3.14 × 10⁻⁵ m³/s.",
+   "rubric": [
+    {
+     "criterion": "حساب المساحتين",
+     "points": 2
+    },
+    {
+     "criterion": "v2 = ٠٫٤ m/s",
+     "points": 1
+    },
+    {
+     "criterion": "Qv ≈ ٣٫١٤ × 10⁻⁵ m³/s",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٤-٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أكمل حساب مثال الأنبوب: حجم الماء وكتلته المتدفقان في دقيقة واحدة، علمًا بأن كثافة الماء ١٠٠٠ kg/m³.",
+   "source_pages": "page 55",
+   "options": [],
+   "correct_answer": "حجم الماء في دقيقة = Qv × 60 = 3.14 × 10⁻⁵ × 60 ≈ 188.4 × 10⁻⁵ m³. ومعدل السريان الكتلي Qm = ρ Qv = 1000 × 3.14 × 10⁻⁵ = 3.14 × 10⁻² kg/s، فكتلة الماء في دقيقة = 3.14 × 10⁻² × 60 ≈ 1.884 kg.",
+   "rubric": [
+    {
+     "criterion": "حجم الدقيقة",
+     "points": 2
+    },
+    {
+     "criterion": "Qm = ٣٫١٤ × 10⁻² kg/s",
+     "points": 1
+    },
+    {
+     "criterion": "الكتلة ١٫٨٨٤ kg",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٥: مثال ١."
+  },
+  {
+   "id": "phy2-u3-l2-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح مثال سريان الدم: كيف تُحسب سرعة الدم في الشرايين الرئيسية؟ ولماذا بطؤها مفيد؟",
+   "source_pages": "page 55",
+   "options": [],
+   "correct_answer": "مساحة مقطع الأورطي A1 = π(0.007)²، ومساحة مقاطع الثلاثين شريانًا A2 = 30π(0.0035)². ومن A1 v1 = A2 v2 تكون v2 = A1 v1/A2 = π(0.007)² × 0.33 ÷ (30π(0.0035)²) = 0.044 m/s. وبطء الدم في الشعيرات يتيح وقتًا كافيًا لتبادل غازي الأكسجين وثاني أكسيد الكربون في الأنسجة وإيصال المواد الغذائية.",
+   "rubric": [
+    {
+     "criterion": "المساحتان",
+     "points": 2
+    },
+    {
+     "criterion": "v2 = ٠٫٠٤٤ m/s",
+     "points": 1
+    },
+    {
+     "criterion": "فائدة البطء",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٥: مثال ٢."
+  },
+  {
+   "id": "phy2-u3-l2-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح مبدأ برنولي وكيف يفسر رفع جناح الطائرة، مستعينًا بالشكل (8).",
+   "source_pages": "page 54",
+   "options": [],
+   "correct_answer": "مبدأ برنولي يصف العلاقة بين ضغط المائع وسرعة سريانه، وينص على أن ضغط المائع يقل بزيادة سرعته. وجناح الطائرة مصمم بسطح علوي منحني وسطح سفلي مستوٍ، فيسري الهواء أسرع فوق السطح العلوي منه أسفله، وبذلك يكون الضغط P1 أعلى الجناح أقل من الضغط P2 أسفله، وهذا الفرق في الضغط يولد قوة رفع لأعلى تطير الطائرة.",
+   "rubric": [
+    {
+     "criterion": "نص المبدأ",
+     "points": 2
+    },
+    {
+     "criterion": "تفسير سرعة الهواء فوق الجناح",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة: قوة رفع",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٤: مبدأ برنولي والشكل (8)."
+  },
+  {
+   "id": "phy2-u3-l2-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أنبوب ماء مساحة مقطعه ٠٫٠٢ m² وسرعة الماء فيه ١٫٥ m/s، ثم تضيق مساحة المقطع إلى ٠٫٠٠٥ m². احسب سرعة الماء في المقطع الضيق ومعدل السريان الحجمي.",
+   "source_pages": "page 54",
+   "options": [],
+   "correct_answer": "من معادلة الاستمرارية A1 v1 = A2 v2: v2 = (0.02 × 1.5)/0.005 = 6 m/s. ومعدل السريان الحجمي Qv = A1 v1 = 0.02 × 1.5 = 0.03 m³/s، وهو نفسه A2 v2 = 0.005 × 6 = 0.03 m³/s.",
+   "rubric": [
+    {
+     "criterion": "حساب v2 = ٦ m/s",
+     "points": 2
+    },
+    {
+     "criterion": "حساب Qv = ٠٫٠٣ m³/s",
+     "points": 1
+    },
+    {
+     "criterion": "التحقق من الثبات",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٥٣-٥٤: تطبيق معادلة الاستمرارية."
+  }
+ ],
+ "exams": [
+  {
+   "id": "phy2-u3-l2-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يُصنَّف سريان السائل إلى:",
+      "source_pages": "page 52",
+      "options": [
+       "سريان صفحي وسريان مضطرب",
+       "سريان رأسي وأفقي",
+       "سريان دائم ومؤقت",
+       "سريان ساخن وبارد"
+      ],
+      "correct_index": 0,
+      "answer": "سريان صفحي وسريان مضطرب",
+      "explanation": "ص٥٢: تصنيف السريان.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "سريان رأسي وأفقي",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "سريان دائم ومؤقت",
+        "reason": "ليس تصنيفًا مطبوعًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "سريان ساخن وبارد",
+        "reason": "ليس تصنيفًا مطبوعًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "السريان الصفحي (laminar flow) يحدث عندما:",
+      "source_pages": "page 52",
+      "options": [
+       "تتجاوز السرعة حدًا معينًا",
+       "تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء",
+       "يتحول السائل إلى غاز",
+       "تظهر دوامات دائرية"
+      ],
+      "correct_index": 1,
+      "answer": "تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء",
+      "explanation": "ص٥٢: تعريف السريان الصفحي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تتجاوز السرعة حدًا معينًا",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يتحول السائل إلى غاز",
+        "reason": "هذا المضطرب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تظهر دوامات دائرية",
+        "reason": "هذا المضطرب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مسار يتبعه جزء صغير من السائل في السريان الصفحي يسمى:",
+      "source_pages": "page 52",
+      "options": [
+       "كثافة السريان",
+       "دوامة (vortex)",
+       "خط السريان (streamline)",
+       "مقطعًا (cross-section)"
+      ],
+      "correct_index": 2,
+      "answer": "خط السريان (streamline)",
+      "explanation": "ص٥٢: خط السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كثافة السريان",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 1,
+        "option_text": "دوامة (vortex)",
+        "reason": "الدوامة للمضطرب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مقطعًا (cross-section)",
+        "reason": "المقطع مساحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من خصائص خطوط السريان في السريان الصفحي أنها:",
+      "source_pages": "page 52",
+      "options": [
+       "تتحرك عشوائيًا",
+       "تُغلق على نفسها",
+       "تتقاطع دائمًا",
+       "لا تتقاطع"
+      ],
+      "correct_index": 3,
+      "answer": "لا تتقاطع",
+      "explanation": "ص٥٢: خصائص خطوط السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تتحرك عشوائيًا",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 1,
+        "option_text": "تُغلق على نفسها",
+        "reason": "عكس ذلك"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تتقاطع دائمًا",
+        "reason": "منتظمة لا عشوائية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q05",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المماس عند أي نقطة على خط السريان يدل على:",
+      "source_pages": "page 52",
+      "options": [
+       "اتجاه السرعة اللحظية للسائل عند تلك النقطة",
+       "درجة الحرارة",
+       "مقدار الضغط",
+       "كثافة السائل"
+      ],
+      "correct_index": 0,
+      "answer": "اتجاه السرعة اللحظية للسائل عند تلك النقطة",
+      "explanation": "ص٥٢: دلالة المماس.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "درجة الحرارة",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مقدار الضغط",
+        "reason": "الضغط كمية أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "كثافة السائل",
+        "reason": "الكثافة خاصية مادة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q06",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عدد خطوط السريان المارة عموديًا عبر وحدة المساحة عند نقطة يسمى:",
+      "source_pages": "page 52",
+      "options": [
+       "اللزوجة",
+       "كثافة خطوط السريان",
+       "معدل السريان الحجمي",
+       "السريان المستقر"
+      ],
+      "correct_index": 1,
+      "answer": "كثافة خطوط السريان",
+      "explanation": "ص٥٢: كثافة خطوط السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "اللزوجة",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "معدل السريان الحجمي",
+        "reason": "هذا Qv"
+       },
+       {
+        "option_index": 3,
+        "option_text": "السريان المستقر",
+        "reason": "هذا حالة سريان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تقترب خطوط السريان من بعضها عندما:",
+      "source_pages": "page 52",
+      "options": [
+       "تكون سرعة السائل منخفضة",
+       "يتوقف السائل",
+       "تكون سرعة السائل عالية",
+       "تقل كثافة السائل"
+      ],
+      "correct_index": 2,
+      "answer": "تكون سرعة السائل عالية",
+      "explanation": "ص٥٢: كثافة خطوط السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تكون سرعة السائل منخفضة",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 1,
+        "option_text": "يتوقف السائل",
+        "reason": "تتباعد عند السرعات الأقل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تقل كثافة السائل",
+        "reason": "عند التوقف لا سريان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "السريان المضطرب (turbulent flow) يتميز بوجود:",
+      "source_pages": "page 52",
+      "options": [
+       "خطوط سريان متوازية",
+       "سرعة ثابتة عند كل نقطة",
+       "طبقات منزلقة بسلاسة",
+       "دوامات دائرية صغيرة"
+      ],
+      "correct_index": 3,
+      "answer": "دوامات دائرية صغيرة",
+      "explanation": "ص٥٢: السريان المضطرب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "خطوط سريان متوازية",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 1,
+        "option_text": "سرعة ثابتة عند كل نقطة",
+        "reason": "هذا الصفحي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "طبقات منزلقة بسلاسة",
+        "reason": "هذا الصفحي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يصبح سريان السائل مضطربًا عندما:",
+      "source_pages": "page 52",
+      "options": [
+       "تتجاوز سرعته حدًا معينًا",
+       "تنخفض سرعته",
+       "تثبت سرعته",
+       "يقل قطره إلى الصفر"
+      ],
+      "correct_index": 0,
+      "answer": "تتجاوز سرعته حدًا معينًا",
+      "explanation": "ص٥٢: حد السريان المضطرب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "تنخفض سرعته",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تثبت سرعته",
+        "reason": "بالعكس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يقل قطره إلى الصفر",
+        "reason": "الثبات يعني استقرارًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "السريان المستقر (steady flow) يعني أن سرعة السائل عند كل نقطة:",
+      "source_pages": "page 53",
+      "options": [
+       "تقل باستمرار",
+       "ثابتة مع مرور الزمن",
+       "تتغير عشوائيًا",
+       "تزيد باستمرار"
+      ],
+      "correct_index": 1,
+      "answer": "ثابتة مع مرور الزمن",
+      "explanation": "ص٥٣: السريان المستقر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "تقل باستمرار",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تتغير عشوائيًا",
+        "reason": "هذا غير مستقر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تزيد باستمرار",
+        "reason": "هذا غير مستقر"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q11",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من شروط أنبوب السريان في السريان المستقر أن:",
+      "source_pages": "page 53",
+      "options": [
+       "يكون الأنبوب أفقيًا فقط",
+       "يكون السائل قابلًا للانضغاط",
+       "يملأ السائل الأنبوب بالكامل",
+       "تتغير الكثافة بالمسافة"
+      ],
+      "correct_index": 2,
+      "answer": "يملأ السائل الأنبوب بالكامل",
+      "explanation": "ص٥٣: شروط أنبوب السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يكون الأنبوب أفقيًا فقط",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 1,
+        "option_text": "يكون السائل قابلًا للانضغاط",
+        "reason": "لا شرط أفقي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تتغير الكثافة بالمسافة",
+        "reason": "السائل غير قابل للانضغاط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q12",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "العلاقة التي تربط معدل سريان السائل بسرعته ومساحة مقطع الأنبوب تسمى:",
+      "source_pages": "page 53",
+      "options": [
+       "قانون نيوتن الثاني",
+       "مبدأ برنولي",
+       "قانون الكثافة النسبية",
+       "معادلة الاستمرارية"
+      ],
+      "correct_index": 3,
+      "answer": "معادلة الاستمرارية",
+      "explanation": "ص٥٣: معادلة الاستمرارية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "قانون نيوتن الثاني",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مبدأ برنولي",
+        "reason": "برنولي عن الضغط والسرعة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "قانون الكثافة النسبية",
+        "reason": "الكثافة النسبية للمواد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "معدل السريان الحجمي Qv عبر مقطع مساحته A1 وسرعة السائل فيه v1 يساوي:",
+      "source_pages": "page 53",
+      "options": [
+       "A1 v1",
+       "A1/v1",
+       "v1/A1",
+       "A1 v1²"
+      ],
+      "correct_index": 0,
+      "answer": "A1 v1",
+      "explanation": "ص٥٣: معدل السريان الحجمي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "A1/v1",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 2,
+        "option_text": "v1/A1",
+        "reason": "قسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "A1 v1²",
+        "reason": "قسمة مقلوبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "وحدة معدل السريان الحجمي ووحدة معدل السريان الكتلي:",
+      "source_pages": "page 54",
+      "options": [
+       "m²/s و kg/m²",
+       "m³/s و kg/s",
+       "kg/s و m³/s",
+       "m/s و kg/m³"
+      ],
+      "correct_index": 1,
+      "answer": "m³/s و kg/s",
+      "explanation": "ص٥٤: وحدات معدل السريان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "m²/s و kg/m²",
+        "reason": "نص ص٥٤"
+       },
+       {
+        "option_index": 2,
+        "option_text": "kg/s و m³/s",
+        "reason": "معكوسة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "m/s و kg/m³",
+        "reason": "غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "معادلة الاستمرارية تُكتب:",
+      "source_pages": "page 53",
+      "options": [
+       "A1/v1 = A2/v2",
+       "A1 v2 = A2 v1",
+       "A1 v1 = A2 v2",
+       "A1 + v1 = A2 + v2"
+      ],
+      "correct_index": 2,
+      "answer": "A1 v1 = A2 v2",
+      "explanation": "ص٥٣: معادلة الاستمرارية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A1/v1 = A2/v2",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 1,
+        "option_text": "A1 v2 = A2 v1",
+        "reason": "مقلوبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "A1 + v1 = A2 + v2",
+        "reason": "جمع خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من معادلة الاستمرارية، سرعة السائل عند أي نقطة تتناسب:",
+      "source_pages": "page 54",
+      "options": [
+       "طرديًا مع مربع المساحة",
+       "لا علاقة لها بالمساحة",
+       "طرديًا مع مساحة المقطع",
+       "عكسيًا مع مساحة المقطع عند تلك النقطة"
+      ],
+      "correct_index": 3,
+      "answer": "عكسيًا مع مساحة المقطع عند تلك النقطة",
+      "explanation": "ص٥٤: دلالة المعادلة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "طرديًا مع مربع المساحة",
+        "reason": "نص ص٥٤"
+       },
+       {
+        "option_index": 1,
+        "option_text": "لا علاقة لها بالمساحة",
+        "reason": "بالعكس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "طرديًا مع مساحة المقطع",
+        "reason": "لا تربيع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q17",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "يسري السائل ببطء عندما تكون مساحة المقطع:",
+      "source_pages": "page 54",
+      "options": [
+       "كبيرة",
+       "صغيرة",
+       "معدومة",
+       "متغيرة فقط"
+      ],
+      "correct_index": 0,
+      "answer": "كبيرة",
+      "explanation": "ص٥٤: دلالة المعادلة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "صغيرة",
+        "reason": "نص ص٥٤"
+       },
+       {
+        "option_index": 2,
+        "option_text": "معدومة",
+        "reason": "يسري أسرع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "متغيرة فقط",
+        "reason": "لا سريان"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q18",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال أنبوب الماء: قطر الأنبوب ٢ سم وسرعة الماء ٠٫١ m/s ثم يصبح القطر ١ سم. سرعة الماء في المقطع الضيق تساوي:",
+      "source_pages": "page 55",
+      "options": [
+       "٠٫١ m/s",
+       "٠٫٤ m/s",
+       "٠٫٠٥ m/s",
+       "٠٫٢ m/s"
+      ],
+      "correct_index": 1,
+      "answer": "٠٫٤ m/s",
+      "explanation": "ص٥٥: مثال ١.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "٠٫١ m/s",
+        "reason": "نص ص٥٥: v2 = 0.4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "٠٫٠٥ m/s",
+        "reason": "قسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "٠٫٢ m/s",
+        "reason": "ضرب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال نفسه، معدل السريان الحجمي للماء يساوي:",
+      "source_pages": "page 55",
+      "options": [
+       "≈ ١٫٥٧ × 10⁻⁵ m³/s",
+       "≈ ٦٫٢٨ × 10⁻⁵ m³/s",
+       "≈ ٣٫١٤ × 10⁻⁵ m³/s",
+       "≈ ٣٫١٤ × 10⁻² m³/s"
+      ],
+      "correct_index": 2,
+      "answer": "≈ ٣٫١٤ × 10⁻⁵ m³/s",
+      "explanation": "ص٥٥: مثال ١.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "≈ ١٫٥٧ × 10⁻⁵ m³/s",
+        "reason": "نص ص٥٥"
+       },
+       {
+        "option_index": 1,
+        "option_text": "≈ ٦٫٢٨ × 10⁻⁵ m³/s",
+        "reason": "هذا معدل كتلي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "≈ ٣٫١٤ × 10⁻² m³/s",
+        "reason": "نصف القيمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "حجم الماء المتدفق في دقيقة واحدة في المثال يساوي:",
+      "source_pages": "page 55",
+      "options": [
+       "≈ ٣٫١٤ × 10⁻⁵ m³",
+       "≈ ٦٠ m³",
+       "≈ ١٫٨٨٤ m³",
+       "≈ ١٨٨٫٤ × 10⁻⁵ m³"
+      ],
+      "correct_index": 3,
+      "answer": "≈ ١٨٨٫٤ × 10⁻⁵ m³",
+      "explanation": "ص٥٥: مثال ١.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "≈ ٣٫١٤ × 10⁻⁵ m³",
+        "reason": "نص ص٥٥: Qv × 60"
+       },
+       {
+        "option_index": 1,
+        "option_text": "≈ ٦٠ m³",
+        "reason": "هذا في الثانية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "≈ ١٫٨٨٤ m³",
+        "reason": "أكبر بكثير"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كتلة الماء المتدفقة في دقيقة واحدة في المثال تساوي:",
+      "source_pages": "page 55",
+      "options": [
+       "≈ ١٫٨٨٤ kg",
+       "≈ ٣٫١٤ kg",
+       "≈ ١٨٨٫٤ kg",
+       "≈ ٠٫٠١٨٨ kg"
+      ],
+      "correct_index": 0,
+      "answer": "≈ ١٫٨٨٤ kg",
+      "explanation": "ص٥٥: مثال ١.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "≈ ٣٫١٤ kg",
+        "reason": "نص ص٥٥"
+       },
+       {
+        "option_index": 2,
+        "option_text": "≈ ١٨٨٫٤ kg",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "≈ ٠٫٠١٨٨ kg",
+        "reason": "خطأ في الوحدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "معدل السريان الكتلي Qm يُحسب من:",
+      "source_pages": "page 53",
+      "options": [
+       "Qm = ρ + Qv",
+       "Qm = ρ Qv",
+       "Qm = Qv/ρ",
+       "Qm = ρ/Qv"
+      ],
+      "correct_index": 1,
+      "answer": "Qm = ρ Qv",
+      "explanation": "ص٥٣: معدل السريان الكتلي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Qm = ρ + Qv",
+        "reason": "نص ص٥٣"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Qm = Qv/ρ",
+        "reason": "قسمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Qm = ρ/Qv",
+        "reason": "قسمة مقلوبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q23",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ تساوي:",
+      "source_pages": "page 55",
+      "options": [
+       "٠٫٣٣ m/s",
+       "٠٫٤ m/s",
+       "٠٫٠٤٤ m/s",
+       "٣٠ m/s"
+      ],
+      "correct_index": 2,
+      "answer": "٠٫٠٤٤ m/s",
+      "explanation": "ص٥٥: مثال ٢.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "٠٫٣٣ m/s",
+        "reason": "نص ص٥٥: v2 = 0.044"
+       },
+       {
+        "option_index": 1,
+        "option_text": "٠٫٤ m/s",
+        "reason": "هذه سرعة الأورطي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "٣٠ m/s",
+        "reason": "هذه سرعة الماء"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q24",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "بطء سرعة الدم في الشعيرات يفيد في:",
+      "source_pages": "page 55",
+      "options": [
+       "زيادة ضغط الدم",
+       "منع تدفق الدم",
+       "زيادة لزوجة الدم",
+       "تبادل غازي الأكسجين وثاني أكسيد الكربون وإيصال الغذاء"
+      ],
+      "correct_index": 3,
+      "answer": "تبادل غازي الأكسجين وثاني أكسيد الكربون وإيصال الغذاء",
+      "explanation": "ص٥٥: مثال ٢.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "زيادة ضغط الدم",
+        "reason": "نص ص٥٥"
+       },
+       {
+        "option_index": 1,
+        "option_text": "منع تدفق الدم",
+        "reason": "التبادل يحتاج وقتًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "زيادة لزوجة الدم",
+        "reason": "لا يمنع التدفق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مبدأ برنولي ينص على أن ضغط المائع:",
+      "source_pages": "page 54",
+      "options": [
+       "يقل بزيادة سرعته",
+       "يساوي صفرًا عند السرعة العالية",
+       "يزيد بزيادة سرعته",
+       "لا يتأثر بالسرعة"
+      ],
+      "correct_index": 0,
+      "answer": "يقل بزيادة سرعته",
+      "explanation": "ص٥٤: مبدأ برنولي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "يساوي صفرًا عند السرعة العالية",
+        "reason": "نص ص٥٤"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يزيد بزيادة سرعته",
+        "reason": "بالعكس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا يتأثر بالسرعة",
+        "reason": "يتأثر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "جناح الطائرة يرتفع لأن:",
+      "source_pages": "page 54",
+      "options": [
+       "الهواء يتوقف فوق الجناح",
+       "سرعة الهواء أعلى فوق السطح العلوي فيقل الضغط هناك",
+       "الجاذبية تنعدم",
+       "الضغط أعلى فوق السطح العلوي"
+      ],
+      "correct_index": 1,
+      "answer": "سرعة الهواء أعلى فوق السطح العلوي فيقل الضغط هناك",
+      "explanation": "ص٥٤: تطبيق برنولي.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الهواء يتوقف فوق الجناح",
+        "reason": "نص ص٥٤"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الجاذبية تنعدم",
+        "reason": "بالعكس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "الضغط أعلى فوق السطح العلوي",
+        "reason": "الهواء يسري أسرع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "رسم موصوف: الشكل (3) في ص٥٢ يرسم خطوط السريان داخل أنبوب. إذا تقاربت الخطوط عند موضع معين فإن سرعة السائل هناك:",
+      "source_pages": "page 52",
+      "options": [
+       "أصغر",
+       "صفر",
+       "أكبر",
+       "لا تتغير"
+      ],
+      "correct_index": 2,
+      "answer": "أكبر",
+      "explanation": "ص٥٢: الشكل (3).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أصغر",
+        "reason": "نص ص٥٢: تقترب عند السرعات العالية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "صفر",
+        "reason": "بالعكس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا تتغير",
+        "reason": "السائل يسري"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "رسم موصوف: الشكل (5) في ص٥٢ يرسم دخانًا يتحول من سريان مستقر إلى سريان مضطرب. المظهر الدال على الاضطراب هو:",
+      "source_pages": "page 52",
+      "options": [
+       "خطوط متوازية منتظمة",
+       "توقف الدخان",
+       "تباعد الخطوط فقط",
+       "ظهور دوامات دائرية"
+      ],
+      "correct_index": 3,
+      "answer": "ظهور دوامات دائرية",
+      "explanation": "ص٥٢: الشكل (5).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "خطوط متوازية منتظمة",
+        "reason": "نص ص٥٢"
+       },
+       {
+        "option_index": 1,
+        "option_text": "توقف الدخان",
+        "reason": "هذا استقرار"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تباعد الخطوط فقط",
+        "reason": "التوقف ليس اضطرابًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q29",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "السريان الصفحي يحدث عندما تنزلق طبقات السائل بسلاسة.",
+      "source_pages": "page 52",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٢: السريان الصفحي."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q30",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "خطوط السريان في السريان الصفحي تتقاطع دائمًا.",
+      "source_pages": "page 52",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٥٢: لا تتقاطع."
+     }
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كثافة خطوط السريان تحدد سرعة السريان عند الموضع.",
+      "source_pages": "page 52",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٢: كثافة خطوط السريان."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "السريان المضطرب يتميز بوجود دوامات دائرية.",
+      "source_pages": "page 52",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٢: السريان المضطرب."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "السريان المستقر يعني أن السرعة عند كل نقطة تتغير مع الزمن.",
+      "source_pages": "page 53",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٥٣: تظل ثابتة."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "معادلة الاستمرارية هي A1 v1 = A2 v2.",
+      "source_pages": "page 53",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٣: معادلة الاستمرارية."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q35",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "سرعة السائل تتناسب طرديًا مع مساحة المقطع.",
+      "source_pages": "page 54",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٥٤: تتناسب عكسيًا."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q36",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "وحدة معدل السريان الحجمي هي m³/s.",
+      "source_pages": "page 54",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٤: وحدات معدل السريان."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال الأنبوب تكون سرعة الماء في المقطع الضيق ٠٫٤ m/s.",
+      "source_pages": "page 55",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٥: مثال ١."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مبدأ برنولي ينص على أن ضغط المائع يزيد بزيادة سرعته.",
+      "source_pages": "page 54",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٥٤: يقل بزيادة السرعة."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ تساوي ٠٫٠٤٤ m/s.",
+      "source_pages": "page 55",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٥: مثال ٢."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "كتلة الماء المتدفقة في دقيقة في مثال الأنبوب تساوي ١٫٨٨٤ kg.",
+      "source_pages": "page 55",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٥٥: مثال ١."
+     }
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q41",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "السريان الذي تنزلق فيه طبقات السائل بسلاسة يسمى السريان ______.",
+      "source_pages": "page 52",
+      "options": [],
+      "answers": [
+       "الصفحي"
+      ],
+      "explanation": "ص٥٢: تعريف السريان الصفحي."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q42",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مسار جزء صغير من السائل في السريان الصفحي يسمى ______ السريان.",
+      "source_pages": "page 52",
+      "options": [],
+      "answers": [
+       "خط"
+      ],
+      "explanation": "ص٥٢: خط السريان."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "السريان الذي تظهر فيه دوامات دائرية يسمى السريان ______.",
+      "source_pages": "page 52",
+      "options": [],
+      "answers": [
+       "المضطرب"
+      ],
+      "explanation": "ص٥٢: السريان المضطرب."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "السريان الذي تظل فيه السرعة عند كل نقطة ثابتة مع الزمن يسمى السريان ______.",
+      "source_pages": "page 53",
+      "options": [],
+      "answers": [
+       "المستقر"
+      ],
+      "explanation": "ص٥٣: السريان المستقر."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "معادلة الاستمرارية: A1 v1 = ______.",
+      "source_pages": "page 53",
+      "options": [],
+      "answers": [
+       "A2 v2"
+      ],
+      "explanation": "ص٥٣: معادلة الاستمرارية."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "معدل السريان الحجمي وحدته ______.",
+      "source_pages": "page 54",
+      "options": [],
+      "answers": [
+       "m³/s"
+      ],
+      "explanation": "ص٥٤: وحدات معدل السريان."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q47",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "معدل السريان الكتلي = الكثافة × ______.",
+      "source_pages": "page 53",
+      "options": [],
+      "answers": [
+       "معدل السريان الحجمي"
+      ],
+      "explanation": "ص٥٣: معدل السريان الكتلي."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q48",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال الأنبوب سرعة الماء في المقطع الضيق ______ m/s.",
+      "source_pages": "page 55",
+      "options": [],
+      "answers": [
+       "0.4"
+      ],
+      "explanation": "ص٥٥: مثال ١."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال الأنبوب معدل السريان الحجمي ≈ ٣٫١٤ × 10⁻⁵ ______.",
+      "source_pages": "page 55",
+      "options": [],
+      "answers": [
+       "m³/s"
+      ],
+      "explanation": "ص٥٥: مثال ١."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال الأنبوب كتلة الماء في دقيقة واحدة ≈ ______ kg.",
+      "source_pages": "page 55",
+      "options": [],
+      "answers": [
+       "1.884"
+      ],
+      "explanation": "ص٥٥: مثال ١."
+     }
+    }
+   ]
+  },
+  {
+   "id": "phy2-u3-l2-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "phy2-u3-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "سرعة الدم في الشرايين الرئيسية في مثال ص٥٥ ______ m/s.",
+      "source_pages": "page 55",
+      "options": [],
+      "answers": [
+       "0.044"
+      ],
+      "explanation": "ص٥٥: مثال ٢."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مبدأ برنولي: ضغط المائع ______ بزيادة سرعته.",
+      "source_pages": "page 54",
+      "options": [],
+      "answers": [
+       "يقل"
+      ],
+      "explanation": "ص٥٤: مبدأ برنولي."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q53",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح الفرق بين السريان الصفحي والسريان المضطرب، واذكر خصائص خطوط السريان في الصفحي.",
+      "source_pages": "page 52",
+      "options": [],
+      "correct_answer": "السريان الصفحي يحدث عندما تنزلق طبقات السائل المتجاورة فوق بعضها بسلاسة وهدوء، ويتبع كل جزء من السائل خط سريان. أما السريان المضطرب فيحدث عند تجاوز سرعة السائل حدًا معينًا، ويتميز بوجود دوامات دائرية صغيرة. وخصائص خطوط السريان في الصفحي: أنها لا تتقاطع، وأن المماس عند أي نقطة يدل على اتجاه السرعة اللحظية، وأن كثافتها تحدد سرعة السريان.",
+      "rubric": [
+       {
+        "criterion": "تعريف الصفحي",
+        "points": 2
+       },
+       {
+        "criterion": "تعريف المضطرب",
+        "points": 1
+       },
+       {
+        "criterion": "خصائص خطوط السريان",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٢: أنواع السريان."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q54",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف السريان المستقر واذكر شروط أنبوب السريان الثلاثة.",
+      "source_pages": "page 53",
+      "options": [],
+      "correct_answer": "السريان المستقر هو الذي تظل فيه سرعة السائل عند كل نقطة على طول مساره ثابتة مع مرور الزمن، ويمكن اعتبار السريان الصفحي مستقرًا. وشروط أنبوب السريان: أن يملأ السائل الأنبوب بالكامل، وأن تكون كمية السائل الداخلة من طرف مساوية للخارجة من الطرف الآخر في نفس الفترة (معدل سريان ثابت لأن السائل غير قابل للانضغاط)، وأن تكون سرعة السريان عند أي نقطة ثابتة مع الزمن.",
+      "rubric": [
+       {
+        "criterion": "تعريف السريان المستقر",
+        "points": 2
+       },
+       {
+        "criterion": "شروط الأنبوب الثلاثة",
+        "points": 1
+       },
+       {
+        "criterion": "الاستشهاد بصفحة ٥٣",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٣: السريان المستقر."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشتق معادلة الاستمرارية من مبدأ بقاء الكتلة، وبيّن دلالتها على العلاقة بين السرعة ومساحة المقطع.",
+      "source_pages": "page 53",
+      "options": [],
+      "correct_answer": "بما أن السائل غير قابل للانضغاط فإن كتلة السائل المارة عبر المقطع الأول تساوي المارة عبر الثاني في نفس الزمن: ρ A1 v1 = ρ A2 v2، وباختصار الكثافة A1 v1 = A2 v2. ومنها v2 = v1 A1/A2، أي أن سرعة السائل عند أي نقطة تتناسب عكسيًا مع مساحة المقطع عندها، فيسري ببطء عند المقاطع الكبيرة وبسرعة أكبر عند المقاطع الصغيرة.",
+      "rubric": [
+       {
+        "criterion": "بقاء الكتلة ρ A1 v1 = ρ A2 v2",
+        "points": 2
+       },
+       {
+        "criterion": "الوصول إلى A1 v1 = A2 v2",
+        "points": 1
+       },
+       {
+        "criterion": "دلالة التناسب العكسي",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٣-٥٤: معادلة الاستمرارية."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل مثال الأنبوب: قطر ٢ سم وسرعة ٠٫١ m/s ثم قطر ١ سم. احسب سرعة الماء في المقطع الضيق ومعدل السريان الحجمي.",
+      "source_pages": "page 55",
+      "options": [],
+      "correct_answer": "A1 = π(0.01)² = π × 10⁻⁴ m²، وA2 = π(0.005)² = π × 2.5 × 10⁻⁵ m². ومن A1 v1 = A2 v2: v2 = A1 v1/A2 = (π × 10⁻⁴ × 0.1)/(π × 2.5 × 10⁻⁵) = 0.4 m/s. ومعدل السريان الحجمي Qv = A1 v1 = π × 10⁻⁴ × 0.1 ≈ 3.14 × 10⁻⁵ m³/s.",
+      "rubric": [
+       {
+        "criterion": "حساب المساحتين",
+        "points": 2
+       },
+       {
+        "criterion": "v2 = ٠٫٤ m/s",
+        "points": 1
+       },
+       {
+        "criterion": "Qv ≈ ٣٫١٤ × 10⁻⁵ m³/s",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٤-٥٥: مثال ١."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أكمل حساب مثال الأنبوب: حجم الماء وكتلته المتدفقان في دقيقة واحدة، علمًا بأن كثافة الماء ١٠٠٠ kg/m³.",
+      "source_pages": "page 55",
+      "options": [],
+      "correct_answer": "حجم الماء في دقيقة = Qv × 60 = 3.14 × 10⁻⁵ × 60 ≈ 188.4 × 10⁻⁵ m³. ومعدل السريان الكتلي Qm = ρ Qv = 1000 × 3.14 × 10⁻⁵ = 3.14 × 10⁻² kg/s، فكتلة الماء في دقيقة = 3.14 × 10⁻² × 60 ≈ 1.884 kg.",
+      "rubric": [
+       {
+        "criterion": "حجم الدقيقة",
+        "points": 2
+       },
+       {
+        "criterion": "Qm = ٣٫١٤ × 10⁻² kg/s",
+        "points": 1
+       },
+       {
+        "criterion": "الكتلة ١٫٨٨٤ kg",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٥: مثال ١."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح مثال سريان الدم: كيف تُحسب سرعة الدم في الشرايين الرئيسية؟ ولماذا بطؤها مفيد؟",
+      "source_pages": "page 55",
+      "options": [],
+      "correct_answer": "مساحة مقطع الأورطي A1 = π(0.007)²، ومساحة مقاطع الثلاثين شريانًا A2 = 30π(0.0035)². ومن A1 v1 = A2 v2 تكون v2 = A1 v1/A2 = π(0.007)² × 0.33 ÷ (30π(0.0035)²) = 0.044 m/s. وبطء الدم في الشعيرات يتيح وقتًا كافيًا لتبادل غازي الأكسجين وثاني أكسيد الكربون في الأنسجة وإيصال المواد الغذائية.",
+      "rubric": [
+       {
+        "criterion": "المساحتان",
+        "points": 2
+       },
+       {
+        "criterion": "v2 = ٠٫٠٤٤ m/s",
+        "points": 1
+       },
+       {
+        "criterion": "فائدة البطء",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٥: مثال ٢."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q59",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح مبدأ برنولي وكيف يفسر رفع جناح الطائرة، مستعينًا بالشكل (8).",
+      "source_pages": "page 54",
+      "options": [],
+      "correct_answer": "مبدأ برنولي يصف العلاقة بين ضغط المائع وسرعة سريانه، وينص على أن ضغط المائع يقل بزيادة سرعته. وجناح الطائرة مصمم بسطح علوي منحني وسطح سفلي مستوٍ، فيسري الهواء أسرع فوق السطح العلوي منه أسفله، وبذلك يكون الضغط P1 أعلى الجناح أقل من الضغط P2 أسفله، وهذا الفرق في الضغط يولد قوة رفع لأعلى تطير الطائرة.",
+      "rubric": [
+       {
+        "criterion": "نص المبدأ",
+        "points": 2
+       },
+       {
+        "criterion": "تفسير سرعة الهواء فوق الجناح",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة: قوة رفع",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٤: مبدأ برنولي والشكل (8)."
+     }
+    },
+    {
+     "question_id": "phy2-u3-l2-q60",
+     "score": 10,
+     "question": {
+      "id": "phy2-u3-l2-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أنبوب ماء مساحة مقطعه ٠٫٠٢ m² وسرعة الماء فيه ١٫٥ m/s، ثم تضيق مساحة المقطع إلى ٠٫٠٠٥ m². احسب سرعة الماء في المقطع الضيق ومعدل السريان الحجمي.",
+      "source_pages": "page 54",
+      "options": [],
+      "correct_answer": "من معادلة الاستمرارية A1 v1 = A2 v2: v2 = (0.02 × 1.5)/0.005 = 6 m/s. ومعدل السريان الحجمي Qv = A1 v1 = 0.02 × 1.5 = 0.03 m³/s، وهو نفسه A2 v2 = 0.005 × 6 = 0.03 m³/s.",
+      "rubric": [
+       {
+        "criterion": "حساب v2 = ٦ m/s",
+        "points": 2
+       },
+       {
+        "criterion": "حساب Qv = ٠٫٠٣ m³/s",
+        "points": 1
+       },
+       {
+        "criterion": "التحقق من الثبات",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٥٣-٥٤: تطبيق معادلة الاستمرارية."
+     }
+    }
+   ]
+  }
+ ]
+}
