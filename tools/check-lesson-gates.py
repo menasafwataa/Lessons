@@ -13,6 +13,9 @@
      إكمال ≥ ١٢ · مقالي ≥ ٨) و٧ أقسام شرح على الأقل.
   4) شكل الامتحانات: min(10, بنك//10) امتحان · كل امتحان ١٠ أسئلة × ١٠ درجات = ١٠٠ · مفيش سؤال مشترك.
   5) تكرار حرفي بين الدروس (dedupe-cross-lessons --dry) لنفس الصف والمادة.
+  6) سبب الاختيار الغلط لازم يوصف الغلط نفسه (tools/check-wrong-option-reason.py):
+     ممنوع سبب بيقول «صواب» على اختيار غلط، وممنوع سبب بيقتبس اختيارًا تاني،
+     وممنوع سبب فاضي أو أقصر من ٨ حروف، وممنوع سببان متطابقان لاختيارين في سؤال واحد.
 كل بوابة بتتطبع بنتيجتها، والسكربت بيخرج 1 لو فيه أي فشل.
 """
 import json
@@ -23,11 +26,30 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKEW = 0.70
 fails = []
+warns = []
+STRICT = '--strict' in sys.argv
+
+
+def warn(gate, msg):
+    warns.append('[%s] %s' % (gate, msg))
+    print('تحذير [%s] %s' % (gate, msg))
 
 
 def fail(gate, msg):
     fails.append('[%s] %s' % (gate, msg))
 
+
+def _load_wrong_reason_checker():
+    """بيحمّل tools/check-wrong-option-reason.py (الاسم فيه شرطات، فمش import عادي)."""
+    import importlib.util
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check-wrong-option-reason.py')
+    spec = importlib.util.spec_from_file_location('check_wrong_option_reason', p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+WRC = _load_wrong_reason_checker()
 
 FILL_TYPES = {'fill', 'blank', 'complete', 'fill_blank', 'إكمال', 'اكمال'}
 OPEN_TYPES = {'open', 'essay', 'written', 'سؤال مقالي', 'مقالي'}
@@ -124,6 +146,21 @@ def gate_lesson(path):
             fail('mcq', '%s %s: correct_index مش على الإجابة الصح' % (rel, q.get('id')))
         if len(set(q['options'])) != len(q['options']):
             fail('mcq', '%s %s: اختيارات مكررة' % (rel, q.get('id')))
+
+    # 2ب) سبب الاختيار الغلط لازم يوصف الغلط نفسه (البوابة ٦).
+    # لحد ما حملة إصلاح الأسباب القديمة تخلص، دي تحذير + عدّ في التقرير،
+    # ومحتوى المادة الجديدة بيتفحص بـ--strict فبتفشل.
+    wrong_hits = []
+    for q in mcq:
+        for code, detail in WRC.check_question(q):
+            wrong_hits.append((q.get('id'), code, detail))
+    if wrong_hits:
+        if STRICT:
+            for qid, code, detail in wrong_hits:
+                fail('wrong-reason', '%s %s: %s %s' % (rel, qid, code, detail))
+        else:
+            warn('wrong-reason', '%s: %d سؤالًا فيهم سبب مش واصف للاختيار (أولهم %s %s)'
+                 % (rel, len(wrong_hits), wrong_hits[0][0], wrong_hits[0][1]))
 
     # 3) شكل الدرس
     types = {}
@@ -224,6 +261,10 @@ def main():
         for f in fails:
             print('  - %s' % f)
         sys.exit(1)
+    if warns:
+        print('\nتحذيرات %d (مش فشل، البوابة ٦ بتفشل بـ--strict):' % len(warns))
+        for w in warns:
+            print('  - %s' % w)
     print('\nكل البوابات سليمة (%d ملف)' % len(files))
 
 
