@@ -1,0 +1,3510 @@
+{
+ "id": "pm2-u2-l9",
+ "unit": "pm2-u2",
+ "order": 21,
+ "type": "درس",
+ "title": "2-5 Logarithmic function and its graph — الدالة اللوغاريتمية ورسمها",
+ "concept": "تعريف الدالة اللوغاريتمية كدالة عكسية للدالة الأسية، والتحويل بين الصورتين، وحل المعادلات اللوغاريتمية بشرط مجال الصلاحية، ورسم الدالة.",
+ "objectives": [
+  "يعرف اللوغاريتم كدالة عكسية للدالة الأسية.",
+  "يحدد مجال الدالة اللوغاريتمية ومداها وشرط أساسها.",
+  "يحول بين الصورة الأسية والصورة اللوغاريتمية في الاتجاهين.",
+  "يحسب قيمة اللوغاريتم دون آلة حاسبة ثم يتحقق بالآلة.",
+  "يحل معادلات لوغاريتمية بعد كتابة مجال الصلاحية.",
+  "يرسم منحنى الدالة اللوغاريتمية ويقارن بين a>1 و0<a<1."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u2-l9.json",
+ "page_book": "72-75",
+ "source_pages": "book page 72-75",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 72,
+   "body": [
+    "ده درس «2-5 Logarithmic Function and Its Graph» — ص٧٢-٧٥ من كتاب Pure Mathematics للصف الثاني الثانوي.",
+    "هناخد: فكرة اللوغاريتم كدالة عكسية للدالة الأسية، وتعريف الدالة اللوغاريتمية (logarithmic function) ومجالها ومداها، والتحويل بين الصورة الأسية (exponential form) والصورة اللوغاريتمية (logarithmic form) في الاتجاهين، واللوغاريتم العشري (common logarithm)، وإيجاد قيمة لوغاريتم، وحل معادلات لوغاريتمية مع شرط مجال الصلاحية (validity domain)، ورسم منحنى الدالة.",
+    "أهم حاجة في الدرس: كل معادلة لوغاريتمية بتحل، لازم تكتب الأول شرط أن ما داخل اللوغاريتم أكبر من صفر، وقبل كده الأساس أكبر من صفر ومش بيساوي ١."
+   ]
+  },
+  {
+   "heading": "من الدالة الأسية إلى الدالة اللوغاريتمية: التعريف والمجال والمدى",
+   "page": 72,
+   "body": [
+    "الكتاب بيبدأ من دالة عرفتها قبل كده: y = 2^x. عشان نرسم عكسها (inverse function) بنعمل جدول قيم ونبدل مكان x و y:",
+    "الجدول الأول: x = −3 ⇒ y = ⅛ · x = −2 ⇒ y = ¼ · x = −1 ⇒ y = ½ · x = 0 ⇒ y = 1 · x = 1 ⇒ y = 2 · x = 2 ⇒ y = 4 · x = 3 ⇒ y = 8.",
+    "الجدول الثاني (بعد تبديل x و y): x = ⅛ ⇒ y = −3 · x = ¼ ⇒ y = −2 · x = ½ ⇒ y = −1 · x = 1 ⇒ y = 0 · x = 2 ⇒ y = 1 · x = 4 ⇒ y = 2 · x = 8 ⇒ y = 3.",
+    "النتيجة: عكس y = 2^x هو x = 2^y، والمتغير y في المعادلة x = 2^y اسمه لوغاريتم x (logarithm x) وبنكتبه y = Log₂x، وبنقراه «لوغاريتم x للأساس ٢».",
+    "هندسيًا: منحنى الدالة العكسية هو صورة منحنى الدالة الأصلية بالانعكاس في المستقيم y = x (reflection in the line y = x).",
+    "تعريف: إذا كان a ∈ R⁺ − {1} فإن الدالة f: R⁺ → R حيث f(x) = Log_a x هي الدالة العكسية للدالة الأسية y = a^x، وتسمى الدالة اللوغاريتمية.",
+    "الصيغة الأساسية اللي كل حاجة بتبنى عليها: y = Log_a x تكافئ a^y = x. يعني اللوغاريتم هو الأس (exponent) اللي لو رفعنا الأساس a له بيدينا x.",
+    "من التعريف مباشرة: مجال الدالة اللوغاريتمية = R⁺ (أي x > 0)، لأن a^y دايمًا موجبة، فمفيش لوغاريتم لصفر ولا لعدد سالب. ومداها = R (كل الأعداد الحقيقية).",
+    "شرط الأساس: a > 0 و a ≠ 1. لو كان a = 1 فالدالة 1^x = 1 لكل x، ومش واحد لواحد، فملهاش عكس. ولو كان a سالب فالأسس مش هتكون معرفة لكل الأعداد الحقيقية."
+   ]
+  },
+  {
+   "heading": "التحويل بين الصورة الأسية واللوغاريتمية في الاتجاهين",
+   "page": 73,
+   "body": [
+    "أمثلة الكتاب في التحويل إلى الصورة اللوغاريتمية: 2⁴ = 16 تكافئ Log₂16 = 4 · 5² = 25 تكافئ Log₅25 = 2 · (½)⁴ = 1/16 تكافئ Log_{½}(1/16) = 4 · 10⁻² = 0.01 تكافئ Log₁₀0.01 = −2.",
+    "لاحظ الحركة: الأساس في الصورة الأسية هو نفسه الأساس في الصورة اللوغاريتمية. الأس في الصورة الأسية بيبقى الطرف الآخر في الصورة اللوغاريتمية، والنتيجة (a^x) بتتكتب جوه اللوغاريتم.",
+    "أمثلة الكتاب في الاتجاه العكسي: Log₃81 = 4 تكافئ 3⁴ = 81 · Log₂128 = 7 تكافئ 2⁷ = 128 · Log₁₀(1/100) = −2 تكافئ 10⁻² = 1/100 · Log₃27 = 3 تكافئ 3³ = 27.",
+    "تدريب من الكتاب (حلّها بنفسك): 7² = 49 ⇔ Log₇49 = 2 · 2⁵ = 32 ⇔ Log₂32 = 5 · 5³ = 125 ⇔ Log₅125 = 3 · (1/2)⁵ = 1/32 ⇔ Log_{½}(1/32) = 5.",
+    "وأيضًا: Log₅125 = 3 ⇔ 5³ = 125 · Log₃(1/243) = −5 ⇔ 3⁻⁵ = 1/243 · Log₄1 = 0 ⇔ 4⁰ = 1 · Log₁₀1000 = 3 ⇔ 10³ = 1000."
+   ]
+  },
+  {
+   "heading": "اللوغاريتم العشري وإيجاد قيمة اللوغاريتم",
+   "page": 73,
+   "body": [
+    "لو كان أساس اللوغاريتم ١٠ فإنه يسمى اللوغاريتم العشري (common logarithm) ويكتب بدون أساس: Log₁₀7 تكتب Log 7، و Log₁₀127 تكتب Log 127.",
+    "مثال الكتاب: أوجد قيمة Log₁₀0.001. نضع y = Log₁₀0.001، ثم نحول للصورة الأسية: 10^y = 0.001 = 10⁻³، ومن تساوي الأساسات y = −3. إذن Log₁₀0.001 = −3.",
+    "مثال الكتاب: أوجد قيمة Log₃ ⁴√27. نضع y = Log₃ ⁴√27، ونحول: 3^y = ⁴√27 = 27^{¼} = (3³)^{¼} = 3^{¾}، ومن خواص الأسس y = ¾.",
+    "تدريب من الكتاب: Log₁₀0.00001 = −5 (لأن 10⁻⁵ = 0.00001) · Log₂128 = 7 (لأن 2⁷ = 128).",
+    "باستخدام الآلة العلمية (scientific calculator) يمكن حساب قيم اللوغاريتمات مباشرة بمفتاح log، والتحقق من كل نتيجة حسابية يدوية."
+   ]
+  },
+  {
+   "heading": "حل المعادلات اللوغاريتمية بشرط مجال الصلاحية",
+   "page": 74,
+   "body": [
+    "قبل أي حل: المعادلة اللوغاريتمية صحيحة فقط عندما يكون ما داخل اللوغاريتم أكبر من صفر، وهذا الشرط يسمى مجال صلاحية المعادلة (the equation validity domain). ولما الأساس متغير يزيد شرط أن الأساس أكبر من صفر ولا يساوي ١.",
+    "مثال الكتاب (a): Log₃(2x − 5) = 1. الشرط: 2x − 5 > 0 أي x > 5/2. نحول للصورة الأسية: 2x − 5 = 3¹ = 3، إذن 2x = 8 و x = 4، وبما أن 4 > 5/2 فالحل مقبول. مجموعة الحل = {4}.",
+    "مثال الكتاب (b): Log_x(x + 2) = 2. الشرط: x + 2 > 0 و x > 0 و x ≠ 1، أي x > 0 و x ≠ 1، فمجال الصلاحية ]0, ∞[ − {1}. التحويل: x + 2 = x² أي x² − x − 2 = 0 أي (x − 2)(x + 1) = 0، فيكون x = 2 أو x = −1.",
+    "نرفض x = −1 لأنه خارج مجال الصلاحية، ونقبل x = 2. مجموعة الحل = {2}. الدرس المستفاد: أي حل خارج الشرط بيترفض حتى لو بيحقق المعادلة جبريًا.",
+    "تدريب من الكتاب: أوجد في R مجموعة حل Log₂x = 5 (الجواب x = 32) و Log₃(5x) = 2 (الجواب x = 9/5) مع كتابة الشرط أولًا."
+   ]
+  },
+  {
+   "heading": "رسم الدالة اللوغاريتمية واستخدام الآلة الحاسبة",
+   "page": 74,
+   "body": [
+    "عند a > 1: المجال R⁺ · المدى R · التقاطع مع محور x في النقطة (1, 0) · الدالة متزايدة على R⁺.",
+    "عند 0 < a < 1: المجال R⁺ · المدى R · التقاطع مع محور x في النقطة (1, 0) · الدالة متناقصة على R⁺.",
+    "في الحالتين المنحنى لا يقطع محور الصادات أبدًا، ويقترب من محور الصادات كلما اقترب x من الصفر، لأن اللوغاريتم غير معرف عند x = 0.",
+    "المنحنى هو صورة منحنى y = a^x بالانعكاس في y = x، ولذلك يمر دائمًا بالنقطة (1, 0) لأن a⁰ = 1.",
+    "مثال الكتاب: ارسم f(x) = Log₂x (الأساس 2 > 1 فالمنحنى صاعد) و f(x) = Log_{½}x (الأساس بين 0 و 1 فالمنحنى هابط)، بجدول قيم ثم بالآلة الحاسبة.",
+    "في الآلة الحاسبة: لحساب Log₄ نضغط مفتاح log ثم 4، ولحساب Log₅128 مثلًا نستخدم مفتاح log مع القسمة أو مفتاح تغيير الأساس إن وُجد."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 75,
+   "body": [
+    "اللوغاريتم هو عكس الدالة الأسية: y = Log_a x ⇔ a^y = x، بشرط a > 0 و a ≠ 1.",
+    "مجال الدالة اللوغاريتمية R⁺ ومداها R، ومنحناها يقطع محور x في (1, 0) وهو انعكاس منحنى الدالة الأسية في y = x.",
+    "التحويل بين الصورتين: الأساس ثابت، والأس هو الطرف الآخر، والنتيجة تُكتب داخل اللوغاريتم.",
+    "اللوغاريتم العشري أساسه ١٠ ويكتب بلا أساس: Log x تعني Log₁₀x.",
+    "قبل حل أي معادلة لوغاريتمية نكتب مجال الصلاحية، ونرفض أي حل لا يحققه."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u2-l9-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المعادلة y = Log_a x تكافئ:",
+   "source_pages": "page 72",
+   "options": [
+    "a^y = x",
+    "a^x = y",
+    "x^y = a",
+    "y^a = x"
+   ],
+   "correct_index": 0,
+   "answer": "a^y = x",
+   "explanation": "ص٧٢: الصيغة الأساسية للتعريف.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "a^x = y",
+     "reason": "خطأ في موضع الأس والأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x^y = a",
+     "reason": "خطأ في موضع الأس والأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "y^a = x",
+     "reason": "خطأ في موضع الأس والأساس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة اللوغاريتمية f(x) = Log_a x هو:",
+   "source_pages": "page 72",
+   "options": [
+    "R⁺ − {1}",
+    "R⁺",
+    "R",
+    "R − {0}"
+   ],
+   "correct_index": 1,
+   "answer": "R⁺",
+   "explanation": "ص٧٢: مجال الدالة اللوغاريتمية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "R⁺ − {1}",
+     "reason": "خلط بين المجال والمدى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "R",
+     "reason": "المجال ليس كل الأعداد الحقيقية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R − {0}",
+     "reason": "المجموعة الناقصة تخص الأساس لا المتغير"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مدى الدالة اللوغاريتمية f(x) = Log_a x هو:",
+   "source_pages": "page 72",
+   "options": [
+    "[0, ∞[",
+    "R⁺ − {1}",
+    "R",
+    "R⁺"
+   ],
+   "correct_index": 2,
+   "answer": "R",
+   "explanation": "ص٧٢: مدى الدالة اللوغاريتمية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "[0, ∞[",
+     "reason": "خلط بين المدى والمجال"
+    },
+    {
+     "option_index": 1,
+     "option_text": "R⁺ − {1}",
+     "reason": "المدى غير محصور من أعلى أو أسفل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R⁺",
+     "reason": "المدى لا يبدأ من الصفر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "شرط أساس اللوغاريتم a في f(x) = Log_a x:",
+   "source_pages": "page 72",
+   "options": [
+    "a > 1 فقط",
+    "a ∈ R⁺",
+    "a ∈ R",
+    "a ∈ R⁺ − {1}"
+   ],
+   "correct_index": 3,
+   "answer": "a ∈ R⁺ − {1}",
+   "explanation": "ص٧٢: شرط الأساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "a > 1 فقط",
+     "reason": "الأساس لا يكون ١ ولا سالبًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "a ∈ R⁺",
+     "reason": "الأساس الموجب فقط لا يكفي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a ∈ R",
+     "reason": "الأساس الموجب فقط لا يكفي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة اللوغاريتمية للمعادلة 2⁴ = 16 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "Log₂16 = 4",
+    "Log₁₆2 = 4",
+    "Log₄16 = 2",
+    "Log₂4 = 16"
+   ],
+   "correct_index": 0,
+   "answer": "Log₂16 = 4",
+   "explanation": "ص٧٣: أمثلة التحويل.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Log₁₆2 = 4",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log₄16 = 2",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log₂4 = 16",
+     "reason": "خطأ في موضع الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة اللوغاريتمية للمعادلة 5² = 25 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "Log₅2 = 25",
+    "Log₅25 = 2",
+    "Log₂25 = 5",
+    "Log₂₅5 = 2"
+   ],
+   "correct_index": 1,
+   "answer": "Log₅25 = 2",
+   "explanation": "ص٧٣: أمثلة التحويل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log₅2 = 25",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log₂25 = 5",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log₂₅5 = 2",
+     "reason": "خطأ في موضع الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة اللوغاريتمية للمعادلة 10⁻² = 0.01 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "Log_{0.01}10 = −2",
+    "Log₂0.01 = 10",
+    "Log₁₀0.01 = −2",
+    "Log₁₀(−2) = 0.01"
+   ],
+   "correct_index": 2,
+   "answer": "Log₁₀0.01 = −2",
+   "explanation": "ص٧٣: أمثلة التحويل.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_{0.01}10 = −2",
+     "reason": "اللوغاريتم لا يكون لعدد سالب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log₂0.01 = 10",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log₁₀(−2) = 0.01",
+     "reason": "خطأ في موضع الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة الأسية للمعادلة Log₃81 = 4 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "4³ = 81",
+    "81⁴ = 3",
+    "3⁸¹ = 4",
+    "3⁴ = 81"
+   ],
+   "correct_index": 3,
+   "answer": "3⁴ = 81",
+   "explanation": "ص٧٣: التحويل للصورة الأسية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4³ = 81",
+     "reason": "خطأ في موضع الأس"
+    },
+    {
+     "option_index": 1,
+     "option_text": "81⁴ = 3",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3⁸¹ = 4",
+     "reason": "خطأ في موضع الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة الأسية للمعادلة Log₂128 = 7 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "2⁷ = 128",
+    "7² = 128",
+    "128⁷ = 2",
+    "2¹²⁸ = 7"
+   ],
+   "correct_index": 0,
+   "answer": "2⁷ = 128",
+   "explanation": "ص٧٣: التحويل للصورة الأسية.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "7² = 128",
+     "reason": "خطأ في موضع الأس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "128⁷ = 2",
+     "reason": "خطأ في تحديد الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2¹²⁸ = 7",
+     "reason": "خطأ في موضع الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الصورة الأسية للمعادلة Log₁₀0.001 = −3 هي:",
+   "source_pages": "page 73",
+   "options": [
+    "0.001¹⁰ = −3",
+    "10⁻³ = 0.001",
+    "10³ = 0.001",
+    "(−3)¹⁰ = 0.001"
+   ],
+   "correct_index": 1,
+   "answer": "10⁻³ = 0.001",
+   "explanation": "ص٧٣: التحويل للصورة الأسية.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.001¹⁰ = −3",
+     "reason": "إشارة الأس مقلوبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10³ = 0.001",
+     "reason": "الأساس لا يكون سالبًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "(−3)¹⁰ = 0.001",
+     "reason": "خطأ في تحديد الأساس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₃27 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "⅓",
+    "9",
+    "3",
+    "27"
+   ],
+   "correct_index": 2,
+   "answer": "3",
+   "explanation": "ص٧٣: 3³ = 27.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "⅓",
+     "reason": "خطأ في حساب الأس"
+    },
+    {
+     "option_index": 1,
+     "option_text": "9",
+     "reason": "اللوغاريتم ليس العدد نفسه"
+    },
+    {
+     "option_index": 3,
+     "option_text": "27",
+     "reason": "خطأ في إشارة الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₅125 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "⅕",
+    "5",
+    "25",
+    "3"
+   ],
+   "correct_index": 3,
+   "answer": "3",
+   "explanation": "ص٧٣: 5³ = 125.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "⅕",
+     "reason": "خطأ في حساب الأس"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "اللوغاريتم ليس الأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "25",
+     "reason": "خطأ في إشارة الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₂16 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "4",
+    "8",
+    "¼",
+    "2"
+   ],
+   "correct_index": 0,
+   "answer": "4",
+   "explanation": "ص٧٣: 2⁴ = 16.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "8",
+     "reason": "خطأ في حساب الأس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "¼",
+     "reason": "اللوغاريتم ليس الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "خطأ في إشارة الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₁₀1000 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "10",
+    "3",
+    "100",
+    "⅓"
+   ],
+   "correct_index": 1,
+   "answer": "3",
+   "explanation": "ص٧٣: 10³ = 1000.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10",
+     "reason": "خطأ في حساب الأس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "100",
+     "reason": "اللوغاريتم ليس الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "⅓",
+     "reason": "خطأ في إشارة الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₄1 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "1",
+    "4",
+    "0",
+    "غير معرفة"
+   ],
+   "correct_index": 2,
+   "answer": "0",
+   "explanation": "ص٧٣: 4⁰ = 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "خلط بين Log_a1 و Log_a a"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "اللوغاريتم لا يساوي الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير معرفة",
+     "reason": "اللوغاريتم معرف لأن 1 > 0"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_a a تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "0",
+    "a",
+    "غير معرفة",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "ص٧٣: a¹ = a.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0",
+     "reason": "خلط بين Log_a a و Log_a 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "a",
+     "reason": "اللوغاريتم لا يساوي الأساس"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير معرفة",
+     "reason": "معرفة لأن a > 0"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₃ ⁴√27 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "¾",
+    "⁴⁄₃",
+    "3",
+    "4"
+   ],
+   "correct_index": 0,
+   "answer": "¾",
+   "explanation": "ص٧٣: ⁴√27 = 3^{¾}.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "⁴⁄₃",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3",
+     "reason": "اللوغاريتم ليس الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "خطأ في تحويل الجذر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "اللوغاريتم العشري هو اللوغاريتم الذي أساسه:",
+   "source_pages": "page 73",
+   "options": [
+    "1",
+    "10",
+    "e",
+    "2"
+   ],
+   "correct_index": 1,
+   "answer": "10",
+   "explanation": "ص٧٣: تعريف اللوغاريتم العشري.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "الأساس e يخص اللوغاريتم الطبيعي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "e",
+     "reason": "الأساس ٢ ليس عشريًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "الأساس ١ ممنوع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الكتابة Log 7 بدون أساس تعني:",
+   "source_pages": "page 73",
+   "options": [
+    "Log₇10",
+    "Log₂7",
+    "Log₁₀7",
+    "Log_e7"
+   ],
+   "correct_index": 2,
+   "answer": "Log₁₀7",
+   "explanation": "ص٧٣: اللوغاريتم العشري يكتب بلا أساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log₇10",
+     "reason": "قلب الأساس والمتغير"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log₂7",
+     "reason": "الأساس ٢ ليس العشري"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log_e7",
+     "reason": "الأساس e يكتب ln"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = Log₃(2x − 5) هو:",
+   "source_pages": "page 74",
+   "options": [
+    "x < 5/2",
+    "x ≠ 5/2",
+    "x ≥ 5/2",
+    "x > 5/2"
+   ],
+   "correct_index": 3,
+   "answer": "x > 5/2",
+   "explanation": "ص٧٤: مجال صلاحية المعادلة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "x < 5/2",
+     "reason": "شرط اللوغاريتم أكبر تمامًا من صفر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "x ≠ 5/2",
+     "reason": "إشارة المتباينة مقلوبة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "x ≥ 5/2",
+     "reason": "الشرط ليس مجرد عدم التساوي"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = Log_x(x + 2) هو:",
+   "source_pages": "page 74",
+   "options": [
+    "]0, ∞[ − {1}",
+    "R − {−2}",
+    "]−2, ∞[",
+    "R⁺"
+   ],
+   "correct_index": 0,
+   "answer": "]0, ∞[ − {1}",
+   "explanation": "ص٧٤: شروط الأساس وما داخل اللوغاريتم.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "R − {−2}",
+     "reason": "شرط الأساس x ≠ 1 مطلوب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "]−2, ∞[",
+     "reason": "شرط ما داخل اللوغاريتم مطلوب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "R⁺",
+     "reason": "الأساس لا يكون سالبًا ولا ١"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃(2x − 5) = 1 في R هي:",
+   "source_pages": "page 74",
+   "options": [
+    "{2}",
+    "{4}",
+    "{3}",
+    "{−4}"
+   ],
+   "correct_index": 1,
+   "answer": "{4}",
+   "explanation": "ص٧٤: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{2}",
+     "reason": "خطأ في تحويل الصورة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{3}",
+     "reason": "خطأ في حل المعادلة الخطية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{−4}",
+     "reason": "الحل لا يحقق الشرط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log_x(x + 2) = 2 في R هي:",
+   "source_pages": "page 74",
+   "options": [
+    "{2, −1}",
+    "{−1}",
+    "{2}",
+    "{1, 2}"
+   ],
+   "correct_index": 2,
+   "answer": "{2}",
+   "explanation": "ص٧٤: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{2, −1}",
+     "reason": "الحل −1 مرفوض لأنه خارج المجال"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{−1}",
+     "reason": "الحل −1 مرفوض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{1, 2}",
+     "reason": "الحل 1 مرفوض لأن الأساس لا يساوي ١"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "منحنى الدالة y = Log_a x يقطع محور x في النقطة:",
+   "source_pages": "page 74",
+   "options": [
+    "لا يقطع محور x",
+    "(0, 1)",
+    "(0, 0)",
+    "(1, 0)"
+   ],
+   "correct_index": 3,
+   "answer": "(1, 0)",
+   "explanation": "ص٧٤: التقاطع مع محور x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "لا يقطع محور x",
+     "reason": "خطأ في تبديل الإحداثيات"
+    },
+    {
+     "option_index": 1,
+     "option_text": "(0, 1)",
+     "reason": "المنحنى لا يمر بنقطة الأصل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(0, 0)",
+     "reason": "المنحنى يقطع المحور عند x = 1"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان a > 1 فإن الدالة f(x) = Log_a x على مجالها:",
+   "source_pages": "page 74",
+   "options": [
+    "متزايدة",
+    "ثابتة",
+    "متزايدة ثم متناقصة",
+    "متناقصة"
+   ],
+   "correct_index": 0,
+   "answer": "متزايدة",
+   "explanation": "ص٧٤: حالة a > 1.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "ثابتة",
+     "reason": "الاتجاه مقلوب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "متزايدة ثم متناقصة",
+     "reason": "الدالة ليست ثابتة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "متناقصة",
+     "reason": "الرتابة واحدة على المجال كله"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان 0 < a < 1 فإن الدالة f(x) = Log_a x على مجالها:",
+   "source_pages": "page 75",
+   "options": [
+    "متناقصة ثم متزايدة",
+    "متناقصة",
+    "متزايدة",
+    "ثابتة"
+   ],
+   "correct_index": 1,
+   "answer": "متناقصة",
+   "explanation": "ص٧٥: حالة 0 < a < 1.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "متناقصة ثم متزايدة",
+     "reason": "الاتجاه مقلوب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "متزايدة",
+     "reason": "الدالة ليست ثابتة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ثابتة",
+     "reason": "الرتابة واحدة على المجال كله"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "منحنى الدالة اللوغاريتمية هو انعكاس منحنى y = a^x في:",
+   "source_pages": "page 72",
+   "options": [
+    "محور x",
+    "محور y",
+    "المستقيم y = x",
+    "المستقيم y = −x"
+   ],
+   "correct_index": 2,
+   "answer": "المستقيم y = x",
+   "explanation": "ص٧٢: الدالة العكسية انعكاس في y = x.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "محور x",
+     "reason": "الانعكاس في محور x يخص الدالة السالبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "محور y",
+     "reason": "الانعكاس في محور y يخص f(−x)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "المستقيم y = −x",
+     "reason": "الانعكاس في y = −x يخص دالة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log₁₀0.00001 تساوي:",
+   "source_pages": "page 73",
+   "options": [
+    "−4",
+    "−6",
+    "5",
+    "−5"
+   ],
+   "correct_index": 3,
+   "answer": "−5",
+   "explanation": "ص٧٣: 10⁻⁵ = 0.00001.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "−4",
+     "reason": "إشارة الأس مقلوبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "−6",
+     "reason": "خطأ في عدد الأصفار"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5",
+     "reason": "خطأ في عدد الأصفار"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجال الدالة اللوغاريتمية f(x) = Log_a x هو R.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٢: المجال R⁺ لا R."
+  },
+  {
+   "id": "pm2-u2-l9-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مدى الدالة اللوغاريتمية f(x) = Log_a x هو R.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٢: المدى كل الأعداد الحقيقية."
+  },
+  {
+   "id": "pm2-u2-l9-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يجوز أن يكون أساس اللوغاريتم مساويًا ١.",
+   "source_pages": "page 72",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٢: الشرط a ≠ 1."
+  },
+  {
+   "id": "pm2-u2-l9-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المعادلة 3⁴ = 81 تكافئ Log₃81 = 4.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٣: التحويل بين الصورتين."
+  },
+  {
+   "id": "pm2-u2-l9-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المعادلة Log₂32 = 5 تكافئ 2⁵ = 32.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٣: التحويل للصورة الأسية."
+  },
+  {
+   "id": "pm2-u2-l9-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log₁₀1 تساوي 1.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٣: Log_a 1 = 0 لأن a⁰ = 1."
+  },
+  {
+   "id": "pm2-u2-l9-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log_a a تساوي 0 لكل a > 0 و a ≠ 1.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٣: Log_a a = 1 لأن a¹ = a."
+  },
+  {
+   "id": "pm2-u2-l9-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "اللوغاريتم العشري أساسه ١٠ ويكتب بدون أساس.",
+   "source_pages": "page 73",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٣: تعريف اللوغاريتم العشري."
+  },
+  {
+   "id": "pm2-u2-l9-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "منحنى الدالة y = Log_a x يمر بالنقطة (1, 0).",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٤: التقاطع مع محور x."
+  },
+  {
+   "id": "pm2-u2-l9-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان 0 < a < 1 فإن الدالة y = Log_a x متناقصة على R⁺.",
+   "source_pages": "page 75",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٥: حالة 0 < a < 1."
+  },
+  {
+   "id": "pm2-u2-l9-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قبل حل المعادلة Log₃(2x − 5) = 1 يجب التحقق من أن 2x − 5 > 0.",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٤: مجال الصلاحية."
+  },
+  {
+   "id": "pm2-u2-l9-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "القيمة x = −1 حل مقبول للمعادلة Log_x(x + 2) = 2.",
+   "source_pages": "page 74",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٤: −1 خارج مجال الصلاحية فيُرفض."
+  },
+  {
+   "id": "pm2-u2-l9-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الصورة الأسية للمعادلة Log₅25 = 2 هي ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "5² = 25"
+   ],
+   "explanation": "ص٧٣: التحويل للصورة الأسية."
+  },
+  {
+   "id": "pm2-u2-l9-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الصورة اللوغاريتمية للمعادلة 7² = 49 هي ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "Log₇49 = 2"
+   ],
+   "explanation": "ص٧٣: التحويل للصورة اللوغاريتمية."
+  },
+  {
+   "id": "pm2-u2-l9-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₂32 = ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "explanation": "ص٧٣: 2⁵ = 32."
+  },
+  {
+   "id": "pm2-u2-l9-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₁₀0.01 = ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "−2"
+   ],
+   "explanation": "ص٧٣: 10⁻² = 0.01."
+  },
+  {
+   "id": "pm2-u2-l9-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log_a 1 = ______ لكل a > 0 و a ≠ 1.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "ص٧٣: a⁰ = 1."
+  },
+  {
+   "id": "pm2-u2-l9-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₃ ³√9 = ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "2/3"
+   ],
+   "explanation": "ص٧٣: ³√9 = 3^{2/3}."
+  },
+  {
+   "id": "pm2-u2-l9-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجال الدالة f(x) = Log(5 − x) هو ______.",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "x < 5"
+   ],
+   "explanation": "ص٧٤: يجب أن يكون 5 − x > 0."
+  },
+  {
+   "id": "pm2-u2-l9-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₂(x + 1) = 3 هي ______.",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "{7}"
+   ],
+   "explanation": "ص٧٤: x + 1 = 8 فيكون x = 7."
+  },
+  {
+   "id": "pm2-u2-l9-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "اللوغاريتم الذي أساسه ١٠ يسمى ______ (common logarithm).",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "اللوغاريتم العشري"
+   ],
+   "explanation": "ص٧٣: تعريف اللوغاريتم العشري."
+  },
+  {
+   "id": "pm2-u2-l9-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "منحنى الدالة y = Log_a x يقطع محور x في النقطة ______.",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "(1, 0)"
+   ],
+   "explanation": "ص٧٤: التقاطع مع محور x."
+  },
+  {
+   "id": "pm2-u2-l9-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان a > 1 فإن الدالة y = Log_a x تكون ______ على R⁺.",
+   "source_pages": "page 74",
+   "options": [],
+   "answers": [
+    "متزايدة"
+   ],
+   "explanation": "ص٧٤: حالة a > 1."
+  },
+  {
+   "id": "pm2-u2-l9-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₁₀100 = ______.",
+   "source_pages": "page 73",
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "ص٧٣: 10² = 100."
+  },
+  {
+   "id": "pm2-u2-l9-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح لماذا الدالة اللوغاريتمية هي عكس الدالة الأسية، مع جدول قيم y = 2^x وبيان العلاقة الهندسية بين المنحنيين.",
+   "source_pages": "page 72",
+   "options": [],
+   "correct_answer": "الدالة y = 2^x واحد لواحد فلها عكس. بتبديل x و y نحصل على x = 2^y ونكتبها y = Log₂x. جدول y = 2^x: (−3, ⅛) (−2, ¼) (−1, ½) (0, 1) (1, 2) (2, 4) (3, 8). وبعد التبديل: (⅛, −3) (¼, −2) (½, −1) (1, 0) (2, 1) (4, 2) (8, 3). منحنى اللوغاريتم هو صورة منحنى الأسية بالانعكاس في المستقيم y = x.",
+   "rubric": [
+    {
+     "criterion": "ذكر أن الأسية واحد لواحد",
+     "points": 2
+    },
+    {
+     "criterion": "جدول القيم والتبديل",
+     "points": 1
+    },
+    {
+     "criterion": "الانعكاس في y = x",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٢: الدالة العكسية."
+  },
+  {
+   "id": "pm2-u2-l9-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حوّل بين الصورتين مع الشرح: 10⁻³ = 0.001 و Log₁₀0.0001 = −4.",
+   "source_pages": "page 73",
+   "options": [],
+   "correct_answer": "10⁻³ = 0.001 تكافئ Log₁₀0.001 = −3، لأن الأساس ١٠ والأس −3 والنتيجة 0.001. و Log₁₀0.0001 = −4 تكافئ 10⁻⁴ = 0.0001. الأساس ثابت في الصورتين، والأس هو الطرف الآخر.",
+   "rubric": [
+    {
+     "criterion": "تحديد الأساس والأس والنتيجة",
+     "points": 2
+    },
+    {
+     "criterion": "الاتجاهين صحيحان",
+     "points": 1
+    },
+    {
+     "criterion": "الشرح واضح",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٣: التحويل في الاتجاهين."
+  },
+  {
+   "id": "pm2-u2-l9-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أوجد قيمة Log₃ ⁴√27 و Log₁₀0.001 موضحًا الخطوات.",
+   "source_pages": "page 73",
+   "options": [],
+   "correct_answer": "نضع y = Log₃ ⁴√27، فنحصل على 3^y = ⁴√27 = (3³)^{¼} = 3^{¾}، إذن y = ¾. ونضع y = Log₁₀0.001 فنحصل على 10^y = 10⁻³ إذن y = −3.",
+   "rubric": [
+    {
+     "criterion": "وضع y والتحويل للصورة الأسية",
+     "points": 2
+    },
+    {
+     "criterion": "تحويل الجذر إلى أس",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجتان صحيحتان",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٣: إيجاد قيمة لوغاريتم."
+  },
+  {
+   "id": "pm2-u2-l9-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل في R المعادلة Log₃(2x − 5) = 1 مع كتابة مجال الصلاحية أولًا.",
+   "source_pages": "page 74",
+   "options": [],
+   "correct_answer": "مجال الصلاحية: 2x − 5 > 0 أي x > 5/2. بالتحويل للصورة الأسية: 2x − 5 = 3، إذن 2x = 8 و x = 4، وبما أن 4 > 5/2 فالحل مقبول. مجموعة الحل = {4}.",
+   "rubric": [
+    {
+     "criterion": "كتابة مجال الصلاحية",
+     "points": 2
+    },
+    {
+     "criterion": "التحويل للصورة الأسية",
+     "points": 1
+    },
+    {
+     "criterion": "التحقق من قبول الحل",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٤: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l9-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل في R المعادلة Log_x(x + 2) = 2، وبيّن سبب رفض الحل غير المقبول.",
+   "source_pages": "page 74",
+   "options": [],
+   "correct_answer": "الشرط: x + 2 > 0 و x > 0 و x ≠ 1، فمجال الصلاحية ]0, ∞[ − {1}. التحويل: x + 2 = x² أي x² − x − 2 = 0 أي (x − 2)(x + 1) = 0، فيكون x = 2 أو x = −1. نرفض −1 لأنه خارج المجال. مجموعة الحل = {2}.",
+   "rubric": [
+    {
+     "criterion": "شروط الأساس وما داخل اللوغاريتم",
+     "points": 2
+    },
+    {
+     "criterion": "حل المعادلة التربيعية",
+     "points": 1
+    },
+    {
+     "criterion": "رفض الحل الخارج عن المجال",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٤: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l9-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "ارسم منحنى f(x) = Log₂x ومنحنى f(x) = Log_{½}x، واذكر لكل منهما المجال والمدى والتقاطع مع المحورين والتزايد أو التناقص.",
+   "source_pages": "page 74",
+   "options": [],
+   "correct_answer": "في الحالتين: المجال R⁺ والمدى R والتقاطع مع محور x في (1, 0) ولا تقاطع مع محور y. عند الأساس 2 > 1 المنحنى متزايد، وعند الأساس ½ بين 0 و 1 المنحنى متناقص. جدول Log₂x: (⅛, −3) (¼, −2) (½, −1) (1, 0) (2, 1) (4, 2) (8, 3).",
+   "rubric": [
+    {
+     "criterion": "المجال والمدى",
+     "points": 2
+    },
+    {
+     "criterion": "نقطة التقاطع (1, 0)",
+     "points": 1
+    },
+    {
+     "criterion": "الرتابة في الحالتين",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٤-٧٥: رسم الدالة اللوغاريتمية."
+  },
+  {
+   "id": "pm2-u2-l9-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر شرط أساس اللوغاريتم، وفسّر لماذا لا يصح أن يكون الأساس ١ ولا عددًا سالبًا.",
+   "source_pages": "page 72",
+   "options": [],
+   "correct_answer": "الشرط a > 0 و a ≠ 1. لو كان a = 1 فإن 1^x = 1 لكل x، فالدالة ليست واحد لواحد ولا يمكن عكسها، واللوغاريتم للأساس ١ غير معرف. ولو كان a سالبًا فإن a^x غير معرفة لكل الأعداد الحقيقية (مثل الجذور الزوجية للأعداد السالبة)، فلا توجد دالة أسية صالحة لعكسها.",
+   "rubric": [
+    {
+     "criterion": "ذكر الشرطين",
+     "points": 2
+    },
+    {
+     "criterion": "تعليل رفض الأساس ١",
+     "points": 1
+    },
+    {
+     "criterion": "تعليل رفض الأساس السالب",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٢: شرط الأساس."
+  },
+  {
+   "id": "pm2-u2-l9-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أوجد مجال الدالة f(x) = Log₃(2x + 1) موضحًا الخطوات.",
+   "source_pages": "page 74",
+   "options": [],
+   "correct_answer": "يجب أن يكون ما داخل اللوغاريتم أكبر من صفر: 2x + 1 > 0 أي 2x > −1 أي x > −½. المجال = ]−½, ∞[.",
+   "rubric": [
+    {
+     "criterion": "كتابة الشرط 2x + 1 > 0",
+     "points": 2
+    },
+    {
+     "criterion": "حل المتباينة",
+     "points": 1
+    },
+    {
+     "criterion": "كتابة المجال بالفترة",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٤: مجال الدالة اللوغاريتمية."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u2-l9-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المعادلة y = Log_a x تكافئ:",
+      "source_pages": "page 72",
+      "options": [
+       "a^y = x",
+       "a^x = y",
+       "x^y = a",
+       "y^a = x"
+      ],
+      "correct_index": 0,
+      "answer": "a^y = x",
+      "explanation": "ص٧٢: الصيغة الأساسية للتعريف.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "a^x = y",
+        "reason": "خطأ في موضع الأس والأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x^y = a",
+        "reason": "خطأ في موضع الأس والأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "y^a = x",
+        "reason": "خطأ في موضع الأس والأساس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة اللوغاريتمية f(x) = Log_a x هو:",
+      "source_pages": "page 72",
+      "options": [
+       "R⁺ − {1}",
+       "R⁺",
+       "R",
+       "R − {0}"
+      ],
+      "correct_index": 1,
+      "answer": "R⁺",
+      "explanation": "ص٧٢: مجال الدالة اللوغاريتمية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "R⁺ − {1}",
+        "reason": "خلط بين المجال والمدى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "R",
+        "reason": "المجال ليس كل الأعداد الحقيقية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R − {0}",
+        "reason": "المجموعة الناقصة تخص الأساس لا المتغير"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مدى الدالة اللوغاريتمية f(x) = Log_a x هو:",
+      "source_pages": "page 72",
+      "options": [
+       "[0, ∞[",
+       "R⁺ − {1}",
+       "R",
+       "R⁺"
+      ],
+      "correct_index": 2,
+      "answer": "R",
+      "explanation": "ص٧٢: مدى الدالة اللوغاريتمية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[0, ∞[",
+        "reason": "خلط بين المدى والمجال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "R⁺ − {1}",
+        "reason": "المدى غير محصور من أعلى أو أسفل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R⁺",
+        "reason": "المدى لا يبدأ من الصفر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "شرط أساس اللوغاريتم a في f(x) = Log_a x:",
+      "source_pages": "page 72",
+      "options": [
+       "a > 1 فقط",
+       "a ∈ R⁺",
+       "a ∈ R",
+       "a ∈ R⁺ − {1}"
+      ],
+      "correct_index": 3,
+      "answer": "a ∈ R⁺ − {1}",
+      "explanation": "ص٧٢: شرط الأساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "a > 1 فقط",
+        "reason": "الأساس لا يكون ١ ولا سالبًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a ∈ R⁺",
+        "reason": "الأساس الموجب فقط لا يكفي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a ∈ R",
+        "reason": "الأساس الموجب فقط لا يكفي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة اللوغاريتمية للمعادلة 2⁴ = 16 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "Log₂16 = 4",
+       "Log₁₆2 = 4",
+       "Log₄16 = 2",
+       "Log₂4 = 16"
+      ],
+      "correct_index": 0,
+      "answer": "Log₂16 = 4",
+      "explanation": "ص٧٣: أمثلة التحويل.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Log₁₆2 = 4",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log₄16 = 2",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log₂4 = 16",
+        "reason": "خطأ في موضع الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة اللوغاريتمية للمعادلة 5² = 25 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "Log₅2 = 25",
+       "Log₅25 = 2",
+       "Log₂25 = 5",
+       "Log₂₅5 = 2"
+      ],
+      "correct_index": 1,
+      "answer": "Log₅25 = 2",
+      "explanation": "ص٧٣: أمثلة التحويل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log₅2 = 25",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log₂25 = 5",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log₂₅5 = 2",
+        "reason": "خطأ في موضع الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة اللوغاريتمية للمعادلة 10⁻² = 0.01 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "Log_{0.01}10 = −2",
+       "Log₂0.01 = 10",
+       "Log₁₀0.01 = −2",
+       "Log₁₀(−2) = 0.01"
+      ],
+      "correct_index": 2,
+      "answer": "Log₁₀0.01 = −2",
+      "explanation": "ص٧٣: أمثلة التحويل.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_{0.01}10 = −2",
+        "reason": "اللوغاريتم لا يكون لعدد سالب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log₂0.01 = 10",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log₁₀(−2) = 0.01",
+        "reason": "خطأ في موضع الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة الأسية للمعادلة Log₃81 = 4 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "4³ = 81",
+       "81⁴ = 3",
+       "3⁸¹ = 4",
+       "3⁴ = 81"
+      ],
+      "correct_index": 3,
+      "answer": "3⁴ = 81",
+      "explanation": "ص٧٣: التحويل للصورة الأسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4³ = 81",
+        "reason": "خطأ في موضع الأس"
+       },
+       {
+        "option_index": 1,
+        "option_text": "81⁴ = 3",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3⁸¹ = 4",
+        "reason": "خطأ في موضع الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة الأسية للمعادلة Log₂128 = 7 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "2⁷ = 128",
+       "7² = 128",
+       "128⁷ = 2",
+       "2¹²⁸ = 7"
+      ],
+      "correct_index": 0,
+      "answer": "2⁷ = 128",
+      "explanation": "ص٧٣: التحويل للصورة الأسية.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "7² = 128",
+        "reason": "خطأ في موضع الأس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "128⁷ = 2",
+        "reason": "خطأ في تحديد الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2¹²⁸ = 7",
+        "reason": "خطأ في موضع الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الصورة الأسية للمعادلة Log₁₀0.001 = −3 هي:",
+      "source_pages": "page 73",
+      "options": [
+       "0.001¹⁰ = −3",
+       "10⁻³ = 0.001",
+       "10³ = 0.001",
+       "(−3)¹⁰ = 0.001"
+      ],
+      "correct_index": 1,
+      "answer": "10⁻³ = 0.001",
+      "explanation": "ص٧٣: التحويل للصورة الأسية.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.001¹⁰ = −3",
+        "reason": "إشارة الأس مقلوبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "10³ = 0.001",
+        "reason": "الأساس لا يكون سالبًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(−3)¹⁰ = 0.001",
+        "reason": "خطأ في تحديد الأساس"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₃27 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "⅓",
+       "9",
+       "3",
+       "27"
+      ],
+      "correct_index": 2,
+      "answer": "3",
+      "explanation": "ص٧٣: 3³ = 27.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "⅓",
+        "reason": "خطأ في حساب الأس"
+       },
+       {
+        "option_index": 1,
+        "option_text": "9",
+        "reason": "اللوغاريتم ليس العدد نفسه"
+       },
+       {
+        "option_index": 3,
+        "option_text": "27",
+        "reason": "خطأ في إشارة الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₅125 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "⅕",
+       "5",
+       "25",
+       "3"
+      ],
+      "correct_index": 3,
+      "answer": "3",
+      "explanation": "ص٧٣: 5³ = 125.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "⅕",
+        "reason": "خطأ في حساب الأس"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "اللوغاريتم ليس الأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25",
+        "reason": "خطأ في إشارة الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₂16 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "4",
+       "8",
+       "¼",
+       "2"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "ص٧٣: 2⁴ = 16.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "8",
+        "reason": "خطأ في حساب الأس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "¼",
+        "reason": "اللوغاريتم ليس الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "خطأ في إشارة الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₁₀1000 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "10",
+       "3",
+       "100",
+       "⅓"
+      ],
+      "correct_index": 1,
+      "answer": "3",
+      "explanation": "ص٧٣: 10³ = 1000.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10",
+        "reason": "خطأ في حساب الأس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "100",
+        "reason": "اللوغاريتم ليس الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "⅓",
+        "reason": "خطأ في إشارة الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₄1 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "1",
+       "4",
+       "0",
+       "غير معرفة"
+      ],
+      "correct_index": 2,
+      "answer": "0",
+      "explanation": "ص٧٣: 4⁰ = 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "خلط بين Log_a1 و Log_a a"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "اللوغاريتم لا يساوي الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير معرفة",
+        "reason": "اللوغاريتم معرف لأن 1 > 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_a a تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "0",
+       "a",
+       "غير معرفة",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "ص٧٣: a¹ = a.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0",
+        "reason": "خلط بين Log_a a و Log_a 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "a",
+        "reason": "اللوغاريتم لا يساوي الأساس"
+       },
+       {
+        "option_index": 2,
+        "option_text": "غير معرفة",
+        "reason": "معرفة لأن a > 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₃ ⁴√27 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "¾",
+       "⁴⁄₃",
+       "3",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "¾",
+      "explanation": "ص٧٣: ⁴√27 = 3^{¾}.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "⁴⁄₃",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "اللوغاريتم ليس الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "خطأ في تحويل الجذر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "اللوغاريتم العشري هو اللوغاريتم الذي أساسه:",
+      "source_pages": "page 73",
+      "options": [
+       "1",
+       "10",
+       "e",
+       "2"
+      ],
+      "correct_index": 1,
+      "answer": "10",
+      "explanation": "ص٧٣: تعريف اللوغاريتم العشري.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "الأساس e يخص اللوغاريتم الطبيعي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "e",
+        "reason": "الأساس ٢ ليس عشريًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "الأساس ١ ممنوع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الكتابة Log 7 بدون أساس تعني:",
+      "source_pages": "page 73",
+      "options": [
+       "Log₇10",
+       "Log₂7",
+       "Log₁₀7",
+       "Log_e7"
+      ],
+      "correct_index": 2,
+      "answer": "Log₁₀7",
+      "explanation": "ص٧٣: اللوغاريتم العشري يكتب بلا أساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log₇10",
+        "reason": "قلب الأساس والمتغير"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log₂7",
+        "reason": "الأساس ٢ ليس العشري"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log_e7",
+        "reason": "الأساس e يكتب ln"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = Log₃(2x − 5) هو:",
+      "source_pages": "page 74",
+      "options": [
+       "x < 5/2",
+       "x ≠ 5/2",
+       "x ≥ 5/2",
+       "x > 5/2"
+      ],
+      "correct_index": 3,
+      "answer": "x > 5/2",
+      "explanation": "ص٧٤: مجال صلاحية المعادلة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "x < 5/2",
+        "reason": "شرط اللوغاريتم أكبر تمامًا من صفر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "x ≠ 5/2",
+        "reason": "إشارة المتباينة مقلوبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "x ≥ 5/2",
+        "reason": "الشرط ليس مجرد عدم التساوي"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = Log_x(x + 2) هو:",
+      "source_pages": "page 74",
+      "options": [
+       "]0, ∞[ − {1}",
+       "R − {−2}",
+       "]−2, ∞[",
+       "R⁺"
+      ],
+      "correct_index": 0,
+      "answer": "]0, ∞[ − {1}",
+      "explanation": "ص٧٤: شروط الأساس وما داخل اللوغاريتم.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "R − {−2}",
+        "reason": "شرط الأساس x ≠ 1 مطلوب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]−2, ∞[",
+        "reason": "شرط ما داخل اللوغاريتم مطلوب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "R⁺",
+        "reason": "الأساس لا يكون سالبًا ولا ١"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃(2x − 5) = 1 في R هي:",
+      "source_pages": "page 74",
+      "options": [
+       "{2}",
+       "{4}",
+       "{3}",
+       "{−4}"
+      ],
+      "correct_index": 1,
+      "answer": "{4}",
+      "explanation": "ص٧٤: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{2}",
+        "reason": "خطأ في تحويل الصورة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{3}",
+        "reason": "خطأ في حل المعادلة الخطية"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{−4}",
+        "reason": "الحل لا يحقق الشرط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log_x(x + 2) = 2 في R هي:",
+      "source_pages": "page 74",
+      "options": [
+       "{2, −1}",
+       "{−1}",
+       "{2}",
+       "{1, 2}"
+      ],
+      "correct_index": 2,
+      "answer": "{2}",
+      "explanation": "ص٧٤: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{2, −1}",
+        "reason": "الحل −1 مرفوض لأنه خارج المجال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{−1}",
+        "reason": "الحل −1 مرفوض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{1, 2}",
+        "reason": "الحل 1 مرفوض لأن الأساس لا يساوي ١"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "منحنى الدالة y = Log_a x يقطع محور x في النقطة:",
+      "source_pages": "page 74",
+      "options": [
+       "لا يقطع محور x",
+       "(0, 1)",
+       "(0, 0)",
+       "(1, 0)"
+      ],
+      "correct_index": 3,
+      "answer": "(1, 0)",
+      "explanation": "ص٧٤: التقاطع مع محور x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لا يقطع محور x",
+        "reason": "خطأ في تبديل الإحداثيات"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(0, 1)",
+        "reason": "المنحنى لا يمر بنقطة الأصل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "(0, 0)",
+        "reason": "المنحنى يقطع المحور عند x = 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان a > 1 فإن الدالة f(x) = Log_a x على مجالها:",
+      "source_pages": "page 74",
+      "options": [
+       "متزايدة",
+       "ثابتة",
+       "متزايدة ثم متناقصة",
+       "متناقصة"
+      ],
+      "correct_index": 0,
+      "answer": "متزايدة",
+      "explanation": "ص٧٤: حالة a > 1.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "ثابتة",
+        "reason": "الاتجاه مقلوب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "متزايدة ثم متناقصة",
+        "reason": "الدالة ليست ثابتة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "متناقصة",
+        "reason": "الرتابة واحدة على المجال كله"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان 0 < a < 1 فإن الدالة f(x) = Log_a x على مجالها:",
+      "source_pages": "page 75",
+      "options": [
+       "متناقصة ثم متزايدة",
+       "متناقصة",
+       "متزايدة",
+       "ثابتة"
+      ],
+      "correct_index": 1,
+      "answer": "متناقصة",
+      "explanation": "ص٧٥: حالة 0 < a < 1.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متناقصة ثم متزايدة",
+        "reason": "الاتجاه مقلوب"
+       },
+       {
+        "option_index": 2,
+        "option_text": "متزايدة",
+        "reason": "الدالة ليست ثابتة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ثابتة",
+        "reason": "الرتابة واحدة على المجال كله"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "منحنى الدالة اللوغاريتمية هو انعكاس منحنى y = a^x في:",
+      "source_pages": "page 72",
+      "options": [
+       "محور x",
+       "محور y",
+       "المستقيم y = x",
+       "المستقيم y = −x"
+      ],
+      "correct_index": 2,
+      "answer": "المستقيم y = x",
+      "explanation": "ص٧٢: الدالة العكسية انعكاس في y = x.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "محور x",
+        "reason": "الانعكاس في محور x يخص الدالة السالبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "محور y",
+        "reason": "الانعكاس في محور y يخص f(−x)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "المستقيم y = −x",
+        "reason": "الانعكاس في y = −x يخص دالة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log₁₀0.00001 تساوي:",
+      "source_pages": "page 73",
+      "options": [
+       "−4",
+       "−6",
+       "5",
+       "−5"
+      ],
+      "correct_index": 3,
+      "answer": "−5",
+      "explanation": "ص٧٣: 10⁻⁵ = 0.00001.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "−4",
+        "reason": "إشارة الأس مقلوبة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "−6",
+        "reason": "خطأ في عدد الأصفار"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5",
+        "reason": "خطأ في عدد الأصفار"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجال الدالة اللوغاريتمية f(x) = Log_a x هو R.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٢: المجال R⁺ لا R."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مدى الدالة اللوغاريتمية f(x) = Log_a x هو R.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٢: المدى كل الأعداد الحقيقية."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يجوز أن يكون أساس اللوغاريتم مساويًا ١.",
+      "source_pages": "page 72",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٢: الشرط a ≠ 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المعادلة 3⁴ = 81 تكافئ Log₃81 = 4.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٣: التحويل بين الصورتين."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المعادلة Log₂32 = 5 تكافئ 2⁵ = 32.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٣: التحويل للصورة الأسية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log₁₀1 تساوي 1.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٣: Log_a 1 = 0 لأن a⁰ = 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log_a a تساوي 0 لكل a > 0 و a ≠ 1.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٣: Log_a a = 1 لأن a¹ = a."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "اللوغاريتم العشري أساسه ١٠ ويكتب بدون أساس.",
+      "source_pages": "page 73",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٣: تعريف اللوغاريتم العشري."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "منحنى الدالة y = Log_a x يمر بالنقطة (1, 0).",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٤: التقاطع مع محور x."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان 0 < a < 1 فإن الدالة y = Log_a x متناقصة على R⁺.",
+      "source_pages": "page 75",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٥: حالة 0 < a < 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قبل حل المعادلة Log₃(2x − 5) = 1 يجب التحقق من أن 2x − 5 > 0.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٤: مجال الصلاحية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "القيمة x = −1 حل مقبول للمعادلة Log_x(x + 2) = 2.",
+      "source_pages": "page 74",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٤: −1 خارج مجال الصلاحية فيُرفض."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الصورة الأسية للمعادلة Log₅25 = 2 هي ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "5² = 25"
+      ],
+      "explanation": "ص٧٣: التحويل للصورة الأسية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الصورة اللوغاريتمية للمعادلة 7² = 49 هي ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "Log₇49 = 2"
+      ],
+      "explanation": "ص٧٣: التحويل للصورة اللوغاريتمية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₂32 = ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "ص٧٣: 2⁵ = 32."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₁₀0.01 = ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "−2"
+      ],
+      "explanation": "ص٧٣: 10⁻² = 0.01."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log_a 1 = ______ لكل a > 0 و a ≠ 1.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "ص٧٣: a⁰ = 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₃ ³√9 = ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "2/3"
+      ],
+      "explanation": "ص٧٣: ³√9 = 3^{2/3}."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجال الدالة f(x) = Log(5 − x) هو ______.",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "x < 5"
+      ],
+      "explanation": "ص٧٤: يجب أن يكون 5 − x > 0."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₂(x + 1) = 3 هي ______.",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "{7}"
+      ],
+      "explanation": "ص٧٤: x + 1 = 8 فيكون x = 7."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "اللوغاريتم الذي أساسه ١٠ يسمى ______ (common logarithm).",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "اللوغاريتم العشري"
+      ],
+      "explanation": "ص٧٣: تعريف اللوغاريتم العشري."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "منحنى الدالة y = Log_a x يقطع محور x في النقطة ______.",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "(1, 0)"
+      ],
+      "explanation": "ص٧٤: التقاطع مع محور x."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l9-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l9-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان a > 1 فإن الدالة y = Log_a x تكون ______ على R⁺.",
+      "source_pages": "page 74",
+      "options": [],
+      "answers": [
+       "متزايدة"
+      ],
+      "explanation": "ص٧٤: حالة a > 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₁₀100 = ______.",
+      "source_pages": "page 73",
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "ص٧٣: 10² = 100."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح لماذا الدالة اللوغاريتمية هي عكس الدالة الأسية، مع جدول قيم y = 2^x وبيان العلاقة الهندسية بين المنحنيين.",
+      "source_pages": "page 72",
+      "options": [],
+      "correct_answer": "الدالة y = 2^x واحد لواحد فلها عكس. بتبديل x و y نحصل على x = 2^y ونكتبها y = Log₂x. جدول y = 2^x: (−3, ⅛) (−2, ¼) (−1, ½) (0, 1) (1, 2) (2, 4) (3, 8). وبعد التبديل: (⅛, −3) (¼, −2) (½, −1) (1, 0) (2, 1) (4, 2) (8, 3). منحنى اللوغاريتم هو صورة منحنى الأسية بالانعكاس في المستقيم y = x.",
+      "rubric": [
+       {
+        "criterion": "ذكر أن الأسية واحد لواحد",
+        "points": 2
+       },
+       {
+        "criterion": "جدول القيم والتبديل",
+        "points": 1
+       },
+       {
+        "criterion": "الانعكاس في y = x",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٢: الدالة العكسية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حوّل بين الصورتين مع الشرح: 10⁻³ = 0.001 و Log₁₀0.0001 = −4.",
+      "source_pages": "page 73",
+      "options": [],
+      "correct_answer": "10⁻³ = 0.001 تكافئ Log₁₀0.001 = −3، لأن الأساس ١٠ والأس −3 والنتيجة 0.001. و Log₁₀0.0001 = −4 تكافئ 10⁻⁴ = 0.0001. الأساس ثابت في الصورتين، والأس هو الطرف الآخر.",
+      "rubric": [
+       {
+        "criterion": "تحديد الأساس والأس والنتيجة",
+        "points": 2
+       },
+       {
+        "criterion": "الاتجاهين صحيحان",
+        "points": 1
+       },
+       {
+        "criterion": "الشرح واضح",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٣: التحويل في الاتجاهين."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أوجد قيمة Log₃ ⁴√27 و Log₁₀0.001 موضحًا الخطوات.",
+      "source_pages": "page 73",
+      "options": [],
+      "correct_answer": "نضع y = Log₃ ⁴√27، فنحصل على 3^y = ⁴√27 = (3³)^{¼} = 3^{¾}، إذن y = ¾. ونضع y = Log₁₀0.001 فنحصل على 10^y = 10⁻³ إذن y = −3.",
+      "rubric": [
+       {
+        "criterion": "وضع y والتحويل للصورة الأسية",
+        "points": 2
+       },
+       {
+        "criterion": "تحويل الجذر إلى أس",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجتان صحيحتان",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٣: إيجاد قيمة لوغاريتم."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل في R المعادلة Log₃(2x − 5) = 1 مع كتابة مجال الصلاحية أولًا.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "مجال الصلاحية: 2x − 5 > 0 أي x > 5/2. بالتحويل للصورة الأسية: 2x − 5 = 3، إذن 2x = 8 و x = 4، وبما أن 4 > 5/2 فالحل مقبول. مجموعة الحل = {4}.",
+      "rubric": [
+       {
+        "criterion": "كتابة مجال الصلاحية",
+        "points": 2
+       },
+       {
+        "criterion": "التحويل للصورة الأسية",
+        "points": 1
+       },
+       {
+        "criterion": "التحقق من قبول الحل",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٤: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل في R المعادلة Log_x(x + 2) = 2، وبيّن سبب رفض الحل غير المقبول.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "الشرط: x + 2 > 0 و x > 0 و x ≠ 1، فمجال الصلاحية ]0, ∞[ − {1}. التحويل: x + 2 = x² أي x² − x − 2 = 0 أي (x − 2)(x + 1) = 0، فيكون x = 2 أو x = −1. نرفض −1 لأنه خارج المجال. مجموعة الحل = {2}.",
+      "rubric": [
+       {
+        "criterion": "شروط الأساس وما داخل اللوغاريتم",
+        "points": 2
+       },
+       {
+        "criterion": "حل المعادلة التربيعية",
+        "points": 1
+       },
+       {
+        "criterion": "رفض الحل الخارج عن المجال",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٤: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "ارسم منحنى f(x) = Log₂x ومنحنى f(x) = Log_{½}x، واذكر لكل منهما المجال والمدى والتقاطع مع المحورين والتزايد أو التناقص.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "في الحالتين: المجال R⁺ والمدى R والتقاطع مع محور x في (1, 0) ولا تقاطع مع محور y. عند الأساس 2 > 1 المنحنى متزايد، وعند الأساس ½ بين 0 و 1 المنحنى متناقص. جدول Log₂x: (⅛, −3) (¼, −2) (½, −1) (1, 0) (2, 1) (4, 2) (8, 3).",
+      "rubric": [
+       {
+        "criterion": "المجال والمدى",
+        "points": 2
+       },
+       {
+        "criterion": "نقطة التقاطع (1, 0)",
+        "points": 1
+       },
+       {
+        "criterion": "الرتابة في الحالتين",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٤-٧٥: رسم الدالة اللوغاريتمية."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر شرط أساس اللوغاريتم، وفسّر لماذا لا يصح أن يكون الأساس ١ ولا عددًا سالبًا.",
+      "source_pages": "page 72",
+      "options": [],
+      "correct_answer": "الشرط a > 0 و a ≠ 1. لو كان a = 1 فإن 1^x = 1 لكل x، فالدالة ليست واحد لواحد ولا يمكن عكسها، واللوغاريتم للأساس ١ غير معرف. ولو كان a سالبًا فإن a^x غير معرفة لكل الأعداد الحقيقية (مثل الجذور الزوجية للأعداد السالبة)، فلا توجد دالة أسية صالحة لعكسها.",
+      "rubric": [
+       {
+        "criterion": "ذكر الشرطين",
+        "points": 2
+       },
+       {
+        "criterion": "تعليل رفض الأساس ١",
+        "points": 1
+       },
+       {
+        "criterion": "تعليل رفض الأساس السالب",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٢: شرط الأساس."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l9-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l9-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أوجد مجال الدالة f(x) = Log₃(2x + 1) موضحًا الخطوات.",
+      "source_pages": "page 74",
+      "options": [],
+      "correct_answer": "يجب أن يكون ما داخل اللوغاريتم أكبر من صفر: 2x + 1 > 0 أي 2x > −1 أي x > −½. المجال = ]−½, ∞[.",
+      "rubric": [
+       {
+        "criterion": "كتابة الشرط 2x + 1 > 0",
+        "points": 2
+       },
+       {
+        "criterion": "حل المتباينة",
+        "points": 1
+       },
+       {
+        "criterion": "كتابة المجال بالفترة",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٤: مجال الدالة اللوغاريتمية."
+     }
+    }
+   ]
+  }
+ ]
+}

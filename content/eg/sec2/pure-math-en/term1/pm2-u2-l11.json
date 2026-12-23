@@ -1,0 +1,3510 @@
+{
+ "id": "pm2-u2-l11",
+ "unit": "pm2-u2",
+ "order": 23,
+ "type": "درس",
+ "title": "2-6 Some properties of logarithms — خواص اللوغاريتمات",
+ "concept": "خواص اللوغاريتمات السبع، وتبسيط المقادير اللوغاريتمية، وحل المعادلات اللوغاريتمية والأسية، وتطبيقات حياتية.",
+ "objectives": [
+  "يستخدم خاصية الأساس والواحد في اللوغاريتم.",
+  "يطبق خواص الضرب والقسمة والقوة في التبسيط.",
+  "يستخدم خاصية تغيير الأساس والمعكوس الضربي.",
+  "يبسّط مقادير لوغاريتمية مركبة.",
+  "يحل معادلات لوغاريتمية ومعادلات أسية باستخدام اللوغاريتم.",
+  "يطبق اللوغاريتم في مقياس ريختر وفي تطبيقات حياتية."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/pure-math-en/term1/pm2-u2-l11.json",
+ "page_book": "78-83",
+ "source_pages": "book page 78-83",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 78,
+   "body": [
+    "ده درس «2-6 Some Properties of Logarithms» — ص٧٨-٨٣ من كتاب Pure Mathematics للصف الثاني الثانوي.",
+    "هناخد: خواص اللوغاريتمات السبع (الأساس، الواحد، الضرب، القسمة، القوة، تغيير الأساس، المعكوس الضربي)، وتبسيط المقادير اللوغاريتمية، وحل المعادلات اللوغاريتمية، وحل المعادلات الأسية باستخدام اللوغاريتم والآلة الحاسبة، وتطبيقات حياتية زي مقياس ريختر.",
+    "الدرس ده هو الآلة الحاسبة بتاعة اللوغاريتمات: كل خاصية من السبع بتختصر شغل كتير، وأي مسألة في القسم ده بتبنى على واحدة منها أو أكثر."
+   ]
+  },
+  {
+   "heading": "الخواص الأساسية وخواص الضرب والقسمة",
+   "page": 78,
+   "body": [
+    "الخاصية الأولى: Log_a a = 1 لكل a > 0 و a ≠ 1، لأن a¹ = a. والخاصية الثانية: Log_a 1 = 0، لأن a⁰ = 1.",
+    "خاصية الضرب (multiplication property): Log_a xy = Log_a x + Log_a y حيث x, y ∈ R⁺. أي أن لوغاريتم حاصل الضرب يساوي مجموع اللوغاريتمين.",
+    "إثباتها: نضع b = Log_a x و c = Log_a y، فمن التعريف x = a^b و y = a^c. بالضرب xy = a^b · a^c = a^{b+c}، وبالتحويل إلى الصورة اللوغاريتمية Log_a xy = b + c = Log_a x + Log_a y.",
+    "خاصية القسمة (division property): Log_a(x/y) = Log_a x − Log_a y حيث x, y ∈ R⁺، وإثباتها بنفس الطريقة بالقسمة: x/y = a^{b−c}.",
+    "أمثلة الكتاب: Log₂10 = Log₂(2 × 5) = Log₂2 + Log₂5 = 1 + 2.3219 ≈ 3.3219 (معطى أن Log₂5 ≈ 2.3219) · Log30 − Log3 = Log(30/3) = Log10 = 1.",
+    "تدريب من الكتاب: إذا كان Log₃5 ≈ 1.465 فإن Log₃15 = Log₃3 + Log₃5 = 1 + 1.465 = 2.465. وأيضًا لإثبات Log2 = 1 − Log5: Log2 = Log(10/5) = Log10 − Log5 = 1 − Log5."
+   ]
+  },
+  {
+   "heading": "خاصية القوة والجذر",
+   "page": 79,
+   "body": [
+    "خاصية القوة (power property): Log_a xⁿ = n Log_a x حيث n ∈ R و x > 0 و a > 0 و a ≠ 1. أي أن الأس يخرج مضروبًا في اللوغاريتم.",
+    "منها حالة الجذر: Log_a ⁿ√x = (1/n) Log_a x، لأن ⁿ√x = x^{1/n}.",
+    "ومنها أيضًا: Log_a(1/x) = −Log_a x، لأن 1/x = x⁻¹.",
+    "مثال الكتاب: Log₅ ⁵√125 = Log₅ 125^{1/5} = (1/5) Log₅ 125 = (1/5)(3) = 3/5.",
+    "تدريبات من الكتاب: Log₃ ⁵√243 = (1/5)(5) = 1 · Log₇ ⁷√343 = (1/7)(3) = 3/7.",
+    "تنبيه مهم: خاصية القوة تنزل بالأس إلى الخارج، لكن لا تنفع إذا كان ما داخل اللوغاريتم سالبًا، لأن اللوغاريتم معرف على R⁺ فقط."
+   ]
+  },
+  {
+   "heading": "خاصية تغيير الأساس والمعكوس الضربي",
+   "page": 80,
+   "body": [
+    "خاصية تغيير الأساس (base changing property): إذا كان x ∈ R⁺ و y, a ∈ R⁺ − {1} فإن Log_y x = Log_a x / Log_a y. أي نحوّل اللوغاريتم إلى أساس جديد بنسبة لوغاريتم البسط على لوغاريتم الأساس الجديد.",
+    "الإثبات (غير مطلوب حفظه): نضع z = Log_y x، فتصبح y^z = x، وبأخذ لوغاريتم الأساس a للطرفين: z Log_a y = Log_a x، إذن z = Log_a x / Log_a y.",
+    "أمثلة من الكتاب: Log₄8 = Log₂8 / Log₂4 = 3/2 · Log₉243 = Log₃243 / Log₃9 = 5/2.",
+    "خاصية المعكوس الضربي (multiplicative inverse property): Log_b a = 1 / Log_a b، وهي حالة خاصة من تغيير الأساس، ومنها Log₃7 × Log₇3 = 1.",
+    "من صورها المفيدة: Log_b a = Log_a a / Log_a b = 1 / Log_a b، فحاصل ضرب لوغاريتمين متبادلين في الأساس والمتغير يساوي ١."
+   ]
+  },
+  {
+   "heading": "تبسيط المقادير اللوغاريتمية",
+   "page": 80,
+   "body": [
+    "خطوات التبسيط: نستخدم خاصية القوة أولًا لنخرج الأسس، ثم نجمع اللوغاريتمات الموجبة بخاصية الضرب ونطرح السالبة بخاصية القسمة، حتى نصل إلى لوغاريتم واحد ثم نحسب قيمته.",
+    "مثال من الكتاب بصفحة ٨٠-٨١: تبسيط مقدار من الشكل 2Log25 + ... + 2Log3 − Log30 ينتهي إلى Log100 = 2، بعد إخراج الأسس ثم الجمع والطرح.",
+    "مثال آخر: تبسيط Log₄49 × Log₈5 × Log₉8 × Log₇9 يتم بتحويل كل لوغاريتم إلى الأساس ١٠ ثم اختصار العوامل المتشابهة.",
+    "مثال واضح بالخطوات: Log₂9 × Log₃8 = (Log9/Log2) × (Log8/Log3) = (2Log3/Log2) × (3Log2/Log3) = 6.",
+    "مثال آخر: 2Log₂6 − Log₂9 = Log₂36 − Log₂9 = Log₂(36/9) = Log₂4 = 2.",
+    "تدريب من الكتاب: بسّط Log 0.009 − Log ⁴√... بالطريقة نفسها، وأثبت أن Log₂ = 1 − Log5."
+   ]
+  },
+  {
+   "heading": "حل المعادلات اللوغاريتمية والأسية والتطبيقات",
+   "page": 81,
+   "body": [
+    "في المعادلة اللوغاريتمية نجمع اللوغاريتمات في طرف واحد بخواص الضرب والقسمة، ثم نساوي ما داخل اللوغاريتم، مع كتابة مجال الصلاحية أولًا.",
+    "مثال الكتاب (a): Log₃(x − 1) + Log₃(x + 1) = Log₃8. الشرط x > 1. بخاصية الضرب Log₃(x² − 1) = Log₃8، إذن x² − 1 = 8 و x² = 9، فـ x = 3 (ونرفض −3). مجموعة الحل = {3}.",
+    "مثال الكتاب (b): Log₃x + Log_x3 = 2. بخاصية المعكوس الضربي 1/Log₃x = Log_x3، وبالضرب في Log₃x نحصل على (Log₃x)² − 2Log₃x + 1 = 0 أي (Log₃x − 1)² = 0، إذن Log₃x = 1 و x = 3.",
+    "تدريبات من الكتاب: Log₃x + Log₃(x + 2) = 1 تعطي x(x + 2) = 3 و x = 1 · Log(8 − x) + 2Log√(x − 6) = 0 تعطي (8 − x)(x − 6) = 1 و x = 7 · Log x − Log100 = 1 تعطي x/100 = 10 و x = 1000.",
+    "في المعادلة الأسية نأخذ لوغاريتم الطرفين ثم نستخدم خاصية القوة. مثال: 2^{x+1} = 5 تعطي (x + 1)Log2 = Log5، إذن x = Log5/Log2 − 1 ≈ 1.32.",
+    "مثال أصعب: 5^{x−2} = 3 × 4^{x+1}. بأخذ اللوغاريتم: (x − 2)Log5 = Log3 + (x + 1)Log4، وبجمع حدود x: x(Log5 − Log4) = Log3 + Log4 + 2Log5، إذن x ≈ 25.56.",
+    "تطبيق مقياس ريختر (Richter scale): M(I) = Log(I/I₀) حيث I شدة الزلزال و I₀ شدة المرجع. لزلزال شدته 10⁶ مرة الشدة المرجعية: M = Log 10⁶ = 6. ولزلزال مقداره 7.1 على المقياس: I/I₀ = 10^{7.1} ≈ 12,590,000 مرة الشدة المرجعية."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 83,
+   "body": [
+    "الخواص السبع: Log_a a = 1 · Log_a 1 = 0 · Log_a xy = Log_a x + Log_a y · Log_a(x/y) = Log_a x − Log_a y · Log_a xⁿ = n Log_a x · Log_y x = Log_a x / Log_a y · Log_b a = 1/Log_a b.",
+    "تبسيط المقادير يتم بإخراج الأسس ثم الجمع والطرح، أو بتوحيد الأساس ثم الاختصار.",
+    "حل المعادلة اللوغاريتمية: نجمع اللوغاريتمات ثم نساوي ما داخلها، مع رفض أي حل خارج مجال الصلاحية.",
+    "حل المعادلة الأسية: نأخذ لوغاريتم الطرفين ونستخدم خاصية القوة، ثم نحسب بالآلة الحاسبة.",
+    "اللوغاريتم بيوصف الظواهر اللي بتتغير بمعدلات كبيرة زي شدة الزلازل على مقياس ريختر."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm2-u2-l11-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_a a لكل a > 0 و a ≠ 1 تساوي:",
+   "source_pages": "page 78",
+   "options": [
+    "1",
+    "0",
+    "a",
+    "غير معرفة"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "ص٧٨: الخاصية ١.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "خلط بينها وبين Log_a 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a",
+     "reason": "اللوغاريتم لا يساوي الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير معرفة",
+     "reason": "معرفة لأن a > 0"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_a 1 لكل a > 0 و a ≠ 1 تساوي:",
+   "source_pages": "page 78",
+   "options": [
+    "1",
+    "0",
+    "a",
+    "غير معرفة"
+   ],
+   "correct_index": 1,
+   "answer": "0",
+   "explanation": "ص٧٨: الخاصية ٢.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "خلط بينها وبين Log_a a"
+    },
+    {
+     "option_index": 2,
+     "option_text": "a",
+     "reason": "اللوغاريتم لا يساوي الأساس"
+    },
+    {
+     "option_index": 3,
+     "option_text": "غير معرفة",
+     "reason": "معرفة لأن 1 > 0"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "خاصية الضرب في اللوغاريتمات هي:",
+   "source_pages": "page 78",
+   "options": [
+    "Log_a(x + y) = Log_a x + Log_a y",
+    "Log_a xy = Log_a x − Log_a y",
+    "Log_a xy = Log_a x + Log_a y",
+    "Log_a xy = Log_a x × Log_a y"
+   ],
+   "correct_index": 2,
+   "answer": "Log_a xy = Log_a x + Log_a y",
+   "explanation": "ص٧٨: خاصية الضرب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_a(x + y) = Log_a x + Log_a y",
+     "reason": "اللوغاريتم لا يوزع على الضرب بالضرب"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log_a xy = Log_a x − Log_a y",
+     "reason": "اللوغاريتم لا يوزع على الجمع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log_a xy = Log_a x × Log_a y",
+     "reason": "خطأ في الإشارة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "خاصية القسمة في اللوغاريتمات هي:",
+   "source_pages": "page 79",
+   "options": [
+    "Log_a(x/y) = Log_a x ÷ Log_a y",
+    "Log_a(x/y) = Log_a x + Log_a y",
+    "Log_a(x − y) = Log_a x − Log_a y",
+    "Log_a(x/y) = Log_a x − Log_a y"
+   ],
+   "correct_index": 3,
+   "answer": "Log_a(x/y) = Log_a x − Log_a y",
+   "explanation": "ص٧٩: خاصية القسمة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_a(x/y) = Log_a x ÷ Log_a y",
+     "reason": "خطأ في الإشارة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log_a(x/y) = Log_a x + Log_a y",
+     "reason": "اللوغاريتم لا يوزع على الطرح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log_a(x − y) = Log_a x − Log_a y",
+     "reason": "القسمة طرح لا قسمة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "خاصية القوة في اللوغاريتمات هي:",
+   "source_pages": "page 79",
+   "options": [
+    "Log_a xⁿ = n Log_a x",
+    "Log_a nx = n Log_a x",
+    "Log_a xⁿ = Log_a x + n",
+    "Log_a xⁿ = (Log_a x)ⁿ"
+   ],
+   "correct_index": 0,
+   "answer": "Log_a xⁿ = n Log_a x",
+   "explanation": "ص٧٩: خاصية القوة.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Log_a nx = n Log_a x",
+     "reason": "الأس يخرج مضروبًا لا يبقى أس اللوغاريتم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log_a xⁿ = Log_a x + n",
+     "reason": "الأس داخل اللوغاريتم لا على المتغير وحده"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log_a xⁿ = (Log_a x)ⁿ",
+     "reason": "الضرب لا يصبح جمعًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_a ⁿ√x تساوي:",
+   "source_pages": "page 79",
+   "options": [
+    "Log_a(x/n)",
+    "(1/n) Log_a x",
+    "n Log_a x",
+    "Log_a x − n"
+   ],
+   "correct_index": 1,
+   "answer": "(1/n) Log_a x",
+   "explanation": "ص٧٩: حالة الجذر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_a(x/n)",
+     "reason": "الأس يخرج مقلوبًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "n Log_a x",
+     "reason": "الجذر ليس قوة صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "Log_a x − n",
+     "reason": "القسمة على n ليست داخل اللوغاريتم"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_a(1/x) تساوي:",
+   "source_pages": "page 79",
+   "options": [
+    "Log_a x − 1",
+    "Log_a x",
+    "−Log_a x",
+    "1/Log_a x"
+   ],
+   "correct_index": 2,
+   "answer": "−Log_a x",
+   "explanation": "ص٧٩: خاصية القوة بأس سالب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_a x − 1",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log_a x",
+     "reason": "المعكوس الضربي ليس اللوغاريتم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/Log_a x",
+     "reason": "الطرح خارج اللوغاريتم"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "خاصية تغيير الأساس تنص على أن Log_y x يساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "Log_a y / Log_a x",
+    "Log_a x − Log_a y",
+    "Log_a x × Log_a y",
+    "Log_a x / Log_a y"
+   ],
+   "correct_index": 3,
+   "answer": "Log_a x / Log_a y",
+   "explanation": "ص٨٠: خاصية تغيير الأساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "Log_a y / Log_a x",
+     "reason": "البسط والمقام مقلوبان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log_a x − Log_a y",
+     "reason": "تغيير الأساس ليس طرحًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log_a x × Log_a y",
+     "reason": "تغيير الأساس ليس ضربًا"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log_b a تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "1/Log_a b",
+    "Log_a b − 1",
+    "Log_a b",
+    "−Log_a b"
+   ],
+   "correct_index": 0,
+   "answer": "1/Log_a b",
+   "explanation": "ص٨٠: المعكوس الضربي.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "Log_a b − 1",
+     "reason": "المعكوس الضربي لا يساوي اللوغاريتم نفسه"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log_a b",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−Log_a b",
+     "reason": "الطرح خارج اللوغاريتم"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان Log₂5 ≈ 2.3219 فإن Log₂10 ≈:",
+   "source_pages": "page 79",
+   "options": [
+    "1.3219",
+    "3.3219",
+    "4.6438",
+    "2.3219"
+   ],
+   "correct_index": 1,
+   "answer": "3.3219",
+   "explanation": "ص٧٩: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.3219",
+     "reason": "نسينا إضافة Log₂2 = 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4.6438",
+     "reason": "خطأ في الجمع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2.3219",
+     "reason": "ضاعفنا بدل الجمع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان Log₃5 ≈ 1.465 فإن Log₃15 ≈:",
+   "source_pages": "page 79",
+   "options": [
+    "0.465",
+    "2.930",
+    "2.465",
+    "1.465"
+   ],
+   "correct_index": 2,
+   "answer": "2.465",
+   "explanation": "ص٧٩: تدريب الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.465",
+     "reason": "نسينا إضافة Log₃3 = 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.930",
+     "reason": "خطأ في الجمع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.465",
+     "reason": "ضاعفنا بدل الجمع"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان Log₂5 ≈ 2.3219 فإن Log₂(5/2) ≈:",
+   "source_pages": "page 79",
+   "options": [
+    "0.3219",
+    "2.3219",
+    "3.3219",
+    "1.3219"
+   ],
+   "correct_index": 3,
+   "answer": "1.3219",
+   "explanation": "ص٧٩: خاصية القسمة.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3219",
+     "reason": "نسينا طرح Log₂2 = 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.3219",
+     "reason": "جمعنا بدل الطرح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3.3219",
+     "reason": "خطأ في الطرح"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log30 − Log3 تساوي:",
+   "source_pages": "page 79",
+   "options": [
+    "1",
+    "10",
+    "Log27",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "ص٧٩: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "10",
+     "reason": "الفرق ليس العدد 10"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log27",
+     "reason": "الطرح خارج اللوغاريتم خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "الطرح خارج اللوغاريتم خطأ"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₅ ⁵√125 تساوي:",
+   "source_pages": "page 79",
+   "options": [
+    "3",
+    "3/5",
+    "1/5",
+    "5/3"
+   ],
+   "correct_index": 1,
+   "answer": "3/5",
+   "explanation": "ص٧٩: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/5",
+     "reason": "الجذر لا يختفي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/3",
+     "reason": "نسينا أس الجذر"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₄8 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "4",
+    "2/3",
+    "3/2",
+    "2"
+   ],
+   "correct_index": 2,
+   "answer": "3/2",
+   "explanation": "ص٨٠: تدريب تغيير الأساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/3",
+     "reason": "خطأ في القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "خطأ في الأساس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₉243 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "3",
+    "9",
+    "2/5",
+    "5/2"
+   ],
+   "correct_index": 3,
+   "answer": "5/2",
+   "explanation": "ص٨٠: تدريب تغيير الأساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "قلب الكسر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "9",
+     "reason": "خطأ في القسمة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/5",
+     "reason": "خطأ في الأساس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₃7 × Log₇3 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "1",
+    "0",
+    "Log₃7",
+    "49"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "ص٨٠: المعكوس الضربي.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "حاصل الضرب ليس صفرًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log₃7",
+     "reason": "لم تُختصر العوامل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "49",
+     "reason": "خطأ في الضرب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log₂9 × Log₃8 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "1",
+    "6",
+    "3",
+    "2"
+   ],
+   "correct_index": 1,
+   "answer": "6",
+   "explanation": "ص٨٠: تبسيط بتغيير الأساس.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "نسينا ضرب الأسين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3",
+     "reason": "خطأ في الاختصار"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2",
+     "reason": "خطأ في الاختصار"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة 2Log₂6 − Log₂9 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "4",
+    "Log₂3",
+    "2",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "ص٨٠: تبسيط المقادير.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "خطأ في القسمة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "Log₂3",
+     "reason": "لم نجمع اللوغاريتمات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قيمة Log25 + Log4 تساوي:",
+   "source_pages": "page 80",
+   "options": [
+    "100",
+    "4",
+    "Log29",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "ص٨٠: تبسيط المقادير.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "100",
+     "reason": "الجمع داخل اللوغاريتم خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "اللوغاريتم لا يساوي العدد نفسه"
+    },
+    {
+     "option_index": 2,
+     "option_text": "Log29",
+     "reason": "خطأ في الحساب"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 هي:",
+   "source_pages": "page 81",
+   "options": [
+    "{3}",
+    "{9}",
+    "{3, −3}",
+    "{−3}"
+   ],
+   "correct_index": 0,
+   "answer": "{3}",
+   "explanation": "ص٨١: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "{9}",
+     "reason": "−3 مرفوض لأنه خارج المجال"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{3, −3}",
+     "reason": "−3 مرفوض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{−3}",
+     "reason": "خطأ في حل المعادلة"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃x + Log_x3 = 2 هي:",
+   "source_pages": "page 81",
+   "options": [
+    "{9}",
+    "{3}",
+    "{1/3}",
+    "{3, 1/3}"
+   ],
+   "correct_index": 1,
+   "answer": "{3}",
+   "explanation": "ص٨١: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{9}",
+     "reason": "1/3 لا يحقق المعادلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{1/3}",
+     "reason": "الحلان مرفوضان"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{3, 1/3}",
+     "reason": "خطأ في الحل"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃x + Log₃(x + 2) = 1 هي:",
+   "source_pages": "page 82",
+   "options": [
+    "{1, −3}",
+    "{−3}",
+    "{1}",
+    "{3}"
+   ],
+   "correct_index": 2,
+   "answer": "{1}",
+   "explanation": "ص٨٢: تدريب الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{1, −3}",
+     "reason": "−3 مرفوض لأنه خارج المجال"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{−3}",
+     "reason": "−3 مرفوض"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{3}",
+     "reason": "خطأ في الحل"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log(8 − x) + 2Log√(x − 6) = 0 هي:",
+   "source_pages": "page 82",
+   "options": [
+    "{8}",
+    "{7, 6}",
+    "{6}",
+    "{7}"
+   ],
+   "correct_index": 3,
+   "answer": "{7}",
+   "explanation": "ص٨٢: تدريب الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{8}",
+     "reason": "6 لا يحقق الشرط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{7, 6}",
+     "reason": "6 لا يحقق الشرط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{6}",
+     "reason": "8 لا يحقق الشرط"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log x − Log100 = 1 هي:",
+   "source_pages": "page 82",
+   "options": [
+    "{1000}",
+    "{100}",
+    "{10000}",
+    "{10}"
+   ],
+   "correct_index": 0,
+   "answer": "{1000}",
+   "explanation": "ص٨٢: تدريب الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "{100}",
+     "reason": "خطأ في قيمة 10¹"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{10000}",
+     "reason": "خطأ في ضرب 100 في 10"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{10}",
+     "reason": "خطأ في الأس"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "حل المعادلة 2^{x+1} = 5 بالتقريب لأقرب جزء من مئة هو:",
+   "source_pages": "page 82",
+   "options": [
+    "0.32",
+    "1.32",
+    "2.32",
+    "1.23"
+   ],
+   "correct_index": 1,
+   "answer": "1.32",
+   "explanation": "ص٨٢: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.32",
+     "reason": "نسينا طرح 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.32",
+     "reason": "خطأ في القسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.23",
+     "reason": "خطأ في الطرح"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "حل المعادلة 5^{x−2} = 3 × 4^{x+1} بالتقريب لأقرب جزء من مئة هو:",
+   "source_pages": "page 82",
+   "options": [
+    "52.56",
+    "5.56",
+    "25.56",
+    "2.56"
+   ],
+   "correct_index": 2,
+   "answer": "25.56",
+   "explanation": "ص٨٢: مثال الكتاب.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "52.56",
+     "reason": "خطأ في جمع الحدود"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5.56",
+     "reason": "خطأ في جمع الحدود"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2.56",
+     "reason": "خطأ في ترتيب الأرقام"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "زلزال شدته 10⁶ مرة الشدة المرجعية تكون قوته على مقياس ريختر:",
+   "source_pages": "page 83",
+   "options": [
+    "60",
+    "10⁶",
+    "10",
+    "6"
+   ],
+   "correct_index": 3,
+   "answer": "6",
+   "explanation": "ص٨٣: تطبيق ريختر.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "60",
+     "reason": "لم نأخذ اللوغاريتم"
+    },
+    {
+     "option_index": 1,
+     "option_text": "10⁶",
+     "reason": "ضربنا بدل أخذ اللوغاريتم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10",
+     "reason": "اللوغاريتم ليس العدد نفسه"
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log_a a تساوي 1 لكل a > 0 و a ≠ 1.",
+   "source_pages": "page 78",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٨: الخاصية ١."
+  },
+  {
+   "id": "pm2-u2-l11-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log_a 1 تساوي 1.",
+   "source_pages": "page 78",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٨: تساوي 0 لأن a⁰ = 1."
+  },
+  {
+   "id": "pm2-u2-l11-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log_a xy = Log_a x + Log_a y لكل x, y ∈ R⁺.",
+   "source_pages": "page 78",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٨: خاصية الضرب."
+  },
+  {
+   "id": "pm2-u2-l11-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log_a(x + y) = Log_a x + Log_a y.",
+   "source_pages": "page 78",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٨: خاصية الضرب للضرب لا للجمع."
+  },
+  {
+   "id": "pm2-u2-l11-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log_a(x/y) = Log_a x − Log_a y لكل x, y ∈ R⁺.",
+   "source_pages": "page 79",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٩: خاصية القسمة."
+  },
+  {
+   "id": "pm2-u2-l11-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log_a xⁿ = (Log_a x)ⁿ.",
+   "source_pages": "page 79",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٧٩: الأس يخرج مضروبًا: n Log_a x."
+  },
+  {
+   "id": "pm2-u2-l11-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log_a ⁿ√x تساوي (1/n)Log_a x.",
+   "source_pages": "page 79",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٩: حالة الجذر."
+  },
+  {
+   "id": "pm2-u2-l11-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log_y x = Log_a y / Log_a x.",
+   "source_pages": "page 80",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٨٠: الصحيح Log_a x / Log_a y."
+  },
+  {
+   "id": "pm2-u2-l11-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "Log₃7 × Log₇3 = 1.",
+   "source_pages": "page 80",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٨٠: المعكوس الضربي."
+  },
+  {
+   "id": "pm2-u2-l11-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قيمة Log30 − Log3 تساوي 1.",
+   "source_pages": "page 79",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٧٩: Log10 = 1."
+  },
+  {
+   "id": "pm2-u2-l11-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 يقبل x = −3.",
+   "source_pages": "page 81",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "ص٨١: −3 خارج مجال الصلاحية x > 1."
+  },
+  {
+   "id": "pm2-u2-l11-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مقياس ريختر M = Log(I/I₀)، فإذا كانت I = 10⁶I₀ فإن M = 6.",
+   "source_pages": "page 83",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "ص٨٣: تطبيق ريختر."
+  },
+  {
+   "id": "pm2-u2-l11-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log_a 1 = ______.",
+   "source_pages": "page 78",
+   "options": [],
+   "answers": [
+    "0"
+   ],
+   "explanation": "ص٧٨: الخاصية ٢."
+  },
+  {
+   "id": "pm2-u2-l11-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Log_a xy = Log_a x ______ Log_a y.",
+   "source_pages": "page 78",
+   "options": [],
+   "answers": [
+    "+"
+   ],
+   "explanation": "ص٧٨: خاصية الضرب."
+  },
+  {
+   "id": "pm2-u2-l11-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "Log_a(x/y) = Log_a x ______ Log_a y.",
+   "source_pages": "page 79",
+   "options": [],
+   "answers": [
+    "−"
+   ],
+   "explanation": "ص٧٩: خاصية القسمة."
+  },
+  {
+   "id": "pm2-u2-l11-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₅ ⁵√125 = ______.",
+   "source_pages": "page 79",
+   "options": [],
+   "answers": [
+    "3/5"
+   ],
+   "explanation": "ص٧٩: خاصية القوة."
+  },
+  {
+   "id": "pm2-u2-l11-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₄8 = ______.",
+   "source_pages": "page 80",
+   "options": [],
+   "answers": [
+    "3/2"
+   ],
+   "explanation": "ص٨٠: تغيير الأساس."
+  },
+  {
+   "id": "pm2-u2-l11-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₉243 = ______.",
+   "source_pages": "page 80",
+   "options": [],
+   "answers": [
+    "5/2"
+   ],
+   "explanation": "ص٨٠: تغيير الأساس."
+  },
+  {
+   "id": "pm2-u2-l11-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة Log₃7 × Log₇3 = ______.",
+   "source_pages": "page 80",
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "ص٨٠: المعكوس الضربي."
+  },
+  {
+   "id": "pm2-u2-l11-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "قيمة 2Log₂6 − Log₂9 = ______.",
+   "source_pages": "page 80",
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "ص٨٠: تبسيط المقادير."
+  },
+  {
+   "id": "pm2-u2-l11-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 هي ______.",
+   "source_pages": "page 81",
+   "options": [],
+   "answers": [
+    "{3}"
+   ],
+   "explanation": "ص٨١: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "مجموعة حل المعادلة Log₃x + Log₃(x + 2) = 1 هي ______.",
+   "source_pages": "page 82",
+   "options": [],
+   "answers": [
+    "{1}"
+   ],
+   "explanation": "ص٨٢: تدريب الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "حل المعادلة 2^{x+1} = 5 بالتقريب لأقرب جزء من مئة هو ______.",
+   "source_pages": "page 82",
+   "options": [],
+   "answers": [
+    "1.32"
+   ],
+   "explanation": "ص٨٢: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت I = 10⁶I₀ فإن قوة الزلزال على مقياس ريختر M = ______.",
+   "source_pages": "page 83",
+   "options": [],
+   "answers": [
+    "6"
+   ],
+   "explanation": "ص٨٣: تطبيق ريختر."
+  },
+  {
+   "id": "pm2-u2-l11-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "أثبت خاصية الضرب في اللوغاريتمات Log_a xy = Log_a x + Log_a y.",
+   "source_pages": "page 78",
+   "options": [],
+   "correct_answer": "نضع b = Log_a x و c = Log_a y، فمن التعريف x = a^b و y = a^c. بالضرب xy = a^b · a^c = a^{b+c}. وبتحويل الناتج إلى الصورة اللوغاريتمية Log_a xy = b + c = Log_a x + Log_a y.",
+   "rubric": [
+    {
+     "criterion": "وضع b و c والتحويل للصورة الأسية",
+     "points": 2
+    },
+    {
+     "criterion": "استخدام خواص الأسس في الضرب",
+     "points": 1
+    },
+    {
+     "criterion": "العودة للصورة اللوغاريتمية",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٧٨: إثبات خاصية الضرب."
+  },
+  {
+   "id": "pm2-u2-l11-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بسّط المقدار Log₂9 × Log₃8 موضحًا الخطوات.",
+   "source_pages": "page 80",
+   "options": [],
+   "correct_answer": "بتغيير الأساس: Log₂9 = Log9/Log2 = 2Log3/Log2، و Log₃8 = Log8/Log3 = 3Log2/Log3. إذن المقدار = (2Log3/Log2) × (3Log2/Log3) = 6.",
+   "rubric": [
+    {
+     "criterion": "تطبيق تغيير الأساس",
+     "points": 2
+    },
+    {
+     "criterion": "اختصار العوامل",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 6",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨٠: تبسيط المقادير."
+  },
+  {
+   "id": "pm2-u2-l11-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "بسّط المقدار 2Log₂6 − Log₂9، ثم أوجد قيمته.",
+   "source_pages": "page 80",
+   "options": [],
+   "correct_answer": "بخاصية القوة 2Log₂6 = Log₂36، فيصبح المقدار Log₂36 − Log₂9 = Log₂(36/9) = Log₂4 = 2.",
+   "rubric": [
+    {
+     "criterion": "تطبيق خاصية القوة",
+     "points": 2
+    },
+    {
+     "criterion": "تطبيق خاصية القسمة",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 2",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨٠: تبسيط المقادير."
+  },
+  {
+   "id": "pm2-u2-l11-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل في R المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 مع كتابة مجال الصلاحية.",
+   "source_pages": "page 81",
+   "options": [],
+   "correct_answer": "الشرط: x − 1 > 0 و x + 1 > 0 أي x > 1. بخاصية الضرب Log₃(x² − 1) = Log₃8، إذن x² − 1 = 8 و x² = 9، فـ x = 3 أو x = −3. نرفض −3 لأنه خارج المجال. مجموعة الحل = {3}.",
+   "rubric": [
+    {
+     "criterion": "كتابة مجال الصلاحية",
+     "points": 2
+    },
+    {
+     "criterion": "تطبيق خاصية الضرب",
+     "points": 1
+    },
+    {
+     "criterion": "رفض الحل −3",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨١: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل في R المعادلة Log₃x + Log_x3 = 2.",
+   "source_pages": "page 81",
+   "options": [],
+   "correct_answer": "الشرط x > 0 و x ≠ 1. بخاصية المعكوس الضربي Log_x3 = 1/Log₃x. نضع t = Log₃x فتصبح t + 1/t = 2، وبالضرب في t: t² − 2t + 1 = 0 أي (t − 1)² = 0، فـ t = 1 و Log₃x = 1 إذن x = 3. مجموعة الحل = {3}.",
+   "rubric": [
+    {
+     "criterion": "شرط الأساس",
+     "points": 2
+    },
+    {
+     "criterion": "استخدام المعكوس الضربي والتعويض",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة x = 3",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨١: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل المعادلة 5^{x−2} = 3 × 4^{x+1} بالتقريب لأقرب جزء من مئة، موضحًا خطوات أخذ اللوغاريتم.",
+   "source_pages": "page 82",
+   "options": [],
+   "correct_answer": "بأخذ اللوغاريتم للطرفين: (x − 2)Log5 = Log3 + (x + 1)Log4. نفك: xLog5 − 2Log5 = Log3 + xLog4 + Log4. نجمع حدود x: x(Log5 − Log4) = Log3 + Log4 + 2Log5. إذن x = (Log3 + Log4 + 2Log5)/(Log5 − Log4) ≈ 25.56.",
+   "rubric": [
+    {
+     "criterion": "أخذ اللوغاريتم للطرفين",
+     "points": 2
+    },
+    {
+     "criterion": "استخدام خاصية القوة والفك",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة ≈ 25.56",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨٢: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح كيف تحل معادلة أسية مثل 2^{x+1} = 5 باستخدام اللوغاريتم، ثم أوجد الحل لأقرب جزء من مئة.",
+   "source_pages": "page 82",
+   "options": [],
+   "correct_answer": "نأخذ لوغاريتم الطرفين: Log2^{x+1} = Log5. بخاصية القوة (x + 1)Log2 = Log5. إذن x + 1 = Log5/Log2 ≈ 2.3219 و x ≈ 1.32.",
+   "rubric": [
+    {
+     "criterion": "أخذ اللوغاريتم",
+     "points": 2
+    },
+    {
+     "criterion": "خاصية القوة",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة ≈ 1.32",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨٢: مثال الكتاب."
+  },
+  {
+   "id": "pm2-u2-l11-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "زلزال قوته 7.1 على مقياس ريختر: أوجد نسبة شدته إلى الشدة المرجعية، موضحًا القانون المستخدم.",
+   "source_pages": "page 83",
+   "options": [],
+   "correct_answer": "القانون M = Log(I/I₀). بالتعويض 7.1 = Log(I/I₀)، فبالتحويل للصورة الأسية I/I₀ = 10^{7.1} ≈ 12,590,000. أي أن شدة الزلزال تعادل نحو 12.59 مليون مرة الشدة المرجعية.",
+   "rubric": [
+    {
+     "criterion": "كتابة القانون",
+     "points": 2
+    },
+    {
+     "criterion": "التحويل للصورة الأسية",
+     "points": 1
+    },
+    {
+     "criterion": "النتيجة 10^{7.1}",
+     "points": 1
+    }
+   ],
+   "explanation": "ص٨٣: تطبيق ريختر."
+  }
+ ],
+ "exams": [
+  {
+   "id": "pm2-u2-l11-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q01",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_a a لكل a > 0 و a ≠ 1 تساوي:",
+      "source_pages": "page 78",
+      "options": [
+       "1",
+       "0",
+       "a",
+       "غير معرفة"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "ص٧٨: الخاصية ١.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "خلط بينها وبين Log_a 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a",
+        "reason": "اللوغاريتم لا يساوي الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير معرفة",
+        "reason": "معرفة لأن a > 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q02",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_a 1 لكل a > 0 و a ≠ 1 تساوي:",
+      "source_pages": "page 78",
+      "options": [
+       "1",
+       "0",
+       "a",
+       "غير معرفة"
+      ],
+      "correct_index": 1,
+      "answer": "0",
+      "explanation": "ص٧٨: الخاصية ٢.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "خلط بينها وبين Log_a a"
+       },
+       {
+        "option_index": 2,
+        "option_text": "a",
+        "reason": "اللوغاريتم لا يساوي الأساس"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير معرفة",
+        "reason": "معرفة لأن 1 > 0"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q03",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "خاصية الضرب في اللوغاريتمات هي:",
+      "source_pages": "page 78",
+      "options": [
+       "Log_a(x + y) = Log_a x + Log_a y",
+       "Log_a xy = Log_a x − Log_a y",
+       "Log_a xy = Log_a x + Log_a y",
+       "Log_a xy = Log_a x × Log_a y"
+      ],
+      "correct_index": 2,
+      "answer": "Log_a xy = Log_a x + Log_a y",
+      "explanation": "ص٧٨: خاصية الضرب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_a(x + y) = Log_a x + Log_a y",
+        "reason": "اللوغاريتم لا يوزع على الضرب بالضرب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log_a xy = Log_a x − Log_a y",
+        "reason": "اللوغاريتم لا يوزع على الجمع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log_a xy = Log_a x × Log_a y",
+        "reason": "خطأ في الإشارة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q04",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "خاصية القسمة في اللوغاريتمات هي:",
+      "source_pages": "page 79",
+      "options": [
+       "Log_a(x/y) = Log_a x ÷ Log_a y",
+       "Log_a(x/y) = Log_a x + Log_a y",
+       "Log_a(x − y) = Log_a x − Log_a y",
+       "Log_a(x/y) = Log_a x − Log_a y"
+      ],
+      "correct_index": 3,
+      "answer": "Log_a(x/y) = Log_a x − Log_a y",
+      "explanation": "ص٧٩: خاصية القسمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_a(x/y) = Log_a x ÷ Log_a y",
+        "reason": "خطأ في الإشارة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log_a(x/y) = Log_a x + Log_a y",
+        "reason": "اللوغاريتم لا يوزع على الطرح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log_a(x − y) = Log_a x − Log_a y",
+        "reason": "القسمة طرح لا قسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q05",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "خاصية القوة في اللوغاريتمات هي:",
+      "source_pages": "page 79",
+      "options": [
+       "Log_a xⁿ = n Log_a x",
+       "Log_a nx = n Log_a x",
+       "Log_a xⁿ = Log_a x + n",
+       "Log_a xⁿ = (Log_a x)ⁿ"
+      ],
+      "correct_index": 0,
+      "answer": "Log_a xⁿ = n Log_a x",
+      "explanation": "ص٧٩: خاصية القوة.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Log_a nx = n Log_a x",
+        "reason": "الأس يخرج مضروبًا لا يبقى أس اللوغاريتم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log_a xⁿ = Log_a x + n",
+        "reason": "الأس داخل اللوغاريتم لا على المتغير وحده"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log_a xⁿ = (Log_a x)ⁿ",
+        "reason": "الضرب لا يصبح جمعًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q06",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_a ⁿ√x تساوي:",
+      "source_pages": "page 79",
+      "options": [
+       "Log_a(x/n)",
+       "(1/n) Log_a x",
+       "n Log_a x",
+       "Log_a x − n"
+      ],
+      "correct_index": 1,
+      "answer": "(1/n) Log_a x",
+      "explanation": "ص٧٩: حالة الجذر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_a(x/n)",
+        "reason": "الأس يخرج مقلوبًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "n Log_a x",
+        "reason": "الجذر ليس قوة صحيحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "Log_a x − n",
+        "reason": "القسمة على n ليست داخل اللوغاريتم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q07",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_a(1/x) تساوي:",
+      "source_pages": "page 79",
+      "options": [
+       "Log_a x − 1",
+       "Log_a x",
+       "−Log_a x",
+       "1/Log_a x"
+      ],
+      "correct_index": 2,
+      "answer": "−Log_a x",
+      "explanation": "ص٧٩: خاصية القوة بأس سالب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_a x − 1",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log_a x",
+        "reason": "المعكوس الضربي ليس اللوغاريتم"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/Log_a x",
+        "reason": "الطرح خارج اللوغاريتم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q08",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "خاصية تغيير الأساس تنص على أن Log_y x يساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "Log_a y / Log_a x",
+       "Log_a x − Log_a y",
+       "Log_a x × Log_a y",
+       "Log_a x / Log_a y"
+      ],
+      "correct_index": 3,
+      "answer": "Log_a x / Log_a y",
+      "explanation": "ص٨٠: خاصية تغيير الأساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "Log_a y / Log_a x",
+        "reason": "البسط والمقام مقلوبان"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log_a x − Log_a y",
+        "reason": "تغيير الأساس ليس طرحًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log_a x × Log_a y",
+        "reason": "تغيير الأساس ليس ضربًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q09",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log_b a تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "1/Log_a b",
+       "Log_a b − 1",
+       "Log_a b",
+       "−Log_a b"
+      ],
+      "correct_index": 0,
+      "answer": "1/Log_a b",
+      "explanation": "ص٨٠: المعكوس الضربي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "Log_a b − 1",
+        "reason": "المعكوس الضربي لا يساوي اللوغاريتم نفسه"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log_a b",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−Log_a b",
+        "reason": "الطرح خارج اللوغاريتم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q10",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان Log₂5 ≈ 2.3219 فإن Log₂10 ≈:",
+      "source_pages": "page 79",
+      "options": [
+       "1.3219",
+       "3.3219",
+       "4.6438",
+       "2.3219"
+      ],
+      "correct_index": 1,
+      "answer": "3.3219",
+      "explanation": "ص٧٩: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.3219",
+        "reason": "نسينا إضافة Log₂2 = 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4.6438",
+        "reason": "خطأ في الجمع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2.3219",
+        "reason": "ضاعفنا بدل الجمع"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q11",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان Log₃5 ≈ 1.465 فإن Log₃15 ≈:",
+      "source_pages": "page 79",
+      "options": [
+       "0.465",
+       "2.930",
+       "2.465",
+       "1.465"
+      ],
+      "correct_index": 2,
+      "answer": "2.465",
+      "explanation": "ص٧٩: تدريب الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.465",
+        "reason": "نسينا إضافة Log₃3 = 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2.930",
+        "reason": "خطأ في الجمع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.465",
+        "reason": "ضاعفنا بدل الجمع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q12",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان Log₂5 ≈ 2.3219 فإن Log₂(5/2) ≈:",
+      "source_pages": "page 79",
+      "options": [
+       "0.3219",
+       "2.3219",
+       "3.3219",
+       "1.3219"
+      ],
+      "correct_index": 3,
+      "answer": "1.3219",
+      "explanation": "ص٧٩: خاصية القسمة.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3219",
+        "reason": "نسينا طرح Log₂2 = 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2.3219",
+        "reason": "جمعنا بدل الطرح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3.3219",
+        "reason": "خطأ في الطرح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q13",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log30 − Log3 تساوي:",
+      "source_pages": "page 79",
+      "options": [
+       "1",
+       "10",
+       "Log27",
+       "3"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "ص٧٩: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "الفرق ليس العدد 10"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log27",
+        "reason": "الطرح خارج اللوغاريتم خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "الطرح خارج اللوغاريتم خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q14",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₅ ⁵√125 تساوي:",
+      "source_pages": "page 79",
+      "options": [
+       "3",
+       "3/5",
+       "1/5",
+       "5/3"
+      ],
+      "correct_index": 1,
+      "answer": "3/5",
+      "explanation": "ص٧٩: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/5",
+        "reason": "الجذر لا يختفي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/3",
+        "reason": "نسينا أس الجذر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q15",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₄8 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "4",
+       "2/3",
+       "3/2",
+       "2"
+      ],
+      "correct_index": 2,
+      "answer": "3/2",
+      "explanation": "ص٨٠: تدريب تغيير الأساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2/3",
+        "reason": "خطأ في القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "خطأ في الأساس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q16",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₉243 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "3",
+       "9",
+       "2/5",
+       "5/2"
+      ],
+      "correct_index": 3,
+      "answer": "5/2",
+      "explanation": "ص٨٠: تدريب تغيير الأساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "قلب الكسر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "9",
+        "reason": "خطأ في القسمة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/5",
+        "reason": "خطأ في الأساس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q17",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₃7 × Log₇3 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "1",
+       "0",
+       "Log₃7",
+       "49"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "ص٨٠: المعكوس الضربي.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "حاصل الضرب ليس صفرًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log₃7",
+        "reason": "لم تُختصر العوامل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "49",
+        "reason": "خطأ في الضرب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q18",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log₂9 × Log₃8 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "1",
+       "6",
+       "3",
+       "2"
+      ],
+      "correct_index": 1,
+      "answer": "6",
+      "explanation": "ص٨٠: تبسيط بتغيير الأساس.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "نسينا ضرب الأسين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "خطأ في الاختصار"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "خطأ في الاختصار"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q19",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة 2Log₂6 − Log₂9 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "4",
+       "Log₂3",
+       "2",
+       "1"
+      ],
+      "correct_index": 2,
+      "answer": "2",
+      "explanation": "ص٨٠: تبسيط المقادير.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "خطأ في القسمة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "Log₂3",
+        "reason": "لم نجمع اللوغاريتمات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q20",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قيمة Log25 + Log4 تساوي:",
+      "source_pages": "page 80",
+      "options": [
+       "100",
+       "4",
+       "Log29",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "ص٨٠: تبسيط المقادير.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "100",
+        "reason": "الجمع داخل اللوغاريتم خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "اللوغاريتم لا يساوي العدد نفسه"
+       },
+       {
+        "option_index": 2,
+        "option_text": "Log29",
+        "reason": "خطأ في الحساب"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q21",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 هي:",
+      "source_pages": "page 81",
+      "options": [
+       "{3}",
+       "{9}",
+       "{3, −3}",
+       "{−3}"
+      ],
+      "correct_index": 0,
+      "answer": "{3}",
+      "explanation": "ص٨١: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "{9}",
+        "reason": "−3 مرفوض لأنه خارج المجال"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{3, −3}",
+        "reason": "−3 مرفوض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{−3}",
+        "reason": "خطأ في حل المعادلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q22",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃x + Log_x3 = 2 هي:",
+      "source_pages": "page 81",
+      "options": [
+       "{9}",
+       "{3}",
+       "{1/3}",
+       "{3, 1/3}"
+      ],
+      "correct_index": 1,
+      "answer": "{3}",
+      "explanation": "ص٨١: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{9}",
+        "reason": "1/3 لا يحقق المعادلة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{1/3}",
+        "reason": "الحلان مرفوضان"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{3, 1/3}",
+        "reason": "خطأ في الحل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q23",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃x + Log₃(x + 2) = 1 هي:",
+      "source_pages": "page 82",
+      "options": [
+       "{1, −3}",
+       "{−3}",
+       "{1}",
+       "{3}"
+      ],
+      "correct_index": 2,
+      "answer": "{1}",
+      "explanation": "ص٨٢: تدريب الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{1, −3}",
+        "reason": "−3 مرفوض لأنه خارج المجال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{−3}",
+        "reason": "−3 مرفوض"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{3}",
+        "reason": "خطأ في الحل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q24",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log(8 − x) + 2Log√(x − 6) = 0 هي:",
+      "source_pages": "page 82",
+      "options": [
+       "{8}",
+       "{7, 6}",
+       "{6}",
+       "{7}"
+      ],
+      "correct_index": 3,
+      "answer": "{7}",
+      "explanation": "ص٨٢: تدريب الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{8}",
+        "reason": "6 لا يحقق الشرط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{7, 6}",
+        "reason": "6 لا يحقق الشرط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{6}",
+        "reason": "8 لا يحقق الشرط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q25",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log x − Log100 = 1 هي:",
+      "source_pages": "page 82",
+      "options": [
+       "{1000}",
+       "{100}",
+       "{10000}",
+       "{10}"
+      ],
+      "correct_index": 0,
+      "answer": "{1000}",
+      "explanation": "ص٨٢: تدريب الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "{100}",
+        "reason": "خطأ في قيمة 10¹"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{10000}",
+        "reason": "خطأ في ضرب 100 في 10"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{10}",
+        "reason": "خطأ في الأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q26",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "حل المعادلة 2^{x+1} = 5 بالتقريب لأقرب جزء من مئة هو:",
+      "source_pages": "page 82",
+      "options": [
+       "0.32",
+       "1.32",
+       "2.32",
+       "1.23"
+      ],
+      "correct_index": 1,
+      "answer": "1.32",
+      "explanation": "ص٨٢: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.32",
+        "reason": "نسينا طرح 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2.32",
+        "reason": "خطأ في القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.23",
+        "reason": "خطأ في الطرح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q27",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "حل المعادلة 5^{x−2} = 3 × 4^{x+1} بالتقريب لأقرب جزء من مئة هو:",
+      "source_pages": "page 82",
+      "options": [
+       "52.56",
+       "5.56",
+       "25.56",
+       "2.56"
+      ],
+      "correct_index": 2,
+      "answer": "25.56",
+      "explanation": "ص٨٢: مثال الكتاب.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "52.56",
+        "reason": "خطأ في جمع الحدود"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5.56",
+        "reason": "خطأ في جمع الحدود"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2.56",
+        "reason": "خطأ في ترتيب الأرقام"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q28",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "زلزال شدته 10⁶ مرة الشدة المرجعية تكون قوته على مقياس ريختر:",
+      "source_pages": "page 83",
+      "options": [
+       "60",
+       "10⁶",
+       "10",
+       "6"
+      ],
+      "correct_index": 3,
+      "answer": "6",
+      "explanation": "ص٨٣: تطبيق ريختر.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "60",
+        "reason": "لم نأخذ اللوغاريتم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "10⁶",
+        "reason": "ضربنا بدل أخذ اللوغاريتم"
+       },
+       {
+        "option_index": 2,
+        "option_text": "10",
+        "reason": "اللوغاريتم ليس العدد نفسه"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q29",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log_a a تساوي 1 لكل a > 0 و a ≠ 1.",
+      "source_pages": "page 78",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٨: الخاصية ١."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q30",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log_a 1 تساوي 1.",
+      "source_pages": "page 78",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٨: تساوي 0 لأن a⁰ = 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q31",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log_a xy = Log_a x + Log_a y لكل x, y ∈ R⁺.",
+      "source_pages": "page 78",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٨: خاصية الضرب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q32",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log_a(x + y) = Log_a x + Log_a y.",
+      "source_pages": "page 78",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٨: خاصية الضرب للضرب لا للجمع."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q33",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log_a(x/y) = Log_a x − Log_a y لكل x, y ∈ R⁺.",
+      "source_pages": "page 79",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٩: خاصية القسمة."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q34",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log_a xⁿ = (Log_a x)ⁿ.",
+      "source_pages": "page 79",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٧٩: الأس يخرج مضروبًا: n Log_a x."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q35",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log_a ⁿ√x تساوي (1/n)Log_a x.",
+      "source_pages": "page 79",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٩: حالة الجذر."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q36",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log_y x = Log_a y / Log_a x.",
+      "source_pages": "page 80",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٨٠: الصحيح Log_a x / Log_a y."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q37",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "Log₃7 × Log₇3 = 1.",
+      "source_pages": "page 80",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٨٠: المعكوس الضربي."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q38",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قيمة Log30 − Log3 تساوي 1.",
+      "source_pages": "page 79",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٧٩: Log10 = 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q39",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 يقبل x = −3.",
+      "source_pages": "page 81",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "ص٨١: −3 خارج مجال الصلاحية x > 1."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q40",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مقياس ريختر M = Log(I/I₀)، فإذا كانت I = 10⁶I₀ فإن M = 6.",
+      "source_pages": "page 83",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "ص٨٣: تطبيق ريختر."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q41",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log_a 1 = ______.",
+      "source_pages": "page 78",
+      "options": [],
+      "answers": [
+       "0"
+      ],
+      "explanation": "ص٧٨: الخاصية ٢."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q42",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Log_a xy = Log_a x ______ Log_a y.",
+      "source_pages": "page 78",
+      "options": [],
+      "answers": [
+       "+"
+      ],
+      "explanation": "ص٧٨: خاصية الضرب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q43",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "Log_a(x/y) = Log_a x ______ Log_a y.",
+      "source_pages": "page 79",
+      "options": [],
+      "answers": [
+       "−"
+      ],
+      "explanation": "ص٧٩: خاصية القسمة."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q44",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₅ ⁵√125 = ______.",
+      "source_pages": "page 79",
+      "options": [],
+      "answers": [
+       "3/5"
+      ],
+      "explanation": "ص٧٩: خاصية القوة."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q45",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₄8 = ______.",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "3/2"
+      ],
+      "explanation": "ص٨٠: تغيير الأساس."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q46",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₉243 = ______.",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "5/2"
+      ],
+      "explanation": "ص٨٠: تغيير الأساس."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q47",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة Log₃7 × Log₇3 = ______.",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "ص٨٠: المعكوس الضربي."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q48",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "قيمة 2Log₂6 − Log₂9 = ______.",
+      "source_pages": "page 80",
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "ص٨٠: تبسيط المقادير."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q49",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 هي ______.",
+      "source_pages": "page 81",
+      "options": [],
+      "answers": [
+       "{3}"
+      ],
+      "explanation": "ص٨١: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q50",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "مجموعة حل المعادلة Log₃x + Log₃(x + 2) = 1 هي ______.",
+      "source_pages": "page 82",
+      "options": [],
+      "answers": [
+       "{1}"
+      ],
+      "explanation": "ص٨٢: تدريب الكتاب."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pm2-u2-l11-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "pm2-u2-l11-q51",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "حل المعادلة 2^{x+1} = 5 بالتقريب لأقرب جزء من مئة هو ______.",
+      "source_pages": "page 82",
+      "options": [],
+      "answers": [
+       "1.32"
+      ],
+      "explanation": "ص٨٢: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q52",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت I = 10⁶I₀ فإن قوة الزلزال على مقياس ريختر M = ______.",
+      "source_pages": "page 83",
+      "options": [],
+      "answers": [
+       "6"
+      ],
+      "explanation": "ص٨٣: تطبيق ريختر."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q53",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "أثبت خاصية الضرب في اللوغاريتمات Log_a xy = Log_a x + Log_a y.",
+      "source_pages": "page 78",
+      "options": [],
+      "correct_answer": "نضع b = Log_a x و c = Log_a y، فمن التعريف x = a^b و y = a^c. بالضرب xy = a^b · a^c = a^{b+c}. وبتحويل الناتج إلى الصورة اللوغاريتمية Log_a xy = b + c = Log_a x + Log_a y.",
+      "rubric": [
+       {
+        "criterion": "وضع b و c والتحويل للصورة الأسية",
+        "points": 2
+       },
+       {
+        "criterion": "استخدام خواص الأسس في الضرب",
+        "points": 1
+       },
+       {
+        "criterion": "العودة للصورة اللوغاريتمية",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٧٨: إثبات خاصية الضرب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q54",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بسّط المقدار Log₂9 × Log₃8 موضحًا الخطوات.",
+      "source_pages": "page 80",
+      "options": [],
+      "correct_answer": "بتغيير الأساس: Log₂9 = Log9/Log2 = 2Log3/Log2، و Log₃8 = Log8/Log3 = 3Log2/Log3. إذن المقدار = (2Log3/Log2) × (3Log2/Log3) = 6.",
+      "rubric": [
+       {
+        "criterion": "تطبيق تغيير الأساس",
+        "points": 2
+       },
+       {
+        "criterion": "اختصار العوامل",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 6",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨٠: تبسيط المقادير."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q55",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "بسّط المقدار 2Log₂6 − Log₂9، ثم أوجد قيمته.",
+      "source_pages": "page 80",
+      "options": [],
+      "correct_answer": "بخاصية القوة 2Log₂6 = Log₂36، فيصبح المقدار Log₂36 − Log₂9 = Log₂(36/9) = Log₂4 = 2.",
+      "rubric": [
+       {
+        "criterion": "تطبيق خاصية القوة",
+        "points": 2
+       },
+       {
+        "criterion": "تطبيق خاصية القسمة",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 2",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨٠: تبسيط المقادير."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q56",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل في R المعادلة Log₃(x − 1) + Log₃(x + 1) = Log₃8 مع كتابة مجال الصلاحية.",
+      "source_pages": "page 81",
+      "options": [],
+      "correct_answer": "الشرط: x − 1 > 0 و x + 1 > 0 أي x > 1. بخاصية الضرب Log₃(x² − 1) = Log₃8، إذن x² − 1 = 8 و x² = 9، فـ x = 3 أو x = −3. نرفض −3 لأنه خارج المجال. مجموعة الحل = {3}.",
+      "rubric": [
+       {
+        "criterion": "كتابة مجال الصلاحية",
+        "points": 2
+       },
+       {
+        "criterion": "تطبيق خاصية الضرب",
+        "points": 1
+       },
+       {
+        "criterion": "رفض الحل −3",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨١: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q57",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل في R المعادلة Log₃x + Log_x3 = 2.",
+      "source_pages": "page 81",
+      "options": [],
+      "correct_answer": "الشرط x > 0 و x ≠ 1. بخاصية المعكوس الضربي Log_x3 = 1/Log₃x. نضع t = Log₃x فتصبح t + 1/t = 2، وبالضرب في t: t² − 2t + 1 = 0 أي (t − 1)² = 0، فـ t = 1 و Log₃x = 1 إذن x = 3. مجموعة الحل = {3}.",
+      "rubric": [
+       {
+        "criterion": "شرط الأساس",
+        "points": 2
+       },
+       {
+        "criterion": "استخدام المعكوس الضربي والتعويض",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة x = 3",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨١: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q58",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل المعادلة 5^{x−2} = 3 × 4^{x+1} بالتقريب لأقرب جزء من مئة، موضحًا خطوات أخذ اللوغاريتم.",
+      "source_pages": "page 82",
+      "options": [],
+      "correct_answer": "بأخذ اللوغاريتم للطرفين: (x − 2)Log5 = Log3 + (x + 1)Log4. نفك: xLog5 − 2Log5 = Log3 + xLog4 + Log4. نجمع حدود x: x(Log5 − Log4) = Log3 + Log4 + 2Log5. إذن x = (Log3 + Log4 + 2Log5)/(Log5 − Log4) ≈ 25.56.",
+      "rubric": [
+       {
+        "criterion": "أخذ اللوغاريتم للطرفين",
+        "points": 2
+       },
+       {
+        "criterion": "استخدام خاصية القوة والفك",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة ≈ 25.56",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨٢: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q59",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح كيف تحل معادلة أسية مثل 2^{x+1} = 5 باستخدام اللوغاريتم، ثم أوجد الحل لأقرب جزء من مئة.",
+      "source_pages": "page 82",
+      "options": [],
+      "correct_answer": "نأخذ لوغاريتم الطرفين: Log2^{x+1} = Log5. بخاصية القوة (x + 1)Log2 = Log5. إذن x + 1 = Log5/Log2 ≈ 2.3219 و x ≈ 1.32.",
+      "rubric": [
+       {
+        "criterion": "أخذ اللوغاريتم",
+        "points": 2
+       },
+       {
+        "criterion": "خاصية القوة",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة ≈ 1.32",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨٢: مثال الكتاب."
+     }
+    },
+    {
+     "question_id": "pm2-u2-l11-q60",
+     "score": 10,
+     "question": {
+      "id": "pm2-u2-l11-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "زلزال قوته 7.1 على مقياس ريختر: أوجد نسبة شدته إلى الشدة المرجعية، موضحًا القانون المستخدم.",
+      "source_pages": "page 83",
+      "options": [],
+      "correct_answer": "القانون M = Log(I/I₀). بالتعويض 7.1 = Log(I/I₀)، فبالتحويل للصورة الأسية I/I₀ = 10^{7.1} ≈ 12,590,000. أي أن شدة الزلزال تعادل نحو 12.59 مليون مرة الشدة المرجعية.",
+      "rubric": [
+       {
+        "criterion": "كتابة القانون",
+        "points": 2
+       },
+       {
+        "criterion": "التحويل للصورة الأسية",
+        "points": 1
+       },
+       {
+        "criterion": "النتيجة 10^{7.1}",
+        "points": 1
+       }
+      ],
+      "explanation": "ص٨٣: تطبيق ريختر."
+     }
+    }
+   ]
+  }
+ ]
+}
