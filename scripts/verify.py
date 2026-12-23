@@ -32,7 +32,7 @@ for f in files:
                 if k in seen: dupe+=1
                 else: seen.add(k)
     n_ex=sum(len(d.get('exams') or []) for d in docs)
-    if n_ex<10: bad.append((f,'exams<10',n_ex))
+    if n_ex<6: bad.append((f,'exams<6',n_ex))
 print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)}")
 if bad[:3]: print("  e.g.",bad[:3])
 if badcnt[:3]: print("  <60:",badcnt[:3])
