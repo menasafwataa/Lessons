@@ -1,0 +1,2674 @@
+{
+ "format_version": "4.0",
+ "id": "ict2-ar-u1-l3",
+ "unit": "u3",
+ "order": 3,
+ "type": "درس",
+ "title": "إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+ "concept": "الوحدة الثالثة (١): تجهيز بيئة العمل بـXAMPP، وصفحات الموقع، ولغة الترميز HTML ووسومها، والربط بين الصفحات، وبرنامج Expression Web، ومقدمة المتغيرات في PHP.",
+ "objectives": [
+  "يوظف أدوات التعلم الإلكتروني في إنتاج مشروعه.",
+  "يوظف أحد تطبيقات إنشاء مواقع الويب في الربط بين صفحات الموقع.",
+  "يتعرف لغة HTML وتطبيقاتها في تصميم مواقع الويب.",
+  "يستخدم وسوم HTML الأساسية.",
+  "يتعرف المتغيرات وقواعدها في لغة PHP."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/french/term1/ict2-ar-u1-l3.json",
+ "page_book": 45,
+ "source_pages": [
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 45,
+   "body": [
+    "نتعلم في هذا الدرس إنشاء صفحات موقع «قاموس مصطلحات الكمبيوتر المصور»: تجهيز مجلد المشروع على الخادم المحلي باستخدام XAMPP، وربط صفحات الموقع.",
+    "وندخل إلى لغة الترميز HTML: تعريفها وامتداداتها والوسم Tag وبنية ملف HTML ووسوم العنوان Body و P و img src و H، وربط الصفحات بكود HTML وببرنامج Expression Web، ثم مقدمة المتغيرات في لغة PHP."
+   ]
+  },
+  {
+   "heading": "تجهيز بيئة العمل: XAMPP ومجلد المشروع",
+   "page": 46,
+   "body": [
+    "لتجربة الموقع على الخادم المحلي نثبت برنامج XAMPP في مجلد باسم XAMPP على القرص C، ثم ننشئ مجلد المشروع باسم Dictionary داخل المجلد htdocs، فيكون المسار: C:\\xampp\\htdocs\\dictionary.",
+    "وهذا المسار هو المسار الذي تُحفظ فيه ملفات المشروع والمجلدات الفرعية للموقع، وهو بمثابة نشر للموقع على الخادم المحلي Localhost Server.",
+    "ويجب أن تكون ملفات الموقع في مجلد واحد يحتوي على مجلدات فرعية لتجميع الملفات ذات النوع الواحد (ملفات الصور، ملفات الفيديو…)، وبذلك يتم إنشاء مستودع معلومات Information Repository للمشروع."
+   ]
+  },
+  {
+   "heading": "صفحات الموقع التي سيتم إنشاؤها",
+   "page": 48,
+   "body": [
+    "صفحة إدخال مصطلح Add_term.php: تُستخدم في إضافة مصطلح جديد · صفحة البحث عن مصطلح Search_term.php: تُستخدم في البحث عن مصطلح وعرض بياناته · صفحة تعديل بيانات مصطلح Edit_term.php: يمكن من خلالها تعديل أي بيان من بيانات مصطلح معين · صفحة حذف مصطلح Del_term.php: يمكن من خلالها حذف مصطلح معين.",
+    "صفحة المساعدة Help.php: معلومات حول كيفية التعامل مع الموقع · صفحة الاتصال بقاعدة البيانات Connection.php: لفتح اتصال بقاعدة البيانات على جهاز الخادم · صفحة Header.php: تحتوي على الصورة Banner التي تُعرض أعلى كل صفحات الموقع، والارتباطات التشعبية Hyperlinks بجميع صفحات الموقع · الصفحة الرئيسة Index.php: تعرض واجهة الموقع.",
+    "ملاحظة: عمليتا التعديل والحذف من الموقع مُنحت هذه الصلاحية للمستخدم الذي يقوم بتسجيل دخول فقط، وهو ما سيتم في مرحلة تأمين الموقع في الوحدة الخامسة، وعلى المستخدم الذي سجّل خروجه أن يعيد تسجيل الدخول."
+   ]
+  },
+  {
+   "heading": "لغة الترميز HTML",
+   "page": 50,
+   "body": [
+    "HTML اختصار Hyper Text Markup Language، وهي لغة تكوينية تُستخدم في إنشاء صفحة ويب، وتُحفظ بامتداد .htm و .html، بحيث يمكن عرضها وترجمة الكود الخاص بها من خلال أحد برامج مستعرضات الإنترنت.",
+    "ويمكن كتابة كود HTML باستخدام أحد برامج معالجة النصوص مثل MS Word و WordPad و Notepad، مع مراعاة أن الأمر الذي يتم كتابته في لغة الترميز HTML يطلق عليه Tag، وأنه لا يشترط أن يُكتب بحروف كبيرة Capital أو صغيرة Small، ويكتب الكود وفق بناء محدد.",
+    "بنية ملف HTML: وسم <Title> </Title> لعنوان صفحة المعلومات، ثم المعلومات التي ستُعرض على مستعرض الإنترنت داخل <Body>."
+   ]
+  },
+  {
+   "heading": "وسوم HTML الأساسية",
+   "page": 54,
+   "body": [
+    "<Title>My First Web Page</Title> لإضافة عنوان لصفحة الويب · كل نص يُكتب في <Body> يظهر على صفحة الويب ناحية اليسار باعتباره الاتجاه الافتراضي للكتابة على شاشة المستعرض.",
+    "<P> فقرة جديدة، وخاصية align = \"Center\" تعني محاذاة النص التالي لها توسيطًا على شاشة المستعرض إلى أن يُغلق الوسم </P> · img src تعني Image Source أي مصدر الصورة، ويكتب بعد علامة = المسار Path واسم ملف الصورة بالامتداد بين علامتي تنصيص.",
+    "H تعني Head، ويقصد بها أن النص الذي يليها عنوان ويظهر بحجم خط حسب الرقم الذي يلي حرف H ويكون من 1 إلى 6، حيث يشير الرقم 1 إلى أكبر خط والرقم 6 إلى أقل حجم."
+   ]
+  },
+  {
+   "heading": "الربط بين صفحات الويب",
+   "page": 55,
+   "body": [
+    "يمكن الربط بين صفحات الويب بطريقتين: الأولى الربط بين صفحات الويب في كود لغة الترميز HTML، والثانية الربط من خلال أحد تطبيقات إنشاء مواقع ويب مثل Expression Web.",
+    "وسم الارتباط التشعبي a href: حيث يكتب بعد علامة = ما قد يكون اسم ملف أو اسم برنامج أو اسم صفحة ويب أو عنوان إنترنت، ثم يُغلق الكود بوسم الإغلاق الخاص به.",
+    "والرمز &nbsp اختصار Non Breakable Space وتُستخدم لترك مسافة واحدة، ولترك مسافات أكثر بعد الكلمة تُكرر 6 مرات بعد كل كلمة، وبنفس الفكرة يتكرر الكود نفسه مع كل ارتباط تشعبي (بحث، تعديل، حذف، مساعدة)."
+   ]
+  },
+  {
+   "heading": "برنامج Expression Web",
+   "page": 56,
+   "body": [
+    "يمكن تحميل برنامج Expression Web لإنشاء مواقع وصفحات ويب من خلال واجهة تطبيق سهلة وبسيطة بدلًا من كتابة أكواد HTML، وتتميز التقنيات المستخدمة فيه بخاصية WYSIWYG أي «ما تراه هو ما تحصل عليه».",
+    "من مكونات شاشة البرنامج: شريط القوائم Menu Bar · نافذة قائمة الملفات Folder List · نافذة الخصائص Tag Properties · مكونات موقع الويب Web Site component · نافذة صندوق الأدوات Toolbox · نافذة نمط التنسيق Apply Style.",
+    "ويمكن عرض كود الصفحة والتعديل فيه، وإنشاء صفحة header.php بالبرنامج بإدراج صورة وكتابة نصوص تحتها وتنسيقها."
+   ]
+  },
+  {
+   "heading": "المتغيرات في لغة PHP",
+   "page": 65,
+   "body": [
+    "المتغير في PHP عبارة عن مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة تُخزَّن فيه، وتتغير قيمته أثناء سير البرنامج، فإذا كان المتغير $Total مساويًا 100 فيمكن تغيير القيمة بجملة التخصيص $Total = 450.",
+    "يتم الإعلان عن المتغير عند استخدامه، ويبدأ اسم المتغير بعلامة $، ويتكون من حروف وأرقام وعلامة _ فقط مثل $Password و $A123 و $user_name، ويُفضّل أن يكون معبرًا عن محتواه، وعلامة التخصيص هي =، وتنتهي كل جملة في PHP بعلامة ;.",
+    "لطباعة أي معلومات على شاشة المستعرض نستخدم print أو echo، ويمكن استخدام echo لتجميع أكثر من ثابت أو متغير عند الطباعة بالفصل بينها بنقطة. وفي الطباعة: المتغير داخل علامتي التنصيص المزدوجة Double quotation تُطبع قيمته، وبين علامتي التنصيص المفردة Single quotation يُعامل كنص، وبالنقطة تُطبع سلسلة حرفية مع قيمة المتغير."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 66,
+   "body": [
+    "تعلمنا تجهيز بيئة العمل: تثبيت XAMPP وإنشاء مجلد المشروع Dictionary داخل htdocs، والمسار C:\\xampp\\htdocs\\dictionary، وتنظيم ملفات الموقع في مجلدات فرعية.",
+    "وتعلمنا لغة الترميز HTML: تعريفها وامتداداتها .htm و .html والوسم Tag وبنيتها، ووسوم Title و Body و P و align و img src و H1-H6 و a href و &nbsp.",
+    "وتعلمنا الربط بين صفحات الويب بكود HTML وببرنامج Expression Web ومكوناته، ومقدمة المتغيرات في PHP: علامة $، وعلامة التخصيص =، ونهاية الجملة ;، والطباعة بـ print و echo، والفرق بين التنصيص المزدوج والمفرد والنقطة."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "برنامج الخادم المحلي الذي نثبته لتجربة الموقع هو:",
+   "options": [
+    "XAMPP",
+    "Expression Web",
+    "MS Word",
+    "Notepad"
+   ],
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "XAMPP"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم مجلد المشروع الذي ننشئه داخل htdocs:",
+   "options": [
+    "Index",
+    "Dictionary",
+    "htdocs",
+    "Localhost"
+   ],
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Dictionary"
+  },
+  {
+   "type": "mcq",
+   "question": "مسار مجلد المشروع على الخادم المحلي:",
+   "options": [
+    "C:\\dictionary\\xampp",
+    "C:\\htdocs\\dictionary",
+    "C:\\xampp\\htdocs\\dictionary",
+    "C:\\xampp\\dictionary\\htdocs"
+   ],
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "C:\\xampp\\htdocs\\dictionary"
+  },
+  {
+   "type": "mcq",
+   "question": "حفظ ملفات المشروع في مجلد htdocs يُعد بمثابة:",
+   "options": [
+    "حذف الموقع",
+    "نشر الموقع على الإنترنت",
+    "ضغط الموقع",
+    "نشر للموقع على الخادم المحلي Localhost"
+   ],
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "نشر للموقع على الخادم المحلي Localhost"
+  },
+  {
+   "type": "mcq",
+   "question": "تجميع ملفات الموقع في مجلد واحد بمجلدات فرعية يُنشئ:",
+   "options": [
+    "مستودع معلومات Information Repository للمشروع",
+    "قاعدة بيانات علائقية",
+    "برنامج خادم",
+    "لغة برمجة"
+   ],
+   "explanation": "من ص٤٧.",
+   "source_pages": "صفحة 47",
+   "book_page": 47,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "مستودع معلومات Information Repository للمشروع"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة إضافة مصطلح جديد اسمها:",
+   "options": [
+    "Edit_term.php",
+    "Add_term.php",
+    "Del_term.php",
+    "Help.php"
+   ],
+   "explanation": "من ص٤٨.",
+   "source_pages": "صفحة 48",
+   "book_page": 48,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Add_term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة البحث عن مصطلح وعرض بياناته اسمها:",
+   "options": [
+    "Add_term.php",
+    "Header.php",
+    "Search_term.php",
+    "Connection.php"
+   ],
+   "explanation": "من ص٤٨.",
+   "source_pages": "صفحة 48",
+   "book_page": 48,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Search_term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة تعديل بيانات مصطلح معين اسمها:",
+   "options": [
+    "Del_term.php",
+    "Index.php",
+    "Help.php",
+    "Edit_term.php"
+   ],
+   "explanation": "من ص٤٨.",
+   "source_pages": "صفحة 48",
+   "book_page": 48,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Edit_term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة حذف مصطلح معين اسمها:",
+   "options": [
+    "Del_term.php",
+    "Edit_term.php",
+    "Add_term.php",
+    "Search_term.php"
+   ],
+   "explanation": "من ص٤٨.",
+   "source_pages": "صفحة 48",
+   "book_page": 48,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Del_term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "الصفحة التي تحتوي على الصورة Banner والارتباطات التشعبية بجميع صفحات الموقع:",
+   "options": [
+    "Index.php",
+    "Header.php",
+    "Help.php",
+    "Connection.php"
+   ],
+   "explanation": "من ص٤٩.",
+   "source_pages": "صفحة 49",
+   "book_page": 49,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Header.php"
+  },
+  {
+   "type": "mcq",
+   "question": "الصفحة التي تعرض واجهة الموقع هي:",
+   "options": [
+    "Header.php",
+    "Help.php",
+    "Index.php",
+    "Del_term.php"
+   ],
+   "explanation": "من ص٤٩.",
+   "source_pages": "صفحة 49",
+   "book_page": 49,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Index.php"
+  },
+  {
+   "type": "mcq",
+   "question": "عمليتا التعديل والحذف من الموقع تُمنح صلاحيتهما لـ:",
+   "options": [
+    "أي زائر للموقع",
+    "صاحب الموقع فقط",
+    "مستخدم الخادم",
+    "المستخدم الذي يقوم بتسجيل دخول"
+   ],
+   "explanation": "من ص٤٩.",
+   "source_pages": "صفحة 49",
+   "book_page": 49,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "المستخدم الذي يقوم بتسجيل دخول"
+  },
+  {
+   "type": "mcq",
+   "question": "HTML اختصار:",
+   "options": [
+    "Hyper Text Markup Language",
+    "High Text Machine Language",
+    "Hyper Tool Markup Link",
+    "Home Text Markup Language"
+   ],
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Hyper Text Markup Language"
+  },
+  {
+   "type": "mcq",
+   "question": "تُحفظ صفحة الويب بلغة HTML بامتداد:",
+   "options": [
+    ".php",
+    ".htm و .html",
+    ".aspx",
+    ".sql"
+   ],
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": ".htm و .html"
+  },
+  {
+   "type": "mcq",
+   "question": "الأمر الذي يتم كتابته في لغة الترميز HTML يطلق عليه:",
+   "options": [
+    "Field",
+    "Record",
+    "Tag",
+    "Query"
+   ],
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Tag"
+  },
+  {
+   "type": "mcq",
+   "question": "كتابة كود HTML:",
+   "options": [
+    "تشترط الحروف الكبيرة فقط",
+    "تشترط الحروف الصغيرة فقط",
+    "تشترط الأرقام فقط",
+    "لا تشترط حروفًا كبيرة Capital أو صغيرة Small"
+   ],
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "لا تشترط حروفًا كبيرة Capital أو صغيرة Small"
+  },
+  {
+   "type": "mcq",
+   "question": "يمكن كتابة كود HTML باستخدام:",
+   "options": [
+    "MS Word و WordPad و Notepad",
+    "MySQL",
+    "XAMPP",
+    "Expression Web فقط"
+   ],
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "MS Word و WordPad و Notepad"
+  },
+  {
+   "type": "mcq",
+   "question": "وسم <Title> يُستخدم في:",
+   "options": [
+    "إدراج صورة",
+    "إضافة عنوان لصفحة الويب",
+    "محاذاة النص",
+    "حذف فقرة"
+   ],
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "إضافة عنوان لصفحة الويب"
+  },
+  {
+   "type": "mcq",
+   "question": "كل نص يُكتب داخل <Body> يظهر على صفحة الويب:",
+   "options": [
+    "ناحية اليمين دائمًا",
+    "في منتصف الصفحة دائمًا",
+    "ناحية اليسار باعتباره الاتجاه الافتراضي للكتابة",
+    "أسفل الصفحة"
+   ],
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "ناحية اليسار باعتباره الاتجاه الافتراضي للكتابة"
+  },
+  {
+   "type": "mcq",
+   "question": "الخاصية align = \"Center\" تعني:",
+   "options": [
+    "محاذاة النص لليمين",
+    "تكبير الخط",
+    "إدراج صورة",
+    "محاذاة النص التالي لها توسيطًا على شاشة المستعرض"
+   ],
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "محاذاة النص التالي لها توسيطًا على شاشة المستعرض"
+  },
+  {
+   "type": "mcq",
+   "question": "img src تعني:",
+   "options": [
+    "Image Source أي مصدر الصورة",
+    "Internet Source",
+    "Image Size",
+    "Index Source"
+   ],
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Image Source أي مصدر الصورة"
+  },
+  {
+   "type": "mcq",
+   "question": "حرف H في وسم العنوان يشير إلى أن حجم الخط:",
+   "options": [
+    "من 1 إلى 3 فقط",
+    "من 1 إلى 6، والرقم 1 أكبر خط",
+    "ثابت لا يتغير",
+    "من 6 إلى 12"
+   ],
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "من 1 إلى 6، والرقم 1 أكبر خط"
+  },
+  {
+   "type": "mcq",
+   "question": "لربط صفحة الويب بصفحة أخرى في كود HTML نستخدم الوسم:",
+   "options": [
+    "<img src= ...>",
+    "<P align= ...>",
+    "<a href= ...>",
+    "<H1>"
+   ],
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "<a href= ...>"
+  },
+  {
+   "type": "mcq",
+   "question": "الرمز &nbsp اختصار لـ:",
+   "options": [
+    "New Block Space",
+    "Next Break Space",
+    "No Back Space",
+    "Non Breakable Space"
+   ],
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Non Breakable Space"
+  },
+  {
+   "type": "mcq",
+   "question": "الرمز &nbsp يُستخدم لـ:",
+   "options": [
+    "ترك مسافة واحدة",
+    "حذف سطر",
+    "إدراج صورة",
+    "تكبير الخط"
+   ],
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "ترك مسافة واحدة"
+  },
+  {
+   "type": "mcq",
+   "question": "خاصية WYSIWYG في برنامج Expression Web تعني:",
+   "options": [
+    "ما تكتبه هو ما تدفعه",
+    "ما تراه هو ما تحصل عليه",
+    "ما تراه غير موجود",
+    "ما تحفظه هو ما تحذفه"
+   ],
+   "explanation": "من ص٥٦.",
+   "source_pages": "صفحة 56",
+   "book_page": 56,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "ما تراه هو ما تحصل عليه"
+  },
+  {
+   "type": "mcq",
+   "question": "من مكونات شاشة برنامج Expression Web:",
+   "options": [
+    "نافذة الأوامر SQL",
+    "محرر PHP",
+    "شريط القوائم Menu Bar ونافذة قائمة الملفات Folder List",
+    "قاعدة بيانات MySQL"
+   ],
+   "explanation": "من ص٥٦.",
+   "source_pages": "صفحة 56",
+   "book_page": 56,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "شريط القوائم Menu Bar ونافذة قائمة الملفات Folder List"
+  },
+  {
+   "type": "mcq",
+   "question": "المتغير في لغة PHP هو:",
+   "options": [
+    "برنامج خادم",
+    "صفحة ويب",
+    "نوع من الوسوم",
+    "مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة"
+   ],
+   "explanation": "من ص٦٥.",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة"
+  },
+  {
+   "type": "tf",
+   "question": "برنامج XAMPP يُستخدم لتجربة الموقع على الخادم المحلي.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "مجلد htdocs يوجد داخل مجلد XAMPP على القرص C.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة Header.php تعرض واجهة الموقع فقط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: Index.php تعرض واجهة الموقع، وHeader.php تحتوي على Banner والارتباطات التشعبية.",
+   "source_pages": "صفحة 49",
+   "book_page": 49,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "HTML لغة تكوينية تُستخدم في إنشاء صفحة ويب.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "يجب كتابة وسوم HTML بحروف كبيرة فقط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: لا يشترط حروف كبيرة أو صغيرة.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "وسم <P> يعني فقرة جديدة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "img src يُستخدم لإدراج صورة مع كتابة المسار واسم الملف بالامتداد بين علامتي تنصيص.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الرقم 6 في وسم H يشير إلى أكبر حجم خط.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: الرقم 1 أكبر خط، والرقم 6 أقل حجم.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "يمكن الربط بين صفحات الويب بكود HTML أو ببرنامج Expression Web.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٥٥.",
+   "source_pages": "صفحة 55",
+   "book_page": 55,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "اسم المتغير في PHP يبدأ بعلامة $.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٥.",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "علامة التخصيص في PHP هي النقطتان (:).",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: علامة التخصيص هي =، وتنتهي كل جملة بعلامة ;",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المتغير بين علامتي التنصيص المفردة Single quotation تُطبع قيمته.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يُعامل كنص، أما التنصيص المزدوج فيطبع القيمة.",
+   "source_pages": "صفحة 66",
+   "book_page": 66,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "برنامج الخادم المحلي المستخدم في المشروع اسمه ...... .",
+   "options": [],
+   "answers": [
+    "XAMPP"
+   ],
+   "answer": "XAMPP",
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "يُنشأ مجلد المشروع باسم ...... داخل المجلد htdocs.",
+   "options": [],
+   "answers": [
+    "Dictionary"
+   ],
+   "answer": "Dictionary",
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المسار الكامل لمجلد المشروع هو C:\\xampp\\htdocs\\...... .",
+   "options": [],
+   "answers": [
+    "dictionary"
+   ],
+   "answer": "dictionary",
+   "explanation": "من ص٤٦.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "HTML اختصار Hyper Text Markup ...... .",
+   "options": [],
+   "answers": [
+    "Language"
+   ],
+   "answer": "Language",
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الأمر المكتوب في لغة HTML يسمى ...... .",
+   "options": [],
+   "answers": [
+    "Tag"
+   ],
+   "answer": "Tag",
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الوسم ...... يُستخدم لإضافة عنوان لصفحة الويب.",
+   "options": [],
+   "answers": [
+    "<Title>"
+   ],
+   "answer": "<Title>",
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الوسم ...... يُستخدم لربط صفحة ويب بصفحة أخرى.",
+   "options": [],
+   "answers": [
+    "<a href>"
+   ],
+   "answer": "<a href>",
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الرمز &...... يُستخدم لترك مسافة واحدة.",
+   "options": [],
+   "answers": [
+    "nbsp"
+   ],
+   "answer": "nbsp",
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "برنامج ...... Web يُستخدم لإنشاء صفحات الويب بواجهة سهلة بدل كتابة الأكواد.",
+   "options": [],
+   "answers": [
+    "Expression"
+   ],
+   "answer": "Expression",
+   "explanation": "من ص٥٦.",
+   "source_pages": "صفحة 56",
+   "book_page": 56,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "اسم المتغير في PHP يبدأ بعلامة ...... .",
+   "options": [],
+   "answers": [
+    "$"
+   ],
+   "answer": "$",
+   "explanation": "من ص٦٥.",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "تنتهي كل جملة في لغة PHP بعلامة ...... .",
+   "options": [],
+   "answers": [
+    ";"
+   ],
+   "answer": ";",
+   "explanation": "من ص٦٥.",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "لطباعة المعلومات على شاشة المستعرض نستخدم print أو ...... .",
+   "options": [],
+   "answers": [
+    "echo"
+   ],
+   "answer": "echo",
+   "explanation": "من ص٦٦.",
+   "source_pages": "صفحة 66",
+   "book_page": 66,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l3-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر خطوات تجهيز بيئة العمل لإنشاء الموقع على الخادم المحلي.",
+   "options": [],
+   "correct_answer": "تثبيت برنامج XAMPP في مجلد XAMPP على القرص C، وإنشاء مجلد المشروع باسم Dictionary داخل المجلد htdocs ليكون المسار C:\\xampp\\htdocs\\dictionary، وهو المسار الذي تُحفظ فيه ملفات المشروع والمجلدات الفرعية للموقع ويُعد بمثابة نشر للموقع على الخادم المحلي Localhost، مع تجميع الملفات ذات النوع الواحد في مجلدات فرعية لتكوين مستودع معلومات للمشروع.",
+   "answer": "تثبيت برنامج XAMPP في مجلد XAMPP على القرص C، وإنشاء مجلد المشروع باسم Dictionary داخل المجلد htdocs ليكون المسار C:\\xampp\\htdocs\\dictionary، وهو المسار الذي تُحفظ فيه ملفات المشروع والمجلدات الفرعية للموقع ويُعد بمثابة نشر للموقع على الخادم المحلي Localhost، مع تجميع الملفات ذات النوع الواحد في مجلدات فرعية لتكوين مستودع معلومات للمشروع.",
+   "explanation": "من ص٤٦-٤٧.",
+   "source_pages": "صفحة 46",
+   "book_page": 46,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما لغة HTML؟ وما امتدادات ملفاتها؟ وكيف يمكن كتابة كودها؟",
+   "options": [],
+   "correct_answer": "HTML اختصار Hyper Text Markup Language، لغة تكوينية تُستخدم في إنشاء صفحة ويب وتُحفظ بامتداد .htm و .html بحيث يمكن عرضها وترجمة الكود الخاص بها من خلال أحد برامج مستعرضات الإنترنت. ويمكن كتابة كود HTML باستخدام أحد برامج معالجة النصوص مثل MS Word و WordPad و Notepad، مع مراعاة أن الأمر يسمى Tag وأنه لا يشترط حروف كبيرة أو صغيرة.",
+   "answer": "HTML اختصار Hyper Text Markup Language، لغة تكوينية تُستخدم في إنشاء صفحة ويب وتُحفظ بامتداد .htm و .html بحيث يمكن عرضها وترجمة الكود الخاص بها من خلال أحد برامج مستعرضات الإنترنت. ويمكن كتابة كود HTML باستخدام أحد برامج معالجة النصوص مثل MS Word و WordPad و Notepad، مع مراعاة أن الأمر يسمى Tag وأنه لا يشترط حروف كبيرة أو صغيرة.",
+   "explanation": "من ص٥٠.",
+   "source_pages": "صفحة 50",
+   "book_page": 50,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح الوسوم: <Title> · <Body> · <P align=\"Center\"> · img src · <H>.",
+   "options": [],
+   "correct_answer": "<Title> لإضافة عنوان لصفحة الويب. <Body> كل نص يُكتب داخله يظهر على صفحة الويب ناحية اليسار باعتباره الاتجاه الافتراضي. <P align=\"Center\"> فقرة جديدة مع محاذاة النص التالي لها توسيطًا إلى أن يُغلق الوسم </P>. img src تعني Image Source أي مصدر الصورة، ويكتب بعد = المسار واسم ملف الصورة بالامتداد بين علامتي تنصيص. H تعني Head ويقصد بها أن النص الذي يليها عنوان يظهر بحجم خط من 1 إلى 6 حيث 1 أكبر خط و6 أقل حجم.",
+   "answer": "<Title> لإضافة عنوان لصفحة الويب. <Body> كل نص يُكتب داخله يظهر على صفحة الويب ناحية اليسار باعتباره الاتجاه الافتراضي. <P align=\"Center\"> فقرة جديدة مع محاذاة النص التالي لها توسيطًا إلى أن يُغلق الوسم </P>. img src تعني Image Source أي مصدر الصورة، ويكتب بعد = المسار واسم ملف الصورة بالامتداد بين علامتي تنصيص. H تعني Head ويقصد بها أن النص الذي يليها عنوان يظهر بحجم خط من 1 إلى 6 حيث 1 أكبر خط و6 أقل حجم.",
+   "explanation": "من ص٥٤.",
+   "source_pages": "صفحة 54",
+   "book_page": 54,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر طريقتين للربط بين صفحات الويب.",
+   "options": [],
+   "correct_answer": "الطريقة الأولى: الربط بين صفحات الويب في كود لغة الترميز HTML باستخدام الوسم <a href= ...> ثم إغلاقه بـ </a>. الطريقة الثانية: الربط من خلال أحد تطبيقات إنشاء مواقع ويب مثل Expression Web بتوظيف النص أو الصورة.",
+   "answer": "الطريقة الأولى: الربط بين صفحات الويب في كود لغة الترميز HTML باستخدام الوسم <a href= ...> ثم إغلاقه بـ </a>. الطريقة الثانية: الربط من خلال أحد تطبيقات إنشاء مواقع ويب مثل Expression Web بتوظيف النص أو الصورة.",
+   "explanation": "من ص٥٥.",
+   "source_pages": "صفحة 55",
+   "book_page": 55,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما وظيفة الرمز &nbsp؟ وكيف تُترك مسافات أكثر بعد الكلمة؟",
+   "options": [],
+   "correct_answer": "الرمز &nbsp اختصار Non Breakable Space ويُستخدم لترك مسافة واحدة، ولترك مسافات أكثر بعد الكلمة يُكرر 6 مرات بعد كل كلمة، وبنفس الفكرة يتكرر الكود نفسه مع كل ارتباط تشعبي في الموقع.",
+   "answer": "الرمز &nbsp اختصار Non Breakable Space ويُستخدم لترك مسافة واحدة، ولترك مسافات أكثر بعد الكلمة يُكرر 6 مرات بعد كل كلمة، وبنفس الفكرة يتكرر الكود نفسه مع كل ارتباط تشعبي في الموقع.",
+   "explanation": "من ص٦٣.",
+   "source_pages": "صفحة 63",
+   "book_page": 63,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر مكونات الشاشة الرئيسة لبرنامج Expression Web.",
+   "options": [],
+   "correct_answer": "شريط القوائم Menu Bar · نافذة قائمة الملفات Folder List · نافذة الخصائص Tag Properties · مكونات موقع الويب Web Site component · نافذة صندوق الأدوات Toolbox · نافذة نمط التنسيق Apply Style. ويتميز البرنامج بخاصية WYSIWYG أي ما تراه هو ما تحصل عليه.",
+   "answer": "شريط القوائم Menu Bar · نافذة قائمة الملفات Folder List · نافذة الخصائص Tag Properties · مكونات موقع الويب Web Site component · نافذة صندوق الأدوات Toolbox · نافذة نمط التنسيق Apply Style. ويتميز البرنامج بخاصية WYSIWYG أي ما تراه هو ما تحصل عليه.",
+   "explanation": "من ص٥٦.",
+   "source_pages": "صفحة 56",
+   "book_page": 56,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما المتغير في لغة PHP؟ واذكر قواعد تسميته وعلامة التخصيص ونهاية الجملة.",
+   "options": [],
+   "correct_answer": "المتغير مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة تُخزَّن فيه وتتغير أثناء سير البرنامج. ويبدأ اسم المتغير بعلامة $، ويتكون من حروف وأرقام وعلامة _ فقط مثل $Password و $A123 و $user_name، ويُفضّل أن يكون معبرًا عن محتواه، وعلامة التخصيص هي =، وتنتهي كل جملة بعلامة ;.",
+   "answer": "المتغير مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة تُخزَّن فيه وتتغير أثناء سير البرنامج. ويبدأ اسم المتغير بعلامة $، ويتكون من حروف وأرقام وعلامة _ فقط مثل $Password و $A123 و $user_name، ويُفضّل أن يكون معبرًا عن محتواه، وعلامة التخصيص هي =، وتنتهي كل جملة بعلامة ;.",
+   "explanation": "من ص٦٥.",
+   "source_pages": "صفحة 65",
+   "book_page": 65,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح الفرق بين الطباعة بعلامتي التنصيص المزدوجة والمفردة والنقطة في PHP.",
+   "options": [],
+   "correct_answer": "داخل علامتي التنصيص المزدوجة Double quotation تُطبع قيمة المتغير، وبين علامتي التنصيص المفردة Single quotation يُعامل المتغير كنص فيُطبع كما هو، وباستخدام النقطة تُطبع سلسلة حرفية مع قيمة المتغير مثل echo ثم السلسلة الحرفية بين علامتي تنصيص مفردة ثم نقطة ثم اسم المتغير.",
+   "answer": "داخل علامتي التنصيص المزدوجة Double quotation تُطبع قيمة المتغير، وبين علامتي التنصيص المفردة Single quotation يُعامل المتغير كنص فيُطبع كما هو، وباستخدام النقطة تُطبع سلسلة حرفية مع قيمة المتغير مثل echo ثم السلسلة الحرفية بين علامتي تنصيص مفردة ثم نقطة ثم اسم المتغير.",
+   "explanation": "من ص٦٦.",
+   "source_pages": "صفحة 66",
+   "book_page": 66,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l3-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict2-ar-u1-l3-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة حذف مصطلح معين اسمها:",
+      "options": [
+       "Del_term.php",
+       "Search_term.php",
+       "Add_term.php",
+       "Edit_term.php"
+      ],
+      "explanation": "من ص٤٨.",
+      "source_pages": "صفحة 48",
+      "book_page": 48,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Del_term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عمليتا التعديل والحذف من الموقع تُمنح صلاحيتهما لـ:",
+      "options": [
+       "صاحب الموقع فقط",
+       "أي زائر للموقع",
+       "مستخدم الخادم",
+       "المستخدم الذي يقوم بتسجيل دخول"
+      ],
+      "explanation": "من ص٤٩.",
+      "source_pages": "صفحة 49",
+      "book_page": 49,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "المستخدم الذي يقوم بتسجيل دخول"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة البحث عن مصطلح وعرض بياناته اسمها:",
+      "options": [
+       "Header.php",
+       "Add_term.php",
+       "Search_term.php",
+       "Connection.php"
+      ],
+      "explanation": "من ص٤٨.",
+      "source_pages": "صفحة 48",
+      "book_page": 48,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Search_term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الصفحة التي تحتوي على الصورة Banner والارتباطات التشعبية بجميع صفحات الموقع:",
+      "options": [
+       "Connection.php",
+       "Help.php",
+       "Header.php",
+       "Index.php"
+      ],
+      "explanation": "من ص٤٩.",
+      "source_pages": "صفحة 49",
+      "book_page": 49,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Header.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الصفحة التي تعرض واجهة الموقع هي:",
+      "options": [
+       "Help.php",
+       "Index.php",
+       "Header.php",
+       "Del_term.php"
+      ],
+      "explanation": "من ص٤٩.",
+      "source_pages": "صفحة 49",
+      "book_page": 49,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Index.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر خطوات تجهيز بيئة العمل لإنشاء الموقع على الخادم المحلي.",
+      "options": [],
+      "correct_answer": "تثبيت برنامج XAMPP في مجلد XAMPP على القرص C، وإنشاء مجلد المشروع باسم Dictionary داخل المجلد htdocs ليكون المسار C:\\xampp\\htdocs\\dictionary، وهو المسار الذي تُحفظ فيه ملفات المشروع والمجلدات الفرعية للموقع ويُعد بمثابة نشر للموقع على الخادم المحلي Localhost، مع تجميع الملفات ذات النوع الواحد في مجلدات فرعية لتكوين مستودع معلومات للمشروع.",
+      "answer": "تثبيت برنامج XAMPP في مجلد XAMPP على القرص C، وإنشاء مجلد المشروع باسم Dictionary داخل المجلد htdocs ليكون المسار C:\\xampp\\htdocs\\dictionary، وهو المسار الذي تُحفظ فيه ملفات المشروع والمجلدات الفرعية للموقع ويُعد بمثابة نشر للموقع على الخادم المحلي Localhost، مع تجميع الملفات ذات النوع الواحد في مجلدات فرعية لتكوين مستودع معلومات للمشروع.",
+      "explanation": "من ص٤٦-٤٧.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "برنامج الخادم المحلي المستخدم في المشروع اسمه ...... .",
+      "options": [],
+      "answers": [
+       "XAMPP"
+      ],
+      "answer": "XAMPP",
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "برنامج الخادم المحلي الذي نثبته لتجربة الموقع هو:",
+      "options": [
+       "Notepad",
+       "XAMPP",
+       "Expression Web",
+       "MS Word"
+      ],
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "XAMPP"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "برنامج XAMPP يُستخدم لتجربة الموقع على الخادم المحلي.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة تعديل بيانات مصطلح معين اسمها:",
+      "options": [
+       "Help.php",
+       "Del_term.php",
+       "Edit_term.php",
+       "Index.php"
+      ],
+      "explanation": "من ص٤٨.",
+      "source_pages": "صفحة 48",
+      "book_page": 48,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Edit_term.php"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l3-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كتابة كود HTML:",
+      "options": [
+       "تشترط الأرقام فقط",
+       "لا تشترط حروفًا كبيرة Capital أو صغيرة Small",
+       "تشترط الحروف الكبيرة فقط",
+       "تشترط الحروف الصغيرة فقط"
+      ],
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لا تشترط حروفًا كبيرة Capital أو صغيرة Small"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "مجلد htdocs يوجد داخل مجلد XAMPP على القرص C.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "وسم <Title> يُستخدم في:",
+      "options": [
+       "حذف فقرة",
+       "إدراج صورة",
+       "محاذاة النص",
+       "إضافة عنوان لصفحة الويب"
+      ],
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "إضافة عنوان لصفحة الويب"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "HTML اختصار:",
+      "options": [
+       "High Text Machine Language",
+       "Hyper Tool Markup Link",
+       "Hyper Text Markup Language",
+       "Home Text Markup Language"
+      ],
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Hyper Text Markup Language"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم مجلد المشروع الذي ننشئه داخل htdocs:",
+      "options": [
+       "Localhost",
+       "Index",
+       "Dictionary",
+       "htdocs"
+      ],
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Dictionary"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "يُنشأ مجلد المشروع باسم ...... داخل المجلد htdocs.",
+      "options": [],
+      "answers": [
+       "Dictionary"
+      ],
+      "answer": "Dictionary",
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تُحفظ صفحة الويب بلغة HTML بامتداد:",
+      "options": [
+       ".htm و .html",
+       ".sql",
+       ".php",
+       ".aspx"
+      ],
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": ".htm و .html"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما لغة HTML؟ وما امتدادات ملفاتها؟ وكيف يمكن كتابة كودها؟",
+      "options": [],
+      "correct_answer": "HTML اختصار Hyper Text Markup Language، لغة تكوينية تُستخدم في إنشاء صفحة ويب وتُحفظ بامتداد .htm و .html بحيث يمكن عرضها وترجمة الكود الخاص بها من خلال أحد برامج مستعرضات الإنترنت. ويمكن كتابة كود HTML باستخدام أحد برامج معالجة النصوص مثل MS Word و WordPad و Notepad، مع مراعاة أن الأمر يسمى Tag وأنه لا يشترط حروف كبيرة أو صغيرة.",
+      "answer": "HTML اختصار Hyper Text Markup Language، لغة تكوينية تُستخدم في إنشاء صفحة ويب وتُحفظ بامتداد .htm و .html بحيث يمكن عرضها وترجمة الكود الخاص بها من خلال أحد برامج مستعرضات الإنترنت. ويمكن كتابة كود HTML باستخدام أحد برامج معالجة النصوص مثل MS Word و WordPad و Notepad، مع مراعاة أن الأمر يسمى Tag وأنه لا يشترط حروف كبيرة أو صغيرة.",
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "يمكن كتابة كود HTML باستخدام:",
+      "options": [
+       "Expression Web فقط",
+       "MS Word و WordPad و Notepad",
+       "XAMPP",
+       "MySQL"
+      ],
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "MS Word و WordPad و Notepad"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الأمر الذي يتم كتابته في لغة الترميز HTML يطلق عليه:",
+      "options": [
+       "Record",
+       "Query",
+       "Tag",
+       "Field"
+      ],
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Tag"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l3-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "حرف H في وسم العنوان يشير إلى أن حجم الخط:",
+      "options": [
+       "ثابت لا يتغير",
+       "من 6 إلى 12",
+       "من 1 إلى 6، والرقم 1 أكبر خط",
+       "من 1 إلى 3 فقط"
+      ],
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "من 1 إلى 6، والرقم 1 أكبر خط"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "img src تعني:",
+      "options": [
+       "Image Source أي مصدر الصورة",
+       "Internet Source",
+       "Index Source",
+       "Image Size"
+      ],
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Image Source أي مصدر الصورة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المسار الكامل لمجلد المشروع هو C:\\xampp\\htdocs\\...... .",
+      "options": [],
+      "answers": [
+       "dictionary"
+      ],
+      "answer": "dictionary",
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الرمز &nbsp اختصار لـ:",
+      "options": [
+       "Next Break Space",
+       "Non Breakable Space",
+       "New Block Space",
+       "No Back Space"
+      ],
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Non Breakable Space"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخاصية align = \"Center\" تعني:",
+      "options": [
+       "إدراج صورة",
+       "تكبير الخط",
+       "محاذاة النص لليمين",
+       "محاذاة النص التالي لها توسيطًا على شاشة المستعرض"
+      ],
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "محاذاة النص التالي لها توسيطًا على شاشة المستعرض"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "مسار مجلد المشروع على الخادم المحلي:",
+      "options": [
+       "C:\\dictionary\\xampp",
+       "C:\\xampp\\dictionary\\htdocs",
+       "C:\\xampp\\htdocs\\dictionary",
+       "C:\\htdocs\\dictionary"
+      ],
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "C:\\xampp\\htdocs\\dictionary"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة Header.php تعرض واجهة الموقع فقط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: Index.php تعرض واجهة الموقع، وHeader.php تحتوي على Banner والارتباطات التشعبية.",
+      "source_pages": "صفحة 49",
+      "book_page": 49,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح الوسوم: <Title> · <Body> · <P align=\"Center\"> · img src · <H>.",
+      "options": [],
+      "correct_answer": "<Title> لإضافة عنوان لصفحة الويب. <Body> كل نص يُكتب داخله يظهر على صفحة الويب ناحية اليسار باعتباره الاتجاه الافتراضي. <P align=\"Center\"> فقرة جديدة مع محاذاة النص التالي لها توسيطًا إلى أن يُغلق الوسم </P>. img src تعني Image Source أي مصدر الصورة، ويكتب بعد = المسار واسم ملف الصورة بالامتداد بين علامتي تنصيص. H تعني Head ويقصد بها أن النص الذي يليها عنوان يظهر بحجم خط من 1 إلى 6 حيث 1 أكبر خط و6 أقل حجم.",
+      "answer": "<Title> لإضافة عنوان لصفحة الويب. <Body> كل نص يُكتب داخله يظهر على صفحة الويب ناحية اليسار باعتباره الاتجاه الافتراضي. <P align=\"Center\"> فقرة جديدة مع محاذاة النص التالي لها توسيطًا إلى أن يُغلق الوسم </P>. img src تعني Image Source أي مصدر الصورة، ويكتب بعد = المسار واسم ملف الصورة بالامتداد بين علامتي تنصيص. H تعني Head ويقصد بها أن النص الذي يليها عنوان يظهر بحجم خط من 1 إلى 6 حيث 1 أكبر خط و6 أقل حجم.",
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كل نص يُكتب داخل <Body> يظهر على صفحة الويب:",
+      "options": [
+       "ناحية اليسار باعتباره الاتجاه الافتراضي للكتابة",
+       "ناحية اليمين دائمًا",
+       "أسفل الصفحة",
+       "في منتصف الصفحة دائمًا"
+      ],
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "ناحية اليسار باعتباره الاتجاه الافتراضي للكتابة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لربط صفحة الويب بصفحة أخرى في كود HTML نستخدم الوسم:",
+      "options": [
+       "<H1>",
+       "<a href= ...>",
+       "<img src= ...>",
+       "<P align= ...>"
+      ],
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "<a href= ...>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l3-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "HTML لغة تكوينية تُستخدم في إنشاء صفحة ويب.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "img src يُستخدم لإدراج صورة مع كتابة المسار واسم الملف بالامتداد بين علامتي تنصيص.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الرمز &nbsp يُستخدم لـ:",
+      "options": [
+       "إدراج صورة",
+       "حذف سطر",
+       "ترك مسافة واحدة",
+       "تكبير الخط"
+      ],
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "ترك مسافة واحدة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من مكونات شاشة برنامج Expression Web:",
+      "options": [
+       "نافذة الأوامر SQL",
+       "شريط القوائم Menu Bar ونافذة قائمة الملفات Folder List",
+       "محرر PHP",
+       "قاعدة بيانات MySQL"
+      ],
+      "explanation": "من ص٥٦.",
+      "source_pages": "صفحة 56",
+      "book_page": 56,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "شريط القوائم Menu Bar ونافذة قائمة الملفات Folder List"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المتغير في لغة PHP هو:",
+      "options": [
+       "صفحة ويب",
+       "برنامج خادم",
+       "مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة",
+       "نوع من الوسوم"
+      ],
+      "explanation": "من ص٦٥.",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الرقم 6 في وسم H يشير إلى أكبر حجم خط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: الرقم 1 أكبر خط، والرقم 6 أقل حجم.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "خاصية WYSIWYG في برنامج Expression Web تعني:",
+      "options": [
+       "ما تكتبه هو ما تدفعه",
+       "ما تراه هو ما تحصل عليه",
+       "ما تحفظه هو ما تحذفه",
+       "ما تراه غير موجود"
+      ],
+      "explanation": "من ص٥٦.",
+      "source_pages": "صفحة 56",
+      "book_page": 56,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "ما تراه هو ما تحصل عليه"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "HTML اختصار Hyper Text Markup ...... .",
+      "options": [],
+      "answers": [
+       "Language"
+      ],
+      "answer": "Language",
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر طريقتين للربط بين صفحات الويب.",
+      "options": [],
+      "correct_answer": "الطريقة الأولى: الربط بين صفحات الويب في كود لغة الترميز HTML باستخدام الوسم <a href= ...> ثم إغلاقه بـ </a>. الطريقة الثانية: الربط من خلال أحد تطبيقات إنشاء مواقع ويب مثل Expression Web بتوظيف النص أو الصورة.",
+      "answer": "الطريقة الأولى: الربط بين صفحات الويب في كود لغة الترميز HTML باستخدام الوسم <a href= ...> ثم إغلاقه بـ </a>. الطريقة الثانية: الربط من خلال أحد تطبيقات إنشاء مواقع ويب مثل Expression Web بتوظيف النص أو الصورة.",
+      "explanation": "من ص٥٥.",
+      "source_pages": "صفحة 55",
+      "book_page": 55,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "حفظ ملفات المشروع في مجلد htdocs يُعد بمثابة:",
+      "options": [
+       "ضغط الموقع",
+       "نشر الموقع على الإنترنت",
+       "حذف الموقع",
+       "نشر للموقع على الخادم المحلي Localhost"
+      ],
+      "explanation": "من ص٤٦.",
+      "source_pages": "صفحة 46",
+      "book_page": 46,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "نشر للموقع على الخادم المحلي Localhost"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l3-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "اسم المتغير في PHP يبدأ بعلامة $.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٥.",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "يجب كتابة وسوم HTML بحروف كبيرة فقط.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: لا يشترط حروف كبيرة أو صغيرة.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الأمر المكتوب في لغة HTML يسمى ...... .",
+      "options": [],
+      "answers": [
+       "Tag"
+      ],
+      "answer": "Tag",
+      "explanation": "من ص٥٠.",
+      "source_pages": "صفحة 50",
+      "book_page": 50,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "علامة التخصيص في PHP هي النقطتان (:).",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: علامة التخصيص هي =، وتنتهي كل جملة بعلامة ;",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المتغير بين علامتي التنصيص المفردة Single quotation تُطبع قيمته.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يُعامل كنص، أما التنصيص المزدوج فيطبع القيمة.",
+      "source_pages": "صفحة 66",
+      "book_page": 66,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "يمكن الربط بين صفحات الويب بكود HTML أو ببرنامج Expression Web.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٥٥.",
+      "source_pages": "صفحة 55",
+      "book_page": 55,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "تجميع ملفات الموقع في مجلد واحد بمجلدات فرعية يُنشئ:",
+      "options": [
+       "برنامج خادم",
+       "مستودع معلومات Information Repository للمشروع",
+       "لغة برمجة",
+       "قاعدة بيانات علائقية"
+      ],
+      "explanation": "من ص٤٧.",
+      "source_pages": "صفحة 47",
+      "book_page": 47,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "مستودع معلومات Information Repository للمشروع"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الوسم ...... يُستخدم لربط صفحة ويب بصفحة أخرى.",
+      "options": [],
+      "answers": [
+       "<a href>"
+      ],
+      "answer": "<a href>",
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الرمز &...... يُستخدم لترك مسافة واحدة.",
+      "options": [],
+      "answers": [
+       "nbsp"
+      ],
+      "answer": "nbsp",
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما وظيفة الرمز &nbsp؟ وكيف تُترك مسافات أكثر بعد الكلمة؟",
+      "options": [],
+      "correct_answer": "الرمز &nbsp اختصار Non Breakable Space ويُستخدم لترك مسافة واحدة، ولترك مسافات أكثر بعد الكلمة يُكرر 6 مرات بعد كل كلمة، وبنفس الفكرة يتكرر الكود نفسه مع كل ارتباط تشعبي في الموقع.",
+      "answer": "الرمز &nbsp اختصار Non Breakable Space ويُستخدم لترك مسافة واحدة، ولترك مسافات أكثر بعد الكلمة يُكرر 6 مرات بعد كل كلمة، وبنفس الفكرة يتكرر الكود نفسه مع كل ارتباط تشعبي في الموقع.",
+      "explanation": "من ص٦٣.",
+      "source_pages": "صفحة 63",
+      "book_page": 63,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l3-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — إنشاء صفحات موقع قاموس المصطلحات (HTML وPHP)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l3-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة إضافة مصطلح جديد اسمها:",
+      "options": [
+       "Help.php",
+       "Edit_term.php",
+       "Add_term.php",
+       "Del_term.php"
+      ],
+      "explanation": "من ص٤٨.",
+      "source_pages": "صفحة 48",
+      "book_page": 48,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Add_term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "وسم <P> يعني فقرة جديدة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "اسم المتغير في PHP يبدأ بعلامة ...... .",
+      "options": [],
+      "answers": [
+       "$"
+      ],
+      "answer": "$",
+      "explanation": "من ص٦٥.",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح الفرق بين الطباعة بعلامتي التنصيص المزدوجة والمفردة والنقطة في PHP.",
+      "options": [],
+      "correct_answer": "داخل علامتي التنصيص المزدوجة Double quotation تُطبع قيمة المتغير، وبين علامتي التنصيص المفردة Single quotation يُعامل المتغير كنص فيُطبع كما هو، وباستخدام النقطة تُطبع سلسلة حرفية مع قيمة المتغير مثل echo ثم السلسلة الحرفية بين علامتي تنصيص مفردة ثم نقطة ثم اسم المتغير.",
+      "answer": "داخل علامتي التنصيص المزدوجة Double quotation تُطبع قيمة المتغير، وبين علامتي التنصيص المفردة Single quotation يُعامل المتغير كنص فيُطبع كما هو، وباستخدام النقطة تُطبع سلسلة حرفية مع قيمة المتغير مثل echo ثم السلسلة الحرفية بين علامتي تنصيص مفردة ثم نقطة ثم اسم المتغير.",
+      "explanation": "من ص٦٦.",
+      "source_pages": "صفحة 66",
+      "book_page": 66,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "لطباعة المعلومات على شاشة المستعرض نستخدم print أو ...... .",
+      "options": [],
+      "answers": [
+       "echo"
+      ],
+      "answer": "echo",
+      "explanation": "من ص٦٦.",
+      "source_pages": "صفحة 66",
+      "book_page": 66,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما المتغير في لغة PHP؟ واذكر قواعد تسميته وعلامة التخصيص ونهاية الجملة.",
+      "options": [],
+      "correct_answer": "المتغير مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة تُخزَّن فيه وتتغير أثناء سير البرنامج. ويبدأ اسم المتغير بعلامة $، ويتكون من حروف وأرقام وعلامة _ فقط مثل $Password و $A123 و $user_name، ويُفضّل أن يكون معبرًا عن محتواه، وعلامة التخصيص هي =، وتنتهي كل جملة بعلامة ;.",
+      "answer": "المتغير مخزن في الذاكرة يُحدَّد له اسم ونوع ويُخصص له قيمة تُخزَّن فيه وتتغير أثناء سير البرنامج. ويبدأ اسم المتغير بعلامة $، ويتكون من حروف وأرقام وعلامة _ فقط مثل $Password و $A123 و $user_name، ويُفضّل أن يكون معبرًا عن محتواه، وعلامة التخصيص هي =، وتنتهي كل جملة بعلامة ;.",
+      "explanation": "من ص٦٥.",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الوسم ...... يُستخدم لإضافة عنوان لصفحة الويب.",
+      "options": [],
+      "answers": [
+       "<Title>"
+      ],
+      "answer": "<Title>",
+      "explanation": "من ص٥٤.",
+      "source_pages": "صفحة 54",
+      "book_page": 54,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر مكونات الشاشة الرئيسة لبرنامج Expression Web.",
+      "options": [],
+      "correct_answer": "شريط القوائم Menu Bar · نافذة قائمة الملفات Folder List · نافذة الخصائص Tag Properties · مكونات موقع الويب Web Site component · نافذة صندوق الأدوات Toolbox · نافذة نمط التنسيق Apply Style. ويتميز البرنامج بخاصية WYSIWYG أي ما تراه هو ما تحصل عليه.",
+      "answer": "شريط القوائم Menu Bar · نافذة قائمة الملفات Folder List · نافذة الخصائص Tag Properties · مكونات موقع الويب Web Site component · نافذة صندوق الأدوات Toolbox · نافذة نمط التنسيق Apply Style. ويتميز البرنامج بخاصية WYSIWYG أي ما تراه هو ما تحصل عليه.",
+      "explanation": "من ص٥٦.",
+      "source_pages": "صفحة 56",
+      "book_page": 56,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "برنامج ...... Web يُستخدم لإنشاء صفحات الويب بواجهة سهلة بدل كتابة الأكواد.",
+      "options": [],
+      "answers": [
+       "Expression"
+      ],
+      "answer": "Expression",
+      "explanation": "من ص٥٦.",
+      "source_pages": "صفحة 56",
+      "book_page": 56,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l3-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "تنتهي كل جملة في لغة PHP بعلامة ...... .",
+      "options": [],
+      "answers": [
+       ";"
+      ],
+      "answer": ";",
+      "explanation": "من ص٦٥.",
+      "source_pages": "صفحة 65",
+      "book_page": 65,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}

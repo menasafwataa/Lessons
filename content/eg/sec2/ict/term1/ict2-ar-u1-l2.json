@@ -1,0 +1,2666 @@
+{
+ "format_version": "4.0",
+ "id": "ict2-ar-u1-l2",
+ "unit": "u2",
+ "order": 2,
+ "type": "درس",
+ "title": "متطلبات ومراحل إنتاج المشروع",
+ "concept": "الوحدة الثانية: مراحل إنتاج المشروع وصفحاته، ومفاهيم قواعد البيانات (السجلات والحقول والجدول المسطح وقاعدة البيانات ذات العلاقات)، والمفتاح الأساسي والأجنبي، والعلاقات One To One و One To Many.",
+ "objectives": [
+  "يقتَرح مشروعات بسيطة لتوظيف تطبيقات وخدمات تكنولوجيا المعلومات.",
+  "يصمم قاعدة بيانات مناسبة لمشروعه.",
+  "يعدد مراحل إنتاج المشروع وصفحاته.",
+  "يميز السجل والحقل وخصائصه.",
+  "يعين المفتاح الأساسي والمفتاح الأجنبي.",
+  "يفرق بين العلاقات بين الجداول."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/ict/term1/ict2-ar-u1-l2.json",
+ "page_book": 25,
+ "source_pages": [
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 25,
+   "body": [
+    "نتعلم في هذا الدرس مراحل إنتاج مشروع «قاموس مصطلحات الكمبيوتر المصور»: تصميم صفحات الموقع، وإنشاء جداول قاعدة البيانات، وإنشاء صفحات الموقع.",
+    "ونتعلم صفحات الموقع الثمانية والغرض من كل صفحة، ومفاهيم قواعد البيانات: السجلات Records والحقول Fields وأنواع البيانات وحجم الحقل، والجدول المسطح Flat Table، وقاعدة البيانات ذات العلاقات Relational Database، والمفتاح الأساسي Primary Key والمفتاح الأجنبي Foreign Key، والعلاقات بين الجداول One To One و One To Many."
+   ]
+  },
+  {
+   "heading": "مراحل إنتاج المشروع وصفحاته",
+   "page": 26,
+   "body": [
+    "يمر مشروع إنتاج «قاموس مصطلحات الكمبيوتر المصور» بثلاث مراحل أساسية: (١) مرحلة تصميم صفحات الموقع، (٢) مرحلة إنشاء جداول قاعدة البيانات، (٣) مرحلة إنشاء صفحات الموقع، وكل مرحلة تتضمن عدة مهارات.",
+    "صفحات الموقع: الصفحة الرئيسة Index.php · صفحة الاتصال بقاعدة البيانات Connection.php · صفحة رأس صفحات الموقع Banner/Header.php · صفحة إضافة مصطلح Add_Term.php · صفحة البحث عن المصطلحات Search_Term.php · صفحة تعديل مصطلح Edit_Term.php · صفحة حذف مصطلح Del_Term.php · صفحة المساعدة Help.php.",
+    "صفحة الاتصال بقاعدة البيانات Connection.php لا تظهر أمام المستخدم، وإنما تم فصلها لكي نكتفي بسطر كود واحد للاتصال بقاعدة البيانات يتم استدعاؤه في بداية كل صفحة بدلًا من تكرار كود الاتصال بالكامل، وكذلك صفحة Header.php التي تحتوي على الأجزاء الثابتة (الصورة والروابط Hyperlinks) ويتم استدعاؤها في بداية كل صفحة بكتابة سطر كود واحد."
+   ]
+  },
+  {
+   "heading": "مرحلة تصميم صفحات الموقع",
+   "page": 27,
+   "body": [
+    "هي المرحلة الأولى من مراحل تنفيذ المشروع، وفيها يتم تحديد صفحات الويب الخاصة بالمشروع، واسم كل صفحة والغرض منها ومحتواها، ووضع تصور لتصميم مكونات الصفحة الرئيسية للموقع والارتباطات التي نستخدمها في التنقل بين صفحات الموقع.",
+    "الصفحة الرئيسة Index.php هي التي يفتحها المستخدم عند تحميل الموقع، ومن خلالها يمكن الانتقال إلى باقي صفحات الموقع."
+   ]
+  },
+  {
+   "heading": "مفاهيم قواعد البيانات: السجلات والحقول",
+   "page": 33,
+   "body": [
+    "السجلات Records: صفوف في جدول البيانات، كل صف يمثل مجموعة حقول تخص شخصًا واحدًا فقط أو بيانات مقال أو موضوع أو منتج أو غير ذلك وحالة واحدة، ويتكون من جميع البيانات الخاصة بهذا الشخص أو الحالة.",
+    "الحقول Fields: الحقل هو الوحدة الأساسية التي يتكون منها جدول البيانات، ويحتوي على بيانات واحدة فقط لكل سجل، ولكل حقل خصائص منها: اسم الحقل Field Name، ونوع بيانات الحقل Field Data Type وقد يكون نصيًا String (الاسم والعنوان) أو رقميًا Numeric (الدرجة والراتب) أو تاريخًا Date (تاريخ الميلاد)، وحجم الحقل Field Size الذي يحدد عدد الخانات وعدد الأرقام المسموح بها في حالة الحقل الرقمي."
+   ]
+  },
+  {
+   "heading": "الجدول المسطح وقاعدة البيانات ذات العلاقات",
+   "page": 34,
+   "body": [
+    "يمكن إنشاء قاعدة بيانات تتكون من جدول واحد فقط يتضمن جميع الحقول اللازمة، وفي هذه الحالة يسمى هذا الجدول Flat Table.",
+    "وعادة نقوم بفصل الحقول التي يجمعها عام مشترك وتجميعها في جدول واحد، وبالتالي تحتوي قاعدة البيانات على أكثر من جدول، وهو الأمر الذي يتطلب إنشاء علاقات تربط جداول قاعدة البيانات ببعضها لتجنب تكرار البيانات أو الحقول، ويُطلق على قاعدة البيانات في هذه الحالة قاعدة بيانات ذات العلاقات Relational Database."
+   ]
+  },
+  {
+   "heading": "المفتاح الأساسي والمفتاح الأجنبي",
+   "page": 35,
+   "body": [
+    "لضمان نجاح عملية الربط بين جداول قاعدة البيانات لا بد من تعيين حقل «مفتاح أساسي» Primary Key لكل جدول، ويكون ذلك بإحدى طريقتين: اختيار أحد حقول الجدول بشرط ألّا يتكرر في هذا الحقل على الإطلاق حتى مع حجم ضخم من البيانات، أو بإضافة حقل جديد يتم ترميزه وتخصيصه حقل مفتاح أساسي.",
+    "ويُطلق على حقل كود رائد الفصل Foreign Key «حقل أجنبي» لأنه ليس من طبيعة الجدول، وبذلك يعتبر حقلًا دخيلًا عليه، ويتم ضبط خاصية «غير قابل للتكرار» Index No Duplicate على هذا الحقل."
+   ]
+  },
+  {
+   "heading": "العلاقات بين الجداول: One To One و One To Many",
+   "page": 37,
+   "body": [
+    "العلاقة رأس برأس One To One بين جدولين: كل صف في الجدول الأول يقابله صف واحد فقط في الجدول الثاني، مثل جدول «المدرسين» وجدول «الفصول»، حيث يرتبط حقل كود المدرس (Primary Key) في جدول المدرسين بالحقل المقابل له كود رائد الفصل (Foreign Key) في جدول الفصول.",
+    "العلاقة رأس بأطراف One To Many: علاقة تربط جدولين بحيث يمكن أن يرتبط صف في الجدول الأول بعدة صفوف في الجدول الثاني والعكس غير صحيح، مثل جدول «الصف» وجدول «الطالب»: صف واحد من الصفوف يقابله عدة طلاب."
+   ]
+  },
+  {
+   "heading": "قاعدة بيانات المشروع",
+   "page": 44,
+   "body": [
+    "في مشروع إنشاء قاموس مصطلحات الكمبيوتر المصور تم إنشاء قاعدة بيانات من جدول واحد للتبسيط، ويتم إدخال البيانات في جدول terms باستخدام MySQL.",
+    "ومن أنشطة الوحدة تدريب عملي على إدخال بيانات في جدول terms باستخدام MySQL (كتاب الأنشطة والتدريبات صفحة ٣)."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 44,
+   "body": [
+    "تعلمنا مراحل إنتاج المشروع الثلاث: تصميم صفحات الموقع، وإنشاء جداول قاعدة البيانات، وإنشاء صفحات الموقع، وصفحات الموقع الثمانية ووظيفة كل صفحة.",
+    "وتعلمنا مفاهيم قواعد البيانات: السجل Record والحقل Field وخصائصه (الاسم والنوع والحجم)، وأنواع البيانات String وNumeric وDate، والجدول المسطح Flat Table، وقاعدة البيانات ذات العلاقات Relational Database.",
+    "وتعلمنا المفتاح الأساسي Primary Key وطريقتَي تعيينه، والمفتاح الأجنبي Foreign Key، والعلاقة One To One والعلاقة One To Many، وأن قاعدة بيانات المشروع جدول واحد terms للتبسيط."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "كم مرحلة أساسية يمر بها مشروع إنتاج «قاموس مصطلحات الكمبيوتر المصور»؟",
+   "options": [
+    "ثلاث مراحل",
+    "مرحلتان",
+    "أربع مراحل",
+    "خمس مراحل"
+   ],
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "ثلاث مراحل"
+  },
+  {
+   "type": "mcq",
+   "question": "المرحلة الأولى من مراحل إنتاج المشروع هي:",
+   "options": [
+    "إنشاء جداول قاعدة البيانات",
+    "تصميم صفحات الموقع",
+    "إنشاء صفحات الموقع",
+    "نشر الموقع"
+   ],
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تصميم صفحات الموقع"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم ملف الصفحة الرئيسة للموقع:",
+   "options": [
+    "Header.php",
+    "Help.php",
+    "Index.php",
+    "Search_Term.php"
+   ],
+   "explanation": "من ص٢٨-٢٩.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Index.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة الاتصال بقاعدة البيانات اسمها:",
+   "options": [
+    "Index.php",
+    "Edit_Term.php",
+    "Banner.php",
+    "Connection.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Connection.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة رأس صفحات الموقع التي تحتوي على الأجزاء الثابتة والروابط اسمها:",
+   "options": [
+    "Header.php",
+    "Add_Term.php",
+    "Del_Term.php",
+    "Search_Term.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Header.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة إضافة مصطلح جديد اسمها:",
+   "options": [
+    "Edit_Term.php",
+    "Add_Term.php",
+    "Del_Term.php",
+    "Help.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Add_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة البحث عن المصطلحات بقاعدة البيانات اسمها:",
+   "options": [
+    "Add_Term.php",
+    "Header.php",
+    "Search_Term.php",
+    "Index.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Search_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة تعديل بيانات مصطلح اسمها:",
+   "options": [
+    "Del_Term.php",
+    "Add_Term.php",
+    "Connection.php",
+    "Edit_Term.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Edit_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة حذف بيانات مصطلح اسمها:",
+   "options": [
+    "Del_Term.php",
+    "Edit_Term.php",
+    "Search_Term.php",
+    "Header.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Del_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة المساعدة الخاصة بكيفية التعامل مع الموقع اسمها:",
+   "options": [
+    "Index.php",
+    "Help.php",
+    "Header.php",
+    "Add_Term.php"
+   ],
+   "explanation": "من ص٢٨.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Help.php"
+  },
+  {
+   "type": "mcq",
+   "question": "لماذا تم فصل صفحة الاتصال بقاعدة البيانات Connection.php؟",
+   "options": [
+    "لأنها صفحة زائدة",
+    "لكي يراها المستخدم دائمًا",
+    "لكي نكتفي بسطر كود واحد للاتصال يتم استدعاؤه في بداية كل صفحة",
+    "لحذف قاعدة البيانات"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لكي نكتفي بسطر كود واحد للاتصال يتم استدعاؤه في بداية كل صفحة"
+  },
+  {
+   "type": "mcq",
+   "question": "صفحة الاتصال بقاعدة البيانات:",
+   "options": [
+    "هي أول صفحة يراها المستخدم",
+    "تحتوي على صور الموقع",
+    "تحتوي على روابط الموقع فقط",
+    "لا تظهر أمام المستخدم"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "لا تظهر أمام المستخدم"
+  },
+  {
+   "type": "mcq",
+   "question": "السجلات Records في جدول البيانات هي:",
+   "options": [
+    "صفوف الجدول، كل صف يمثل بيانات شخص واحد أو حالة واحدة",
+    "أعمدة الجدول",
+    "أسماء الجداول",
+    "أسماء قواعد البيانات"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "صفوف الجدول، كل صف يمثل بيانات شخص واحد أو حالة واحدة"
+  },
+  {
+   "type": "mcq",
+   "question": "الحقل Field هو:",
+   "options": [
+    "صف كامل في الجدول",
+    "الوحدة الأساسية التي يتكون منها جدول البيانات",
+    "جدول كامل",
+    "قاعدة بيانات كاملة"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "الوحدة الأساسية التي يتكون منها جدول البيانات"
+  },
+  {
+   "type": "mcq",
+   "question": "من خصائص الحقل:",
+   "options": [
+    "لون الحقل وخطه",
+    "عدد المستخدمين",
+    "اسم الحقل ونوع بياناته وحجمه",
+    "اسم قاعدة البيانات"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "اسم الحقل ونوع بياناته وحجمه"
+  },
+  {
+   "type": "mcq",
+   "question": "النوع النصي String في الحقل يُستخدم مع بيانات مثل:",
+   "options": [
+    "الدرجة والراتب",
+    "تاريخ الميلاد",
+    "عدد الطلاب",
+    "الاسم والعنوان"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "الاسم والعنوان"
+  },
+  {
+   "type": "mcq",
+   "question": "النوع الرقمي Numeric في الحقل يُستخدم مع بيانات مثل:",
+   "options": [
+    "الدرجة والراتب",
+    "الاسم",
+    "العنوان",
+    "تاريخ الميلاد"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "الدرجة والراتب"
+  },
+  {
+   "type": "mcq",
+   "question": "النوع Date في الحقل يُستخدم مع بيانات مثل:",
+   "options": [
+    "الاسم",
+    "تاريخ الميلاد",
+    "العنوان",
+    "الراتب"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تاريخ الميلاد"
+  },
+  {
+   "type": "mcq",
+   "question": "حجم الحقل Field Size:",
+   "options": [
+    "يحدد لون الحقل",
+    "يحدد اسم الجدول",
+    "يحدد عدد الخانات وعدد الأرقام المسموح بها",
+    "يحدد نوع الشبكة"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "يحدد عدد الخانات وعدد الأرقام المسموح بها"
+  },
+  {
+   "type": "mcq",
+   "question": "قاعدة البيانات التي تتكون من جدول واحد فقط يتضمن جميع الحقول تسمى:",
+   "options": [
+    "Relational Database",
+    "Primary Key",
+    "Foreign Key",
+    "Flat Table"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Flat Table"
+  },
+  {
+   "type": "mcq",
+   "question": "قاعدة البيانات التي تحتوي على أكثر من جدول تربطها علاقات تسمى:",
+   "options": [
+    "Relational Database",
+    "Flat Table",
+    "Data Type",
+    "Field Size"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Relational Database"
+  },
+  {
+   "type": "mcq",
+   "question": "الهدف من إنشاء العلاقات بين جداول قاعدة البيانات:",
+   "options": [
+    "زيادة حجم الملفات",
+    "تجنب تكرار البيانات أو الحقول",
+    "حذف الجداول",
+    "منع البحث"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "تجنب تكرار البيانات أو الحقول"
+  },
+  {
+   "type": "mcq",
+   "question": "المفتاح الأساسي Primary Key يجب أن يكون حقلًا:",
+   "options": [
+    "يتكرر في كل صف",
+    "من نوع تاريخ فقط",
+    "لا يتكرر في هذا الحقل على الإطلاق",
+    "من نوع نصي فقط"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لا يتكرر في هذا الحقل على الإطلاق"
+  },
+  {
+   "type": "mcq",
+   "question": "من طرق تعيين المفتاح الأساسي:",
+   "options": [
+    "حذف جميع الحقول",
+    "استخدام أي حقل يتكرر",
+    "تحويل الجدول إلى صورة",
+    "اختيار أحد حقول الجدول أو إضافة حقل جديد يتم ترميزه"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "اختيار أحد حقول الجدول أو إضافة حقل جديد يتم ترميزه"
+  },
+  {
+   "type": "mcq",
+   "question": "الحقل الأجنبي Foreign Key هو:",
+   "options": [
+    "حقل ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه",
+    "حقل يتكرر في كل جدول",
+    "اسم قاعدة البيانات",
+    "نوع من أنواع البيانات"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "حقل ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه"
+  },
+  {
+   "type": "mcq",
+   "question": "الخاصية التي يتم ضبطها على حقل المفتاح الأجنبي هي:",
+   "options": [
+    "Field Size كبير",
+    "Index No Duplicate غير قابل للتكرار",
+    "Data Type تاريخ",
+    "Field Name عربي"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Index No Duplicate غير قابل للتكرار"
+  },
+  {
+   "type": "mcq",
+   "question": "في العلاقة One To One بين جدول المدرسين وجدول الفصول:",
+   "options": [
+    "كل صف يقابله عدة صفوف",
+    "لا يوجد ارتباط",
+    "كل صف في الجدول الأول يقابله صف واحد فقط في الثاني",
+    "كل صف يقابله صفر صفوف"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "كل صف في الجدول الأول يقابله صف واحد فقط في الثاني"
+  },
+  {
+   "type": "mcq",
+   "question": "في العلاقة One To Many بين جدول الصف وجدول الطالب:",
+   "options": [
+    "كل طالب يقابله عدة صفوف",
+    "لا توجد علاقة",
+    "كل صف يقابله صف واحد",
+    "صف واحد من الصفوف يقابله عدة طلاب"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "صف واحد من الصفوف يقابله عدة طلاب"
+  },
+  {
+   "type": "tf",
+   "question": "مشروع القاموس يمر بثلاث مراحل أساسية.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الصفحة الرئيسة للموقع اسمها Help.php.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: Index.php، وصفحة المساعدة Help.php.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة Connection.php تُستدعى في بداية كل صفحة بدلًا من تكرار كود الاتصال.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة Header.php تحتوي على الأجزاء الثابتة والروابط في الموقع.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة Del_Term.php تُستخدم لإضافة مصطلح جديد.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: Del_Term.php للحذف، وAdd_Term.php للإضافة.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "السجل Record هو عمود في جدول البيانات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: السجل صف في الجدول.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الحقل يحتوي على بيانات واحدة فقط لكل سجل.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الجدول الذي يتضمن جميع الحقول في قاعدة بيانات من جدول واحد يسمى Flat Table.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "قاعدة البيانات ذات العلاقات تحتوي على أكثر من جدول تربطه علاقات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المفتاح الأساسي يمكن أن يكون حقلًا يتكرر في كل الصفوف.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: يجب ألّا يتكرر على الإطلاق.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في العلاقة One To Many يمكن أن يرتبط صف واحد بعدة صفوف في الجدول الآخر.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "قاعدة بيانات مشروع القاموس تم إنشاؤها من عدة جداول مرتبطة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: تم إنشاء قاعدة بيانات من جدول واحد للتبسيط.",
+   "source_pages": "صفحة 44",
+   "book_page": 44,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المرحلة الأولى في إنتاج المشروع هي تصميم ...... الموقع.",
+   "options": [],
+   "answers": [
+    "صفحات"
+   ],
+   "answer": "صفحات",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المرحلة الثانية هي إنشاء ...... قاعدة البيانات.",
+   "options": [],
+   "answers": [
+    "جداول"
+   ],
+   "answer": "جداول",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الصفحة الرئيسة للموقع اسمها ...... .",
+   "options": [],
+   "answers": [
+    "Index.php"
+   ],
+   "answer": "Index.php",
+   "explanation": "من ص٢٨.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الملف الذي يحمل كود الاتصال بقاعدة البيانات في المشروع هو ...... .",
+   "options": [],
+   "answers": [
+    "Connection.php"
+   ],
+   "answer": "Connection.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الملف المسؤول عن إضافة سجل جديد إلى جدول المصطلحات هو ...... .",
+   "options": [],
+   "answers": [
+    "Add_Term.php"
+   ],
+   "answer": "Add_Term.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الملف الذي يُستخدم لحذف بيانات مصطلح من قاعدة البيانات هو ...... .",
+   "options": [],
+   "answers": [
+    "Del_Term.php"
+   ],
+   "answer": "Del_Term.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الملف الذي يُستخدم للبحث عن مصطلح في قاعدة البيانات هو ...... .",
+   "options": [],
+   "answers": [
+    "Search_Term.php"
+   ],
+   "answer": "Search_Term.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "السجلات Records هي ...... جدول البيانات.",
+   "options": [],
+   "answers": [
+    "صفوف"
+   ],
+   "answer": "صفوف",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الحقل هو ...... الأساسية التي يتكون منها جدول البيانات.",
+   "options": [],
+   "answers": [
+    "الوحدة"
+   ],
+   "answer": "الوحدة",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "قاعدة البيانات المكوَّنة من جدول واحد تسمى ...... Table.",
+   "options": [],
+   "answers": [
+    "Flat"
+   ],
+   "answer": "Flat",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المفتاح ...... Primary Key حقل لا يتكرر في الجدول.",
+   "options": [],
+   "answers": [
+    "الأساسي"
+   ],
+   "answer": "الأساسي",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الحقل ...... Foreign Key ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه.",
+   "options": [],
+   "answers": [
+    "الأجنبي"
+   ],
+   "answer": "الأجنبي",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l2-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر مراحل إنتاج مشروع «قاموس مصطلحات الكمبيوتر المصور».",
+   "options": [],
+   "correct_answer": "ثلاث مراحل: (١) مرحلة تصميم صفحات الموقع، وفيها تحديد صفحات الموقع واسم كل صفحة والغرض منها ومحتواها وتصور الصفحة الرئيسية والارتباطات بين الصفحات. (٢) مرحلة إنشاء جداول قاعدة البيانات. (٣) مرحلة إنشاء صفحات الموقع. وكل مرحلة تتضمن عدة مهارات.",
+   "answer": "ثلاث مراحل: (١) مرحلة تصميم صفحات الموقع، وفيها تحديد صفحات الموقع واسم كل صفحة والغرض منها ومحتواها وتصور الصفحة الرئيسية والارتباطات بين الصفحات. (٢) مرحلة إنشاء جداول قاعدة البيانات. (٣) مرحلة إنشاء صفحات الموقع. وكل مرحلة تتضمن عدة مهارات.",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر صفحات موقع «قاموس مصطلحات الكمبيوتر المصور» والغرض من كل صفحة.",
+   "options": [],
+   "correct_answer": "Index.php الصفحة الرئيسة التي يفتحها المستخدم عند تحميل الموقع ومنها ينتقل لباقي الصفحات · Connection.php الاتصال بقاعدة البيانات ولا تظهر للمستخدم · Header.php رأس الصفحات ويحتوي الأجزاء الثابتة والروابط · Add_Term.php إضافة مصطلح وجميع بياناته في جدول المصطلحات · Search_Term.php البحث عن مصطلح في قاعدة البيانات · Edit_Term.php تعديل بيانات مصطلح · Del_Term.php حذف بيانات مصطلح · Help.php المساعدة في التعامل مع الموقع.",
+   "answer": "Index.php الصفحة الرئيسة التي يفتحها المستخدم عند تحميل الموقع ومنها ينتقل لباقي الصفحات · Connection.php الاتصال بقاعدة البيانات ولا تظهر للمستخدم · Header.php رأس الصفحات ويحتوي الأجزاء الثابتة والروابط · Add_Term.php إضافة مصطلح وجميع بياناته في جدول المصطلحات · Search_Term.php البحث عن مصطلح في قاعدة البيانات · Edit_Term.php تعديل بيانات مصطلح · Del_Term.php حذف بيانات مصطلح · Help.php المساعدة في التعامل مع الموقع.",
+   "explanation": "من ص٢٨-٣٠.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "فرّق بين السجل Record والحقل Field.",
+   "options": [],
+   "correct_answer": "السجل Record: صف في جدول البيانات يمثل مجموعة حقول تخص شخصًا واحدًا أو حالة واحدة، ويتكون من جميع البيانات الخاصة به. الحقل Field: الوحدة الأساسية التي يتكون منها جدول البيانات، ويحتوي على بيانات واحدة فقط لكل سجل، وله خصائص: اسم الحقل ونوع بياناته وحجمه.",
+   "answer": "السجل Record: صف في جدول البيانات يمثل مجموعة حقول تخص شخصًا واحدًا أو حالة واحدة، ويتكون من جميع البيانات الخاصة به. الحقل Field: الوحدة الأساسية التي يتكون منها جدول البيانات، ويحتوي على بيانات واحدة فقط لكل سجل، وله خصائص: اسم الحقل ونوع بياناته وحجمه.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر أنواع بيانات الحقل Field Data Type مع مثال لكل نوع.",
+   "options": [],
+   "correct_answer": "النوع النصي String مثل الاسم والعنوان · النوع الرقمي Numeric مثل الدرجة والراتب · النوع Date مثل تاريخ الميلاد.",
+   "answer": "النوع النصي String مثل الاسم والعنوان · النوع الرقمي Numeric مثل الدرجة والراتب · النوع Date مثل تاريخ الميلاد.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما المقصود بـ Flat Table و Relational Database؟",
+   "options": [],
+   "correct_answer": "Flat Table: قاعدة بيانات تتكون من جدول واحد فقط يتضمن جميع الحقول اللازمة. Relational Database: قاعدة بيانات تحتوي على أكثر من جدول، وهو ما يتطلب إنشاء علاقات تربط الجداول ببعضها لتجنب تكرار البيانات أو الحقول.",
+   "answer": "Flat Table: قاعدة بيانات تتكون من جدول واحد فقط يتضمن جميع الحقول اللازمة. Relational Database: قاعدة بيانات تحتوي على أكثر من جدول، وهو ما يتطلب إنشاء علاقات تربط الجداول ببعضها لتجنب تكرار البيانات أو الحقول.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما المفتاح الأساسي Primary Key؟ واذكر طريقتين لتعيينه.",
+   "options": [],
+   "correct_answer": "المفتاح الأساسي حقل يُعيَّن لكل جدول لضمان نجاح عملية الربط بين الجداول، ويجب ألّا يتكرر في هذا الحقل على الإطلاق حتى مع حجم ضخم من البيانات. وطريقتان: اختيار أحد حقول الجدول بهذا الشرط، أو إضافة حقل جديد يتم ترميزه وتخصيصه حقل مفتاح أساسي.",
+   "answer": "المفتاح الأساسي حقل يُعيَّن لكل جدول لضمان نجاح عملية الربط بين الجداول، ويجب ألّا يتكرر في هذا الحقل على الإطلاق حتى مع حجم ضخم من البيانات. وطريقتان: اختيار أحد حقول الجدول بهذا الشرط، أو إضافة حقل جديد يتم ترميزه وتخصيصه حقل مفتاح أساسي.",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "فرّق بين العلاقة One To One والعلاقة One To Many مع مثال.",
+   "options": [],
+   "correct_answer": "One To One: كل صف في الجدول الأول يقابله صف واحد فقط في الجدول الثاني، مثل جدول المدرسين وجدول الفصول حيث يرتبط كود المدرس (Primary Key) بكود رائد الفصل (Foreign Key). One To Many: علاقة تربط جدولين بحيث يمكن أن يرتبط صف في الجدول الأول بعدة صفوف في الجدول الثاني والعكس غير صحيح، مثل جدول الصف وجدول الطالب حيث صف واحد يقابله عدة طلاب.",
+   "answer": "One To One: كل صف في الجدول الأول يقابله صف واحد فقط في الجدول الثاني، مثل جدول المدرسين وجدول الفصول حيث يرتبط كود المدرس (Primary Key) بكود رائد الفصل (Foreign Key). One To Many: علاقة تربط جدولين بحيث يمكن أن يرتبط صف في الجدول الأول بعدة صفوف في الجدول الثاني والعكس غير صحيح، مثل جدول الصف وجدول الطالب حيث صف واحد يقابله عدة طلاب.",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "لماذا تم إنشاء قاعدة بيانات المشروع من جدول واحد؟ وما اسمه؟",
+   "options": [],
+   "correct_answer": "لأنه تم إنشاء قاعدة بيانات من جدول واحد للتبسيط في مشروع إنشاء قاموس مصطلحات الكمبيوتر المصور، واسم الجدول terms، ويتم إدخال البيانات فيه باستخدام MySQL.",
+   "answer": "لأنه تم إنشاء قاعدة بيانات من جدول واحد للتبسيط في مشروع إنشاء قاموس مصطلحات الكمبيوتر المصور، واسم الجدول terms، ويتم إدخال البيانات فيه باستخدام MySQL.",
+   "explanation": "من ص٤٤.",
+   "source_pages": "صفحة 44",
+   "book_page": 44,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l2-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict2-ar-u1-l2-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة حذف بيانات مصطلح اسمها:",
+      "options": [
+       "Edit_Term.php",
+       "Header.php",
+       "Del_Term.php",
+       "Search_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Del_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة البحث عن المصطلحات بقاعدة البيانات اسمها:",
+      "options": [
+       "Search_Term.php",
+       "Add_Term.php",
+       "Header.php",
+       "Index.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Search_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "مشروع القاموس يمر بثلاث مراحل أساسية.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كم مرحلة أساسية يمر بها مشروع إنتاج «قاموس مصطلحات الكمبيوتر المصور»؟",
+      "options": [
+       "أربع مراحل",
+       "خمس مراحل",
+       "مرحلتان",
+       "ثلاث مراحل"
+      ],
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "ثلاث مراحل"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة المساعدة الخاصة بكيفية التعامل مع الموقع اسمها:",
+      "options": [
+       "Add_Term.php",
+       "Header.php",
+       "Help.php",
+       "Index.php"
+      ],
+      "explanation": "من ص٢٨.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Help.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المرحلة الأولى في إنتاج المشروع هي تصميم ...... الموقع.",
+      "options": [],
+      "answers": [
+       "صفحات"
+      ],
+      "answer": "صفحات",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة الاتصال بقاعدة البيانات:",
+      "options": [
+       "تحتوي على روابط الموقع فقط",
+       "لا تظهر أمام المستخدم",
+       "تحتوي على صور الموقع",
+       "هي أول صفحة يراها المستخدم"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لا تظهر أمام المستخدم"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر مراحل إنتاج مشروع «قاموس مصطلحات الكمبيوتر المصور».",
+      "options": [],
+      "correct_answer": "ثلاث مراحل: (١) مرحلة تصميم صفحات الموقع، وفيها تحديد صفحات الموقع واسم كل صفحة والغرض منها ومحتواها وتصور الصفحة الرئيسية والارتباطات بين الصفحات. (٢) مرحلة إنشاء جداول قاعدة البيانات. (٣) مرحلة إنشاء صفحات الموقع. وكل مرحلة تتضمن عدة مهارات.",
+      "answer": "ثلاث مراحل: (١) مرحلة تصميم صفحات الموقع، وفيها تحديد صفحات الموقع واسم كل صفحة والغرض منها ومحتواها وتصور الصفحة الرئيسية والارتباطات بين الصفحات. (٢) مرحلة إنشاء جداول قاعدة البيانات. (٣) مرحلة إنشاء صفحات الموقع. وكل مرحلة تتضمن عدة مهارات.",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة تعديل بيانات مصطلح اسمها:",
+      "options": [
+       "Edit_Term.php",
+       "Connection.php",
+       "Del_Term.php",
+       "Add_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Edit_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لماذا تم فصل صفحة الاتصال بقاعدة البيانات Connection.php؟",
+      "options": [
+       "لأنها صفحة زائدة",
+       "لحذف قاعدة البيانات",
+       "لكي يراها المستخدم دائمًا",
+       "لكي نكتفي بسطر كود واحد للاتصال يتم استدعاؤه في بداية كل صفحة"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "لكي نكتفي بسطر كود واحد للاتصال يتم استدعاؤه في بداية كل صفحة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l2-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر صفحات موقع «قاموس مصطلحات الكمبيوتر المصور» والغرض من كل صفحة.",
+      "options": [],
+      "correct_answer": "Index.php الصفحة الرئيسة التي يفتحها المستخدم عند تحميل الموقع ومنها ينتقل لباقي الصفحات · Connection.php الاتصال بقاعدة البيانات ولا تظهر للمستخدم · Header.php رأس الصفحات ويحتوي الأجزاء الثابتة والروابط · Add_Term.php إضافة مصطلح وجميع بياناته في جدول المصطلحات · Search_Term.php البحث عن مصطلح في قاعدة البيانات · Edit_Term.php تعديل بيانات مصطلح · Del_Term.php حذف بيانات مصطلح · Help.php المساعدة في التعامل مع الموقع.",
+      "answer": "Index.php الصفحة الرئيسة التي يفتحها المستخدم عند تحميل الموقع ومنها ينتقل لباقي الصفحات · Connection.php الاتصال بقاعدة البيانات ولا تظهر للمستخدم · Header.php رأس الصفحات ويحتوي الأجزاء الثابتة والروابط · Add_Term.php إضافة مصطلح وجميع بياناته في جدول المصطلحات · Search_Term.php البحث عن مصطلح في قاعدة البيانات · Edit_Term.php تعديل بيانات مصطلح · Del_Term.php حذف بيانات مصطلح · Help.php المساعدة في التعامل مع الموقع.",
+      "explanation": "من ص٢٨-٣٠.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المرحلة الأولى من مراحل إنتاج المشروع هي:",
+      "options": [
+       "إنشاء جداول قاعدة البيانات",
+       "نشر الموقع",
+       "إنشاء صفحات الموقع",
+       "تصميم صفحات الموقع"
+      ],
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "تصميم صفحات الموقع"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "النوع الرقمي Numeric في الحقل يُستخدم مع بيانات مثل:",
+      "options": [
+       "العنوان",
+       "تاريخ الميلاد",
+       "الدرجة والراتب",
+       "الاسم"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "الدرجة والراتب"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الحقل Field هو:",
+      "options": [
+       "قاعدة بيانات كاملة",
+       "الوحدة الأساسية التي يتكون منها جدول البيانات",
+       "جدول كامل",
+       "صف كامل في الجدول"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "الوحدة الأساسية التي يتكون منها جدول البيانات"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "السجلات Records في جدول البيانات هي:",
+      "options": [
+       "أسماء قواعد البيانات",
+       "صفوف الجدول، كل صف يمثل بيانات شخص واحد أو حالة واحدة",
+       "أسماء الجداول",
+       "أعمدة الجدول"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "صفوف الجدول، كل صف يمثل بيانات شخص واحد أو حالة واحدة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المرحلة الثانية هي إنشاء ...... قاعدة البيانات.",
+      "options": [],
+      "answers": [
+       "جداول"
+      ],
+      "answer": "جداول",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "النوع Date في الحقل يُستخدم مع بيانات مثل:",
+      "options": [
+       "الاسم",
+       "الراتب",
+       "تاريخ الميلاد",
+       "العنوان"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "تاريخ الميلاد"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "النوع النصي String في الحقل يُستخدم مع بيانات مثل:",
+      "options": [
+       "الدرجة والراتب",
+       "الاسم والعنوان",
+       "عدد الطلاب",
+       "تاريخ الميلاد"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "الاسم والعنوان"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من خصائص الحقل:",
+      "options": [
+       "عدد المستخدمين",
+       "اسم الحقل ونوع بياناته وحجمه",
+       "لون الحقل وخطه",
+       "اسم قاعدة البيانات"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "اسم الحقل ونوع بياناته وحجمه"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الصفحة الرئيسة للموقع اسمها Help.php.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: Index.php، وصفحة المساعدة Help.php.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l2-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "حجم الحقل Field Size:",
+      "options": [
+       "يحدد عدد الخانات وعدد الأرقام المسموح بها",
+       "يحدد نوع الشبكة",
+       "يحدد لون الحقل",
+       "يحدد اسم الجدول"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "يحدد عدد الخانات وعدد الأرقام المسموح بها"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الصفحة الرئيسة للموقع اسمها ...... .",
+      "options": [],
+      "answers": [
+       "Index.php"
+      ],
+      "answer": "Index.php",
+      "explanation": "من ص٢٨.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم ملف الصفحة الرئيسة للموقع:",
+      "options": [
+       "Header.php",
+       "Index.php",
+       "Help.php",
+       "Search_Term.php"
+      ],
+      "explanation": "من ص٢٨-٢٩.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Index.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الهدف من إنشاء العلاقات بين جداول قاعدة البيانات:",
+      "options": [
+       "تجنب تكرار البيانات أو الحقول",
+       "منع البحث",
+       "زيادة حجم الملفات",
+       "حذف الجداول"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "تجنب تكرار البيانات أو الحقول"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "فرّق بين السجل Record والحقل Field.",
+      "options": [],
+      "correct_answer": "السجل Record: صف في جدول البيانات يمثل مجموعة حقول تخص شخصًا واحدًا أو حالة واحدة، ويتكون من جميع البيانات الخاصة به. الحقل Field: الوحدة الأساسية التي يتكون منها جدول البيانات، ويحتوي على بيانات واحدة فقط لكل سجل، وله خصائص: اسم الحقل ونوع بياناته وحجمه.",
+      "answer": "السجل Record: صف في جدول البيانات يمثل مجموعة حقول تخص شخصًا واحدًا أو حالة واحدة، ويتكون من جميع البيانات الخاصة به. الحقل Field: الوحدة الأساسية التي يتكون منها جدول البيانات، ويحتوي على بيانات واحدة فقط لكل سجل، وله خصائص: اسم الحقل ونوع بياناته وحجمه.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "قاعدة البيانات التي تتكون من جدول واحد فقط يتضمن جميع الحقول تسمى:",
+      "options": [
+       "Flat Table",
+       "Foreign Key",
+       "Relational Database",
+       "Primary Key"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Flat Table"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "قاعدة البيانات التي تحتوي على أكثر من جدول تربطها علاقات تسمى:",
+      "options": [
+       "Relational Database",
+       "Data Type",
+       "Field Size",
+       "Flat Table"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Relational Database"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المفتاح الأساسي Primary Key يجب أن يكون حقلًا:",
+      "options": [
+       "يتكرر في كل صف",
+       "من نوع تاريخ فقط",
+       "لا يتكرر في هذا الحقل على الإطلاق",
+       "من نوع نصي فقط"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "لا يتكرر في هذا الحقل على الإطلاق"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة Connection.php تُستدعى في بداية كل صفحة بدلًا من تكرار كود الاتصال.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من طرق تعيين المفتاح الأساسي:",
+      "options": [
+       "حذف جميع الحقول",
+       "تحويل الجدول إلى صورة",
+       "استخدام أي حقل يتكرر",
+       "اختيار أحد حقول الجدول أو إضافة حقل جديد يتم ترميزه"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "اختيار أحد حقول الجدول أو إضافة حقل جديد يتم ترميزه"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l2-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الحقل يحتوي على بيانات واحدة فقط لكل سجل.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة Header.php تحتوي على الأجزاء الثابتة والروابط في الموقع.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الملف الذي يحمل كود الاتصال بقاعدة البيانات في المشروع هو ...... .",
+      "options": [],
+      "answers": [
+       "Connection.php"
+      ],
+      "answer": "Connection.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الجدول الذي يتضمن جميع الحقول في قاعدة بيانات من جدول واحد يسمى Flat Table.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الحقل الأجنبي Foreign Key هو:",
+      "options": [
+       "اسم قاعدة البيانات",
+       "نوع من أنواع البيانات",
+       "حقل ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه",
+       "حقل يتكرر في كل جدول"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "حقل ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في العلاقة One To One بين جدول المدرسين وجدول الفصول:",
+      "options": [
+       "كل صف يقابله صفر صفوف",
+       "كل صف يقابله عدة صفوف",
+       "لا يوجد ارتباط",
+       "كل صف في الجدول الأول يقابله صف واحد فقط في الثاني"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "كل صف في الجدول الأول يقابله صف واحد فقط في الثاني"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة الاتصال بقاعدة البيانات اسمها:",
+      "options": [
+       "Index.php",
+       "Connection.php",
+       "Edit_Term.php",
+       "Banner.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Connection.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخاصية التي يتم ضبطها على حقل المفتاح الأجنبي هي:",
+      "options": [
+       "Field Size كبير",
+       "Field Name عربي",
+       "Data Type تاريخ",
+       "Index No Duplicate غير قابل للتكرار"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Index No Duplicate غير قابل للتكرار"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر أنواع بيانات الحقل Field Data Type مع مثال لكل نوع.",
+      "options": [],
+      "correct_answer": "النوع النصي String مثل الاسم والعنوان · النوع الرقمي Numeric مثل الدرجة والراتب · النوع Date مثل تاريخ الميلاد.",
+      "answer": "النوع النصي String مثل الاسم والعنوان · النوع الرقمي Numeric مثل الدرجة والراتب · النوع Date مثل تاريخ الميلاد.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "في العلاقة One To Many بين جدول الصف وجدول الطالب:",
+      "options": [
+       "صف واحد من الصفوف يقابله عدة طلاب",
+       "لا توجد علاقة",
+       "كل صف يقابله صف واحد",
+       "كل طالب يقابله عدة صفوف"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "صف واحد من الصفوف يقابله عدة طلاب"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l2-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "السجلات Records هي ...... جدول البيانات.",
+      "options": [],
+      "answers": [
+       "صفوف"
+      ],
+      "answer": "صفوف",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "قاعدة البيانات ذات العلاقات تحتوي على أكثر من جدول تربطه علاقات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة رأس صفحات الموقع التي تحتوي على الأجزاء الثابتة والروابط اسمها:",
+      "options": [
+       "Del_Term.php",
+       "Add_Term.php",
+       "Header.php",
+       "Search_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Header.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "قاعدة بيانات مشروع القاموس تم إنشاؤها من عدة جداول مرتبطة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: تم إنشاء قاعدة بيانات من جدول واحد للتبسيط.",
+      "source_pages": "صفحة 44",
+      "book_page": 44,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة Del_Term.php تُستخدم لإضافة مصطلح جديد.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: Del_Term.php للحذف، وAdd_Term.php للإضافة.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في العلاقة One To Many يمكن أن يرتبط صف واحد بعدة صفوف في الجدول الآخر.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الملف الذي يُستخدم للبحث عن مصطلح في قاعدة البيانات هو ...... .",
+      "options": [],
+      "answers": [
+       "Search_Term.php"
+      ],
+      "answer": "Search_Term.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الملف المسؤول عن إضافة سجل جديد إلى جدول المصطلحات هو ...... .",
+      "options": [],
+      "answers": [
+       "Add_Term.php"
+      ],
+      "answer": "Add_Term.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المفتاح الأساسي يمكن أن يكون حقلًا يتكرر في كل الصفوف.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: يجب ألّا يتكرر على الإطلاق.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما المقصود بـ Flat Table و Relational Database؟",
+      "options": [],
+      "correct_answer": "Flat Table: قاعدة بيانات تتكون من جدول واحد فقط يتضمن جميع الحقول اللازمة. Relational Database: قاعدة بيانات تحتوي على أكثر من جدول، وهو ما يتطلب إنشاء علاقات تربط الجداول ببعضها لتجنب تكرار البيانات أو الحقول.",
+      "answer": "Flat Table: قاعدة بيانات تتكون من جدول واحد فقط يتضمن جميع الحقول اللازمة. Relational Database: قاعدة بيانات تحتوي على أكثر من جدول، وهو ما يتطلب إنشاء علاقات تربط الجداول ببعضها لتجنب تكرار البيانات أو الحقول.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l2-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — متطلبات ومراحل إنتاج المشروع",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l2-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "فرّق بين العلاقة One To One والعلاقة One To Many مع مثال.",
+      "options": [],
+      "correct_answer": "One To One: كل صف في الجدول الأول يقابله صف واحد فقط في الجدول الثاني، مثل جدول المدرسين وجدول الفصول حيث يرتبط كود المدرس (Primary Key) بكود رائد الفصل (Foreign Key). One To Many: علاقة تربط جدولين بحيث يمكن أن يرتبط صف في الجدول الأول بعدة صفوف في الجدول الثاني والعكس غير صحيح، مثل جدول الصف وجدول الطالب حيث صف واحد يقابله عدة طلاب.",
+      "answer": "One To One: كل صف في الجدول الأول يقابله صف واحد فقط في الجدول الثاني، مثل جدول المدرسين وجدول الفصول حيث يرتبط كود المدرس (Primary Key) بكود رائد الفصل (Foreign Key). One To Many: علاقة تربط جدولين بحيث يمكن أن يرتبط صف في الجدول الأول بعدة صفوف في الجدول الثاني والعكس غير صحيح، مثل جدول الصف وجدول الطالب حيث صف واحد يقابله عدة طلاب.",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "صفحة إضافة مصطلح جديد اسمها:",
+      "options": [
+       "Help.php",
+       "Add_Term.php",
+       "Edit_Term.php",
+       "Del_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Add_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الحقل ...... Foreign Key ليس من طبيعة الجدول ويعتبر حقلًا دخيلًا عليه.",
+      "options": [],
+      "answers": [
+       "الأجنبي"
+      ],
+      "answer": "الأجنبي",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المفتاح ...... Primary Key حقل لا يتكرر في الجدول.",
+      "options": [],
+      "answers": [
+       "الأساسي"
+      ],
+      "answer": "الأساسي",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "السجل Record هو عمود في جدول البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: السجل صف في الجدول.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "لماذا تم إنشاء قاعدة بيانات المشروع من جدول واحد؟ وما اسمه؟",
+      "options": [],
+      "correct_answer": "لأنه تم إنشاء قاعدة بيانات من جدول واحد للتبسيط في مشروع إنشاء قاموس مصطلحات الكمبيوتر المصور، واسم الجدول terms، ويتم إدخال البيانات فيه باستخدام MySQL.",
+      "answer": "لأنه تم إنشاء قاعدة بيانات من جدول واحد للتبسيط في مشروع إنشاء قاموس مصطلحات الكمبيوتر المصور، واسم الجدول terms، ويتم إدخال البيانات فيه باستخدام MySQL.",
+      "explanation": "من ص٤٤.",
+      "source_pages": "صفحة 44",
+      "book_page": 44,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "قاعدة البيانات المكوَّنة من جدول واحد تسمى ...... Table.",
+      "options": [],
+      "answers": [
+       "Flat"
+      ],
+      "answer": "Flat",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الحقل هو ...... الأساسية التي يتكون منها جدول البيانات.",
+      "options": [],
+      "answers": [
+       "الوحدة"
+      ],
+      "answer": "الوحدة",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما المفتاح الأساسي Primary Key؟ واذكر طريقتين لتعيينه.",
+      "options": [],
+      "correct_answer": "المفتاح الأساسي حقل يُعيَّن لكل جدول لضمان نجاح عملية الربط بين الجداول، ويجب ألّا يتكرر في هذا الحقل على الإطلاق حتى مع حجم ضخم من البيانات. وطريقتان: اختيار أحد حقول الجدول بهذا الشرط، أو إضافة حقل جديد يتم ترميزه وتخصيصه حقل مفتاح أساسي.",
+      "answer": "المفتاح الأساسي حقل يُعيَّن لكل جدول لضمان نجاح عملية الربط بين الجداول، ويجب ألّا يتكرر في هذا الحقل على الإطلاق حتى مع حجم ضخم من البيانات. وطريقتان: اختيار أحد حقول الجدول بهذا الشرط، أو إضافة حقل جديد يتم ترميزه وتخصيصه حقل مفتاح أساسي.",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l2-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الملف الذي يُستخدم لحذف بيانات مصطلح من قاعدة البيانات هو ...... .",
+      "options": [],
+      "answers": [
+       "Del_Term.php"
+      ],
+      "answer": "Del_Term.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}

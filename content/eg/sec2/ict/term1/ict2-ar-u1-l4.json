@@ -1,0 +1,2675 @@
+{
+ "format_version": "4.0",
+ "id": "ict2-ar-u1-l4",
+ "unit": "u3",
+ "order": 4,
+ "type": "درس",
+ "title": "صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+ "concept": "الوحدة الثالثة (٢): صفحة الاتصال بقاعدة البيانات، ومعاملات المقارنة والمنطقية، وجملتا IF و Switch، وصفحة إدخال المصطلح، والوسائط المتعددة والتعامل مع المعلومات الإلكترونية.",
+ "objectives": [
+  "يتعرف متطلبات الاتصال بقاعدة البيانات.",
+  "يكتب كود PHP للاتصال بقاعدة البيانات.",
+  "يتعرف جملة Switch في لغة PHP.",
+  "يوظف الصيغ المختلفة لجملتي الشرط If & Switch في حل المشكلات.",
+  "يوظف التطبيقات المناسبة في معالجة عناصر الوسائط المتعددة.",
+  "يمارس مهارات التعامل مع المعلومات الإلكترونية (تحديد – تقييم – انتقاء – تنظيم)."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/french/term1/ict2-ar-u1-l4.json",
+ "page_book": 68,
+ "source_pages": [
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 68,
+   "body": [
+    "نتعلم في هذا الدرس صفحة الاتصال بقاعدة البيانات Connection.php ومتطلبات الاتصال الأربعة، ومعاملات المقارنة والمعاملات المنطقية في PHP.",
+    "وندخل إلى الجمل الشرطية: جملة IF Condition وجملة Switch، ثم صفحة إدخال مصطلح Add_Term.php ومربعات النصوص وخصائصها، ونربط ذلك بمعالجة عناصر الوسائط المتعددة ومهارات التعامل مع المعلومات الإلكترونية."
+   ]
+  },
+  {
+   "heading": "صفحة الاتصال بقاعدة البيانات Connection.php",
+   "page": 70,
+   "body": [
+    "تحتاج كل صفحة من صفحات الموقع — إضافة مصطلح والبحث عنه وتعديله وحذفه — إلى فتح اتصال بقاعدة البيانات حتى يتسنى إجراء هذه العمليات على بيانات قاعدة البيانات، ولهذا السبب تُنشأ صفحة اتصال تحتوي على كود يتم استدعاؤه في كل صفحة ويب تقوم بالتحديث في قاعدة البيانات.",
+    "وهناك أربعة متطلبات أساسية للاتصال بقاعدة البيانات: اسم جهاز الخادم · اسم المستخدم · كلمة المرور · اسم قاعدة البيانات. ويبدأ الكود بـ <?php.",
+    "اسم مستخدم MySQL يُخصص للمتغير $username = \"root\"، وكلمة المرور الافتراضية تُخصص للمتغير $password = \"\" ويجب تغييرها في مرحلة تأمين الموقع، واسم قاعدة البيانات يُخصص للمتغير $database = \"dbdictionary\"، واسم الخادم المضيف لقاعدة البيانات \"localhost\" يُخصص للمتغير $server = \"localhost\".",
+    "الكود $connect = mysql_connect(\"$server\",\"$username\",\"$password\") يخصص ناتج تنفيذ دالة mysql_connect التي تحتاج إلى المعطيات الثلاثة (اسم جهاز الخادم المضيف واسم المستخدم وكلمة المرور) إلى المتغير، ثم نتأكد من صحة الاتصال بجملة if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo } أي إذا تم التحقق نفّذ اختيار قاعدة البيانات، وإلا اطبع رسالة."
+   ]
+  },
+  {
+   "heading": "معاملات المقارنة والمعاملات المنطقية",
+   "page": 74,
+   "body": [
+    "معامل المساواة في المقارنة هو == ويُسمى Equal، ويُستخدم لمقارنة متغير بمتغير أو متغير بثابت بينهما أحد معاملات المقارنة.",
+    "المعاملات المنطقية Logical Operator: || أو OR · && أو AND · ! أو NOT. وناتج استخدامها: X && Y تكون True فقط إذا كان المتغيران True، وX || Y تكون True إذا كان أحدهما True، و!X تعكس القيمة."
+   ]
+  },
+  {
+   "heading": "جملة الشرط IF Condition",
+   "page": 75,
+   "body": [
+    "جملة الشرط تُمكّن مطوري البرامج من وضع شرط معين واختباره، فإذا كان ناتج الشرط صحيحًا يقوم البرنامج بتنفيذ كود معين، وإذا كانت النتيجة غير صحيحة نفّذ كودًا آخر، ويمكن استخدامها بصور متعددة حسب متطلبات البرنامج، وأبسط صورة هي: If (Logical Condition) { الكود الذي ينفَّذ إذا كان ناتج الشرط صحيحًا }.",
+    "التعبير الشرطي مثل Degree > 50 و Age < 6 و Name == \"Administrator\"، والشرط يقارن بين متغيرين أو متغير وثابت بينهما أحد معاملات المقارنة.",
+    "مثال: $A=\"First\"; If ($A==\"First\") { Echo \"أنت الأول\" } — فتُطبع العبارة على شاشة المستعرض إذا كانت قيمة المتغير تساوي \"First\". وعلامة = في الكود معامل تخصيص، أما == فمعامل منطقي Equal، وكل جملة في PHP تنتهي بفاصلة منقوطة."
+   ]
+  },
+  {
+   "heading": "جملة Switch",
+   "page": 80,
+   "body": [
+    "جملة Switch من أحف الربامج، تُستخدم لاختبار عدة شروط وفي كل مرة يتحقق شرط ما ينفَّذ كود معين، مثل اختبار قيمة متغير: إذا كانت \"أثنين\" ينفَّذ كود، وإذا كانت \"ثلاثة\" كود آخر، وفي آخر الكود ينفَّذ الافتراضي Default.",
+    "وهناك أمر آخر يمكن الخروج به من تنفيذ شيء هو Exit، فمثلًا في آخر حالة Default نضع كلمة Exit للخروج من جملة Switch وإلا سيُقبل تنفيذ الافتراضي.",
+    "وهناك صيغة أخرى لـ Switch حيث يمكن أن تأخذ case أكثر من قيمة واحدة، مثل طباعة في حالة أن $a يساوي 1 أو 2 أو 3، وهذه الصورة تكافئ استخدام المعامل || الذي يعني OR."
+   ]
+  },
+  {
+   "heading": "صفحة إدخال مصطلح Add_Term.php",
+   "page": 85,
+   "body": [
+    "صفحة إدخال المصطلح تتضمن واجهة تحتوي مربعات نصوص (Text Boxes) لبيانات المصطلح: اسم المصطلح ونوعه وتاريخ إدخاله وغيرها من بيانات جدول المصطلحات.",
+    "ومن خصائص مربع النص: اسم المربع (name) المعبر عن القيمة المطلوب إدخالها، واسم الصفحة التي يتم الانتقال إليها عند الضغط على الزر (action)، ونوع مربع النص، وخاصية العرض، ويُستخدم عنصر التحكم input لإنشاء مربع نص على نافذة مستعرض الإنترنت.",
+    "ويوضع زر إضافة المصطلح الذي عند الضغط عليه يُنفَّذ الكود الخاص بإدراج بيانات المصطلح في قاعدة البيانات."
+   ]
+  },
+  {
+   "heading": "الوسائط المتعددة والتعامل مع المعلومات الإلكترونية",
+   "page": 45,
+   "body": [
+    "من أهداف الوحدة: أن يوظف الطالب التطبيقات المناسبة في معالجة عناصر الوسائط المتعددة (صوت – فيديو – صورة).",
+    "وأن يمارس مهارات التعامل مع المعلومات الإلكترونية: تحديد المعلومات، وتقييمها، وانتقاءها، وتنظيمها، وأن يوظف مصادر المعلومات الإلكترونية المرتبطة بمشروع محدد في تنفيذ المشروع."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 100,
+   "body": [
+    "تعلمنا متطلبات الاتصال بقاعدة البيانات الأربعة: اسم جهاز الخادم واسم المستخدم وكلمة المرور واسم قاعدة البيانات، والمتغيرات المستخدمة في صفحة Connection.php والدالة mysql_connect وشرط التحقق من الاتصال.",
+    "وتعلمنا معاملات المقارنة مثل ==، والمعاملات المنطقية || و && و !، وجملة الشرط IF Condition وصورها، وجملة Switch وحالاتها Default و Exit وصيغة case المتعددة.",
+    "وتعلمنا تصميم واجهة صفحة إدخال المصطلح ومربعات النصوص وخصائصها وزر الإضافة، وأهداف الوحدة في معالجة عناصر الوسائط المتعددة ومهارات التعامل مع المعلومات الإلكترونية (تحديد – تقييم – انتقاء – تنظيم)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "كم عدد المتطلبات الأساسية للاتصال بقاعدة البيانات؟",
+   "options": [
+    "أربعة",
+    "اثنان",
+    "ثلاثة",
+    "خمسة"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "أربعة"
+  },
+  {
+   "type": "mcq",
+   "question": "من المتطلبات الأساسية للاتصال بقاعدة البيانات:",
+   "options": [
+    "اسم الموقع ولون الصفحة",
+    "اسم جهاز الخادم واسم المستخدم وكلمة المرور واسم قاعدة البيانات",
+    "عدد الجداول وحجم الملف",
+    "اسم المستخدم فقط"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "اسم جهاز الخادم واسم المستخدم وكلمة المرور واسم قاعدة البيانات"
+  },
+  {
+   "type": "mcq",
+   "question": "كود صفحة الاتصال بقاعدة البيانات يبدأ بـ:",
+   "options": [
+    "<html>",
+    "<body>",
+    "<?php",
+    "<?xml"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "<?php"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم مستخدم MySQL الذي يُخصص للمتغير $username في الكتاب:",
+   "options": [
+    "admin",
+    "user",
+    "mysql",
+    "root"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "root"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم قاعدة بيانات المشروع في صفحة الاتصال:",
+   "options": [
+    "dbdictionary",
+    "terms",
+    "localhost",
+    "root"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "dbdictionary"
+  },
+  {
+   "type": "mcq",
+   "question": "اسم الخادم المضيف لقاعدة البيانات في صفحة الاتصال:",
+   "options": [
+    "dbdictionary",
+    "localhost",
+    "root",
+    "server"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "localhost"
+  },
+  {
+   "type": "mcq",
+   "question": "الدالة التي تُستخدم لفتح الاتصال بقاعدة البيانات في الكتاب:",
+   "options": [
+    "mysql_select_db",
+    "mysql_query",
+    "mysql_connect",
+    "mysql_close"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "mysql_connect"
+  },
+  {
+   "type": "mcq",
+   "question": "كم معطى تحتاج إليه دالة mysql_connect؟",
+   "options": [
+    "معطى واحد",
+    "معطيين",
+    "أربعة معطيات",
+    "ثلاثة معطيات"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "ثلاثة معطيات"
+  },
+  {
+   "type": "mcq",
+   "question": "المعطيات الثلاثة لدالة mysql_connect هي:",
+   "options": [
+    "اسم جهاز الخادم واسم المستخدم وكلمة المرور",
+    "اسم قاعدة البيانات وعدد الجداول",
+    "اسم الموقع وعنوانه",
+    "اسم المستخدم فقط"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "اسم جهاز الخادم واسم المستخدم وكلمة المرور"
+  },
+  {
+   "type": "mcq",
+   "question": "كلمة المرور الافتراضية في صفحة الاتصال:",
+   "options": [
+    "root",
+    "فارغة \"\"",
+    "localhost",
+    "123456"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "فارغة \"\""
+  },
+  {
+   "type": "mcq",
+   "question": "لماذا نحتاج إلى تغيير كلمة المرور الافتراضية؟",
+   "options": [
+    "لأنها غير موجودة",
+    "لأنها تُبطئ الموقع",
+    "لأن ذلك سيُدرَس في مرحلة تأمين الموقع",
+    "لأنها تمنع الاتصال"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لأن ذلك سيُدرَس في مرحلة تأمين الموقع"
+  },
+  {
+   "type": "mcq",
+   "question": "المعامل == في PHP يُسمى:",
+   "options": [
+    "Operator",
+    "Default",
+    "Exit",
+    "Equal"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Equal"
+  },
+  {
+   "type": "mcq",
+   "question": "المعامل || يعني:",
+   "options": [
+    "أو OR",
+    "و AND",
+    "ليس NOT",
+    "يساوي =="
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "أو OR"
+  },
+  {
+   "type": "mcq",
+   "question": "المعامل && يعني:",
+   "options": [
+    "أو OR",
+    "و AND",
+    "ليس NOT",
+    "أكبر من"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "و AND"
+  },
+  {
+   "type": "mcq",
+   "question": "المعامل ! يعني:",
+   "options": [
+    "أو OR",
+    "و AND",
+    "ليس NOT",
+    "يساوي"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "ليس NOT"
+  },
+  {
+   "type": "mcq",
+   "question": "الناتج X && Y يكون True:",
+   "options": [
+    "إذا كان أحدهما True فقط",
+    "إذا كان أحدهما False",
+    "دائمًا",
+    "إذا كان المتغيران True"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "إذا كان المتغيران True"
+  },
+  {
+   "type": "mcq",
+   "question": "الناتج X || Y يكون True:",
+   "options": [
+    "إذا كان أحدهما True",
+    "إذا كان الاثنان False",
+    "إذا كان الاثنان True فقط",
+    "دائمًا False"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "إذا كان أحدهما True"
+  },
+  {
+   "type": "mcq",
+   "question": "جملة الشرط IF Condition تُمكّن المطور من:",
+   "options": [
+    "حذف قاعدة البيانات",
+    "وضع شرط معين واختباره وتنفيذ كود حسب النتيجة",
+    "طباعة الصور",
+    "إغلاق الخادم"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "وضع شرط معين واختباره وتنفيذ كود حسب النتيجة"
+  },
+  {
+   "type": "mcq",
+   "question": "أبسط صورة لجملة الشرط هي:",
+   "options": [
+    "Switch (Condition)",
+    "For (Condition)",
+    "If (Logical Condition) { الكود }",
+    "While (Condition)"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "If (Logical Condition) { الكود }"
+  },
+  {
+   "type": "mcq",
+   "question": "من أمثلة التعبير الشرطي في الكتاب:",
+   "options": [
+    "Print > 50",
+    "Echo > 50",
+    "Database > 50",
+    "Degree > 50"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Degree > 50"
+  },
+  {
+   "type": "mcq",
+   "question": "علامة = داخل الكود في PHP تمثل:",
+   "options": [
+    "معامل تخصيص",
+    "معامل منطقي Equal",
+    "نهاية الجملة",
+    "بداية المتغير"
+   ],
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "معامل تخصيص"
+  },
+  {
+   "type": "mcq",
+   "question": "كل جملة في لغة PHP تنتهي بـ:",
+   "options": [
+    "نقطة .",
+    "فاصلة منقوطة ;",
+    "قوس }",
+    "شرطة -"
+   ],
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "فاصلة منقوطة ;"
+  },
+  {
+   "type": "mcq",
+   "question": "جملة Switch تُستخدم لـ:",
+   "options": [
+    "طباعة الصور",
+    "فتح الاتصال بقاعدة البيانات",
+    "اختبار عدة شروط ينفَّذ عند كل منها كود معين",
+    "إنشاء مجلد"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "اختبار عدة شروط ينفَّذ عند كل منها كود معين"
+  },
+  {
+   "type": "mcq",
+   "question": "الحالة التي تُنفَّذ في نهاية جملة Switch إذا لم يتحقق أي شرط:",
+   "options": [
+    "Exit",
+    "Echo",
+    "Case",
+    "Default"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Default"
+  },
+  {
+   "type": "mcq",
+   "question": "الأمر الذي يمكن استخدامه للخروج من تنفيذ جملة Switch:",
+   "options": [
+    "Exit",
+    "Print",
+    "Include",
+    "Require"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Exit"
+  },
+  {
+   "type": "mcq",
+   "question": "الصيغة التي تأخذ فيها case أكثر من قيمة واحدة تكافئ استخدام المعامل:",
+   "options": [
+    "&& الذي يعني AND",
+    "|| الذي يعني OR",
+    "! الذي يعني NOT",
+    "== الذي يعني Equal"
+   ],
+   "explanation": "من ص٨١.",
+   "source_pages": "صفحة 81",
+   "book_page": 81,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "|| الذي يعني OR"
+  },
+  {
+   "type": "mcq",
+   "question": "عنصر التحكم input في صفحة إدخال المصطلح يُستخدم لـ:",
+   "options": [
+    "إدراج صورة",
+    "حذف الجدول",
+    "إنشاء مربع نص على نافذة مستعرض الإنترنت",
+    "تشغيل الخادم"
+   ],
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "إنشاء مربع نص على نافذة مستعرض الإنترنت"
+  },
+  {
+   "type": "mcq",
+   "question": "من خصائص مربع النص في صفحة إدخال المصطلح:",
+   "options": [
+    "لون الخلفية فقط",
+    "حجم الملف",
+    "اسم قاعدة البيانات",
+    "اسم المربع name واسم الصفحة التي يتم الانتقال إليها action"
+   ],
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "اسم المربع name واسم الصفحة التي يتم الانتقال إليها action"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة الاتصال بقاعدة البيانات تُستدعى في كل صفحة تقوم بالتحديث في قاعدة البيانات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "اسم مستخدم MySQL في الكتاب هو admin.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: $username = \"root\".",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "اسم قاعدة بيانات المشروع dbdictionary.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "دالة mysql_connect تحتاج إلى أربعة معطيات.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: ثلاثة معطيات: الخادم والمستخدم وكلمة المرور.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المعامل == في PHP يُستخدم للمقارنة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المعامل && يعني OR.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: && يعني AND، و|| يعني OR.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في جملة if إذا تحقق الشرط يُنفَّذ الكود الموجود بين القوسين.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "العلامة = في الكود معامل منطقي Equal.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: = معامل تخصيص، و== معامل منطقي Equal.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "جملة Switch تختبر عدة شروط في كل مرة يتحقق فيها شرط ينفَّذ كود معين.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في آخر حالة Default نضع كلمة Exit للخروج من جملة Switch.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "صفحة إدخال المصطلح تحتوي على مربعات نصوص لبيانات المصطلح وزر إضافة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "من أهداف الوحدة أن يوظف الطالب التطبيقات المناسبة في معالجة عناصر الوسائط المتعددة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من أهداف الوحدة ص٤٥.",
+   "source_pages": "صفحة 45",
+   "book_page": 45,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "عدد المتطلبات الأساسية للاتصال بقاعدة البيانات ...... متطلبات.",
+   "options": [],
+   "answers": [
+    "أربعة"
+   ],
+   "answer": "أربعة",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "كود صفحة الاتصال بقاعدة البيانات يبدأ بـ ...... .",
+   "options": [],
+   "answers": [
+    "<?php"
+   ],
+   "answer": "<?php",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "اسم مستخدم MySQL يُخصص للمتغير $...... .",
+   "options": [],
+   "answers": [
+    "username"
+   ],
+   "answer": "username",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "اسم قاعدة بيانات المشروع يُخصص للمتغير $database بالقيمة ...... .",
+   "options": [],
+   "answers": [
+    "dbdictionary"
+   ],
+   "answer": "dbdictionary",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "اسم الخادم المضيف لقاعدة البيانات هو ...... .",
+   "options": [],
+   "answers": [
+    "localhost"
+   ],
+   "answer": "localhost",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الدالة ...... تُستخدم لفتح الاتصال بقاعدة البيانات.",
+   "options": [],
+   "answers": [
+    "mysql_connect"
+   ],
+   "answer": "mysql_connect",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المعامل ...... يعني OR.",
+   "options": [],
+   "answers": [
+    "||"
+   ],
+   "answer": "||",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "المعامل ...... يعني AND.",
+   "options": [],
+   "answers": [
+    "&&"
+   ],
+   "answer": "&&",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "كل جملة في PHP تنتهي بفاصلة ...... .",
+   "options": [],
+   "answers": [
+    "منقوطة"
+   ],
+   "answer": "منقوطة",
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "في جملة Switch الحالة الافتراضية تُسمى ...... .",
+   "options": [],
+   "answers": [
+    "Default"
+   ],
+   "answer": "Default",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الأمر ...... يُستخدم للخروج من جملة Switch.",
+   "options": [],
+   "answers": [
+    "Exit"
+   ],
+   "answer": "Exit",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "عنصر التحكم ...... يُستخدم لإنشاء مربع نص في صفحة الويب.",
+   "options": [],
+   "answers": [
+    "input"
+   ],
+   "answer": "input",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-ar-u1-l4-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر المتطلبات الأربعة الأساسية للاتصال بقاعدة البيانات والمتغيرات التي تُخصص لها في صفحة Connection.php.",
+   "options": [],
+   "correct_answer": "المتطلبات: اسم جهاز الخادم ويُخصص للمتغير $server = \"localhost\"، واسم المستخدم ويُخصص للمتغير $username = \"root\"، وكلمة المرور وتُخصص للمتغير $password = \"\"، واسم قاعدة البيانات ويُخصص للمتغير $database = \"dbdictionary\".",
+   "answer": "المتطلبات: اسم جهاز الخادم ويُخصص للمتغير $server = \"localhost\"، واسم المستخدم ويُخصص للمتغير $username = \"root\"، وكلمة المرور وتُخصص للمتغير $password = \"\"، واسم قاعدة البيانات ويُخصص للمتغير $database = \"dbdictionary\".",
+   "explanation": "من ص٧٠-٧١.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح عمل الكود $connect = mysql_connect(\"$server\",\"$username\",\"$password\") وما الذي نتحقق منه بعده.",
+   "options": [],
+   "correct_answer": "الكود يخصص ناتج تنفيذ دالة mysql_connect إلى المتغير $connect، والدالة تحتاج إلى ثلاثة معطيات: اسم جهاز الخادم المضيف واسم المستخدم وكلمة المرور. وبعده نتحقق من صحة الاتصال بجملة if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }، فإذا تم التحقق نفّذ اختيار قاعدة البيانات، وإلا اطبع رسالة.",
+   "answer": "الكود يخصص ناتج تنفيذ دالة mysql_connect إلى المتغير $connect، والدالة تحتاج إلى ثلاثة معطيات: اسم جهاز الخادم المضيف واسم المستخدم وكلمة المرور. وبعده نتحقق من صحة الاتصال بجملة if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }، فإذا تم التحقق نفّذ اختيار قاعدة البيانات، وإلا اطبع رسالة.",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر المعاملات المنطقية في PHP ومعنى كل منها وناتج استخدامها.",
+   "options": [],
+   "correct_answer": "المعاملات: || يعني OR، و&& يعني AND، و! يعني NOT. الناتج: X && Y تكون True فقط إذا كان المتغيران True، وX || Y تكون True إذا كان أحدهما True، و!X تعكس قيمة المتغير.",
+   "answer": "المعاملات: || يعني OR، و&& يعني AND، و! يعني NOT. الناتج: X && Y تكون True فقط إذا كان المتغيران True، وX || Y تكون True إذا كان أحدهما True، و!X تعكس قيمة المتغير.",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما جملة الشرط IF Condition؟ واذكر مثالًا من الكتاب.",
+   "options": [],
+   "correct_answer": "جملة تُمكّن المطور من وضع شرط معين واختباره، فإذا كان ناتج الشرط صحيحًا ينفَّذ كود معين وإذا لم يكن صحيحًا ينفَّذ كود آخر، وصورتها: If (Logical Condition) { الكود }. ومثالها: $A=\"First\"; If ($A==\"First\") { Echo \"أنت الأول\" } فتُطبع العبارة إذا كانت قيمة المتغير تساوي \"First\".",
+   "answer": "جملة تُمكّن المطور من وضع شرط معين واختباره، فإذا كان ناتج الشرط صحيحًا ينفَّذ كود معين وإذا لم يكن صحيحًا ينفَّذ كود آخر، وصورتها: If (Logical Condition) { الكود }. ومثالها: $A=\"First\"; If ($A==\"First\") { Echo \"أنت الأول\" } فتُطبع العبارة إذا كانت قيمة المتغير تساوي \"First\".",
+   "explanation": "من ص٧٥-٧٦.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح جملة Switch وكيفية الخروج منها.",
+   "options": [],
+   "correct_answer": "جملة Switch تختبر عدة شروط، وفي كل مرة يتحقق شرط ما ينفَّذ كود معين، مثل اختبار قيمة متغير: إذا كانت \"أثنين\" كود، وإذا كانت \"ثلاثة\" كود آخر، وفي آخر الكود الحالة الافتراضية Default. ويمكن الخروج من تنفيذ الجملة بأمر Exit، فمثلًا في آخر حالة Default نضع كلمة Exit وإلا سيُقبل تنفيذ الافتراضي.",
+   "answer": "جملة Switch تختبر عدة شروط، وفي كل مرة يتحقق شرط ما ينفَّذ كود معين، مثل اختبار قيمة متغير: إذا كانت \"أثنين\" كود، وإذا كانت \"ثلاثة\" كود آخر، وفي آخر الكود الحالة الافتراضية Default. ويمكن الخروج من تنفيذ الجملة بأمر Exit، فمثلًا في آخر حالة Default نضع كلمة Exit وإلا سيُقبل تنفيذ الافتراضي.",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح صيغة case المتعددة القيم في Switch وبماذا تكافئ.",
+   "options": [],
+   "correct_answer": "هي صيغة أخرى لـ Switch يمكن أن تأخذ فيها case أكثر من قيمة واحدة، مثل طباعة في حالة أن $a يساوي 1 أو 2 أو 3، وهذه الصورة تكافئ استخدام المعامل || الذي يعني OR.",
+   "answer": "هي صيغة أخرى لـ Switch يمكن أن تأخذ فيها case أكثر من قيمة واحدة، مثل طباعة في حالة أن $a يساوي 1 أو 2 أو 3، وهذه الصورة تكافئ استخدام المعامل || الذي يعني OR.",
+   "explanation": "من ص٨١.",
+   "source_pages": "صفحة 81",
+   "book_page": 81,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "صف واجهة صفحة إدخال المصطلح Add_Term.php وخصائص مربعات النصوص فيها.",
+   "options": [],
+   "correct_answer": "تحتوي على مربعات نصوص لبيانات المصطلح (اسم المصطلح ونوعه وتاريخ إدخاله…) وعنصر التحكم input لإنشاء مربع النص، ومن خصائصه: اسم المربع name المعبر عن القيمة المطلوب إدخالها، واسم الصفحة التي يتم الانتقال إليها عند الضغط على الزر action، ونوع مربع النص، وخاصية العرض، ثم زر إضافة المصطلح الذي عند الضغط عليه يُنفَّذ كود إدراج البيانات في قاعدة البيانات.",
+   "answer": "تحتوي على مربعات نصوص لبيانات المصطلح (اسم المصطلح ونوعه وتاريخ إدخاله…) وعنصر التحكم input لإنشاء مربع النص، ومن خصائصه: اسم المربع name المعبر عن القيمة المطلوب إدخالها، واسم الصفحة التي يتم الانتقال إليها عند الضغط على الزر action، ونوع مربع النص، وخاصية العرض، ثم زر إضافة المصطلح الذي عند الضغط عليه يُنفَّذ كود إدراج البيانات في قاعدة البيانات.",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر مهارات التعامل مع المعلومات الإلكترونية الواردة في أهداف الوحدة، وكيف يوظفها الطالب في مشروعه.",
+   "options": [],
+   "correct_answer": "المهارات: تحديد المعلومات، وتقييمها، وانتقاءها، وتنظيمها. ويوظفها الطالب في تنفيذ مشروعه من خلال تحديد المصطلحات ومعلوماتها، وتقييم مصادر المعلومات الإلكترونية المرتبطة بالمشروع من حيث الدقة والمصداقية، وانتقاء ما يصلح منها، وتنظيمها في جدول المصطلحات بقاعدة البيانات وصفحات الموقع.",
+   "answer": "المهارات: تحديد المعلومات، وتقييمها، وانتقاءها، وتنظيمها. ويوظفها الطالب في تنفيذ مشروعه من خلال تحديد المصطلحات ومعلوماتها، وتقييم مصادر المعلومات الإلكترونية المرتبطة بالمشروع من حيث الدقة والمصداقية، وانتقاء ما يصلح منها، وتنظيمها في جدول المصطلحات بقاعدة البيانات وصفحات الموقع.",
+   "explanation": "من أهداف الوحدة ص٤٥.",
+   "source_pages": "صفحة 45",
+   "book_page": 45,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-ar-u1-l4-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict2-ar-u1-l4-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الدالة التي تُستخدم لفتح الاتصال بقاعدة البيانات في الكتاب:",
+      "options": [
+       "mysql_close",
+       "mysql_select_db",
+       "mysql_connect",
+       "mysql_query"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "mysql_connect"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعطيات الثلاثة لدالة mysql_connect هي:",
+      "options": [
+       "اسم جهاز الخادم واسم المستخدم وكلمة المرور",
+       "اسم المستخدم فقط",
+       "اسم قاعدة البيانات وعدد الجداول",
+       "اسم الموقع وعنوانه"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "اسم جهاز الخادم واسم المستخدم وكلمة المرور"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كم معطى تحتاج إليه دالة mysql_connect؟",
+      "options": [
+       "ثلاثة معطيات",
+       "معطى واحد",
+       "معطيين",
+       "أربعة معطيات"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "ثلاثة معطيات"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعامل == في PHP يُسمى:",
+      "options": [
+       "Default",
+       "Operator",
+       "Exit",
+       "Equal"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Equal"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة الاتصال بقاعدة البيانات تُستدعى في كل صفحة تقوم بالتحديث في قاعدة البيانات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "عدد المتطلبات الأساسية للاتصال بقاعدة البيانات ...... متطلبات.",
+      "options": [],
+      "answers": [
+       "أربعة"
+      ],
+      "answer": "أربعة",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كلمة المرور الافتراضية في صفحة الاتصال:",
+      "options": [
+       "فارغة \"\"",
+       "localhost",
+       "root",
+       "123456"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "فارغة \"\""
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كم عدد المتطلبات الأساسية للاتصال بقاعدة البيانات؟",
+      "options": [
+       "أربعة",
+       "اثنان",
+       "خمسة",
+       "ثلاثة"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "أربعة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر المتطلبات الأربعة الأساسية للاتصال بقاعدة البيانات والمتغيرات التي تُخصص لها في صفحة Connection.php.",
+      "options": [],
+      "correct_answer": "المتطلبات: اسم جهاز الخادم ويُخصص للمتغير $server = \"localhost\"، واسم المستخدم ويُخصص للمتغير $username = \"root\"، وكلمة المرور وتُخصص للمتغير $password = \"\"، واسم قاعدة البيانات ويُخصص للمتغير $database = \"dbdictionary\".",
+      "answer": "المتطلبات: اسم جهاز الخادم ويُخصص للمتغير $server = \"localhost\"، واسم المستخدم ويُخصص للمتغير $username = \"root\"، وكلمة المرور وتُخصص للمتغير $password = \"\"، واسم قاعدة البيانات ويُخصص للمتغير $database = \"dbdictionary\".",
+      "explanation": "من ص٧٠-٧١.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "لماذا نحتاج إلى تغيير كلمة المرور الافتراضية؟",
+      "options": [
+       "لأنها تمنع الاتصال",
+       "لأن ذلك سيُدرَس في مرحلة تأمين الموقع",
+       "لأنها تُبطئ الموقع",
+       "لأنها غير موجودة"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لأن ذلك سيُدرَس في مرحلة تأمين الموقع"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l4-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعامل || يعني:",
+      "options": [
+       "ليس NOT",
+       "و AND",
+       "أو OR",
+       "يساوي =="
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "أو OR"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من المتطلبات الأساسية للاتصال بقاعدة البيانات:",
+      "options": [
+       "اسم الموقع ولون الصفحة",
+       "اسم المستخدم فقط",
+       "عدد الجداول وحجم الملف",
+       "اسم جهاز الخادم واسم المستخدم وكلمة المرور واسم قاعدة البيانات"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "اسم جهاز الخادم واسم المستخدم وكلمة المرور واسم قاعدة البيانات"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعامل && يعني:",
+      "options": [
+       "و AND",
+       "أو OR",
+       "أكبر من",
+       "ليس NOT"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "و AND"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الناتج X || Y يكون True:",
+      "options": [
+       "إذا كان أحدهما True",
+       "دائمًا False",
+       "إذا كان الاثنان False",
+       "إذا كان الاثنان True فقط"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "إذا كان أحدهما True"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح عمل الكود $connect = mysql_connect(\"$server\",\"$username\",\"$password\") وما الذي نتحقق منه بعده.",
+      "options": [],
+      "correct_answer": "الكود يخصص ناتج تنفيذ دالة mysql_connect إلى المتغير $connect، والدالة تحتاج إلى ثلاثة معطيات: اسم جهاز الخادم المضيف واسم المستخدم وكلمة المرور. وبعده نتحقق من صحة الاتصال بجملة if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }، فإذا تم التحقق نفّذ اختيار قاعدة البيانات، وإلا اطبع رسالة.",
+      "answer": "الكود يخصص ناتج تنفيذ دالة mysql_connect إلى المتغير $connect، والدالة تحتاج إلى ثلاثة معطيات: اسم جهاز الخادم المضيف واسم المستخدم وكلمة المرور. وبعده نتحقق من صحة الاتصال بجملة if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }، فإذا تم التحقق نفّذ اختيار قاعدة البيانات، وإلا اطبع رسالة.",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "اسم مستخدم MySQL في الكتاب هو admin.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: $username = \"root\".",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الناتج X && Y يكون True:",
+      "options": [
+       "إذا كان أحدهما True فقط",
+       "دائمًا",
+       "إذا كان أحدهما False",
+       "إذا كان المتغيران True"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "إذا كان المتغيران True"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "جملة الشرط IF Condition تُمكّن المطور من:",
+      "options": [
+       "حذف قاعدة البيانات",
+       "طباعة الصور",
+       "إغلاق الخادم",
+       "وضع شرط معين واختباره وتنفيذ كود حسب النتيجة"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "وضع شرط معين واختباره وتنفيذ كود حسب النتيجة"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "كود صفحة الاتصال بقاعدة البيانات يبدأ بـ ...... .",
+      "options": [],
+      "answers": [
+       "<?php"
+      ],
+      "answer": "<?php",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "المعامل ! يعني:",
+      "options": [
+       "أو OR",
+       "و AND",
+       "ليس NOT",
+       "يساوي"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "ليس NOT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l4-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كود صفحة الاتصال بقاعدة البيانات يبدأ بـ:",
+      "options": [
+       "<?xml",
+       "<html>",
+       "<body>",
+       "<?php"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "<?php"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "علامة = داخل الكود في PHP تمثل:",
+      "options": [
+       "معامل تخصيص",
+       "معامل منطقي Equal",
+       "نهاية الجملة",
+       "بداية المتغير"
+      ],
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "معامل تخصيص"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من أمثلة التعبير الشرطي في الكتاب:",
+      "options": [
+       "Degree > 50",
+       "Echo > 50",
+       "Database > 50",
+       "Print > 50"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Degree > 50"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "جملة Switch تُستخدم لـ:",
+      "options": [
+       "فتح الاتصال بقاعدة البيانات",
+       "طباعة الصور",
+       "إنشاء مجلد",
+       "اختبار عدة شروط ينفَّذ عند كل منها كود معين"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "اختبار عدة شروط ينفَّذ عند كل منها كود معين"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الحالة التي تُنفَّذ في نهاية جملة Switch إذا لم يتحقق أي شرط:",
+      "options": [
+       "Case",
+       "Exit",
+       "Default",
+       "Echo"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Default"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "اسم مستخدم MySQL يُخصص للمتغير $...... .",
+      "options": [],
+      "answers": [
+       "username"
+      ],
+      "answer": "username",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "اسم قاعدة بيانات المشروع dbdictionary.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر المعاملات المنطقية في PHP ومعنى كل منها وناتج استخدامها.",
+      "options": [],
+      "correct_answer": "المعاملات: || يعني OR، و&& يعني AND، و! يعني NOT. الناتج: X && Y تكون True فقط إذا كان المتغيران True، وX || Y تكون True إذا كان أحدهما True، و!X تعكس قيمة المتغير.",
+      "answer": "المعاملات: || يعني OR، و&& يعني AND، و! يعني NOT. الناتج: X && Y تكون True فقط إذا كان المتغيران True، وX || Y تكون True إذا كان أحدهما True، و!X تعكس قيمة المتغير.",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أبسط صورة لجملة الشرط هي:",
+      "options": [
+       "While (Condition)",
+       "For (Condition)",
+       "Switch (Condition)",
+       "If (Logical Condition) { الكود }"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "If (Logical Condition) { الكود }"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كل جملة في لغة PHP تنتهي بـ:",
+      "options": [
+       "شرطة -",
+       "نقطة .",
+       "قوس }",
+       "فاصلة منقوطة ;"
+      ],
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "فاصلة منقوطة ;"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l4-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما جملة الشرط IF Condition؟ واذكر مثالًا من الكتاب.",
+      "options": [],
+      "correct_answer": "جملة تُمكّن المطور من وضع شرط معين واختباره، فإذا كان ناتج الشرط صحيحًا ينفَّذ كود معين وإذا لم يكن صحيحًا ينفَّذ كود آخر، وصورتها: If (Logical Condition) { الكود }. ومثالها: $A=\"First\"; If ($A==\"First\") { Echo \"أنت الأول\" } فتُطبع العبارة إذا كانت قيمة المتغير تساوي \"First\".",
+      "answer": "جملة تُمكّن المطور من وضع شرط معين واختباره، فإذا كان ناتج الشرط صحيحًا ينفَّذ كود معين وإذا لم يكن صحيحًا ينفَّذ كود آخر، وصورتها: If (Logical Condition) { الكود }. ومثالها: $A=\"First\"; If ($A==\"First\") { Echo \"أنت الأول\" } فتُطبع العبارة إذا كانت قيمة المتغير تساوي \"First\".",
+      "explanation": "من ص٧٥-٧٦.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الصيغة التي تأخذ فيها case أكثر من قيمة واحدة تكافئ استخدام المعامل:",
+      "options": [
+       "&& الذي يعني AND",
+       "! الذي يعني NOT",
+       "== الذي يعني Equal",
+       "|| الذي يعني OR"
+      ],
+      "explanation": "من ص٨١.",
+      "source_pages": "صفحة 81",
+      "book_page": 81,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "|| الذي يعني OR"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في جملة if إذا تحقق الشرط يُنفَّذ الكود الموجود بين القوسين.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "عنصر التحكم input في صفحة إدخال المصطلح يُستخدم لـ:",
+      "options": [
+       "إدراج صورة",
+       "تشغيل الخادم",
+       "حذف الجدول",
+       "إنشاء مربع نص على نافذة مستعرض الإنترنت"
+      ],
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "إنشاء مربع نص على نافذة مستعرض الإنترنت"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الأمر الذي يمكن استخدامه للخروج من تنفيذ جملة Switch:",
+      "options": [
+       "Print",
+       "Include",
+       "Require",
+       "Exit"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Exit"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "العلامة = في الكود معامل منطقي Equal.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: = معامل تخصيص، و== معامل منطقي Equal.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "اسم قاعدة بيانات المشروع يُخصص للمتغير $database بالقيمة ...... .",
+      "options": [],
+      "answers": [
+       "dbdictionary"
+      ],
+      "answer": "dbdictionary",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من خصائص مربع النص في صفحة إدخال المصطلح:",
+      "options": [
+       "حجم الملف",
+       "اسم قاعدة البيانات",
+       "اسم المربع name واسم الصفحة التي يتم الانتقال إليها action",
+       "لون الخلفية فقط"
+      ],
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "اسم المربع name واسم الصفحة التي يتم الانتقال إليها action"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم مستخدم MySQL الذي يُخصص للمتغير $username في الكتاب:",
+      "options": [
+       "mysql",
+       "root",
+       "user",
+       "admin"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "root"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "دالة mysql_connect تحتاج إلى أربعة معطيات.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: ثلاثة معطيات: الخادم والمستخدم وكلمة المرور.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l4-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "جملة Switch تختبر عدة شروط في كل مرة يتحقق فيها شرط ينفَّذ كود معين.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح جملة Switch وكيفية الخروج منها.",
+      "options": [],
+      "correct_answer": "جملة Switch تختبر عدة شروط، وفي كل مرة يتحقق شرط ما ينفَّذ كود معين، مثل اختبار قيمة متغير: إذا كانت \"أثنين\" كود، وإذا كانت \"ثلاثة\" كود آخر، وفي آخر الكود الحالة الافتراضية Default. ويمكن الخروج من تنفيذ الجملة بأمر Exit، فمثلًا في آخر حالة Default نضع كلمة Exit وإلا سيُقبل تنفيذ الافتراضي.",
+      "answer": "جملة Switch تختبر عدة شروط، وفي كل مرة يتحقق شرط ما ينفَّذ كود معين، مثل اختبار قيمة متغير: إذا كانت \"أثنين\" كود، وإذا كانت \"ثلاثة\" كود آخر، وفي آخر الكود الحالة الافتراضية Default. ويمكن الخروج من تنفيذ الجملة بأمر Exit، فمثلًا في آخر حالة Default نضع كلمة Exit وإلا سيُقبل تنفيذ الافتراضي.",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المعامل == في PHP يُستخدم للمقارنة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المعامل ...... يعني OR.",
+      "options": [],
+      "answers": [
+       "||"
+      ],
+      "answer": "||",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم قاعدة بيانات المشروع في صفحة الاتصال:",
+      "options": [
+       "dbdictionary",
+       "terms",
+       "root",
+       "localhost"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "dbdictionary"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "المعامل ...... يعني AND.",
+      "options": [],
+      "answers": [
+       "&&"
+      ],
+      "answer": "&&",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "صفحة إدخال المصطلح تحتوي على مربعات نصوص لبيانات المصطلح وزر إضافة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "اسم الخادم المضيف لقاعدة البيانات هو ...... .",
+      "options": [],
+      "answers": [
+       "localhost"
+      ],
+      "answer": "localhost",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في آخر حالة Default نضع كلمة Exit للخروج من جملة Switch.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "من أهداف الوحدة أن يوظف الطالب التطبيقات المناسبة في معالجة عناصر الوسائط المتعددة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من أهداف الوحدة ص٤٥.",
+      "source_pages": "صفحة 45",
+      "book_page": 45,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-ar-u1-l4-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — صفحة الاتصال والجمل الشرطية والوسائط المتعددة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-ar-u1-l4-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "في جملة Switch الحالة الافتراضية تُسمى ...... .",
+      "options": [],
+      "answers": [
+       "Default"
+      ],
+      "answer": "Default",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر مهارات التعامل مع المعلومات الإلكترونية الواردة في أهداف الوحدة، وكيف يوظفها الطالب في مشروعه.",
+      "options": [],
+      "correct_answer": "المهارات: تحديد المعلومات، وتقييمها، وانتقاءها، وتنظيمها. ويوظفها الطالب في تنفيذ مشروعه من خلال تحديد المصطلحات ومعلوماتها، وتقييم مصادر المعلومات الإلكترونية المرتبطة بالمشروع من حيث الدقة والمصداقية، وانتقاء ما يصلح منها، وتنظيمها في جدول المصطلحات بقاعدة البيانات وصفحات الموقع.",
+      "answer": "المهارات: تحديد المعلومات، وتقييمها، وانتقاءها، وتنظيمها. ويوظفها الطالب في تنفيذ مشروعه من خلال تحديد المصطلحات ومعلوماتها، وتقييم مصادر المعلومات الإلكترونية المرتبطة بالمشروع من حيث الدقة والمصداقية، وانتقاء ما يصلح منها، وتنظيمها في جدول المصطلحات بقاعدة البيانات وصفحات الموقع.",
+      "explanation": "من أهداف الوحدة ص٤٥.",
+      "source_pages": "صفحة 45",
+      "book_page": 45,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "كل جملة في PHP تنتهي بفاصلة ...... .",
+      "options": [],
+      "answers": [
+       "منقوطة"
+      ],
+      "answer": "منقوطة",
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المعامل && يعني OR.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: && يعني AND، و|| يعني OR.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الأمر ...... يُستخدم للخروج من جملة Switch.",
+      "options": [],
+      "answers": [
+       "Exit"
+      ],
+      "answer": "Exit",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "عنصر التحكم ...... يُستخدم لإنشاء مربع نص في صفحة الويب.",
+      "options": [],
+      "answers": [
+       "input"
+      ],
+      "answer": "input",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "صف واجهة صفحة إدخال المصطلح Add_Term.php وخصائص مربعات النصوص فيها.",
+      "options": [],
+      "correct_answer": "تحتوي على مربعات نصوص لبيانات المصطلح (اسم المصطلح ونوعه وتاريخ إدخاله…) وعنصر التحكم input لإنشاء مربع النص، ومن خصائصه: اسم المربع name المعبر عن القيمة المطلوب إدخالها، واسم الصفحة التي يتم الانتقال إليها عند الضغط على الزر action، ونوع مربع النص، وخاصية العرض، ثم زر إضافة المصطلح الذي عند الضغط عليه يُنفَّذ كود إدراج البيانات في قاعدة البيانات.",
+      "answer": "تحتوي على مربعات نصوص لبيانات المصطلح (اسم المصطلح ونوعه وتاريخ إدخاله…) وعنصر التحكم input لإنشاء مربع النص، ومن خصائصه: اسم المربع name المعبر عن القيمة المطلوب إدخالها، واسم الصفحة التي يتم الانتقال إليها عند الضغط على الزر action، ونوع مربع النص، وخاصية العرض، ثم زر إضافة المصطلح الذي عند الضغط عليه يُنفَّذ كود إدراج البيانات في قاعدة البيانات.",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح صيغة case المتعددة القيم في Switch وبماذا تكافئ.",
+      "options": [],
+      "correct_answer": "هي صيغة أخرى لـ Switch يمكن أن تأخذ فيها case أكثر من قيمة واحدة، مثل طباعة في حالة أن $a يساوي 1 أو 2 أو 3، وهذه الصورة تكافئ استخدام المعامل || الذي يعني OR.",
+      "answer": "هي صيغة أخرى لـ Switch يمكن أن تأخذ فيها case أكثر من قيمة واحدة، مثل طباعة في حالة أن $a يساوي 1 أو 2 أو 3، وهذه الصورة تكافئ استخدام المعامل || الذي يعني OR.",
+      "explanation": "من ص٨١.",
+      "source_pages": "صفحة 81",
+      "book_page": 81,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الدالة ...... تُستخدم لفتح الاتصال بقاعدة البيانات.",
+      "options": [],
+      "answers": [
+       "mysql_connect"
+      ],
+      "answer": "mysql_connect",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-ar-u1-l4-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "اسم الخادم المضيف لقاعدة البيانات في صفحة الاتصال:",
+      "options": [
+       "dbdictionary",
+       "localhost",
+       "root",
+       "server"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "localhost"
+     }
+    }
+   ]
+  }
+ ]
+}

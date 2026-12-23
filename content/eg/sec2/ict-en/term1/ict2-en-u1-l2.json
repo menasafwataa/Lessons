@@ -1,0 +1,2701 @@
+{
+ "format_version": "4.0",
+ "id": "ict2-en-u1-l2",
+ "unit": "u2",
+ "order": 2,
+ "type": "درس",
+ "title": "Requirements and Production Stages of the Project",
+ "concept": "Unit 2: the stages of producing the project and its pages, database concepts (records, fields, flat table, relational database), the primary and foreign keys, and the One To One and One To Many relations.",
+ "objectives": [
+  "propose simple projects employing ICT applications and services.",
+  "design a suitable database for the project.",
+  "list the stages of producing the project and its pages.",
+  "distinguish a record and a field and its properties.",
+  "assign the primary key and the foreign key.",
+  "differentiate the relations between tables."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/french/term1/ict2-en-u1-l2.json",
+ "page_book": 25,
+ "source_pages": [
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 25,
+   "body": [
+    "نتعلم في هذا الدرس مراحل إنتاج المشروع: تصميم صفحات الموقع، وإنشاء قاعدة البيانات، وإنشاء صفحات الموقع، وصفحات الموقع الثمانية والغرض من كل صفحة.",
+    "ونتعلم مفاهيم قواعد البيانات: Records و Fields وخصائصها (Field Name · Field Data Type: String/Numeric/Date · Field Size)، و Flat Table، و Relational Database، والمفتاح الأساسي Primary Key والمفتاح الأجنبي Foreign Key، والعلاقات One To One و One To Many."
+   ]
+  },
+  {
+   "heading": "The stages of producing the project and its pages",
+   "page": 26,
+   "body": [
+    "The project of producing the «Illustrated Dictionary of Computer Terms» passes through three basic stages: (1) designing the site pages, (2) creating the database tables, (3) creating the site pages; each stage includes several skills.",
+    "The site pages: the main page Index.php · the connection to the database page Connection.php · the header page Header.php · the add term page Add_Term.php · the search page Search_Term.php · the edit term page Edit_Term.php · the delete term page Del_Term.php · the help page Help.php.",
+    "The connection page Connection.php does not appear to the user; it is separated so that one line of code connects to the database and is called at the beginning of every page instead of repeating the whole connection code. The Header.php page contains the fixed parts (the banner image and the hyperlinks) and is called at the beginning of every page with one line of code."
+   ]
+  },
+  {
+   "heading": "Designing the site pages stage",
+   "page": 27,
+   "body": [
+    "It is the first stage of implementing the project: determining the web pages of the project, the name of each page, its purpose and content, and making a proposed vision for the components of the main page and the links used to move between the pages.",
+    "The main page Index.php is the page the user opens when loading the site, and from it he can move to the other pages of the site."
+   ]
+  },
+  {
+   "heading": "Database concepts: records and fields",
+   "page": 33,
+   "body": [
+    "Records: rows in a data table; each row represents a group of fields concerning one person only, or the data of an article, subject, product or other case, and consists of all the data of this person or case.",
+    "Fields: the field is the basic unit that the data table consists of, and it contains one data only for each record. Each field has properties: Field Name, Field Data Type which may be String (name and address), Numeric (degree and salary) or Date (date of birth), and Field Size which determines the number of positions and the number of digits allowed for a numeric field."
+   ]
+  },
+  {
+   "heading": "Flat Table and Relational Database",
+   "page": 34,
+   "body": [
+    "A database may consist of one table only containing all the required fields; in this case the table is called a Flat Table.",
+    "Usually we separate the fields that share a common factor and group them in one table, so the database contains more than one table; this requires creating relations that link the tables together to avoid repeating data or fields, and the database is then called a Relational Database."
+   ]
+  },
+  {
+   "heading": "Primary Key and Foreign Key",
+   "page": 35,
+   "body": [
+    "To guarantee the success of linking the database tables, a Primary Key field must be assigned to each table, in one of two ways: choosing one of the table fields provided that it never repeats even with a huge volume of data, or adding a new field that is coded and assigned as a primary key.",
+    "The field of the class leader code is called a Foreign Key because it is not of the nature of the table, so it is considered an intruding field, and the property Index No Duplicate is set on it."
+   ]
+  },
+  {
+   "heading": "Relations between tables: One To One and One To Many",
+   "page": 37,
+   "body": [
+    "The One To One relation between two tables: every row in the first table corresponds to one row only in the second table, like the «Teachers» table and the «Classes» table, where the teacher code field (Primary Key) in the teachers table is linked to the corresponding field, the class leader code (Foreign Key), in the classes table.",
+    "The One To Many relation: a relation linking two tables so that a row in the first table can be linked to several rows in the second table while the reverse is not true, like the «Class» table and the «Student» table: one class row corresponds to several students."
+   ]
+  },
+  {
+   "heading": "The project database",
+   "page": 44,
+   "body": [
+    "In the project of the Illustrated Dictionary of Computer Terms a database of one table was created for simplification, and the data is entered in the table terms using MySQL."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 44,
+   "body": [
+    "تعلمنا مراحل إنتاج المشروع الثلاث وصفحاته الثمانية ووظيفة كل صفحة.",
+    "وتعلمنا مفاهيم قواعد البيانات: Record و Field وخصائصه (الاسم والنوع String/Numeric/Date والحجم)، و Flat Table، و Relational Database.",
+    "وتعلمنا Primary Key وطريقتَي تعيينه، و Foreign Key، والعلاقتين One To One و One To Many، وأن قاعدة بيانات المشروع جدول واحد terms للتبسيط."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "How many basic stages does the project of producing the dictionary pass through?",
+   "options": [
+    "Three stages",
+    "Two stages",
+    "Four stages",
+    "Five stages"
+   ],
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Three stages"
+  },
+  {
+   "type": "mcq",
+   "question": "The first stage of producing the project is:",
+   "options": [
+    "creating the database tables",
+    "designing the site pages",
+    "creating the site pages",
+    "publishing the site"
+   ],
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "designing the site pages"
+  },
+  {
+   "type": "mcq",
+   "question": "The name of the main page of the site is:",
+   "options": [
+    "Header.php",
+    "Help.php",
+    "Index.php",
+    "Search_Term.php"
+   ],
+   "explanation": "من ص٢٨-٢٩.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Index.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The connection to the database page is named:",
+   "options": [
+    "Index.php",
+    "Edit_Term.php",
+    "Banner.php",
+    "Connection.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Connection.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page that contains the fixed parts and the hyperlinks of the site is:",
+   "options": [
+    "Header.php",
+    "Add_Term.php",
+    "Del_Term.php",
+    "Search_Term.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Header.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page used to add a new term is:",
+   "options": [
+    "Edit_Term.php",
+    "Add_Term.php",
+    "Del_Term.php",
+    "Help.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Add_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page used to search for terms in the database is:",
+   "options": [
+    "Add_Term.php",
+    "Header.php",
+    "Search_Term.php",
+    "Index.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Search_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page used to modify the data of a term is:",
+   "options": [
+    "Del_Term.php",
+    "Add_Term.php",
+    "Connection.php",
+    "Edit_Term.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Edit_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page used to delete the data of a term is:",
+   "options": [
+    "Del_Term.php",
+    "Edit_Term.php",
+    "Search_Term.php",
+    "Header.php"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Del_Term.php"
+  },
+  {
+   "type": "mcq",
+   "question": "The page of help about how to deal with the site is:",
+   "options": [
+    "Index.php",
+    "Help.php",
+    "Header.php",
+    "Add_Term.php"
+   ],
+   "explanation": "من ص٢٨.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Help.php"
+  },
+  {
+   "type": "mcq",
+   "question": "Why was the connection page Connection.php separated?",
+   "options": [
+    "Because it is a useless page",
+    "So that the user sees it always",
+    "So that one line of code is called at the beginning of every page instead of repeating the whole code",
+    "To delete the database"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "So that one line of code is called at the beginning of every page instead of repeating the whole code"
+  },
+  {
+   "type": "mcq",
+   "question": "The connection page:",
+   "options": [
+    "is the first page the user sees",
+    "contains the site images",
+    "contains the site links only",
+    "does not appear to the user"
+   ],
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "does not appear to the user"
+  },
+  {
+   "type": "mcq",
+   "question": "Records in a data table are:",
+   "options": [
+    "rows, each row represents the data of one person or one case",
+    "columns of the table",
+    "names of tables",
+    "names of databases"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "rows, each row represents the data of one person or one case"
+  },
+  {
+   "type": "mcq",
+   "question": "A field is:",
+   "options": [
+    "a whole row in the table",
+    "the basic unit that the data table consists of",
+    "a whole table",
+    "a whole database"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "the basic unit that the data table consists of"
+  },
+  {
+   "type": "mcq",
+   "question": "Among the properties of a field are:",
+   "options": [
+    "the colour and the font",
+    "the number of users",
+    "Field Name, Field Data Type and Field Size",
+    "the name of the database"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Field Name, Field Data Type and Field Size"
+  },
+  {
+   "type": "mcq",
+   "question": "The String data type is used with data such as:",
+   "options": [
+    "degree and salary",
+    "date of birth",
+    "number of students",
+    "name and address"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "name and address"
+  },
+  {
+   "type": "mcq",
+   "question": "The Numeric data type is used with data such as:",
+   "options": [
+    "degree and salary",
+    "name",
+    "address",
+    "date of birth"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "degree and salary"
+  },
+  {
+   "type": "mcq",
+   "question": "The Date data type is used with data such as:",
+   "options": [
+    "name",
+    "date of birth",
+    "address",
+    "salary"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "date of birth"
+  },
+  {
+   "type": "mcq",
+   "question": "Field Size:",
+   "options": [
+    "determines the colour of the field",
+    "determines the table name",
+    "determines the number of positions and digits allowed",
+    "determines the network type"
+   ],
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "determines the number of positions and digits allowed"
+  },
+  {
+   "type": "mcq",
+   "question": "A database consisting of one table only containing all the fields is called:",
+   "options": [
+    "Relational Database",
+    "Primary Key",
+    "Foreign Key",
+    "Flat Table"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Flat Table"
+  },
+  {
+   "type": "mcq",
+   "question": "A database containing more than one table linked by relations is called:",
+   "options": [
+    "Relational Database",
+    "Flat Table",
+    "Data Type",
+    "Field Size"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Relational Database"
+  },
+  {
+   "type": "mcq",
+   "question": "The purpose of creating relations between the database tables is:",
+   "options": [
+    "to increase file sizes",
+    "to avoid repeating data or fields",
+    "to delete the tables",
+    "to prevent searching"
+   ],
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "to avoid repeating data or fields"
+  },
+  {
+   "type": "mcq",
+   "question": "The Primary Key must be a field that:",
+   "options": [
+    "repeats in every row",
+    "is of Date type only",
+    "never repeats at all",
+    "is of String type only"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "never repeats at all"
+  },
+  {
+   "type": "mcq",
+   "question": "One of the ways of assigning the Primary Key is:",
+   "options": [
+    "deleting all the fields",
+    "using any repeated field",
+    "converting the table into an image",
+    "choosing one of the table fields or adding a new coded field"
+   ],
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "choosing one of the table fields or adding a new coded field"
+  },
+  {
+   "type": "mcq",
+   "question": "The Foreign Key is:",
+   "options": [
+    "a field that is not of the nature of the table and is considered intruding on it",
+    "a field repeated in every table",
+    "the name of the database",
+    "a type of data"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "a field that is not of the nature of the table and is considered intruding on it"
+  },
+  {
+   "type": "mcq",
+   "question": "The property set on the Foreign Key field is:",
+   "options": [
+    "a large Field Size",
+    "Index No Duplicate",
+    "Date Data Type",
+    "an Arabic Field Name"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Index No Duplicate"
+  },
+  {
+   "type": "mcq",
+   "question": "In the One To One relation between the teachers table and the classes table:",
+   "options": [
+    "every row corresponds to several rows",
+    "there is no link",
+    "every row in the first table corresponds to one row only in the second",
+    "every row corresponds to zero rows"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "every row in the first table corresponds to one row only in the second"
+  },
+  {
+   "type": "mcq",
+   "question": "In the One To Many relation between the class table and the student table:",
+   "options": [
+    "every student corresponds to several classes",
+    "there is no relation",
+    "every row corresponds to one row",
+    "one class row corresponds to several students"
+   ],
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "one class row corresponds to several students"
+  },
+  {
+   "type": "tf",
+   "question": "The dictionary project passes through three basic stages.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The main page of the site is named Help.php.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: Index.php is the main page, Help.php is the help page.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "Connection.php is called at the beginning of every page instead of repeating the connection code.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "Header.php contains the fixed parts and the links of the site.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "Del_Term.php is used to add a new term.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: Del_Term.php deletes, Add_Term.php adds.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "A Record is a column in the data table.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: a record is a row in the table.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "A field contains one data only for each record.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "A table containing all the fields in a one-table database is called a Flat Table.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "A Relational Database contains more than one table linked by relations.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The Primary Key may be a field that repeats in all rows.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: it must never repeat at all.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "In a One To Many relation a single row may be linked to several rows in the other table.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The database of the dictionary project was created from several linked tables.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: it was created from one table for simplification.",
+   "source_pages": "صفحة 44",
+   "book_page": 44,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The first stage in producing the project is designing the site ...... .",
+   "options": [],
+   "answers": [
+    "pages"
+   ],
+   "answer": "pages",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The second stage is creating the database ...... .",
+   "options": [],
+   "answers": [
+    "tables"
+   ],
+   "answer": "tables",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The file that displays the interface of the site when it is loaded is ...... .",
+   "options": [],
+   "answers": [
+    "Index.php"
+   ],
+   "answer": "Index.php",
+   "explanation": "من ص٢٨.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The file that holds the connection code to the database is ...... .",
+   "options": [],
+   "answers": [
+    "Connection.php"
+   ],
+   "answer": "Connection.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The file responsible for adding a new record to the terms table is ...... .",
+   "options": [],
+   "answers": [
+    "Add_Term.php"
+   ],
+   "answer": "Add_Term.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The file used to delete the data of a term from the database is ...... .",
+   "options": [],
+   "answers": [
+    "Del_Term.php"
+   ],
+   "answer": "Del_Term.php",
+   "explanation": "من ص٢٩.",
+   "source_pages": "صفحة 29",
+   "book_page": 29,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "Records are the ...... of the data table.",
+   "options": [],
+   "answers": [
+    "rows"
+   ],
+   "answer": "rows",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "A field is the basic ...... that the data table consists of.",
+   "options": [],
+   "answers": [
+    "unit"
+   ],
+   "answer": "unit",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "A database consisting of one table is called a ...... Table.",
+   "options": [],
+   "answers": [
+    "Flat"
+   ],
+   "answer": "Flat",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The ...... Key is a field that never repeats in the table.",
+   "options": [],
+   "answers": [
+    "Primary"
+   ],
+   "answer": "Primary",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The ...... Key is not of the nature of the table and is considered intruding on it.",
+   "options": [],
+   "answers": [
+    "Foreign"
+   ],
+   "answer": "Foreign",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "In the project the data is entered in the table terms using ...... .",
+   "options": [],
+   "answers": [
+    "MySQL"
+   ],
+   "answer": "MySQL",
+   "explanation": "من ص٤٤.",
+   "source_pages": "صفحة 44",
+   "book_page": 44,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l2-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the stages of producing the project «Illustrated Dictionary of Computer Terms».",
+   "options": [],
+   "correct_answer": "Three stages: (1) designing the site pages, in which the pages of the site, the name of each page, its purpose and content are determined, with a vision of the main page components and the links between pages; (2) creating the database tables; (3) creating the site pages. Each stage includes several skills.",
+   "answer": "Three stages: (1) designing the site pages, in which the pages of the site, the name of each page, its purpose and content are determined, with a vision of the main page components and the links between pages; (2) creating the database tables; (3) creating the site pages. Each stage includes several skills.",
+   "explanation": "من ص٢٦.",
+   "source_pages": "صفحة 26",
+   "book_page": 26,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the pages of the dictionary site and the purpose of each.",
+   "options": [],
+   "correct_answer": [
+    "Index.php: the main page opened by the user, from which he moves to the other pages.",
+    "Connection.php: connects to the database and does not appear to the user.",
+    "Header.php: the header with the banner and the hyperlinks.",
+    "Add_Term.php: adds a term and all its data to the terms table.",
+    "Search_Term.php: searches for a term in the database.",
+    "Edit_Term.php: modifies the data of a term.",
+    "Del_Term.php: deletes the data of a term.",
+    "Help.php: help about dealing with the site."
+   ],
+   "answer": [
+    "Index.php: the main page opened by the user, from which he moves to the other pages.",
+    "Connection.php: connects to the database and does not appear to the user.",
+    "Header.php: the header with the banner and the hyperlinks.",
+    "Add_Term.php: adds a term and all its data to the terms table.",
+    "Search_Term.php: searches for a term in the database.",
+    "Edit_Term.php: modifies the data of a term.",
+    "Del_Term.php: deletes the data of a term.",
+    "Help.php: help about dealing with the site."
+   ],
+   "explanation": "من ص٢٨-٣٠.",
+   "source_pages": "صفحة 28",
+   "book_page": 28,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Differentiate between a Record and a Field.",
+   "options": [],
+   "correct_answer": "A Record is a row in the data table representing a group of fields concerning one person or one case and consisting of all its data. A Field is the basic unit that the data table consists of, containing one data only for each record, and it has properties: Field Name, Field Data Type and Field Size.",
+   "answer": "A Record is a row in the data table representing a group of fields concerning one person or one case and consisting of all its data. A Field is the basic unit that the data table consists of, containing one data only for each record, and it has properties: Field Name, Field Data Type and Field Size.",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the field data types with an example for each.",
+   "options": [],
+   "correct_answer": "String: name and address · Numeric: degree and salary · Date: date of birth.",
+   "answer": "String: name and address · Numeric: degree and salary · Date: date of birth.",
+   "explanation": "من ص٣٣.",
+   "source_pages": "صفحة 33",
+   "book_page": 33,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "What is meant by Flat Table and Relational Database?",
+   "options": [],
+   "correct_answer": "Flat Table: a database consisting of one table only containing all the required fields. Relational Database: a database containing more than one table, which requires creating relations linking the tables to avoid repeating data or fields.",
+   "answer": "Flat Table: a database consisting of one table only containing all the required fields. Relational Database: a database containing more than one table, which requires creating relations linking the tables to avoid repeating data or fields.",
+   "explanation": "من ص٣٤.",
+   "source_pages": "صفحة 34",
+   "book_page": 34,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "What is the Primary Key? Mention two ways of assigning it.",
+   "options": [],
+   "correct_answer": "The Primary Key is a field assigned to each table to guarantee the success of linking the tables, and it must never repeat even with a huge volume of data. Two ways: choosing one of the table fields with this condition, or adding a new field that is coded and assigned as a primary key.",
+   "answer": "The Primary Key is a field assigned to each table to guarantee the success of linking the tables, and it must never repeat even with a huge volume of data. Two ways: choosing one of the table fields with this condition, or adding a new field that is coded and assigned as a primary key.",
+   "explanation": "من ص٣٥.",
+   "source_pages": "صفحة 35",
+   "book_page": 35,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Differentiate between the One To One and the One To Many relations with an example.",
+   "options": [],
+   "correct_answer": "One To One: every row in the first table corresponds to one row only in the second, like the teachers table and the classes table where the teacher code (Primary Key) is linked to the class leader code (Foreign Key). One To Many: a row in the first table can be linked to several rows in the second while the reverse is not true, like the class table and the student table where one class corresponds to several students.",
+   "answer": "One To One: every row in the first table corresponds to one row only in the second, like the teachers table and the classes table where the teacher code (Primary Key) is linked to the class leader code (Foreign Key). One To Many: a row in the first table can be linked to several rows in the second while the reverse is not true, like the class table and the student table where one class corresponds to several students.",
+   "explanation": "من ص٣٧.",
+   "source_pages": "صفحة 37",
+   "book_page": 37,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Why was the database of the project created from one table? What is its name?",
+   "options": [],
+   "correct_answer": "Because a database of one table was created for simplification in the project of the Illustrated Dictionary of Computer Terms; the table is named terms and the data is entered in it using MySQL.",
+   "answer": "Because a database of one table was created for simplification in the project of the Illustrated Dictionary of Computer Terms; the table is named terms and the data is entered in it using MySQL.",
+   "explanation": "من ص٤٤.",
+   "source_pages": "صفحة 44",
+   "book_page": 44,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l2-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict2-en-u1-l2-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page used to delete the data of a term is:",
+      "options": [
+       "Search_Term.php",
+       "Del_Term.php",
+       "Edit_Term.php",
+       "Header.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Del_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page used to search for terms in the database is:",
+      "options": [
+       "Search_Term.php",
+       "Index.php",
+       "Header.php",
+       "Add_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Search_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Why was the connection page Connection.php separated?",
+      "options": [
+       "Because it is a useless page",
+       "So that one line of code is called at the beginning of every page instead of repeating the whole code",
+       "To delete the database",
+       "So that the user sees it always"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "So that one line of code is called at the beginning of every page instead of repeating the whole code"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page of help about how to deal with the site is:",
+      "options": [
+       "Add_Term.php",
+       "Header.php",
+       "Help.php",
+       "Index.php"
+      ],
+      "explanation": "من ص٢٨.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Help.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The dictionary project passes through three basic stages.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page used to modify the data of a term is:",
+      "options": [
+       "Del_Term.php",
+       "Edit_Term.php",
+       "Connection.php",
+       "Add_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Edit_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "How many basic stages does the project of producing the dictionary pass through?",
+      "options": [
+       "Five stages",
+       "Three stages",
+       "Two stages",
+       "Four stages"
+      ],
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Three stages"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the stages of producing the project «Illustrated Dictionary of Computer Terms».",
+      "options": [],
+      "correct_answer": "Three stages: (1) designing the site pages, in which the pages of the site, the name of each page, its purpose and content are determined, with a vision of the main page components and the links between pages; (2) creating the database tables; (3) creating the site pages. Each stage includes several skills.",
+      "answer": "Three stages: (1) designing the site pages, in which the pages of the site, the name of each page, its purpose and content are determined, with a vision of the main page components and the links between pages; (2) creating the database tables; (3) creating the site pages. Each stage includes several skills.",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The first stage in producing the project is designing the site ...... .",
+      "options": [],
+      "answers": [
+       "pages"
+      ],
+      "answer": "pages",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The connection page:",
+      "options": [
+       "contains the site links only",
+       "contains the site images",
+       "does not appear to the user",
+       "is the first page the user sees"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "does not appear to the user"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l2-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The Numeric data type is used with data such as:",
+      "options": [
+       "address",
+       "name",
+       "date of birth",
+       "degree and salary"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "degree and salary"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Records in a data table are:",
+      "options": [
+       "names of tables",
+       "names of databases",
+       "columns of the table",
+       "rows, each row represents the data of one person or one case"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "rows, each row represents the data of one person or one case"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The String data type is used with data such as:",
+      "options": [
+       "name and address",
+       "date of birth",
+       "number of students",
+       "degree and salary"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "name and address"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The second stage is creating the database ...... .",
+      "options": [],
+      "answers": [
+       "tables"
+      ],
+      "answer": "tables",
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The Date data type is used with data such as:",
+      "options": [
+       "salary",
+       "date of birth",
+       "name",
+       "address"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "date of birth"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "A field is:",
+      "options": [
+       "a whole table",
+       "a whole database",
+       "the basic unit that the data table consists of",
+       "a whole row in the table"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "the basic unit that the data table consists of"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the pages of the dictionary site and the purpose of each.",
+      "options": [],
+      "correct_answer": [
+       "Index.php: the main page opened by the user, from which he moves to the other pages.",
+       "Connection.php: connects to the database and does not appear to the user.",
+       "Header.php: the header with the banner and the hyperlinks.",
+       "Add_Term.php: adds a term and all its data to the terms table.",
+       "Search_Term.php: searches for a term in the database.",
+       "Edit_Term.php: modifies the data of a term.",
+       "Del_Term.php: deletes the data of a term.",
+       "Help.php: help about dealing with the site."
+      ],
+      "answer": [
+       "Index.php: the main page opened by the user, from which he moves to the other pages.",
+       "Connection.php: connects to the database and does not appear to the user.",
+       "Header.php: the header with the banner and the hyperlinks.",
+       "Add_Term.php: adds a term and all its data to the terms table.",
+       "Search_Term.php: searches for a term in the database.",
+       "Edit_Term.php: modifies the data of a term.",
+       "Del_Term.php: deletes the data of a term.",
+       "Help.php: help about dealing with the site."
+      ],
+      "explanation": "من ص٢٨-٣٠.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The first stage of producing the project is:",
+      "options": [
+       "publishing the site",
+       "creating the site pages",
+       "designing the site pages",
+       "creating the database tables"
+      ],
+      "explanation": "من ص٢٦.",
+      "source_pages": "صفحة 26",
+      "book_page": 26,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "designing the site pages"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The main page of the site is named Help.php.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: Index.php is the main page, Help.php is the help page.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Among the properties of a field are:",
+      "options": [
+       "the number of users",
+       "Field Name, Field Data Type and Field Size",
+       "the colour and the font",
+       "the name of the database"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Field Name, Field Data Type and Field Size"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l2-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Field Size:",
+      "options": [
+       "determines the colour of the field",
+       "determines the table name",
+       "determines the number of positions and digits allowed",
+       "determines the network type"
+      ],
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "determines the number of positions and digits allowed"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The purpose of creating relations between the database tables is:",
+      "options": [
+       "to increase file sizes",
+       "to avoid repeating data or fields",
+       "to prevent searching",
+       "to delete the tables"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "to avoid repeating data or fields"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Differentiate between a Record and a Field.",
+      "options": [],
+      "correct_answer": "A Record is a row in the data table representing a group of fields concerning one person or one case and consisting of all its data. A Field is the basic unit that the data table consists of, containing one data only for each record, and it has properties: Field Name, Field Data Type and Field Size.",
+      "answer": "A Record is a row in the data table representing a group of fields concerning one person or one case and consisting of all its data. A Field is the basic unit that the data table consists of, containing one data only for each record, and it has properties: Field Name, Field Data Type and Field Size.",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "A database containing more than one table linked by relations is called:",
+      "options": [
+       "Data Type",
+       "Relational Database",
+       "Flat Table",
+       "Field Size"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Relational Database"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "Connection.php is called at the beginning of every page instead of repeating the connection code.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "One of the ways of assigning the Primary Key is:",
+      "options": [
+       "choosing one of the table fields or adding a new coded field",
+       "converting the table into an image",
+       "using any repeated field",
+       "deleting all the fields"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "choosing one of the table fields or adding a new coded field"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The file that displays the interface of the site when it is loaded is ...... .",
+      "options": [],
+      "answers": [
+       "Index.php"
+      ],
+      "answer": "Index.php",
+      "explanation": "من ص٢٨.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The name of the main page of the site is:",
+      "options": [
+       "Search_Term.php",
+       "Index.php",
+       "Header.php",
+       "Help.php"
+      ],
+      "explanation": "من ص٢٨-٢٩.",
+      "source_pages": "صفحة 28",
+      "book_page": 28,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Index.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The Primary Key must be a field that:",
+      "options": [
+       "is of String type only",
+       "is of Date type only",
+       "repeats in every row",
+       "never repeats at all"
+      ],
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "never repeats at all"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "A database consisting of one table only containing all the fields is called:",
+      "options": [
+       "Flat Table",
+       "Primary Key",
+       "Foreign Key",
+       "Relational Database"
+      ],
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Flat Table"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l2-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "A field contains one data only for each record.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The connection to the database page is named:",
+      "options": [
+       "Connection.php",
+       "Index.php",
+       "Edit_Term.php",
+       "Banner.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Connection.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "In the One To One relation between the teachers table and the classes table:",
+      "options": [
+       "every row in the first table corresponds to one row only in the second",
+       "there is no link",
+       "every row corresponds to several rows",
+       "every row corresponds to zero rows"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "every row in the first table corresponds to one row only in the second"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "A table containing all the fields in a one-table database is called a Flat Table.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "In the One To Many relation between the class table and the student table:",
+      "options": [
+       "every row corresponds to one row",
+       "there is no relation",
+       "every student corresponds to several classes",
+       "one class row corresponds to several students"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "one class row corresponds to several students"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the field data types with an example for each.",
+      "options": [],
+      "correct_answer": "String: name and address · Numeric: degree and salary · Date: date of birth.",
+      "answer": "String: name and address · Numeric: degree and salary · Date: date of birth.",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "Header.php contains the fixed parts and the links of the site.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The property set on the Foreign Key field is:",
+      "options": [
+       "an Arabic Field Name",
+       "Date Data Type",
+       "a large Field Size",
+       "Index No Duplicate"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Index No Duplicate"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The Foreign Key is:",
+      "options": [
+       "the name of the database",
+       "a field that is not of the nature of the table and is considered intruding on it",
+       "a type of data",
+       "a field repeated in every table"
+      ],
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "a field that is not of the nature of the table and is considered intruding on it"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The file that holds the connection code to the database is ...... .",
+      "options": [],
+      "answers": [
+       "Connection.php"
+      ],
+      "answer": "Connection.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l2-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "A field is the basic ...... that the data table consists of.",
+      "options": [],
+      "answers": [
+       "unit"
+      ],
+      "answer": "unit",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The Primary Key may be a field that repeats in all rows.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: it must never repeat at all.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "A Relational Database contains more than one table linked by relations.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "Records are the ...... of the data table.",
+      "options": [],
+      "answers": [
+       "rows"
+      ],
+      "answer": "rows",
+      "explanation": "من ص٣٣.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The database of the dictionary project was created from several linked tables.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: it was created from one table for simplification.",
+      "source_pages": "صفحة 44",
+      "book_page": 44,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "What is meant by Flat Table and Relational Database?",
+      "options": [],
+      "correct_answer": "Flat Table: a database consisting of one table only containing all the required fields. Relational Database: a database containing more than one table, which requires creating relations linking the tables to avoid repeating data or fields.",
+      "answer": "Flat Table: a database consisting of one table only containing all the required fields. Relational Database: a database containing more than one table, which requires creating relations linking the tables to avoid repeating data or fields.",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "In a One To Many relation a single row may be linked to several rows in the other table.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page that contains the fixed parts and the hyperlinks of the site is:",
+      "options": [
+       "Add_Term.php",
+       "Search_Term.php",
+       "Header.php",
+       "Del_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Header.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "Del_Term.php is used to add a new term.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: Del_Term.php deletes, Add_Term.php adds.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The file responsible for adding a new record to the terms table is ...... .",
+      "options": [],
+      "answers": [
+       "Add_Term.php"
+      ],
+      "answer": "Add_Term.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l2-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — Requirements and Production Stages of the Project",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l2-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Why was the database of the project created from one table? What is its name?",
+      "options": [],
+      "correct_answer": "Because a database of one table was created for simplification in the project of the Illustrated Dictionary of Computer Terms; the table is named terms and the data is entered in it using MySQL.",
+      "answer": "Because a database of one table was created for simplification in the project of the Illustrated Dictionary of Computer Terms; the table is named terms and the data is entered in it using MySQL.",
+      "explanation": "من ص٤٤.",
+      "source_pages": "صفحة 44",
+      "book_page": 44,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "A database consisting of one table is called a ...... Table.",
+      "options": [],
+      "answers": [
+       "Flat"
+      ],
+      "answer": "Flat",
+      "explanation": "من ص٣٤.",
+      "source_pages": "صفحة 34",
+      "book_page": 34,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The page used to add a new term is:",
+      "options": [
+       "Help.php",
+       "Edit_Term.php",
+       "Add_Term.php",
+       "Del_Term.php"
+      ],
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Add_Term.php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "In the project the data is entered in the table terms using ...... .",
+      "options": [],
+      "answers": [
+       "MySQL"
+      ],
+      "answer": "MySQL",
+      "explanation": "من ص٤٤.",
+      "source_pages": "صفحة 44",
+      "book_page": 44,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "What is the Primary Key? Mention two ways of assigning it.",
+      "options": [],
+      "correct_answer": "The Primary Key is a field assigned to each table to guarantee the success of linking the tables, and it must never repeat even with a huge volume of data. Two ways: choosing one of the table fields with this condition, or adding a new field that is coded and assigned as a primary key.",
+      "answer": "The Primary Key is a field assigned to each table to guarantee the success of linking the tables, and it must never repeat even with a huge volume of data. Two ways: choosing one of the table fields with this condition, or adding a new field that is coded and assigned as a primary key.",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Differentiate between the One To One and the One To Many relations with an example.",
+      "options": [],
+      "correct_answer": "One To One: every row in the first table corresponds to one row only in the second, like the teachers table and the classes table where the teacher code (Primary Key) is linked to the class leader code (Foreign Key). One To Many: a row in the first table can be linked to several rows in the second while the reverse is not true, like the class table and the student table where one class corresponds to several students.",
+      "answer": "One To One: every row in the first table corresponds to one row only in the second, like the teachers table and the classes table where the teacher code (Primary Key) is linked to the class leader code (Foreign Key). One To Many: a row in the first table can be linked to several rows in the second while the reverse is not true, like the class table and the student table where one class corresponds to several students.",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The ...... Key is not of the nature of the table and is considered intruding on it.",
+      "options": [],
+      "answers": [
+       "Foreign"
+      ],
+      "answer": "Foreign",
+      "explanation": "من ص٣٧.",
+      "source_pages": "صفحة 37",
+      "book_page": 37,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The file used to delete the data of a term from the database is ...... .",
+      "options": [],
+      "answers": [
+       "Del_Term.php"
+      ],
+      "answer": "Del_Term.php",
+      "explanation": "من ص٢٩.",
+      "source_pages": "صفحة 29",
+      "book_page": 29,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "A Record is a column in the data table.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: a record is a row in the table.",
+      "source_pages": "صفحة 33",
+      "book_page": 33,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l2-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The ...... Key is a field that never repeats in the table.",
+      "options": [],
+      "answers": [
+       "Primary"
+      ],
+      "answer": "Primary",
+      "explanation": "من ص٣٥.",
+      "source_pages": "صفحة 35",
+      "book_page": 35,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ]
+}
