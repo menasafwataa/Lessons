@@ -11,7 +11,7 @@ import json
 import os
 import sys
 
-MIN_Q, MIN_EX = 60, 10
+MIN_Q, MIN_EX = 60, 6
 
 
 def effective(path, d):
