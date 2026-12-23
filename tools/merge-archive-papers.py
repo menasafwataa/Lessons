@@ -9,6 +9,7 @@
 import glob
 import json
 import os
+import re
 import sys
 
 AUTH = "وزارة التربية والتعليم والتعليم الفني — منصة الاختبارات الإلكترونية لأبنائنا في الخارج"
@@ -51,20 +52,71 @@ def build(p):
     return entry
 
 
+WEEKLY_MARK = "-weekly-"
+NOTE_RE = re.compile(r"من \d+ ورقة في الملف:[^.]*\.")
+
+
+def weekly_lesson_papers(exams):
+    """عدد الأوراق الأسبوعية المبنية من أسئلة الدروس (مش أوراق كتاب الأداءات)."""
+    return sum(1 for e in exams
+               if WEEKLY_MARK in str(e.get("id") or "")
+               or (e.get("origin") or "") == "weekly")
+
+
+def merged_provenance(old, computed, exams):
+    """بيحدّث الأرقام في provenance ويسيب أي مفتاح موجود زي ما هو."""
+    prov = dict(old or {})
+    prov.update(computed)
+    wk = weekly_lesson_papers(exams)
+    if wk or "lesson_based_weekly_papers" in prov:
+        prov["lesson_based_weekly_papers"] = wk
+    return prov
+
+
+def refreshed_note(old_note, sentence):
+    """بيحدّث جملة الأرقام لو الـnote على القالب المعروف؛ غير كده بيسيبه زي ما هو."""
+    old = str(old_note or "").strip()
+    if not old:
+        return sentence
+    if NOTE_RE.search(old):
+        return NOTE_RE.sub(sentence, old, count=1)
+    return old
+
+
+def guard(path, before, after):
+    """قبل أي كتابة: ممنوع نفقد مفتاح provenance أو نقلّل عدد الامتحانات."""
+    lost = set(before.get("provenance") or {}) - set(after.get("provenance") or {})
+    if lost:
+        raise SystemExit("مرفوض: %s — الكتابة كانت هتفقد مفاتيح provenance: %s"
+                         % (path, ", ".join(sorted(lost))))
+    if len(after.get("exams") or []) < len(before.get("exams") or []):
+        raise SystemExit("مرفوض: %s — عدد الامتحانات بينقص (%d → %d)"
+                         % (path, len(before.get("exams") or []), len(after.get("exams") or [])))
+
+
 def refresh(d):
-    gen = sum(1 for e in d["exams"] if e.get("paper_class") == "generated_practice")
-    weekly = sum(1 for e in d["exams"] if e.get("paper_class") == "ministry_weekly")
-    real = len(d["exams"]) - gen - weekly
+    exams = d["exams"]
+    gen = sum(1 for e in exams if e.get("paper_class") == "generated_practice")
+    weekly = sum(1 for e in exams if e.get("paper_class") == "ministry_weekly")
+    real = len(exams) - gen - weekly
     classes = {}
-    for e in d["exams"]:
+    for e in exams:
         k = e.get("paper_class") or "unknown"
         classes[k] = classes.get(k, 0) + 1
-    d["exam_count"] = len(d["exams"])
-    d["provenance"] = {"real_papers": real, "weekly_practice_papers": weekly,
-                       "generated_papers": gen, "by_class": classes}
-    d["note"] = ("من %d ورقة في الملف: %d ورقة امتحان حقيقية، و%d ورقة تدريب أسبوعي من كتاب الأداءات، "
-                 "و%d ورقة مولَّدة من شرح الدرس (مش منسوبة لأي جهة رسمية)."
-                 % (len(d["exams"]), real, weekly, gen))
+    wk = weekly_lesson_papers(exams)
+    d["exam_count"] = len(exams)
+    d["provenance"] = merged_provenance(d.get("provenance"), {
+        "real_papers": real, "weekly_practice_papers": weekly,
+        "generated_papers": gen, "by_class": classes}, exams)
+    if wk:
+        sentence = ("من %d ورقة في الملف: %d ورقة امتحان حقيقية، و%d ورقة تدريب أسبوعي من كتاب الأداءات، "
+                    "و%d ورقة أسبوعية مبنية من أسئلة الدرس (مش ورقة وزارية)، و%d ورقة مولَّدة من شرح الدرس "
+                    "(مش منسوبة لأي جهة رسمية)." % (len(exams), real, weekly, wk, gen))
+    else:
+        sentence = ("من %d ورقة في الملف: %d ورقة امتحان حقيقية، و%d ورقة تدريب أسبوعي من كتاب الأداءات، "
+                    "و%d ورقة مولَّدة من شرح الدرس (مش منسوبة لأي جهة رسمية)."
+                    % (len(exams), real, weekly, gen))
+    d["note"] = refreshed_note(d.get("note"), sentence)
 
 
 def main():
@@ -100,6 +152,11 @@ def main():
         refresh(d)
     if not dry:
         for path, d in cache.items():
+            before = {}
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as f:
+                    before = json.load(f)
+            guard(path, before, d)
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(d, f, ensure_ascii=False, indent=1)

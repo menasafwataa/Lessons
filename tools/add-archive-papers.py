@@ -8,6 +8,7 @@
 ومكتوب ده في answer_key_note.
 """
 import json
+import re
 
 BASE = "https://moelandingstagesa.blob.core.windows.net/landingexams/"
 AUTH = "وزارة التربية والتعليم والتعليم الفني — منصة الاختبارات الإلكترونية لأبنائنا في الخارج"
@@ -117,6 +118,7 @@ def main():
     path = "content/eg/p5/science-en/term1/past-exams.json"
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
+    before = json.loads(json.dumps(d))
     have = {e.get("id") for e in d["exams"]}
     added = 0
     for p in PAPERS:
@@ -124,16 +126,63 @@ def main():
             continue
         d["exams"].insert(added, build(p))
         added += 1
-    real = sum(1 for e in d["exams"] if "مولَّد" not in str(e.get("authority") or ""))
-    gen = len(d["exams"]) - real
+WEEKLY_MARK = "-weekly-"
+NOTE_RE = re.compile(r"من \d+ ورقة في الملف:[^.]*\.")
+
+
+def weekly_lesson_papers(exams):
+    """عدد الأوراق الأسبوعية المبنية من أسئلة الدروس (مش أوراق كتاب الأداءات)."""
+    return sum(1 for e in exams
+               if WEEKLY_MARK in str(e.get("id") or "")
+               or (e.get("origin") or "") == "weekly")
+
+
+def merged_provenance(old, computed, exams):
+    """بيحدّث الأرقام في provenance ويسيب أي مفتاح موجود زي ما هو."""
+    prov = dict(old or {})
+    prov.update(computed)
+    wk = weekly_lesson_papers(exams)
+    if wk or "lesson_based_weekly_papers" in prov:
+        prov["lesson_based_weekly_papers"] = wk
+    return prov
+
+
+def refreshed_note(old_note, sentence):
+    """بيحدّث جملة الأرقام لو الـnote على القالب المعروف؛ غير كده بيسيبه زي ما هو."""
+    old = str(old_note or "").strip()
+    if not old:
+        return sentence
+    if NOTE_RE.search(old):
+        return NOTE_RE.sub(sentence, old, count=1)
+    return old
+
+
+def guard(path, before, after):
+    """قبل أي كتابة: ممنوع نفقد مفتاح provenance أو نقلّل عدد الامتحانات."""
+    lost = set(before.get("provenance") or {}) - set(after.get("provenance") or {})
+    if lost:
+        raise SystemExit("مرفوض: %s — الكتابة كانت هتفقد مفاتيح provenance: %s"
+                         % (path, ", ".join(sorted(lost))))
+    if len(after.get("exams") or []) < len(before.get("exams") or []):
+        raise SystemExit("مرفوض: %s — عدد الامتحانات بينقص (%d → %d)"
+                         % (path, len(before.get("exams") or []), len(after.get("exams") or [])))
+
+
+    exams = d["exams"]
+    real = sum(1 for e in exams if "مولَّد" not in str(e.get("authority") or ""))
+    gen = len(exams) - real
     classes = {}
-    for e in d["exams"]:
+    for e in exams:
         k = e.get("paper_class") or "unknown"
         classes[k] = classes.get(k, 0) + 1
-    d["exam_count"] = len(d["exams"])
-    d["provenance"] = {"real_papers": real, "generated_papers": gen, "by_class": classes}
-    d["note"] = ("من %d ورقة في الملف: %d ورقة حقيقية من مصادر منشورة، و%d ورقة مولَّدة من شرح الدرس "
-                 "(مصنَّفة generated_practice ومش منسوبة لأي جهة رسمية)." % (len(d["exams"]), real, gen))
+    d["exam_count"] = len(exams)
+    d["provenance"] = merged_provenance(d.get("provenance"),
+                                        {"real_papers": real, "generated_papers": gen, "by_class": classes},
+                                        exams)
+    sentence = ("من %d ورقة في الملف: %d ورقة حقيقية من مصادر منشورة، و%d ورقة مولَّدة من شرح الدرس "
+                "(مصنَّفة generated_practice ومش منسوبة لأي جهة رسمية)." % (len(exams), real, gen))
+    d["note"] = refreshed_note(d.get("note"), sentence)
+    guard(path, before, d)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write("\n")
