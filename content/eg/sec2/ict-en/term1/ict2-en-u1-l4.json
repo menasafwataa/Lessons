@@ -1,0 +1,2689 @@
+{
+ "format_version": "4.0",
+ "id": "ict2-en-u1-l4",
+ "unit": "u3",
+ "order": 4,
+ "type": "درس",
+ "title": "The Connection Page, Conditional Statements and Multimedia",
+ "concept": "Unit 3 (2): the database connection page, comparison and logical operators, the IF and Switch statements, the add term page, multimedia and dealing with electronic information.",
+ "objectives": [
+  "recognize the requirements of connecting to the database.",
+  "write PHP code to connect to the database.",
+  "recognize the Switch statement in PHP.",
+  "employ the different forms of the IF and Switch statements in solving problems.",
+  "employ suitable applications in processing multimedia elements.",
+  "practise the skills of dealing with electronic information (determining – evaluating – selecting – organizing)."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec2/french/term1/ict2-en-u1-l4.json",
+ "page_book": 68,
+ "source_pages": [
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 68,
+   "body": [
+    "نتعلم في هذا الدرس صفحة الاتصال بقاعدة البيانات Connection.php ومتطلبات الاتصال الأربعة، ومعاملات المقارنة والمعاملات المنطقية في PHP.",
+    "وندخل إلى الجمل الشرطية IF و Switch، ثم صفحة إدخال المصطلح Add_Term.php ومربعات النصوص وخصائصها، ونربط ذلك بمعالجة عناصر الوسائط المتعددة ومهارات التعامل مع المعلومات الإلكترونية."
+   ]
+  },
+  {
+   "heading": "The connection page Connection.php",
+   "page": 70,
+   "body": [
+    "Every page of the site — adding, searching, editing and deleting a term — needs to open a connection to the database so that these operations can be done on the database data; that is why a connection page is created containing code called in every page that updates the database.",
+    "There are four basic requirements for the connection: the server name, the user name, the password and the database name. The code starts with <?php.",
+    "The MySQL user name is assigned to $username = \"root\", the default password is assigned to $password = \"\" and must be changed in the site security stage, the database name is assigned to $database = \"dbdictionary\", and the host server name \"localhost\" is assigned to $server = \"localhost\".",
+    "The code $connect = mysql_connect(\"$server\",\"$username\",\"$password\") assigns the result of the function mysql_connect, which needs the three parameters (server name, user name, password), to the variable; then the connection is checked with if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }."
+   ]
+  },
+  {
+   "heading": "Comparison and logical operators",
+   "page": 74,
+   "body": [
+    "The comparison equality operator is == and is called Equal; it compares a variable with a variable or a variable with a constant.",
+    "Logical operators: || or OR · && or AND · ! or NOT. X && Y is True only if both are True, X || Y is True if one of them is True, and !X reverses the value."
+   ]
+  },
+  {
+   "heading": "The IF condition statement",
+   "page": 75,
+   "body": [
+    "The IF statement enables developers to put a certain condition and test it: if the result is true the program executes a certain code, and if it is not true it executes another code. Its simplest form is: If (Logical Condition) { the code executed if the condition is true }.",
+    "The logical condition may be Degree > 50, Age < 6 or Name == \"Administrator\". The condition compares two variables or a variable and a constant with one of the comparison operators.",
+    "Example: $A=\"First\"; If ($A==\"First\") { Echo \"You are the first\" } — the phrase is printed if the value of the variable equals \"First\". The sign = is an assignment operator, == is the logical Equal operator, and every statement in PHP ends with a semicolon."
+   ]
+  },
+  {
+   "heading": "The Switch statement",
+   "page": 80,
+   "body": [
+    "Switch is one of the best branches; it tests several conditions and each time a condition is true a certain code is executed, such as testing the value of a variable: if it is \"Monday\" a code is executed, if it is \"Tuesday\" another code, and at the end the Default case is executed.",
+    "Another order to exit the execution is Exit; for example in the last Default case we put Exit to exit the Switch statement, otherwise the default would be executed.",
+    "There is another form of Switch where a case can take more than one value, such as printing when $a equals 1 or 2 or 3; this form is equivalent to using the operator || which means OR."
+   ]
+  },
+  {
+   "heading": "The Add_Term.php page",
+   "page": 85,
+   "body": [
+    "The add term page contains an interface with text boxes for the term data: the term name, its type, its entry date and the other data of the terms table.",
+    "Among the properties of a text box: the name of the box (name) expressing the value to be entered, the name of the page to move to when pressing the button (action), the type of the text box and the display property; the control element input is used to create a text box on the Internet browser window.",
+    "A button to add the term is placed; pressing it executes the code that inserts the term data into the database."
+   ]
+  },
+  {
+   "heading": "Multimedia and dealing with electronic information",
+   "page": 45,
+   "body": [
+    "Among the objectives of the unit: that the student employs the suitable applications in processing the elements of multimedia (sound – video – image).",
+    "And that he practises the skills of dealing with electronic information: determining, evaluating, selecting and organizing information, and employs the electronic information sources related to a specific project in implementing the project."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 100,
+   "body": [
+    "تعلمنا متطلبات الاتصال بقاعدة البيانات الأربعة والمتغيرات في صفحة Connection.php ودالة mysql_connect وشرط التحقق من الاتصال.",
+    "وتعلمنا معاملات المقارنة مثل == والمعاملات المنطقية || و && و !، وجملة الشرط IF وصورها، وجملة Switch وحالات Default و Exit وصيغة case المتعددة.",
+    "وتعلمنا واجهة صفحة إدخال المصطلح ومربعات النصوص وخصائصها وزر الإضافة، وأهداف الوحدة في الوسائط المتعددة والتعامل مع المعلومات الإلكترونية (تحديد – تقييم – انتقاء – تنظيم)."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "How many basic requirements are there for connecting to the database?",
+   "options": [
+    "Four",
+    "Two",
+    "Three",
+    "Five"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Four"
+  },
+  {
+   "type": "mcq",
+   "question": "Among the basic requirements for connecting to the database:",
+   "options": [
+    "site name and page colour",
+    "server name, user name, password and database name",
+    "number of tables and file size",
+    "the user name only"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "server name, user name, password and database name"
+  },
+  {
+   "type": "mcq",
+   "question": "The connection code starts with:",
+   "options": [
+    "<html>",
+    "<body>",
+    "<?php",
+    "<?xml"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "<?php"
+  },
+  {
+   "type": "mcq",
+   "question": "The MySQL user name assigned to $username in the book is:",
+   "options": [
+    "admin",
+    "user",
+    "mysql",
+    "root"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "root"
+  },
+  {
+   "type": "mcq",
+   "question": "The project database name in the connection page is:",
+   "options": [
+    "dbdictionary",
+    "terms",
+    "localhost",
+    "root"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "dbdictionary"
+  },
+  {
+   "type": "mcq",
+   "question": "The host server name of the database in the connection page is:",
+   "options": [
+    "dbdictionary",
+    "localhost",
+    "root",
+    "server"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "localhost"
+  },
+  {
+   "type": "mcq",
+   "question": "The function used to open the connection to the database in the book is:",
+   "options": [
+    "mysql_select_db",
+    "mysql_query",
+    "mysql_connect",
+    "mysql_close"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "mysql_connect"
+  },
+  {
+   "type": "mcq",
+   "question": "How many parameters does mysql_connect need?",
+   "options": [
+    "One parameter",
+    "Two parameters",
+    "Four parameters",
+    "Three parameters"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Three parameters"
+  },
+  {
+   "type": "mcq",
+   "question": "The three parameters of mysql_connect are:",
+   "options": [
+    "server name, user name and password",
+    "database name and number of tables",
+    "site name and address",
+    "the user name only"
+   ],
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "server name, user name and password"
+  },
+  {
+   "type": "mcq",
+   "question": "The default password in the connection page is:",
+   "options": [
+    "root",
+    "empty \"\"",
+    "localhost",
+    "123456"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "empty \"\""
+  },
+  {
+   "type": "mcq",
+   "question": "Why must the default password be changed?",
+   "options": [
+    "Because it does not exist",
+    "Because it slows the site",
+    "Because this will be studied in the site security stage",
+    "Because it prevents connection"
+   ],
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Because this will be studied in the site security stage"
+  },
+  {
+   "type": "mcq",
+   "question": "The operator == in PHP is called:",
+   "options": [
+    "Operator",
+    "Default",
+    "Exit",
+    "Equal"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Equal"
+  },
+  {
+   "type": "mcq",
+   "question": "In PHP, the logical operator written with two vertical bars means:",
+   "options": [
+    "OR",
+    "AND",
+    "NOT",
+    "Equal"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "OR"
+  },
+  {
+   "type": "mcq",
+   "question": "In PHP, the logical operator written with two ampersands means:",
+   "options": [
+    "OR",
+    "AND",
+    "NOT",
+    "greater than"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "AND"
+  },
+  {
+   "type": "mcq",
+   "question": "In PHP, the logical operator written with an exclamation mark means:",
+   "options": [
+    "OR",
+    "AND",
+    "NOT",
+    "equal"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "NOT"
+  },
+  {
+   "type": "mcq",
+   "question": "When is the result of the logical AND between X and Y true?",
+   "options": [
+    "if only one of them is True",
+    "if one of them is False",
+    "always",
+    "if both variables are True"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "if both variables are True"
+  },
+  {
+   "type": "mcq",
+   "question": "When is the result of the logical OR between X and Y true?",
+   "options": [
+    "if one of them is True",
+    "if both are False",
+    "if both are True only",
+    "always False"
+   ],
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "if one of them is True"
+  },
+  {
+   "type": "mcq",
+   "question": "The IF condition statement enables the developer to:",
+   "options": [
+    "delete the database",
+    "put a condition, test it and execute code according to the result",
+    "print images",
+    "close the server"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "put a condition, test it and execute code according to the result"
+  },
+  {
+   "type": "mcq",
+   "question": "The simplest form of the condition statement is:",
+   "options": [
+    "Switch (Condition)",
+    "For (Condition)",
+    "If (Logical Condition) { the code }",
+    "While (Condition)"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "If (Logical Condition) { the code }"
+  },
+  {
+   "type": "mcq",
+   "question": "An example of a logical condition in the book is:",
+   "options": [
+    "Print > 50",
+    "Echo > 50",
+    "Database > 50",
+    "Degree > 50"
+   ],
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Degree > 50"
+  },
+  {
+   "type": "mcq",
+   "question": "The sign = inside PHP code represents:",
+   "options": [
+    "an assignment operator",
+    "the logical Equal operator",
+    "the end of the statement",
+    "the start of a variable"
+   ],
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "an assignment operator"
+  },
+  {
+   "type": "mcq",
+   "question": "Every statement in PHP ends with:",
+   "options": [
+    "a dot .",
+    "a semicolon ;",
+    "a bracket }",
+    "a dash -"
+   ],
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "a semicolon ;"
+  },
+  {
+   "type": "mcq",
+   "question": "The Switch statement is used to:",
+   "options": [
+    "print images",
+    "open the database connection",
+    "test several conditions, each executing a certain code",
+    "create a folder"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "test several conditions, each executing a certain code"
+  },
+  {
+   "type": "mcq",
+   "question": "The case executed at the end of Switch when no condition is true is:",
+   "options": [
+    "Exit",
+    "Echo",
+    "Case",
+    "Default"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Default"
+  },
+  {
+   "type": "mcq",
+   "question": "The order used to exit the execution of the Switch statement is:",
+   "options": [
+    "Exit",
+    "Print",
+    "Include",
+    "Require"
+   ],
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Exit"
+  },
+  {
+   "type": "mcq",
+   "question": "The form where a case takes more than one value is equivalent to the operator:",
+   "options": [
+    "&& which means AND",
+    "|| which means OR",
+    "! which means NOT",
+    "== which means Equal"
+   ],
+   "explanation": "من ص٨١.",
+   "source_pages": "صفحة 81",
+   "book_page": 81,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "|| which means OR"
+  },
+  {
+   "type": "mcq",
+   "question": "The control element input in the add term page is used to:",
+   "options": [
+    "insert an image",
+    "delete the table",
+    "create a text box on the Internet browser window",
+    "run the server"
+   ],
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "create a text box on the Internet browser window"
+  },
+  {
+   "type": "mcq",
+   "question": "Among the properties of a text box in the add term page:",
+   "options": [
+    "the background colour only",
+    "the file size",
+    "the database name",
+    "the name of the box and the name of the page to move to (action)"
+   ],
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "the name of the box and the name of the page to move to (action)"
+  },
+  {
+   "type": "tf",
+   "question": "The connection page is called in every page that updates the database.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٦٩.",
+   "source_pages": "صفحة 69",
+   "book_page": 69,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The MySQL user name in the book is admin.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: $username = \"root\".",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The project database name is dbdictionary.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "mysql_connect needs four parameters.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: three parameters: server, user and password.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The operator == in PHP is used for comparison.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The operator && means OR.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: && means AND and || means OR.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "In the if statement, when the condition is true the code between the brackets is executed.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٧٥.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The sign = in the code is the logical Equal operator.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصح: = is the assignment operator and == is the logical Equal.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "Switch tests several conditions and executes a certain code each time a condition is true.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "In the last Default case we put Exit to exit the Switch statement.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "The add term page contains text boxes for the term data and an add button.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "One of the unit objectives is to employ suitable applications in processing multimedia elements.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من أهداف الوحدة ص٤٥.",
+   "source_pages": "صفحة 45",
+   "book_page": 45,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The number of basic requirements for connecting to the database is ...... .",
+   "options": [],
+   "answers": [
+    "four"
+   ],
+   "answer": "four",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The first line of the connection file is ...... .",
+   "options": [],
+   "answers": [
+    "<?php"
+   ],
+   "answer": "<?php",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The MySQL user name is assigned to the variable $...... .",
+   "options": [],
+   "answers": [
+    "username"
+   ],
+   "answer": "username",
+   "explanation": "من ص٧٠.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The project database name is assigned to $database with the value ...... .",
+   "options": [],
+   "answers": [
+    "dbdictionary"
+   ],
+   "answer": "dbdictionary",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The host server name of the database is ...... .",
+   "options": [],
+   "answers": [
+    "localhost"
+   ],
+   "answer": "localhost",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The function ...... is used to open the connection to the database.",
+   "options": [],
+   "answers": [
+    "mysql_connect"
+   ],
+   "answer": "mysql_connect",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "In PHP the symbol that stands for the logical OR is ...... .",
+   "options": [],
+   "answers": [
+    "||"
+   ],
+   "answer": "||",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "In PHP the symbol that stands for the logical AND is ...... .",
+   "options": [],
+   "answers": [
+    "&&"
+   ],
+   "answer": "&&",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "Every statement in PHP ends with a ...... .",
+   "options": [],
+   "answers": [
+    "semicolon"
+   ],
+   "answer": "semicolon",
+   "explanation": "من ص٧٦.",
+   "source_pages": "صفحة 76",
+   "book_page": 76,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "In the Switch statement the default case is called ...... .",
+   "options": [],
+   "answers": [
+    "Default"
+   ],
+   "answer": "Default",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The order ...... is used to exit the Switch statement.",
+   "options": [],
+   "answers": [
+    "Exit"
+   ],
+   "answer": "Exit",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "The control element ...... is used to create a text box in the web page.",
+   "options": [],
+   "answers": [
+    "input"
+   ],
+   "answer": "input",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "id": "ict2-en-u1-l4-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the four basic requirements for connecting to the database and the variables assigned to them in Connection.php.",
+   "options": [],
+   "correct_answer": "The requirements: the server name assigned to $server = \"localhost\", the user name assigned to $username = \"root\", the password assigned to $password = \"\", and the database name assigned to $database = \"dbdictionary\".",
+   "answer": "The requirements: the server name assigned to $server = \"localhost\", the user name assigned to $username = \"root\", the password assigned to $password = \"\", and the database name assigned to $database = \"dbdictionary\".",
+   "explanation": "من ص٧٠-٧١.",
+   "source_pages": "صفحة 70",
+   "book_page": 70,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Explain the code $connect = mysql_connect(\"$server\",\"$username\",\"$password\") and what is checked after it.",
+   "options": [],
+   "correct_answer": "The code assigns the result of mysql_connect to the variable $connect; the function needs three parameters: the host server name, the user name and the password. Then the connection is checked with if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }: if the check succeeds the database is selected, otherwise a message is printed.",
+   "answer": "The code assigns the result of mysql_connect to the variable $connect; the function needs three parameters: the host server name, the user name and the password. Then the connection is checked with if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }: if the check succeeds the database is selected, otherwise a message is printed.",
+   "explanation": "من ص٧١.",
+   "source_pages": "صفحة 71",
+   "book_page": 71,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the logical operators in PHP, the meaning of each and the result of using them.",
+   "options": [],
+   "correct_answer": "The operators: || means OR, && means AND and ! means NOT. Results: X && Y is True only if both are True, X || Y is True if one of them is True, and !X reverses the value.",
+   "answer": "The operators: || means OR, && means AND and ! means NOT. Results: X && Y is True only if both are True, X || Y is True if one of them is True, and !X reverses the value.",
+   "explanation": "من ص٧٤.",
+   "source_pages": "صفحة 74",
+   "book_page": 74,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "What is the IF condition statement? Give an example from the book.",
+   "options": [],
+   "correct_answer": "A statement enabling the developer to put a condition and test it: if the result is true a certain code is executed, otherwise another code; its form is If (Logical Condition) { code }. Example: $A=\"First\"; If ($A==\"First\") { Echo \"You are the first\" } which prints the phrase if the value of the variable equals \"First\".",
+   "answer": "A statement enabling the developer to put a condition and test it: if the result is true a certain code is executed, otherwise another code; its form is If (Logical Condition) { code }. Example: $A=\"First\"; If ($A==\"First\") { Echo \"You are the first\" } which prints the phrase if the value of the variable equals \"First\".",
+   "explanation": "من ص٧٥-٧٦.",
+   "source_pages": "صفحة 75",
+   "book_page": 75,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Explain the Switch statement and how to exit it.",
+   "options": [],
+   "correct_answer": "Switch tests several conditions, and each time a condition is true a certain code is executed, such as testing the value of a variable: \"Monday\" executes one code, \"Tuesday\" another, and at the end the Default case. We can exit with the order Exit; for example in the last Default case we put Exit, otherwise the default would be executed.",
+   "answer": "Switch tests several conditions, and each time a condition is true a certain code is executed, such as testing the value of a variable: \"Monday\" executes one code, \"Tuesday\" another, and at the end the Default case. We can exit with the order Exit; for example in the last Default case we put Exit, otherwise the default would be executed.",
+   "explanation": "من ص٨٠.",
+   "source_pages": "صفحة 80",
+   "book_page": 80,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Explain the form of a case with several values in Switch and what it is equivalent to.",
+   "options": [],
+   "correct_answer": "It is another form of Switch where a case can take more than one value, such as printing when $a equals 1 or 2 or 3; this form is equivalent to using the operator || which means OR.",
+   "answer": "It is another form of Switch where a case can take more than one value, such as printing when $a equals 1 or 2 or 3; this form is equivalent to using the operator || which means OR.",
+   "explanation": "من ص٨١.",
+   "source_pages": "صفحة 81",
+   "book_page": 81,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Describe the interface of the add term page Add_Term.php and the properties of its text boxes.",
+   "options": [],
+   "correct_answer": "It contains text boxes for the term data (name, type, entry date…) and the control element input to create the text box; its properties: the name of the box (name) expressing the value to be entered, the name of the page to move to when pressing the button (action), the type of the text box and the display property; then the add term button, which executes the code inserting the data into the database.",
+   "answer": "It contains text boxes for the term data (name, type, entry date…) and the control element input to create the text box; its properties: the name of the box (name) expressing the value to be entered, the name of the page to move to when pressing the button (action), the type of the text box and the display property; then the add term button, which executes the code inserting the data into the database.",
+   "explanation": "من ص٨٥.",
+   "source_pages": "صفحة 85",
+   "book_page": 85,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "Mention the skills of dealing with electronic information stated in the unit objectives and how the student employs them in the project.",
+   "options": [],
+   "correct_answer": "The skills: determining, evaluating, selecting and organizing information. The student employs them by determining the terms and their information, evaluating the electronic information sources related to the project for accuracy and credibility, selecting what suits it, and organizing it in the terms table in the database and in the site pages.",
+   "answer": "The skills: determining, evaluating, selecting and organizing information. The student employs them by determining the terms and their information, evaluating the electronic information sources related to the project for accuracy and credibility, selecting what suits it, and organizing it in the terms table in the database and in the site pages.",
+   "explanation": "من أهداف الوحدة ص٤٥.",
+   "source_pages": "صفحة 45",
+   "book_page": 45,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict2-en-u1-l4-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict2-en-u1-l4-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The connection page is called in every page that updates the database.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٦٩.",
+      "source_pages": "صفحة 69",
+      "book_page": 69,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The default password in the connection page is:",
+      "options": [
+       "root",
+       "empty \"\"",
+       "localhost",
+       "123456"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "empty \"\""
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the four basic requirements for connecting to the database and the variables assigned to them in Connection.php.",
+      "options": [],
+      "correct_answer": "The requirements: the server name assigned to $server = \"localhost\", the user name assigned to $username = \"root\", the password assigned to $password = \"\", and the database name assigned to $database = \"dbdictionary\".",
+      "answer": "The requirements: the server name assigned to $server = \"localhost\", the user name assigned to $username = \"root\", the password assigned to $password = \"\", and the database name assigned to $database = \"dbdictionary\".",
+      "explanation": "من ص٧٠-٧١.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Why must the default password be changed?",
+      "options": [
+       "Because it slows the site",
+       "Because it prevents connection",
+       "Because it does not exist",
+       "Because this will be studied in the site security stage"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Because this will be studied in the site security stage"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "How many parameters does mysql_connect need?",
+      "options": [
+       "Three parameters",
+       "Two parameters",
+       "Four parameters",
+       "One parameter"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "Three parameters"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "How many basic requirements are there for connecting to the database?",
+      "options": [
+       "Two",
+       "Five",
+       "Four",
+       "Three"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Four"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The operator == in PHP is called:",
+      "options": [
+       "Operator",
+       "Exit",
+       "Default",
+       "Equal"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Equal"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The function used to open the connection to the database in the book is:",
+      "options": [
+       "mysql_query",
+       "mysql_select_db",
+       "mysql_close",
+       "mysql_connect"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "mysql_connect"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The three parameters of mysql_connect are:",
+      "options": [
+       "server name, user name and password",
+       "database name and number of tables",
+       "the user name only",
+       "site name and address"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "server name, user name and password"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The number of basic requirements for connecting to the database is ...... .",
+      "options": [],
+      "answers": [
+       "four"
+      ],
+      "answer": "four",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l4-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "In PHP, the logical operator written with two vertical bars means:",
+      "options": [
+       "Equal",
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "OR"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "In PHP, the logical operator written with two ampersands means:",
+      "options": [
+       "greater than",
+       "OR",
+       "AND",
+       "NOT"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "AND"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Explain the code $connect = mysql_connect(\"$server\",\"$username\",\"$password\") and what is checked after it.",
+      "options": [],
+      "correct_answer": "The code assigns the result of mysql_connect to the variable $connect; the function needs three parameters: the host server name, the user name and the password. Then the connection is checked with if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }: if the check succeeds the database is selected, otherwise a message is printed.",
+      "answer": "The code assigns the result of mysql_connect to the variable $connect; the function needs three parameters: the host server name, the user name and the password. Then the connection is checked with if ($connect) { $select = mysql_select_db(\"$database\") or die } else { Echo }: if the check succeeds the database is selected, otherwise a message is printed.",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The IF condition statement enables the developer to:",
+      "options": [
+       "delete the database",
+       "print images",
+       "put a condition, test it and execute code according to the result",
+       "close the server"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "put a condition, test it and execute code according to the result"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The first line of the connection file is ...... .",
+      "options": [],
+      "answers": [
+       "<?php"
+      ],
+      "answer": "<?php",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "In PHP, the logical operator written with an exclamation mark means:",
+      "options": [
+       "equal",
+       "NOT",
+       "AND",
+       "OR"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "NOT"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Among the basic requirements for connecting to the database:",
+      "options": [
+       "the user name only",
+       "number of tables and file size",
+       "site name and page colour",
+       "server name, user name, password and database name"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "server name, user name, password and database name"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "When is the result of the logical OR between X and Y true?",
+      "options": [
+       "if one of them is True",
+       "if both are False",
+       "if both are True only",
+       "always False"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "if one of them is True"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "When is the result of the logical AND between X and Y true?",
+      "options": [
+       "if one of them is False",
+       "if only one of them is True",
+       "always",
+       "if both variables are True"
+      ],
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "if both variables are True"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The MySQL user name in the book is admin.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: $username = \"root\".",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l4-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The connection code starts with:",
+      "options": [
+       "<?php",
+       "<body>",
+       "<?xml",
+       "<html>"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "<?php"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The Switch statement is used to:",
+      "options": [
+       "print images",
+       "create a folder",
+       "open the database connection",
+       "test several conditions, each executing a certain code"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "test several conditions, each executing a certain code"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The case executed at the end of Switch when no condition is true is:",
+      "options": [
+       "Exit",
+       "Case",
+       "Echo",
+       "Default"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Default"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "An example of a logical condition in the book is:",
+      "options": [
+       "Database > 50",
+       "Echo > 50",
+       "Degree > 50",
+       "Print > 50"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Degree > 50"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Every statement in PHP ends with:",
+      "options": [
+       "a dash -",
+       "a bracket }",
+       "a semicolon ;",
+       "a dot ."
+      ],
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "a semicolon ;"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The MySQL user name is assigned to the variable $...... .",
+      "options": [],
+      "answers": [
+       "username"
+      ],
+      "answer": "username",
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The simplest form of the condition statement is:",
+      "options": [
+       "If (Logical Condition) { the code }",
+       "For (Condition)",
+       "Switch (Condition)",
+       "While (Condition)"
+      ],
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "If (Logical Condition) { the code }"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The sign = inside PHP code represents:",
+      "options": [
+       "the logical Equal operator",
+       "the end of the statement",
+       "an assignment operator",
+       "the start of a variable"
+      ],
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "an assignment operator"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The project database name is dbdictionary.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the logical operators in PHP, the meaning of each and the result of using them.",
+      "options": [],
+      "correct_answer": "The operators: || means OR, && means AND and ! means NOT. Results: X && Y is True only if both are True, X || Y is True if one of them is True, and !X reverses the value.",
+      "answer": "The operators: || means OR, && means AND and ! means NOT. Results: X && Y is True only if both are True, X || Y is True if one of them is True, and !X reverses the value.",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l4-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The form where a case takes more than one value is equivalent to the operator:",
+      "options": [
+       "&& which means AND",
+       "! which means NOT",
+       "== which means Equal",
+       "|| which means OR"
+      ],
+      "explanation": "من ص٨١.",
+      "source_pages": "صفحة 81",
+      "book_page": 81,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "|| which means OR"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The project database name is assigned to $database with the value ...... .",
+      "options": [],
+      "answers": [
+       "dbdictionary"
+      ],
+      "answer": "dbdictionary",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "mysql_connect needs four parameters.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: three parameters: server, user and password.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "What is the IF condition statement? Give an example from the book.",
+      "options": [],
+      "correct_answer": "A statement enabling the developer to put a condition and test it: if the result is true a certain code is executed, otherwise another code; its form is If (Logical Condition) { code }. Example: $A=\"First\"; If ($A==\"First\") { Echo \"You are the first\" } which prints the phrase if the value of the variable equals \"First\".",
+      "answer": "A statement enabling the developer to put a condition and test it: if the result is true a certain code is executed, otherwise another code; its form is If (Logical Condition) { code }. Example: $A=\"First\"; If ($A==\"First\") { Echo \"You are the first\" } which prints the phrase if the value of the variable equals \"First\".",
+      "explanation": "من ص٧٥-٧٦.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The order used to exit the execution of the Switch statement is:",
+      "options": [
+       "Print",
+       "Exit",
+       "Include",
+       "Require"
+      ],
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "Exit"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "In the if statement, when the condition is true the code between the brackets is executed.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٥.",
+      "source_pages": "صفحة 75",
+      "book_page": 75,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The control element input in the add term page is used to:",
+      "options": [
+       "create a text box on the Internet browser window",
+       "run the server",
+       "insert an image",
+       "delete the table"
+      ],
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "create a text box on the Internet browser window"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "Among the properties of a text box in the add term page:",
+      "options": [
+       "the name of the box and the name of the page to move to (action)",
+       "the file size",
+       "the database name",
+       "the background colour only"
+      ],
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "the name of the box and the name of the page to move to (action)"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The sign = in the code is the logical Equal operator.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: = is the assignment operator and == is the logical Equal.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The MySQL user name assigned to $username in the book is:",
+      "options": [
+       "admin",
+       "user",
+       "root",
+       "mysql"
+      ],
+      "explanation": "من ص٧٠.",
+      "source_pages": "صفحة 70",
+      "book_page": 70,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "root"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l4-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "In the last Default case we put Exit to exit the Switch statement.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The host server name of the database is ...... .",
+      "options": [],
+      "answers": [
+       "localhost"
+      ],
+      "answer": "localhost",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "In PHP the symbol that stands for the logical AND is ...... .",
+      "options": [],
+      "answers": [
+       "&&"
+      ],
+      "answer": "&&",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "Switch tests several conditions and executes a certain code each time a condition is true.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The project database name in the connection page is:",
+      "options": [
+       "localhost",
+       "root",
+       "dbdictionary",
+       "terms"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "dbdictionary"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Explain the Switch statement and how to exit it.",
+      "options": [],
+      "correct_answer": "Switch tests several conditions, and each time a condition is true a certain code is executed, such as testing the value of a variable: \"Monday\" executes one code, \"Tuesday\" another, and at the end the Default case. We can exit with the order Exit; for example in the last Default case we put Exit, otherwise the default would be executed.",
+      "answer": "Switch tests several conditions, and each time a condition is true a certain code is executed, such as testing the value of a variable: \"Monday\" executes one code, \"Tuesday\" another, and at the end the Default case. We can exit with the order Exit; for example in the last Default case we put Exit, otherwise the default would be executed.",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "One of the unit objectives is to employ suitable applications in processing multimedia elements.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من أهداف الوحدة ص٤٥.",
+      "source_pages": "صفحة 45",
+      "book_page": 45,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "In PHP the symbol that stands for the logical OR is ...... .",
+      "options": [],
+      "answers": [
+       "||"
+      ],
+      "answer": "||",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The operator == in PHP is used for comparison.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٧٤.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The add term page contains text boxes for the term data and an add button.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict2-en-u1-l4-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — The Connection Page, Conditional Statements and Multimedia",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict2-en-u1-l4-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Mention the skills of dealing with electronic information stated in the unit objectives and how the student employs them in the project.",
+      "options": [],
+      "correct_answer": "The skills: determining, evaluating, selecting and organizing information. The student employs them by determining the terms and their information, evaluating the electronic information sources related to the project for accuracy and credibility, selecting what suits it, and organizing it in the terms table in the database and in the site pages.",
+      "answer": "The skills: determining, evaluating, selecting and organizing information. The student employs them by determining the terms and their information, evaluating the electronic information sources related to the project for accuracy and credibility, selecting what suits it, and organizing it in the terms table in the database and in the site pages.",
+      "explanation": "من أهداف الوحدة ص٤٥.",
+      "source_pages": "صفحة 45",
+      "book_page": 45,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Describe the interface of the add term page Add_Term.php and the properties of its text boxes.",
+      "options": [],
+      "correct_answer": "It contains text boxes for the term data (name, type, entry date…) and the control element input to create the text box; its properties: the name of the box (name) expressing the value to be entered, the name of the page to move to when pressing the button (action), the type of the text box and the display property; then the add term button, which executes the code inserting the data into the database.",
+      "answer": "It contains text boxes for the term data (name, type, entry date…) and the control element input to create the text box; its properties: the name of the box (name) expressing the value to be entered, the name of the page to move to when pressing the button (action), the type of the text box and the display property; then the add term button, which executes the code inserting the data into the database.",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "In the Switch statement the default case is called ...... .",
+      "options": [],
+      "answers": [
+       "Default"
+      ],
+      "answer": "Default",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The order ...... is used to exit the Switch statement.",
+      "options": [],
+      "answers": [
+       "Exit"
+      ],
+      "answer": "Exit",
+      "explanation": "من ص٨٠.",
+      "source_pages": "صفحة 80",
+      "book_page": 80,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "The operator && means OR.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصح: && means AND and || means OR.",
+      "source_pages": "صفحة 74",
+      "book_page": 74,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "Explain the form of a case with several values in Switch and what it is equivalent to.",
+      "options": [],
+      "correct_answer": "It is another form of Switch where a case can take more than one value, such as printing when $a equals 1 or 2 or 3; this form is equivalent to using the operator || which means OR.",
+      "answer": "It is another form of Switch where a case can take more than one value, such as printing when $a equals 1 or 2 or 3; this form is equivalent to using the operator || which means OR.",
+      "explanation": "من ص٨١.",
+      "source_pages": "صفحة 81",
+      "book_page": 81,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The control element ...... is used to create a text box in the web page.",
+      "options": [],
+      "answers": [
+       "input"
+      ],
+      "answer": "input",
+      "explanation": "من ص٨٥.",
+      "source_pages": "صفحة 85",
+      "book_page": 85,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "Every statement in PHP ends with a ...... .",
+      "options": [],
+      "answers": [
+       "semicolon"
+      ],
+      "answer": "semicolon",
+      "explanation": "من ص٧٦.",
+      "source_pages": "صفحة 76",
+      "book_page": 76,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "The function ...... is used to open the connection to the database.",
+      "options": [],
+      "answers": [
+       "mysql_connect"
+      ],
+      "answer": "mysql_connect",
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict2-en-u1-l4-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "The host server name of the database in the connection page is:",
+      "options": [
+       "server",
+       "dbdictionary",
+       "localhost",
+       "root"
+      ],
+      "explanation": "من ص٧١.",
+      "source_pages": "صفحة 71",
+      "book_page": 71,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "localhost"
+     }
+    }
+   ]
+  }
+ ]
+}
