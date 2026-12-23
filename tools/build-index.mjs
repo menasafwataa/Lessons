@@ -174,7 +174,9 @@ function termStats(file) {
         try {
           const ex = JSON.parse(readText(extraPath) ?? '');
           stats.questions += Array.isArray(ex.questions) ? ex.questions.length : 0;
-          stats.extraExams = (stats.extraExams || 0) + (Array.isArray(ex.exams) ? ex.exams.length : 0);
+          const exN = Array.isArray(ex.exams) ? ex.exams.length : 0;
+          stats.extraExams = (stats.extraExams || 0) + exN;
+          stats.exams += exN; /* الموقع بيعرض امتحانات -extra.json للطالب (model.js: lesson.exams.concat) */
           stats.extraLessons = (stats.extraLessons || 0) + 1;
         } catch (e) { /* ملف إضافي مش مقروء: مش بنوقف البناء */ }
       }
