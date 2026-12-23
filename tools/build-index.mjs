@@ -223,6 +223,7 @@ function scanTree() {
 
 const tree = scanTree();
 const added = [];
+  const NAME_CHANGES = [];
 const zero = () => ({ units: 0, lessons: 0, ready: 0, questions: 0, exams: 0, extraExams: 0, extraLessons: 0 });
 const addStats = (a, b) => ({
   units: a.units + b.units, lessons: a.lessons + b.lessons, ready: a.ready + b.ready,
@@ -269,11 +270,24 @@ for (const country of base.countries || []) {
       let sub = (grade.subjects || []).find(s => s.id === subjectId);
       const known = meta.subjects && meta.subjects[subjectId];
       const displayName = subjectDisplayName(subjectId);
+      /* اسم المادة بيتقرأ من termN.json بتاع الصف نفسه؛ _meta.json شبكة أمان بس */
+      let termName = '';
+      {
+        const tm = sTree[subjectId] || {};
+        for (const tk of Object.keys(tm).sort((a, b) => Number(a) - Number(b))) {
+          try {
+            const j = JSON.parse(readText(path.join(ROOT, tm[tk])) ?? '');
+            const nm = j && j.subject && typeof j.subject === 'object' ? j.subject.name : '';
+            if (nm && String(nm).trim()) { termName = String(nm).trim(); break; }
+          } catch (e) { /* ملف ترم مكسور = termStats بيفشل البناء */ }
+        }
+      }
+      const finalName = termName || displayName;
       if (!sub) {
         const maxOrder = grade.subjects.reduce((m, s) => Math.max(m, typeof s.order === 'number' ? s.order : -1), -1);
         sub = {
           id: subjectId,
-          name: displayName,
+          name: finalName,
           order: maxOrder + 1,
           terms: [],
           stats: zero()
@@ -281,8 +295,9 @@ for (const country of base.countries || []) {
         if (known && known.icon) sub.icon = known.icon;
         grade.subjects.push(sub);
         added.push(`مادة جديدة: ${country.id}/${gradeKey}/${subjectId}`);
-      } else if (sub.name === subjectId && displayName !== subjectId) {
-        sub.name = displayName;
+      } else if (sub.name !== finalName) {
+        NAME_CHANGES.push(`${country.id}/${gradeKey}/${subjectId} · ${sub.name} → ${finalName}`);
+        sub.name = finalName;
       }
       sub.terms = sub.terms || [];
 
@@ -373,6 +388,7 @@ if (CHECK) {
   let tot = zero();
   for (const country of base.countries || []) for (const g of country.grades || []) tot = addStats(tot, g.stats || zero());
   console.log(added.length ? 'أضاف:\n  ' + added.join('\n  ') : 'مفيش جديد — الفهرس محدّث');
+  if (NAME_CHANGES.length) console.log('أسماء مواد اتغيّرت (' + NAME_CHANGES.length + '):\n  ' + NAME_CHANGES.join('\n  '));
   const subsCount = (base.countries || []).reduce((n, c) => n + (c.grades || []).reduce((m, g) => m + (g.subjects || []).length, 0), 0);
   const newSubs = added.filter(a => a.indexOf('مادة جديدة') === 0).length;
   console.log(`المواد المسجلة: ${subsCount} · الجديدة: ${newSubs}`);
