@@ -15,12 +15,15 @@ def key(q):
     o=tuple(sorted(norm(str(x)) for x in (q.get('options') or [])))
     return hashlib.sha1((norm(q.get('question',''))+'\x1f'+'\u001e'.join(o)+'\x1f'+ans_text(q)+'\x1f'+str(q.get('image') or '')).encode()).hexdigest()
 files=[f for f in glob.glob(f'{ROOT}/eg/{LEVEL}/*/term*/*.json') if not f.endswith('-extra.json') and 'past-exams' not in f and not f.endswith('term1.json') and not f.endswith('term2.json')]
-dupb=dupe=0; bad=[]; minb=10**9; badcnt=[]
+dupb=dupe=0; bad=[]; minb=10**9; badcnt=[]; dupinfo=[]; bankdupf=[]
 for f in files:
     j=json.load(open(f,encoding='utf-8')); ep=f.replace('.json','-extra.json')
     docs=[j]+([json.load(open(ep,encoding='utf-8'))] if os.path.exists(ep) else [])
     bank=[q for d in docs for q in (d.get('questions') or []) if isinstance(q,dict)]
-    ks=[key(q) for q in bank]; dupb+=len(ks)-len(set(ks)); minb=min(minb,len(ks))
+    ks=[key(q) for q in bank]
+    _db=len(ks)-len(set(ks))
+    if _db: dupb+=_db; bankdupf.append((f,_db))
+    minb=min(minb,len(ks))
     if len(ks)<60: badcnt.append((f,len(ks)))
     seen=set()
     for d in docs:
@@ -29,10 +32,13 @@ for f in files:
             if len(items)!=10: bad.append((f,'exam items',len(items)))
             for it in items:
                 k=key(it['question'])
-                if k in seen: dupe+=1
+                if k in seen:
+                    dupe+=1; dupinfo.append((f,e.get('id') or '?',len(items)))
                 else: seen.add(k)
     n_ex=sum(len(d.get('exams') or []) for d in docs)
     if n_ex<6: bad.append((f,'exams<6',n_ex))
 print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)}")
+if bankdupf: print("  bank_dups:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in bankdupf[:12]))
+if dupinfo: print("  exam_dups:", ", ".join(f"{f.replace('content/eg/','')} · {eid} ({n})" for f,eid,n in dupinfo[:12]))
 if bad[:3]: print("  e.g.",bad[:3])
 if badcnt[:3]: print("  <60:",badcnt[:3])
