@@ -1,0 +1,2643 @@
+{
+ "format_version": "4.0",
+ "id": "ict3-l9",
+ "unit": "u2",
+ "order": 4,
+ "type": "درس",
+ "title": "الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+ "concept": "الدرس التاسع: التزييف العميق وتعريفه، وتقنية الشبكات التوليدية التنافسية GANs بجزأيها المولد والمميز، وعلامات اكتشاف المحتوى المزيف، وأدوات كشف التزييف، ومخاطره، وكيف نحمي أنفسنا منه.",
+ "objectives": [
+  "يشرح مفهوم الذكاء الاصطناعي والتزييف العميق.",
+  "يتعرف على تقنيات Deepfake وGANs.",
+  "يستخدم بعض الأدوات والتطبيقات لكشف المحتوى المزيف.",
+  "يحدد علامات الفيديو المزيف.",
+  "يوضح مخاطر التزييف العميق وطرق الحماية منه."
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/prep3/ict/term1/ict3-l9.json",
+ "page_book": 87,
+ "source_pages": "صفحات الكتاب 87-95",
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 87,
+   "body": [
+    "نتعلم في هذا الدرس التزييف العميق (Deepfake): تعريفه، وتقنية الشبكات التوليدية التنافسية (GANs) بجزأيها المولد والمميز، وعلامات اكتشاف المحتوى المزيف، وأدوات كشف التزييف، ومخاطره، وكيف نحمي أنفسنا منه."
+   ]
+  },
+  {
+   "heading": "التزييف العميق Deepfake",
+   "page": 88,
+   "body": [
+    "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا، ومثاله فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة.",
+    "ومع التطور الكبير في الذكاء الاصطناعي أصبحت هذه التقنيات قادرة على إنجاز مهام مذهلة مثل التعرف على الوجوه وترجمة اللغات وحتى إنشاء محتوى جديد، ولكن لها أيضًا بعض الاستخدامات السلبية، ومن أخطرها التزييف العميق."
+   ]
+  },
+  {
+   "heading": "تقنية الشبكات التوليدية التنافسية GANs",
+   "page": 88,
+   "body": [
+    "الشبكات التوليدية التنافسية (GANs - Generative Adversarial Networks) تتكون من جزأين: المولد (Generator) وينشئ بيانات مزيفة ويحاول جعلها تبدو حقيقية قدر الإمكان، والمميز (Discriminator) ويحاول اكتشاف هل البيانات حقيقية أم مزيفة."
+   ]
+  },
+  {
+   "heading": "التنافس بين المولد والمميز",
+   "page": 89,
+   "body": [
+    "يستمر التنافس بينهما آلاف المرات في ثوانٍ معدودة: المولد يحسن تزييفه في كل مرة، والمميز يحسن قدرته على الكشف، حتى يصل المولد إلى نتيجة واقعية جدًا يصعب على الإنسان العادي تمييزها، وهكذا يتم إنتاج الفيديوهات المزيفة.",
+    "والهدف أن التزييف أصبح أكثر دقة كلما تطورت المنافسة بينهما. والتشبيه البسيط لذلك: كأن هناك «مزورًا» يحاول تقليد صورة، و«محققًا» يحاول اكتشاف التزوير."
+   ]
+  },
+  {
+   "heading": "علامات اكتشاف المحتوى المزيف",
+   "page": 89,
+   "body": [
+    "من العلامات التي تساعدك على اكتشاف التزييف: حركة العين والرمش، ففي كثير من الأحيان الشخصيات في الفيديوهات المزيفة لا ترمش بشكل طبيعي أو ترمش ببطء شديد.",
+    "وإضاءة الوجه غير متناسقة، فقد تلاحظ أن الظلال على الوجه لا تتناسب مع إضاءة الغرفة أو الخلفية. والصوت لا يتطابق مع حركة الشفاه، فإذا كانت الكلمات لا تتطابق بدقة مع حركة الشفاه فالفيديو غالبًا مزيف.",
+    "وتشوهات في الوجه أثناء الحركة، فابحث عن ضبابية أو تشوه حول حواف الوجه، وخلفية غير واضحة أو مشوهة."
+   ]
+  },
+  {
+   "heading": "أدوات وتطبيقات كشف التزييف العميق",
+   "page": 89,
+   "body": [
+    "كما يتطور الذكاء الاصطناعي في التزييف فإنه يتطور أيضًا في الكشف عنه، وهناك أدوات يمكننا استخدامها للتحقق من مصداقية المحتوى.",
+    "ومن أمثلة أدوات الكشف: Deepware Scanner، وSensity AI، وHive Moderation، وIn VID، وMicrosoft Video Authenticator. وهذه الأدوات تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي."
+   ]
+  },
+  {
+   "heading": "مخاطر التزييف العميق",
+   "page": 90,
+   "body": [
+    "يجب أن نكون واعين بخطورة هذه التقنية، ومن مخاطرها: نشر أخبار كاذبة، وتشويه سمعة الأشخاص، والاحتيال الإلكتروني، والتأثير على المجتمع."
+   ]
+  },
+  {
+   "heading": "كيف نحمي أنفسنا؟",
+   "page": 90,
+   "body": [
+    "من النصائح المهمة: لا تصدق كل ما تراه على الإنترنت، وتحقق من مصدر الفيديو أو الصورة، واستخدم أدوات الكشف، واسأل متخصصين إذا شككت في المحتوى.",
+    "وبصفتك طالبًا واعيًا تقع عليك مسؤولية كبيرة، فيجب أن تكون مفكرًا ناقدًا لا يصدق كل ما يراه على الإنترنت، ويجب أن تمتنع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين."
+   ]
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 95,
+   "body": [
+    "تعلمنا أن التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا.",
+    "وتعلمنا أن GANs هي الشبكات التوليدية التنافسية، وتتكون من المولد Generator الذي ينشئ بيانات مزيفة ويحاول جعلها حقيقية، والمميز Discriminator الذي يحاول اكتشاف هل البيانات حقيقية أم مزيفة، وأن التنافس بينهما آلاف المرات في ثوانٍ يجعل التزييف أكثر دقة.",
+    "وتعلمنا علامات التزييف: عدم الرمش الطبيعي، وإضاءة الوجه غير المتناسقة، وعدم تطابق الصوت مع حركة الشفاه، والتشوهات حول حواف الوجه، والخلفية غير الواضحة. وأدوات الكشف مثل Deepware Scanner وSensity AI وHive Moderation وMicrosoft Video Authenticator.",
+    "وتعلمنا المخاطر (نشر أخبار كاذبة، تشويه السمعة، الاحتيال الإلكتروني، التأثير على المجتمع) وطرق الحماية: عدم تصديق كل ما نراه، والتحقق من المصدر، واستخدام أدوات الكشف، وسؤال المتخصصين، والامتناع عن مشاركة المحتوى المزيف."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "type": "mcq",
+   "question": "التزييف العميق Deepfake هو:",
+   "options": [
+    "استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا",
+    "تقنية لتخزين البيانات بشكل آمن",
+    "برنامج لمكافحة الفيروسات",
+    "تقنية لتسريع الإنترنت"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q01",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا"
+  },
+  {
+   "type": "mcq",
+   "question": "مثال التزييف العميق المذكور في الدرس:",
+   "options": [
+    "ترجمة اللغات",
+    "فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة",
+    "التعرف على الوجوه",
+    "إنشاء محتوى جديد"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q02",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة"
+  },
+  {
+   "type": "mcq",
+   "question": "الاختصار GANs يعني:",
+   "options": [
+    "برنامج حماية من الفيروسات",
+    "لغة برمجة جديدة",
+    "الشبكات التوليدية التنافسية Generative Adversarial Networks",
+    "نوعًا من أنواع الهاردوير"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q03",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "الشبكات التوليدية التنافسية Generative Adversarial Networks"
+  },
+  {
+   "type": "mcq",
+   "question": "كم جزءًا يتكون منه نظام GANs؟",
+   "options": [
+    "جزء واحد",
+    "ثلاثة أجزاء",
+    "أربعة أجزاء",
+    "جزأين"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q04",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "جزأين"
+  },
+  {
+   "type": "mcq",
+   "question": "دور المولد Generator في GANs:",
+   "options": [
+    "إنشاء بيانات مزيفة ومحاولة جعلها تبدو حقيقية",
+    "اكتشاف البيانات المزيفة",
+    "تحليل الفيديوهات",
+    "حذف الملفات المشبوهة"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q05",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "إنشاء بيانات مزيفة ومحاولة جعلها تبدو حقيقية"
+  },
+  {
+   "type": "mcq",
+   "question": "دور المميز Discriminator في GANs:",
+   "options": [
+    "إنشاء بيانات مزيفة",
+    "اكتشاف هل البيانات حقيقية أم مزيفة",
+    "تخزين البيانات",
+    "تشفير الملفات"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q06",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "اكتشاف هل البيانات حقيقية أم مزيفة"
+  },
+  {
+   "type": "mcq",
+   "question": "الهدف من التنافس بين المولد والمميز في GANs:",
+   "options": [
+    "تسريع الحاسوب",
+    "تقليل حجم الملفات",
+    "كلما تطورت المنافسة أصبح التزييف أكثر دقة",
+    "تشفير البيانات"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q07",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "كلما تطورت المنافسة أصبح التزييف أكثر دقة"
+  },
+  {
+   "type": "mcq",
+   "question": "التشبيه المناسب لعمل GANs:",
+   "options": [
+    "طبيب ومريض",
+    "معلم وطالب",
+    "سائق وراكب",
+    "مزور يحاول تقليد صورة ومحقق يحاول اكتشاف التزوير"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q08",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "مزور يحاول تقليد صورة ومحقق يحاول اكتشاف التزوير"
+  },
+  {
+   "type": "mcq",
+   "question": "أي مما يلي يُعد علامة على أن الفيديو مزيف؟",
+   "options": [
+    "الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد",
+    "حركة العين والرمش الطبيعية",
+    "صوت واضح ومطابق للصورة",
+    "خلفية واضحة"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q09",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد"
+  },
+  {
+   "type": "mcq",
+   "question": "من العلامات التي تكشف تزييف الفيديو:",
+   "options": [
+    "إضاءة متناسقة مع الخلفية",
+    "إضاءة الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية",
+    "حركة طبيعية للشفاه",
+    "خلفية واضحة"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q10",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "إضاءة الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية"
+  },
+  {
+   "type": "mcq",
+   "question": "علامة تتعلق بالصوت في الفيديو المزيف:",
+   "options": [
+    "تطابق الصوت مع حركة الشفاه",
+    "حركة عين طبيعية",
+    "الصوت لا يتطابق مع حركة الشفاه",
+    "إضاءة متناسقة"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q11",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "الصوت لا يتطابق مع حركة الشفاه"
+  },
+  {
+   "type": "mcq",
+   "question": "أي تشوه بصري يُعد علامة على التزييف العميق؟",
+   "options": [
+    "وجه واضح أثناء الحركة",
+    "خلفية واضحة",
+    "صوت متطابق",
+    "تشوهات في الوجه أثناء الحركة أو ضبابية حول حواف الوجه"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q12",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "تشوهات في الوجه أثناء الحركة أو ضبابية حول حواف الوجه"
+  },
+  {
+   "type": "mcq",
+   "question": "أي من الأدوات التالية تُستخدم لكشف التزييف العميق؟",
+   "options": [
+    "Deepware Scanner",
+    "Microsoft Word",
+    "Google Maps",
+    "Calculator"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q13",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "Deepware Scanner"
+  },
+  {
+   "type": "mcq",
+   "question": "أي أداة من الأدوات التالية تكشف المحتوى المزيف؟",
+   "options": [
+    "Photoshop",
+    "Sensity AI",
+    "Excel",
+    "PowerPoint"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q14",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "Sensity AI"
+  },
+  {
+   "type": "mcq",
+   "question": "أي أداة تحلل الفيديو وتكشف التغييرات غير الطبيعية؟",
+   "options": [
+    "Notepad",
+    "Paint",
+    "Microsoft Video Authenticator",
+    "Media Player"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q15",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "Microsoft Video Authenticator"
+  },
+  {
+   "type": "mcq",
+   "question": "من أدوات كشف التزييف العميق المذكورة في الدرس:",
+   "options": [
+    "Calculator",
+    "Word",
+    "Maps",
+    "Hive Moderation"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q16",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "Hive Moderation"
+  },
+  {
+   "type": "mcq",
+   "question": "كيف تعمل أدوات كشف التزييف العميق؟",
+   "options": [
+    "بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي",
+    "بحذف الفيديو مباشرة",
+    "بإرسال تنبيه للشرطة",
+    "بتشفير الملف"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q17",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي"
+  },
+  {
+   "type": "mcq",
+   "question": "أي مما يلي يُعد من مخاطر التزييف العميق؟",
+   "options": [
+    "تحسين جودة الفيديو",
+    "نشر أخبار كاذبة وتشويه سمعة الأشخاص والاحتيال الإلكتروني",
+    "تسريع الإنترنت",
+    "تحسين الصوت"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q18",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "نشر أخبار كاذبة وتشويه سمعة الأشخاص والاحتيال الإلكتروني"
+  },
+  {
+   "type": "mcq",
+   "question": "من مخاطر التزييف العميق على المجتمع:",
+   "options": [
+    "تحسين التعليم",
+    "زيادة الثقة في المحتوى",
+    "التأثير على المجتمع",
+    "تقليل الشائعات"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q19",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "التأثير على المجتمع"
+  },
+  {
+   "type": "mcq",
+   "question": "ما الإجراء الآمن عند مشاهدة فيديو مشكوك في صحته؟",
+   "options": [
+    "مشاركته فورًا مع الأصدقاء",
+    "حذفه من الجهاز فقط",
+    "إرساله للجميع",
+    "التحقق من مصدر الفيديو واستخدام أدوات الكشف وعدم تصديق كل ما يُرى"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q20",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "التحقق من مصدر الفيديو واستخدام أدوات الكشف وعدم تصديق كل ما يُرى"
+  },
+  {
+   "type": "mcq",
+   "question": "ما المسؤولية التي تقع على الطالب الواعي؟",
+   "options": [
+    "الامتناع عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين",
+    "مشاركة كل محتوى يراه",
+    "إنشاء محتوى مزيف للتسلية",
+    "تجاهل المحتوى المشكوك فيه"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q21",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "الامتناع عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين"
+  },
+  {
+   "type": "mcq",
+   "question": "ما الرسالة الأساسية من الدرس حول التعامل مع التزييف العميق؟",
+   "options": [
+    "تصديق كل محتوى على الإنترنت",
+    "أن نكون مستخدمين واعين ومسؤولين نتحقق من المصادر ونستخدم الأدوات ونمتنع عن نشر المحتوى المزيف",
+    "إنشاء محتوى مزيف للتسلية",
+    "تجاهل التكنولوجيا تمامًا"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q22",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "أن نكون مستخدمين واعين ومسؤولين نتحقق من المصادر ونستخدم الأدوات ونمتنع عن نشر المحتوى المزيف"
+  },
+  {
+   "type": "mcq",
+   "question": "من النصائح لحماية أنفسنا من التزييف العميق:",
+   "options": [
+    "صدّق كل ما تراه",
+    "شارك كل فيديو تشاهده",
+    "لا تصدق كل ما تراه على الإنترنت",
+    "تجاهل المصدر"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q23",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "لا تصدق كل ما تراه على الإنترنت"
+  },
+  {
+   "type": "mcq",
+   "question": "إذا شككت في محتوى فيديو فماذا تفعل؟",
+   "options": [
+    "تشاركه مباشرة",
+    "تحذفه وتنسى الأمر",
+    "تضيف عليه تعليقًا ساخرًا",
+    "اسأل متخصصين"
+   ],
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q24",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "اسأل متخصصين"
+  },
+  {
+   "type": "mcq",
+   "question": "قدرة الذكاء الاصطناعي على إنجاز مهام مذهلة تشمل:",
+   "options": [
+    "التعرف على الوجوه وترجمة اللغات وإنشاء محتوى جديد",
+    "قيادة السيارات فقط",
+    "الطباعة فقط",
+    "الرسم اليدوي فقط"
+   ],
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q25",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 0,
+   "answer": "التعرف على الوجوه وترجمة اللغات وإنشاء محتوى جديد"
+  },
+  {
+   "type": "mcq",
+   "question": "الهاتف الذي يتعرف على وجهك هو مثال على:",
+   "options": [
+    "التزييف العميق",
+    "الذكاء الاصطناعي",
+    "الشبكات التوليدية التنافسية",
+    "أدوات الكشف"
+   ],
+   "explanation": "من ص٩١.",
+   "source_pages": "صفحة 91",
+   "book_page": 91,
+   "page_type": "lesson",
+   "id": "ict3-l9-q26",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 1,
+   "answer": "الذكاء الاصطناعي"
+  },
+  {
+   "type": "mcq",
+   "question": "الخلفية غير الواضحة أو المشوهة في الفيديو تُعد:",
+   "options": [
+    "دليلًا على أن الفيديو حقيقي",
+    "دليلًا على جودة التصوير",
+    "علامة من علامات التزييف",
+    "لا علاقة لها بالتزييف"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q27",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 2,
+   "answer": "علامة من علامات التزييف"
+  },
+  {
+   "type": "mcq",
+   "question": "أي جزء في GANs يحسن قدرته على الكشف كلما تطور التنافس؟",
+   "options": [
+    "المولد Generator",
+    "الكاميرا",
+    "المستخدم",
+    "المميز Discriminator"
+   ],
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q28",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "correct_index": 3,
+   "answer": "المميز Discriminator"
+  },
+  {
+   "type": "tf",
+   "question": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q29",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "GANs تعني الشبكات التوليدية التنافسية Generative Adversarial Networks.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q30",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "GANs تتكون من جزء واحد فقط هو المولد Generator.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٨٨: تتكون من جزأين: المولد والمميز.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q31",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المولد Generator في GANs يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٨٨: المولد ينشئ بيانات مزيفة، والمميز هو الذي يكتشف.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q32",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "المميز Discriminator في GANs يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q33",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "يستمر التنافس بين المولد والمميز آلاف المرات في ثوانٍ معدودة حتى يصبح التزييف واقعيًا جدًا.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q34",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "في الفيديوهات المزيفة الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد في كثير من الأحيان.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q35",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "إضاءة الوجه في الفيديوهات المزيفة تكون دائمًا متناسقة تمامًا مع إضاءة الخلفية.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٨٩: إضاءة الوجه غير متناسقة من علامات التزييف.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q36",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "الصوت في الفيديوهات المزيفة يتطابق دائمًا بدقة مع حركة الشفاه.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٨٩: عدم تطابق الصوت مع حركة الشفاه علامة على التزييف.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q37",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "تشوهات في الوجه أثناء الحركة وضبابية حول حواف الوجه قد تكون علامات على التزييف العميق.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q38",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "أدوات كشف التزييف العميق لا تستخدم الذكاء الاصطناعي في عملها.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٨٩: تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q39",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "tf",
+   "question": "يجب تصديق كل ما يُرى على الإنترنت دون التحقق من مصداقيته.",
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "من ص٩٠: لا تصدق كل ما تراه على الإنترنت.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q40",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "التزييف العميق هو استخدام ...... لإنشاء صور أو فيديوهات أو أصوات مزيفة.",
+   "options": [],
+   "answers": [
+    "الذكاء الاصطناعي"
+   ],
+   "answer": "الذكاء الاصطناعي",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q41",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "GANs تعني الشبكات التوليدية ...... .",
+   "options": [],
+   "answers": [
+    "التنافسية"
+   ],
+   "answer": "التنافسية",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q42",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الجزء الذي ينشئ بيانات مزيفة في GANs هو ...... .",
+   "options": [],
+   "answers": [
+    "المولد"
+   ],
+   "answer": "المولد",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q43",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "الجزء الذي يكتشف هل البيانات حقيقية أم مزيفة هو ...... .",
+   "options": [],
+   "answers": [
+    "المميز"
+   ],
+   "answer": "المميز",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "id": "ict3-l9-q44",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "يستمر التنافس بين المولد والمميز ...... المرات في ثوانٍ معدودة.",
+   "options": [],
+   "answers": [
+    "آلاف"
+   ],
+   "answer": "آلاف",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q45",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من علامات التزييف: الشخصيات لا ...... بشكل طبيعي.",
+   "options": [],
+   "answers": [
+    "ترمش"
+   ],
+   "answer": "ترمش",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q46",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من علامات التزييف: ...... الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية.",
+   "options": [],
+   "answers": [
+    "إضاءة"
+   ],
+   "answer": "إضاءة",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q47",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من علامات التزييف: الصوت لا يتطابق مع حركة ...... .",
+   "options": [],
+   "answers": [
+    "الشفاه"
+   ],
+   "answer": "الشفاه",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q48",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "أداة كشف تزييف اسمها ...... Scanner.",
+   "options": [],
+   "answers": [
+    "Deepware"
+   ],
+   "answer": "Deepware",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q49",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من أدوات الكشف المذكورة: ...... AI وHive Moderation.",
+   "options": [],
+   "answers": [
+    "Sensity"
+   ],
+   "answer": "Sensity",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "id": "ict3-l9-q50",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من مخاطر التزييف العميق: نشر أخبار ...... وتشويه سمعة الأشخاص.",
+   "options": [],
+   "answers": [
+    "كاذبة"
+   ],
+   "answer": "كاذبة",
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q51",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "fill",
+   "question": "من طرق الحماية: تحقق من ...... الفيديو أو الصورة.",
+   "options": [],
+   "answers": [
+    "مصدر"
+   ],
+   "answer": "مصدر",
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "id": "ict3-l9-q52",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "عرّف التزييف العميق مع مثال.",
+   "options": [],
+   "correct_answer": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا، ومثاله فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة.",
+   "answer": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا، ومثاله فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة.",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q53",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اشرح تقنية GANs واذكر جزأيها ودور كل جزء.",
+   "options": [],
+   "correct_answer": "GANs هي الشبكات التوليدية التنافسية Generative Adversarial Networks، وتتكون من جزأين: المولد Generator الذي ينشئ بيانات مزيفة ويحاول جعلها تبدو حقيقية قدر الإمكان، والمميز Discriminator الذي يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+   "answer": "GANs هي الشبكات التوليدية التنافسية Generative Adversarial Networks، وتتكون من جزأين: المولد Generator الذي ينشئ بيانات مزيفة ويحاول جعلها تبدو حقيقية قدر الإمكان، والمميز Discriminator الذي يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+   "explanation": "من ص٨٨.",
+   "source_pages": "صفحة 88",
+   "book_page": 88,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q54",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "كيف ينتج التنافس بين المولد والمميز فيديو مزيفًا يصعب تمييزه؟",
+   "options": [],
+   "correct_answer": "يستمر التنافس بينهما آلاف المرات في ثوانٍ معدودة، فالمولد يحسن تزييفه في كل مرة والمميز يحسن قدرته على الكشف، حتى يصل المولد إلى نتيجة واقعية جدًا يصعب على الإنسان العادي تمييزها، وهكذا تُنتج الفيديوهات المزيفة، وكلما تطورت المنافسة أصبح التزييف أكثر دقة.",
+   "answer": "يستمر التنافس بينهما آلاف المرات في ثوانٍ معدودة، فالمولد يحسن تزييفه في كل مرة والمميز يحسن قدرته على الكشف، حتى يصل المولد إلى نتيجة واقعية جدًا يصعب على الإنسان العادي تمييزها، وهكذا تُنتج الفيديوهات المزيفة، وكلما تطورت المنافسة أصبح التزييف أكثر دقة.",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q55",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر أربع علامات تساعدك على اكتشاف الفيديو المزيف.",
+   "options": [],
+   "correct_answer": "عدم الرمش بشكل طبيعي أو الرمش ببطء شديد، وإضاءة الوجه غير المتناسقة مع إضاءة الغرفة أو الخلفية، وعدم تطابق الصوت مع حركة الشفاه، والتشوهات في الوجه أثناء الحركة أو الضبابية حول حواف الوجه، وكذلك الخلفية غير الواضحة أو المشوهة.",
+   "answer": "عدم الرمش بشكل طبيعي أو الرمش ببطء شديد، وإضاءة الوجه غير المتناسقة مع إضاءة الغرفة أو الخلفية، وعدم تطابق الصوت مع حركة الشفاه، والتشوهات في الوجه أثناء الحركة أو الضبابية حول حواف الوجه، وكذلك الخلفية غير الواضحة أو المشوهة.",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q56",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر ثلاث أدوات لكشف التزييف العميق واشرح كيف تعمل.",
+   "options": [],
+   "correct_answer": "من أدوات الكشف: Deepware Scanner، وSensity AI، وHive Moderation، وIn VID، وMicrosoft Video Authenticator. وهذه الأدوات تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي للتحقق من مصداقية المحتوى.",
+   "answer": "من أدوات الكشف: Deepware Scanner، وSensity AI، وHive Moderation، وIn VID، وMicrosoft Video Authenticator. وهذه الأدوات تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي للتحقق من مصداقية المحتوى.",
+   "explanation": "من ص٨٩.",
+   "source_pages": "صفحة 89",
+   "book_page": 89,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q57",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "اذكر مخاطر التزييف العميق.",
+   "options": [],
+   "correct_answer": "نشر أخبار كاذبة، وتشويه سمعة الأشخاص، والاحتيال الإلكتروني، والتأثير على المجتمع.",
+   "answer": "نشر أخبار كاذبة، وتشويه سمعة الأشخاص، والاحتيال الإلكتروني، والتأثير على المجتمع.",
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q58",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "كيف نحمي أنفسنا من التزييف العميق؟",
+   "options": [],
+   "correct_answer": "بعدم تصديق كل ما نراه على الإنترنت، والتحقق من مصدر الفيديو أو الصورة، واستخدام أدوات الكشف، وسؤال المتخصصين إذا شككنا في المحتوى، والامتناع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+   "answer": "بعدم تصديق كل ما نراه على الإنترنت، والتحقق من مصدر الفيديو أو الصورة، واستخدام أدوات الكشف، وسؤال المتخصصين إذا شككنا في المحتوى، والامتناع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q59",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  },
+  {
+   "type": "open",
+   "question": "ما المسؤولية التي تقع عليك بصفتك طالبًا واعيًا تجاه المحتوى المشكوك فيه؟",
+   "options": [],
+   "correct_answer": "أن أكون مفكرًا ناقدًا لا يصدق كل ما يراه على الإنترنت، وأن أتحقق من المصدر وأستخدم أدوات الكشف وأسأل المتخصصين عند الشك، وأن أمتنع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+   "answer": "أن أكون مفكرًا ناقدًا لا يصدق كل ما يراه على الإنترنت، وأن أتحقق من المصدر وأستخدم أدوات الكشف وأسأل المتخصصين عند الشك، وأن أمتنع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+   "explanation": "من ص٩٠.",
+   "source_pages": "صفحة 90",
+   "book_page": 90,
+   "page_type": "lesson",
+   "rubric": [
+    {
+     "criterion": "إجابة صحيحة من نص الدرس",
+     "points": 1
+    }
+   ],
+   "id": "ict3-l9-q60",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book"
+  }
+ ],
+ "exams": [
+  {
+   "id": "ict3-l9-exam1",
+   "level": 1,
+   "level_label": "امتحان تدريبي 1",
+   "title": "امتحان تدريبي 1 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q29",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q09",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي مما يلي يُعد علامة على أن الفيديو مزيف؟",
+      "options": [
+       "حركة العين والرمش الطبيعية",
+       "صوت واضح ومطابق للصورة",
+       "الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد",
+       "خلفية واضحة"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q41",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "التزييف العميق هو استخدام ...... لإنشاء صور أو فيديوهات أو أصوات مزيفة.",
+      "options": [],
+      "answers": [
+       "الذكاء الاصطناعي"
+      ],
+      "answer": "الذكاء الاصطناعي",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q07",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الهدف من التنافس بين المولد والمميز في GANs:",
+      "options": [
+       "تسريع الحاسوب",
+       "كلما تطورت المنافسة أصبح التزييف أكثر دقة",
+       "تشفير البيانات",
+       "تقليل حجم الملفات"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "كلما تطورت المنافسة أصبح التزييف أكثر دقة"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q01",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التزييف العميق Deepfake هو:",
+      "options": [
+       "استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا",
+       "برنامج لمكافحة الفيروسات",
+       "تقنية لتخزين البيانات بشكل آمن",
+       "تقنية لتسريع الإنترنت"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q12",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي تشوه بصري يُعد علامة على التزييف العميق؟",
+      "options": [
+       "تشوهات في الوجه أثناء الحركة أو ضبابية حول حواف الوجه",
+       "خلفية واضحة",
+       "وجه واضح أثناء الحركة",
+       "صوت متطابق"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "تشوهات في الوجه أثناء الحركة أو ضبابية حول حواف الوجه"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q10",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من العلامات التي تكشف تزييف الفيديو:",
+      "options": [
+       "إضاءة متناسقة مع الخلفية",
+       "إضاءة الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية",
+       "خلفية واضحة",
+       "حركة طبيعية للشفاه"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "إضاءة الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q53",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "عرّف التزييف العميق مع مثال.",
+      "options": [],
+      "correct_answer": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا، ومثاله فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة.",
+      "answer": "التزييف العميق هو استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جدًا، ومثاله فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة.",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q11",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "علامة تتعلق بالصوت في الفيديو المزيف:",
+      "options": [
+       "إضاءة متناسقة",
+       "تطابق الصوت مع حركة الشفاه",
+       "حركة عين طبيعية",
+       "الصوت لا يتطابق مع حركة الشفاه"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "الصوت لا يتطابق مع حركة الشفاه"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q08",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "التشبيه المناسب لعمل GANs:",
+      "options": [
+       "سائق وراكب",
+       "مزور يحاول تقليد صورة ومحقق يحاول اكتشاف التزوير",
+       "طبيب ومريض",
+       "معلم وطالب"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "مزور يحاول تقليد صورة ومحقق يحاول اكتشاف التزوير"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l9-exam2",
+   "level": 2,
+   "level_label": "امتحان تدريبي 2",
+   "title": "امتحان تدريبي 2 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q17",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كيف تعمل أدوات كشف التزييف العميق؟",
+      "options": [
+       "بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي",
+       "بتشفير الملف",
+       "بحذف الفيديو مباشرة",
+       "بإرسال تنبيه للشرطة"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q14",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي أداة من الأدوات التالية تكشف المحتوى المزيف؟",
+      "options": [
+       "Photoshop",
+       "Excel",
+       "Sensity AI",
+       "PowerPoint"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Sensity AI"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q54",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اشرح تقنية GANs واذكر جزأيها ودور كل جزء.",
+      "options": [],
+      "correct_answer": "GANs هي الشبكات التوليدية التنافسية Generative Adversarial Networks، وتتكون من جزأين: المولد Generator الذي ينشئ بيانات مزيفة ويحاول جعلها تبدو حقيقية قدر الإمكان، والمميز Discriminator الذي يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+      "answer": "GANs هي الشبكات التوليدية التنافسية Generative Adversarial Networks، وتتكون من جزأين: المولد Generator الذي ينشئ بيانات مزيفة ويحاول جعلها تبدو حقيقية قدر الإمكان، والمميز Discriminator الذي يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q18",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي مما يلي يُعد من مخاطر التزييف العميق؟",
+      "options": [
+       "تحسين جودة الفيديو",
+       "نشر أخبار كاذبة وتشويه سمعة الأشخاص والاحتيال الإلكتروني",
+       "تحسين الصوت",
+       "تسريع الإنترنت"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "نشر أخبار كاذبة وتشويه سمعة الأشخاص والاحتيال الإلكتروني"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q16",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من أدوات كشف التزييف العميق المذكورة في الدرس:",
+      "options": [
+       "Maps",
+       "Word",
+       "Hive Moderation",
+       "Calculator"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Hive Moderation"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q30",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "GANs تعني الشبكات التوليدية التنافسية Generative Adversarial Networks.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q02",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "مثال التزييف العميق المذكور في الدرس:",
+      "options": [
+       "فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة",
+       "ترجمة اللغات",
+       "التعرف على الوجوه",
+       "إنشاء محتوى جديد"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "فيديو لشخص مشهور يقول أشياء لم يقلها في الحقيقة"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q13",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي من الأدوات التالية تُستخدم لكشف التزييف العميق؟",
+      "options": [
+       "Google Maps",
+       "Microsoft Word",
+       "Calculator",
+       "Deepware Scanner"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "Deepware Scanner"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q42",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "GANs تعني الشبكات التوليدية ...... .",
+      "options": [],
+      "answers": [
+       "التنافسية"
+      ],
+      "answer": "التنافسية",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q15",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي أداة تحلل الفيديو وتكشف التغييرات غير الطبيعية؟",
+      "options": [
+       "Notepad",
+       "Paint",
+       "Microsoft Video Authenticator",
+       "Media Player"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "Microsoft Video Authenticator"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l9-exam3",
+   "level": 3,
+   "level_label": "امتحان تدريبي 3",
+   "title": "امتحان تدريبي 3 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q23",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من النصائح لحماية أنفسنا من التزييف العميق:",
+      "options": [
+       "صدّق كل ما تراه",
+       "لا تصدق كل ما تراه على الإنترنت",
+       "تجاهل المصدر",
+       "شارك كل فيديو تشاهده"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "لا تصدق كل ما تراه على الإنترنت"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q43",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الجزء الذي ينشئ بيانات مزيفة في GANs هو ...... .",
+      "options": [],
+      "answers": [
+       "المولد"
+      ],
+      "answer": "المولد",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q55",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "كيف ينتج التنافس بين المولد والمميز فيديو مزيفًا يصعب تمييزه؟",
+      "options": [],
+      "correct_answer": "يستمر التنافس بينهما آلاف المرات في ثوانٍ معدودة، فالمولد يحسن تزييفه في كل مرة والمميز يحسن قدرته على الكشف، حتى يصل المولد إلى نتيجة واقعية جدًا يصعب على الإنسان العادي تمييزها، وهكذا تُنتج الفيديوهات المزيفة، وكلما تطورت المنافسة أصبح التزييف أكثر دقة.",
+      "answer": "يستمر التنافس بينهما آلاف المرات في ثوانٍ معدودة، فالمولد يحسن تزييفه في كل مرة والمميز يحسن قدرته على الكشف، حتى يصل المولد إلى نتيجة واقعية جدًا يصعب على الإنسان العادي تمييزها، وهكذا تُنتج الفيديوهات المزيفة، وكلما تطورت المنافسة أصبح التزييف أكثر دقة.",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q19",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "من مخاطر التزييف العميق على المجتمع:",
+      "options": [
+       "زيادة الثقة في المحتوى",
+       "تحسين التعليم",
+       "تقليل الشائعات",
+       "التأثير على المجتمع"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "التأثير على المجتمع"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q20",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "ما الإجراء الآمن عند مشاهدة فيديو مشكوك في صحته؟",
+      "options": [
+       "التحقق من مصدر الفيديو واستخدام أدوات الكشف وعدم تصديق كل ما يُرى",
+       "مشاركته فورًا مع الأصدقاء",
+       "إرساله للجميع",
+       "حذفه من الجهاز فقط"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "التحقق من مصدر الفيديو واستخدام أدوات الكشف وعدم تصديق كل ما يُرى"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q24",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "إذا شككت في محتوى فيديو فماذا تفعل؟",
+      "options": [
+       "تضيف عليه تعليقًا ساخرًا",
+       "تحذفه وتنسى الأمر",
+       "تشاركه مباشرة",
+       "اسأل متخصصين"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "اسأل متخصصين"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q21",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "ما المسؤولية التي تقع على الطالب الواعي؟",
+      "options": [
+       "تجاهل المحتوى المشكوك فيه",
+       "مشاركة كل محتوى يراه",
+       "إنشاء محتوى مزيف للتسلية",
+       "الامتناع عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "الامتناع عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q31",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "GANs تتكون من جزء واحد فقط هو المولد Generator.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٨٨: تتكون من جزأين: المولد والمميز.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q22",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "ما الرسالة الأساسية من الدرس حول التعامل مع التزييف العميق؟",
+      "options": [
+       "تجاهل التكنولوجيا تمامًا",
+       "إنشاء محتوى مزيف للتسلية",
+       "أن نكون مستخدمين واعين ومسؤولين نتحقق من المصادر ونستخدم الأدوات ونمتنع عن نشر المحتوى المزيف",
+       "تصديق كل محتوى على الإنترنت"
+      ],
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "أن نكون مستخدمين واعين ومسؤولين نتحقق من المصادر ونستخدم الأدوات ونمتنع عن نشر المحتوى المزيف"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q03",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الاختصار GANs يعني:",
+      "options": [
+       "الشبكات التوليدية التنافسية Generative Adversarial Networks",
+       "نوعًا من أنواع الهاردوير",
+       "لغة برمجة جديدة",
+       "برنامج حماية من الفيروسات"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "الشبكات التوليدية التنافسية Generative Adversarial Networks"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l9-exam4",
+   "level": 4,
+   "level_label": "امتحان تدريبي 4",
+   "title": "امتحان تدريبي 4 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q26",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الهاتف الذي يتعرف على وجهك هو مثال على:",
+      "options": [
+       "الذكاء الاصطناعي",
+       "أدوات الكشف",
+       "الشبكات التوليدية التنافسية",
+       "التزييف العميق"
+      ],
+      "explanation": "من ص٩١.",
+      "source_pages": "صفحة 91",
+      "book_page": 91,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "الذكاء الاصطناعي"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q25",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "قدرة الذكاء الاصطناعي على إنجاز مهام مذهلة تشمل:",
+      "options": [
+       "الطباعة فقط",
+       "الرسم اليدوي فقط",
+       "التعرف على الوجوه وترجمة اللغات وإنشاء محتوى جديد",
+       "قيادة السيارات فقط"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "التعرف على الوجوه وترجمة اللغات وإنشاء محتوى جديد"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q36",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "إضاءة الوجه في الفيديوهات المزيفة تكون دائمًا متناسقة تمامًا مع إضاءة الخلفية.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٨٩: إضاءة الوجه غير متناسقة من علامات التزييف.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q32",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المولد Generator في GANs يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٨٨: المولد ينشئ بيانات مزيفة، والمميز هو الذي يكتشف.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q56",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر أربع علامات تساعدك على اكتشاف الفيديو المزيف.",
+      "options": [],
+      "correct_answer": "عدم الرمش بشكل طبيعي أو الرمش ببطء شديد، وإضاءة الوجه غير المتناسقة مع إضاءة الغرفة أو الخلفية، وعدم تطابق الصوت مع حركة الشفاه، والتشوهات في الوجه أثناء الحركة أو الضبابية حول حواف الوجه، وكذلك الخلفية غير الواضحة أو المشوهة.",
+      "answer": "عدم الرمش بشكل طبيعي أو الرمش ببطء شديد، وإضاءة الوجه غير المتناسقة مع إضاءة الغرفة أو الخلفية، وعدم تطابق الصوت مع حركة الشفاه، والتشوهات في الوجه أثناء الحركة أو الضبابية حول حواف الوجه، وكذلك الخلفية غير الواضحة أو المشوهة.",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q44",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "الجزء الذي يكتشف هل البيانات حقيقية أم مزيفة هو ...... .",
+      "options": [],
+      "answers": [
+       "المميز"
+      ],
+      "answer": "المميز",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q28",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "أي جزء في GANs يحسن قدرته على الكشف كلما تطور التنافس؟",
+      "options": [
+       "المميز Discriminator",
+       "المولد Generator",
+       "الكاميرا",
+       "المستخدم"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "المميز Discriminator"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q27",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "الخلفية غير الواضحة أو المشوهة في الفيديو تُعد:",
+      "options": [
+       "دليلًا على جودة التصوير",
+       "علامة من علامات التزييف",
+       "لا علاقة لها بالتزييف",
+       "دليلًا على أن الفيديو حقيقي"
+      ],
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 1,
+      "answer": "علامة من علامات التزييف"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q35",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "في الفيديوهات المزيفة الشخصيات لا ترمش بشكل طبيعي أو ترمش ببطء شديد في كثير من الأحيان.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q04",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "كم جزءًا يتكون منه نظام GANs؟",
+      "options": [
+       "جزأين",
+       "أربعة أجزاء",
+       "جزء واحد",
+       "ثلاثة أجزاء"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 0,
+      "answer": "جزأين"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l9-exam5",
+   "level": 5,
+   "level_label": "امتحان تدريبي 5",
+   "title": "امتحان تدريبي 5 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q57",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر ثلاث أدوات لكشف التزييف العميق واشرح كيف تعمل.",
+      "options": [],
+      "correct_answer": "من أدوات الكشف: Deepware Scanner، وSensity AI، وHive Moderation، وIn VID، وMicrosoft Video Authenticator. وهذه الأدوات تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي للتحقق من مصداقية المحتوى.",
+      "answer": "من أدوات الكشف: Deepware Scanner، وSensity AI، وHive Moderation، وIn VID، وMicrosoft Video Authenticator. وهذه الأدوات تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي للتحقق من مصداقية المحتوى.",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q40",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "يجب تصديق كل ما يُرى على الإنترنت دون التحقق من مصداقيته.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٩٠: لا تصدق كل ما تراه على الإنترنت.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q45",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "يستمر التنافس بين المولد والمميز ...... المرات في ثوانٍ معدودة.",
+      "options": [],
+      "answers": [
+       "آلاف"
+      ],
+      "answer": "آلاف",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q05",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "دور المولد Generator في GANs:",
+      "options": [
+       "اكتشاف البيانات المزيفة",
+       "تحليل الفيديوهات",
+       "إنشاء بيانات مزيفة ومحاولة جعلها تبدو حقيقية",
+       "حذف الملفات المشبوهة"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 2,
+      "answer": "إنشاء بيانات مزيفة ومحاولة جعلها تبدو حقيقية"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q38",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "تشوهات في الوجه أثناء الحركة وضبابية حول حواف الوجه قد تكون علامات على التزييف العميق.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q39",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "أدوات كشف التزييف العميق لا تستخدم الذكاء الاصطناعي في عملها.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٨٩: تقوم بتحليل الفيديو أو الصورة واكتشاف التغييرات غير الطبيعية باستخدام الذكاء الاصطناعي.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q33",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "المميز Discriminator في GANs يحاول اكتشاف هل البيانات حقيقية أم مزيفة.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q48",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من علامات التزييف: الصوت لا يتطابق مع حركة ...... .",
+      "options": [],
+      "answers": [
+       "الشفاه"
+      ],
+      "answer": "الشفاه",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q37",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "الصوت في الفيديوهات المزيفة يتطابق دائمًا بدقة مع حركة الشفاه.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "من ص٨٩: عدم تطابق الصوت مع حركة الشفاه علامة على التزييف.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q47",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من علامات التزييف: ...... الوجه غير متناسقة مع إضاءة الغرفة أو الخلفية.",
+      "options": [],
+      "answers": [
+       "إضاءة"
+      ],
+      "answer": "إضاءة",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ict3-l9-exam6",
+   "level": 6,
+   "level_label": "امتحان تدريبي 6",
+   "title": "امتحان تدريبي 6 — الذكاء الاصطناعي والتزييف العميق (Deepfake)",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "ict3-l9-q59",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "كيف نحمي أنفسنا من التزييف العميق؟",
+      "options": [],
+      "correct_answer": "بعدم تصديق كل ما نراه على الإنترنت، والتحقق من مصدر الفيديو أو الصورة، واستخدام أدوات الكشف، وسؤال المتخصصين إذا شككنا في المحتوى، والامتناع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+      "answer": "بعدم تصديق كل ما نراه على الإنترنت، والتحقق من مصدر الفيديو أو الصورة، واستخدام أدوات الكشف، وسؤال المتخصصين إذا شككنا في المحتوى، والامتناع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q34",
+     "score": 10,
+     "question": {
+      "type": "tf",
+      "question": "يستمر التنافس بين المولد والمميز آلاف المرات في ثوانٍ معدودة حتى يصبح التزييف واقعيًا جدًا.",
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q46",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من علامات التزييف: الشخصيات لا ...... بشكل طبيعي.",
+      "options": [],
+      "answers": [
+       "ترمش"
+      ],
+      "answer": "ترمش",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q60",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "ما المسؤولية التي تقع عليك بصفتك طالبًا واعيًا تجاه المحتوى المشكوك فيه؟",
+      "options": [],
+      "correct_answer": "أن أكون مفكرًا ناقدًا لا يصدق كل ما يراه على الإنترنت، وأن أتحقق من المصدر وأستخدم أدوات الكشف وأسأل المتخصصين عند الشك، وأن أمتنع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+      "answer": "أن أكون مفكرًا ناقدًا لا يصدق كل ما يراه على الإنترنت، وأن أتحقق من المصدر وأستخدم أدوات الكشف وأسأل المتخصصين عند الشك، وأن أمتنع تمامًا عن مشاركة أي محتوى قد يكون مزيفًا لأنه قد يضر بالآخرين.",
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q06",
+     "score": 10,
+     "question": {
+      "type": "mcq",
+      "question": "دور المميز Discriminator في GANs:",
+      "options": [
+       "إنشاء بيانات مزيفة",
+       "تخزين البيانات",
+       "تشفير الملفات",
+       "اكتشاف هل البيانات حقيقية أم مزيفة"
+      ],
+      "explanation": "من ص٨٨.",
+      "source_pages": "صفحة 88",
+      "book_page": 88,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "correct_index": 3,
+      "answer": "اكتشاف هل البيانات حقيقية أم مزيفة"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q58",
+     "score": 10,
+     "question": {
+      "type": "open",
+      "question": "اذكر مخاطر التزييف العميق.",
+      "options": [],
+      "correct_answer": "نشر أخبار كاذبة، وتشويه سمعة الأشخاص، والاحتيال الإلكتروني، والتأثير على المجتمع.",
+      "answer": "نشر أخبار كاذبة، وتشويه سمعة الأشخاص، والاحتيال الإلكتروني، والتأثير على المجتمع.",
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "rubric": [
+       {
+        "criterion": "إجابة صحيحة من نص الدرس",
+        "points": 1
+       }
+      ],
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q49",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "أداة كشف تزييف اسمها ...... Scanner.",
+      "options": [],
+      "answers": [
+       "Deepware"
+      ],
+      "answer": "Deepware",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q51",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من مخاطر التزييف العميق: نشر أخبار ...... وتشويه سمعة الأشخاص.",
+      "options": [],
+      "answers": [
+       "كاذبة"
+      ],
+      "answer": "كاذبة",
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q50",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من أدوات الكشف المذكورة: ...... AI وHive Moderation.",
+      "options": [],
+      "answers": [
+       "Sensity"
+      ],
+      "answer": "Sensity",
+      "explanation": "من ص٨٩.",
+      "source_pages": "صفحة 89",
+      "book_page": 89,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    },
+    {
+     "question_id": "ict3-l9-q52",
+     "score": 10,
+     "question": {
+      "type": "fill",
+      "question": "من طرق الحماية: تحقق من ...... الفيديو أو الصورة.",
+      "options": [],
+      "answers": [
+       "مصدر"
+      ],
+      "answer": "مصدر",
+      "explanation": "من ص٩٠.",
+      "source_pages": "صفحة 90",
+      "book_page": 90,
+      "page_type": "lesson",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book"
+     }
+    }
+   ]
+  }
+ ],
+ "book_page": 87
+}
