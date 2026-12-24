@@ -8,6 +8,7 @@
   D) المدى المعلن متداخل مع اللي بعده (صفحة مشتركة مسموحة متسجلة في المرجع متعلمش)
   R) المدى المعلن مش مطابق للمدى المتوقع من المرجع (آخر صفحة شرح، أو آخر صفحة أسئلة لو فيه أسئلة)
   E) بند بيستشهد بصفحة محرّمة أو بصفحات مش تبع أي درس (أحمر — ده غلط فعلًا)
+  W) بند بيستشهد بصفحة أسئلة الكتاب (مسموح لو البند مأخوذ من سؤال الكتاب — تحذير بس)
   T) مؤشر المدى المقصوص: آخر صفحة شرح بعد المدى المعلن (تحذير)
 
 الاستخدام:
@@ -93,11 +94,12 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = 0
-    hits = {k: [] for k in 'ABCDRET'}
+    A = B = C = D = R = E = T = W = 0
+    hits = {k: [] for k in 'ABCDRETW'}
     ref_lessons = (ref or {}).get('lessons') or {}
     forbidden = set((ref or {}).get('forbidden_pages') or [])
     orphan = [(a, b) for a, b in ((ref or {}).get('orphan_pages') or [])]
+    qpages = [(a, b) for a, b in ((ref or {}).get('question_pages') or [])]
     shared = {}
     for a, b, p in ((ref or {}).get('allowed_shared') or []):
         shared[(a, b)] = p
@@ -137,6 +139,9 @@ def check(subj, ref):
                 E += 1
                 hits['E'].append(f"{qid} p{p}")
                 continue
+            if any(a <= p <= b for a, b in qpages):
+                W += 1
+                hits['W'].append(f"{qid} p{p}")
             if not rng:
                 continue
             if p < rng[0] or p > rng[1]:
@@ -151,7 +156,7 @@ def check(subj, ref):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} T(مدى مقصوص)={T}")
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T}")
 
     per = []
     for f, d, rng in info:
@@ -170,18 +175,18 @@ def check(subj, ref):
     rest = [x for x in per if x[0] < FLAG_A and x[1] > 0]
     if rest:
         print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i in rest[:12]))
-    for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
+    for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('W', 'صفحة أسئلة الكتاب'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
                      ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, T=T)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
         args = sorted(d for d in glob.glob('content/eg/*/*/term1')
                       if load_ref(os.path.dirname(d)))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, T=0)
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
