@@ -115,11 +115,17 @@ def check(subj, verbose=False):
     unverifiable = 0
     fq = 0
     lq = []
+    origin_counts = {}
+    infer = 0
+    infer_list = []
     l1, l2, l3, l4 = [], [], [], []
     total = 0
     for lid, q, where in iter_items(subj):
         total += 1
         qid = q.get('id') or '?'
+        org = (q.get('origin') or q.get('inference') or 'book')
+        org = str(org).strip().lower()
+        origin_counts[org] = origin_counts.get(org, 0) + 1
         opts = q.get('options') or []
         ci = q.get('correct_index')
         ans = q.get('answer')
@@ -165,7 +171,11 @@ def check(subj, verbose=False):
         if ans_s and not tf_ans and not LATIN.search(ans_s) and not DIGITS.search(ans_s) and len(clean(ans_s).split()) >= 2:
             # (٢أ) الاقتباس نفسه لازم يحتوي الإجابة — فشل لو مش موجود
             src = clean(q.get('source_quote') or '')
-            if src and q.get('type') in ('fill', 'mcq'):
+            is_infer = org in ('inference', 'استنتاج', 'استنتاجي')
+            if is_infer:
+                infer += 1
+                infer_list.append(f"{qid} [{where}] اقتباس {'موجود' if src else 'ناقص'} · " + ' '.join(str(q.get('source_quote') or '').split()[:6]))
+            elif src and q.get('type') in ('fill', 'mcq'):
                 qbest = overlap(ans_s, src)
                 if qbest < 0.80:
                     fq += 1
@@ -181,11 +191,11 @@ def check(subj, verbose=False):
             elif best < 0.80:
                 f2 += 1
                 l2.append(f"{qid} [{where}] «{ans_s[:30]}» تطابق {best*100:.0f}٪ مع المصدر")
-    print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · ②أ الإجابة مش في الاقتباس={fq} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (مفيش OCR لصفحته: {unverifiable})")
-    for lab, lst in (('①حاسم', l1), ('②أ الاقتباس', lq), ('②ب الصفحة', l2), ('③مكرر', l3), ('④فاضي', l4)):
+    print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · origin={origin_counts} · استنتاج={infer} · ②أ الإجابة مش في الاقتباس={fq} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (مفيش OCR لصفحته: {unverifiable})")
+    for lab, lst in (('استنتاج — راجع منطق الاستنتاج', infer_list), ('①حاسم', l1), ('②أ الاقتباس', lq), ('②ب الصفحة', l2), ('③مكرر', l3), ('④فاضي', l4)):
         if lst:
             print(f"  {lab} ({len(lst)}): " + " · ".join(lst[:10]) + (" …" if len(lst) > 10 else ""))
-    return f1, f2, f3, f4, fq
+    return f1, f2, f3, f4, fq, infer
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
