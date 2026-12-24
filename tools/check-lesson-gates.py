@@ -10,7 +10,7 @@
   1) توزيع إجابات الاختيار من متعدد في الملف (أكتر من 70% في اختيار واحد = فشل).
   2) correct_index على الإجابة الصح، ومفيش اختيارات مكررة، وعدد الاختيارات ٤ أو أكتر.
   3) شكل الدرس: ٦٠ سؤالًا أو أكتر بحدود دنيا (اختيار ≥ ٢٤ · صح/خطأ ≥ ١٢ ·
-     إكمال ≥ ١٢ · مقالي ≥ ٨) و٧ أقسام شرح على الأقل.
+     إكمال ≥ ١٢ · مقالي ≥ ٨). عدد أقسام الشرح يطابق بنية الكتاب — تنبيه مش فشل.
   4) شكل الامتحانات: min(10, بنك//10) امتحان · كل امتحان ١٠ أسئلة × ١٠ درجات = ١٠٠ · مفيش سؤال مشترك.
   5) تكرار حرفي بين الدروس (dedupe-cross-lessons --dry) لنفس الصف والمادة.
   6) سبب الاختيار الغلط لازم يوصف الغلط نفسه (tools/check-wrong-option-reason.py):
@@ -19,6 +19,7 @@
 كل بوابة بتتطبع بنتيجتها، والسكربت بيخرج 1 لو فيه أي فشل.
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -117,6 +118,33 @@ def changed_files():
     return files
 
 
+_AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def _digits(v):
+    return str(v).translate(_AR_DIGITS)
+
+
+def _lesson_page_set(doc):
+    """مجموعة أرقام صفحات الدرس من page_book وsource_pages (مدى + مفرد)."""
+    acc = set()
+    for key in ('page_book', 'source_pages'):
+        raw = doc.get(key)
+        if raw is None:
+            continue
+        t = _digits(raw)
+        for a, b in re.findall(r'(\d+)\s*[-–—]\s*(\d+)', t):
+            a, b = int(a), int(b)
+            if max(a, b) >= 1000:
+                continue
+            acc |= set(range(min(a, b), max(a, b) + 1))
+        for m in re.finditer(r'\d+', t):
+            v = int(m.group(0))
+            if v < 1000:
+                acc.add(v)
+    return acc
+
+
 def gate_lesson(path):
     rel = os.path.relpath(path, ROOT)
     with open(path, encoding='utf-8') as fh:
@@ -195,9 +223,32 @@ def gate_lesson(path):
         if types.get(k, 0) < v:
             fail('shape', '%s: %s = %d بدل %d على الأقل' % (rel, k, types.get(k, 0), v))
     sections = doc.get('explanation') or []
-    # ٧ أقسام على الأقل: الشرح الزيادة مش عيب، والبوابة تمسك الناقص بس.
-    if len(sections) < 7:
-        fail('shape', '%s: أقسام الشرح %d بدل ٧ على الأقل' % (rel, len(sections)))
+    # عدد أقسام الشرح لازم يطابق بنية الكتاب للدرس، مش رقم ثابت.
+    # البوابة تنبّه بالعدد بس ومتفشلش — بوابة بتجبر على عدد معيّن بتولّد تأليف.
+    if len(sections) < 5:
+        warn('shape', '%s: أقسام الشرح %d — قليل، راجع بنية الدرس في الكتاب' % (rel, len(sections)))
+    else:
+        warn('shape', '%s: أقسام الشرح %d (المرجع: بنية الكتاب)' % (rel, len(sections)))
+
+    # أرقام الصفحات المذكورة جوه الشرح/الأسباب/نص السؤال لازم تكون جوه مدى الدرس
+    rng = _lesson_page_set(doc)
+    if rng:
+        bad = []
+        def scan(text, qid, where):
+            for m in re.finditer(r'(?:صفحة|صفحات|صص|ص)\s*([٠-٩0-9]+)', _digits(text)):
+                v = int(m.group(1))
+                if v < 1000 and v not in rng:
+                    bad.append((qid or '-', where, v))
+        for sec in sections:
+            scan((sec.get('heading') or '') + ' ' + ' '.join(str(x) for x in (sec.get('body') or [])), '-', 'شرح')
+        for q in qs:
+            scan(str(q.get('question') or ''), q.get('id'), 'نص السؤال')
+            scan(str(q.get('explanation') or ''), q.get('id'), 'شرح السؤال')
+            for w in (q.get('wrong_options') or []):
+                scan(str(w.get('reason') or ''), q.get('id'), 'سبب اختيار')
+        if bad:
+            warn('pages', '%s: أرقام صفحات برّه مدى الدرس — %s' % (
+                rel, ' · '.join('%s (%s) ص%d' % b for b in bad[:15])))
 
     # 4) الامتحانات
     bank_ids = {q.get('id') for q in qs}

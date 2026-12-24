@@ -161,6 +161,16 @@ def lesson_files(subj):
     out.sort(key=okey)
     return out
 
+# صفحات حدود مشتركة بين درسين متجاورين — استثناءات موثقة واحدة واحدة، مش قائمة سماح عامة.
+# المفتاح: (id الدرس اللي قبل، id الدرس اللي بعده) → رقم الصفحة المشتركة.
+# السبب: l10 «لمسة أدبية: النثر في صدر الإسلام» بيبدأ من ص٥٠ فعلًا — بالعين على الكتاب:
+# أعلى ص٥٠ «رابعًا: سمات أسلوب القرآن الكريم» بتاع l9، ونُصّها «خامسًا: لمحة أدبية: النثر في
+# عصر صدر الإسلام» بتاع l10، وبعدها «أثر القرآن/الحديث في اللغة والأدب». وص٥١ هي «الأنشطة
+# والتدريبات» بتاعة l9 نفسه. فبنود l9 على ص٥٠ (q61–q63) صفحتها صح، مش محالة على درس تاني.
+SHARED_BOUNDARY_PAGES = {
+    ("ar1-r2-l9", "ar1-r2-l10"): 50,
+}
+
 def load_ref(subj):
     base = os.path.basename(subj.rstrip('/'))
     parent = os.path.basename(os.path.dirname(subj.rstrip('/')))
@@ -193,6 +203,7 @@ def check(subj, ref):
     shared = {}
     for a, b, p in ((ref or {}).get('allowed_shared') or []):
         shared[(a, b)] = p
+    shared.update(SHARED_BOUNDARY_PAGES)
 
     for i, (f, d, rng) in enumerate(info):
         name = d.get('id') or os.path.basename(f)
