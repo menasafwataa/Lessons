@@ -12,6 +12,10 @@
   T) مؤشر المدى المقصوص: آخر صفحة شرح بعد المدى المعلن (تحذير)
   Z) البند مش محال لصفحة أصلًا: `source_pages` نص مش فيه رقم (اقتباس بدل صفحة)،
      أو رقم أكبر من آخر صفحة مطبوعة في الكتاب (رقم سؤال/سنة ملزوق) (تحذير)
+  N) شكل `source_pages` غلط: نص بدل رقم (حتى لو فيه رقم جوّاه)، أو قايمة فيها غير رقم.
+     الفحص بيمشي على كل أنواع الأسئلة (اختيار · صح/غلط · إكمال · مقالي) — أحمر.
+  S) رقم صفحة أصغر من ٥ في مادة صفحاتها كبيرة (≥ ٥٠ صفحة) والدرس نفسه بيبدأ من ٥ أو بعدها
+     = ترقيم نسبي مش صفحة كتاب (الدروس اللي بتبدأ من ص٣ زي أول درس فيزياء مش بتتعلّم) — أحمر.
 
 الاستخدام:
   python3 scripts/source-pages-check.py content/eg/sec3/biology
@@ -113,8 +117,8 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = Z = 0
-    hits = {k: [] for k in 'ABCDRETWZ'}
+    A = B = C = D = R = E = T = W = Z = N = S = 0
+    hits = {k: [] for k in 'ABCDRETWZNS'}
     book_last = None
     for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
         if _part in BOOK_LAST:
@@ -163,6 +167,13 @@ def check(subj, ref):
             p = item_page(q)
             qid = q.get('id') or '?'
             raw_sp = q.get('source_pages')
+            # N: شكل الحقل لازم يكون رقم (أو قايمة أرقام) — لكل أنواع الأسئلة
+            shape_ok = (isinstance(raw_sp, int) and not isinstance(raw_sp, bool)) or \
+                       (isinstance(raw_sp, list) and raw_sp and
+                        all(isinstance(x, int) and not isinstance(x, bool) for x in raw_sp))
+            if not shape_ok:
+                N += 1
+                hits['N'].append(f"{qid} ({q.get('type')}) {str(raw_sp)[:40]!r}")
             # Z1: الإحالة نص مش فيه رقم صفحة خالص (اقتباس من الكتاب بدل رقم)
             if isinstance(raw_sp, str) and not re.search(r'\d', digits(raw_sp)):
                 Z += 1
@@ -175,6 +186,11 @@ def check(subj, ref):
                 Z += 1
                 hits['Z'].append(f"{qid} p{p} > آخر صفحة {book_cap}"
                                  + ("" if book_last else " (حد عام، طول الكتاب غير مسجل)"))
+                continue
+            # S: ترقيم نسبي (١-٤) في مادة كتابها كبير
+            if p < 5 and book_cap >= 50 and (rng is None or rng[0] >= 5):
+                S += 1
+                hits['S'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})" if rng else f"{qid} p{p}")
                 continue
             if p in forbidden or any(a <= p <= b for a, b in orphan):
                 E += 1
@@ -197,7 +213,7 @@ def check(subj, ref):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z}")
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S}")
 
     per = []
     for f, d, rng in info:
@@ -218,17 +234,19 @@ def check(subj, ref):
         print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i in rest[:12]))
     for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('W', 'صفحة أسئلة الكتاب'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
                      ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'),
-                     ('Z', 'مش رقم صفحة سليم')):
+                     ('Z', 'مش رقم صفحة سليم'), ('N', 'شكل source_pages غلط'),
+                     ('S', 'ترقيم نسبي (<٥)')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
+        # كل مادة ليها دروس فعلية — المرجع اختياري (من غيره R/T مبيتفحصوش)
         args = sorted(d for d in glob.glob('content/eg/*/*/term1')
-                      if load_ref(os.path.dirname(d)))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0)
+                      if glob.glob(os.path.join(d, '*.json')))
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
