@@ -174,7 +174,7 @@ def run(subj, verbose=False):
                 eyeball += 1
                 eyeball_list.append(label)
     print(f"{subj}: غلط أكيد={certain} · راجعها بعينك={eyeball} · مش اقتباس(<٣ كلمات)={short} · "
-          f"مطابق={matched} (منهم ≥٩٥٪: {matched_high} · ٨٠-٩٥٪: {len(matched_low)}) · "
+          f"الاقتباس مطابق={matched} (منهم ≥٩٥٪: {matched_high} · ٨٠-٩٥٪: {len(matched_low)}) · "
           f"مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
     if certain_list:
         print("  ① غلط أكيد: " + " · ".join(certain_list[:12]) + (" …" if len(certain_list) > 12 else ""))
@@ -183,7 +183,7 @@ def run(subj, verbose=False):
     if short_list:
         print("  ③ مش اقتباس: " + " · ".join(short_list[:10]) + (" …" if len(short_list) > 10 else ""))
     if matched_low:
-        print("  ④ مطابق بس قريب من الحد (٨٠-٩٥٪): " + " · ".join(matched_low[:12]) + (" …" if len(matched_low) > 12 else ""))
+        print("  ④ الاقتباس مطابق — قريب من الحد (٨٠-٩٥٪): " + " · ".join(matched_low[:12]) + (" …" if len(matched_low) > 12 else ""))
     if special_list:
         print("  صفحات خاصة: " + " · ".join(special_list[:6]) + (" …" if len(special_list) > 6 else ""))
     return matched, certain, eyeball, review, short, special, nopage
