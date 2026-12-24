@@ -27,10 +27,13 @@ def parse_range(s):
     if s is None:
         return None
     t = digits(s)
-    m = re.search(r'(\d+)\s*[-–—]\s*(\d+)', t)
-    if m:
-        a, b = int(m.group(1)), int(m.group(2))
-        return (min(a, b), max(a, b))
+    rs = [(min(int(a), int(b)), max(int(a), int(b)))
+          for a, b in re.findall(r'(\d+)\s*[-–—]\s*(\d+)', t)]
+    # استبعاد السنوات (٢٠٢٦-٢٠٢٧) من المدى
+    rs = [r for r in rs if r[1] < 1000]
+    if rs:
+        # ممكن النص فيه أكتر من مدى (زي s21: ١٣٦-١٣٧ و١٣٨-١٤٢) → نأخد الاتساع الكلي
+        return (min(r[0] for r in rs), max(r[1] for r in rs))
     m = re.search(r'\d+', t)
     if m:
         v = int(m.group(0))
