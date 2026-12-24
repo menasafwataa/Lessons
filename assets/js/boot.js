@@ -39,6 +39,8 @@
   function boot() {
     applyBrand();
     DR.showBoot();
+    // عدّاد الفتحات: مرة واحدة في الجلسة، وما بيعطّلش حاجة لو النت قطع
+    if (DR.Stats) DR.Stats.visit();
     // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
     const startHash = location.hash;
     C.load()

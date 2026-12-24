@@ -47,7 +47,8 @@
       '<div class="card block"><div class="block-h"><span class="bh-ico">📥</span><b>التحميل والأوفلاين</b></div>' +
       '<div class="row-between"><span>حالة النت</span><b>' + (navigator.onLine ? 'متصل' : 'أوفلاين') + '</b></div>' +
       '<div class="row-between"><span>فيديوهات محفوظة على الجهاز</span><b id="vidCount">…</b></div>' +
-      '<p class="tiny muted">المنهج والأسئلة والامتحانات كلها على الهاتف. يُستخدم الإنترنت لتحميلفيديو بس.</p></div>' +
+      '<p class="tiny muted">المنهج والأسئلة والامتحانات كلها على الهاتف. يُستخدم الإنترنت لتحميلفيديو بس.</p>' +
+      (window.__ANDROID_APP__ ? '' : '<button class="btn btn-primary wide" data-act="apk-download" style="margin-top:4px">' + DR.icon('download') + ' حمّل تطبيق الأندرويد</button>') + '</div>' +
 
       '<div class="card block"><div class="block-h"><span class="bh-ico">📚</span><b>المحتوى</b></div>' +
       '<div class="row-between"><span>النسخة</span><b>' + C.version + '</b></div>' +
@@ -60,7 +61,7 @@
       '<p class="block-p">يمسح كل المستويات والإجابات والمراجعة. لا يمكن الرجوع.</p>' +
       '<button class="btn btn-danger wide" data-act="reset-progress">' + DR.icon('trash') + ' امسح التقدم</button></div>' +
 
-      '<p class="tiny muted center">' + esc((window.BRAND || {}).name || '') + ' · نسخة الهيكل ' + C.version + ' · شغال أوفلاين بالكامل</p>' +
+      '<p class="tiny muted center" data-act="open-stats-taps">' + esc((window.BRAND || {}).name || '') + ' · نسخة الهيكل ' + C.version + ' · شغال أوفلاين بالكامل</p>' +
       '</div></div>';
     return html;
   };

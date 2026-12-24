@@ -92,7 +92,8 @@
           }).join('') + '</div>' +
           '<p class="track-note">' + esc(((tracks.filter(function (t) { return t.id === trackSel; })[0]) || {}).note || '') + '</p>'
         : '') +
-      '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>';
+      '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>' +
+      (DR.apkCard ? DR.apkCard() : '');
 
     function tile(g) {
       const cur = st.gradeId === g.id;
@@ -627,8 +628,8 @@
     }).join('') + '</b>';
   }
 
-  DR.after.subject = function () { fitLessonTitles(); };
-  DR.after.home = function () { fitLessonTitles(); };
+  DR.after.subject = function (id) { fitLessonTitles(); if (DR.Stats) DR.Stats.subject(id); };
+  DR.after.home = function () { fitLessonTitles(); if (DR.Stats) DR.Stats.grade(S.state.gradeId); };
 
   DR.actions['retry-term'] = function (el) {
     const subId = el.getAttribute('data-sub');
