@@ -257,6 +257,7 @@ def check(subj, verbose=False):
     f2_txt = str(f2) if ocr_ok else 'غير متاح — مفيش OCR للمادة'
     ocr_txt = ', '.join(ocr_files) if ocr_files else 'مفيش'
     print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · origin={origin_counts} · استنتاج={infer} · ②أ الإجابة مش في الاقتباس={fq} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2_txt} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (بنود محتاجة OCR للتحقق: {unverifiable}) · (OCR: {ocr_txt})")
+    print("  \u24d8 ② («الإجابة مش في المصدر») مقاس على OCR آلي: الرقم بيتضخّم بتشويه الـOCR (حروف مقلوبة/كلمات مكسّرة)، وده مش عدد عيوب محتوى. ② إشارة للمراجعة، مش بوابة تمنع الرفع.")
     for lab, lst in (('استنتاج — راجع منطق الاستنتاج', infer_list), ('①حاسم', l1), ('②أ الاقتباس', lq), ('②ب الصفحة', l2), ('③مكرر', l3), ('④فاضي', l4)):
         if lst:
             print(f"  {lab} ({len(lst)}): " + " · ".join(lst[:10]) + (" …" if len(lst) > 10 else ""))
