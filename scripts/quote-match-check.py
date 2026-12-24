@@ -8,6 +8,7 @@
     أو ≥ RATIO من كلماته موجودة بنفس الترتيب.
   * اقتباس فيه لاتيني أو أرقام: مبيبقاش فشل — بيتحوّل لمراجعة بشرية (REVIEW).
   * صفحات خاصة (فاضية أو شكل): أي اقتباس بيتحل عليها = علم.
+  * اقتباس أقل من 3 كلمات: تحذير خاص (مش اقتباس مسنود).
 
 الاستخدام:
   python3 scripts/quote-match-check.py content/eg/sec3/biology [--verbose]
@@ -103,9 +104,10 @@ def run(subj, verbose=False):
     pages = load_pages()
     if not pages:
         print("مفيش ملفات OCR في scripts/ocr-ref/"); return
-    ok = fail = review = special = nopage = 0
+    ok = fail = review = special = nopage = short = 0
     fails = []
     specials = []
+    shorts = []
     for f in sorted(glob.glob(os.path.join(subj, 'term*', '*.json'))):
         b = os.path.basename(f)
         if b.endswith('-extra.json') or b in ('term1.json', 'term2.json') or 'past-exams' in f:
@@ -127,6 +129,9 @@ def run(subj, verbose=False):
                 special += 1
                 specials.append(f"{lid} · {q.get('id')} · p{'/'.join(map(str, ps))} · " + ' '.join(str(quote).split()[:6]))
                 continue
+            if len(words(quote)) < 3:
+                short += 1
+                shorts.append(f"{lid} · {q.get('id')} · " + ' '.join(str(quote).split()[:4]))
             if has_latin_or_digits(quote):
                 review += 1
                 continue
@@ -139,7 +144,9 @@ def run(subj, verbose=False):
             fail += 1
             tag = ("موجود في ص" + "/".join(map(str, elsewhere[:3]))) if elsewhere else "مش موجود في أي صفحة"
             fails.append(f"{lid} · {q.get('id')} · معلن p{'/'.join(map(str, ps))} · {tag} · " + ' '.join(str(quote).split()[:6]))
-    print(f"{subj}: مطابق={ok} · فشل={fail} · مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
+    print(f"{subj}: مطابق={ok} · فشل={fail} · مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · اقتباس<3كلمات={short} · صفحة مش في الـOCR={nopage}")
+    if shorts:
+        print(f"  اقتباس قصير ({len(shorts)}): " + " · ".join(shorts[:10]) + (" …" if len(shorts) > 10 else ""))
     if specials:
         print("  صفحات خاصة: " + " · ".join(specials[:8]) + (" …" if len(specials) > 8 else ""))
     if fails:
