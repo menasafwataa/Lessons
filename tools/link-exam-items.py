@@ -67,31 +67,41 @@ def main():
             for q in (d.get('questions') or []):
                 if isinstance(q, dict) and q.get('id'):
                     bank[key(q)].append(q['id'])
-        raw = open(f, encoding='utf-8').read()
-        out = raw
-        for d in docs:
+        # كل ملف بيتكتب لوحده، والتعبئة بالموضع: كل `"question_id": null` في النص
+        # بيتقابل بالبند بتاعه بالترتيب — مفيش إزاحة ومفيش تخمين.
+        for fpath in [f] + ([f.replace('.json', '-extra.json')] if os.path.exists(f.replace('.json', '-extra.json')) else []):
+            d = json.load(open(fpath, encoding='utf-8'))
+            raw = open(fpath, encoding='utf-8').read()
+            pos = [m.start() for m in re.finditer(r'"question_id"\s*:\s*null', raw)]
+            items = []
             for e in (d.get('exams') or []):
                 for it in (e.get('questions') or []):
-                    if not isinstance(it, dict):
-                        continue
-                    tot += 1
-                    if it.get('question_id'):
-                        continue
-                    null += 1
-                    q = it.get('question') if isinstance(it.get('question'), dict) else it
-                    ids = bank.get(key(q)) if isinstance(q, dict) else None
-                    if not ids:
-                        unmatched += 1
-                        unmatched_ids.append((os.path.basename(f), e.get('id'), (q or {}).get('question', '')[:40]))
-                        continue
-                    if len(set(ids)) > 1:
-                        ambiguous += 1
-                        continue
-                    linked += 1
-                    out = out.replace('"question_id": null', '"question_id": %s' % json.dumps(ids[0], ensure_ascii=False), 1)
-        if write and out != raw:
-            json.loads(out)
-            open(f, 'w', encoding='utf-8').write(out)
+                    if isinstance(it, dict) and not it.get('question_id'):
+                        items.append((e, it))
+            tot += sum(1 for e in (d.get('exams') or []) for it in (e.get('questions') or []) if isinstance(it, dict))
+            null += len(items)
+            if len(pos) != len(items):
+                unmatched_ids.append((os.path.basename(fpath), '-', 'عدد null في النص %d ≠ عدد البنود %d' % (len(pos), len(items))))
+                unmatched += len(items)
+                continue
+            out = raw
+            for (e, it), p0 in sorted(zip(items, pos), key=lambda x: -x[1]):
+                q = it.get('question') if isinstance(it.get('question'), dict) else it
+                ids = bank.get(key(q)) if isinstance(q, dict) else None
+                if not ids:
+                    unmatched += 1
+                    unmatched_ids.append((os.path.basename(fpath), e.get('id'), (q or {}).get('question', '')[:40]))
+                    continue
+                if len(set(ids)) > 1:
+                    ambiguous += 1
+                    continue
+                linked += 1
+                m = re.match(r'"question_id"\s*:\s*null', out[p0:])
+                repl = '"question_id": %s' % json.dumps(ids[0], ensure_ascii=False)
+                out = out[:p0] + repl + out[p0 + m.end():]
+            if write and out != raw:
+                json.loads(out)
+                open(fpath, 'w', encoding='utf-8').write(out)
     print('%s: بنود امتحانات=%d · question_id فاضي=%d · اتربط=%d · غامض=%d · مش مطابق=%d%s'
           % (subj, tot, null, linked, ambiguous, unmatched, ' · WRITE' if write else ' · DRY'))
     for u in unmatched_ids[:5]:
