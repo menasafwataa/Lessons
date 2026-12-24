@@ -119,6 +119,8 @@ def run(subj, verbose=False):
         return
     matched = certain = eyeball = review = special = nopage = short = 0
     certain_list, eyeball_list, short_list, special_list = [], [], [], []
+    matched_low = []
+    matched_high = 0
     for f in sorted(glob.glob(os.path.join(subj, 'term*', '*.json'))):
         b = os.path.basename(f)
         if b.endswith('-extra.json') or b in ('term1.json', 'term2.json') or 'past-exams' in f:
@@ -151,6 +153,10 @@ def run(subj, verbose=False):
             declared = max(ratio(qw, pages[p]) for p in ps)
             if declared >= RATIO:
                 matched += 1
+                if declared >= 0.95:
+                    matched_high += 1
+                else:
+                    matched_low.append(f"{q.get('id')} · p{'/'.join(map(str, ps))} {declared*100:.0f}٪")
                 continue
             # أعلى صفحة تانية
             others = sorted(((ratio(qw, pages[pg]), pg) for pg in pages if pg not in ps), reverse=True)
@@ -159,21 +165,27 @@ def run(subj, verbose=False):
             if best_p is not None:
                 label += f" · أعلى ص{best_p} {best_r*100:.0f}٪"
             label += " · " + ' '.join(str(quote).split()[:6])
-            # غلط أكيد: المعلنة <٧٥٪ · فيه صفحة ≥٩٠٪ · والفرق ≥٢٥ نقطة (الشرطين مع بعض)
-            if declared < 0.75 and best_r >= 0.90 and (best_r - declared) >= 0.25:
+            # غلط أكيد (١): المعلنة <٧٥٪ · فيه صفحة ≥٩٠٪ · والفرق ≥٢٥ نقطة
+            # غلط أكيد (٢): المعلنة <٢٠٪ — الصفحة مش فيها الاقتباس مهما كان البديل
+            if declared < 0.20 or (declared < 0.75 and best_r >= 0.90 and (best_r - declared) >= 0.25):
                 certain += 1
                 certain_list.append(label)
             else:
                 eyeball += 1
                 eyeball_list.append(label)
-    print(f"{subj}: مطابق={matched} · إحالة غلط أكيدة={certain} · راجعها بعينك={eyeball} · "
-          f"مراجعة بشرية(لاتيني/أرقام)={review} · مش اقتباس(<٣ كلمات)={short} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
+    print(f"{subj}: غلط أكيد={certain} · راجعها بعينك={eyeball} · مش اقتباس(<٣ كلمات)={short} · "
+          f"مطابق={matched} (منهم ≥٩٥٪: {matched_high} · ٨٠-٩٥٪: {len(matched_low)}) · "
+          f"مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
     if certain_list:
-        print("  إحالة غلط أكيدة: " + " · ".join(certain_list[:10]) + (" …" if len(certain_list) > 10 else ""))
+        print("  ① غلط أكيد: " + " · ".join(certain_list[:12]) + (" …" if len(certain_list) > 12 else ""))
+    if eyeball_list:
+        print("  ② راجعها بعينك: " + " · ".join(eyeball_list[:12]) + (" …" if len(eyeball_list) > 12 else ""))
+    if short_list:
+        print("  ③ مش اقتباس: " + " · ".join(short_list[:10]) + (" …" if len(short_list) > 10 else ""))
+    if matched_low:
+        print("  ④ مطابق بس قريب من الحد (٨٠-٩٥٪): " + " · ".join(matched_low[:12]) + (" …" if len(matched_low) > 12 else ""))
     if special_list:
         print("  صفحات خاصة: " + " · ".join(special_list[:6]) + (" …" if len(special_list) > 6 else ""))
-    if eyeball_list and verbose:
-        print("  راجعها بعينك: " + " · ".join(eyeball_list[:15]) + (" …" if len(eyeball_list) > 15 else ""))
     return matched, certain, eyeball, review, short, special, nopage
 
 
