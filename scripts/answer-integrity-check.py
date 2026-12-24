@@ -3,7 +3,7 @@
 
 أربع فحوص بالترتيب:
   ١) الإجابة لازم تكون واحدة من الاختيارات فعلًا (رقم في المدى + نص الإجابة = نص الاختيار)  ← خطأ حاسم
-  ٢) نص الإجابة لازم يظهر في الاقتباس أو في نص الصفحة (لو الإجابة عربية)
+  ٢) نص الإجابة لازم يظهر في نص الصفحة بنسبة ≥٨٠٪ (لو الإجابة عربية) — والصفحة اللي مش في الـOCR = متعذّر التحقق
   ٣) مفيش اختيارين متطابقين في نفس السؤال
   ٤) مفيش اختيار فاضي أو undefined أو رقم لوحده
 
@@ -134,9 +134,9 @@ def check(subj, verbose=False):
         # ٢) نص الإجابة في المصدر
         tf_ans = clean(ans_s) in ('صح','غلط','صحيح','خطا','true','false')
         if ans_s and not tf_ans and not LATIN.search(ans_s) and not DIGITS.search(ans_s) and len(clean(ans_s).split()) >= 2:
-            src = clean(q.get('source_quote') or '')
+            # الفحص على نص الصفحة (مش الاقتباس) — عشان يشتغل على الدروس اللي مفيهاش source_quote
             pgs = [clean(pages[p]) for p in item_pages(q) if p in pages]
-            texts = ([src] if src else []) + pgs
+            texts = pgs
             aw = clean(ans_s).split()
             best = 0.0
             if texts:
@@ -152,7 +152,7 @@ def check(subj, verbose=False):
             elif best < 0.80:
                 f2 += 1
                 l2.append(f"{qid} [{where}] «{ans_s[:30]}» تطابق {best*100:.0f}٪ مع المصدر")
-    print(f"{subj}: بنود={total} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (مفيش OCR لصفحته: {unverifiable})")
+    print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (مفيش OCR لصفحته: {unverifiable})")
     for lab, lst in (('①حاسم', l1), ('②المصدر', l2), ('③مكرر', l3), ('④فاضي', l4)):
         if lst:
             print(f"  {lab} ({len(lst)}): " + " · ".join(lst[:10]) + (" …" if len(lst) > 10 else ""))
