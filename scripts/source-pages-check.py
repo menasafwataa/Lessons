@@ -139,10 +139,10 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = Z = N = S = G = X = V = H = 0
+    A = B = C = D = R = E = T = W = Z = N = S = G = X = V = H = Y = 0
     Nw = Sw = Gw = 0  # برّه sec3: شكل الحقل والترقيم النسبي والمدى تحذير مش خطأ
     strict = os.path.abspath(subj).startswith(os.path.abspath('content/eg/sec3'))
-    hits = {k: [] for k in 'ABCDRETWZNSGXH' + 'V'}
+    hits = {k: [] for k in 'ABCDRETWZNSGXH' + 'V' + 'Y'}
     book_last = None
     for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
         if _part in BOOK_LAST:
@@ -305,13 +305,28 @@ def check(subj, ref):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
+    # Y: سلسلة المدى — درس بيبدأ قبل اللي قبله، أو فرق مش منطقي بين درس ودرس
+    seq = [(d.get('id') or os.path.basename(f), rng, os.path.dirname(f))
+           for f, d, rng in info if rng]
+    seq.sort(key=lambda x: (x[2], x[1][0]))
+    for (n1, r1, t1), (n2, r2, t2) in zip(seq, seq[1:]):
+        if t1 != t2:
+            continue
+        gap = r2[0] - r1[1]
+        u1 = str(n1).split('-')[0]
+        u2 = str(n2).split('-')[0]
+        limit = 2 if u1 == u2 else 6   # جوّه الوحدة ٠ أو ١ · بين وحدتين صفحة فاصلة عادية
+        if r2[0] < r1[0] or gap < 0 or gap > limit:
+            Y += 1
+            hits['Y'].append('%s %d-%d → %s %d-%d (فرق %d)' % (n1, r1[0], r1[1], n2, r2[0], r2[1], gap))
+
     g_total = G + Gw
     items_with_pages = sum(1 for _f, _d, _r in info for _q in (_d.get('questions') or []) if item_page(_q) is not None)
     fmt_note = ''
     if g_total and items_with_pages and g_total >= items_with_pages:
         fmt_note = ' · صيغة المادة كلها مدى صفحات (تحذير صيغة مش خطأ)'
         G = 0
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G} X(استثناء مقبول)={X} V(نسخة الامتحان≠البنك)={V} H(عنوان شرح برّه المدى)={H}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G} X(استثناء مقبول)={X} V(نسخة الامتحان≠البنك)={V} H(عنوان شرح برّه المدى)={H} Y(سلسلة المدى)={Y}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
 
     per = []
     for f, d, rng in info:
@@ -335,10 +350,10 @@ def check(subj, ref):
                      ('X', 'استثناء مقبول (مش خطأ)'),
                      ('Z', 'مش رقم صفحة سليم'), ('N', 'شكل source_pages غلط'),
                      ('S', 'ترقيم نسبي (<٥)'), ('G', 'مدى صفحات مش صفحة واحدة'),
-                     ('V', 'نسخة الامتحان مختلفة عن البنك'), ('H', 'عنوان شرح برّه المدى')):
+                     ('V', 'نسخة الامتحان مختلفة عن البنك'), ('H', 'عنوان شرح برّه المدى'), ('Y', 'سلسلة المدى مش منطقية')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, X=X, V=V, H=H, Nw=Nw, Sw=Sw, Gw=Gw)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, X=X, V=V, H=H, Y=Y, Nw=Nw, Sw=Sw, Gw=Gw)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
@@ -346,7 +361,7 @@ if __name__ == '__main__':
         # كل مادة ليها دروس فعلية — المرجع اختياري (من غيره R/T مبيتفحصوش)
         args = sorted(d for d in glob.glob('content/eg/*/*')
                       if glob.glob(os.path.join(d, 'term*', '*.json')))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, X=0, V=0, H=0, Nw=0, Sw=0, Gw=0)
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, X=0, V=0, H=0, Y=0, Nw=0, Sw=0, Gw=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
