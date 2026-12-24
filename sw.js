@@ -2,7 +2,11 @@
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
 const SHELL = 'drosi-shell-v40';
-const CONTENT = 'drosi-content-v2';
+// كاش المحتوى بياخد اسمه من بصمة الفهرس (build) اللي بيكتبها tools/build-index.mjs.
+// كده أي نشر جديد = اسم كاش جديد = المحتوى القديم بيتشال لوحده.
+// لو ما عرفناش نجيب البصمة (أوفلاين)، بنكمل بالاسم المحفوظ عشان الأوفلاين يفضل شغال.
+const CONTENT_BASE = 'drosi-content-';
+let CONTENT = CONTENT_BASE + 'v2';
 
 const SHELL_FILES = [
   './',
@@ -38,11 +42,23 @@ self.addEventListener('install', function (e) {
   );
 });
 
+function refreshContentName() {
+  return fetch('content/index.json', { cache: 'reload' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (j && j.build) CONTENT = CONTENT_BASE + j.build;
+      return CONTENT;
+    })
+    .catch(function () { return CONTENT; });
+}
+
 self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== CONTENT; })
-        .map(function (k) { return caches.delete(k); }));
+    refreshContentName().then(function () {
+      return caches.keys().then(function (keys) {
+        return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== CONTENT; })
+          .map(function (k) { return caches.delete(k); }));
+      });
     }).then(function () { return self.clients.claim(); })
       .then(function () {
         // الصفحات المفتوحة بالفعل بتشتغل بقشرة قديمة: بنعمل لها reload مرة واحدة

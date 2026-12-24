@@ -33,6 +33,21 @@
     } catch (e) { return 0; }
   }
 
+  // كاش المحتوى المحفوظ في المتصفح (ملفات الترم + أوراق الامتحانات).
+  // بيتشال أول ما بصمة الفهرس (build) تتغيّر، عشان أي نشر جديد يوصل للطالب
+  // من غير ما يمسح حاجة بإيده.
+  function purgeContentCache() {
+    try {
+      const drop = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.indexOf(KEY_TERM) === 0 || k.indexOf(KEY_PAST) === 0)) drop.push(k);
+      }
+      drop.forEach(function (k) { localStorage.removeItem(k); });
+      return drop.length;
+    } catch (e) { return 0; }
+  }
+
   function cachedJson(key) {
     let raw = null;
     try { raw = localStorage.getItem(key); } catch (e) { return null; }
@@ -936,10 +951,16 @@
         return r.json();
       })
       .then(function (json) {
-        // لو الموقع رجّع نسخة أقدم من اللي عندنا، بنكمل باللي عندنا
         const cached = cachedJson(KEY_INDEX);
+        const freshBuild = json && json.build;
+        const oldBuild = cached && cached.build;
+        // بصمة مختلفة = نشر جديد: كاش المحتوى القديم بيتشال فورًا
+        if (freshBuild && freshBuild !== oldBuild) purgeContentCache();
         let best = json;
-        if (cached && cached.format_version === FORMAT && totalLessons(cached) > totalLessons(json)) best = cached;
+        // لو الموقع رجّع نسخة أقدم من اللي عندنا، بنكمل باللي عندنا —
+        // بس لما البصمة تكون واحدة (وإلا يبقى ده نشر جديد ومش تراجع)
+        const sameBuild = !!freshBuild && freshBuild === oldBuild;
+        if ((sameBuild || !freshBuild) && cached && cached.format_version === FORMAT && totalLessons(cached) > totalLessons(json)) best = cached;
         try { localStorage.setItem(KEY_INDEX, JSON.stringify(best)); } catch (e) {}
         buildIndex(best);
         C.offlineContent = best !== json;

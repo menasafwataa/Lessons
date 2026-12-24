@@ -14,6 +14,7 @@
    ============================================================ */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(process.cwd(), 'content');
 const INDEX = path.join(ROOT, 'index.json');
@@ -379,6 +380,16 @@ for (const country of base.countries || []) {
 
 base.generated_at = new Date().toISOString().slice(0, 10);
 
+// بصمة المحتوى: بتتغيّر لما أي رقم أو اسم أو مادة في الفهرس تتغيّر، وبتفضل زي ما هي
+// لو المحتوى ما اتغيّرش. الطالب بيستخدمها عشان كاشه يتجدّد لوحده من غير ما يمسح حاجة.
+// (تاريخ البناء مش داخل في البصمة — التاريخ لوحده ما يستاهلش تنزيل محتوى تاني.)
+function contentFingerprint(obj) {
+  const copy = JSON.parse(JSON.stringify(obj));
+  delete copy.build;
+  copy.generated_at = '';
+  return crypto.createHash('sha1').update(JSON.stringify(copy)).digest('hex').slice(0, 12);
+}
+
 if (CHECK) {
   console.log(added.length ? 'مش مسجّل في الفهرس:\n  ' + added.join('\n  ') : 'كل حاجة في الشجرة مسجّلة في الفهرس');
   process.exitCode = added.length ? 1 : 0;
@@ -395,6 +406,7 @@ if (CHECK) {
   for (const f of READ_FAILS) console.error('  ' + path.relative(process.cwd(), f));
   process.exit(1);
 } else {
+  base.build = contentFingerprint(base);
   const idxChanged = writeIfChanged(INDEX, JSON.stringify(base, null, 1) + '\n');
 
   // ملف الميتا: الأسماء والترتيب والأيقونات — عشان أي إعادة بناء تحافظ عليهم
