@@ -146,6 +146,8 @@ def check(subj, ref):
                 A += 1
                 hits['A'].append(f"{qid} p{p}")
             if nrng and p == nrng[0] and nrng[0] != rng[0]:
+                if shared.get((name, nname)) == p:
+                    continue  # صفحة مشتركة مسموحة بين الدرسين
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
