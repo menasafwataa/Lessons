@@ -109,5 +109,80 @@ def main():
     return 0 if not unmatched else 2
 
 
+
+
+
+def fix_links(subj, write=False):
+    """يصلّح الروابط الغلط: كل بند امتحان مربوط بسؤال بنك مختلف في النص/الاختيارات/الإجابة.
+
+    بيحاول يربطه بالمطابق الحقيقي؛ ولو مفيش مطابق → null. مفيش تخمين.
+    """
+    files = sorted(f for f in glob.glob(os.path.join(subj, 'term*', '*.json'))
+                   if not f.endswith('-extra.json') and 'past' not in f
+                   and not f.endswith('term1.json') and not f.endswith('term2.json'))
+    fixed = nulled = ambiguous = ok = mismatch_before = 0
+    for f in files:
+        docs = lesson_docs(f)
+        bank = {}
+        bykey = collections.defaultdict(list)
+        for d in docs:
+            for q in (d.get('questions') or []):
+                if isinstance(q, dict) and q.get('id'):
+                    bank[q['id']] = q
+                    bykey[key(q)].append(q['id'])
+        for fpath in [f] + ([f.replace('.json', '-extra.json')] if os.path.exists(f.replace('.json', '-extra.json')) else []):
+            d = json.load(open(fpath, encoding='utf-8'))
+            raw = open(fpath, encoding='utf-8').read()
+            pos = [m for m in re.finditer(r'"question_id"\s*:\s*(null|"[^"]*")', raw)]
+            items = [it for e in (d.get('exams') or []) for it in (e.get('questions') or []) if isinstance(it, dict)]
+            if len(pos) != len(items):
+                print('  ⚠ %s: عدد question_id في النص %d ≠ عدد البنود %d — اتخطّى' % (os.path.basename(fpath), len(pos), len(items)))
+                continue
+            changes = []
+            for it, m in zip(items, pos):
+                q = it.get('question') if isinstance(it.get('question'), dict) else it
+                if not isinstance(q, dict):
+                    continue
+                k = key(q)
+                tq = norm(q.get('question', ''))
+                qid = it.get('question_id')
+                if qid:
+                    b = bank.get(qid)
+                    # الرابط سليم لو نفس السؤال (نفس النص) — اختلاف الاختيارات أو الإجابة
+                    # بين البنك ونسخة الامتحان مش رابط غلط، ده تعارض محتوى بيتقرأ لوحده.
+                    if b is not None and norm(b.get('question', '')) == tq:
+                        ok += 1
+                        continue
+                    if b is not None:
+                        mismatch_before += 1
+                ids = bykey.get(k)
+                if not ids:
+                    new = None
+                elif len(set(ids)) == 1:
+                    new = ids[0]
+                else:
+                    ambiguous += 1
+                    continue
+                if new == qid:
+                    continue
+                if new is None:
+                    nulled += 1
+                else:
+                    fixed += 1
+                changes.append((m.start(), m.end(), new))
+            out = raw
+            for s0, e0, new in sorted(changes, reverse=True):
+                repl = '"question_id": %s' % (json.dumps(new, ensure_ascii=False) if new else 'null')
+                out = out[:s0] + repl + out[e0:]
+            if write and out != raw:
+                json.loads(out)
+                open(fpath, 'w', encoding='utf-8').write(out)
+    print('%s: سليم=%d · كان غلط=%d · اتصلّح=%d · راح null=%d · غامض=%d%s'
+          % (subj, ok, mismatch_before, fixed, nulled, ambiguous, ' · WRITE' if write else ' · DRY'))
+
+
 if __name__ == '__main__':
+    if '--fix-links' in sys.argv:
+        args = [a for a in sys.argv[1:] if not a.startswith('--')]
+        sys.exit(fix_links(args[0], '--write' in sys.argv))
     sys.exit(main())
