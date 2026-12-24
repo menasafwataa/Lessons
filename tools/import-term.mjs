@@ -176,7 +176,7 @@ for (const u of RAW_UNITS) {
       order: l.order,
       title: l.title,
       type: l.type || 'درس',
-      page_book: (typeof l.page_book === 'number') ? l.page_book : null,
+      page_book: firstBookPage(l.page_book),
       objectives: Array.isArray(l.objectives) ? l.objectives : [],
       content_ready: isReady && !!src,
       question_count: 0,
@@ -261,3 +261,14 @@ for (const r of rows) {
 }
 const bad = rows.filter(r => r.warn.length).length;
 console.log('\n' + (bad ? bad + ' درس فيهم ملاحظات' : 'كله تمام'));
+
+// صفحة الدرس في الكتاب: رقم، أو نص فيه مدى/أجزاء زي "255-258,275" → أول رقم
+function firstBookPage(v) {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string') {
+    const m = v.match(/[0-9]+/);
+    if (m) return parseInt(m[0], 10);
+  }
+  if (Array.isArray(v) && v.length) return firstBookPage(v[0]);
+  return null;
+}

@@ -76,6 +76,40 @@ def parse_range(s):
         return (v, v)
     return None
 
+def pages_of(s):
+    """كل أرقام الصفحات اللي الحقل بيعبّر عنها: مدى + صفحة مفردة + أكتر من جزء.
+
+    أمثلة: "47-54" -> {47..54} · "255-258,275" -> {255..258, 275} · 275 -> {275}
+    """
+    if s is None:
+        return None
+    if isinstance(s, bool):
+        return None
+    if isinstance(s, int):
+        return {s}
+    if isinstance(s, (list, tuple)):
+        acc = set()
+        for x in s:
+            pp = pages_of(x)
+            if pp:
+                acc |= pp
+        return acc or None
+    t = digits(str(s))
+    acc = set()
+    for a, b in re.findall(r'(\d+)\s*[-–—]\s*(\d+)', t):
+        a, b = int(a), int(b)
+        if max(a, b) >= 1000:      # سنين مش صفحات
+            continue
+        acc |= set(range(min(a, b), max(a, b) + 1))
+    if acc:
+        for m in re.finditer(r'\d+', t):
+            v = int(m.group(0))
+            if v < 1000:
+                acc.add(v)
+        return acc
+    m = re.search(r'\d+', t)
+    return {int(m.group(0))} if m else None
+
 def item_page(q):
     sp = q.get('source_pages')
     if isinstance(sp, bool):
@@ -139,6 +173,9 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
+    PSET = {}
+    for _f, _d, _r in info:
+        PSET[_f] = pages_of(_d.get('source_pages')) or pages_of(_d.get('page_book'))
     A = B = C = D = R = E = T = W = Z = N = S = G = X = V = H = Y = 0
     Nw = Sw = Gw = 0  # برّه sec3: شكل الحقل والترقيم النسبي والمدى تحذير مش خطأ
     strict = os.path.abspath(subj).startswith(os.path.abspath('content/eg/sec3'))
@@ -168,7 +205,8 @@ def check(subj, ref):
         nname = (nxt[1].get('id') if nxt else None)
 
         # D: تداخل المدى المعلن مع اللي بعده
-        if rng and nrng and rng[1] >= nrng[0]:
+        _ov = ((PSET.get(f) or set()) & (PSET.get(nxt[0]) or set())) if nxt is not None else set()
+        if rng and nrng and _ov:
             ok = shared.get((name, nname)) == nrng[0] == rng[1]
             if not ok:
                 D += 1
@@ -212,7 +250,7 @@ def check(subj, ref):
                 H += 1
                 hits['H'].append(f"{name} «{_h}» صفحة مش رقم: {_p!r}")
                 continue
-            if rng and rng[0] <= _p <= rng[1]:
+            if rng and _p in (PSET.get(f) or set()):
                 continue
             if _p in _expl_allow:
                 continue
@@ -283,7 +321,7 @@ def check(subj, ref):
                 hits['W'].append(f"{qid} p{p}")
             if not rng:
                 continue
-            if p < rng[0] or p > rng[1]:
+            if p not in (PSET.get(f) or set()):
                 if qid in ALLOW_OFFRANGE:
                     X += 1
                     hits['X'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})")
@@ -298,7 +336,7 @@ def check(subj, ref):
                     continue  # صفحة مشتركة مسموحة بين الدرسين
                 if qid in ALLOW_OFFRANGE:
                     # لو الصفحة برّه المدى فهي اتحسبت في C فوق؛ هنا بنحسب بس اللي جوه المدى
-                    if rng[0] <= p <= rng[1]:
+                    if p in (PSET.get(f) or set()):
                         X += 1
                         hits['X'].append(f"{qid} p{p}")
                     continue

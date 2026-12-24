@@ -245,7 +245,7 @@
             title: l.title || ('الدرس ' + (li + 1)),
             type: l.type || 'درس',
             order: l.order || (li + 1),
-            page: (typeof l.page_book === 'number') ? l.page_book : null,
+            page: firstBookPage(l.page_book),
             objectives: l.objectives || [],
             hasExplanation: !!l.has_explanation,   // فيه شرح مكتوب؟ (شاشة الشرح قبل الأسئلة)
             explanation: [],                        // أقسام الشرح — بتتحمّل مع ملف الدرس
@@ -956,3 +956,17 @@
       });
   };
 })();
+
+// صفحة الدرس في الكتاب: رقم، أو نص فيه مدى/أجزاء زي "255-258,275" أو "ص١٤-١٦" → أول رقم
+function firstBookPage(v) {
+  if (typeof v === 'number' && isFinite(v)) return v;
+  if (typeof v === 'string') {
+    const m = v.match(/[0-9٠-٩]+/);
+    if (m) {
+      const n = parseInt(m[0].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10);
+      if (isFinite(n)) return n;
+    }
+  }
+  if (Array.isArray(v) && v.length) return firstBookPage(v[0]);
+  return null;
+}
