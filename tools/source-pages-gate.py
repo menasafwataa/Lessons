@@ -25,11 +25,16 @@ def main():
         print('baseline اتكتب:', ' · '.join(f'{k}={v}' for k, v in sorted(now.items())))
         return
     base = json.load(open(BASE, encoding='utf-8'))
-    worse = {k: (base.get(k, 0), v) for k, v in now.items() if v > base.get(k, 0)}
+    # العدادات اللي بتوقف الرفع. الباقي (A · D · W · T · R) تحذيرات توزيع، بتتطبع ومابتوقفش.
+    BLOCKING = {'Z', 'N', 'C', 'B', 'G', 'S'}
+    worse = {k: (base.get(k, 0), v) for k, v in now.items() if k in BLOCKING and v > base.get(k, 0)}
+    warn = {k: (base.get(k, 0), v) for k, v in now.items() if k not in BLOCKING and v > base.get(k, 0)}
     better = {k: (base.get(k, 0), v) for k, v in now.items() if v < base.get(k, 0)}
     print('source-pages:', ' · '.join(f'{k}={now[k]}' for k in sorted(now)))
     for k, (b, n) in better.items():
         print(f'  تحسّن {k}: {b} -> {n}')
+    for k, (b, n) in warn.items():
+        print(f'  تحذير {k}: {b} -> {n} (مش موقف)')
     if worse:
         for k, (b, n) in worse.items():
             print(f'  زيادة {k}: {b} -> {n}')
