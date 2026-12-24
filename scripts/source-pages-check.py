@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""فحص بنيوي لأرقام الصفحات في بنود الدروس — تحذير مش رفض.
+"""فحص بنيوي لأرقام الصفحات في بنود الدروس — تحذير مش رفض (إلا العلامة E).
 
-أربع علامات:
-  A) بند محال لآخر صفحة في مدى الدرس (السند غالبًا كمل على الصفحة اللي بعدها)
-  B) بند محال لأول صفحة في مدى الدرس اللي بعده (السند مكانه في الدرس التالي)
-  C) بند محال لصفحة برّه مدى الدرس
-  D) مدى الدرس متداخل مع مدى الدرس اللي بعده
-الاستخدام: python3 scripts/source-pages-check.py <subject_dir>   مثال: content/eg/sec3/biology
+العلامات:
+  A) بند محال لآخر صفحة في المدى المعلن للدرس (كنسبة من بنود الدرس + علم ≥ FLAG_A)
+  B) بند محال لأول صفحة في الدرس اللي بعده
+  C) بند محال لصفحة برّه المدى المعلن
+  D) المدى المعلن متداخل مع اللي بعده (صفحة مشتركة مسموحة متسجلة في المرجع متعلمش)
+  R) المدى المعلن مش مطابق للمدى المتوقع من المرجع (آخر صفحة شرح، أو آخر صفحة أسئلة لو فيه أسئلة)
+  E) بند بيستشهد بصفحة محرّمة أو بصفحات مش تبع أي درس (أحمر — ده غلط فعلًا)
+  T) مؤشر المدى المقصوص: آخر صفحة شرح بعد المدى المعلن (تحذير)
+
+الاستخدام:
+  python3 scripts/source-pages-check.py content/eg/sec3/biology
+  python3 scripts/source-pages-check.py            # كل المواد اللي ليها مرجع
 """
 import json, glob, os, re, sys
 
@@ -15,12 +21,12 @@ FLAG_A = 15.0  # نسبة بنود الدرس على آخر صفحة اللي ف
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 def digits(s):
-    return s.translate(AR)
+    return str(s).translate(AR)
 
 def parse_range(s):
     if s is None:
         return None
-    t = digits(str(s))
+    t = digits(s)
     m = re.search(r'(\d+)\s*[-–—]\s*(\d+)', t)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
@@ -52,6 +58,7 @@ def lesson_files(subj):
             continue
         if isinstance(d, dict) and d.get('questions') is not None:
             out.append((f, d))
+
     def okey(x):
         d = x[1]
         o = d.get('order')
@@ -62,66 +69,108 @@ def lesson_files(subj):
     out.sort(key=okey)
     return out
 
-def check(subj):
+def load_ref(subj):
+    base = os.path.basename(subj.rstrip('/'))
+    parent = os.path.basename(os.path.dirname(subj.rstrip('/')))
+    for cand in (f"{parent}-{base}", f"{base}", f"{parent}-{base}-ar", f"{base}-ar"):
+        p = os.path.join('scripts', 'source-pages-ref', cand + '.json')
+        if os.path.exists(p):
+            return json.load(open(p, encoding='utf-8'))
+    return None
+
+def check(subj, ref):
     lessons = lesson_files(subj)
-    info = []
-    for f, d in lessons:
-        rng = parse_range(d.get('source_pages'))
-        info.append((f, d, rng))
-    A = B = C = D = 0
-    hits = {'A': [], 'B': [], 'C': [], 'D': []}
+    info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
+    A = B = C = D = R = E = T = 0
+    hits = {k: [] for k in 'ABCDRET'}
+    ref_lessons = (ref or {}).get('lessons') or {}
+    forbidden = set((ref or {}).get('forbidden_pages') or [])
+    orphan = [(a, b) for a, b in ((ref or {}).get('orphan_pages') or [])]
+    shared = {}
+    for a, b, p in ((ref or {}).get('allowed_shared') or []):
+        shared[(a, b)] = p
+
     for i, (f, d, rng) in enumerate(info):
         name = d.get('id') or os.path.basename(f)
-        nxt = info[i + 1][2] if i + 1 < len(info) else None
-        if rng and nxt and rng[1] >= nxt[0]:
-            D += 1
-            hits['D'].append(f"{name} {rng[0]}-{rng[1]} × {info[i+1][1].get('id')} {nxt[0]}-{nxt[1]}")
+        nxt = info[i + 1] if i + 1 < len(info) else None
+        nrng = nxt[2] if nxt else None
+        nname = (nxt[1].get('id') if nxt else None)
+
+        # D: تداخل المدى المعلن مع اللي بعده
+        if rng and nrng and rng[1] >= nrng[0]:
+            ok = shared.get((name, nname)) == nrng[0] == rng[1]
+            if not ok:
+                D += 1
+                hits['D'].append(f"{name} {rng[0]}-{rng[1]} × {nname} {nrng[0]}-{nrng[1]}")
+
+        # R + T من المرجع
+        r = ref_lessons.get(name)
+        if r and rng:
+            qp = r.get('q_pages')
+            expected = qp[1] if qp else r.get('expl_last')
+            if expected is not None and rng[1] != expected:
+                R += 1
+                hits['R'].append(f"{name} معلن {rng[1]} ≠ متوقع {expected}")
+            el = r.get('expl_last')
+            if el is not None and el > rng[1]:
+                T += 1
+                hits['T'].append(f"{name} شرح لحد {el} والمدى ينتهي {rng[1]}")
+
         for q in (d.get('questions') or []):
             p = item_page(q)
-            if p is None or not rng:
+            if p is None:
                 continue
             qid = q.get('id') or '?'
+            if p in forbidden or any(a <= p <= b for a, b in orphan):
+                E += 1
+                hits['E'].append(f"{qid} p{p}")
+                continue
+            if not rng:
+                continue
             if p < rng[0] or p > rng[1]:
                 C += 1
                 hits['C'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})")
             elif p == rng[1] and rng[1] > rng[0]:
                 A += 1
                 hits['A'].append(f"{qid} p{p}")
-            if nxt and p == nxt[0] and nxt[0] != rng[0]:
+            if nrng and p == nrng[0] and nrng[0] != rng[0]:
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
-    print(f"{subj}: A(آخر صفحة)={A} B(أول صفحة في الدرس اللي بعده)={B} C(برّه المدى)={C} D(تداخل مدى)={D}")
-    # A كنسبة من بنود الدرس + علم على الدروس اللي نسبتها عالية (FLAG_A)
+
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} T(مدى مقصوص)={T}")
+
     per = []
     for f, d, rng in info:
         if not rng or rng[1] <= rng[0]:
             continue
-        qs = [q for q in (d.get('questions') or []) if q.get('source_pages') is not None]
+        qs = [q for q in (d.get('questions') or []) if item_page(q) is not None]
         if not qs:
             continue
         n = sum(1 for q in qs if item_page(q) == rng[1])
-        pct = 100.0 * n / len(qs)
-        per.append((pct, n, len(qs), d.get('id') or os.path.basename(f), rng))
+        per.append((100.0 * n / len(qs), n, len(qs), d.get('id') or os.path.basename(f)))
     per.sort(reverse=True)
     flagged = [x for x in per if x[0] >= FLAG_A]
     if flagged:
         print(f"  علم A (≥{FLAG_A:.0f}% من بنود الدرس على آخر صفحة): " +
-              " · ".join(f"{i} {n}/{t}={p:.0f}%" for p, n, t, i, _ in flagged))
+              " · ".join(f"{i} {n}/{t}={p:.0f}%" for p, n, t, i in flagged))
     rest = [x for x in per if x[0] < FLAG_A and x[1] > 0]
     if rest:
-        print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i, _ in rest[:12]))
-    for k, label in (('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'), ('D', 'تداخل مدى')):
+        print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i in rest[:12]))
+    for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
+                     ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return A, B, C, D
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, T=T)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
-        args = sorted(os.path.dirname(p) for p in glob.glob('content/eg/*/*/term1'))
-    tot = [0, 0, 0, 0]
+        args = sorted(d for d in glob.glob('content/eg/*/*/term1')
+                      if load_ref(os.path.dirname(d)))
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, T=0)
     for s in args:
-        r = check(s)
-        tot = [a + b for a, b in zip(tot, r)]
+        r = check(s, load_ref(s))
+        for k in tot:
+            tot[k] += r[k]
     if len(args) > 1:
-        print(f"الإجمالي: A={tot[0]} B={tot[1]} C={tot[2]} D={tot[3]}")
+        print("الإجمالي: " + " · ".join(f"{k}={v}" for k, v in tot.items()))
