@@ -19,6 +19,9 @@
   V) نسخة السؤال جوه الامتحان مختلفة عن بند البنك في أي حقل بيتكرر (نص السؤال، الخيارات،
      الإجابة، مؤشر الإجابة الصحيحة، الشرح، الصفحة، النوع، الصعوبة) — أحمر.
      البند بيتكرر في مكانين، فلازم يتطابقوا: لو البنك اتصلح والنسخة لأ، الامتحان بيصحّح غلط.
+  H) عنوان شرح (`explanation[].page`) برّه المدى المعلن للدرس، أو صفحته مش رقم.
+     صفحات «التلخيص» المشتركة بتتسجل بالاسم في `expl_allow` في المرجع (زي تلخيص
+     الفصل اللي بيفتح في آخر درس فيه). تحذير باسم الدرس — مش خطأ.
   S) رقم صفحة أصغر من ٥ في مادة صفحاتها كبيرة (≥ ٥٠ صفحة) والدرس نفسه بيبدأ من ٥ أو بعدها
      = ترقيم نسبي مش صفحة كتاب (الدروس اللي بتبدأ من ص٣ زي أول درس فيزياء مش بتتعلّم) — أحمر.
 
@@ -136,10 +139,10 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = Z = N = S = G = X = V = 0
+    A = B = C = D = R = E = T = W = Z = N = S = G = X = V = H = 0
     Nw = Sw = Gw = 0  # برّه sec3: شكل الحقل والترقيم النسبي والمدى تحذير مش خطأ
     strict = os.path.abspath(subj).startswith(os.path.abspath('content/eg/sec3'))
-    hits = {k: [] for k in 'ABCDRETWZNSGX' + 'V'}
+    hits = {k: [] for k in 'ABCDRETWZNSGXH' + 'V'}
     book_last = None
     for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
         if _part in BOOK_LAST:
@@ -199,6 +202,23 @@ def check(subj, ref):
                     if _b.get(_k) != _q.get(_k):
                         V += 1
                         hits['V'].append(f"{_q.get('id')} ({_e.get('id') or '?'}) {_k}")
+
+        # H: كل عنوان شرح لازم يقع جوه المدى المعلن (أو يكون مسموح بالاسم في المرجع)
+        _expl_allow = set(((ref or {}).get('expl_allow') or {}).get(name) or [])
+        for _s in (d.get('explanation') or []):
+            _p = _s.get('page')
+            _h = str(_s.get('heading') or '?')[:45]
+            if isinstance(_p, bool) or not isinstance(_p, int):
+                H += 1
+                hits['H'].append(f"{name} «{_h}» صفحة مش رقم: {_p!r}")
+                continue
+            if rng and rng[0] <= _p <= rng[1]:
+                continue
+            if _p in _expl_allow:
+                continue
+            H += 1
+            hits['H'].append(f"{name} «{_h}» ص{_p}" +
+                             (f" برّه {rng[0]}-{rng[1]}" if rng else " (الدرس مش ليه مدى)"))
 
         for q in (d.get('questions') or []):
             p = item_page(q)
@@ -291,7 +311,7 @@ def check(subj, ref):
     if g_total and items_with_pages and g_total >= items_with_pages:
         fmt_note = ' · صيغة المادة كلها مدى صفحات (تحذير صيغة مش خطأ)'
         G = 0
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G} X(استثناء مقبول)={X} V(نسخة الامتحان≠البنك)={V}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G} X(استثناء مقبول)={X} V(نسخة الامتحان≠البنك)={V} H(عنوان شرح برّه المدى)={H}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
 
     per = []
     for f, d, rng in info:
@@ -315,10 +335,10 @@ def check(subj, ref):
                      ('X', 'استثناء مقبول (مش خطأ)'),
                      ('Z', 'مش رقم صفحة سليم'), ('N', 'شكل source_pages غلط'),
                      ('S', 'ترقيم نسبي (<٥)'), ('G', 'مدى صفحات مش صفحة واحدة'),
-                     ('V', 'نسخة الامتحان مختلفة عن البنك')):
+                     ('V', 'نسخة الامتحان مختلفة عن البنك'), ('H', 'عنوان شرح برّه المدى')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, X=X, V=V, Nw=Nw, Sw=Sw, Gw=Gw)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, X=X, V=V, H=H, Nw=Nw, Sw=Sw, Gw=Gw)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
@@ -326,7 +346,7 @@ if __name__ == '__main__':
         # كل مادة ليها دروس فعلية — المرجع اختياري (من غيره R/T مبيتفحصوش)
         args = sorted(d for d in glob.glob('content/eg/*/*')
                       if glob.glob(os.path.join(d, 'term*', '*.json')))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, X=0, V=0, Nw=0, Sw=0, Gw=0)
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, X=0, V=0, H=0, Nw=0, Sw=0, Gw=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
