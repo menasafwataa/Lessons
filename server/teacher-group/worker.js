@@ -112,6 +112,73 @@ export default {
         });
       }
 
+      // ===== عدّاد الأجهزة =====
+      // أرقام الجهاز بس: النسخة، الموبايل، إصدار أندرويد، مصدر التثبيت، عدد الفتحات،
+      // أول وآخر فتح، عدد الامتحانات. مفيش اسم ولا رقم ولا أي محتوى شخصي.
+      // البلد/المدينة بيتحسبوا هنا من الشبكة (request.cf) — مش GPS.
+      if (parts[0] === 'stats' && req.method === 'POST') {
+        const body = await req.json().catch(() => ({}));
+        const device = String(body.device || '').replace(/[^a-f0-9]/gi, '').slice(0, 40);
+        if (!device) return json({ error: 'no_device' }, 400);
+        const cf = req.cf || {};
+        const row = {
+          device,
+          version: String(body.version || '').slice(0, 20),
+          model: String(body.model || '').slice(0, 60),
+          android: String(body.android || '').slice(0, 40),
+          installer: String(body.installer || '').slice(0, 60),
+          opens: num(body.opens),
+          first: num(body.first, 4000000000000),
+          last: num(body.last, 4000000000000),
+          exams: num(body.exams),
+          tookExam: !!body.tookExam,
+          paid: !!body.paid,
+          country: String(cf.country || ''),
+          city: String(cf.city || ''),
+          at: Date.now()
+        };
+        const prev = await env.GROUPS.get('s:' + device);
+        if (prev) {
+          try {
+            const p0 = JSON.parse(prev);
+            if (p0 && p0.first && row.first) row.first = Math.min(p0.first, row.first);
+            if (p0 && p0.at) row.firstSeen = p0.firstSeen || p0.at;
+          } catch (e) { }
+        }
+        if (!row.firstSeen) row.firstSeen = Date.now();
+        await env.GROUPS.put('s:' + device, JSON.stringify(row));
+        return json({ ok: true });
+      }
+
+      if (parts[0] === 'stats' && req.method === 'GET') {
+        const key = url.searchParams.get('key') || '';
+        if (!env.STATS_KEY || key !== env.STATS_KEY) return json({ error: 'forbidden' }, 403);
+        const out = [];
+        let cursor = undefined;
+        do {
+          const page = await env.GROUPS.list({ prefix: 's:', cursor });
+          for (const k of page.keys) {
+            const v = await env.GROUPS.get(k.name);
+            if (v) { try { out.push(JSON.parse(v)); } catch (e) { } }
+          }
+          cursor = page.list_complete ? undefined : page.cursor;
+        } while (cursor && out.length < 5000);
+        const byVersion = {}, byCountry = {};
+        let opens = 0, exams = 0, tookExam = 0;
+        out.forEach(r => {
+          byVersion[r.version || '?'] = (byVersion[r.version || '?'] || 0) + 1;
+          byCountry[r.country || '?'] = (byCountry[r.country || '?'] || 0) + 1;
+          opens += r.opens || 0;
+          exams += r.exams || 0;
+          if (r.tookExam) tookExam++;
+        });
+        return json({
+          devices: out.length, opens, exams, tookExam,
+          byVersion, byCountry,
+          rows: out.sort((a, b) => (b.last || 0) - (a.last || 0)).slice(0, 300)
+        });
+      }
+
       return json({ error: 'not_found' }, 404);
     } catch (e) {
       return json({ error: 'server_error' }, 500);

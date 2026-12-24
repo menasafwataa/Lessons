@@ -2,6 +2,10 @@ package com.almandoub.lessons;
 
 import android.app.Activity;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -130,6 +134,89 @@ public class MainActivity extends Activity {
         public boolean clearContent(String prefix) {
             deleteTree(contentDir(prefix));
             return true;
+        }
+
+        /** نوع الموبايل — للعدّاد بس (مفيش أي بيانات شخصية). */
+        @JavascriptInterface
+        public String deviceModel() {
+            String m = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER;
+            String d = Build.MODEL == null ? "" : Build.MODEL;
+            String s = (m + " " + d).trim();
+            return s.length() > 60 ? s.substring(0, 60) : s;
+        }
+
+        @JavascriptInterface
+        public String androidVersion() {
+            return Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ")";
+        }
+
+        /** منين اتثبّت البرنامج: com.android.vending لو من متجر، وإلا direct. */
+        @JavascriptInterface
+        public String installer() {
+            try {
+                String p = getPackageManager().getInstallerPackageName(getPackageName());
+                return p == null ? "direct" : p;
+            } catch (Exception e) {
+                return "direct";
+            }
+        }
+
+        /** بينزّل نسخة جديدة ويقتح شاشة التثبيت — ومن غير مسح أي بيانات. */
+        @JavascriptInterface
+        public void installUpdate(final String url) {
+            final Activity act = MainActivity.this;
+            new Thread(new Runnable() {
+                public void run() {
+                    try {
+                        File out = new File(getCacheDir(), "update.apk");
+                        if (out.exists()) out.delete();
+                        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                        c.setInstanceFollowRedirects(true);
+                        c.setConnectTimeout(20000);
+                        c.setReadTimeout(90000);
+                        c.setRequestProperty("User-Agent", "LessonsApp");
+                        c.connect();
+                        int code = c.getResponseCode();
+                        if (code < 200 || code >= 300) throw new Exception("HTTP " + code);
+                        InputStream in = c.getInputStream();
+                        FileOutputStream fo = new FileOutputStream(out);
+                        byte[] buf = new byte[16384];
+                        int n;
+                        while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
+                        fo.flush();
+                        fo.close();
+                        in.close();
+                        c.disconnect();
+                        if (out.length() < 100000) throw new Exception("small file");
+                        final Uri uri = Uri.parse("content://" + ApkProvider.AUTHORITY + "/update.apk");
+                        act.runOnUiThread(new Runnable() {
+                            public void run() {
+                                try {
+                                    Intent i = new Intent(Intent.ACTION_VIEW);
+                                    i.setDataAndType(uri, "application/vnd.android.package-archive");
+                                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                                    startActivity(i);
+                                } catch (Exception e) {
+                                    Log.e(TAG, "install intent failed", e);
+                                    openInBrowser(url);
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        Log.e(TAG, "update download failed", e);
+                        act.runOnUiThread(new Runnable() {
+                            public void run() { openInBrowser(url); }
+                        });
+                    }
+                }
+            }).start();
+        }
+
+        private void openInBrowser(String url) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception ignored) {
+            }
         }
 
         private File contentDir(String prefix) {

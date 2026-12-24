@@ -14,6 +14,7 @@ KS_PASS_FILE=${KS_PASS_FILE:?KS_PASS_FILE required}
 KEY_ALIAS=${KEY_ALIAS:-lessons}
 KEY_PASS_FILE=${KEY_PASS_FILE:-$KS_PASS_FILE.key}
 VERSION_NAME=${VERSION_NAME:-1.0.0}
+STATS_URL=${STATS_URL:-}
 VERSION_CODE=${VERSION_CODE:-1}
 OUT=${OUT:-$HERE/build}
 PKG=com.almandoub.lessons
@@ -33,16 +34,21 @@ cp "$HERE/web/mascot.png" "$WWW/mascot.png"
 python3 "$HERE/gen-sizes.py" "$ROOT/content" "$WWW/content/sizes.json"
 cp "$HERE/web/android.js" "$WWW/assets/js/android.js"
 
-python3 - "$WWW" <<'PY'
+python3 - "$WWW" "$VERSION_NAME" "${STATS_URL:-}" <<'PY'
 import sys, os
 www = sys.argv[1]
 p = os.path.join(www, 'index.html')
 s = open(p, encoding='utf-8').read()
+ver = sys.argv[2] if len(sys.argv) > 2 else ''
+stats = sys.argv[3] if len(sys.argv) > 3 else ''
 inject = '<script>window.__ANDROID_APP__=true;</script>\n<script src="assets/js/android.js"></script>\n'
 needle = '<script src="assets/js/boot.js"></script>'
 assert needle in s, 'boot.js script tag not found in index.html'
 if 'android.js' not in s:
     s = s.replace(needle, inject + needle)
+if '__APP_VERSION__' not in s:
+    head = '<script>window.__APP_VERSION__="%s";window.__STATS_URL__="%s";</script>' % (ver, stats)
+    s = s.replace('<head>', '<head>\n' + head, 1)
 open(p, 'w', encoding='utf-8').write(s)
 b = os.path.join(www, 'assets/js/boot.js')
 t = open(b, encoding='utf-8').read()
