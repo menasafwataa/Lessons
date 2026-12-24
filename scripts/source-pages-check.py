@@ -14,6 +14,7 @@
      أو رقم أكبر من آخر صفحة مطبوعة في الكتاب (رقم سؤال/سنة ملزوق) (تحذير)
   N) شكل `source_pages` غلط: نص بدل رقم (حتى لو فيه رقم جوّاه)، أو قايمة فيها غير رقم.
      الفحص بيمشي على كل أنواع الأسئلة (اختيار · صح/غلط · إكمال · مقالي) — أحمر.
+  G) الحقل بيسمّي مدى صفحات بدل صفحة واحدة ("page 133-136"، "43-46") — أحمر داخل sec3.
   S) رقم صفحة أصغر من ٥ في مادة صفحاتها كبيرة (≥ ٥٠ صفحة) والدرس نفسه بيبدأ من ٥ أو بعدها
      = ترقيم نسبي مش صفحة كتاب (الدروس اللي بتبدأ من ص٣ زي أول درس فيزياء مش بتتعلّم) — أحمر.
 
@@ -78,7 +79,11 @@ def item_page(q):
 
 def lesson_files(subj):
     out = []
-    for f in glob.glob(os.path.join(subj, 'term*', '*.json')):
+    pats = [os.path.join(subj, 'term*', '*.json'), os.path.join(subj, '*.json')]
+    files = []
+    for pt in pats:
+        files += glob.glob(pt)
+    for f in sorted(set(files)):
         b = os.path.basename(f)
         if b.endswith('-extra.json') or b in ('term1.json', 'term2.json') or 'past-exams' in f:
             continue
@@ -117,8 +122,10 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = Z = N = S = 0
-    hits = {k: [] for k in 'ABCDRETWZNS'}
+    A = B = C = D = R = E = T = W = Z = N = S = G = 0
+    Nw = Sw = Gw = 0  # برّه sec3: شكل الحقل والترقيم النسبي والمدى تحذير مش خطأ
+    strict = os.path.abspath(subj).startswith(os.path.abspath('content/eg/sec3'))
+    hits = {k: [] for k in 'ABCDRETWZNSG'}
     book_last = None
     for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
         if _part in BOOK_LAST:
@@ -171,9 +178,31 @@ def check(subj, ref):
             shape_ok = (isinstance(raw_sp, int) and not isinstance(raw_sp, bool)) or \
                        (isinstance(raw_sp, list) and raw_sp and
                         all(isinstance(x, int) and not isinstance(x, bool) for x in raw_sp))
+            if not shape_ok and isinstance(raw_sp, str):
+                # النص مقبول لو هو ترقيم صفحات نضيف (أرقام وفواصل بس)،
+                # ومرفوض لو فيه كلام (اقتباس من الكتاب بدل رقم صفحة).
+                t = re.sub(r'^\s*(?:pages?|pp?\.|صفحة|ص)\s*', '', digits(raw_sp), flags=re.I)
+                shape_ok = bool(re.search(r'\d', t)) and not re.search(r'[^\d\s\-–—،,.:/]', t)
+                if not shape_ok and re.search(r'\d', digits(raw_sp)) and \
+                        re.search(r'(?:^|\s)(?:صفحة|ص|page|pp?\.)', digits(raw_sp), re.I):
+                    shape_ok = True
+            # G: الحقل بيسمّي مدى صفحات مش صفحة واحدة ("page 133-136" أو "43-46")
+            if isinstance(raw_sp, str):
+                tt = re.sub(r'^\s*(?:pages?|pp?\.|صفحة|ص)\s*', '', digits(raw_sp), flags=re.I)
+                if re.fullmatch(r'\s*(?:page\s*)?\d+\s*(?:[-–—]\s*\d+)?\s*', tt, re.I) and \
+                        re.search(r'\d\s*[-–—]\s*\d+', tt):
+                    if strict:
+                        G += 1
+                        hits['G'].append(f"{qid} ({q.get('type')}) {raw_sp.strip()!r}")
+                    else:
+                        Gw += 1
+                    shape_ok = True
             if not shape_ok:
-                N += 1
-                hits['N'].append(f"{qid} ({q.get('type')}) {str(raw_sp)[:40]!r}")
+                if strict:
+                    N += 1
+                    hits['N'].append(f"{qid} ({q.get('type')}) {str(raw_sp)[:40]!r}")
+                else:
+                    Nw += 1
             # Z1: الإحالة نص مش فيه رقم صفحة خالص (اقتباس من الكتاب بدل رقم)
             if isinstance(raw_sp, str) and not re.search(r'\d', digits(raw_sp)):
                 Z += 1
@@ -189,8 +218,11 @@ def check(subj, ref):
                 continue
             # S: ترقيم نسبي (١-٤) في مادة كتابها كبير
             if p < 5 and book_cap >= 50 and (rng is None or rng[0] >= 5):
-                S += 1
-                hits['S'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})" if rng else f"{qid} p{p}")
+                if strict:
+                    S += 1
+                    hits['S'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})" if rng else f"{qid} p{p}")
+                else:
+                    Sw += 1
                 continue
             if p in forbidden or any(a <= p <= b for a, b in orphan):
                 E += 1
@@ -213,7 +245,13 @@ def check(subj, ref):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S}")
+    g_total = G + Gw
+    items_with_pages = sum(1 for _f, _d, _r in info for _q in (_d.get('questions') or []) if item_page(_q) is not None)
+    fmt_note = ''
+    if g_total and items_with_pages and g_total >= items_with_pages:
+        fmt_note = ' · صيغة المادة كلها مدى صفحات (تحذير صيغة مش خطأ)'
+        G = 0
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
 
     per = []
     for f, d, rng in info:
@@ -235,21 +273,21 @@ def check(subj, ref):
     for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('W', 'صفحة أسئلة الكتاب'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
                      ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'),
                      ('Z', 'مش رقم صفحة سليم'), ('N', 'شكل source_pages غلط'),
-                     ('S', 'ترقيم نسبي (<٥)')):
+                     ('S', 'ترقيم نسبي (<٥)'), ('G', 'مدى صفحات مش صفحة واحدة')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, Nw=Nw, Sw=Sw, Gw=Gw)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
         # كل مادة ليها دروس فعلية — المرجع اختياري (من غيره R/T مبيتفحصوش)
-        args = sorted(d for d in glob.glob('content/eg/*/*/term1')
-                      if glob.glob(os.path.join(d, '*.json')))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0)
+        args = sorted(d for d in glob.glob('content/eg/*/*')
+                      if glob.glob(os.path.join(d, 'term*', '*.json')))
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, Nw=0, Sw=0, Gw=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
             tot[k] += r[k]
     if len(args) > 1:
-        print("الإجمالي: " + " · ".join(f"{k}={v}" for k, v in tot.items()))
+        print("الإجمالي: " + " · ".join(f"{k}={v}" for k, v in tot.items() if k not in ('Nw','Sw','Gw')))
