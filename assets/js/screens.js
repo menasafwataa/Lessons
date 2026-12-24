@@ -326,7 +326,7 @@
     } else {
       html += '<section class="card empty"><span class="e-ico">' + grade.icon + '</span>' +
         '<b>منهج ' + esc(grade.name) + ' قيد التجهيز</b>' +
-        '<span>قائمة المواد جاهزة أدناه. ينزل المحتوى مادةً مادة — أول مادة كاملة: الصف الرابع الابتدائي · الدراسات الاجتماعية.</span>' +
+        '<span>قائمة المواد جاهزة أدناه، وينزل المحتوى مادةً مادة.</span>' +
         '<a class="btn btn-primary" href="#/grades">اعرض الصفوف التي بها محتوى</a></section>';
     }
 
