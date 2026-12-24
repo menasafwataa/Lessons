@@ -212,6 +212,10 @@ def check(subj, ref):
         # فمقارنة آخر درس في الترم الأول بأول درس في التاني بتطلع تداخل وهمي.
         if nxt is not None and os.path.dirname(nxt[0]) != os.path.dirname(f):
             nxt = None
+        # حدود الوحدة: الدرس اللي بعده في وحدة تانية ممكن يكون من كتاب تاني (قصة/نحو في نفس الترم)،
+        # فأرقام صفحاته مش من نفس الكتاب — المقارنة بتطلع تداخل وهمي زي ar1-r4-l1 مع ar1-r5-l3.
+        if nxt is not None and str(d.get('unit')) != str(nxt[1].get('unit')):
+            nxt = None
         nrng = nxt[2] if nxt else None
         nname = (nxt[1].get('id') if nxt else None)
 

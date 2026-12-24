@@ -287,16 +287,37 @@ def main():
         files = [os.path.abspath(a) for a in sys.argv[1:] if not a.startswith('--')]
     # ملفات مش دروس (أوراق تدريب/أرشيف/فهرس) مالهاش ٧ أقسام ولا بنك ٦٠ سؤالًا،
     # فبوابات الدرس مش بتتطبق عليها — نفس استثناء وضع --changed فوق.
-    skipped = [f for f in files if os.path.basename(f) in ('term1.json', 'past-exams.json', 'index.json')]
-    files = [f for f in files if os.path.basename(f) not in ('term1.json', 'past-exams.json', 'index.json')]
+    skipped = [f for f in files if os.path.basename(f) in ('term1.json', 'index.json')]
+    files = [f for f in files if os.path.basename(f) not in ('term1.json', 'index.json')]
     for s in skipped:
         print('اتخطى (مش ملف درس): %s' % os.path.relpath(s, ROOT))
+    # أوراق الترم (past-exams.json) مش دروس: بنك امتحانات وزارية مالوش ٧ أقسام ولا بنك ٦٠ سؤالًا.
+    # بتتطبع بالعدد (ورقة/ملف) عشان الاستثناء يفضل ظاهر ومحصي، مش سكوت.
+    past = [f for f in files if os.path.basename(f) == 'past-exams.json']
+    files = [f for f in files if os.path.basename(f) != 'past-exams.json']
+    if past:
+        papers = 0
+        for pf in past:
+            try:
+                pd = json.load(open(pf, encoding='utf-8'))
+            except Exception:
+                continue
+            if isinstance(pd, dict):
+                papers += len(pd.get('exams') or pd.get('papers') or [])
+        print('ورقة ترم — متخطية: %d (في %d ملف past-exams)' % (papers, len(past)))
     # بنوك الأسئلة الإضافية (*-extra.json) مش دروس: مالهاش ٧ أقسام ولا امتحانات ولا قالب ٦٠،
     # فبوابات الدرس مش بتتطبق عليها.
     extras = [f for f in files if os.path.basename(f).endswith('-extra.json')]
     files = [f for f in files if not os.path.basename(f).endswith('-extra.json')]
     for s in extras:
         print('اتخطى (بنك أسئلة إضافي): %s' % os.path.relpath(s, ROOT))
+    # دروس الأرشيف (content/eg/<grade>/<subject>/archive/) مش منشورة: مش في content/index.json
+    # ولا في فهرس الترم، والتطبيق بيقرأ الدرس من مسار الترم مباشرة. مستثناة من بوابات الدرس
+    # بسبب مسجّل في STATUS.md، وبتتطبع بالعدد عشان الاستثناء يفضل ظاهر مش سكوت.
+    arch = [f for f in files if '/archive/' in f.replace(os.sep, '/')]
+    files = [f for f in files if '/archive/' not in f.replace(os.sep, '/')]
+    if arch:
+        print('درس أرشيفي — متخطى: %d (مش منشور، مش من الفهرس)' % len(arch))
     if not files:
         print('مفيش ملفات للتفتيش')
         sys.exit(0)
