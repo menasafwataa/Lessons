@@ -10,6 +10,8 @@
 """
 import json, glob, os, re, sys
 
+FLAG_A = 15.0  # نسبة بنود الدرس على آخر صفحة اللي فوقها بنرفع علم
+
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 def digits(s):
@@ -89,7 +91,26 @@ def check(subj):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
     print(f"{subj}: A(آخر صفحة)={A} B(أول صفحة في الدرس اللي بعده)={B} C(برّه المدى)={C} D(تداخل مدى)={D}")
-    for k, label in (('A', 'آخر صفحة'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'), ('D', 'تداخل مدى')):
+    # A كنسبة من بنود الدرس + علم على الدروس اللي نسبتها عالية (FLAG_A)
+    per = []
+    for f, d, rng in info:
+        if not rng or rng[1] <= rng[0]:
+            continue
+        qs = [q for q in (d.get('questions') or []) if q.get('source_pages') is not None]
+        if not qs:
+            continue
+        n = sum(1 for q in qs if item_page(q) == rng[1])
+        pct = 100.0 * n / len(qs)
+        per.append((pct, n, len(qs), d.get('id') or os.path.basename(f), rng))
+    per.sort(reverse=True)
+    flagged = [x for x in per if x[0] >= FLAG_A]
+    if flagged:
+        print(f"  علم A (≥{FLAG_A:.0f}% من بنود الدرس على آخر صفحة): " +
+              " · ".join(f"{i} {n}/{t}={p:.0f}%" for p, n, t, i, _ in flagged))
+    rest = [x for x in per if x[0] < FLAG_A and x[1] > 0]
+    if rest:
+        print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i, _ in rest[:12]))
+    for k, label in (('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'), ('D', 'تداخل مدى')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
     return A, B, C, D
