@@ -73,12 +73,18 @@ def lesson_files(subj):
             out.append((f, d))
 
     def okey(x):
+        # الترتيب بالصفحة أولًا (داخل كل ترم)، لأن الفحص عن تغطية الصفحات:
+        # أسماء الملفات زي review2 أو l5 ممكن تسبق دروسًا صفحاتها قبلها.
         d = x[1]
+        rng = parse_range(d.get('source_pages'))
+        term = os.path.dirname(x[0])
+        if rng:
+            return (term, 0, rng[0], rng[1], x[0])
         o = d.get('order')
         if isinstance(o, int):
-            return (0, o, x[0])
+            return (term, 1, o, o, x[0])
         m = re.search(r'(\d+)\s*$', str(d.get('id') or os.path.basename(x[0])))
-        return (1, int(m.group(1)) if m else 10**6, x[0])
+        return (term, 2, int(m.group(1)) if m else 10**6, 0, x[0])
     out.sort(key=okey)
     return out
 
@@ -107,6 +113,10 @@ def check(subj, ref):
     for i, (f, d, rng) in enumerate(info):
         name = d.get('id') or os.path.basename(f)
         nxt = info[i + 1] if i + 1 < len(info) else None
+        # المقارنة داخل نفس الترم فقط: الترم التاني في كتاب إنجليزي بيبدأ ترقيمه من ١،
+        # فمقارنة آخر درس في الترم الأول بأول درس في التاني بتطلع تداخل وهمي.
+        if nxt is not None and os.path.dirname(nxt[0]) != os.path.dirname(f):
+            nxt = None
         nrng = nxt[2] if nxt else None
         nname = (nxt[1].get('id') if nxt else None)
 
