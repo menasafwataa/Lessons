@@ -25,6 +25,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKEW = 0.70
+TF_MIN = 0.40
+TF_MAX = 0.60
 fails = []
 warns = []
 STRICT = '--strict' in sys.argv
@@ -134,6 +136,21 @@ def gate_lesson(path):
         if share > SKEW:
             fail('spread', '%s: %d من %d إجابة في الاختيار %d (%.0f%%)'
                  % (rel, counts[top], len(mcq), top, share * 100))
+
+    # 1ب) توازن صح/غلط: الطالب اللي بيختار «صح» دايمًا ما ياخدش أكتر من نص الدرجة.
+    # تحذير بس لحد ما المواد القديمة تتصلّح، ومحتوى جديد يتفحص بـ--strict فيفشل.
+    tf = [q for q in qs if isinstance(q, dict) and len(q.get('options') or []) == 2
+          and isinstance(q.get('correct_index'), int) and 0 <= q['correct_index'] < 2]
+    if len(tf) >= 4:
+        true_share = sum(1 for q in tf if q['correct_index'] == 0) / len(tf)
+        if not (TF_MIN <= true_share <= TF_MAX):
+            msg = ('%s: صح/غلط %.0f%% صح (%d من %d) — المطلوب %d–%d%%'
+                   % (rel, true_share * 100, sum(1 for q in tf if q['correct_index'] == 0),
+                      len(tf), TF_MIN * 100, TF_MAX * 100))
+            if STRICT:
+                fail('tf-balance', msg)
+            else:
+                warn('tf-balance', msg)
 
     # 2) صحة الاختيارات
     for q in mcq:
