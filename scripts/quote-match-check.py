@@ -13,13 +13,39 @@
 
 الاستخدام:
   python3 scripts/quote-match-check.py content/eg/sec3/biology [--verbose]
-ملفات الـOCR: كل *.jsonl في scripts/ocr-ref/
+ملفات الـOCR: scripts/ocr-ref/<مادة>_<صفحات>_<hash>.jsonl — البوابة تحمّل OCR المادة اللي بتفحصها بس.
+الصفحات الخاصة (فاضية/شكل/أسئلة كتاب) بتتقرأ لكل مادة من scripts/source-pages-ref/<مادة>.json.
+مادة مالهاش OCR = تقول «مش قادرة تتحقق» وتخرج بكود ٣، ومتقارنش بكتاب مادة تانية.
 """
 import json, glob, os, re, sys, unicodedata
 
 RATIO = 0.80
-EMPTY_PAGES = {104, 122, 142}
-FIGURE_PAGES = {130}
+REF_DIR = 'scripts/source-pages-ref'
+
+def special_pages(subj):
+    """صفحات خاصة بالمادة من ملف المرجع scripts/source-pages-ref/*.json.
+
+    يرجّع (صفحات فاضية/شكل، صفحات أسئلة الكتاب). البند اللي على أي واحدة منهم
+    بيتسجل «صفحة خاصة» — مش فشل ومش نجاح.
+    مفيش ملف مرجع للمادة = مفيش صفحات خاصة. مفيش تخمين ومفيش وراثة من مادة تانية.
+    """
+    target = os.path.normpath(subj)
+    empty, question = set(), set()
+    for f in sorted(glob.glob(os.path.join(REF_DIR, '*.json'))):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        if os.path.normpath(d.get('subject') or '') != target:
+            continue
+        for key in ('forbidden_pages', 'empty_pages', 'figure_pages'):
+            empty |= {p for p in (d.get(key) or []) if isinstance(p, int)}
+        for rng in (d.get('question_pages') or []):
+            if isinstance(rng, int):
+                question.add(rng)
+            elif isinstance(rng, (list, tuple)) and len(rng) == 2:
+                question |= set(range(int(rng[0]), int(rng[1]) + 1))
+    return empty, question
 
 TASHKEEL = re.compile(r'[\u064B-\u0652\u0670\u0653-\u0655\u0640]')
 LATIN = re.compile(r'[A-Za-z]')
@@ -69,9 +95,34 @@ def match_quote(qwords, ptext):
     ps = set(pw)
     return (len(qs & ps) / len(qs)) >= RATIO
 
-def load_pages():
-    pages = {}
-    for f in sorted(glob.glob('scripts/ocr-ref/*.jsonl')):
+OCR_DIR = 'scripts/ocr-ref'
+# أسماء مختصرة مسموحة لملفات الـOCR. المفتاح = بادئة اسم الملف، القيمة = اسم مجلد المادة.
+OCR_ALIASES = {
+    'bio3ar': 'biology',
+}
+
+def known_subjects():
+    return {os.path.basename(p) for p in glob.glob('content/*/*/*') if os.path.isdir(p)}
+
+def load_pages(subj):
+    """صفحات الـOCR الخاصة بالمادة المطلوبة بس.
+
+    اسم ملف الـOCR لازم يبدأ بمفتاح مادة معروفة (اسم مجلد المادة أو اسم في OCR_ALIASES).
+    ملف مالوش مادة معروفة = توقف بصوت عالي. مفيش تخمين ومفيش مقارنة بكتاب مادة تانية.
+    يرجّع (dict الصفحات أو None لو مفيش OCR للمادة، قائمة الملفات المستخدمة).
+    """
+    key = os.path.basename(os.path.normpath(subj))
+    subjects = known_subjects()
+    pages, used, unknown = {}, [], []
+    for f in sorted(glob.glob(os.path.join(OCR_DIR, '*.jsonl'))):
+        name = os.path.basename(f)
+        prefix = re.split(r'[_.]', name, 1)[0]
+        owner = prefix if prefix in subjects else OCR_ALIASES.get(prefix)
+        if owner is None:
+            unknown.append(name)
+            continue
+        if owner != key:
+            continue
         for line in open(f, encoding='utf-8'):
             line = line.strip()
             if not line:
@@ -80,7 +131,14 @@ def load_pages():
             p = o.get('page')
             if isinstance(p, int):
                 pages[p] = (o.get('text') or '')
-    return pages
+        used.append(name)
+    if unknown:
+        raise SystemExit(
+            "\u2717 ملف OCR مش مربوط بمادة معروفة: " + ', '.join(unknown)
+            + "\n  سمّي الملف بمفتاح مادة (مثال: biology_1-167_ab12cd34.jsonl) أو ضيف المفتاح في OCR_ALIASES."
+            + "\n  البوابة بتقف بدل ما تخمّن أو تقارن بكتاب مادة تانية."
+        )
+    return (pages or None), used
 
 def item_pages(q):
     sp = q.get('source_pages')
@@ -113,10 +171,13 @@ def ratio(qw, ptext):
 
 
 def run(subj, verbose=False):
-    pages = load_pages()
-    if not pages:
-        print("مفيش ملفات OCR في scripts/ocr-ref/")
-        return
+    pages, ocr_files = load_pages(subj)
+    ocr_key = os.path.basename(os.path.normpath(subj))
+    if pages is None:
+        print(f"\u26a0 {ocr_key}: مفيش OCR للمادة دي — بوابة الاقتباس متعطّلة."
+              " مش هقارن بكتاب مادة تانية؛ محتاج OCR للكتاب ده الأول.")
+        return None
+    empty_pages, question_pages = special_pages(ocr_key)
     matched = certain = eyeball = review = special = nopage = short = 0
     certain_list, eyeball_list, short_list, special_list = [], [], [], []
     matched_low = []
@@ -143,9 +204,10 @@ def run(subj, verbose=False):
             if not ps:
                 nopage += 1
                 continue
-            if any(p in EMPTY_PAGES or p in FIGURE_PAGES for p in ps):
+            if any(p in empty_pages or p in question_pages for p in ps):
                 special += 1
-                special_list.append(f"{lid} · {q.get('id')} · p{'/'.join(map(str, ps))} · " + ' '.join(str(quote).split()[:6]))
+                why = 'صفحة فاضية/شكل' if any(p in empty_pages for p in ps) else 'صفحة أسئلة الكتاب'
+                special_list.append(f"{lid} · {q.get('id')} · p{'/'.join(map(str, ps))} · {why} · " + ' '.join(str(quote).split()[:6]))
                 continue
             if has_latin_or_digits(quote):
                 review += 1
@@ -175,7 +237,7 @@ def run(subj, verbose=False):
                 eyeball_list.append(label)
     print(f"{subj}: غلط أكيد={certain} · راجعها بعينك={eyeball} · مش اقتباس(<٣ كلمات)={short} · "
           f"الاقتباس مطابق={matched} (منهم ≥٩٥٪: {matched_high} · ٨٠-٩٥٪: {len(matched_low)}) · "
-          f"مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
+          f"مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage} · OCR: {', '.join(ocr_files)})")
     if certain_list:
         print("  ① غلط أكيد: " + " · ".join(certain_list[:12]) + (" …" if len(certain_list) > 12 else ""))
     if eyeball_list:
@@ -194,5 +256,10 @@ if __name__ == '__main__':
     verbose = '--verbose' in sys.argv
     if not args:
         args = sorted(os.path.dirname(p) for p in glob.glob('content/eg/*/*/term1'))
+    missing_ocr = []
     for s in args:
-        run(s, verbose)
+        if run(s, verbose) is None:
+            missing_ocr.append(os.path.basename(os.path.normpath(s)))
+    if missing_ocr:
+        print("\n\u26a0 مواد من غير OCR (مفيش تحقق من الاقتباس، مش ناجحة): " + ' · '.join(missing_ocr))
+        sys.exit(3)
