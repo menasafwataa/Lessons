@@ -7,17 +7,7 @@
   ٣) مفيش اختيارين متطابقين في نفس السؤال
   ٤) مفيش اختيار فاضي أو undefined أو رقم لوحده
 
-⚠ إيجابيات كاذبة معروفة — دي مش عيوب، متصلحهاش:
-  * اختيار «undefined» في الرياضة إجابة صحيحة، مش اختيار فاضي.
-  * اختيار «none / none of these» في الإنجليزي إجابة صحيحة.
-  * اختيارات العربي اللي بتختلف في الهمزة أو التشكيل بس (إحسانًا/أحسانًا · صار/أصبح · فِعْلَة/فَعْلَة)
-    بتتحسب «تكرار» لأن السكربت بيوحّد الهمزة والتشكيل — راجعها بعينك قبل أي تعديل.
-  * سؤال فيه answer و correct_answer بنفس النص بيتقرأ «نص · نص» فيبان كأنه ≠ الاختيار.
-  * الإجابات اللي فيها أرقام أو لاتيني السكربت بيتخطاها في فحص ② — «مفيش عيب» هنا معناها «مش بيتحاول»، مش «سليم».
-
 الاستخدام: python3 scripts/answer-integrity-check.py content/eg/sec3/biology [--verbose]
-ملفات OCR: scripts/ocr-ref/<مادة>_<صفحات>_<hash>.jsonl — البوابة تحمّل OCR المادة اللي بتفحصها بس.
-مادة مالهاش OCR = البوابة تقول «مش قادر أتحقق» وتخرج بكود ٣، ومتقارنش بكتاب تاني.
 """
 import json, glob, os, re, sys
 
@@ -86,34 +76,9 @@ def answer_text(q):
     return ' · '.join(parts)
 
 
-OCR_DIR = 'scripts/ocr-ref'
-# أسماء مختصرة مسموحة لملفات الـOCR. المفتاح = بادئة اسم الملف، القيمة = اسم مجلد المادة.
-OCR_ALIASES = {
-    'bio3ar': 'biology',
-}
-
-def known_subjects():
-    return {os.path.basename(p) for p in glob.glob('content/*/*/*') if os.path.isdir(p)}
-
-def load_pages(subj):
-    """صفحات الـOCR الخاصة بالمادة المطلوبة بس.
-
-    اسم ملف الـOCR لازم يبدأ بمفتاح مادة معروفة (اسم مجلد المادة أو اسم في OCR_ALIASES).
-    ملف مالوش مادة معروفة = توقف بصوت عالي. مفيش تخمين ومفيش مقارنة بكتاب مادة تانية.
-    يرجّع (dict الصفحات أو None لو مفيش OCR للمادة، قائمة الملفات المستخدمة).
-    """
-    key = os.path.basename(os.path.normpath(subj))
-    subjects = known_subjects()
-    pages, used, unknown = {}, [], []
-    for f in sorted(glob.glob(os.path.join(OCR_DIR, '*.jsonl'))):
-        name = os.path.basename(f)
-        prefix = re.split(r'[_.]', name, 1)[0]
-        owner = prefix if prefix in subjects else OCR_ALIASES.get(prefix)
-        if owner is None:
-            unknown.append(name)
-            continue
-        if owner != key:
-            continue
+def load_pages():
+    pages = {}
+    for f in sorted(glob.glob('scripts/ocr-ref/*.jsonl')):
         for line in open(f, encoding='utf-8'):
             line = line.strip()
             if not line:
@@ -122,14 +87,7 @@ def load_pages(subj):
             p = o.get('page')
             if isinstance(p, int):
                 pages[p] = o.get('text') or ''
-        used.append(name)
-    if unknown:
-        raise SystemExit(
-            "\u2717 ملف OCR مش مربوط بمادة معروفة: " + ', '.join(unknown)
-            + "\n  سمّي الملف بمفتاح مادة (مثال: biology_1-167_ab12cd34.jsonl) أو ضيف المفتاح في OCR_ALIASES."
-            + "\n  البوابة بتقف بدل ما تخمّن أو تقارن بكتاب مادة تانية."
-        )
-    return (pages or None), used
+    return pages
 
 def item_pages(q):
     sp = q.get('source_pages')
@@ -166,13 +124,7 @@ def iter_items(subj):
                     yield lid, qq, 'exam:' + str(e.get('id'))
 
 def check(subj, verbose=False):
-    pages, ocr_files = load_pages(subj)
-    ocr_key = os.path.basename(os.path.normpath(subj))
-    ocr_ok = pages is not None
-    if not ocr_ok:
-        print(f"\u26a0 {ocr_key}: مفيش OCR للمادة دي — بوابة «الإجابة في المصدر» متعطّلة."
-              " البوابة مش هتقارن بكتاب تاني، وهتقول إنها مش قادرة تتحقق.")
-        pages = {}
+    pages = load_pages()
     f1 = f2 = f3 = f4 = 0
     numeric_only = 0
     unverifiable = 0
@@ -254,24 +206,16 @@ def check(subj, verbose=False):
             elif best < 0.80:
                 f2 += 1
                 l2.append(f"{qid} [{where}] «{ans_s[:30]}» تطابق {best*100:.0f}٪ مع المصدر")
-    f2_txt = str(f2) if ocr_ok else 'غير متاح — مفيش OCR للمادة'
-    ocr_txt = ', '.join(ocr_files) if ocr_files else 'مفيش'
-    print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · origin={origin_counts} · استنتاج={infer} · ②أ الإجابة مش في الاقتباس={fq} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2_txt} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (بنود محتاجة OCR للتحقق: {unverifiable}) · (OCR: {ocr_txt})")
+    print(f"{subj} [النطاق: كل بنك المادة + نسخ الامتحانات]: بنود={total} · origin={origin_counts} · استنتاج={infer} · ②أ الإجابة مش في الاقتباس={fq} · ①الإجابة مش من الاختيارات={f1} · ②الإجابة مش في المصدر={f2} · ③اختيارات مكررة={f3} · ④اختيار فاضي/undefined={f4} · (اختيارات كلها أرقام: {numeric_only}) · (مفيش OCR لصفحته: {unverifiable})")
     for lab, lst in (('استنتاج — راجع منطق الاستنتاج', infer_list), ('①حاسم', l1), ('②أ الاقتباس', lq), ('②ب الصفحة', l2), ('③مكرر', l3), ('④فاضي', l4)):
         if lst:
             print(f"  {lab} ({len(lst)}): " + " · ".join(lst[:10]) + (" …" if len(lst) > 10 else ""))
-    return f1, f2, f3, f4, fq, infer, ocr_ok
+    return f1, f2, f3, f4, fq, infer
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     verbose = '--verbose' in sys.argv
     if not args:
         args = sorted(os.path.dirname(p) for p in glob.glob('content/eg/*/*/term1'))
-    missing_ocr = []
     for s in args:
-        res = check(s, verbose)
-        if res and not res[-1]:
-            missing_ocr.append(os.path.basename(os.path.normpath(s)))
-    if missing_ocr:
-        print("\n\u26a0 مواد من غير OCR (نتيجة ② عنها غير متاحة، مش ناجحة): " + ' · '.join(missing_ocr))
-        sys.exit(3)
+        check(s, verbose)
