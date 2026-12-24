@@ -10,6 +10,8 @@
   E) بند بيستشهد بصفحة محرّمة أو بصفحات مش تبع أي درس (أحمر — ده غلط فعلًا)
   W) بند بيستشهد بصفحة أسئلة الكتاب (مسموح لو البند مأخوذ من سؤال الكتاب — تحذير بس)
   T) مؤشر المدى المقصوص: آخر صفحة شرح بعد المدى المعلن (تحذير)
+  Z) البند مش محال لصفحة أصلًا: `source_pages` نص مش فيه رقم (اقتباس بدل صفحة)،
+     أو رقم أكبر من آخر صفحة مطبوعة في الكتاب (رقم سؤال/سنة ملزوق) (تحذير)
 
 الاستخدام:
   python3 scripts/source-pages-check.py content/eg/sec3/biology
@@ -18,6 +20,17 @@
 import json, glob, os, re, sys
 
 FLAG_A = 15.0  # نسبة بنود الدرس على آخر صفحة اللي فوقها بنرفع علم
+
+# آخر صفحة مطبوعة في كتاب كل مادة (متحقَّق منها بالعين من تذييل آخر صفحة).
+# أي مادة مش مذكورة هنا بيستخدم لها حد عام 400 صفحة، وده بيمسك الأرقام الملزوقة
+# (سنوات زي ١٩١٧ و١٩٦٠) من غير ما يخمّن طول الكتاب.
+BOOK_LAST = {
+    'chemistry': 182,   # chem3-ar.pdf: 188 صفحة PDF، إزاحة −6
+    'biology': 167,     # bio3-ar.pdf: إزاحة 0
+    'history': 148,     # hist3.pdf: إزاحة +4، آخر صفحة مطبوعة ١٤٨
+    'physics': 172,     # phys3-ar.pdf: إزاحة +6، ١٧٢ صفحة مطبوعة
+}
+BOOK_CAP_UNKNOWN = 400
 
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
@@ -100,8 +113,14 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = 0
-    hits = {k: [] for k in 'ABCDRETW'}
+    A = B = C = D = R = E = T = W = Z = 0
+    hits = {k: [] for k in 'ABCDRETWZ'}
+    book_last = None
+    for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
+        if _part in BOOK_LAST:
+            book_last = BOOK_LAST[_part]
+            break
+    book_cap = book_last if book_last else BOOK_CAP_UNKNOWN
     ref_lessons = (ref or {}).get('lessons') or {}
     forbidden = set((ref or {}).get('forbidden_pages') or [])
     orphan = [(a, b) for a, b in ((ref or {}).get('orphan_pages') or [])]
@@ -142,9 +161,21 @@ def check(subj, ref):
 
         for q in (d.get('questions') or []):
             p = item_page(q)
+            qid = q.get('id') or '?'
+            raw_sp = q.get('source_pages')
+            # Z1: الإحالة نص مش فيه رقم صفحة خالص (اقتباس من الكتاب بدل رقم)
+            if isinstance(raw_sp, str) and not re.search(r'\d', digits(raw_sp)):
+                Z += 1
+                hits['Z'].append(f"{qid} «{raw_sp.strip()[:45]}» مش رقم صفحة")
+                continue
             if p is None:
                 continue
-            qid = q.get('id') or '?'
+            # Z2: رقم أكبر من آخر صفحة في الكتاب = رقم ملزوق (سنة أو رقم سؤال)
+            if p > book_cap:
+                Z += 1
+                hits['Z'].append(f"{qid} p{p} > آخر صفحة {book_cap}"
+                                 + ("" if book_last else " (حد عام، طول الكتاب غير مسجل)"))
+                continue
             if p in forbidden or any(a <= p <= b for a, b in orphan):
                 E += 1
                 hits['E'].append(f"{qid} p{p}")
@@ -166,7 +197,7 @@ def check(subj, ref):
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T}")
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z}")
 
     per = []
     for f, d, rng in info:
@@ -186,17 +217,18 @@ def check(subj, ref):
     if rest:
         print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i in rest[:12]))
     for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('W', 'صفحة أسئلة الكتاب'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
-                     ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى')):
+                     ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'),
+                     ('Z', 'مش رقم صفحة سليم')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if not args:
         args = sorted(d for d in glob.glob('content/eg/*/*/term1')
                       if load_ref(os.path.dirname(d)))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0)
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
