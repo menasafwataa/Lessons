@@ -42,3 +42,36 @@ python3 scripts/gate.py         # كل المستويات
 - دروس تحت ٦ امتحانات: **٠**
 - دروس بين ٦ و٩ امتحانات: **٢٬٤٣٠** (سليمة)
 - دروس ١٠ امتحانات أو أكثر: **٨٨٥**
+
+## استثناءات البوابة — الأرشيف والدَّين المسجّل (٢٥ ديسمبر ٢٠٢٦)
+
+### ١) دروس أرشيفية غير منشورة — مستثناة من بوابات الشكل
+
+مجلد `content/eg/p2/math/archive/` **مش داخل في أي فهرس**: `content/index.json` ولا `content/eg/p2/math/term1.json` فيهم أي إشارة لـ`archive`، ومفيش ملف في الموقع بيبني مسار `archive/` — التطبيق بيقرأ الدرس من `content/eg/<grade>/<subject>/term1/<lesson-id>.json` من الفهرس، والأرشيف برّه المسار ده. فالدروس دي **مش بتوصل للطالب**.
+
+الملفات (١١): `m5-l1` · `m5-l2` · `m5-l3` · `m5-l4-old` · `m5-l8` · `m5-l9` · `m5-l10` · `m6-l1` · `m6-l2` · `m6-l3` · `m6-l4`.
+
+سبب الفشل: بنك ٤٤ سؤال **اختيار من متعدد بس** (tf = 0 · fill = 0 · open = 0)، وفيه ٥ امتحانات والمسموح ٤ (٤٤ ÷ ١٠). مش هيتحذف امتحان ومش هتتألف أسئلة لدروس مش منشورة — **مستثناة**.
+
+### ٢) دَين مسجّل — نقص في أنواع الأسئلة (١٢ ملف)
+
+البنك أقل من الحد في النوع المذكور. **مش هتتألف أسئلة من غير نص الكتاب** — الأسئلة دي تتولّد من كتاب الوزارة على إيد باني المحتوى.
+
+| الملف | النوع | الحالي | المطلوب |
+|---|---|---|---|
+| `p3/christian-religion/term1/final-exams.json` | tf | ٥ | ١٢ |
+| `p3/christian-religion/term1/final-exams.json` | fill | ٧ | ١٢ |
+| `p3/christian-religion/term1/u1-l2.json` | fill | ١١ | ١٢ |
+| `p3/christian-religion/term1/u1-l3.json` | fill | ١١ | ١٢ |
+| `p3/christian-religion/term1/u1-review.json` | tf | ١١ | ١٢ |
+| `p3/christian-religion/term1/u1-review.json` | fill | ١١ | ١٢ |
+| `p3/discover/term1/d3-l3.json` | fill | ١١ | ١٢ |
+| `p3/discover/term1/d3-l4.json` | fill | ١١ | ١٢ |
+| `p4/islamic-religion/term1/u3-l9.json` | fill | ١١ | ١٢ |
+| `p5/islamic-religion/term1/u3-l8.json` | fill | ١١ | ١٢ |
+| `sec3/english/term1/en3-u1-l1.json` | fill | ١١ | ١٢ |
+| `sec3/english/term1/en3-u1-l2.json` | tf | ١٠ | ١٢ |
+| `sec3/english/term1/en3-u1-l2.json` | fill | ١٠ | ١٢ |
+| `sec3/english/term1/en3-u1-l5.json` | tf | ١٠ | ١٢ |
+| `sec3/english/term1/en3-u1-l5.json` | fill | ١٠ | ١٢ |
+| `sec3/english/term1/en3-u3-l3.json` | fill | ٦ | ١٢ |
