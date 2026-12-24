@@ -34,14 +34,29 @@ def textnorm(s):
     s = s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
     return WS.sub(' ', s).strip().lower()
 
+AR2LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+UNITS = re.compile(r'(٪|%|كم|سم|ملم|كجم|جم|متر|م³|سم³|لتر|درجة|°)')
+
+
+def canon(s):
+    """تطبيع شكلي: أرقام هندية→لاتينية · شيل وحدات ونِسب · شيل «ال» التعريف."""
+    t = str(s if s is not None else '').translate(AR2LAT)
+    t = UNITS.sub(' ', t)
+    t = TASHKEEL.sub('', t)
+    t = t.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
+    t = NONAR.sub(' ', t)
+    t = WS.sub(' ', t).strip()
+    return strip_al(t.split())
+
+
 def strip_al(tokens):
     return [t[2:] if t.startswith('ال') and len(t) > 4 else t for t in tokens]
 
 
 def overlap(ans, text):
-    """نسبة كلمات الإجابة اللي موجودة في النص (بعد شيل «ال» التعريف)."""
-    aw = strip_al(clean(ans).split())
-    tw = set(strip_al(clean(text).split()))
+    """نسبة كلمات الإجابة اللي موجودة في النص (بعد تطبيع الأرقام والوحدات و«ال»)."""
+    aw = canon(ans)
+    tw = set(canon(text))
     if not aw:
         return 1.0
     return len(set(aw) & tw) / len(set(aw))
