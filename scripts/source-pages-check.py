@@ -42,11 +42,20 @@ def parse_range(s):
 
 def item_page(q):
     sp = q.get('source_pages')
+    if isinstance(sp, bool):
+        return None
     if isinstance(sp, int):
         return sp
     if isinstance(sp, str):
         r = parse_range(sp)
         return r[0] if r else None
+    if isinstance(sp, list):
+        vals = []
+        for x in sp:
+            v = item_page({'source_pages': x})
+            if v is not None:
+                vals.append(v)
+        return min(vals) if vals else None
     return None
 
 def lesson_files(subj):
