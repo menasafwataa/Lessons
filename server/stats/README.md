@@ -25,19 +25,15 @@ GET  /health
 
 ## النشر
 
+محتاج توكن Cloudflare فيه: **Workers Scripts: Edit** + **D1: Edit** + **Account Settings: Read**.
+
 ```bash
-# 1) قاعدة البيانات
-wrangler d1 create talib_stats
-wrangler d1 execute talib_stats --remote --file=schema.sql
-
-# 2) السر
-wrangler secret put STATS_KEY
-
-# 3) الربط والرفع (wrangler.toml: binding DB من نوع d1)
-wrangler deploy
+CF_TOKEN_FILE=/tmp/cf.txt STATS_KEY_FILE=/tmp/key.txt node server/stats/deploy.mjs
 ```
 
-الربط المطلوب في `wrangler.toml`:
+السكربت (`deploy.mjs`) بيعمل كل حاجة من غير wrangler: بيلاقي الحساب، بيعمل قاعدة `talib_stats` وبيشغّل `schema.sql`، بيرفع الووركر بالربط، بيخزّن `STATS_KEY` كسر، وبيطبع العنوان (`https://talib-stats.<subdomain>.workers.dev`) ونتيجة `/health`. آمن يتشغّل أكتر من مرة.
+
+لو حبيت بـwrangler: `wrangler d1 create talib_stats` → `wrangler d1 execute talib_stats --remote --file=schema.sql` → `wrangler secret put STATS_KEY` → `wrangler deploy`، والربط في `wrangler.toml`:
 
 ```toml
 name = "talib-stats"
