@@ -15,6 +15,7 @@
   N) شكل `source_pages` غلط: نص بدل رقم (حتى لو فيه رقم جوّاه)، أو قايمة فيها غير رقم.
      الفحص بيمشي على كل أنواع الأسئلة (اختيار · صح/غلط · إكمال · مقالي) — أحمر.
   G) الحقل بيسمّي مدى صفحات بدل صفحة واحدة ("page 133-136"، "43-46") — أحمر داخل sec3.
+  X) استثناء مقبول مسجّل بالاسم في ALLOW_OFFRANGE (بند على صفحة ملك الدرس اللي قبله) — مش خطأ.
   S) رقم صفحة أصغر من ٥ في مادة صفحاتها كبيرة (≥ ٥٠ صفحة) والدرس نفسه بيبدأ من ٥ أو بعدها
      = ترقيم نسبي مش صفحة كتاب (الدروس اللي بتبدأ من ص٣ زي أول درس فيزياء مش بتتعلّم) — أحمر.
 
@@ -33,9 +34,19 @@ BOOK_LAST = {
     'chemistry': 182,   # chem3-ar.pdf: 188 صفحة PDF، إزاحة −6
     'biology': 167,     # bio3-ar.pdf: إزاحة 0
     'history': 148,     # hist3.pdf: إزاحة +4، آخر صفحة مطبوعة ١٤٨
-    'physics': 172,     # phys3-ar.pdf: إزاحة +6، ١٧٢ صفحة مطبوعة
+    'physics': 194,     # phys3-ar.pdf: إزاحة +6، PDF ١٩٩ = مطبوع ١٩٣، فآخر صفحة مطبوعة ١٩٤
 }
 BOOK_CAP_UNKNOWN = 400
+
+# استثناءات مقبولة لبنود إحالتها لصفحة ملك الدرس اللي قبله (أول/آخر صفحة مشتركة).
+# البند نفسه مش غلط عند الطالب: الصفحة فيها اللي بيسأل عليه فعلًا، والمشكلة في توزيع
+# البنود بين الدرسين مش في رقم الصفحة. الاستثناء بالاسم (qid) — أي بند جديد يقع في
+# نفس الحالة بيتعلّم عادي وبيحتاج قرار، مش بيعدّي لوحده.
+ALLOW_OFFRANGE = {
+    'ph3ar-s4-q30':  'ص٣٤ آخر صفحة s3 (F = BIℓ sinθ) وهي اللي البند بيسأل عليها',
+    'ph3ar-s11-q40': 'ص١٢٨ أول صفحة s12 وفيها أطياف الامتصاص بالحرف',
+    'ph3ar-s11-q60': 'ص١٢٨ أول صفحة s12 وفيها خطوط فرونهوفر بالحرف',
+}
 
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
@@ -122,10 +133,10 @@ def load_ref(subj):
 def check(subj, ref):
     lessons = lesson_files(subj)
     info = [(f, d, parse_range(d.get('source_pages'))) for f, d in lessons]
-    A = B = C = D = R = E = T = W = Z = N = S = G = 0
+    A = B = C = D = R = E = T = W = Z = N = S = G = X = 0
     Nw = Sw = Gw = 0  # برّه sec3: شكل الحقل والترقيم النسبي والمدى تحذير مش خطأ
     strict = os.path.abspath(subj).startswith(os.path.abspath('content/eg/sec3'))
-    hits = {k: [] for k in 'ABCDRETWZNSG'}
+    hits = {k: [] for k in 'ABCDRETWZNSGX'}
     book_last = None
     for _part in reversed([x for x in os.path.abspath(subj).split(os.sep) if x]):
         if _part in BOOK_LAST:
@@ -234,14 +245,24 @@ def check(subj, ref):
             if not rng:
                 continue
             if p < rng[0] or p > rng[1]:
-                C += 1
-                hits['C'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})")
+                if qid in ALLOW_OFFRANGE:
+                    X += 1
+                    hits['X'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})")
+                else:
+                    C += 1
+                    hits['C'].append(f"{qid} p{p} (مدى {rng[0]}-{rng[1]})")
             elif p == rng[1] and rng[1] > rng[0]:
                 A += 1
                 hits['A'].append(f"{qid} p{p}")
             if nrng and p == nrng[0] and nrng[0] != rng[0]:
                 if shared.get((name, nname)) == p:
                     continue  # صفحة مشتركة مسموحة بين الدرسين
+                if qid in ALLOW_OFFRANGE:
+                    # لو الصفحة برّه المدى فهي اتحسبت في C فوق؛ هنا بنحسب بس اللي جوه المدى
+                    if rng[0] <= p <= rng[1]:
+                        X += 1
+                        hits['X'].append(f"{qid} p{p}")
+                    continue
                 B += 1
                 hits['B'].append(f"{qid} p{p}")
 
@@ -251,7 +272,7 @@ def check(subj, ref):
     if g_total and items_with_pages and g_total >= items_with_pages:
         fmt_note = ' · صيغة المادة كلها مدى صفحات (تحذير صيغة مش خطأ)'
         G = 0
-    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
+    print(f"{subj}: A(آخر صفحة)={A} B={B} C(برّه المدى)={C} D(تداخل)={D} R(مدى≠مرجع)={R} E(صفحة محرّمة/يتيمة)={E} W(صفحة أسئلة)={W} T(مدى مقصوص)={T} Z(مش رقم صفحة)={Z} N(شكل الحقل)={N} S(صفحة<٥)={S} G(مدى مش صفحة)={G} X(استثناء مقبول)={X}" + (f" · تحذير برّه sec3: N={Nw} S={Sw} G={Gw}" if (Nw or Sw or Gw) else ""))
 
     per = []
     for f, d, rng in info:
@@ -272,11 +293,12 @@ def check(subj, ref):
         print("  تحت العلم: " + " · ".join(f"{i} {n}/{t}" for p, n, t, i in rest[:12]))
     for k, label in (('E', 'صفحة محرّمة أو يتيمة'), ('W', 'صفحة أسئلة الكتاب'), ('D', 'تداخل مدى'), ('R', 'المدى ≠ المرجع'),
                      ('T', 'مدى مقصوص'), ('B', 'أول صفحة في الدرس اللي بعده'), ('C', 'برّه المدى'),
+                     ('X', 'استثناء مقبول (مش خطأ)'),
                      ('Z', 'مش رقم صفحة سليم'), ('N', 'شكل source_pages غلط'),
                      ('S', 'ترقيم نسبي (<٥)'), ('G', 'مدى صفحات مش صفحة واحدة')):
         if hits[k]:
             print(f"  {label}: " + " · ".join(hits[k][:8]) + (" …" if len(hits[k]) > 8 else ""))
-    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, Nw=Nw, Sw=Sw, Gw=Gw)
+    return dict(A=A, B=B, C=C, D=D, R=R, E=E, W=W, T=T, Z=Z, N=N, S=S, G=G, X=X, Nw=Nw, Sw=Sw, Gw=Gw)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
@@ -284,7 +306,7 @@ if __name__ == '__main__':
         # كل مادة ليها دروس فعلية — المرجع اختياري (من غيره R/T مبيتفحصوش)
         args = sorted(d for d in glob.glob('content/eg/*/*')
                       if glob.glob(os.path.join(d, 'term*', '*.json')))
-    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, Nw=0, Sw=0, Gw=0)
+    tot = dict(A=0, B=0, C=0, D=0, R=0, E=0, W=0, T=0, Z=0, N=0, S=0, G=0, X=0, Nw=0, Sw=0, Gw=0)
     for s in args:
         r = check(s, load_ref(s))
         for k in tot:
