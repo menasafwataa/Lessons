@@ -1,7 +1,27 @@
 #!/bin/sh
-# بوابة إجبارية: امنع الدفع لو فيه ملف متغيّر بايظ (أصفار/JSON غلط/حجم ناقص)
+# ٠) البوابة الموجودة: امنع الدفع لو فيه ملف متغيّر بايظ (أصفار/JSON غلط/حجم ناقص)
 cd "$(git rev-parse --show-toplevel)" || exit 0
 python3 tools/pre-push-check.py || {
   echo "⛔ الدفع اتوقف: فيه ملف متغيّر بايظ. صلّحه أو ارجعه من origin."
   exit 1
 }
+# ١) كل بند في البنك لازم يطابق نسخته في الامتحان.
+# ٢) أي ملف اتغيّر فيه page_book أو source_pages لازم يكون ٠ اختلاف (لأن نقل الصفحات بيلوّث أسباب الاختيارات).
+files=$(git diff --name-only origin/main -- 'content/**/*.json' | grep -v '/_' )
+[ -z "$files" ] && exit 0
+echo "pre-push: بفحص تطابق البنك مع نسخ الامتحانات…"
+python3 tools/check-bank-exam.py $files || {
+  echo "pre-push: فيه اختلاف بين البنك ونسخة الامتحان — الرفع اتوقف." >&2
+  exit 1
+}
+changed=$(for f in $files; do
+  if git diff origin/main -- "$f" | grep -qE '^[-+].*"(page_book|source_pages)":'; then echo "$f"; fi
+done)
+if [ -n "$changed" ]; then
+  python3 tools/check-bank-exam.py $changed || {
+    echo "pre-push: ملفات اتغيّرت صفحاتها وفيها اختلاف مع الامتحان — اعمل resync." >&2
+    exit 1
+  }
+  echo "pre-push: كل الملفات اللي صفحاتها اتغيّرت متزامنة ✓"
+fi
+exit 0
