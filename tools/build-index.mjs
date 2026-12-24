@@ -72,7 +72,12 @@ const GRADE_META = {
   prep3: { name: 'الصف الثالث الإعدادي', stage: 'المرحلة الإعدادية', icon: '🎓', color: '#db2777', order: 10 },
   sec1: { name: 'الصف الأول الثانوي', stage: 'المرحلة الثانوية', icon: '🔬', color: '#0d9488', order: 11 },
   sec2: { name: 'الصف الثاني الثانوي', stage: 'المرحلة الثانوية', icon: '🧪', color: '#7c3aed', order: 12 },
-  sec3: { name: 'الصف الثالث الثانوي', stage: 'المرحلة الثانوية', icon: '🎓', color: '#b91c1c', order: 13 }
+  sec3: { name: 'الصف الثالث الثانوي', stage: 'المرحلة الثانوية', icon: '🎓', color: '#b91c1c', order: 13 },
+  'az-p2': { name: 'الأزهر — الصف الثاني الابتدائي', stage: 'المرحلة الابتدائية', icon: '🕌', color: '#0f766e', order: 14, track: 'azhar' },
+  'az-p3': { name: 'الأزهر — الصف الثالث الابتدائي', stage: 'المرحلة الابتدائية', icon: '🕌', color: '#0f766e', order: 15, track: 'azhar' },
+  'az-p4': { name: 'الأزهر — الصف الرابع الابتدائي', stage: 'المرحلة الابتدائية', icon: '🕌', color: '#0f766e', order: 16, track: 'azhar' },
+  'az-p5': { name: 'الأزهر — الصف الخامس الابتدائي', stage: 'المرحلة الابتدائية', icon: '🕌', color: '#0f766e', order: 17, track: 'azhar' },
+  'az-p6': { name: 'الأزهر — الصف السادس الابتدائي', stage: 'المرحلة الابتدائية', icon: '🕌', color: '#0f766e', order: 18, track: 'azhar' }
 };
 
 const SUBJECT_META = {
@@ -268,6 +273,7 @@ for (const country of base.countries || []) {
     const m = GRADE_META[gradeKey] || { name: gradeKey, stage: 'المرحلة الابتدائية', icon: '📚', color: '#64748b' };
     const g = {
       name: m.name, stage: m.stage, icon: m.icon, color: m.color,
+      track: m.track,
       subjects: [], stats: zero(),
       order: country.grades.length
     };
@@ -278,6 +284,13 @@ for (const country of base.countries || []) {
 
   for (const gradeKey of Object.keys(byKey)) {
     const grade = byKey[gradeKey];
+    /* صفوف الأزهر بتاخد اسمها ومسارها من GRADE_META كل بناء — مش بس أول مرة */
+    const gm = GRADE_META[gradeKey];
+    if (gm) {
+      grade.name = gm.name; grade.stage = gm.stage; grade.icon = gm.icon; grade.color = gm.color;
+      if (gm.track) grade.track = gm.track;
+      if (typeof gm.order === 'number') grade.order = gm.order;
+    }
     const sTree = cTree[gradeKey] || {};
     grade.subjects = grade.subjects || [];
 
