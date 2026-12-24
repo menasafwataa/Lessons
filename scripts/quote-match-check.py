@@ -100,14 +100,24 @@ def item_pages(q):
             out.extend(item_pages({'source_pages': x}))
     return out
 
+def ratio(qw, ptext):
+    if not qw:
+        return 0.0
+    pw = clean(ptext).split()
+    if not pw:
+        return 0.0
+    ps = set(pw)
+    qs = set(qw)
+    return len(qs & ps) / len(qs)
+
+
 def run(subj, verbose=False):
     pages = load_pages()
     if not pages:
-        print("مفيش ملفات OCR في scripts/ocr-ref/"); return
-    ok = fail = review = special = nopage = short = 0
-    fails = []
-    specials = []
-    shorts = []
+        print("مفيش ملفات OCR في scripts/ocr-ref/")
+        return
+    matched = certain = eyeball = review = special = nopage = short = 0
+    certain_list, eyeball_list, short_list, special_list = [], [], [], []
     for f in sorted(glob.glob(os.path.join(subj, 'term*', '*.json'))):
         b = os.path.basename(f)
         if b.endswith('-extra.json') or b in ('term1.json', 'term2.json') or 'past-exams' in f:
@@ -121,37 +131,49 @@ def run(subj, verbose=False):
             quote = q.get('source_quote')
             if not quote or not str(quote).strip():
                 continue
+            qw = words(quote)
+            if len(qw) < 3:
+                short += 1
+                short_list.append(f"{lid} · {q.get('id')} · «" + ' '.join(str(quote).split()[:4]) + "»")
+                continue
             ps = [p for p in item_pages(q) if p in pages]
             if not ps:
                 nopage += 1
                 continue
             if any(p in EMPTY_PAGES or p in FIGURE_PAGES for p in ps):
                 special += 1
-                specials.append(f"{lid} · {q.get('id')} · p{'/'.join(map(str, ps))} · " + ' '.join(str(quote).split()[:6]))
+                special_list.append(f"{lid} · {q.get('id')} · p{'/'.join(map(str, ps))} · " + ' '.join(str(quote).split()[:6]))
                 continue
-            if len(words(quote)) < 3:
-                short += 1
-                shorts.append(f"{lid} · {q.get('id')} · " + ' '.join(str(quote).split()[:4]))
             if has_latin_or_digits(quote):
                 review += 1
                 continue
-            qw = words(quote)
-            if any(match_quote(qw, pages[p]) for p in ps):
-                ok += 1
+            declared = max(ratio(qw, pages[p]) for p in ps)
+            if declared >= RATIO:
+                matched += 1
                 continue
-            # مش على الصفحة المعلنة — ندور عليه في باقي الصفحات (عشان نميّز إحالة غلط من اقتباس مش موجود)
-            elsewhere = [pg for pg in sorted(pages) if match_quote(qw, pages[pg])]
-            fail += 1
-            tag = ("موجود في ص" + "/".join(map(str, elsewhere[:3]))) if elsewhere else "مش موجود في أي صفحة"
-            fails.append(f"{lid} · {q.get('id')} · معلن p{'/'.join(map(str, ps))} · {tag} · " + ' '.join(str(quote).split()[:6]))
-    print(f"{subj}: مطابق={ok} · فشل={fail} · مراجعة بشرية(لاتيني/أرقام)={review} · صفحات خاصة={special} · اقتباس<3كلمات={short} · صفحة مش في الـOCR={nopage}")
-    if shorts:
-        print(f"  اقتباس قصير ({len(shorts)}): " + " · ".join(shorts[:10]) + (" …" if len(shorts) > 10 else ""))
-    if specials:
-        print("  صفحات خاصة: " + " · ".join(specials[:8]) + (" …" if len(specials) > 8 else ""))
-    if fails:
-        print(f"  فشل ({len(fails)}): " + " · ".join(fails[:12]) + (" …" if len(fails) > 12 else ""))
-    return ok, fail, review, special, nopage
+            # أعلى صفحة تانية
+            others = sorted(((ratio(qw, pages[pg]), pg) for pg in pages if pg not in ps), reverse=True)
+            best_r, best_p = (others[0] if others else (0.0, None))
+            label = f"{lid} · {q.get('id')} · معلن p{'/'.join(map(str, ps))} تطابق {declared*100:.0f}٪"
+            if best_p is not None:
+                label += f" · أعلى ص{best_p} {best_r*100:.0f}٪"
+            label += " · " + ' '.join(str(quote).split()[:6])
+            if declared < 0.20 and best_r >= 0.50 and best_r >= 2 * max(declared, 0.01):
+                certain += 1
+                certain_list.append(label)
+            else:
+                eyeball += 1
+                eyeball_list.append(label)
+    print(f"{subj}: مطابق={matched} · إحالة غلط أكيدة={certain} · راجعها بعينك={eyeball} · "
+          f"مراجعة بشرية(لاتيني/أرقام)={review} · مش اقتباس(<٣ كلمات)={short} · صفحات خاصة={special} · صفحة مش في الـOCR={nopage}")
+    if certain_list:
+        print("  إحالة غلط أكيدة: " + " · ".join(certain_list[:10]) + (" …" if len(certain_list) > 10 else ""))
+    if special_list:
+        print("  صفحات خاصة: " + " · ".join(special_list[:6]) + (" …" if len(special_list) > 6 else ""))
+    if eyeball_list and verbose:
+        print("  راجعها بعينك: " + " · ".join(eyeball_list[:15]) + (" …" if len(eyeball_list) > 15 else ""))
+    return matched, certain, eyeball, review, short, special, nopage
+
 
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
