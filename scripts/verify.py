@@ -45,9 +45,73 @@ for f in files:
                 else: seen.add(k)
     n_ex=sum(len(d.get('exams') or []) for d in docs)
     if n_ex<6 and not _is_other: bad.append((f,'exams<6',n_ex))
-print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)} null_qid={nullq} other_content={len(other_content)}")
+
+# ---------- تكرار عبر اللغات ----------
+# نفس السؤال بيتكرر مرتين: نسخة عربية ونسخة إنجليزية/فرنسية في نفس الدرس
+# (بعد تحويل لغة). لو النص واحد والإجابتين نفس المعنى (صح/True · غلط/False)
+# يبقى ده تكرار حقيقي لازم يتشال. ولو النص واحد والإجابتين معنى مختلف،
+# ده تعارض أخطر: واحد منهم غلط.
+AR_RE = re.compile(r'[\u0600-\u06FF]')
+LAT_RE = re.compile(r'[A-Za-z]{3,}')
+TRUEW = {'true', 'صح', 'صحيح', 'صحيحة', 'correct', 'vrai', 'vrai.'}
+FALSEW = {'false', 'غلط', 'خطأ', 'خطا', 'incorrect', 'faux', 'faux.'}
+
+
+def canon_ans(q):
+    a = ans_text(q)
+    a2 = a.rstrip('.')
+    if a2 in TRUEW:
+        return 'T'
+    if a2 in FALSEW:
+        return 'F'
+    return a
+
+
+lang_dups = 0
+lang_conflict = 0
+lang_dup_files = []
+lang_conflict_files = []
+for f in files:
+    j = json.load(open(f, encoding='utf-8'))
+    ep = f.replace('.json', '-extra.json')
+    docs = [j] + ([json.load(open(ep, encoding='utf-8'))] if os.path.exists(ep) else [])
+    bank = [q for d in docs for q in (d.get('questions') or []) if isinstance(q, dict)]
+    def script_of(q):
+        a = str(q.get('answer') or '') + ' ' + ' '.join(str(x) for x in (q.get('options') or []))
+        has_ar = bool(AR_RE.search(a))
+        has_lat = bool(re.search(r'[A-Za-z]', a))
+        return 'ar' if has_ar and not has_lat else ('lat' if has_lat and not has_ar else 'mixed')
+
+    g2 = {}
+    for q in bank:
+        g2.setdefault(norm(q.get('question', '')), []).append(q)
+    _d = 0
+    _c = 0
+    for stem, v in g2.items():
+        if not stem or len(v) < 2:
+            continue
+        if len({script_of(q) for q in v}) < 2:
+            continue
+        byans = {}
+        for q in v:
+            byans.setdefault(canon_ans(q), []).append(q)
+        for c, qs in byans.items():
+            if len(qs) > 1 and len({script_of(q) for q in qs}) > 1:
+                _d += len(qs) - 1
+        if len(byans) > 1:
+            _c += 1
+    if _d:
+        lang_dups += _d
+        lang_dup_files.append((f, _d))
+    if _c:
+        lang_conflict += _c
+        lang_conflict_files.append((f, _c))
+
+print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)} null_qid={nullq} other_content={len(other_content)} lang_dups={lang_dups} lang_conflict={lang_conflict}")
 if other_content: print("  أنواع محتوى تانية (مش دروس — مش بتتحاسب على شكل الدرس):", ", ".join(f"{f.replace('content/eg/','')} ({c})" for f,c in other_content[:12]))
 if bankdupf: print("  bank_dups:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in bankdupf[:12]))
 if dupinfo: print("  exam_dups:", ", ".join(f"{f.replace('content/eg/','')} · {eid} ({n})" for f,eid,n in dupinfo[:12]))
+if lang_dup_files: print("  lang_dups:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in lang_dup_files[:8]))
+if lang_conflict_files: print("  lang_conflict:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in lang_conflict_files[:8]))
 if bad[:3]: print("  e.g.",bad[:3])
 if badcnt[:3]: print("  <60:",badcnt[:3])
