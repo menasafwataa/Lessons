@@ -180,7 +180,7 @@
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + DR.arNum(remaining()) + '</span>'
-        : '<span class="qt-score">' + (isExam
+        : '<span class="qt-score">' + ((isExam || Q.mode === 'pastexam')
             ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100)
             : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'لم تبدأ بعد')) + '</span>') +
       '</header>' +
