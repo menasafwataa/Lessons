@@ -1,7 +1,7 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v40';
+const SHELL = 'drosi-shell-v41';
 // كاش المحتوى بياخد اسمه من بصمة الفهرس (build) اللي بيكتبها tools/build-index.mjs.
 // كده أي نشر جديد = اسم كاش جديد = المحتوى القديم بيتشال لوحده.
 // لو ما عرفناش نجيب البصمة (أوفلاين)، بنكمل بالاسم المحفوظ عشان الأوفلاين يفضل شغال.
@@ -25,6 +25,7 @@ const SHELL_FILES = [
   'assets/js/group.js',
   'assets/js/quizview.js',
   'assets/js/boot.js',
+  'assets/js/counter.js',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
   'icons/icon.svg',

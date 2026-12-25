@@ -68,6 +68,44 @@ export default {
         return json({ code, writeKey });
       }
 
+      // عدّاد الاستخدام: عدّ واحد لكل فتح. مفيش أي بيانات عن الطالب.
+      // حد ٥٠ فتحة لكل IP في اليوم — بنخزن hash(IP + اليوم + سر) بس،
+      // مفيش IP خام ولا user agent ولا referrer ولا أي معرّف دائم.
+      if (req.method === 'POST' && parts[0] === 'hit' && parts.length === 1) {
+        const day = new Date().toISOString().slice(0, 10);
+        const ip = req.headers.get('CF-Connecting-IP') || '';
+        const salt = env.HIT_SALT || 'lessons-static-salt';
+        const data = new TextEncoder().encode(ip + '|' + day + '|' + salt);
+        const digest = await crypto.subtle.digest('SHA-256', data);
+        const id = Array.from(new Uint8Array(digest)).slice(0, 12)
+          .map(b => b.toString(16).padStart(2, '0')).join('');
+        const rk = 'rl:' + day + ':' + id;
+        const seen = Number(await env.GROUPS.get(rk)) || 0;
+        if (seen >= 50) return json({ ok: true });   // فوق الحد: رد عادي من غير زيادة
+        await env.GROUPS.put(rk, String(seen + 1), { expirationTtl: 172800 });
+        const k = 'hit:' + day;
+        const cur = Number(await env.GROUPS.get(k)) || 0;
+        await env.GROUPS.put(k, String(cur + 1));
+        return json({ ok: true });
+      }
+
+      // قراءة العدّادات (محمية بمفتاح الإحصاء)
+      if (req.method === 'GET' && parts[0] === 'hits') {
+        const key = url.searchParams.get('key') || '';
+        if (!env.STATS_KEY || key !== env.STATS_KEY) return json({ error: 'forbidden' }, 403);
+        const out = {};
+        let cursor;
+        do {
+          const page = await env.GROUPS.list({ prefix: 'hit:', cursor });
+          for (const k of page.keys) {
+            if (!k.name.startsWith('hit:')) continue;   // مش عدّاد فتحات (مثلاً مفتاح حد المعدّل)
+            out[k.name.slice(4)] = Number(await env.GROUPS.get(k.name)) || 0;
+          }
+          cursor = page.cursor;
+        } while (cursor);
+        return json({ hits: out });
+      }
+
       // الطالب يبعت ملخص تقدّمه
       if (req.method === 'POST' && parts[0] === 'group' && parts[2] === 'progress') {
         const code = String(parts[1] || '').toUpperCase();
