@@ -19,7 +19,7 @@ files=[f for f in glob.glob(f'{ROOT}/eg/{LEVEL}/*/term*/*.json') if not f.endswi
 # (٦٠ سؤال + ٦ امتحانات). النوع بيتقرأ من content_type أو type جوه الملف نفسه.
 NON_LESSON_TYPES = {'ملخص', 'ملخص وحدة', 'مراجعة نهائية', 'بنك براجرافات'}
 other_content = []
-dupb=dupe=0; bad=[]; minb=10**9; badcnt=[]; dupinfo=[]; bankdupf=[]; nullq=0
+dupb=dupe=0; ident=0; bad=[]; minb=10**9; badcnt=[]; dupinfo=[]; bankdupf=[]; nullq=0; identinfo=[]
 for f in files:
     j=json.load(open(f,encoding='utf-8')); ep=f.replace('.json','-extra.json')
     _ct = j.get('content_type') or j.get('type')
@@ -32,17 +32,28 @@ for f in files:
     if _db: dupb+=_db; bankdupf.append((f,_db))
     minb=min(minb,len(ks))
     if len(ks)<60 and not _is_other: badcnt.append((f,len(ks)))
-    seen=set()
+    # exam_dups: تكرار جوه الورقة الواحدة بس — الاشتراك بين الأوراق مش عيب
+    paper_sigs=[]
     for d in docs:
         for e in (d.get('exams') or []):
             items=[it for it in (e.get('questions') or []) if isinstance(it,dict) and isinstance(it.get('question'),dict)]
             nullq += sum(1 for it in items if not it.get('question_id'))
             if len(items)!=10: bad.append((f,'exam items',len(items)))
+            seen_e=set()
             for it in items:
                 k=key(it['question'])
-                if k in seen:
+                if k in seen_e:
                     dupe+=1; dupinfo.append((f,e.get('id') or '?',len(items)))
-                else: seen.add(k)
+                else: seen_e.add(k)
+            paper_sigs.append((e.get('id') or '?', frozenset(key(it['question']) for it in items)))
+    # identical_papers: ورقتين بنفس مجموعة الأسئلة بالظبط = عيب
+    _seen=set()
+    for _pid,_sig in paper_sigs:
+        if not _sig: continue
+        if _sig in _seen:
+            ident+=1; identinfo.append((f,_pid))
+        else:
+            _seen.add(_sig)
     n_ex=sum(len(d.get('exams') or []) for d in docs)
     if n_ex<6 and not _is_other: bad.append((f,'exams<6',n_ex))
 
@@ -107,9 +118,10 @@ for f in files:
         lang_conflict += _c
         lang_conflict_files.append((f, _c))
 
-print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)} null_qid={nullq} other_content={len(other_content)} lang_dups={lang_dups} lang_conflict={lang_conflict}")
+print(f"{LEVEL}: bank_dups={dupb} exam_dups={dupe} identical_papers={ident} min_bank={minb} lessons<60={len(badcnt)} struct_issues={len(bad)} null_qid={nullq} other_content={len(other_content)} lang_dups={lang_dups} lang_conflict={lang_conflict}")
 if other_content: print("  أنواع محتوى تانية (مش دروس — مش بتتحاسب على شكل الدرس):", ", ".join(f"{f.replace('content/eg/','')} ({c})" for f,c in other_content[:12]))
 if bankdupf: print("  bank_dups:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in bankdupf[:12]))
+if identinfo: print("  identical_papers:", ", ".join(f"{f.replace('content/eg/','')} · {pid}" for f,pid in identinfo[:12]))
 if dupinfo: print("  exam_dups:", ", ".join(f"{f.replace('content/eg/','')} · {eid} ({n})" for f,eid,n in dupinfo[:12]))
 if lang_dup_files: print("  lang_dups:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in lang_dup_files[:8]))
 if lang_conflict_files: print("  lang_conflict:", ", ".join(f"{f.replace('content/eg/','')} ({n})" for f,n in lang_conflict_files[:8]))
