@@ -52,7 +52,9 @@
       essayMode: opts.mode !== 'pastexam' && !(opts.items || []).length && !!(opts.essays || []).length,
       essayIndex: 0,
       essayBaseNo: (opts.items || []).length,
-      totalQuestions: (opts.items || []).length + (opts.mode === 'pastexam' ? 0 : (opts.essays || []).length),
+      // كل بنود الورقة بتتعدّ: الموضوعي + المقالي. استبعاد المقالي من العدّاد
+      // كان بيخلي الطالب يشوف «٢٤ سؤال» في ورقة فيها ٣٤.
+      totalQuestions: (opts.items || []).length + (opts.essays || []).length,
       pastArg: opts.pastArg || '',
       backTo: opts.backTo || '',
       i: 0,
