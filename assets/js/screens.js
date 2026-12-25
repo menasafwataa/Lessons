@@ -798,7 +798,7 @@
     const levelMeta = coreLevels.length ? coreLevels : l.exams.filter(function (ex) { return !ex.extra; }).map(function (ex) {
       return { level: ex.level, label: ex.levelLabel, passPercent: ex.passPercent, totalScore: ex.totalScore, minutes: ex.minutes, count: ex.items.length };
     });
-    const hasVideo = !!(l.video || l.download);
+    const hasVideo = !!(l.video || l.video_id || l.download);
     const done = S.isComplete(l.id, totalLevels);
     S.noteLesson(l);
 
@@ -1198,6 +1198,14 @@
   };
 
   /* ---------------- الفيديو: يوتيوب + تحميل أوفلاين ---------------- */
+  // id فيديو يوتيوب من أى شكل لينك (watch?v= / youtu.be/ / embed/)
+  function ytId(lesson) {
+    if (lesson.video_id) return String(lesson.video_id).trim();
+    const u = String(lesson.video || '');
+    const m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : '';
+  }
+
   DR.loadVideo = function (lesson, wrap) {
     const slot = wrap.querySelector('.vid-slot');
     const actions = document.getElementById('vidActions');
@@ -1226,10 +1234,16 @@
         if (actions) actions.innerHTML = actionsHTML(false);
         return;
       }
-      slot.innerHTML = '<div class="vid-yt"><b>الفيديو على يوتيوب</b>' +
-        '<span>اتفرج عليه من يوتيوب. نسخة التحميل الأوفلاين هتتضاف مع الفيديو.</span>' +
-        '<a class="btn btn-sm btn-primary" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">افتح الفيديو</a></div>';
-      if (actions) actions.innerHTML = '';
+      const vid = ytId(lesson);
+      if (vid) {
+        slot.innerHTML = '<div class="vid-embed"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(vid) +
+          '?rel=0&playsinline=1" title="فيديو الدرس" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+        if (actions) actions.innerHTML = actionsHTML(false);
+      } else {
+        slot.innerHTML = '<div class="vid-yt"><b>الفيديو على يوتيوب</b>' +
+          '<a class="btn btn-sm btn-primary" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">افتح الفيديو</a></div>';
+        if (actions) actions.innerHTML = '';
+      }
     }).catch(function () {
       slot.innerHTML = '<div class="vid-yt"><b>الفيديو على يوتيوب</b>' +
         '<a class="btn btn-sm btn-primary" href="' + esc(lesson.video) + '" target="_blank" rel="noopener">افتح الفيديو</a></div>';
