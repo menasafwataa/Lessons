@@ -43,7 +43,19 @@
     return next;
   }
 
+  // «بعدين» (قرار مينا، ٢٥ ديسمبر): مفيش قفل يمنع حد من استخدام البرنامج — بس الصفحة بترجع
+  // تاني في الفتحة الجاية لحد ما البيانات تتكتب. التخطي بيتسجل للجلسة دي بس (sessionStorage)،
+  // مش على الجهاز، عشان ما تختفيش خلاص.
+  var SKIP = 'drosi:intakeSkip';
+  function skippedNow() {
+    try { return sessionStorage.getItem(SKIP) === '1'; } catch (e) { return false; }
+  }
+  function skip() {
+    try { sessionStorage.setItem(SKIP, '1'); } catch (e) { /* مش حرج */ }
+  }
+
   function done() {
+    if (skippedNow()) return true;
     var r = read();
     return !!(r && String(r.name || '').trim().length >= 2 && String(r.phone || '').trim().length >= 8 &&
       (isFinite(Number(r.lat)) || String(r.address || '').trim().length >= 3));
@@ -119,6 +131,7 @@
       '<p class="tiny muted" id="inHint" style="min-height:18px;color:#b45309;font-weight:600"></p>' +
       '<button type="button" class="btn btn-primary" id="inSave" disabled>يلا نبدأ</button>' +
       '<p class="tiny muted center" style="margin-top:10px">بياناتك بتوصل لصاحب البرنامج في مكان واحد بس، ومفيش أي حاجة عن اللي بتذاكره بتتبعت.</p>' +
+      '<button type="button" class="btn" id="inLater" style="margin-top:8px">بعدين</button>' +
       '</div></div>';
 
     var nameEl = document.getElementById('inName');
@@ -185,9 +198,15 @@
       if (onDone) onDone();
     };
 
+    // «بعدين»: بيدخل البرنامج على طول، والصفحة ترجع في الفتحة الجاية
+    document.getElementById('inLater').onclick = function () {
+      skip();
+      if (onDone) onDone();
+    };
+
     paintLoc();
     try { nameEl.focus({ preventScroll: true }); } catch (e) { /* مش حرج */ }
   }
 
-  DR.intake = { read: read, save: save, done: done, send: send, retry: retry, show: show, locationText: locationText };
+  DR.intake = { read: read, save: save, done: done, send: send, retry: retry, show: show, skip: skip, locationText: locationText };
 })();
