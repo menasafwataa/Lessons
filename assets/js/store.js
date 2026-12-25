@@ -434,12 +434,13 @@
 
     /* ---------- تقارير ---------- */
     stats(grade) {
-      const C = window.CURRICULUM;
       let answered = 0, correct = 0, lessons = 0, exams = 0, passed = 0;
-      const ids = {};
-      if (grade) grade.subjects.forEach(s => C.readyLessons(s).forEach(l => { ids[l.id] = 1; }));
+      // بنفلتر ببادئة الصف من غير ما نحتاج ملفات الترم تكون اتحمّلت:
+      // قبل كده كان بيعتمد على readyLessons، وقبل فتح أي مادة القايمة فاضية
+      // فشاشة «تقدمي» كانت بتعرض أصفار للتلميذ اللي عنده تقدم محفوظ.
+      const prefix = grade ? (grade.countryId + '/' + grade.rawId + '/') : '';
       Object.keys(state.progress).forEach(function (lid) {
-        if (grade && !ids[lid]) return;
+        if (prefix && lid.indexOf(prefix) !== 0) return;
         const rec = state.progress[lid];
         answered += rec.answered || 0;
         correct += rec.correct || 0;
