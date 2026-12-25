@@ -542,8 +542,8 @@
     const isOpen = !isFill && (tRaw === 'open' || tRaw === 'essay' || tRaw === 'written' || isOpenLabel || !options.length);
     const isTF = !isFill && !isOpen && (tRaw === 'true_false' || tRaw === 'tf' || isTFLabel
       || (options.length === 2
-        && /^(صح|صواب|true)$/i.test(String(options[0]).trim())
-        && /^(غلط|خطأ|false)$/i.test(String(options[1]).trim())));
+        && /^(صح|صواب|true|vrai)$/i.test(String(options[0]).trim())
+        && /^(غلط|خطأ|false|faux)$/i.test(String(options[1]).trim())));
     return {
       id: lessonId + '#' + (idPrefix || q.id),
       jsonId: q.id,
