@@ -71,9 +71,11 @@
     // صفحة الاستقبال أول حاجة (مينا، ٢٥ ديسمبر ٢٠٢٦): الاسم والتليفون واللوكيشن.
     // بعد ما تتكتب مرة، البرنامج بيفتح على طول في كل فتحة.
     if (DR.intake && !DR.intake.done()) {
-      DR.intake.show(function () { location.reload(); });
+      DR.intake.show(function () { boot(); });
       return;
     }
+    // بيانات استقبال اتسجلت ولسه ما وصلتش (النت كان قاطع) — بنحاول تاني في كل فتحة
+    if (DR.intake && DR.intake.retry) DR.intake.retry();
     DR.showBoot();
     // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
     const startHash = location.hash;

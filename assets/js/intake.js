@@ -73,7 +73,11 @@
   }
 
   function version() {
-    try { return String((window.CURRICULUM || {}).version || ''); } catch (e) { return ''; }
+    try {
+      if (window.__APP_VERSION__) return String(window.__APP_VERSION__);
+      var c = window.CURRICULUM || {};
+      return String(c.version || c.build || '');
+    } catch (e) { return ''; }
   }
 
   function send() {
@@ -192,10 +196,14 @@
         address: String(addrEl.value || '').trim(),
         at: new Date().toISOString()
       });
-      send();
       saveBtn.disabled = true;
       saveBtn.textContent = 'ثانية…';
-      if (onDone) onDone();
+      // بنستنى الإرسال شوية (٣ ثواني بالكتير) وبعدها ندخل البرنامج —
+      // لو النت بطيء، البيانات محفوظة على الجهاز والـretry بيبعتها بعدين.
+      var went = false;
+      function go() { if (went) return; went = true; if (onDone) onDone(); }
+      Promise.resolve(send()).then(go).catch(go);
+      setTimeout(go, 3000);
     };
 
     // «بعدين»: بيدخل البرنامج على طول، والصفحة ترجع في الفتحة الجاية
