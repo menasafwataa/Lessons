@@ -1,7 +1,7 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v41';
+const SHELL = 'drosi-shell-v42';
 // كاش المحتوى بياخد اسمه من بصمة الفهرس (build) اللي بيكتبها tools/build-index.mjs.
 // كده أي نشر جديد = اسم كاش جديد = المحتوى القديم بيتشال لوحده.
 // لو ما عرفناش نجيب البصمة (أوفلاين)، بنكمل بالاسم المحفوظ عشان الأوفلاين يفضل شغال.
@@ -67,15 +67,6 @@ self.addEventListener('activate', function (e) {
         }).map(function (k) { return caches.delete(k); }));
       });
     }).then(function () { return self.clients.claim(); })
-      .then(function () {
-        // الصفحات المفتوحة بالفعل بتشتغل بقشرة قديمة: بنعمل لها reload مرة واحدة
-        // عشان تاخد النسخة الجديدة كلها (HTML + JS + CSS) من غير ما الطالب يدوس حاجة.
-        return self.clients.matchAll({ type: 'window' }).then(function (list) {
-          list.forEach(function (c) {
-            try { c.navigate(c.url).catch(function () {}); } catch (err) {}
-          });
-        });
-      })
   );
 });
 

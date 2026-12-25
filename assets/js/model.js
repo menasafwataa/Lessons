@@ -611,6 +611,21 @@
 
   /* ---------------- تحميل ملف درس ---------------- */
   const pendingLessons = {};
+  // كل درس بيفضل في C.questionsById للأبد — بعد ٢٥ درس الرام بيوصل ٢٠+ م.ب على الموبايل.
+  // بنحتفظ بآخر ٣ دروس بس، واللي قبلهم بيتشال (وبيتحمّل تاني لو الطالب رجع له).
+  const loadedOrder = [];
+  const KEEP_LOADED = 3;
+
+  function evictOldLessons() {
+    while (loadedOrder.length > KEEP_LOADED) {
+      const old = loadedOrder.shift();
+      (old.questions || []).forEach(function (q) { if (q && q.id) delete C.questionsById[q.id]; });
+      (old.exams || []).forEach(function (ex) {
+        (ex.items || []).forEach(function (it) { if (it && it.q && it.q.id) delete C.questionsById[it.q.id]; });
+      });
+      old.loaded = false;
+    }
+  }
 
   function fillLesson(lesson, json) {
     const questionsById = C.questionsById;
@@ -641,6 +656,10 @@
     lesson.loaded = true;
     lesson.loading = false;
     lesson.error = '';
+    const at = loadedOrder.indexOf(lesson);
+    if (at >= 0) loadedOrder.splice(at, 1);
+    loadedOrder.push(lesson);
+    evictOldLessons();
   }
 
   /* ---------------- ملف أسئلة إضافي للدرس ----------------
