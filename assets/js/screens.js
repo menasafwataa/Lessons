@@ -309,6 +309,7 @@
         const cur = readyTerms.filter(function (t) { return t.id === (st.termId || readyTerms[0].id); })[0] || readyTerms[0];
         return '<button class="grade-chip" data-act="open-terms" style="--c:' + grade.color + '">' + DR.icon('book') + ' ' + esc(cur.name) + ' <i>تغيير</i></button>';
       })() + '</div>' +
+      '<button class="icon-btn" data-act="open-search" aria-label="بحث">' + DR.icon('zoom') + '</button>' +
       '<div class="avatar">' + DR.gradeIcon(20) + '</div>' +
       '</header>' +
       ((st.role && st.role !== 'student')
@@ -398,12 +399,127 @@
     return html;
   };
 
+  DR.actions['open-search'] = function () { DR.go('/search'); };
   DR.actions['open-grades'] = function () { DR.go('/grades'); };
   DR.actions['open-terms'] = function () { DR.go('/terms'); };
 
   DR.actions['toggle-soon-subs'] = function () {
     soonOpen = !soonOpen;
     DR.render();
+  };
+
+  /* ---------------- البحث ---------------- */
+  let searchQ = '';
+  let searchKick = false;
+
+  // تطبيع عربي: تشكيل وتطويل، وأ/إ/آ → ا، ى → ي، ة → ه، وأي علامة → مسافة
+  function normAr(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\u0600-\u06FFa-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function searchResults(q) {
+    const C = DR.C;
+    const out = { grades: [], subjects: [], lessons: [] };
+    const nq = normAr(q);
+    if (nq.length < 2) return out;
+    const words = nq.split(' ').filter(Boolean);
+    function hit(t) {
+      const n = normAr(t);
+      return words.every(function (w) { return n.indexOf(w) >= 0; });
+    }
+    (C.selectableCountries || []).forEach(function (co) {
+      (co.grades || []).forEach(function (g) {
+        if (g.hasContent && hit(g.name)) out.grades.push({ name: g.name, stage: g.stage || '' });
+      });
+    });
+    Object.keys(C.subjectsById).forEach(function (k) {
+      const s = C.subjectsById[k];
+      if (!s.ready || !hit(s.name)) return;
+      out.subjects.push({ id: s.id, name: s.name, grade: (C.gradeById[s.gradeId] || {}).name || '' });
+    });
+    Object.keys(C.lessonsById).forEach(function (k) {
+      const l = C.lessonsById[k];
+      if (!l.ready || !l.title || !hit(l.title)) return;
+      out.lessons.push({ id: l.id, title: l.title, subject: l.subjectName || '', grade: (C.gradeById[l.gradeId] || {}).name || '' });
+    });
+    out.lessons.sort(function (a, b) { return a.title.length - b.title.length; });
+    return out;
+  }
+
+  function searchRow(href, icon, title, sub) {
+    return '<a class="lesson-row" href="' + href + '"><span class="lr-ico">' + DR.icon(icon) + '</span>' +
+      '<span class="lr-t">' + esc(title) + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span></a>';
+  }
+
+  function searchHTML() {
+    const q = searchQ.trim();
+    if (normAr(q).length < 2) {
+      return '<p class="tiny muted">اكتب حرفين على الأقل. البحث بيشتغل أوفلاين على اللي اتحمّل على جهازك.</p>';
+    }
+    const r = searchResults(q);
+    const total = r.lessons.length + r.subjects.length + r.grades.length;
+    let html = '<p class="tiny muted">' +
+      (total ? DR.plural(total, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة') : 'مفيش نتائج — جرّب كلمة أقصر') + '</p>';
+    if (r.lessons.length) {
+      html += '<h2 class="sec-h">دروس</h2>';
+      r.lessons.slice(0, 40).forEach(function (l) {
+        html += searchRow('#/explain/' + l.id, 'book', l.title, l.subject + (l.grade ? ' · ' + l.grade : ''));
+      });
+    }
+    if (r.subjects.length) {
+      html += '<h2 class="sec-h">مواد</h2>';
+      r.subjects.slice(0, 20).forEach(function (s) {
+        html += searchRow('#/subject/' + s.id, 'book', s.name, s.grade);
+      });
+    }
+    if (r.grades.length) {
+      html += '<h2 class="sec-h">صفوف</h2>';
+      r.grades.forEach(function (g) {
+        html += searchRow('#/grades', 'home', g.name, g.stage);
+      });
+    }
+    return html;
+  }
+
+  DR.refreshSearch = function () {
+    const box = document.getElementById('sres');
+    if (box) box.innerHTML = searchHTML();
+  };
+
+  DR.actions['search-type'] = function (el) {
+    searchQ = el.value || '';
+    DR.refreshSearch();
+  };
+
+  DR.screens.search = function () {
+    // بنوسّع البحث على دروس صفك: بنحمّل ملفات الترم مرة واحدة، وبعدها بتفضل أوفلاين
+    if (!searchKick) {
+      searchKick = true;
+      const g = DR.C.gradeById[DR.S.state.gradeId];
+      (g ? g.subjects || [] : []).forEach(function (s) {
+        (s.terms || []).forEach(function (t) {
+          if (!t.ready || !t.file || t.loaded || t.loading) return;
+          DR.C.loadTerm(s.id, t.id).then(function () {
+            if (DR.route().name === 'search') DR.refreshSearch();
+          }).catch(function () {});
+        });
+      });
+    }
+    setTimeout(function () {
+      const i = document.getElementById('searchInput');
+      if (i && DR.route().name === 'search') i.focus();
+    }, 40);
+    return '<div class="screen">' +
+      DR.topbar({ title: 'بحث', sub: 'في دروس ومواد صفك' }) +
+      '<div class="pad">' +
+      '<div class="field"><input id="searchInput" type="search" data-input="search-type" placeholder="اكتب اسم درس أو مادة" value="' + esc(searchQ) + '" autocomplete="off"></div>' +
+      '<div id="sres">' + searchHTML() + '</div>' +
+      '</div></div>';
   };
 
   /* ---------------- المادة ---------------- */

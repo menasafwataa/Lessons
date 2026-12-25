@@ -614,6 +614,13 @@
     fn(el, e);
   });
 
+  app.addEventListener('input', function (e) {
+    const el = e.target.closest('[data-input]');
+    if (!el) return;
+    const fn = DR.actions[el.getAttribute('data-input')];
+    if (fn) fn(el, e);
+  });
+
   app.addEventListener('change', function (e) {
     const el = e.target.closest('[data-change]');
     if (!el) return;
