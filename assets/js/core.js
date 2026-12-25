@@ -125,7 +125,7 @@
     if (h < 24) return 'من ' + h + ' ساعة';
     const d = Math.round(h / 24);
     if (d === 1) return 'امبارح';
-    if (d < 30) return 'من ' + d + ' يوم';
+    if (d < 30) return 'من ' + DR.plural(d,'يوم واحد','يومين','أيام','يومًا');
     return 'من ' + Math.round(d / 30) + ' شهر';
   };
 
@@ -136,7 +136,7 @@
     if (m < 60) return 'بعد ' + m + ' دقيقة';
     const h = Math.round(m / 60);
     if (h < 24) return 'بعد ' + h + ' ساعة';
-    return 'بعد ' + Math.round(h / 24) + ' يوم';
+    return 'بعد ' + DR.plural(Math.round(h / 24),'يوم واحد','يومين','أيام','يومًا');
   };
 
   DR.hello = function () {

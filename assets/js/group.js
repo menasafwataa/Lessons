@@ -210,7 +210,7 @@
       if (!j.students.length) { out.innerHTML = '<p class="tiny muted">المجموعة فارغة حتى الآن.</p>'; return; }
       out.innerHTML = j.students.map(function (s, i) {
         return '<div class="row-between"><span>' + (i + 1) + '. ' + esc(s.student) + '</span>' +
-          '<span>' + s.answers + ' سؤال · ' + s.accuracy + '% · ' + s.passed + ' مستوى</span></div>';
+          '<span>' + DR.plural(s.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' · ' + s.accuracy + '% · ' + DR.plural(s.passed,'مستوى واحد','مستويان','مستويات','مستوى') + '</span></div>';
       }).join('') + '<p class="tiny muted">آخر تحديث: ' + new Date(j.updatedAt).toLocaleString('ar-EG') + '</p>';
     }).catch(function () {
       out.innerHTML = '<p class="tiny muted">لم يتم العثور على هذه المجموعة.</p>';

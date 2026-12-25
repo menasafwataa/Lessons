@@ -44,7 +44,7 @@
         const ready = c.grades.filter(function (g) { return g.hasContent; });
         html += '<button class="card country-card" data-act="pick-country" data-id="' + c.id + '">' +
           '<span class="cc-flag">' + (c.icon || '🌍') + '</span>' +
-          '<span class="gc-t"><b>' + esc(c.name) + '</b><span>' + ready.length + ' صف فيه محتوى · ' +
+          '<span class="gc-t"><b>' + esc(c.name) + '</b><span>' + DR.plural(ready.length,'صف واحد فيه محتوى','صفان فيهما محتوى','صفوف فيها محتوى','صفًا فيه محتوى') + ' · ' +
           ready.reduce(function (n, g) { return n + g.subjects.filter(function (s) { return s.ready; }).length; }, 0) + ' مادة</span></span>' +
           '<span class="gc-go">' + DR.icon('back') + '</span></button>';
       });
@@ -320,8 +320,8 @@
       html += '<section class="card hero">' +
         DR.ring(pct, 92) +
         '<div class="hero-t"><b>مشوارك في ' + esc(grade.name) + '</b>' +
-        '<span>' + doneLessons + ' من ' + totalLessons + ' درس مكتمل</span>' +
-        '<span class="hero-hint">' + totalExams + ' امتحان على مستويات — النجاح في مستوى يفتح الذي يليه</span>' +
+        '<span>' + doneLessons + ' من ' + DR.plural(totalLessons,'درس واحد مكتمل','درسين مكتملين','دروس مكتملة','درسًا مكتملًا') + '</span>' +
+        '<span class="hero-hint">' + DR.plural(totalExams,'امتحان واحد على مستويات','امتحانان على مستويات','امتحانات على مستويات','امتحانًا على مستويات') + ' — النجاح في مستوى يفتح الذي يليه</span>' +
         '</div></section>';
     } else {
       html += '<section class="card empty"><span class="e-ico">' + grade.icon + '</span>' +
@@ -498,7 +498,7 @@
             (done ? DR.icon('check') : DR.arNum(li + 1)) + '</span>' +
             '<span class="lr-t">' + titleHtml(l.title) + ' ' + typeTag +
             '<span>' + DR.num(l.questionCount || l.questions.length) + ' سؤال · ' + DR.num(lvls) + ' امتحانات' +
-            (done ? ' · أتممته ✓' : (passed ? ' · ' + passed + ' مستوى' : '')) + '</span></span>' +
+            (done ? ' · أتممته ✓' : (passed ? ' · ' + DR.plural(passed,'مستوى واحد','مستويان','مستويات','مستوى') : '')) + '</span></span>' +
             '<span class="lr-dots">' + DR.dots(l.id, lvls, 10) + '</span></a>';
         });
         (unit.extraLessons || []).forEach(function (l) {
@@ -528,7 +528,7 @@
         list.forEach(function (e) { (groups[e.paperClass] = groups[e.paperClass] || []).push(e); });
         let out = '<section class="unit past-exams">' +
           '<div class="unit-h"><span class="u-n">' + icon + '</span><b' + (/[A-Za-z]/.test(title || '') && !/[\u0600-\u06FF]/.test(title || '') ? ' dir="ltr"' : '') + '>' + title + '</b>' +
-          '<span class="u-c">' + list.length + ' ورقة</span></div>' +
+          '<span class="u-c">' + DR.plural(list.length,'ورقة واحدة','ورقتان','أوراق','ورقة') + '</span></div>' +
           (note ? '<div class="past-note" style="padding:0 14px 8px">' + note + '</div>' : '');
         // أي نوع ورقة مش في الترتيب المعروف (زي ministry_weekly وgenerated_practice)
         // كان بيتعرض عنوانه من غير ولا ورقة — بنكمّل بكل الأنواع الباقية.
@@ -1162,7 +1162,7 @@
       '<div class="pad">' +
       '<section class="card hero">' + DR.ring(pct, 92) +
       '<div class="hero-t"><b>تقدمك الكلي</b>' +
-      '<span>' + doneLessons + ' من ' + totalLessons + ' درس مكتمل · ' + stats.passed + ' من ' + totalExams + ' مستوى</span>' +
+      '<span>' + doneLessons + ' من ' + DR.plural(totalLessons,'درس واحد مكتمل','درسين مكتملين','دروس مكتملة','درسًا مكتملًا') + ' · ' + stats.passed + ' من ' + DR.plural(totalExams,'مستوى واحد','مستويين','مستويات','مستوى') + '</span>' +
       '<span class="hero-hint">' + (S.lastActive() ? 'آخر نشاط ' + DR.ago(S.lastActive()) : 'ابدأ أول درس النهاردة') + '</span>' +
       '</div></section>' +
       '<div class="stat-grid">' +
@@ -1179,7 +1179,7 @@
       html += '<div class="card subj flat" style="--c:' + sub.color + '">' +
         '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
         '<span class="s-body"><b>' + esc(sub.name) + '</b>' +
-        '<span>' + passed + ' من ' + statsOf(sub).exams + ' مستوى</span>' +
+        '<span>' + passed + ' من ' + DR.plural(statsOf(sub).exams,'مستوى واحد','مستويين','مستويات','مستوى') + '</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span></span>' +
         '<span class="s-pct">' + p + '<small>%</small></span></div>';
     });
@@ -1251,9 +1251,9 @@
     lines.push('تقرير أسبوعي — ' + (st.name || 'الطالب'));
     lines.push(reportDateRange(w));
     if (w.answers) lines.push('• ' + DR.plural(w.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + '، ' + w.accuracy + '٪ صح');
-    if (w.passed || w.exams) lines.push('• عدّى ' + w.passed + ' مستوى' + (w.exams ? ' من ' + w.exams + ' امتحان' : ''));
+    if (w.passed || w.exams) lines.push('• عدّى ' + w.passed + ' مستوى' + (w.exams ? ' من ' + DR.plural(w.exams,'امتحان واحد','امتحانين','امتحانات','امتحانًا') : ''));
     if (w.mastered) lines.push('• اتقن ' + DR.plural(w.mastered,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' من المراجعة');
-    if (w.activeDays) lines.push('• نشاط في ' + w.activeDays + ' يوم من ' + w.days);
+    if (w.activeDays) lines.push('• نشاط في ' + DR.plural(w.activeDays,'يوم واحد','يومين','أيام','يومًا') + ' من ' + w.days);
     const weak = S.weakLessons().slice(0, 3);
     if (weak.length) {
       lines.push('• محتاج تركيز في: ' + weak.map(function (x) {
@@ -1411,7 +1411,7 @@
     } else {
       html += '<section class="card hero">' + DR.ring(Math.min(100, due.length * 10), 80) +
         '<div class="hero-t"><b>' + DR.plural(due.length,'سؤال واحد مستحق النهاردة','سؤالان مستحقان النهاردة','أسئلة مستحقة النهاردة','سؤالًا مستحقًا النهاردة') + '</b>' +
-        '<span>من ' + new Set(due.map(d => d.lessonId)).size + ' درس</span>' +
+        '<span>من ' + DR.plural(new Set(due.map(d => d.lessonId)).size,'درس واحد','درسين','دروس','درسًا') + '</span>' +
         '<span class="hero-hint">جاوب صح وهيرجع بعد أسبوع، وبعدها بعد شهر، وبعدها يخرج من المراجعة.</span></div></section>' +
         '<button class="btn btn-primary wide big" data-act="start-review">ابدأ المراجعة (' + due.length + ')</button>';
 
