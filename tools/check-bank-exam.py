@@ -38,18 +38,28 @@ def sig(q):
         'wrong_texts': sorted(str(w.get('option_text')) for w in (q.get('wrong_options') or [])),
     }
 
-def diffs_of(d):
-    """قايمة (نوع, نص) — النص ثابت عشان نقدر نقارن بالحالة القديمة."""
+def diffs_of(d, is_paper=False):
+    """قايمة (نوع, نص) — النص ثابت عشان نقدر نقارن بالحالة القديمة.
+
+    is_paper: ورقة ترم/نموذج استرشادي (past-exams.json). دي مش امتحان درس:
+    عدد بنودها حر (١٩ بند مثلًا) وبنودها مش مربوطة بـquestion_id في البنك،
+    فقواعد شكل امتحان الدرس (١٠ بنود · score=10 · كل بند في البنك) مش بتنطبق عليها.
+    المقارنة بالبنك بتفضل شغالة لأي بند عنده question_id موجود فعلًا.
+    """
     bank = {q['id']: q for q in d.get('questions', []) if isinstance(q, dict) and q.get('id')}
     out = []
     for ex in d.get('exams', []):
         qs = ex.get('questions', [])
-        if len(qs) != 10:
+        if len(qs) != 10 and not is_paper:
             out.append((REAL, '%s: عدد الأسئلة %d (لازم 10)' % (ex.get('id'), len(qs))))
         for w in qs:
             q = unwrap(w); qid = w.get('question_id') or q.get('id')
             b = bank.get(qid)
             if not b:
+                # ورقة ترم ببند حر مش مربوط بالبنك: مش عيب. لكن لو فيه question_id
+                # ومش موجود في البنك، ده عيب حقيقي وبيتبلّغ زي العادي.
+                if is_paper and not w.get('question_id'):
+                    continue
                 out.append((REAL, '%s: %s مش في البنك' % (ex.get('id'), qid))); continue
             sb, se = sig(b), sig(q)
             for f in sb:
@@ -60,12 +70,16 @@ def diffs_of(d):
                         out.append((MISSING, msg))
                     else:
                         out.append((REAL, msg))
-            if w.get('score') != 10:
+            if w.get('score') != 10 and not is_paper:
                 out.append((REAL, '%s [%s]: score=%r (لازم 10)' % (ex.get('id'), qid, w.get('score'))))
     return out
 
+def _is_paper(path):
+    return os.path.basename(path) == 'past-exams.json'
+
+
 def check(path):
-    return diffs_of(json.load(open(path, encoding='utf-8')))
+    return diffs_of(json.load(open(path, encoding='utf-8')), is_paper=_is_paper(path))
 
 def base_diffs(path, base):
     """اختلافات نفس الملف في الحالة اللي قبل الباتش. مفيش مرجع = مفيش دَين قديم."""
@@ -79,7 +93,7 @@ def base_diffs(path, base):
         d = json.loads(blob.decode('utf-8'))
     except Exception:
         return set()
-    return set(diffs_of(d))
+    return set(diffs_of(d, is_paper=_is_paper(path)))
 
 def main(argv):
     base = 'origin/main'
