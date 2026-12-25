@@ -833,7 +833,8 @@
     published_monthly_model: 'نموذج شهري منشور',
     training: 'نماذج تدريبية',
     ministry_weekly: 'كتاب الأداءات والتقييمات — تدريب أسبوعي',
-    generated_practice: 'تدريب مولَّد من شرح الدرس — ليس من الوزارة'
+    generated_practice: 'تدريب مولَّد من شرح الدرس — ليس من الوزارة',
+    midterm_model: 'نموذج نصف العام'
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
 
@@ -855,12 +856,17 @@
       const isOpen = !isFill && ((type === 'open' || type === 'essay' || type === 'written')
         || (!opts.length && type !== 'true_false' && type !== 'tf'));
       if (isOpen) {
+        // سؤال مقالي: بيتحسب لو الورقة محددة درجته (marks) — الطالب يقارن إجابته بالنموذج ويقدّر درجته بنفسه
+        const essayMarks = Number(q.marks);
+        const modelAnswer = String(q.correct_answer || q.answer || '');
         essays.push({
           no: no,
           text: q.question || q.text || '',
-          modelAnswer: String(q.correct_answer || q.answer || ''),
+          modelAnswer: modelAnswer,
           rubric: normalizeRubric(q.rubric),
-          explain: q.explanation || ''
+          explain: q.explanation || '',
+          marks: (isFinite(essayMarks) && essayMarks > 0) ? essayMarks : 1,
+          selfGraded: !!modelAnswer.trim()
         });
         return;
       }
@@ -878,7 +884,10 @@
           correct_answer: ['صح', 'غلط'][ci]
         });
       }
-      items.push(normQuestion(base, '', '', '', examId + '-q' + no));
+      const norm = normQuestion(base, '', '', '', examId + '-q' + no);
+      const itemMarks = Number(q.marks);
+      norm.marks = (isFinite(itemMarks) && itemMarks > 0) ? itemMarks : 1;
+      items.push(norm);
     });
     return { items: items, essays: essays };
   }
@@ -898,6 +907,10 @@
         // العدّاد للأسئلة اللي بتتصحح بس — المقالي بيتعرض جنبه ومش داخل العدّ
         count: built.items.length,
         essayCount: built.essays.length,
+        // مجموع درجات الورقة = الموضوعي + المقالي (اللي الطالب بيصححه بنفسه)
+        totalMarks: built.items.reduce(function (s, it) { return s + (Number(it.marks) || 1); }, 0) +
+          built.essays.reduce(function (s, e) { return s + (Number(e.marks) || 1); }, 0),
+        essayMarks: built.essays.reduce(function (s, e) { return s + (Number(e.marks) || 1); }, 0),
         items: built.items,
         essays: built.essays,
         paperClass: cls,
