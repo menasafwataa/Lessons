@@ -99,6 +99,9 @@ def main():
                         continue
                     files.add(lf)
                     lj = json.load(open(fp2, encoding='utf-8'))
+                    _ct = lj.get('content_type') or lj.get('type')
+                    if _ct in ('ملخص', 'ملخص وحدة', 'مراجعة نهائية', 'بنك براجرافات'):
+                        continue
                     qs = [q for q in (lj.get('questions') or []) if isinstance(q, dict)]
                     if not lf.endswith('-extra.json'):
                         total = len(qs)

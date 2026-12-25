@@ -145,10 +145,20 @@ def _lesson_page_set(doc):
     return acc
 
 
+NON_LESSON_TYPES = {'ملخص', 'ملخص وحدة', 'مراجعة نهائية', 'بنك براجرافات'}
+SKIPPED_TYPES = []
+
+
 def gate_lesson(path):
     rel = os.path.relpath(path, ROOT)
     with open(path, encoding='utf-8') as fh:
         doc = json.load(fh)
+    # أنواع محتوى تانية (ملخص · براجرافات · مراجعة نهائية): بتتفحص في التكرار
+    # بين الدروس، بس مفيش عليها شكل الدرس (٦٠ سؤال + ٦ امتحانات).
+    _ct = doc.get('content_type') or doc.get('type')
+    if _ct in NON_LESSON_TYPES:
+        SKIPPED_TYPES.append((rel, _ct))
+        return doc
     qs = doc.get('questions') or []
     # نفس معيار normalize-mcq: أي سؤال له اختيارات (٣ أو أكتر) و correct_index — مش شرط حقل type
     mcq = [q for q in qs if isinstance(q.get('options'), list) and len(q['options']) >= 3
@@ -322,6 +332,7 @@ def main():
         print('مفيش ملفات للتفتيش')
         sys.exit(0)
 
+
     pairs = set()
     for path in files:
         doc = gate_lesson(path)
@@ -331,6 +342,8 @@ def main():
         if isinstance(grade, (str, int)) and isinstance(subject, (str, int)) and grade and subject:
             pairs.add((str(grade), str(subject)))
         print('اتفحص: %s' % os.path.relpath(path, ROOT))
+    if SKIPPED_TYPES:
+        print('نوع محتوى تاني — متخطى: %d (%s)' % (len(SKIPPED_TYPES), ' · '.join(sorted({c for _,c in SKIPPED_TYPES}))))
 
     # 5) التكرار الحرفي بين الدروس
     # الصف ممكن يكون نص (p6) أو رقم (1) — الترتيب بيبقى على النص عشان ما يقعش
