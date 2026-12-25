@@ -47,7 +47,7 @@
       '<div class="card block"><div class="block-h"><span class="bh-ico">📥</span><b>التحميل والأوفلاين</b></div>' +
       '<div class="row-between"><span>حالة النت</span><b>' + (navigator.onLine ? 'متصل' : 'أوفلاين') + '</b></div>' +
       '<div class="row-between"><span>فيديوهات محفوظة على الجهاز</span><b id="vidCount">…</b></div>' +
-      '<p class="tiny muted">المنهج والأسئلة والامتحانات كلها على الهاتف. يُستخدم الإنترنت لتحميلفيديو بس.</p></div>' +
+      '<p class="tiny muted">المنهج والأسئلة والامتحانات كلها على الهاتف. يُستخدم الإنترنت لتحميل فيديو بس.</p></div>' +
 
       '<div class="card block"><div class="block-h"><span class="bh-ico">📚</span><b>المحتوى</b></div>' +
       '<div class="row-between"><span>النسخة</span><b>' + C.version + '</b></div>' +

@@ -105,8 +105,7 @@
         '<span class="g-name">' + esc(g.name) + '</span>' +
         (ready.length
           ? '<span class="g-meta">' + DR.plural(ready.length, 'مادة واحدة جاهزة', 'مادتان جاهزتان', 'مواد جاهزة', 'مادة جاهزة') + '</span>'
-          : '<span class="g-meta">' + g.subjects.length + ' مواد</span>' +
-            '<span class="g-meta ' + (azhar ? 'g-meta-az' : '') + '">' + (azhar ? 'مش منشور' : 'قريبًا') + '</span>') +
+          : '<span class="g-meta ' + (azhar ? 'g-meta-az' : '') + '">' + (azhar ? 'مش منشور' : 'قريبًا') + '</span>') +
         (cur ? '<span class="g-cur">' + DR.icon('check') + '</span>' : '') +
         '</button>';
     }
@@ -237,7 +236,8 @@
   DR.screens.terms = function () {
     const st = S.state;
     const grade = C.gradeById[st.gradeId];
-    if (!grade) return '';
+    // من غير صف مختار كانت الشاشة بتطلع فاضية تمامًا (بيضاء) — بنعرض اختيار الصف بدلها
+    if (!grade) return DR.screens.grades();
     const terms = DR.gradeTerms(grade).filter(function (t) { return t.ready; });
     let html = '<div class="screen">' +
       DR.topbar({ title: 'اختار الترم', sub: grade.name }) +
@@ -530,7 +530,11 @@
           '<div class="unit-h"><span class="u-n">' + icon + '</span><b' + (/[A-Za-z]/.test(title || '') && !/[\u0600-\u06FF]/.test(title || '') ? ' dir="ltr"' : '') + '>' + title + '</b>' +
           '<span class="u-c">' + list.length + ' ورقة</span></div>' +
           (note ? '<div class="past-note" style="padding:0 14px 8px">' + note + '</div>' : '');
-        order.forEach(function (cls) {
+        // أي نوع ورقة مش في الترتيب المعروف (زي ministry_weekly وgenerated_practice)
+        // كان بيتعرض عنوانه من غير ولا ورقة — بنكمّل بكل الأنواع الباقية.
+        const classes = order.filter(function (c) { return groups[c] && groups[c].length; })
+          .concat(Object.keys(groups).filter(function (c) { return order.indexOf(c) < 0; }));
+        classes.forEach(function (cls) {
           const group = groups[cls];
           if (!group || !group.length) return;
           out += '<div class="past-group"><div class="past-gh">' + esc(C.pastClassLabel(cls)) +
@@ -548,8 +552,8 @@
         const shownTitle = isGen ? String(e.title || '').replace(/امتحان/g, 'تدريب') : e.title;
         const genChip = isGen ? '<span class="past-essay-chip">تدريب وليس امتحانًا</span>' : '';
         const meta = '<span>' + (e.year ? esc(e.year) + ' · ' : '') +
-          ((e.count || e.essayCount) ? (e.count || e.essayCount) + ' سؤال' : '') + genChip +
-          (e.essayCount ? '<span class="past-essay-chip">+ ' + e.essayCount + ' مقالي داخل الورقة</span>' : '') +
+          ((e.count || e.essayCount) ? DR.plural((e.count || e.essayCount),'سؤال واحد','سؤالان','أسئلة','سؤالًا') : '') + genChip +
+          (e.essayCount ? '<span class="past-essay-chip">+ ' + DR.plural(e.essayCount,'سؤال مقالي داخل الورقة','سؤالان مقاليان داخل الورقة','أسئلة مقالية داخل الورقة','سؤالًا مقاليًا داخل الورقة') + '</span>' : '') +
           (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
           (e.answerNote ? '<span class="past-note">الإجابات مراجَعة وغير منشورة من الوزارة</span>' : '');
         return openable
@@ -735,8 +739,8 @@
       /* ٢) الأسئلة */
       '<article class="card block">' +
       '<div class="block-h"><span class="bh-ico">✏️</span><b>الأسئلة</b>' +
-      '<span class="bh-tag">' + qCount + ' سؤال' + (l.hasExtra && l.extraCount ? ' · منها ' + l.extraCount + ' تدريب إضافي' : '') + '</span></div>' +
-      '<p class="block-p">بنك أسئلة الدرس كله — تُجيب وتشاهد التصحيح، ولماذا هذه الإجابة صحيحة، ولماذا الاختيارارك غلط.</p>' +
+      '<span class="bh-tag">' + DR.plural(qCount,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + (l.hasExtra && l.extraCount ? ' · منها ' + l.extraCount + ' تدريب إضافي' : '') + '</span></div>' +
+      '<p class="block-p">بنك أسئلة الدرس كله — تُجيب وتشاهد التصحيح، ولماذا هذه الإجابة صحيحة، ولماذا اختيارك غلط.</p>' +
       '<div class="mini-stats"><span><b>' + (rec.answered || 0) + '</b> إجابة</span>' +
       '<span><b>' + (rec.correct || 0) + '</b> صح</span>' +
       '<span><b>' + bankPct + '%</b> من البنك</span></div>' +
@@ -760,7 +764,7 @@
       html += '<div class="lvl ' + state + '">' +
         '<span class="lvl-n">' + (lv.passed ? '✓' : m.level) + '</span>' +
         '<span class="lvl-t"><b>' + (m.label ? 'المستوى ' + m.level + ' · ' + esc(m.label) : 'المستوى ' + m.level) + '</b>' +
-        '<span>' + label + (m.minutes ? ' · ' + m.minutes + ' دقيقة' : '') + (m.count ? ' · ' + m.count + ' سؤال' : '') + '</span></span>' +
+        '<span>' + label + (m.minutes ? ' · ' + m.minutes + ' دقيقة' : '') + (m.count ? ' · ' + DR.plural(m.count,'سؤال واحد','سؤالان','أسئلة','سؤالًا') : '') + '</span></span>' +
         (unlocked
           ? '<button class="btn btn-sm ' + (lv.passed ? 'btn-ghost' : 'btn-primary') + '" data-act="start-exam" data-id="' + l.id + '" data-l="' + m.level + '">' + btn + '</button>'
           : '<span class="lvl-lock">' + DR.icon('lock') + '</span>') +
@@ -1246,9 +1250,9 @@
     const lines = [];
     lines.push('تقرير أسبوعي — ' + (st.name || 'الطالب'));
     lines.push(reportDateRange(w));
-    if (w.answers) lines.push('• ' + w.answers + ' سؤال، ' + w.accuracy + '٪ صح');
+    if (w.answers) lines.push('• ' + DR.plural(w.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + '، ' + w.accuracy + '٪ صح');
     if (w.passed || w.exams) lines.push('• عدّى ' + w.passed + ' مستوى' + (w.exams ? ' من ' + w.exams + ' امتحان' : ''));
-    if (w.mastered) lines.push('• اتقن ' + w.mastered + ' سؤال من المراجعة');
+    if (w.mastered) lines.push('• اتقن ' + DR.plural(w.mastered,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' من المراجعة');
     if (w.activeDays) lines.push('• نشاط في ' + w.activeDays + ' يوم من ' + w.days);
     const weak = S.weakLessons().slice(0, 3);
     if (weak.length) {
@@ -1297,7 +1301,7 @@
     html += '<section class="card hero">' + DR.ring(w.accuracy, 92) +
       '<div class="hero-t"><b>أسبوع ' + (st.name || 'الطالب') + '</b>' +
       '<span>' + reportDateRange(w) + '</span>' +
-      '<span class="hero-hint">' + w.answers + ' سؤال في ' + w.activeDays + ' يوم نشاط</span></div></section>' +
+      '<span class="hero-hint">' + DR.plural(w.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' في ' + w.activeDays + ' يوم نشاط</span></div></section>' +
 
       '<div class="stat-grid">' +
       '<div class="stat"><b>' + w.answers + '</b><span>سؤال حلّه</span></div>' +
@@ -1311,7 +1315,7 @@
       w.subjects.forEach(function (sub) {
         const acc = sub.answers ? Math.round(sub.correct / sub.answers * 100) : 0;
         html += '<div class="list-row"><span style="display:flex;align-items:center;gap:6px">' + DR.subjectIcon(sub, 18) + ' ' + esc(sub.name || sub.id) + '</span>' +
-          '<b class="rv-when">' + sub.answers + ' سؤال · ' + acc + '%</b></div>';
+          '<b class="rv-when">' + DR.plural(sub.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' · ' + acc + '%</b></div>';
       });
       html += '</div>';
     }
@@ -1320,7 +1324,7 @@
       html += '<h2 class="sec-h">أكتر دروس اشتغل عليها</h2><div class="card list">';
       w.lessons.slice(0, 5).forEach(function (l) {
         html += '<div class="list-row"><span><b>' + esc(l.title || 'درس') + '</b></span>' +
-          '<b class="rv-when">' + l.answers + ' سؤال' + (l.passed ? ' · عدّى ' + l.passed + ' مستوى' : '') + '</b></div>';
+          '<b class="rv-when">' + DR.plural(l.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + (l.passed ? ' · عدّى ' + l.passed + ' مستوى' : '') + '</b></div>';
       });
       html += '</div>';
     }
@@ -1328,7 +1332,7 @@
     if (weak.length) {
       html += '<h2 class="sec-h">محتاج تركيز</h2><div class="card list">';
       weak.slice(0, 5).forEach(function (x) {
-        html += '<div class="list-row"><span>' + esc(x.title || 'درس') + '</span><b class="rv-when">' + x.n + ' سؤال</b></div>';
+        html += '<div class="list-row"><span>' + esc(x.title || 'درس') + '</span><b class="rv-when">' + DR.plural(x.n,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + '</b></div>';
       });
       html += '</div>';
       html += '<a class="btn btn-ghost wide" href="#/review">راجع الأسئلة دي (' + w.reviewAll + ')</a>';
@@ -1401,12 +1405,12 @@
         '<a class="btn btn-primary" href="#/home">روح للمواد</a></div>';
     } else if (!due.length) {
       const next = all.slice().sort((a, b) => a.due - b.due)[0];
-      html += '<div class="card empty big"><span class="e-ico">⏳</span><b>' + all.length + ' سؤال مستني دوره</b>' +
+      html += '<div class="card empty big"><span class="e-ico">⏳</span><b>' + DR.plural(all.length,'سؤال واحد مستني دوره','سؤالان مستنيان دورهما','أسئلة مستنية دورها','سؤالًا مستنيًا دوره') + '</b>' +
         '<span>أقرب سؤال هيرجع لك ' + DR.until(next.due) + '. أي غلطة جديدة بتتحسب فورًا.</span>' +
         '<a class="btn btn-ghost" href="#/home">روح للمواد</a></div>';
     } else {
       html += '<section class="card hero">' + DR.ring(Math.min(100, due.length * 10), 80) +
-        '<div class="hero-t"><b>' + due.length + ' سؤال مستحق النهاردة</b>' +
+        '<div class="hero-t"><b>' + DR.plural(due.length,'سؤال واحد مستحق النهاردة','سؤالان مستحقان النهاردة','أسئلة مستحقة النهاردة','سؤالًا مستحقًا النهاردة') + '</b>' +
         '<span>من ' + new Set(due.map(d => d.lessonId)).size + ' درس</span>' +
         '<span class="hero-hint">جاوب صح وهيرجع بعد أسبوع، وبعدها بعد شهر، وبعدها يخرج من المراجعة.</span></div></section>' +
         '<button class="btn btn-primary wide big" data-act="start-review">ابدأ المراجعة (' + due.length + ')</button>';
@@ -1431,14 +1435,14 @@
           '</span><b class="rv-when">' + esc(REVIEW_STAGE[e.step] || 'مراجعة') + ' · ' + DR.until(e.due) + '</b></div>';
       });
       if (soon.length > 8) {
-        html += '<div class="list-row"><span class="tiny muted">و' + (soon.length - 8) + ' سؤال كمان</span><b></b></div>';
+        html += '<div class="list-row"><span class="tiny muted">و' + DR.plural(soon.length - 8,'سؤال واحد كمان','سؤالان كمان','أسئلة كمان','سؤالًا كمان') + '</span><b></b></div>';
       }
       html += '</div>';
     }
 
     if (S.masteredCount && S.masteredCount()) {
       html += '<div class="card mastered-card"><span class="mc-ico">🏅</span>' +
-        '<span class="gc-t"><b>اتقنت ' + S.masteredCount() + ' سؤال</b>' +
+        '<span class="gc-t"><b>اتقنت ' + DR.plural(S.masteredCount(),'سؤال واحد','سؤالان','أسئلة','سؤالًا') + '</b>' +
         '<span>الأسئلة دي عدّت المراحل التلاتة وخرجت من المراجعة</span></span></div>';
     }
 
