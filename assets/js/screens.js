@@ -27,6 +27,14 @@
     return C.countryById[st.countryId] || (C.selectableCountries || [])[0] || (C.countries || [])[0] || null;
   }
 
+  // سطر المنهج/الجهة — بيقرا من بيانات الدولة نفسها، مش مكتوب ثابت في الكود
+  function curriculumLabel() {
+    const c = currentCountry();
+    if (!c) return '';
+    const name = c.curriculum || ('منهج ' + (c.name || ''));
+    return c.authority ? (name + ' — ' + c.authority) : name;
+  }
+
   /* ---------------- اختيار الدولة (بتظهر لما يبقى فيه أكتر من دولة بمحتوى) ---------------- */
   DR.screens.countries = function () {
     const list = C.selectableCountries || [];
@@ -80,6 +88,7 @@
       '<div class="brand-row"><span class="br-logo">' + esc((window.BRAND || {}).logo || '📚') + '</span>' +
       '<div><b>' + esc((window.BRAND || {}).name || '') + '</b>' +
       '<span>' + esc((window.BRAND || {}).tagline || '') + '</span></div></div>' +
+      (curriculumLabel() ? '<p class="curriculum-line">' + esc(curriculumLabel()) + '</p>' : '') +
       (multi && country
         ? '<button class="country-chip" data-act="open-countries">' + (country.icon || '🌍') + ' ' + esc(country.name) + ' <i>تغيير الدولة</i></button>'
         : '') +
@@ -794,7 +803,7 @@
     S.noteLesson(l);
 
     let html = '<div class="screen">' +
-      DR.topbar({ title: l.title, sub: l.subjectName + ' · ' + l.unitName }) +
+      DR.topbar({ title: l.title, sub: l.subjectName + ' · ' + l.unitName + (curriculumLabel() ? ' · ' + curriculumLabel() : '') }) +
       '<div class="pad">' +
       '<section class="lesson-hero" style="--c:' + l.subjectColor + '">' +
       '<span class="lh-pill">' + DR.subjectIcon(l, 16) + ' ' + esc(l.subjectName) + ' · ' + esc(l.gradeName) + '</span>' +
@@ -961,7 +970,7 @@
       C.loadLesson(l.id).then(function () { DR.render(); }).catch(function () { DR.render(); });
     }
 
-    const subLine = l.subjectName + ' · ' + l.unitName;
+    const subLine = l.subjectName + ' · ' + l.unitName + (curriculumLabel() ? ' · ' + curriculumLabel() : '');
 
     // درس من غير شرح: الشاشة بتتخطى لوحدها وتفتح الدرس زي الأول
     if (l.loaded && !(l.explanation || []).length) {
