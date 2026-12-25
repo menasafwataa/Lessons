@@ -1,11 +1,11 @@
 /* برنامج الدروس — ملف الأوفلاين.
    كاشين منفصلين: قشرة البرنامج (HTML/CSS/JS) وملفات المحتوى.
    كل ملف بيتخزّن لوحده، فتحديث ملف واحد ما بينزّلش الموقع كله تاني. */
-const SHELL = 'drosi-shell-v53';
+const SHELL = 'drosi-shell-v54';
 // كاش المحتوى بياخد اسمه من بصمة الفهرس (build) اللي بيكتبها tools/build-index.mjs.
 // كده أي نشر جديد = اسم كاش جديد = المحتوى القديم بيتشال لوحده.
 // لو ما عرفناش نجيب البصمة (أوفلاين)، بنكمل بالاسم المحفوظ عشان الأوفلاين يفضل شغال.
-const CONTENT_BASE = 'drosi-content-';
+const CONTENT_BASE = 'drosi-content-v3-';
 let CONTENT = CONTENT_BASE + 'v2';
 let CONTENT_FRESH = false;   // عرفنا اسم كاش المحتوى الجديد من الفهرس؟
 
