@@ -34,7 +34,9 @@
       const exam = this.examOf(lesson, level);
       if (!exam) return null;
       return {
-        exam: exam,
+        // نسخة من الامتحان: المحرك بيعدّل مجموع الدرجة لما فيه أسئلة مقالية،
+        // والتعديل مايصحش يلمس الامتحان المحفوظ في الدرس (كان بيفضل مجموع الدرس ٩٠).
+        exam: Object.assign({}, exam),
         items: exam.items.map(function (it) { return { q: it.q, score: it.score }; })
       };
     },

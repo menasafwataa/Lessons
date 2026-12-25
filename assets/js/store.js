@@ -345,7 +345,7 @@
       Object.keys(state.daily || {}).forEach(function (k) {
         const parts = k.split('-').map(Number);
         const t = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0).getTime();
-        if (t >= since - DAY) {
+        if (t >= since) {
           const d = state.daily[k];
           dsum.answers += d.answers || 0;
           dsum.correct += d.correct || 0;

@@ -553,6 +553,9 @@
     lesson.exams = (json.exams || []).map(function (e, ei) {
       return normExam(e, lesson, ei, 0, false);
     });
+    // الأرقام المعروضة تتبع الملف نفسه، مش الفهرس المحفوظ (الفهرس ممكن يبقى قديم)
+    lesson.questionCount = lesson.questions.length;
+    lesson.examCount = lesson.exams.length;
     // ملف الدرس نفسه بيقول عدد المستويات الحقيقية — أي حاجة زيادة بتيجي من -extra.json
     lesson.baseExamCount = lesson.exams.length;
 
@@ -581,7 +584,7 @@
   function normExam(e, lesson, ei, levelOffset, extra) {
     const total = e.total_score || 100;
     const passScore = (typeof e.pass_score === 'number') ? e.pass_score
-      : Math.ceil(total * ((e.pass_percentage || 60) / 100));
+      : Math.ceil(total * ((e.pass_percentage || 50) / 100));
     return {
       id: lesson.id + '#' + (extra ? 'extra-' : '') + (e.id || ('exam-' + (ei + 1))),
       level: levelOffset + (e.level || e.order || (ei + 1)),
@@ -872,9 +875,13 @@
         let cached = null;
         try { cached = localStorage.getItem(key); } catch (e) {}
         if (cached) {
-          buildTerm(subject, term, JSON.parse(cached));
-          term.loading = false;
-          return term;
+          try {
+            buildTerm(subject, term, JSON.parse(cached));
+            term.loading = false;
+            return term;
+          } catch (e2) {
+            try { localStorage.removeItem(key); } catch (e3) {}
+          }
         }
         term.loading = false;
         term.error = 'مش قادر أنزّل المنهج — اتأكد من النت';

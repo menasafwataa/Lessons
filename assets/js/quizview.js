@@ -40,7 +40,7 @@
       mode: opts.mode,
       lessonId: opts.lessonId || '',
       level: opts.level || 0,
-      exam: opts.exam || null,
+      exam: opts.exam ? Object.assign({}, opts.exam) : null,
       items: opts.items || [],
       essays: (opts.essays || []).map(function (e, index) {
         return Object.assign({}, e, {

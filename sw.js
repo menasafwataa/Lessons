@@ -7,6 +7,7 @@ const SHELL = 'drosi-shell-v40';
 // لو ما عرفناش نجيب البصمة (أوفلاين)، بنكمل بالاسم المحفوظ عشان الأوفلاين يفضل شغال.
 const CONTENT_BASE = 'drosi-content-';
 let CONTENT = CONTENT_BASE + 'v2';
+let CONTENT_FRESH = false;   // عرفنا اسم كاش المحتوى الجديد من الفهرس؟
 
 const SHELL_FILES = [
   './',
@@ -46,7 +47,7 @@ function refreshContentName() {
   return fetch('content/index.json', { cache: 'reload' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
-      if (j && j.build) CONTENT = CONTENT_BASE + j.build;
+      if (j && j.build) { CONTENT = CONTENT_BASE + j.build; CONTENT_FRESH = true; }
       return CONTENT;
     })
     .catch(function () { return CONTENT; });
@@ -56,8 +57,13 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     refreshContentName().then(function () {
       return caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== CONTENT; })
-          .map(function (k) { return caches.delete(k); }));
+        return Promise.all(keys.filter(function (k) {
+          if (k === SHELL || k === CONTENT) return false;
+          // لو مقدرناش نقرا بصمة الفهرس (نت قطع وقت التفعيل)، منمسحش كاش محتوى —
+          // مسحه كان بيفقد الطالب كل الدروس المحفوظة للأوفلاين.
+          if (!CONTENT_FRESH && k.indexOf(CONTENT_BASE) === 0) return false;
+          return true;
+        }).map(function (k) { return caches.delete(k); }));
       });
     }).then(function () { return self.clients.claim(); })
       .then(function () {

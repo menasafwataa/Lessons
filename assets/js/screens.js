@@ -589,13 +589,17 @@
   /* عنوان الدرس ما يتقطعش بنقط: ٣ سطور كاملة، ولو لسه طويل الخط يصغّر درجة */
   function fitLessonTitles() {
     const list = document.querySelectorAll('.lesson-row .lr-t b');
+    if (!list.length) return;
+    // قراءة كل الارتفاعات الأول وبعدها الكتابة: قراءة/كتابة متبادلة على مئات الصفوف
+    // كانت بتعمل reflow لكل عنوان وتبطّئ فتح المادة على الموبايل.
+    const items = [];
     for (let i = 0; i < list.length; i++) {
-      const b = list[i];
-      b.classList.remove('fit-2', 'fit-3');
-      const lh = parseFloat(getComputedStyle(b).lineHeight) || 20;
-      if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-2');
-      if (b.scrollHeight > lh * 3 + 2) b.classList.add('fit-3');
+      list[i].classList.remove('fit-2', 'fit-3');
+      items.push(list[i]);
     }
+    const lh = parseFloat(getComputedStyle(items[0]).lineHeight) || 20;
+    const tall = items.map(function (b) { return b.scrollHeight > lh * 3 + 2; });
+    items.forEach(function (b, i) { if (tall[i]) b.classList.add('fit-2', 'fit-3'); });
   }
 
 
@@ -752,7 +756,7 @@
       const totalScore = m.totalScore || 100;
       let state = 'locked', label = 'مغلق حتى النجاح في المستوى السابق', btn = 'مقفول';
       if (lv.passed) { state = 'passed'; label = 'نجحت فيه · أفضل نتيجة ' + lv.best + '/' + totalScore; btn = 'أعد'; }
-      else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + totalScore + ' · ' : '') + 'نجاح ' + (m.passPercent || 60) + '٪'; btn = 'ابدأ'; }
+      else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + totalScore + ' · ' : '') + 'نجاح ' + (m.passPercent || 50) + '٪'; btn = 'ابدأ'; }
       html += '<div class="lvl ' + state + '">' +
         '<span class="lvl-n">' + (lv.passed ? '✓' : m.level) + '</span>' +
         '<span class="lvl-t"><b>' + (m.label ? 'المستوى ' + m.level + ' · ' + esc(m.label) : 'المستوى ' + m.level) + '</b>' +
@@ -1467,7 +1471,11 @@
     } else if (jump.page) {
       secs.forEach(function (sec) {
         const badge = sec.querySelector('.ex-pg');
-        const pg = badge ? parseInt(String(badge.textContent).replace(/[^0-9]/g, ''), 10) : 0;
+        // أرقام الصفحات معروضة عربي-هندي (صفحة ١٢) — لازم تتحوّل قبل parseInt
+        const badgeTxt = badge ? String(badge.textContent).replace(/[٠-٩]/g, function (d) {
+          return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        }) : '';
+        const pg = badge ? parseInt(badgeTxt.replace(/[^0-9]/g, ''), 10) : 0;
         if (pg && pg <= jump.page) target = sec;
       });
     }
