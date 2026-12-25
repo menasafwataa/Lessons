@@ -18,7 +18,7 @@ def key(q):
 files=[f for f in glob.glob(f'{ROOT}/eg/{LEVEL}/*/term*/*.json') if not f.endswith('-extra.json') and 'past-exams' not in f and not f.endswith('term1.json') and not f.endswith('term2.json')]
 # أنواع محتوى مش دروس: بتتفحص في التكرار، بس مش بيتطالب منها شكل الدرس
 # (٦٠ سؤال + ٦ امتحانات). النوع بيتقرأ من content_type أو type جوه الملف نفسه.
-NON_LESSON_TYPES = {'ملخص', 'ملخص وحدة', 'مراجعة نهائية', 'بنك براجرافات'}
+NON_LESSON_TYPES = {'ملخص', 'ملخص وحدة', 'مراجعة نهائية', 'بنك براجرافات', 'بنك أسئلة', 'بنك أسئلة وأوراق'}
 other_content = []
 dupb=dupe=0; ident=0; bad=[]; minb=10**9; badcnt=[]; dupinfo=[]; bankdupf=[]; nullq=0; identinfo=[]
 for f in files:
