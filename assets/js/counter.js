@@ -4,7 +4,7 @@
    القواعد:
    - fire-and-forget: مفيش انتظار ومفيش أي تأثير على فتح البرنامج.
    - أوفلاين: بيتخطى بهدوء، مفيش رسالة خطأ.
-   - مفيش device id ولا رقم ولا إيميل ولا تخزين دائم — الطلب فيه اسم البرنامج بس.
+   - الطلب فيه: اسم البرنامج + معرّف جهاز عشوائي (١٢ بايت). مفيش رقم ولا إيميل ولا أي بيانات عن الطالب.
    - عدّ واحد لكل فتح (flag في الذاكرة، مش في التخزين).
    - مفيش أي بانر أو إشعار.
 
@@ -14,9 +14,23 @@
   'use strict';
 
   var DR = window.DR = window.DR || {};
-  // نفس سيرفر جروب المدرس لو موجود، وإلا رابط مستقل، وإلا مفيش عدّاد
-  if (!DR.COUNTER_API) {
-    DR.COUNTER_API = DR.GROUP_API ? String(DR.GROUP_API).replace(/\/+$/, '') + '/hit' : '';
+  // رابط عدّاد الطالب — Worker على Cloudflare. فاضي = العدّاد ساكت خالص.
+  // (جروب المدرس ليه رابطه لوحده في GROUP_API، ومش بيتفعّل من هنا.)
+  DR.COUNTER_API = DR.COUNTER_API || 'https://lessons-counter.mena-warsha.workers.dev/hit';
+
+  // معرّف جهاز عشوائي — نفس اللي الورشة بتعمله: مفيش اسم ولا رقم ولا إيميل،
+  // ومفيش أي حاجة عن المحتوى اللي الطالب بيذاكره. وظيفته الوحيدة: نعدّ الجهاز مرة واحدة.
+  var ANON_KEY = 'drosi:anon';
+  function anonId() {
+    try {
+      var saved = localStorage.getItem(ANON_KEY);
+      if (saved && /^[A-Za-z0-9_-]{8,64}$/.test(saved)) return saved;
+    } catch (e) { /* تخزين مقفول: بنولّد واحد للجلسة */ }
+    var bytes = new Uint8Array(12);
+    try { crypto.getRandomValues(bytes); } catch (e) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); }
+    var id = 'a' + Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    try { localStorage.setItem(ANON_KEY, id); } catch (e) { /* مش حرج */ }
+    return id;
   }
 
   var sent = false;
@@ -27,7 +41,7 @@
     var url = String(DR.COUNTER_API || '');
     if (!url) return;                       // مفيش سيرفر: سكوت تام
     if (navigator.onLine === false) return; // أوفلاين: سكوت تام
-    var body = JSON.stringify({ app: 'lessons' });
+    var body = JSON.stringify({ app: 'lessons', id: anonId() });
     try {
       if (navigator.sendBeacon) {
         var blob = new Blob([body], { type: 'application/json' });
