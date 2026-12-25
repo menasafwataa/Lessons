@@ -1252,7 +1252,7 @@
 
   DR.after.lesson = function (id) {
     const l = C.lessonsById[id];
-    if (!l || !(l.video || l.download)) return;
+    if (!l || !(l.video || l.video_id || l.download)) return;
     const wrap = document.querySelector('.vid-wrap');
     if (wrap) DR.loadVideo(l, wrap);
   };
