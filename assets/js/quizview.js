@@ -137,10 +137,10 @@
         '<div class="essay-state">' + (selfGraded
           ? '✓ تم تسليم الإجابة. قارنها بالنموذج وقدّر درجتك.'
           : '✓ تم تسليم الإجابة، وهي خارج الدرجة الآلية.') + '</div>' +
-        '<div class="essay-block"><b>إجابتك</b><p dir="auto">' + DR.mathHtml(essay.response || '') + '</p></div>' +
-        '<div class="essay-block"><b>الإجابة النموذجية</b><p dir="auto">' + DR.mathHtml(essay.modelAnswer || 'الإجابة النموذجية غير مسجلة.') + '</p></div>' +
+        '<div class="essay-block"><b>إجابتك</b><p dir="' + (DR.isLatinText(essay.response) ? 'ltr' : 'auto') + '">' + DR.mathHtml(essay.response || '') + '</p></div>' +
+        '<div class="essay-block"><b>الإجابة النموذجية</b><p dir="' + (DR.isLatinText(essay.modelAnswer) ? 'ltr' : 'auto') + '">' + DR.mathHtml(essay.modelAnswer || 'الإجابة النموذجية غير مسجلة.') + '</p></div>' +
         rubricHtml(essay.rubric) +
-        (essay.explain ? '<div class="essay-block essay-explain"><b>من شرح الدرس</b><p dir="auto">' + DR.bidiHtml(essay.explain) + '</p></div>' : '') +
+        (essay.explain ? '<div class="essay-block essay-explain"><b>من شرح الدرس</b><p dir="' + (DR.isLatinText(essay.explain) ? 'ltr' : 'auto') + '">' + DR.bidiHtml(essay.explain) + '</p></div>' : '') +
         (selfGraded
           ? '<div class="selfgrade">' +
             (essay.graded
@@ -766,7 +766,7 @@
         Q.essays.map(function (e) {
           return '<div class="pe-q"><div class="pe-t"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>' +
             (typeof e.selfPoints === 'number' ? '<div class="pe-g">درجتك: <b>' + e.selfPoints + ' من ' + (e.marks || 1) + '</b></div>' : '') +
-            (e.modelAnswer ? '<div class="pe-a">إجابة نموذجية: <span dir="auto">' + esc(e.modelAnswer) + '</span></div>' : '') +
+            (e.modelAnswer ? '<div class="pe-a">إجابة نموذجية: <span dir="' + (DR.isLatinText(e.modelAnswer) ? 'ltr' : 'auto') + '">' + esc(e.modelAnswer) + '</span></div>' : '') +
             rubricHtml(e.rubric) +
             (e.explain ? '<div class="pe-x" dir="auto">' + esc(e.explain) + '</div>' : '') +
             '</div>';
@@ -779,8 +779,8 @@
         '<div class="pe-h">إجابات المقال</div>' +
         Q.essays.map(function (e) {
           return '<div class="pe-q"><div class="pe-t"><b>' + esc(e.no) + '.</b> <span dir="auto">' + esc(e.text) + '</span></div>' +
-            '<div class="pe-a">إجابتك: <span dir="auto">' + esc(e.response || '') + '</span></div>' +
-            '<div class="pe-a">الإجابة النموذجية: <span dir="auto">' + esc(e.modelAnswer || '') + '</span></div>' +
+            '<div class="pe-a">إجابتك: <span dir="' + (DR.isLatinText(e.response) ? 'ltr' : 'auto') + '">' + esc(e.response || '') + '</span></div>' +
+            '<div class="pe-a">الإجابة النموذجية: <span dir="' + (DR.isLatinText(e.modelAnswer) ? 'ltr' : 'auto') + '">' + esc(e.modelAnswer || '') + '</span></div>' +
             rubricHtml(e.rubric) +
             '</div>';
         }).join('') +
