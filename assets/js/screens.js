@@ -1421,7 +1421,7 @@
     }
 
     html += '<section class="card hero">' + DR.ring(w.accuracy, 92) +
-      '<div class="hero-t"><b>أسبوع ' + (st.name || 'الطالب') + '</b>' +
+      '<div class="hero-t"><b>أسبوع ' + esc(st.name || 'الطالب') + '</b>' +
       '<span>' + reportDateRange(w) + '</span>' +
       '<span class="hero-hint">' + DR.plural(w.answers,'سؤال واحد','سؤالان','أسئلة','سؤالًا') + ' في ' + w.activeDays + ' يوم نشاط</span></div></section>' +
 
