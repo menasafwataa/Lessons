@@ -105,7 +105,21 @@ def main():
                 drop.add((path, q.get('id')))
         if not drop:
             continue
+        # لو سؤال مربوط بامتحان ومفيش بديل متاح، بنسيبه (التكرار أهون من امتحان مكسور)
         dropped_ids = {qid for _, qid in drop}
+        for path, d in docs:
+            used = {it.get('question_id') for ex in (d.get('exams') or []) for it in (ex.get('questions') or [])}
+            avail = len([q for q in (d.get('questions') or [])
+                         if isinstance(q, dict) and q.get('id') not in used and (path, q.get('id')) not in drop])
+            for ex in d.get('exams') or []:
+                for it in (ex.get('questions') or []):
+                    qid = it.get('question_id')
+                    if qid in dropped_ids and avail <= 0:
+                        drop = {x for x in drop if x[1] != qid}
+                        dropped_ids.discard(qid)
+                        print('   متخطي', qid, '— مفيش بديل في الامتحانات')
+        if not drop:
+            continue
         removed_total += len(dropped_ids)
         print(f'{os.path.basename(base)}: بيشيل {len(dropped_ids)} — {sorted(dropped_ids)}')
         if dry:
