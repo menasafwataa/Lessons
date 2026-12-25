@@ -174,6 +174,7 @@
       const cid = jc.id || ('c' + (ci + 1));
       const country = {
         id: cid, name: jc.name || cid, icon: jc.icon || '🌍', order: jc.order || (ci + 1),
+        curriculum: jc.curriculum || '', authority: jc.authority || '',
         grades: [], stats: emptyStats(), hasContent: false
       };
 
