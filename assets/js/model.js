@@ -96,10 +96,29 @@
     return null;
   }
 
+  // أسماء بتيجي من الفهرس بشكل مختلف عن هيكل المواد — بنطابقها بالمُعرّف
+  // عشان ما نعملش مادة تانية لنفس المادة (كان بيطلع «English» فاضية جنب «اللغة الإنجليزية»).
+  const NAME_SLUG_ALIAS = {
+    'اللغة الإنجليزية': 'en',
+    'اللغة الفرنسية': 'fr',
+    'الرياضيات بالفرنسية': 'math-fr',
+    'اكتشف — Découverte': 'discover',
+    'التربية الدينية': 'rel'
+  };
+
+  function subjectSlug(name, jsonId) {
+    const m = ST.SUBJECTS[name];
+    if (m) return m[0];
+    if (NAME_SLUG_ALIAS[name]) return NAME_SLUG_ALIAS[name];
+    return String(jsonId || 'subject').replace(/[^a-z0-9-]/gi, '');
+  }
+
   function subjectMeta(name, jsonId) {
     const m = ST.SUBJECTS[name];
     if (m) return { slug: m[0], icon: m[1], color: m[2] };
-    return { slug: (jsonId || 'subject').replace(/[^a-z0-9-]/gi, ''), icon: '📘', color: '#64748b' };
+    const slug = subjectSlug(name, jsonId);
+    const base = ST.SUBJECTS[Object.keys(ST.SUBJECTS).filter(function (k) { return ST.SUBJECTS[k][0] === slug; })[0]] || null;
+    return { slug: slug, icon: base ? base[1] : '📘', color: base ? base[2] : '#64748b' };
   }
 
   // الترمين دايمًا موجودين: اللي فيه محتوى بيفتح، واللي مفيهوش «بيتجهّز»
@@ -204,7 +223,10 @@
         }
 
         (jg.subjects || []).forEach(function (js) {
-          let subject = grade.subjects.filter(function (s) { return s.name === js.name; })[0];
+          // مطابقة بالمُعرّف الأول (اسم مختلف لنفس المادة) وبعدين بالاسم
+          const slug0 = subjectSlug(js.name, js.id);
+          const targetId = cid + '/' + grade.rawId + '/' + slug0;
+          let subject = grade.subjects.filter(function (s) { return s.id === targetId || s.name === js.name; })[0];
           if (!subject) {
             const meta = subjectMeta(js.name, js.id);
             subject = {
