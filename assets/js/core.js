@@ -570,7 +570,6 @@
 
   /* ---------------- الرسم ---------------- */
   DR.render = function () {
-    if (window.__DL_ONLY__) return;   // من المتصفح: مفيش دروس، شاشة التنزيل بس
     if (!DR.C.loaded) { DR.showBoot(); return; }
     let r = DR.route();
     if (!r.name) {

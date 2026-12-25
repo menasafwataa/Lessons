@@ -35,6 +35,21 @@
     return c.authority ? (name + ' — ' + c.authority) : name;
   }
 
+  /* ---------------- صفحة تنزيل البرنامج (#/download) ---------------- */
+  DR.screens.download = function () {
+    const B = window.BRAND || {};
+    return '<div class="screen dl-only">' +
+      DR.topbar({ title: 'نزّل البرنامج', back: true }) +
+      '<div class="dl-box">' +
+      '<div class="dl-logo">' + esc(B.logo || '📚') + '</div>' +
+      '<h1>' + esc(B.name || 'الطالب الناجح') + '</h1>' +
+      '<p class="dl-line">البرنامج بيتنزّل على الموبايل — الدروس والامتحانات جواه، وشغالة من غير نت.</p>' +
+      '<a class="btn btn-primary dl-btn" href="app-release.apk" rel="noopener">نزّل البرنامج</a>' +
+      '<p class="tiny muted dl-note">أندرويد · التثبيت من ملف واحد · بعد التثبيت افتح البرنامج من أيقونته.</p>' +
+      '<p class="tiny muted dl-note"><a href="#/grades">أو كمّل من المتصفح</a></p>' +
+      '</div></div>';
+  };
+
   /* ---------------- اختيار الدولة (بتظهر لما يبقى فيه أكتر من دولة بمحتوى) ---------------- */
   DR.screens.countries = function () {
     const list = C.selectableCountries || [];
@@ -100,7 +115,8 @@
           }).join('') + '</div>' +
           '<p class="track-note">' + esc(((tracks.filter(function (t) { return t.id === trackSel; })[0]) || {}).note || '') + '</p>'
         : '') +
-      '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>';
+      '<p class="lead">اختر الصف الذي أنت فيه، ثم المادة.</p>' +
+      '<a class="dl-strip" href="#/download">' + DR.icon('download') + ' نزّل البرنامج على الموبايل — يشتغل أوفلاين</a>';
 
     function tile(g) {
       const cur = st.gradeId === g.id;
