@@ -37,11 +37,17 @@ def sibling(path):
 
 
 def groups(paths):
-    """بيجمّع الملف الأساسي وملف الإضافي في مجموعة واحدة بمفتاح الدرس."""
+    """بيجمّع الملف الأساسي وملف الإضافي في مجموعة واحدة.
+
+    المفتاح = المسار الكامل من غير امتداد .json ومن غير لاحقة -extra.
+    مهم: مش اسم الملف لوحده — أسماء الدروس بتتكرر بين الصفوف والمواد
+    (u1-l1 موجودة في عربي أولى ابتدائي وعلوم سادسة إلخ)، ولو اتجمّعوا مع بعض
+    بيحصل خلط بين بنوك مختلفة ويطلع نتائج غلط.
+    """
     out = defaultdict(list)
     for p in paths:
-        b = os.path.basename(p)
-        key = b[:-5]
+        full = os.path.abspath(p)
+        key = full[:-5]
         if key.endswith('-extra'):
             key = key[:-6]
         out[key].append(p)
@@ -195,7 +201,8 @@ def main():
     paths = collect(args or ['content'])
     if '--verify' in sys.argv:
         problems = verify(paths)
-        print('فحص %d ملف — مشاكل: %d' % (len(paths), len(problems)))
+        print('فحص %d ملف — مشاكل: %d%s'
+              % (len(paths), len(problems), (' (أول %d سطر بس)' % min(40, len(problems))) if len(problems) > 40 else ''))
         for p, msg in problems[:40]:
             print('  %s: %s' % (p, msg))
         return 1 if problems else 0
@@ -203,6 +210,7 @@ def main():
     for key, group_paths in groups(paths).items():
         process(group_paths, fix, report)
     print('ملفات: %d · مجموعات دروس: %d%s' % (len(paths), len(groups(paths)), ' — إصلاح' if fix else ' — فحص فقط'))
+    print('(المجموعة = ملف الدرس + ملف -extra في نفس المجلد — مش بالاسم لوحده)')
     print('مراجع معلّقة: %d' % report['dangling'])
     for p, exid, info in report['list'][:40]:
         print('  %s: %s — %s' % (p, exid, info))
