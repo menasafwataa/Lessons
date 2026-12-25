@@ -41,8 +41,21 @@
     }
   } catch (e) { state = blank(); }
 
+  let saveFails = 0, warnedFull = false;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* مساحة مليانة */ }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      saveFails = 0;
+    } catch (e) {
+      // مساحة مليانة: التلميذ لازم يعرف إن تقدمه مش بيتحفظ (مرة واحدة، من غير بانر)
+      saveFails += 1;
+      if (saveFails >= 2 && !warnedFull) {
+        warnedFull = true;
+        try {
+          if (window.DR && window.DR.toast) window.DR.toast('مساحة التخزين مليانة — امسح فيديو محمّل');
+        } catch (e2) {}
+      }
+    }
   }
 
   function lessonRec(lessonId) {
@@ -124,13 +137,16 @@
       save();
     },
 
+    // قراءة فقط: مينفعش مجرد عرض قايمة الدروس ينشئ سجل تقدم فاضي لكل درس
+    // (كان بيعمّل آلاف السجلات الفاضية في localStorage).
     level(lessonId, level) {
-      const rec = lessonRec(lessonId);
-      return rec.levels[level] || { best: 0, passed: false, at: 0, tries: 0 };
+      const rec = state.progress[lessonId];
+      return (rec && rec.levels && rec.levels[level]) || { best: 0, passed: false, at: 0, tries: 0 };
     },
 
     passedLevels(lessonId) {
-      const rec = lessonRec(lessonId);
+      const rec = state.progress[lessonId];
+      if (!rec || !rec.levels) return [];
       const out = [];
       Object.keys(rec.levels).forEach(function (k) {
         if (rec.levels[k] && rec.levels[k].passed) out.push(Number(k));
