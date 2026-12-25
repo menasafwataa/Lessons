@@ -68,6 +68,12 @@
   function boot() {
     applyBrand();
     if (!inAndroidApp()) { showDownloadOnly(); return; }
+    // صفحة الاستقبال أول حاجة (مينا، ٢٥ ديسمبر ٢٠٢٦): الاسم والتليفون واللوكيشن.
+    // بعد ما تتكتب مرة، البرنامج بيفتح على طول في كل فتحة.
+    if (DR.intake && !DR.intake.done()) {
+      DR.intake.show(function () { location.reload(); });
+      return;
+    }
     DR.showBoot();
     // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
     const startHash = location.hash;
