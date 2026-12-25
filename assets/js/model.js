@@ -48,6 +48,34 @@
     } catch (e) { return 0; }
   }
 
+  /* ميزانية كاش المحتوى في localStorage.
+     ملف الدرس الواحد ~٠٫٣ ميجا، والسقف في المتصفح ٥ ميجا تقريبًا — كاش الدروس
+     كان بيملا الـlocalStorage في أقل من ٢٠ درس، وبعدها حفظ التقدم نفسه بيفشل بصمت.
+     الأوفلاين الحقيقي شغال من كاش الـservice worker، فبنحتفظ بملفات الترم الصغيرة بس. */
+  const CONTENT_BUDGET = 1.2 * 1024 * 1024;
+  function contentBytes() {
+    let n = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        if (k.indexOf(KEY_TERM) === 0 || k.indexOf(KEY_PAST) === 0) {
+          n += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+      }
+    } catch (e) {}
+    return n;
+  }
+  function cacheContent(key, json) {
+    try {
+      const size = (key.length + JSON.stringify(json).length) * 2;
+      if (size > CONTENT_BUDGET) return false;
+      if (contentBytes() + size > CONTENT_BUDGET) purgeContentCache();
+      localStorage.setItem(key, JSON.stringify(json));
+      return true;
+    } catch (e) { return false; }
+  }
+
   function cachedJson(key) {
     let raw = null;
     try { raw = localStorage.getItem(key); } catch (e) { return null; }
@@ -689,7 +717,7 @@
         return r.json();
       })
       .then(function (json) {
-        try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
+        // ملف الدرس مش بيتخزن في localStorage (كاش الـSW بيكفي للأوفلاين)
         fillLesson(lesson, json);
         return loadExtra(lesson).then(function () { return lesson; });
       })
@@ -864,7 +892,7 @@
         return r.json();
       })
       .then(function (json) {
-        try { localStorage.setItem(key, JSON.stringify(json)); } catch (e) {}
+        cacheContent(key, json);
         buildTerm(subject, term, json);
         term.loading = false;
         // امتحانات سابقة بتتحمّل بعد الترم — لو مفيش ملف، القسم مايظهرش
