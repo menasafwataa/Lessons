@@ -311,6 +311,7 @@
             type: l.type || 'درس',
             order: l.order || (li + 1),
             page: firstBookPage(l.page_book),
+            pageBook: l.page_book || '',
             objectives: l.objectives || [],
             hasExplanation: !!l.has_explanation,   // فيه شرح مكتوب؟ (شاشة الشرح قبل الأسئلة)
             explanation: [],                        // أقسام الشرح — بتتحمّل مع ملف الدرس

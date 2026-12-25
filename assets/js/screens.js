@@ -1081,6 +1081,27 @@
     // (زي نص استماع في آخر الكتاب) بيتكتب لوحده في نفس الليبيل بدل ما يوسّع المدى.
     function pageChip() {
       if (!l.page) return '';
+      // المدى بيتاخد من page_book نفسه (المصدر الوحيد للمدى) — عشان الشيب ما يناقضش مقدمة الدرس.
+      const pbDigits = String(l.pageBook || '').replace(/[\u0660-\u0669]/g, function (d) {
+        return '0123456789'['\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)];
+      }).match(/\d+/g);
+      if (pbDigits && pbDigits.length) {
+        const a = parseInt(pbDigits[0], 10);
+        const b = parseInt(pbDigits[pbDigits.length - 1], 10);
+        if (a > 0) {
+          const plo = Math.min(a, b || a), phi = Math.max(a, b || a);
+          const seenP = {}, farP = [];
+          secs.forEach(function (s) {
+            const p2 = s.page;
+            if (typeof p2 !== 'number' || p2 <= 0 || (p2 >= plo && p2 <= phi)) return;
+            const label2 = String(s.heading || '').trim();
+            const txt2 = (label2 ? label2 + ' ' : '') + 'ص' + DR.arNum(p2);
+            if (!seenP[txt2]) { seenP[txt2] = 1; farP.push(txt2); }
+          });
+          return '<span class="meta-chip">📖 صفحة ' + DR.arNum(plo) + (phi > plo ? ' إلى ' + DR.arNum(phi) : '') +
+            ' في الكتاب' + (farP.length ? ' · ' + farP.join(' · ') : '') + '</span>';
+        }
+      }
       const uniq = secs.map(function (s) { return s.page; })
         .filter(function (p) { return typeof p === 'number' && p > 0; })
         .sort(function (a, b) { return a - b; })
