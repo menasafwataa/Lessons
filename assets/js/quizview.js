@@ -8,6 +8,38 @@
   // حروف الاختيارات: لحد ٥ حروف، وبعد كده أرقام عشان أي سؤال بأكتر من ٥ اختيارات ما يطلعش «undefined»
   const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', '6', '7', '8'];
 
+  /* خلط ثابت لترتيب الاختيارات وقت العرض.
+     الباني بيطلّع الخيار الصح في مكان متكرر (٣١٪ من الأسئلة الصح أول خيار)، فالطالب
+     بياخد باله. الخلط هنا محسوب من id السؤال — يعني نفس السؤال بنفس الترتيب في كل فتحة،
+     والتتبّع بيفضل بالفهرس الأصلي (data-i) فالتصحيح والتفسير مش بيتأثرو. */
+  function seedOf(str) {
+    let h = 2166136261 >>> 0;
+    str = String(str || '');
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function rngOf(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function optionOrder(q) {
+    const n = (q.options || []).length;
+    const idx = [];
+    for (let i = 0; i < n; i++) idx.push(i);
+    if (n < 3 || q.type === 'tf') return idx;          // صح/غلط والثنائي مش بيتخلطو
+    const r = rngOf(seedOf('opt:' + (q.id || q.text || '')));
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      const t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    return idx;
+  }
+
   let Q = null;        // الجلسة الحالية
   let timerId = null;
 
@@ -211,7 +243,8 @@
         '</div>';
     } else if (q.options.length) {
       html += '<div class="options' + (q.type === 'tf' ? ' tf-options' : '') + '" dir="' + dirOf(q.text) + '">';
-      q.options.forEach(function (opt, idx) {
+      optionOrder(q).forEach(function (idx, pos) {
+        const opt = q.options[idx];
         let cls = 'option';
         if (answered) {
           if (!q.answerMissing && idx === q.answer) cls += ' right';
@@ -219,7 +252,7 @@
           else cls += ' dim';
         }
         html += '<button class="' + cls + '" data-act="answer" data-i="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
-          (q.type === 'tf' ? '' : '<span class="okey">' + LETTERS[idx] + '</span>') +
+          (q.type === 'tf' ? '' : '<span class="okey">' + LETTERS[pos] + '</span>') +
           '<span class="otext" dir="auto">' + DR.mathHtml(opt) + '</span>' +
           (answered && idx === q.answer ? '<span class="omark">' + DR.icon('check') + '</span>' : '') +
           (answered && idx === Q.chosen && idx !== q.answer ? '<span class="omark x">' + DR.icon('x') + '</span>' : '') +
