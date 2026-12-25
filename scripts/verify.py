@@ -1,8 +1,9 @@
 import json,glob,re,hashlib,collections,sys,os
 LEVEL=sys.argv[1]; ROOT='content'
 TASH=re.compile(r'[\u064B-\u0652\u0670\u0640]')
+AR_DIGITS=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
 def norm(s):
-    t=TASH.sub('',str(s or '')).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
+    t=TASH.sub('',str(s or '')).translate(AR_DIGITS).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
     t=re.sub(r'[«»،,:;.!؟?…"\'’‘“”]',' ',t); t=re.sub(r'(?<=\d),(?=\d{3}\b)','',t)
     return re.sub(r'\s+',' ',t).strip().lower()
 def ans_text(q):
@@ -88,9 +89,9 @@ for f in files:
     docs = [j] + ([json.load(open(ep, encoding='utf-8'))] if os.path.exists(ep) else [])
     bank = [q for d in docs for q in (d.get('questions') or []) if isinstance(q, dict)]
     def script_of(q):
-        a = str(q.get('answer') or '') + ' ' + ' '.join(str(x) for x in (q.get('options') or []))
+        a = str(q.get('question') or '')
         has_ar = bool(AR_RE.search(a))
-        has_lat = bool(re.search(r'[A-Za-z]', a))
+        has_lat = bool(re.search(r'[A-Za-z]{3,}', a))
         return 'ar' if has_ar and not has_lat else ('lat' if has_lat and not has_ar else 'mixed')
 
     g2 = {}
