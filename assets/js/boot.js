@@ -55,9 +55,19 @@
       '</div></div>';
   }
 
+  // جوه التطبيق؟ العلم بيحطه build.sh قبل boot.js، وفيه كمان جسر AndroidApp وuser agent الـWebView
+  // كشبكة أمان لو الترتيب اتغيّر يومًا — شاشة تنزيل تظهر للتطبيق المثبّت = البرنامج بايظ عند الناس.
+  function inAndroidApp() {
+    if (window.__ANDROID_APP__) return true;
+    if (window.AndroidApp) return true;
+    if (/; wv\)/.test(navigator.userAgent || '')) return true;
+    if (location.protocol === 'file:') return true;
+    return false;
+  }
+
   function boot() {
     applyBrand();
-    if (!window.__ANDROID_APP__) { showDownloadOnly(); return; }
+    if (!inAndroidApp()) { showDownloadOnly(); return; }
     DR.showBoot();
     // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
     const startHash = location.hash;
