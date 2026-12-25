@@ -209,7 +209,13 @@
       });
 
       (jc.grades || []).forEach(function (jg) {
-        const rawId = gradeIdFromName(jg.name);
+        let rawId = gradeIdFromName(jg.name);
+        // صفوف الأزهر في الفهرس اسمها «الأزهر — الصف الثاني الابتدائي»، وكانت بتتطابق
+        // بالرقم مع الصف العادي (p2) فمحتوى القرآن كان بيظهر جوه الصف العادي.
+        // بنحوّل المسار لصف الأزهر (az-p2) قبل المطابقة.
+        if ((jg.track === 'azhar' || String(jg.name || '').indexOf('أزهر') >= 0) && rawId && rawId.indexOf('az-') !== 0) {
+          rawId = 'az-' + rawId;
+        }
         let grade = grades.filter(function (g) { return g.rawId === rawId; })[0];
         if (!grade) {
           const gid = rawId || ('g' + grades.length);
