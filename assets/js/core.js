@@ -404,7 +404,7 @@
 
 
   /* كل أرقام الواجهة عربي-هندي. بنسيب محتوى الشرح والأسئلة والنص الإنجليزي زي ما هو. */
-  const KEEP_LATIN = '.ex-body,.ex-sec,.ex-table,.q,.qtext,.q-opt,.qt,.opt,.essay-explain,.essay-block,.essay-result,.pe-a,.pe-t,.m,bdi,[dir="ltr"],.lat-num,input,textarea,code,.code';
+  const KEEP_LATIN = '.ex-body,.ex-sec,.ex-table,.q,.qtext,.q-opt,.qt,.opt,.essay-explain,.essay-block,.essay-result,.pe-a,.pe-t,.pe-x,.m,bdi,[dir="ltr"],.lat-num,input,textarea,code,.code';
   // عنوان إنجليزي بحت؟ سيب أرقامه لاتينية: تحويلها عربي-هندي بيقلب ترتيب الأرقام جوه سطر لاتيني
   DR.isLatinText = function (t) {
     const s = String(t == null ? '' : t);
