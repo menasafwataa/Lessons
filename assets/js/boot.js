@@ -55,6 +55,26 @@
       '</div></div>';
   }
 
+  // ===== وضع معاينة مخفي لفريق الفيديوهات =====
+  // بيفتح الدروس في المتصفح **بس** لما اللينك فيه ?preview=<التوكن ده>.
+  // من غير التوكن: شاشة التنزيل زي ما هي. التوكن مش بيتكتب في أي صفحة ولا أي لينك عام.
+  // صلاحيته لحد PREVIEW_UNTIL (وبعده يتقفل لوحده حتى لو التوكن اتسرّب).
+  const PREVIEW_TOKEN = 'gyDeZDesH6LByBcFGkmvv8m91SIeO9FL';
+  const PREVIEW_UNTIL = '2027-01-25';
+  const PREVIEW_KEY = 'drosi.preview';
+
+  function previewOn() {
+    try {
+      if (sessionStorage.getItem(PREVIEW_KEY) === '1') return true;
+    } catch (e) { /* مش حرج */ }
+    let t = '';
+    try { t = new URLSearchParams(location.search).get('preview') || ''; } catch (e) { t = ''; }
+    if (!t || t !== PREVIEW_TOKEN) return false;
+    if (new Date() > new Date(PREVIEW_UNTIL + 'T23:59:59')) return false;
+    try { sessionStorage.setItem(PREVIEW_KEY, '1'); } catch (e) { /* مش حرج */ }
+    return true;
+  }
+
   // جوه التطبيق؟ العلم بيحطه build.sh قبل boot.js، وفيه كمان جسر AndroidApp وuser agent الـWebView
   // كشبكة أمان لو الترتيب اتغيّر يومًا — شاشة تنزيل تظهر للتطبيق المثبّت = البرنامج بايظ عند الناس.
   function inAndroidApp() {
@@ -69,7 +89,7 @@
     applyBrand();
     // من المتصفح: مفيش دروس — شاشة تنزيل بس (قرار مينا، ٢٥ ديسمبر ٢٦: «الموقع يبقى تنزيل بس»).
     // التطبيق المثبّت بس هو اللي بيفتح الدروس.
-    if (!inAndroidApp()) { showDownloadOnly(); return; }
+    if (!inAndroidApp() && !previewOn()) { showDownloadOnly(); return; }
     // صفحة الاستقبال أول حاجة (مينا، ٢٥ ديسمبر ٢٠٢٦): الاسم والتليفون واللوكيشن.
     // بعد ما تتكتب مرة، البرنامج بيفتح على طول في كل فتحة.
     if (inAndroidApp() && DR.intake && !DR.intake.done()) {
