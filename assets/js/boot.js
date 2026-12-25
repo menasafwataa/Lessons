@@ -39,7 +39,8 @@
   // ===== من المتصفح: البرنامج تنزيل بس =====
   // جوه التطبيق (APK) الصفحة بتتخدم من سيرفر محلي والـandroid.js بيحط __ANDROID_APP__.
   // أي فتح تاني (متصفح عادي / PWA) بيقابل شاشة التنزيل دي، ومفيش طريق يتخطاها.
-  const APK_URL = 'https://github.com/menasafwataa/Lessons/releases/latest/download/app-release.apk';
+  // الملف نفسه محطوط في الريبو (Pages) — لينك ثابت ومضمون، مش معتمد على releases
+  const APK_URL = 'app-release.apk';
 
   function showDownloadOnly() {
     window.__DL_ONLY__ = true;
