@@ -630,6 +630,10 @@
   }
 
   function fillLesson(lesson, json) {
+    // الفيديو بيتقرا من ملف الدرس نفسه (مش من المانيفست)
+    if (json.video) lesson.video = json.video;
+    if (json.video_id) lesson.video_id = json.video_id;
+    if (json.download) lesson.download = json.download;
     const questionsById = C.questionsById;
     lesson.explanation = normExplanation(json.explanation);
     lesson.hasExplanation = lesson.explanation.length > 0;
