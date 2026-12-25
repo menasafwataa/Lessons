@@ -224,13 +224,26 @@
 
         (jg.subjects || []).forEach(function (js) {
           // مطابقة بالمُعرّف الأول (اسم مختلف لنفس المادة) وبعدين بالاسم
-          const slug0 = subjectSlug(js.name, js.id);
+          // الـid اللي جاي من الفهرس هو المصدر: بنستخدمه لما يكون مادة موجودة فعلًا في الفهرس
+          // وخريطة الأسماء الثابتة مش لاقية له مادة. الخريطة تفضل fallback للمواد القديمة،
+          // ومفيش slug مخترع: لو الاتنين مش موجودين، بنرجع لسلوك الخريطة القديم.
+          const idSlug = String(js.id || '').replace(/[^a-z0-9-]/gi, '');
+          const mappedSlug = subjectSlug(js.name, js.id);
+          const indexHasSlug = function (sl) {
+            return !!(sl && (jg.subjects || []).some(function (x) { return String(x.id) === sl; }));
+          };
+          const slug0 = (idSlug && indexHasSlug(idSlug) && !indexHasSlug(mappedSlug)) ? idSlug : mappedSlug;
           const targetId = cid + '/' + grade.rawId + '/' + slug0;
           let subject = grade.subjects.filter(function (s) { return s.id === targetId || s.name === js.name; })[0];
+          if (subject && subject.id !== targetId && slug0 === idSlug && indexHasSlug(idSlug)) {
+            delete subjectsById[subject.id];
+            subject.id = targetId;
+            subjectsById[targetId] = subject;
+          }
           if (!subject) {
             const meta = subjectMeta(js.name, js.id);
             subject = {
-              id: cid + '/' + grade.rawId + '/' + meta.slug,
+              id: cid + '/' + grade.rawId + '/' + slug0,
               countryId: cid, gradeId: grade.id, gradeName: grade.name,
               name: js.name, icon: meta.icon, color: meta.color,
               terms: [], stats: emptyStats(), ready: false, hasContent: false
