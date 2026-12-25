@@ -337,6 +337,7 @@
             explanation: [],                        // أقسام الشرح — بتتحمّل مع ملف الدرس
             ready: !!l.content_ready,
             video: l.video || '',
+            video_id: l.video_id || '',
             download: l.download || '',
             countryId: subject.countryId,
             gradeId: subject.gradeId,
