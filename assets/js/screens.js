@@ -9,7 +9,6 @@
 
   const termPick = {};   // subjectId -> termId المختار
   let gradeMoreOpen = false;   // «باقي الصفوف» في شاشة اختيار الصف
-  let soonOpen = false;        // «مواد بتتجهّز» في الرئيسية
   let trackSel = 'general';    // المسار المختار: عام / أزهر
   DR._preloading = DR._preloading || {};
   DR._lessonMiss = DR._lessonMiss || {};
@@ -363,7 +362,6 @@
 
     // المواد بتاعت الترم المختار بس
     const readySubs = grade.subjects.filter(s => { const t = termOf(s); return !!(t && t.ready); });
-    const soonSubs = grade.subjects.filter(s => { const t = termOf(s); return !!(t && !t.ready); });
 
     const secName = (DR.gradeTerms(grade).filter(function (t) { return t.id === termId; })[0] || {}).name || '';
     html += '<h2 class="sec-h">' + (secName ? 'مواد ' + esc(secName) : 'المواد') + '</h2>';
@@ -381,18 +379,10 @@
         '<span class="s-pct">' + p + '<small>%</small></span></a>';
     });
 
-    if (soonSubs.length) {
-      html += '<button class="grade-more' + (soonOpen ? ' open' : '') + '" data-act="toggle-soon-subs">' +
-        '<span>' + (soonOpen ? 'اقفل' : soonSubs.length + ' مواد أخرى قيد التجهيز') + '</span>' +
-        DR.icon('back') + '</button>';
-      if (soonOpen) {
-        soonSubs.forEach(function (sub) {
-          html += '<a class="subj soon-row" href="#/subject/' + sub.id + '" style="--c:' + sub.color + '">' +
-            '<span class="s-ico" style="color:' + (sub.color || 'var(--primary)') + '">' + DR.subjectIcon(sub) + '</span>' +
-            '<span class="s-body"><b>' + esc(sub.name) + '</b></span>' +
-            '<span class="soon-chip">قريبًا</span></a>';
-        });
-      }
+    if (!readySubs.length) {
+      html += '<div class="card empty big"><span class="e-ico">📚</span>' +
+        '<b>مفيش مواد جاهزة في ' + esc(secName || 'الترم ده') + ' لسه</b>' +
+        '<span>المواد بتتنزل مادة مادة، وهتظهر هنا أول ما تنزل.</span></div>';
     }
 
     html += '</div></div>';
@@ -402,11 +392,6 @@
   DR.actions['open-search'] = function () { DR.go('/search'); };
   DR.actions['open-grades'] = function () { DR.go('/grades'); };
   DR.actions['open-terms'] = function () { DR.go('/terms'); };
-
-  DR.actions['toggle-soon-subs'] = function () {
-    soonOpen = !soonOpen;
-    DR.render();
-  };
 
   /* ---------------- البحث ---------------- */
   let searchQ = '';
