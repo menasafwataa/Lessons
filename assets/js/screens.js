@@ -1258,7 +1258,8 @@
     }
     if (!w.answers && !w.exams) lines.push('مفيش نشاط في الفترة دي.');
     lines.push('— تطبيق الطالب الناجح');
-    return lines.join('\n');
+    // نفس أرقام الشاشات (عربي-هندي) في نص الواتساب كمان
+    return lines.join('\n').replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); });
   };
 
   DR.screens.report = function () {
