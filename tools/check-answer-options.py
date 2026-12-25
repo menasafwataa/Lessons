@@ -106,9 +106,11 @@ def main():
     for b in bad_answer[:15]:
         print('  %s · %s · answer=%r · options=%s' % (b[0].replace(root + '/', ''), b[1], b[2], b[3]))
     print('question_id ناقص في بند امتحان: %d' % len(bad_qid))
+    # بعد تعبئة الأوراق (0057) مفيش ناقص — أي ناقص جديد = فشل
+    STRICT_QID = True
     for b in bad_qid[:10]:
         print('  %s · بند %s' % (b[0].replace(root + '/', ''), b[2]))
-    if bad_answer or bad_qid:
+    if bad_answer or (bad_qid and STRICT_QID):
         sys.exit(1)
     if not quiet:
         print('تمام: كل إجابة مطابقة لاختياراتها وكل بند امتحان له question_id')
