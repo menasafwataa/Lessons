@@ -211,7 +211,15 @@
       const ok = q.type === 'fill'
         ? !!(lastAns && lastAns.ok)
         : (!q.answerMissing && Q.chosen === q.answer);
-      const chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
+      // التطابق بالفهرس الأول (المسار السريع)، وبعدين بالنص كـfallback: الفهرس ممكن يكون قديم،
+      // فلو اعتمدنا على option_index بس الطالب بيشوف تفسير اختيار تاني — أو مفيش تفسير خالص.
+      let chosenWrong = (q.wrong || []).filter(function (w) { return w.option_index === Q.chosen; })[0];
+      if (!chosenWrong) {
+        const chosenText = (q.options || [])[Q.chosen];
+        if (typeof chosenText === 'string' && chosenText) {
+          chosenWrong = (q.wrong || []).filter(function (w) { return w.option_text === chosenText; })[0];
+        }
+      }
       html += q.answerMissing
         ? '<div class="feedback">' +
           '<div class="fb-h">' + (q.modelAnswer ? 'إجابة نموذجية' : 'إجابة السؤال غير مسجلة') + '</div>' +
