@@ -36,8 +36,28 @@
   }
 
 
+  // ===== من المتصفح: البرنامج تنزيل بس =====
+  // جوه التطبيق (APK) الصفحة بتتخدم من سيرفر محلي والـandroid.js بيحط __ANDROID_APP__.
+  // أي فتح تاني (متصفح عادي / PWA) بيقابل شاشة التنزيل دي، ومفيش طريق يتخطاها.
+  const APK_URL = 'https://github.com/menasafwataa/Lessons/releases/latest/download/app-release.apk';
+
+  function showDownloadOnly() {
+    window.__DL_ONLY__ = true;
+    const B = window.BRAND || {};
+    document.title = (B.name || 'الطالب الناجح') + ' — نزّل البرنامج';
+    DR.app.innerHTML =
+      '<div class="screen dl-only"><div class="dl-box">' +
+      '<div class="dl-logo">' + DR.esc(B.logo || '📚') + '</div>' +
+      '<h1>' + DR.esc(B.name || 'الطالب الناجح') + '</h1>' +
+      '<p class="dl-line">البرنامج بيتنزّل على الموبايل — الدروس والامتحانات جواه، وشغالة من غير نت.</p>' +
+      '<a class="btn btn-primary dl-btn" href="' + APK_URL + '" rel="noopener">نزّل البرنامج</a>' +
+      '<p class="tiny muted dl-note">أندرويد · التثبيت من ملف واحد · بعد التثبيت افتح البرنامج من أيقونته.</p>' +
+      '</div></div>';
+  }
+
   function boot() {
     applyBrand();
+    if (!window.__ANDROID_APP__) { showDownloadOnly(); return; }
     DR.showBoot();
     // بنحفظ اللينك اللي اتفتح بيه الصفحة (deep link) عشان منضيّعوش لو التنقل اتغيّر قبل تحميل المحتوى
     const startHash = location.hash;
