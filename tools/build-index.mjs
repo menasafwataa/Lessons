@@ -425,6 +425,79 @@ if (CHECK) {
   }
   const metaChanged = writeIfChanged(META, JSON.stringify(metaOut, null, 1) + '\n');
 
+  /* ---------------- has_extra + فهرس الدروس ---------------- */
+  // علامة has_extra بتشيل طلب <الدرس>-extra.json اللي الموقع بيعمله لكل درس
+  // مالوش أسئلة إضافية ويرجع 404 بهدوء.
+  let termFilesChanged = 0;
+  let hasExtraTrue = 0;
+  const lessonsRows = [];
+  const seenLessonIds = new Set();  // المفتاح مسار الملف: الـid بيتكرر بين المواد
+  const gradeNameOf = (v, key) => {
+    if (v && typeof v === 'object' && typeof v.name === 'string' && v.name) return v.name;
+    if (typeof v === 'string' && v) {
+      const g = meta.grades && meta.grades[v];
+      return (g && g.name) || v;
+    }
+    const g2 = meta.grades && meta.grades[key];
+    return (g2 && g2.name) || '';
+  };
+  const subjectNameOf = (v, key) => {
+    if (v && typeof v === 'object' && typeof v.name === 'string' && v.name) return v.name;
+    if (typeof v === 'string' && v) {
+      const s = meta.subjects && meta.subjects[v];
+      return (s && s.name) || v;
+    }
+    const s2 = meta.subjects && meta.subjects[key];
+    return (s2 && s2.name) || '';
+  };
+  for (const countryId of Object.keys(tree)) {
+    for (const gradeId of Object.keys(tree[countryId])) {
+      for (const subjectId of Object.keys(tree[countryId][gradeId])) {
+        for (const termN of Object.keys(tree[countryId][gradeId][subjectId])) {
+          const rel = tree[countryId][gradeId][subjectId][termN];
+          const abs = path.join(ROOT, rel);
+          const raw = readText(abs);
+          if (raw === null) continue;
+          let d;
+          try { d = JSON.parse(raw); } catch (e) { continue; }
+          const units = (d.term && d.term.units) || d.units || [];
+          const gName = gradeNameOf(d.grade, gradeId);
+          const sName = subjectNameOf(d.subject, subjectId);
+          const tName = (d.term && d.term.name) || TERM_NAME[termN] || '';
+          let changed = false;
+          for (const u of units) {
+            for (const l of (u.lessons || [])) {
+              if (!l || !l.file) continue;
+              const has = fs.existsSync(path.join(ROOT, String(l.file).replace(/\.json$/, '-extra.json')));
+              if (l.has_extra !== has) { l.has_extra = has; changed = true; }
+              if (has) hasExtraTrue++;
+              const lkey = l.file || l.id;
+              if (lkey && !seenLessonIds.has(lkey)) {
+                seenLessonIds.add(lkey);
+                lessonsRows.push({
+                  id: l.id,
+                  title: l.title || '',
+                  subject: sName,
+                  grade: gName,
+                  term: tName,
+                  unit: u.title || '',
+                  file: l.file,
+                  ready: !!l.content_ready
+                });
+              }
+            }
+          }
+          if (changed && writeIfChanged(abs, JSON.stringify(d, null, 1) + '\n')) termFilesChanged++;
+        }
+      }
+    }
+  }
+  lessonsRows.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const lessonsIdxChanged = writeIfChanged(path.join(ROOT, 'lessons-index.json'),
+    JSON.stringify({ format_version: '1.0', count: lessonsRows.length, lessons: lessonsRows }, null, 1) + '\n');
+  console.log(`has_extra: ${hasExtraTrue} درس عنده ملف إضافي · ملفات ترم اتغيرت: ${termFilesChanged}`);
+  console.log(`lessons-index.json: ${lessonsRows.length} درس${lessonsIdxChanged ? '' : ' — ما اتلمسش'}`);
+
   let tot = zero();
   for (const country of base.countries || []) for (const g of country.grades || []) tot = addStats(tot, g.stats || zero());
   console.log(added.length ? 'أضاف:\n  ' + added.join('\n  ') : 'مفيش جديد — الفهرس محدّث');
