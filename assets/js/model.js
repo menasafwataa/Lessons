@@ -693,9 +693,11 @@
   }
 
   const pendingExtra = {};
-  // بنجرّب ملف الإضافي مرة واحدة لكل درس؛ لو مش موجود بنكمّل عادي
-  function loadExtra(lesson) {
-    if (lesson.extraChecked) return Promise.resolve(lesson);
+  // بنجرّب ملف الإضافي مرة واحدة لكل درس؛ لو مش موجود بنكمّل عادي.
+  // التنزيل نفسه بيبدأ بالتوازي مع ملف الدرس (كان بيتعمل بعده، فبيضيف رحلة شبكة
+  // كاملة قبل أول رسم للشرح على الموبايل)، والتطبيق على الدرس بيستنى الدرس يتحمّل.
+  function fetchExtra(lesson) {
+    if (lesson.extraChecked) return Promise.resolve(null);
     lesson.extraChecked = true;
     const path = extraPath(lesson);
     if (pendingExtra[path]) return pendingExtra[path];
@@ -705,14 +707,19 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
-      .then(function (json) {
-        fillExtra(lesson, json);
-        return lesson;
-      })
-      .catch(function () { return lesson; })   // مفيش ملف إضافي أو النت قطع — عادي
+      .catch(function () { return null; })   // مفيش ملف إضافي أو النت قطع — عادي
       .finally(function () { delete pendingExtra[path]; });
 
     return pendingExtra[path];
+  }
+
+  function loadExtra(lesson, pre) {
+    return Promise.resolve(pre || fetchExtra(lesson)).then(function (json) {
+      if (json) {
+        try { fillExtra(lesson, json); } catch (e) { /* ملف إضافي بايظ مايكسرش الدرس */ }
+      }
+      return lesson;
+    });
   }
 
   // عدد المستويات الأساسية (من غير التدريب الإضافي) — ده اللي بيتحسب في التقدم والقفل
@@ -732,6 +739,8 @@
 
     const key = KEY_TERM + lesson.file;
     lesson.loading = true;
+    // بنبدأ ملف الإضافي هنا عشان يمشي مع ملف الدرس في نفس الوقت
+    const extraP = fetchExtra(lesson);
 
     pendingLessons[lesson.file] = fetch('content/' + lesson.file, { cache: 'no-cache' })
       .then(function (r) {
@@ -741,13 +750,13 @@
       .then(function (json) {
         // ملف الدرس مش بيتخزن في localStorage (كاش الـSW بيكفي للأوفلاين)
         fillLesson(lesson, json);
-        return loadExtra(lesson).then(function () { return lesson; });
+        return loadExtra(lesson, extraP).then(function () { return lesson; });
       })
       .catch(function (err) {
         const cached = cachedJson(key);
         if (cached && isLessonJson(cached)) {
           fillLesson(lesson, cached);
-          return loadExtra(lesson).then(function () { return lesson; });
+          return loadExtra(lesson, extraP).then(function () { return lesson; });
         }
         lesson.loading = false;
         const _code = String((err && err.message) || '').replace(/^HTTP\s*/, '');
