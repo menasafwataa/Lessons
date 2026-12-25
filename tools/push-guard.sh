@@ -7,6 +7,12 @@ MIN=450          # 7:30 بالثواني
 last=$(git ls-remote --heads origin "$BRANCH" | awk '{print $1}')
 if [ -z "$last" ]; then echo "مش قادر أقرا origin/$BRANCH"; exit 2; fi
 last_ts=$(git log -1 --format=%ct "$last" 2>/dev/null || echo 0)
+# وقت الرفع الفعلي بيتسجل في .git/last-push بعد كل رفع ناجح — أدق من وقت الكوميت
+STAMP="$(git rev-parse --git-dir)/last-push"
+if [ -f "$STAMP" ]; then
+  pushed_ts=$(cat "$STAMP" 2>/dev/null || echo 0)
+  [ "${pushed_ts:-0}" -gt "$last_ts" ] && last_ts=$pushed_ts
+fi
 now=$(date +%s)
 elapsed=$((now - last_ts))
 if [ "$last_ts" -eq 0 ]; then
@@ -18,4 +24,6 @@ if [ "$elapsed" -lt "$MIN" ]; then
   printf 'ممنوع الرفع دلوقتي — استنى %d:%02d (يعني بعد %s)\n' $((wait_s/60)) $((wait_s%60)) "$(date -d @$((last_ts+MIN)) '+%H:%M:%S')"
   exit 3
 fi
-git push origin "$BRANCH" && echo "اترفع $(date '+%H:%M:%S') — origin/$BRANCH = $(git rev-parse --short origin/$BRANCH)"
+git push origin "$BRANCH" || exit 1
+date +%s > "$STAMP"
+echo "اترفع $(date '+%H:%M:%S') — origin/$BRANCH = $(git rev-parse --short origin/$BRANCH)"
