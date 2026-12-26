@@ -475,7 +475,7 @@
       return rows.some(function (r) { return r && r[c.key]; });
     });
     let html = '<div class="vocab-wrap"><table class="vocab-table" dir="rtl"><thead><tr>';
-    cols.forEach(function (c) { html += '<th>' + esc(c.label) + '</th>'; });
+    cols.forEach(function (c) { html += '<th>' + DR.esc(c.label) + '</th>'; });
     html += '</tr></thead><tbody>';
     rows.forEach(function (r) {
       if (!r || !r.word) return;
@@ -483,7 +483,7 @@
       cols.forEach(function (c) {
         const v = r[c.key];
         const latin = c.key === 'word' || c.key === 'pronunciation' || c.key === 'plural' && DR.isLatinText(v);
-        html += '<td' + (latin ? ' dir="ltr" class="lat"' : ' dir="auto"') + '>' + (v ? esc(String(v)) : '—') + '</td>';
+        html += '<td' + (latin ? ' dir="ltr" class="lat"' : ' dir="auto"') + '>' + (v ? DR.esc(String(v)) : '—') + '</td>';
       });
       html += '</tr>';
     });
