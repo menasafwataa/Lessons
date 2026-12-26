@@ -100,6 +100,19 @@
     let html = '<div class="screen">' +
       DR.topbar({ title: 'اختار صفك', sub: country ? (country.name + ' · من كي جي ١ لتالتة ثانوي') : '', back: false, action: '<button class="icon-btn" data-act="go-settings" aria-label="الإعدادات">' + DR.icon('gear') + '</button>' }) +
       '<div class="pad">' +
+      (function () {
+        let subs = 0, lessons = 0, qs = 0;
+        allGradesOfCountry.forEach(function (g) {
+          (g.subjects || []).forEach(function (x) {
+            subs += 1; lessons += (x.lessons || 0); qs += (x.questions || 0);
+          });
+        });
+        return '<div class="hero-big">' +
+          '<div class="hb-cell"><b>' + DR.arNum(allGradesOfCountry.length) + '</b><span>صف</span></div>' +
+          '<div class="hb-cell mint"><b>' + DR.arNum(subs) + '</b><span>مادة</span></div>' +
+          '<div class="hb-cell amber"><b>' + DR.arNum(lessons) + '</b><span>درس</span></div>' +
+          '</div>';
+      })() +
       '<div class="brand-row"><span class="br-logo">' + esc((window.BRAND || {}).logo || '📚') + '</span>' +
       '<div><b>' + esc((window.BRAND || {}).name || '') + '</b>' +
       '<span>' + esc((window.BRAND || {}).tagline || '') + '</span></div></div>' +
