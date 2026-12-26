@@ -54,7 +54,8 @@
   DR.screens.assessments = function (arg) {
     const parts = String(arg || '').split('/').filter(Boolean);
     const gid = parts[0] || '';
-    const sKey = parts.slice(1).join('/');
+    let sKey = parts.slice(1).join('/');
+    try { sKey = decodeURIComponent(sKey); } catch (e) { /* سيبه زي ما هو */ }
 
     if (A.err) {
       return '<div class="screen">' + head('التقييمات', 'كتب وزارة التربية والتعليم') +
