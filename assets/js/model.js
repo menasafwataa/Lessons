@@ -698,8 +698,7 @@
       items: (e.questions || []).map(function (it, ii) {
         // جدول السؤال في بنك الدرس بس — بنجيبه بالـid قبل الرسم
         let qq = it.question || {};
-        const bankQ = (qq && qq.id && C.questionsById) ? C.questionsById[qq.id] : null;
-        if (qq && !qq.table && bankQ && bankQ.table) qq = Object.assign({}, qq, { table: bankQ.table });
+        if (qq && !qq.table) { const bt3 = bankTableFor(qq.id); if (bt3) qq = Object.assign({}, qq, { table: bt3 }); }
         return {
           qid: it.question_id,
           score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
@@ -859,6 +858,23 @@
 
   // أسئلة الورقة: الاختيار من متعدد و«صح/غلط» بيدخلوا محرك الأسئلة،
   // والأسئلة المفتوحة (open) بتروح لقسم «أسئلة مقالية» في آخر الورقة — مش بتتصحح ومش محسوبة.
+  // جدول السؤال ممكن يكون في بنك الدرس بس — مفتاح البنك شكله '<lessonId>#<qid>'
+  function bankTableFor(qid) {
+    if (!qid || !C.questionsById) return null;
+    const direct = C.questionsById[qid];
+    if (direct && direct.table) return direct.table;
+    const suffix = '#' + qid;
+    const keys = Object.keys(C.questionsById);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k.length > suffix.length && k.slice(-suffix.length) === suffix) {
+        const q = C.questionsById[k];
+        if (q && q.table) return q.table;
+      }
+    }
+    return null;
+  }
+
   function pastExamQuestions(exam, examId) {
     const raw = Array.isArray(exam && exam.questions) ? exam.questions : [];
     const items = [], essays = [];
@@ -876,8 +892,7 @@
         || (!opts.length && type !== 'true_false' && type !== 'tf'));
       if (isOpen) {
         // سؤال مقالي: بيتحسب لو الورقة محددة درجته (marks) — الطالب يقارن إجابته بالنموذج ويقدّر درجته بنفسه
-        const bankEssay = (q.id && C.questionsById && C.questionsById[q.id]) || null;
-        if (!q.table && bankEssay && bankEssay.table) q = Object.assign({}, q, { table: bankEssay.table });
+        if (!q.table) { const bt = bankTableFor(q.id); if (bt) q = Object.assign({}, q, { table: bt }); }
         const essayMarks = Number(q.marks);
         const modelAnswer = String(q.correct_answer || q.answer || '');
         essays.push({
@@ -908,9 +923,7 @@
         });
       }
       // جدول السؤال ممكن يكون في بنك الدرس بس (نسخة الامتحان مش شايلة الحقل) — بنجيبه من البنك
-      if (!base.table && base.id && C.questionsById && C.questionsById[base.id] && C.questionsById[base.id].table) {
-        base = Object.assign({}, base, { table: C.questionsById[base.id].table });
-      }
+      if (!base.table && base.id) { const bt2 = bankTableFor(base.id); if (bt2) base = Object.assign({}, base, { table: bt2 }); }
       const norm = normQuestion(base, '', '', '', examId + '-q' + no);
       const itemMarks = Number(q.marks);
       norm.marks = (isFinite(itemMarks) && itemMarks > 0) ? itemMarks : 1;
