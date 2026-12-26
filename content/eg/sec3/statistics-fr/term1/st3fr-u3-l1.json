@@ -1,0 +1,5136 @@
+{
+ "id": "st3fr-u3-l1",
+ "unit": "st3fr-u3",
+ "order": 1,
+ "type": "درس",
+ "title": "حساب الاحتمال: التجربة العشوائية وفضاء الإمكانيات والأحداث",
+ "concept": "التجربة العشوائية وفضاء الإمكانيات والعمليات على الأحداث",
+ "objectives": [
+  "يعرف التجربة العشوائية ويميزها من غيرها",
+  "يكتب فضاء الإمكانيات ويحسب card(U)",
+  "يعرف الحدث البسيط والأكيد والمستحيل",
+  "يجري العمليات على الأحداث ويستخدم دي مورجان",
+  "يعرف الأحداث المتنافية"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u3-l1.json",
+ "page_book": "50-55",
+ "source_pages": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 50,
+   "body": "نبدأ وحدة الاحتمال بتحديد المفردات: ما التجربة العشوائية؟ وما فضاء إمكانياتها وعدد عناصره؟ ثم نتعلم لغة الأحداث: الحدث البسيط والأكيد والمستحيل، والعمليات على الأحداث من تقاطع واتحاد ومتمم وفرق، وقانوني دي مورجان، والأحداث المتنافية. وكل ذلك على تجارب الحياة اليومية: قطعة النقود، وحجر النرد، وسحب الكرات."
+  },
+  {
+   "heading": "التجربة العشوائية",
+   "page": 50,
+   "body": "التجربة العشوائية تجربة يمكن تحديد كل نتائجها الممكنة مسبقًا، لكن لا يمكن التنبؤ بأي هذه النتائج ستحدث. وفي مثال 1 بالكتاب: إلقاء حجر نرد غير مغشوش، وإلقاء قطعة نقود، وسحب كرة من كيس به أربع كرات معروفة الألوان، كلها تجارب عشوائية؛ أما سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها فليس تجربة عشوائية لأن نتائجه الممكنة لا تُحدد مسبقًا."
+  },
+  {
+   "heading": "فضاء الإمكانيات وcard(U)",
+   "page": 51,
+   "body": "فضاء الإمكانيات (univers des éventualités) هو مجموعة كل النتائج الممكنة للتجربة ويُرمز له بـ U، وعدد عناصره يُرمز له بـ card(U). والفضاء منتهٍ إذا كان عدد عناصره محدودًا، وغير منتهٍ إذا كان غير محدود. وعند إلقاء قطعة نقود مرة واحدة: U = {F ; P} و card(U) = 2. ومرتين متتاليتين: U = {(F;F) ، (F;P) ، (P;F) ، (P;P)} و card(U) = 2 × 2 = 4 = 2²، مع ملاحظة أن (F ; P) تختلف عن (P ; F) لأن الترتيب يفرق.",
+   "table": {
+    "headers": [
+     "الرمية الأولى",
+     "الرمية الثانية",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "F",
+      "F",
+      "(F ; F)"
+     ],
+     [
+      "F",
+      "P",
+      "(F ; P)"
+     ],
+     [
+      "P",
+      "F",
+      "(P ; F)"
+     ],
+     [
+      "P",
+      "P",
+      "(P ; P)"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "التجارب الشهيرة: النقود والنرد والكرات",
+   "page": 52,
+   "body": "عند إلقاء قطعة نقود ثلاث مرات: card(U) = 2 × 2 × 2 = 8 = 2³، وعند إلقائها م مرة: card(U) = 2^م. وعند إلقاء حجر نرد مرة واحدة: U = {1 ; 2 ; 3 ; 4 ; 5 ; 6} و card(U) = 6، ومرتين متتاليتين: card(U) = 6 × 6 = 36 = 6²، ويمكن تمثيل الفضاء بجدول أو بشكل هندسي أو بشجرة. وإلقاء حجري نرد معًا مرة واحدة يعطي نفس فضاء إلقاء نرد واحد مرتين. وفي مثال 2: كيس به ثلاث كرات R و B و J نسحب كرتين مع الإحلال فـ card(U) = 3² = 9، لأن الإحلال يعيد الكرة المسحوبة قبل السحب التالي.",
+   "table": {
+    "headers": [
+     "الرمية الأولى \\ الثانية",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "1",
+      "(1 ; 1)",
+      "(1 ; 2)",
+      "(1 ; 3)",
+      "(1 ; 4)",
+      "(1 ; 5)",
+      "(1 ; 6)"
+     ],
+     [
+      "2",
+      "(2 ; 1)",
+      "(2 ; 2)",
+      "(2 ; 3)",
+      "(2 ; 4)",
+      "(2 ; 5)",
+      "(2 ; 6)"
+     ],
+     [
+      "3",
+      "(3 ; 1)",
+      "(3 ; 2)",
+      "(3 ; 3)",
+      "(3 ; 4)",
+      "(3 ; 5)",
+      "(3 ; 6)"
+     ],
+     [
+      "4",
+      "(4 ; 1)",
+      "(4 ; 2)",
+      "(4 ; 3)",
+      "(4 ; 4)",
+      "(4 ; 5)",
+      "(4 ; 6)"
+     ],
+     [
+      "5",
+      "(5 ; 1)",
+      "(5 ; 2)",
+      "(5 ; 3)",
+      "(5 ; 4)",
+      "(5 ; 5)",
+      "(5 ; 6)"
+     ],
+     [
+      "6",
+      "(6 ; 1)",
+      "(6 ; 2)",
+      "(6 ; 3)",
+      "(6 ; 4)",
+      "(6 ; 5)",
+      "(6 ; 6)"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "الحدث وأنواعه",
+   "page": 54,
+   "body": "الحدث مجموعة جزئية من فضاء الإمكانيات. والحدث البسيط مجموعة جزئية تحتوي عنصرًا واحدًا. والحدث الأكيد هو الحدث الذي عناصره هي عناصر الفضاء U. والحدث المستحيل لا يحتوي أي عنصر ويُرمز له بـ z ولا يتحقق أبدًا. وفي مثال 3: إلقاء قطعة نقود حتى الحصول على وجه مرة وظهر ثلاث مرات، فضاء الإمكانيات U = {F ، (P;F) ، (P;P;F) ، (P;P;P)}؛ والحدث A «وجه مرة واحدة على الأكثر» = U، والحدث B «وجه مرة واحدة على الأقل» = {F ، (P;F) ، (P;P;F)}، والحدث C «ظهر مرتين على الأقل» = {(P;P;F) ، (P;P;P)}، والحدث D «وجه مرتين على الأقل» = z.",
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "العمليات على الأحداث والأحداث المتنافية",
+   "page": 55,
+   "body": "تقاطع A و B هو A ∩ B ويحتوي عناصر الفضاء التي تنتمي إلى A و B معًا (تحقق الحدثين). واتحادهما A ∪ B يحتوي عناصر A أو B أو كليهما (تحقق أحدهما على الأقل). والمتمم A' يحتوي كل عناصر الفضاء التي لا تنتمي إلى A، ومنه A ∪ A' = U و A ∩ A' = z. والفرق A − B يحتوي عناصر A التي لا تنتمي إلى B، ويساوي A ∩ B' = A − (A ∩ B). وقانونا دي مورجان: A' ∩ B' = (A ∪ B)' و A' ∪ B' = (A ∩ B)'. ويقال إن الحدثين A و B متنافيان إذا كان A ∩ B = z، وإن عدة أحداث متنافية إذا كانت متنافية مثنى مثنى؛ ومثاله: عند إلقاء حجر نرد، A «عدد فردي» = {1;3;5} و B «عدد زوجي» = {2;4;6} فتقاطعهما z."
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 56,
+   "body": "التجربة العشوائية نتائجها الممكنة معلومة مسبقًا ونتيجتها غير معلومة. وفضاء الإمكانيات U مجموعة النتائج الممكنة وcard(U) عدد عناصرها: 2^م لقطعة النقود م مرة، و6² لنرد مرتين، و3² لكرتين من ثلاث مع الإحلال. والحدث مجموعة جزئية من U، وقد يكون بسيطًا أو أكيدًا (U) أو مستحيلًا (z). والعمليات: التقاطع والاتحاد والمتمم والفرق، و A ∪ A' = U و A ∩ A' = z، وقانونا دي مورجان، والحدثان متنافيان إذا كان تقاطعهما z."
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u3-l1-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التجربة العشوائية هي تجربة:",
+   "source_pages": 50,
+   "options": [
+    "يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بأي نتيجة ستحدث",
+    "يمكن التنبؤ بنتيجتها دائمًا",
+    "لا يمكن تحديد نتائجها إطلاقًا",
+    "نتيجتها واحدة دائمًا"
+   ],
+   "correct_index": 0,
+   "answer": "يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بأي نتيجة ستحدث",
+   "explanation": "تعريف الكتاب (ص50).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "يمكن التنبؤ بنتيجتها دائمًا",
+     "reason": "ليست تجربة عشوائية"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا يمكن تحديد نتائجها إطلاقًا",
+     "reason": "هذا تعريف التجربة الحتمية"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نتيجتها واحدة دائمًا",
+     "reason": "يمكن تحديد النتائج الممكنة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1: أي التجارب الآتية ليست عشوائية؟",
+   "source_pages": 50,
+   "options": [
+    "سحب كرة من كيس به أربع كرات معروفة الألوان",
+    "سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها",
+    "إلقاء حجر نرد غير مغشوش",
+    "إلقاء قطعة نقود"
+   ],
+   "correct_index": 1,
+   "answer": "سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها",
+   "explanation": "الكتاب (ص50): التجربة (b) لأن نتائجها لا تُحدد مسبقًا.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "سحب كرة من كيس به أربع كرات معروفة الألوان",
+     "reason": "نتائجها معلومة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "إلقاء حجر نرد غير مغشوش",
+     "reason": "نتائجها معلومة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "إلقاء قطعة نقود",
+     "reason": "نتائجها معلومة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "فضاء الإمكانيات (univers) هو:",
+   "source_pages": 51,
+   "options": [
+    "نتيجة واحدة",
+    "عدد النتائج",
+    "مجموعة كل النتائج الممكنة للتجربة العشوائية",
+    "مجموعة النتائج المستحيلة"
+   ],
+   "correct_index": 2,
+   "answer": "مجموعة كل النتائج الممكنة للتجربة العشوائية",
+   "explanation": "تعريف الكتاب (ص51).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "نتيجة واحدة",
+     "reason": "نتيجة واحدة ليست الفضاء"
+    },
+    {
+     "option_index": 1,
+     "option_text": "عدد النتائج",
+     "reason": "العدد هو card(U)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مجموعة النتائج المستحيلة",
+     "reason": "النتائج المستحيلة مجموعة جزئية"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء قطعة نقود مرة واحدة فإن card(U) يساوي:",
+   "source_pages": 51,
+   "table": {
+    "headers": [
+     "الرمية الأولى",
+     "الرمية الثانية",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "F",
+      "F",
+      "(F ; F)"
+     ],
+     [
+      "F",
+      "P",
+      "(F ; P)"
+     ],
+     [
+      "P",
+      "F",
+      "(P ; F)"
+     ],
+     [
+      "P",
+      "P",
+      "(P ; P)"
+     ]
+    ]
+   },
+   "options": [
+    "1",
+    "4",
+    "6",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "الكتاب (ص51): U = {F ; P}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "هذه لرميتين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "هذه للنرد"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء قطعة نقود مرتين متتاليتين فإن card(U) يساوي:",
+   "source_pages": 51,
+   "table": {
+    "headers": [
+     "الرمية الأولى",
+     "الرمية الثانية",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "F",
+      "F",
+      "(F ; F)"
+     ],
+     [
+      "F",
+      "P",
+      "(F ; P)"
+     ],
+     [
+      "P",
+      "F",
+      "(P ; F)"
+     ],
+     [
+      "P",
+      "P",
+      "(P ; P)"
+     ]
+    ]
+   },
+   "options": [
+    "4",
+    "2",
+    "6",
+    "8"
+   ],
+   "correct_index": 0,
+   "answer": "4",
+   "explanation": "الكتاب (ص51): 2 × 2 = 4.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "هذه لرمية واحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "هذه للنرد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8",
+     "reason": "هذه لثلاث رميات"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء قطعة نقود ثلاث مرات متتالية فإن card(U) يساوي:",
+   "source_pages": 52,
+   "options": [
+    "9",
+    "8",
+    "6",
+    "4"
+   ],
+   "correct_index": 1,
+   "answer": "8",
+   "explanation": "الكتاب (ص52): 2 × 2 × 2 = 8 = 2³.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "9",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "هذه لرميتين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء قطعة نقود م مرة متتالية فإن card(U) يساوي:",
+   "source_pages": 52,
+   "options": [
+    "م²",
+    "م + 2",
+    "2^م",
+    "2م"
+   ],
+   "correct_index": 2,
+   "answer": "2^م",
+   "explanation": "الكتاب (ص52).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "م²",
+     "reason": "مربع م خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "م + 2",
+     "reason": "جمع خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2م",
+     "reason": "الضرب في م خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء حجر نرد مرة واحدة فإن card(U) يساوي:",
+   "source_pages": 52,
+   "options": [
+    "2",
+    "12",
+    "36",
+    "6"
+   ],
+   "correct_index": 3,
+   "answer": "6",
+   "explanation": "الكتاب (ص52): U = {1 ; 2 ; 3 ; 4 ; 5 ; 6}.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "12",
+     "reason": "هذه لرميتين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "36",
+     "reason": "هذه لقطعة النقود"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عند إلقاء حجر نرد مرتين متتاليتين فإن card(U) يساوي:",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "الرمية الأولى \\ الثانية",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "1",
+      "(1 ; 1)",
+      "(1 ; 2)",
+      "(1 ; 3)",
+      "(1 ; 4)",
+      "(1 ; 5)",
+      "(1 ; 6)"
+     ],
+     [
+      "2",
+      "(2 ; 1)",
+      "(2 ; 2)",
+      "(2 ; 3)",
+      "(2 ; 4)",
+      "(2 ; 5)",
+      "(2 ; 6)"
+     ],
+     [
+      "3",
+      "(3 ; 1)",
+      "(3 ; 2)",
+      "(3 ; 3)",
+      "(3 ; 4)",
+      "(3 ; 5)",
+      "(3 ; 6)"
+     ],
+     [
+      "4",
+      "(4 ; 1)",
+      "(4 ; 2)",
+      "(4 ; 3)",
+      "(4 ; 4)",
+      "(4 ; 5)",
+      "(4 ; 6)"
+     ],
+     [
+      "5",
+      "(5 ; 1)",
+      "(5 ; 2)",
+      "(5 ; 3)",
+      "(5 ; 4)",
+      "(5 ; 5)",
+      "(5 ; 6)"
+     ],
+     [
+      "6",
+      "(6 ; 1)",
+      "(6 ; 2)",
+      "(6 ; 3)",
+      "(6 ; 4)",
+      "(6 ; 5)",
+      "(6 ; 6)"
+     ]
+    ]
+   },
+   "options": [
+    "36",
+    "12",
+    "6",
+    "18"
+   ],
+   "correct_index": 0,
+   "answer": "36",
+   "explanation": "الكتاب (ص52–53): 6 × 6 = 36 = 6².",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "12",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "18",
+     "reason": "هذه لمرة واحدة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 (كيس به R و B و J، سحبان متتاليان مع الإحلال) فإن card(U) يساوي:",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "السحب الأول",
+     "السحب الثاني",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "R",
+      "R",
+      "(R ; R)"
+     ],
+     [
+      "R",
+      "B",
+      "(R ; B)"
+     ],
+     [
+      "R",
+      "J",
+      "(R ; J)"
+     ],
+     [
+      "B",
+      "R",
+      "(B ; R)"
+     ],
+     [
+      "B",
+      "B",
+      "(B ; B)"
+     ],
+     [
+      "B",
+      "J",
+      "(B ; J)"
+     ],
+     [
+      "J",
+      "R",
+      "(J ; R)"
+     ],
+     [
+      "J",
+      "B",
+      "(J ; B)"
+     ],
+     [
+      "J",
+      "J",
+      "(J ; J)"
+     ]
+    ]
+   },
+   "options": [
+    "12",
+    "9",
+    "6",
+    "3"
+   ],
+   "correct_index": 1,
+   "answer": "9",
+   "explanation": "الكتاب (ص53): 3² = 9.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "12",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "عدد الكرات"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "معنى السحب «مع الإحلال» أن:",
+   "source_pages": 53,
+   "options": [
+    "نسحب كرتين معًا",
+    "لا نعيد أي كرة",
+    "نعيد الكرة المسحوبة إلى الكيس قبل السحب التالي",
+    "نحتفظ بالكرة خارج الكيس"
+   ],
+   "correct_index": 2,
+   "answer": "نعيد الكرة المسحوبة إلى الكيس قبل السحب التالي",
+   "explanation": "الكتاب (ص53).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "نسحب كرتين معًا",
+     "reason": "السحب معًا تجربة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "لا نعيد أي كرة",
+     "reason": "هذا بدون إحلال"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نحتفظ بالكرة خارج الكيس",
+     "reason": "هذا السحب بدون إحلال"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الحدث (événement) هو:",
+   "source_pages": 54,
+   "options": [
+    "فضاء الإمكانيات نفسه دائمًا",
+    "عدد عناصر الفضاء",
+    "نتيجة واحدة فقط",
+    "مجموعة جزئية من فضاء الإمكانيات"
+   ],
+   "correct_index": 3,
+   "answer": "مجموعة جزئية من فضاء الإمكانيات",
+   "explanation": "تعريف الكتاب (ص54).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "فضاء الإمكانيات نفسه دائمًا",
+     "reason": "الحدث الأكيد فقط هو الفضاء"
+    },
+    {
+     "option_index": 1,
+     "option_text": "عدد عناصر الفضاء",
+     "reason": "العدد ليس حدثًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "نتيجة واحدة فقط",
+     "reason": "هذا الحدث البسيط فقط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الحدث البسيط (élémentaire) هو:",
+   "source_pages": 54,
+   "options": [
+    "مجموعة جزئية تحتوي عنصرًا واحدًا",
+    "مجموعة تحتوي عنصرين",
+    "فضاء الإمكانيات",
+    "المجموعة الخالية"
+   ],
+   "correct_index": 0,
+   "answer": "مجموعة جزئية تحتوي عنصرًا واحدًا",
+   "explanation": "تعريف الكتاب (ص54).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "مجموعة تحتوي عنصرين",
+     "reason": "ليس شرطًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "فضاء الإمكانيات",
+     "reason": "هذا الحدث الأكيد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "المجموعة الخالية",
+     "reason": "هذا الحدث المستحيل"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الحدث المستحيل:",
+   "source_pages": 54,
+   "options": [
+    "يتحقق دائمًا",
+    "لا يحتوي أي عنصر ويُرمز له بـ z ولا يتحقق أبدًا",
+    "يساوي الفضاء U",
+    "يحتوي عنصرًا واحدًا"
+   ],
+   "correct_index": 1,
+   "answer": "لا يحتوي أي عنصر ويُرمز له بـ z ولا يتحقق أبدًا",
+   "explanation": "تعريف الكتاب (ص54).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يتحقق دائمًا",
+     "reason": "هذا الحدث الأكيد"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يساوي الفضاء U",
+     "reason": "هذا الحدث الأكيد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "يحتوي عنصرًا واحدًا",
+     "reason": "هذا الحدث البسيط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن فضاء الإمكانيات يساوي:",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [
+    "{F، (P;F)}",
+    "{(P;P;F)، (P;P;P)}",
+    "{F، (P;F)، (P;P;F)، (P;P;P)}",
+    "{F، P}"
+   ],
+   "correct_index": 2,
+   "answer": "{F، (P;F)، (P;P;F)، (P;P;P)}",
+   "explanation": "الكتاب (ص54): أربع نتائج.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{F، (P;F)}",
+     "reason": "ناقص نتائج"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{(P;P;F)، (P;P;P)}",
+     "reason": "ناقص نتائج"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{F، P}",
+     "reason": "الفضاء أوسع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن الحدث A «الحصول على وجه مرة واحدة على الأكثر» يساوي:",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [
+    "z",
+    "{F}",
+    "{(P;P;P)}",
+    "U"
+   ],
+   "correct_index": 3,
+   "answer": "U",
+   "explanation": "الكتاب (ص54): A = U.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z",
+     "reason": "أوسع من {F}"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{F}",
+     "reason": "أوسع من نتيجة واحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{(P;P;P)}",
+     "reason": "ليس مستحيلًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن الحدث B «الحصول على وجه مرة واحدة على الأقل» يساوي:",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [
+    "{F، (P;F)، (P;P;F)}",
+    "{F}",
+    "U",
+    "z"
+   ],
+   "correct_index": 0,
+   "answer": "{F، (P;F)، (P;P;F)}",
+   "explanation": "الكتاب (ص54).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "{F}",
+     "reason": "ناقص نتيجتين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "U",
+     "reason": "الحدث (P;P;P) لا يحتوي وجهًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "z",
+     "reason": "ليس مستحيلًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن الحدث C «الحصول على ظهر مرتين على الأقل» يساوي:",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [
+    "z",
+    "{(P;P;F)، (P;P;P)}",
+    "{F، (P;F)}",
+    "U"
+   ],
+   "correct_index": 1,
+   "answer": "{(P;P;F)، (P;P;P)}",
+   "explanation": "الكتاب (ص54).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "z",
+     "reason": "ليس مستحيلًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{F، (P;F)}",
+     "reason": "هاتان النتيجتان فيهما ظهر واحد أو صفر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "U",
+     "reason": "ليس الحدث الأكيد"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن الحدث D «الحصول على وجه مرتين على الأقل» هو:",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [
+    "حدث بعنصر واحد",
+    "حدث بعنصرين",
+    "الحدث المستحيل z",
+    "الحدث الأكيد U"
+   ],
+   "correct_index": 2,
+   "answer": "الحدث المستحيل z",
+   "explanation": "الكتاب (ص54): D = z.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حدث بعنصر واحد",
+     "reason": "ليس بعنصرين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "حدث بعنصرين",
+     "reason": "ليس أكيدًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "الحدث الأكيد U",
+     "reason": "ليس بسيطًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تقاطع الحدثين A و B هو الحدث:",
+   "source_pages": 55,
+   "options": [
+    "الذي يحتوي عناصر A أو B أو كليهما",
+    "الذي يحتوي عناصر A غير الموجودة في B",
+    "الذي لا يحتوي أي عنصر",
+    "الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا"
+   ],
+   "correct_index": 3,
+   "answer": "الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا",
+   "explanation": "تعريف الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الذي يحتوي عناصر A أو B أو كليهما",
+     "reason": "هذا الفرق"
+    },
+    {
+     "option_index": 1,
+     "option_text": "الذي يحتوي عناصر A غير الموجودة في B",
+     "reason": "هذا الحدث المستحيل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الذي لا يحتوي أي عنصر",
+     "reason": "هذا الاتحاد"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "اتحاد الحدثين A و B هو الحدث:",
+   "source_pages": 55,
+   "options": [
+    "الذي يحتوي عناصر الفضاء المنتمية إلى A أو B أو كليهما",
+    "الذي يحتوي العناصر المشتركة فقط",
+    "الذي يحتوي عناصر A فقط",
+    "المجموعة الخالية"
+   ],
+   "correct_index": 0,
+   "answer": "الذي يحتوي عناصر الفضاء المنتمية إلى A أو B أو كليهما",
+   "explanation": "تعريف الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "الذي يحتوي العناصر المشتركة فقط",
+     "reason": "هذا المستحيل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الذي يحتوي عناصر A فقط",
+     "reason": "هذا التقاطع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "المجموعة الخالية",
+     "reason": "هذا الفرق"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "متمم الحدث A (أي A') هو الحدث الذي:",
+   "source_pages": 55,
+   "options": [
+    "يساوي z دائمًا",
+    "يحتوي كل عناصر الفضاء التي لا تنتمي إلى A",
+    "يحتوي عناصر A",
+    "يساوي U دائمًا"
+   ],
+   "correct_index": 1,
+   "answer": "يحتوي كل عناصر الفضاء التي لا تنتمي إلى A",
+   "explanation": "تعريف الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "يساوي z دائمًا",
+     "reason": "ليس U إلا إذا كان A مستحيلًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "يحتوي عناصر A",
+     "reason": "ليس z إلا إذا كان A أكيدًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "يساوي U دائمًا",
+     "reason": "هذا A نفسه"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "أي العلاقات الآتية صحيحة دائمًا؟",
+   "source_pages": 55,
+   "options": [
+    "A ∩ A' = U",
+    "A' = A",
+    "A ∪ A' = U و A ∩ A' = z",
+    "A ∪ A' = z"
+   ],
+   "correct_index": 2,
+   "answer": "A ∪ A' = U و A ∩ A' = z",
+   "explanation": "الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A ∩ A' = U",
+     "reason": "التقاطع يساوي z"
+    },
+    {
+     "option_index": 1,
+     "option_text": "A' = A",
+     "reason": "المتمم يختلف عن A"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A ∪ A' = z",
+     "reason": "الاتحاد يساوي U"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الفرق A − B يساوي:",
+   "source_pages": 55,
+   "options": [
+    "A ∪ B",
+    "A' ∩ B",
+    "B − A",
+    "A ∩ B'"
+   ],
+   "correct_index": 3,
+   "answer": "A ∩ B'",
+   "explanation": "الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A ∪ B",
+     "reason": "هذا اتحاد"
+    },
+    {
+     "option_index": 1,
+     "option_text": "A' ∩ B",
+     "reason": "هذا تقاطع المتمم الأول"
+    },
+    {
+     "option_index": 2,
+     "option_text": "B − A",
+     "reason": "الفرق ليس تبادليًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون دي مورجان الأول هو:",
+   "source_pages": 55,
+   "options": [
+    "A' ∩ B' = (A ∪ B)'",
+    "A' ∩ B' = (A ∩ B)'",
+    "A' ∪ B' = (A ∪ B)'",
+    "A ∩ B = (A ∪ B)'"
+   ],
+   "correct_index": 0,
+   "answer": "A' ∩ B' = (A ∪ B)'",
+   "explanation": "الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "A' ∩ B' = (A ∩ B)'",
+     "reason": "المتمم للتقاطع هو القانون الثاني"
+    },
+    {
+     "option_index": 2,
+     "option_text": "A' ∪ B' = (A ∪ B)'",
+     "reason": "الإشارة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A ∩ B = (A ∪ B)'",
+     "reason": "قانون خاطئ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون دي مورجان الثاني هو:",
+   "source_pages": 55,
+   "options": [
+    "A ∪ B = (A ∩ B)'",
+    "A' ∪ B' = (A ∩ B)'",
+    "A' ∪ B' = (A ∪ B)'",
+    "A' ∩ B' = (A ∩ B)'"
+   ],
+   "correct_index": 1,
+   "answer": "A' ∪ B' = (A ∩ B)'",
+   "explanation": "الكتاب (ص55).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "A ∪ B = (A ∩ B)'",
+     "reason": "قانون خاطئ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "A' ∪ B' = (A ∪ B)'",
+     "reason": "قانون خاطئ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "A' ∩ B' = (A ∩ B)'",
+     "reason": "الإشارة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يقال إن الحدثين A و B متنافيان إذا:",
+   "source_pages": 56,
+   "options": [
+    "كان A = B",
+    "كان A ⊂ B",
+    "كان A ∩ B = z",
+    "كان A ∪ B = U"
+   ],
+   "correct_index": 2,
+   "answer": "كان A ∩ B = z",
+   "explanation": "الكتاب (ص56).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "كان A = B",
+     "reason": "الاحتواء ليس تنافيًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "كان A ⊂ B",
+     "reason": "الاتحاد ليس شرط التنافي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "كان A ∪ B = U",
+     "reason": "التساوي ليس تنافيًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في إلقاء حجر نرد مرة واحدة: A «عدد فردي» و B «عدد زوجي» فإن A ∩ B يساوي:",
+   "source_pages": 56,
+   "options": [
+    "U",
+    "{1 ; 3 ; 5}",
+    "{2 ; 4 ; 6}",
+    "z"
+   ],
+   "correct_index": 3,
+   "answer": "z",
+   "explanation": "الكتاب (ص56): الحدثان متنافيان.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "U",
+     "reason": "ليس أكيدًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "{1 ; 3 ; 5}",
+     "reason": "هذا A"
+    },
+    {
+     "option_index": 2,
+     "option_text": "{2 ; 4 ; 6}",
+     "reason": "هذا B"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التجربة العشوائية يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بنتيجتها.",
+   "source_pages": 50,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص50)."
+  },
+  {
+   "id": "st3fr-u3-l1-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "سحب كرة من كيس بكرات مختلفة دون معرفة ألوانها تجربة عشوائية.",
+   "source_pages": 50,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الكتاب (ص50): هذه التجربة (b) ليست عشوائية."
+  },
+  {
+   "id": "st3fr-u3-l1-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "فضاء الإمكانيات هو مجموعة كل النتائج الممكنة للتجربة.",
+   "source_pages": 51,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص51)."
+  },
+  {
+   "id": "st3fr-u3-l1-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "card(U) عند إلقاء قطعة نقود م مرة يساوي 2م.",
+   "source_pages": 52,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يساوي 2^م (ص52)."
+  },
+  {
+   "id": "st3fr-u3-l1-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "(F ; P) و (P ; F) نتيجتان مختلفتان.",
+   "source_pages": 52,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الترتيب يفرق (ص52)."
+  },
+  {
+   "id": "st3fr-u3-l1-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "card(U) عند إلقاء حجر نرد مرتين يساوي 12.",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "الرمية الأولى \\ الثانية",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "1",
+      "(1 ; 1)",
+      "(1 ; 2)",
+      "(1 ; 3)",
+      "(1 ; 4)",
+      "(1 ; 5)",
+      "(1 ; 6)"
+     ],
+     [
+      "2",
+      "(2 ; 1)",
+      "(2 ; 2)",
+      "(2 ; 3)",
+      "(2 ; 4)",
+      "(2 ; 5)",
+      "(2 ; 6)"
+     ],
+     [
+      "3",
+      "(3 ; 1)",
+      "(3 ; 2)",
+      "(3 ; 3)",
+      "(3 ; 4)",
+      "(3 ; 5)",
+      "(3 ; 6)"
+     ],
+     [
+      "4",
+      "(4 ; 1)",
+      "(4 ; 2)",
+      "(4 ; 3)",
+      "(4 ; 4)",
+      "(4 ; 5)",
+      "(4 ; 6)"
+     ],
+     [
+      "5",
+      "(5 ; 1)",
+      "(5 ; 2)",
+      "(5 ; 3)",
+      "(5 ; 4)",
+      "(5 ; 5)",
+      "(5 ; 6)"
+     ],
+     [
+      "6",
+      "(6 ; 1)",
+      "(6 ; 2)",
+      "(6 ; 3)",
+      "(6 ; 4)",
+      "(6 ; 5)",
+      "(6 ; 6)"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يساوي 36 = 6² (ص53)."
+  },
+  {
+   "id": "st3fr-u3-l1-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إلقاء حجري نرد معًا يعطي نفس فضاء إلقاء نرد واحد مرتين.",
+   "source_pages": 53,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص53)."
+  },
+  {
+   "id": "st3fr-u3-l1-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 2 (ثلاث كرات مع الإحلال) card(U) = 9.",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "السحب الأول",
+     "السحب الثاني",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "R",
+      "R",
+      "(R ; R)"
+     ],
+     [
+      "R",
+      "B",
+      "(R ; B)"
+     ],
+     [
+      "R",
+      "J",
+      "(R ; J)"
+     ],
+     [
+      "B",
+      "R",
+      "(B ; R)"
+     ],
+     [
+      "B",
+      "B",
+      "(B ; B)"
+     ],
+     [
+      "B",
+      "J",
+      "(B ; J)"
+     ],
+     [
+      "J",
+      "R",
+      "(J ; R)"
+     ],
+     [
+      "J",
+      "B",
+      "(J ; B)"
+     ],
+     [
+      "J",
+      "J",
+      "(J ; J)"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "3² = 9 (ص53)."
+  },
+  {
+   "id": "st3fr-u3-l1-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الحدث المستحيل يُرمز له بـ z ولا يتحقق أبدًا.",
+   "source_pages": 54,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص54)."
+  },
+  {
+   "id": "st3fr-u3-l1-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A ∪ A' = z دائمًا.",
+   "source_pages": 55,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "A ∪ A' = U و A ∩ A' = z (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "A − B = A ∩ B'.",
+   "source_pages": 55,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون دي مورجان: A' ∩ B' = (A ∪ B)'.",
+   "source_pages": 55,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "فضاء الإمكانيات هو مجموعة .......... الممكنة للتجربة",
+   "source_pages": 51,
+   "options": [],
+   "answers": [
+    "كل النتائج"
+   ],
+   "explanation": "الكتاب (ص51)."
+  },
+  {
+   "id": "st3fr-u3-l1-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "عدد عناصر فضاء الإمكانيات يُرمز له بـ ..........",
+   "source_pages": 51,
+   "options": [],
+   "answers": [
+    "card(U)"
+   ],
+   "explanation": "الكتاب (ص51)."
+  },
+  {
+   "id": "st3fr-u3-l1-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "card(U) عند إلقاء قطعة نقود ثلاث مرات = ..........",
+   "source_pages": 52,
+   "options": [],
+   "answers": [
+    "8"
+   ],
+   "explanation": "2³ (ص52)."
+  },
+  {
+   "id": "st3fr-u3-l1-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "card(U) عند إلقاء قطعة نقود م مرة = ..........",
+   "source_pages": 52,
+   "options": [],
+   "answers": [
+    "2^م"
+   ],
+   "explanation": "الكتاب (ص52)."
+  },
+  {
+   "id": "st3fr-u3-l1-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "card(U) عند إلقاء حجر نرد مرتين = ..........",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "الرمية الأولى \\ الثانية",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "1",
+      "(1 ; 1)",
+      "(1 ; 2)",
+      "(1 ; 3)",
+      "(1 ; 4)",
+      "(1 ; 5)",
+      "(1 ; 6)"
+     ],
+     [
+      "2",
+      "(2 ; 1)",
+      "(2 ; 2)",
+      "(2 ; 3)",
+      "(2 ; 4)",
+      "(2 ; 5)",
+      "(2 ; 6)"
+     ],
+     [
+      "3",
+      "(3 ; 1)",
+      "(3 ; 2)",
+      "(3 ; 3)",
+      "(3 ; 4)",
+      "(3 ; 5)",
+      "(3 ; 6)"
+     ],
+     [
+      "4",
+      "(4 ; 1)",
+      "(4 ; 2)",
+      "(4 ; 3)",
+      "(4 ; 4)",
+      "(4 ; 5)",
+      "(4 ; 6)"
+     ],
+     [
+      "5",
+      "(5 ; 1)",
+      "(5 ; 2)",
+      "(5 ; 3)",
+      "(5 ; 4)",
+      "(5 ; 5)",
+      "(5 ; 6)"
+     ],
+     [
+      "6",
+      "(6 ; 1)",
+      "(6 ; 2)",
+      "(6 ; 3)",
+      "(6 ; 4)",
+      "(6 ; 5)",
+      "(6 ; 6)"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "36"
+   ],
+   "explanation": "6² (ص53)."
+  },
+  {
+   "id": "st3fr-u3-l1-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 card(U) = ..........",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "السحب الأول",
+     "السحب الثاني",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "R",
+      "R",
+      "(R ; R)"
+     ],
+     [
+      "R",
+      "B",
+      "(R ; B)"
+     ],
+     [
+      "R",
+      "J",
+      "(R ; J)"
+     ],
+     [
+      "B",
+      "R",
+      "(B ; R)"
+     ],
+     [
+      "B",
+      "B",
+      "(B ; B)"
+     ],
+     [
+      "B",
+      "J",
+      "(B ; J)"
+     ],
+     [
+      "J",
+      "R",
+      "(J ; R)"
+     ],
+     [
+      "J",
+      "B",
+      "(J ; B)"
+     ],
+     [
+      "J",
+      "J",
+      "(J ; J)"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "9"
+   ],
+   "explanation": "3² (ص53)."
+  },
+  {
+   "id": "st3fr-u3-l1-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الحدث البسيط مجموعة جزئية تحتوي .......... عنصرًا",
+   "source_pages": 54,
+   "options": [],
+   "answers": [
+    "عنصرًا واحدًا"
+   ],
+   "explanation": "الكتاب (ص54)."
+  },
+  {
+   "id": "st3fr-u3-l1-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "الحدث المستحيل يُرمز له بـ ..........",
+   "source_pages": 54,
+   "options": [],
+   "answers": [
+    "z"
+   ],
+   "explanation": "الكتاب (ص54)."
+  },
+  {
+   "id": "st3fr-u3-l1-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A ∪ A' = ..........",
+   "source_pages": 55,
+   "options": [],
+   "answers": [
+    "U"
+   ],
+   "explanation": "الكتاب (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A ∩ A' = ..........",
+   "source_pages": 55,
+   "options": [],
+   "answers": [
+    "z"
+   ],
+   "explanation": "الكتاب (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "A − B = ..........",
+   "source_pages": 55,
+   "options": [],
+   "answers": [
+    "A ∩ B'"
+   ],
+   "explanation": "الكتاب (ص55)."
+  },
+  {
+   "id": "st3fr-u3-l1-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "يقال إن A و B متنافيان إذا كان ..........",
+   "source_pages": 56,
+   "options": [],
+   "answers": [
+    "A ∩ B = z"
+   ],
+   "explanation": "الكتاب (ص56)."
+  },
+  {
+   "id": "st3fr-u3-l1-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف التجربة العشوائية، وبيّن أي التجارب في مثال 1 عشوائية وأيها ليست، مع السبب.",
+   "source_pages": 50,
+   "options": [],
+   "correct_answer": "التجربة العشوائية تجربة يمكن تحديد كل نتائجها الممكنة مسبقًا لكن لا يمكن التنبؤ بأي نتيجة ستحدث. وفي مثال 1: إلقاء حجر نرد غير مغشوش (a) عشوائية، وإلقاء قطعة نقود (c) عشوائية، وسحب كرة من كيس به أربع كرات معروفة الألوان (d) عشوائية؛ أما (b) سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها فليست عشوائية لأن نتائجها الممكنة لا يمكن تحديدها مسبقًا.",
+   "rubric": [
+    {
+     "criterion": "يمكن تحديد النتائج مسبقًا",
+     "points": 2
+    },
+    {
+     "criterion": "a وc وd عشوائية",
+     "points": 1
+    },
+    {
+     "criterion": "b ليست عشوائية",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|الحكم على التجارب"
+  },
+  {
+   "id": "st3fr-u3-l1-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح معنى فضاء الإمكانيات وcard(U)، ثم اكتب فضاء إلقاء قطعة نقود مرتين وعدد عناصره.",
+   "source_pages": 51,
+   "table": {
+    "headers": [
+     "الرمية الأولى",
+     "الرمية الثانية",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "F",
+      "F",
+      "(F ; F)"
+     ],
+     [
+      "F",
+      "P",
+      "(F ; P)"
+     ],
+     [
+      "P",
+      "F",
+      "(P ; F)"
+     ],
+     [
+      "P",
+      "P",
+      "(P ; P)"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "فضاء الإمكانيات هو مجموعة كل النتائج الممكنة للتجربة ويُرمز له بـ U، وعدد عناصره card(U). وعند إلقاء قطعة نقود مرتين متتاليتين يكون U = {(F ; F) ، (F ; P) ، (P ; F) ، (P ; P)} و card(U) = 2 × 2 = 4 = 2²، مع ملاحظة أن (F ; P) تختلف عن (P ; F) لاختلاف الترتيب.",
+   "rubric": [
+    {
+     "criterion": "U و card(U)",
+     "points": 2
+    },
+    {
+     "criterion": "الأزواج الأربعة",
+     "points": 1
+    },
+    {
+     "criterion": "card = 4",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|الفضاء والعدد"
+  },
+  {
+   "id": "st3fr-u3-l1-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اكتب فضاء إمكانيات إلقاء حجر نرد مرتين، وبيّن عدد عناصره وسبب هذا العدد.",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "الرمية الأولى \\ الثانية",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "1",
+      "(1 ; 1)",
+      "(1 ; 2)",
+      "(1 ; 3)",
+      "(1 ; 4)",
+      "(1 ; 5)",
+      "(1 ; 6)"
+     ],
+     [
+      "2",
+      "(2 ; 1)",
+      "(2 ; 2)",
+      "(2 ; 3)",
+      "(2 ; 4)",
+      "(2 ; 5)",
+      "(2 ; 6)"
+     ],
+     [
+      "3",
+      "(3 ; 1)",
+      "(3 ; 2)",
+      "(3 ; 3)",
+      "(3 ; 4)",
+      "(3 ; 5)",
+      "(3 ; 6)"
+     ],
+     [
+      "4",
+      "(4 ; 1)",
+      "(4 ; 2)",
+      "(4 ; 3)",
+      "(4 ; 4)",
+      "(4 ; 5)",
+      "(4 ; 6)"
+     ],
+     [
+      "5",
+      "(5 ; 1)",
+      "(5 ; 2)",
+      "(5 ; 3)",
+      "(5 ; 4)",
+      "(5 ; 5)",
+      "(5 ; 6)"
+     ],
+     [
+      "6",
+      "(6 ; 1)",
+      "(6 ; 2)",
+      "(6 ; 3)",
+      "(6 ; 4)",
+      "(6 ; 5)",
+      "(6 ; 6)"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "كل نتيجة زوج مرتب (x ; y) حيث x و y من {1 ; 2 ; 3 ; 4 ; 5 ; 6}. فعدد النتائج = 6 × 6 = 36 = 6²، ويمكن تمثيلها بجدول 6×6 أو بشجرة. وإلقاء حجري نرد معًا مرة واحدة يعطي نفس الفضاء.",
+   "rubric": [
+    {
+     "criterion": "أزواج مرتبة",
+     "points": 2
+    },
+    {
+     "criterion": "36 = 6²",
+     "points": 1
+    }
+   ],
+   "explanation": "الفضاء|العدد"
+  },
+  {
+   "id": "st3fr-u3-l1-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 2: كيس به ثلاث كرات R و B و J، نسحب كرتين متتاليتين مع الإحلال. اكتب فضاء الإمكانيات وعدد عناصره، وبيّن معنى الإحلال.",
+   "source_pages": 53,
+   "table": {
+    "headers": [
+     "السحب الأول",
+     "السحب الثاني",
+     "الزوج"
+    ],
+    "rows": [
+     [
+      "R",
+      "R",
+      "(R ; R)"
+     ],
+     [
+      "R",
+      "B",
+      "(R ; B)"
+     ],
+     [
+      "R",
+      "J",
+      "(R ; J)"
+     ],
+     [
+      "B",
+      "R",
+      "(B ; R)"
+     ],
+     [
+      "B",
+      "B",
+      "(B ; B)"
+     ],
+     [
+      "B",
+      "J",
+      "(B ; J)"
+     ],
+     [
+      "J",
+      "R",
+      "(J ; R)"
+     ],
+     [
+      "J",
+      "B",
+      "(J ; B)"
+     ],
+     [
+      "J",
+      "J",
+      "(J ; J)"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "الإحلال يعني إعادة الكرة المسحوبة إلى الكيس قبل السحب التالي، فيمكن أن تتكرر نفس الكرة. والفضاء: {(R;R)، (R;B)، (R;J)، (B;R)، (B;B)، (B;J)، (J;R)، (J;B)، (J;J)} و card(U) = 3² = 9. أما بدون إحلال فلا يمكن أن تتكرر الكرة في السحب الثاني.",
+   "rubric": [
+    {
+     "criterion": "الأزواج التسعة",
+     "points": 2
+    },
+    {
+     "criterion": "9 = 3²",
+     "points": 1
+    },
+    {
+     "criterion": "الإحلال يسمح بالتكرار",
+     "points": 1
+    }
+   ],
+   "explanation": "الفضاء|العدد|الإحلال"
+  },
+  {
+   "id": "st3fr-u3-l1-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 3 (إلقاء قطعة نقود حتى الحصول على وجه مرة وظهر ثلاث مرات): اكتب الفضاء وحدد الأحداث A وB وC وD.",
+   "source_pages": 54,
+   "table": {
+    "headers": [
+     "النتيجة",
+     "عدد الرميات",
+     "وجه (F)",
+     "ظهر (P)"
+    ],
+    "rows": [
+     [
+      "F",
+      "1",
+      "1",
+      "0"
+     ],
+     [
+      "(P ; F)",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "(P ; P ; F)",
+      "3",
+      "1",
+      "2"
+     ],
+     [
+      "(P ; P ; P)",
+      "3",
+      "0",
+      "3"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "الفضاء U = {F ، (P;F) ، (P;P;F) ، (P;P;P)}. والحدث A «وجه مرة واحدة على الأكثر» = U لأنه لا توجد نتيجة بوجهين. والحدث B «وجه مرة واحدة على الأقل» = {F ، (P;F) ، (P;P;F)}. والحدث C «ظهر مرتين على الأقل» = {(P;P;F) ، (P;P;P)}. والحدث D «وجه مرتين على الأقل» = z لأنه حدث مستحيل.",
+   "rubric": [
+    {
+     "criterion": "U بأربع نتائج",
+     "points": 2
+    },
+    {
+     "criterion": "A = U",
+     "points": 1
+    },
+    {
+     "criterion": "D = z",
+     "points": 1
+    }
+   ],
+   "explanation": "الفضاء|الأحداث"
+  },
+  {
+   "id": "st3fr-u3-l1-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح العمليات على الأحداث: التقاطع والاتحاد والمتمم والفرق، مع العلاقتين A ∪ A' = U و A ∩ A' = z.",
+   "source_pages": 55,
+   "options": [],
+   "correct_answer": "تقاطع A و B هو الحدث الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا (تحقق الحدثين). واتحادهما هو الحدث الذي يحتوي عناصر A أو B أو كليهما (تحقق أحدهما على الأقل). ومتمم A هو كل عناصر الفضاء التي لا تنتمي إلى A (عدم تحقق A)، ومنه A ∪ A' = U و A ∩ A' = z. والفرق A − B هو عناصر A التي لا تنتمي إلى B، ويساوي A ∩ B' = A − (A ∩ B).",
+   "rubric": [
+    {
+     "criterion": "التقاطع والاتحاد",
+     "points": 2
+    },
+    {
+     "criterion": "المتمم",
+     "points": 1
+    },
+    {
+     "criterion": "الفرق",
+     "points": 1
+    },
+    {
+     "criterion": "A ∪ A' = U",
+     "points": 1
+    }
+   ],
+   "explanation": "العمليات|العلاقتان"
+  },
+  {
+   "id": "st3fr-u3-l1-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر قانوني دي مورجان واشرح معناهما بكلماتك.",
+   "source_pages": 55,
+   "options": [],
+   "correct_answer": "القانون الأول: A' ∩ B' = (A ∪ B)' ومعناه عدم تحقق أحدهما على الأقل، أي عدم تحقق A وعدم تحقق B معًا. والقانون الثاني: A' ∪ B' = (A ∩ B)' ومعناه عدم تحقق الحدثين معًا في الوقت نفسه، أي تحقق أحدهما على الأكثر.",
+   "rubric": [
+    {
+     "criterion": "A' ∩ B' = (A ∪ B)'",
+     "points": 2
+    },
+    {
+     "criterion": "A' ∪ B' = (A ∩ B)'",
+     "points": 1
+    }
+   ],
+   "explanation": "القانونان|المعنى"
+  },
+  {
+   "id": "st3fr-u3-l1-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف الحدثين المتنافيين، وبيّن بمثال من الكتاب لماذا الحدثان «عدد فردي» و«عدد زوجي» متنافيان.",
+   "source_pages": 56,
+   "options": [],
+   "correct_answer": "الحدثان A و B متنافيان إذا كانت تحقق أحدهما يستلزم عدم تحقق الآخر، أي A ∩ B = z. وعند إلقاء حجر نرد مرة واحدة: A = {1 ; 3 ; 5} و B = {2 ; 4 ; 6}، فتقاطعهما المجموعة الخالية، لذلك لا يمكن أن تتحقق النتيجتان معًا. ويقال إن عدة أحداث متنافية إذا كانت متنافية مثنى مثنى.",
+   "rubric": [
+    {
+     "criterion": "A ∩ B = z",
+     "points": 2
+    },
+    {
+     "criterion": "التقاطع خالٍ في المثال",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|المثال"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u3-l1-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التجربة العشوائية هي تجربة:",
+      "source_pages": 50,
+      "options": [
+       "لا يمكن تحديد نتائجها إطلاقًا",
+       "نتيجتها واحدة دائمًا",
+       "يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بأي نتيجة ستحدث",
+       "يمكن التنبؤ بنتيجتها دائمًا"
+      ],
+      "correct_index": 2,
+      "answer": "يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بأي نتيجة ستحدث",
+      "explanation": "تعريف الكتاب (ص50).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "لا يمكن تحديد نتائجها إطلاقًا",
+        "reason": "هذا تعريف التجربة الحتمية"
+       },
+       {
+        "option_index": 1,
+        "option_text": "نتيجتها واحدة دائمًا",
+        "reason": "يمكن تحديد النتائج الممكنة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يمكن التنبؤ بنتيجتها دائمًا",
+        "reason": "ليست تجربة عشوائية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1: أي التجارب الآتية ليست عشوائية؟",
+      "source_pages": 50,
+      "options": [
+       "سحب كرة من كيس به أربع كرات معروفة الألوان",
+       "سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها",
+       "إلقاء حجر نرد غير مغشوش",
+       "إلقاء قطعة نقود"
+      ],
+      "correct_index": 1,
+      "answer": "سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها",
+      "explanation": "الكتاب (ص50): التجربة (b) لأن نتائجها لا تُحدد مسبقًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "سحب كرة من كيس به أربع كرات معروفة الألوان",
+        "reason": "نتائجها معلومة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "إلقاء حجر نرد غير مغشوش",
+        "reason": "نتائجها معلومة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "إلقاء قطعة نقود",
+        "reason": "نتائجها معلومة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "فضاء الإمكانيات (univers) هو:",
+      "source_pages": 51,
+      "options": [
+       "مجموعة كل النتائج الممكنة للتجربة العشوائية",
+       "مجموعة النتائج المستحيلة",
+       "نتيجة واحدة",
+       "عدد النتائج"
+      ],
+      "correct_index": 0,
+      "answer": "مجموعة كل النتائج الممكنة للتجربة العشوائية",
+      "explanation": "تعريف الكتاب (ص51).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "مجموعة النتائج المستحيلة",
+        "reason": "النتائج المستحيلة مجموعة جزئية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "نتيجة واحدة",
+        "reason": "نتيجة واحدة ليست الفضاء"
+       },
+       {
+        "option_index": 3,
+        "option_text": "عدد النتائج",
+        "reason": "العدد هو card(U)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء قطعة نقود مرة واحدة فإن card(U) يساوي:",
+      "source_pages": 51,
+      "table": {
+       "headers": [
+        "الرمية الأولى",
+        "الرمية الثانية",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "F",
+         "F",
+         "(F ; F)"
+        ],
+        [
+         "F",
+         "P",
+         "(F ; P)"
+        ],
+        [
+         "P",
+         "F",
+         "(P ; F)"
+        ],
+        [
+         "P",
+         "P",
+         "(P ; P)"
+        ]
+       ]
+      },
+      "options": [
+       "2",
+       "1",
+       "4",
+       "6"
+      ],
+      "correct_index": 0,
+      "answer": "2",
+      "explanation": "الكتاب (ص51): U = {F ; P}.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "هذه لرميتين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "هذه للنرد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء قطعة نقود مرتين متتاليتين فإن card(U) يساوي:",
+      "source_pages": 51,
+      "table": {
+       "headers": [
+        "الرمية الأولى",
+        "الرمية الثانية",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "F",
+         "F",
+         "(F ; F)"
+        ],
+        [
+         "F",
+         "P",
+         "(F ; P)"
+        ],
+        [
+         "P",
+         "F",
+         "(P ; F)"
+        ],
+        [
+         "P",
+         "P",
+         "(P ; P)"
+        ]
+       ]
+      },
+      "options": [
+       "4",
+       "2",
+       "6",
+       "8"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "الكتاب (ص51): 2 × 2 = 4.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "هذه لرمية واحدة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6",
+        "reason": "هذه للنرد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "8",
+        "reason": "هذه لثلاث رميات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء قطعة نقود ثلاث مرات متتالية فإن card(U) يساوي:",
+      "source_pages": 52,
+      "options": [
+       "9",
+       "8",
+       "6",
+       "4"
+      ],
+      "correct_index": 1,
+      "answer": "8",
+      "explanation": "الكتاب (ص52): 2 × 2 × 2 = 8 = 2³.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "9",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6",
+        "reason": "هذه لرميتين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء قطعة نقود م مرة متتالية فإن card(U) يساوي:",
+      "source_pages": 52,
+      "options": [
+       "2م",
+       "م²",
+       "م + 2",
+       "2^م"
+      ],
+      "correct_index": 3,
+      "answer": "2^م",
+      "explanation": "الكتاب (ص52).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2م",
+        "reason": "الضرب في م خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "م²",
+        "reason": "مربع م خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "م + 2",
+        "reason": "جمع خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء حجر نرد مرة واحدة فإن card(U) يساوي:",
+      "source_pages": 52,
+      "options": [
+       "36",
+       "6",
+       "2",
+       "12"
+      ],
+      "correct_index": 1,
+      "answer": "6",
+      "explanation": "الكتاب (ص52): U = {1 ; 2 ; 3 ; 4 ; 5 ; 6}.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "36",
+        "reason": "هذه لقطعة النقود"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "هذه لرميتين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عند إلقاء حجر نرد مرتين متتاليتين فإن card(U) يساوي:",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "الرمية الأولى \\ الثانية",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "1",
+         "(1 ; 1)",
+         "(1 ; 2)",
+         "(1 ; 3)",
+         "(1 ; 4)",
+         "(1 ; 5)",
+         "(1 ; 6)"
+        ],
+        [
+         "2",
+         "(2 ; 1)",
+         "(2 ; 2)",
+         "(2 ; 3)",
+         "(2 ; 4)",
+         "(2 ; 5)",
+         "(2 ; 6)"
+        ],
+        [
+         "3",
+         "(3 ; 1)",
+         "(3 ; 2)",
+         "(3 ; 3)",
+         "(3 ; 4)",
+         "(3 ; 5)",
+         "(3 ; 6)"
+        ],
+        [
+         "4",
+         "(4 ; 1)",
+         "(4 ; 2)",
+         "(4 ; 3)",
+         "(4 ; 4)",
+         "(4 ; 5)",
+         "(4 ; 6)"
+        ],
+        [
+         "5",
+         "(5 ; 1)",
+         "(5 ; 2)",
+         "(5 ; 3)",
+         "(5 ; 4)",
+         "(5 ; 5)",
+         "(5 ; 6)"
+        ],
+        [
+         "6",
+         "(6 ; 1)",
+         "(6 ; 2)",
+         "(6 ; 3)",
+         "(6 ; 4)",
+         "(6 ; 5)",
+         "(6 ; 6)"
+        ]
+       ]
+      },
+      "options": [
+       "6",
+       "18",
+       "36",
+       "12"
+      ],
+      "correct_index": 2,
+      "answer": "36",
+      "explanation": "الكتاب (ص52–53): 6 × 6 = 36 = 6².",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "18",
+        "reason": "هذه لمرة واحدة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 (كيس به R و B و J، سحبان متتاليان مع الإحلال) فإن card(U) يساوي:",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "السحب الأول",
+        "السحب الثاني",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "R",
+         "R",
+         "(R ; R)"
+        ],
+        [
+         "R",
+         "B",
+         "(R ; B)"
+        ],
+        [
+         "R",
+         "J",
+         "(R ; J)"
+        ],
+        [
+         "B",
+         "R",
+         "(B ; R)"
+        ],
+        [
+         "B",
+         "B",
+         "(B ; B)"
+        ],
+        [
+         "B",
+         "J",
+         "(B ; J)"
+        ],
+        [
+         "J",
+         "R",
+         "(J ; R)"
+        ],
+        [
+         "J",
+         "B",
+         "(J ; B)"
+        ],
+        [
+         "J",
+         "J",
+         "(J ; J)"
+        ]
+       ]
+      },
+      "options": [
+       "9",
+       "6",
+       "3",
+       "12"
+      ],
+      "correct_index": 0,
+      "answer": "9",
+      "explanation": "الكتاب (ص53): 3² = 9.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "6",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "عدد الكرات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "12",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "معنى السحب «مع الإحلال» أن:",
+      "source_pages": 53,
+      "options": [
+       "نحتفظ بالكرة خارج الكيس",
+       "نسحب كرتين معًا",
+       "لا نعيد أي كرة",
+       "نعيد الكرة المسحوبة إلى الكيس قبل السحب التالي"
+      ],
+      "correct_index": 3,
+      "answer": "نعيد الكرة المسحوبة إلى الكيس قبل السحب التالي",
+      "explanation": "الكتاب (ص53).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "نحتفظ بالكرة خارج الكيس",
+        "reason": "هذا السحب بدون إحلال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "نسحب كرتين معًا",
+        "reason": "السحب معًا تجربة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لا نعيد أي كرة",
+        "reason": "هذا بدون إحلال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الحدث (événement) هو:",
+      "source_pages": 54,
+      "options": [
+       "فضاء الإمكانيات نفسه دائمًا",
+       "عدد عناصر الفضاء",
+       "نتيجة واحدة فقط",
+       "مجموعة جزئية من فضاء الإمكانيات"
+      ],
+      "correct_index": 3,
+      "answer": "مجموعة جزئية من فضاء الإمكانيات",
+      "explanation": "تعريف الكتاب (ص54).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "فضاء الإمكانيات نفسه دائمًا",
+        "reason": "الحدث الأكيد فقط هو الفضاء"
+       },
+       {
+        "option_index": 1,
+        "option_text": "عدد عناصر الفضاء",
+        "reason": "العدد ليس حدثًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "نتيجة واحدة فقط",
+        "reason": "هذا الحدث البسيط فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الحدث البسيط (élémentaire) هو:",
+      "source_pages": 54,
+      "options": [
+       "مجموعة تحتوي عنصرين",
+       "فضاء الإمكانيات",
+       "المجموعة الخالية",
+       "مجموعة جزئية تحتوي عنصرًا واحدًا"
+      ],
+      "correct_index": 3,
+      "answer": "مجموعة جزئية تحتوي عنصرًا واحدًا",
+      "explanation": "تعريف الكتاب (ص54).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مجموعة تحتوي عنصرين",
+        "reason": "ليس شرطًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "فضاء الإمكانيات",
+        "reason": "هذا الحدث الأكيد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "المجموعة الخالية",
+        "reason": "هذا الحدث المستحيل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الحدث المستحيل:",
+      "source_pages": 54,
+      "options": [
+       "لا يحتوي أي عنصر ويُرمز له بـ z ولا يتحقق أبدًا",
+       "يساوي الفضاء U",
+       "يحتوي عنصرًا واحدًا",
+       "يتحقق دائمًا"
+      ],
+      "correct_index": 0,
+      "answer": "لا يحتوي أي عنصر ويُرمز له بـ z ولا يتحقق أبدًا",
+      "explanation": "تعريف الكتاب (ص54).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "يساوي الفضاء U",
+        "reason": "هذا الحدث الأكيد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "يحتوي عنصرًا واحدًا",
+        "reason": "هذا الحدث البسيط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يتحقق دائمًا",
+        "reason": "هذا الحدث الأكيد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن فضاء الإمكانيات يساوي:",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [
+       "{F، (P;F)، (P;P;F)، (P;P;P)}",
+       "{F، P}",
+       "{F، (P;F)}",
+       "{(P;P;F)، (P;P;P)}"
+      ],
+      "correct_index": 0,
+      "answer": "{F، (P;F)، (P;P;F)، (P;P;P)}",
+      "explanation": "الكتاب (ص54): أربع نتائج.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "{F، P}",
+        "reason": "الفضاء أوسع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{F، (P;F)}",
+        "reason": "ناقص نتائج"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{(P;P;F)، (P;P;P)}",
+        "reason": "ناقص نتائج"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن الحدث A «الحصول على وجه مرة واحدة على الأكثر» يساوي:",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [
+       "{(P;P;P)}",
+       "U",
+       "z",
+       "{F}"
+      ],
+      "correct_index": 1,
+      "answer": "U",
+      "explanation": "الكتاب (ص54): A = U.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{(P;P;P)}",
+        "reason": "ليس مستحيلًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z",
+        "reason": "أوسع من {F}"
+       },
+       {
+        "option_index": 3,
+        "option_text": "{F}",
+        "reason": "أوسع من نتيجة واحدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن الحدث B «الحصول على وجه مرة واحدة على الأقل» يساوي:",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [
+       "{F}",
+       "U",
+       "z",
+       "{F، (P;F)، (P;P;F)}"
+      ],
+      "correct_index": 3,
+      "answer": "{F، (P;F)، (P;P;F)}",
+      "explanation": "الكتاب (ص54).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{F}",
+        "reason": "ناقص نتيجتين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "U",
+        "reason": "الحدث (P;P;P) لا يحتوي وجهًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z",
+        "reason": "ليس مستحيلًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن الحدث C «الحصول على ظهر مرتين على الأقل» يساوي:",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [
+       "{F، (P;F)}",
+       "U",
+       "z",
+       "{(P;P;F)، (P;P;P)}"
+      ],
+      "correct_index": 3,
+      "answer": "{(P;P;F)، (P;P;P)}",
+      "explanation": "الكتاب (ص54).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{F، (P;F)}",
+        "reason": "هاتان النتيجتان فيهما ظهر واحد أو صفر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "U",
+        "reason": "ليس الحدث الأكيد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z",
+        "reason": "ليس مستحيلًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن الحدث D «الحصول على وجه مرتين على الأقل» هو:",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [
+       "حدث بعنصرين",
+       "الحدث المستحيل z",
+       "الحدث الأكيد U",
+       "حدث بعنصر واحد"
+      ],
+      "correct_index": 1,
+      "answer": "الحدث المستحيل z",
+      "explanation": "الكتاب (ص54): D = z.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "حدث بعنصرين",
+        "reason": "ليس أكيدًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الحدث الأكيد U",
+        "reason": "ليس بسيطًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حدث بعنصر واحد",
+        "reason": "ليس بعنصرين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تقاطع الحدثين A و B هو الحدث:",
+      "source_pages": 55,
+      "options": [
+       "الذي لا يحتوي أي عنصر",
+       "الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا",
+       "الذي يحتوي عناصر A أو B أو كليهما",
+       "الذي يحتوي عناصر A غير الموجودة في B"
+      ],
+      "correct_index": 1,
+      "answer": "الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا",
+      "explanation": "تعريف الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الذي لا يحتوي أي عنصر",
+        "reason": "هذا الاتحاد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الذي يحتوي عناصر A أو B أو كليهما",
+        "reason": "هذا الفرق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "الذي يحتوي عناصر A غير الموجودة في B",
+        "reason": "هذا الحدث المستحيل"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "اتحاد الحدثين A و B هو الحدث:",
+      "source_pages": 55,
+      "options": [
+       "الذي يحتوي عناصر A فقط",
+       "المجموعة الخالية",
+       "الذي يحتوي عناصر الفضاء المنتمية إلى A أو B أو كليهما",
+       "الذي يحتوي العناصر المشتركة فقط"
+      ],
+      "correct_index": 2,
+      "answer": "الذي يحتوي عناصر الفضاء المنتمية إلى A أو B أو كليهما",
+      "explanation": "تعريف الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الذي يحتوي عناصر A فقط",
+        "reason": "هذا التقاطع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "المجموعة الخالية",
+        "reason": "هذا الفرق"
+       },
+       {
+        "option_index": 3,
+        "option_text": "الذي يحتوي العناصر المشتركة فقط",
+        "reason": "هذا المستحيل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "متمم الحدث A (أي A') هو الحدث الذي:",
+      "source_pages": 55,
+      "options": [
+       "يساوي U دائمًا",
+       "يساوي z دائمًا",
+       "يحتوي كل عناصر الفضاء التي لا تنتمي إلى A",
+       "يحتوي عناصر A"
+      ],
+      "correct_index": 2,
+      "answer": "يحتوي كل عناصر الفضاء التي لا تنتمي إلى A",
+      "explanation": "تعريف الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "يساوي U دائمًا",
+        "reason": "هذا A نفسه"
+       },
+       {
+        "option_index": 1,
+        "option_text": "يساوي z دائمًا",
+        "reason": "ليس U إلا إذا كان A مستحيلًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "يحتوي عناصر A",
+        "reason": "ليس z إلا إذا كان A أكيدًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "أي العلاقات الآتية صحيحة دائمًا؟",
+      "source_pages": 55,
+      "options": [
+       "A ∪ A' = z",
+       "A ∩ A' = U",
+       "A' = A",
+       "A ∪ A' = U و A ∩ A' = z"
+      ],
+      "correct_index": 3,
+      "answer": "A ∪ A' = U و A ∩ A' = z",
+      "explanation": "الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A ∪ A' = z",
+        "reason": "الاتحاد يساوي U"
+       },
+       {
+        "option_index": 1,
+        "option_text": "A ∩ A' = U",
+        "reason": "التقاطع يساوي z"
+       },
+       {
+        "option_index": 2,
+        "option_text": "A' = A",
+        "reason": "المتمم يختلف عن A"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الفرق A − B يساوي:",
+      "source_pages": 55,
+      "options": [
+       "A ∩ B'",
+       "A ∪ B",
+       "A' ∩ B",
+       "B − A"
+      ],
+      "correct_index": 0,
+      "answer": "A ∩ B'",
+      "explanation": "الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "A ∪ B",
+        "reason": "هذا اتحاد"
+       },
+       {
+        "option_index": 2,
+        "option_text": "A' ∩ B",
+        "reason": "هذا تقاطع المتمم الأول"
+       },
+       {
+        "option_index": 3,
+        "option_text": "B − A",
+        "reason": "الفرق ليس تبادليًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون دي مورجان الأول هو:",
+      "source_pages": 55,
+      "options": [
+       "A' ∩ B' = (A ∩ B)'",
+       "A' ∪ B' = (A ∪ B)'",
+       "A ∩ B = (A ∪ B)'",
+       "A' ∩ B' = (A ∪ B)'"
+      ],
+      "correct_index": 3,
+      "answer": "A' ∩ B' = (A ∪ B)'",
+      "explanation": "الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A' ∩ B' = (A ∩ B)'",
+        "reason": "المتمم للتقاطع هو القانون الثاني"
+       },
+       {
+        "option_index": 1,
+        "option_text": "A' ∪ B' = (A ∪ B)'",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "A ∩ B = (A ∪ B)'",
+        "reason": "قانون خاطئ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون دي مورجان الثاني هو:",
+      "source_pages": 55,
+      "options": [
+       "A' ∩ B' = (A ∩ B)'",
+       "A ∪ B = (A ∩ B)'",
+       "A' ∪ B' = (A ∩ B)'",
+       "A' ∪ B' = (A ∪ B)'"
+      ],
+      "correct_index": 2,
+      "answer": "A' ∪ B' = (A ∩ B)'",
+      "explanation": "الكتاب (ص55).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "A' ∩ B' = (A ∩ B)'",
+        "reason": "الإشارة خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "A ∪ B = (A ∩ B)'",
+        "reason": "قانون خاطئ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "A' ∪ B' = (A ∪ B)'",
+        "reason": "قانون خاطئ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يقال إن الحدثين A و B متنافيان إذا:",
+      "source_pages": 56,
+      "options": [
+       "كان A ⊂ B",
+       "كان A ∩ B = z",
+       "كان A ∪ B = U",
+       "كان A = B"
+      ],
+      "correct_index": 1,
+      "answer": "كان A ∩ B = z",
+      "explanation": "الكتاب (ص56).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "كان A ⊂ B",
+        "reason": "الاتحاد ليس شرط التنافي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "كان A ∪ B = U",
+        "reason": "التساوي ليس تنافيًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "كان A = B",
+        "reason": "الاحتواء ليس تنافيًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في إلقاء حجر نرد مرة واحدة: A «عدد فردي» و B «عدد زوجي» فإن A ∩ B يساوي:",
+      "source_pages": 56,
+      "options": [
+       "U",
+       "{1 ; 3 ; 5}",
+       "{2 ; 4 ; 6}",
+       "z"
+      ],
+      "correct_index": 3,
+      "answer": "z",
+      "explanation": "الكتاب (ص56): الحدثان متنافيان.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "U",
+        "reason": "ليس أكيدًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{1 ; 3 ; 5}",
+        "reason": "هذا A"
+       },
+       {
+        "option_index": 2,
+        "option_text": "{2 ; 4 ; 6}",
+        "reason": "هذا B"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التجربة العشوائية يمكن تحديد كل نتائجها الممكنة مسبقًا ولا يمكن التنبؤ بنتيجتها.",
+      "source_pages": 50,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص50)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "سحب كرة من كيس بكرات مختلفة دون معرفة ألوانها تجربة عشوائية.",
+      "source_pages": 50,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الكتاب (ص50): هذه التجربة (b) ليست عشوائية."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "فضاء الإمكانيات هو مجموعة كل النتائج الممكنة للتجربة.",
+      "source_pages": 51,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص51)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "card(U) عند إلقاء قطعة نقود م مرة يساوي 2م.",
+      "source_pages": 52,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يساوي 2^م (ص52)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "(F ; P) و (P ; F) نتيجتان مختلفتان.",
+      "source_pages": 52,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الترتيب يفرق (ص52)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "card(U) عند إلقاء حجر نرد مرتين يساوي 12.",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "الرمية الأولى \\ الثانية",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "1",
+         "(1 ; 1)",
+         "(1 ; 2)",
+         "(1 ; 3)",
+         "(1 ; 4)",
+         "(1 ; 5)",
+         "(1 ; 6)"
+        ],
+        [
+         "2",
+         "(2 ; 1)",
+         "(2 ; 2)",
+         "(2 ; 3)",
+         "(2 ; 4)",
+         "(2 ; 5)",
+         "(2 ; 6)"
+        ],
+        [
+         "3",
+         "(3 ; 1)",
+         "(3 ; 2)",
+         "(3 ; 3)",
+         "(3 ; 4)",
+         "(3 ; 5)",
+         "(3 ; 6)"
+        ],
+        [
+         "4",
+         "(4 ; 1)",
+         "(4 ; 2)",
+         "(4 ; 3)",
+         "(4 ; 4)",
+         "(4 ; 5)",
+         "(4 ; 6)"
+        ],
+        [
+         "5",
+         "(5 ; 1)",
+         "(5 ; 2)",
+         "(5 ; 3)",
+         "(5 ; 4)",
+         "(5 ; 5)",
+         "(5 ; 6)"
+        ],
+        [
+         "6",
+         "(6 ; 1)",
+         "(6 ; 2)",
+         "(6 ; 3)",
+         "(6 ; 4)",
+         "(6 ; 5)",
+         "(6 ; 6)"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يساوي 36 = 6² (ص53)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إلقاء حجري نرد معًا يعطي نفس فضاء إلقاء نرد واحد مرتين.",
+      "source_pages": 53,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص53)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 2 (ثلاث كرات مع الإحلال) card(U) = 9.",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "السحب الأول",
+        "السحب الثاني",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "R",
+         "R",
+         "(R ; R)"
+        ],
+        [
+         "R",
+         "B",
+         "(R ; B)"
+        ],
+        [
+         "R",
+         "J",
+         "(R ; J)"
+        ],
+        [
+         "B",
+         "R",
+         "(B ; R)"
+        ],
+        [
+         "B",
+         "B",
+         "(B ; B)"
+        ],
+        [
+         "B",
+         "J",
+         "(B ; J)"
+        ],
+        [
+         "J",
+         "R",
+         "(J ; R)"
+        ],
+        [
+         "J",
+         "B",
+         "(J ; B)"
+        ],
+        [
+         "J",
+         "J",
+         "(J ; J)"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "3² = 9 (ص53)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الحدث المستحيل يُرمز له بـ z ولا يتحقق أبدًا.",
+      "source_pages": 54,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص54)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A ∪ A' = z دائمًا.",
+      "source_pages": 55,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "A ∪ A' = U و A ∩ A' = z (ص55)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "A − B = A ∩ B'.",
+      "source_pages": 55,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص55)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون دي مورجان: A' ∩ B' = (A ∪ B)'.",
+      "source_pages": 55,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص55)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "فضاء الإمكانيات هو مجموعة .......... الممكنة للتجربة",
+      "source_pages": 51,
+      "options": [],
+      "answers": [
+       "كل النتائج"
+      ],
+      "explanation": "الكتاب (ص51)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "عدد عناصر فضاء الإمكانيات يُرمز له بـ ..........",
+      "source_pages": 51,
+      "options": [],
+      "answers": [
+       "card(U)"
+      ],
+      "explanation": "الكتاب (ص51)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "card(U) عند إلقاء قطعة نقود ثلاث مرات = ..........",
+      "source_pages": 52,
+      "options": [],
+      "answers": [
+       "8"
+      ],
+      "explanation": "2³ (ص52)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "card(U) عند إلقاء قطعة نقود م مرة = ..........",
+      "source_pages": 52,
+      "options": [],
+      "answers": [
+       "2^م"
+      ],
+      "explanation": "الكتاب (ص52)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "card(U) عند إلقاء حجر نرد مرتين = ..........",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "الرمية الأولى \\ الثانية",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "1",
+         "(1 ; 1)",
+         "(1 ; 2)",
+         "(1 ; 3)",
+         "(1 ; 4)",
+         "(1 ; 5)",
+         "(1 ; 6)"
+        ],
+        [
+         "2",
+         "(2 ; 1)",
+         "(2 ; 2)",
+         "(2 ; 3)",
+         "(2 ; 4)",
+         "(2 ; 5)",
+         "(2 ; 6)"
+        ],
+        [
+         "3",
+         "(3 ; 1)",
+         "(3 ; 2)",
+         "(3 ; 3)",
+         "(3 ; 4)",
+         "(3 ; 5)",
+         "(3 ; 6)"
+        ],
+        [
+         "4",
+         "(4 ; 1)",
+         "(4 ; 2)",
+         "(4 ; 3)",
+         "(4 ; 4)",
+         "(4 ; 5)",
+         "(4 ; 6)"
+        ],
+        [
+         "5",
+         "(5 ; 1)",
+         "(5 ; 2)",
+         "(5 ; 3)",
+         "(5 ; 4)",
+         "(5 ; 5)",
+         "(5 ; 6)"
+        ],
+        [
+         "6",
+         "(6 ; 1)",
+         "(6 ; 2)",
+         "(6 ; 3)",
+         "(6 ; 4)",
+         "(6 ; 5)",
+         "(6 ; 6)"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "36"
+      ],
+      "explanation": "6² (ص53)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 card(U) = ..........",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "السحب الأول",
+        "السحب الثاني",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "R",
+         "R",
+         "(R ; R)"
+        ],
+        [
+         "R",
+         "B",
+         "(R ; B)"
+        ],
+        [
+         "R",
+         "J",
+         "(R ; J)"
+        ],
+        [
+         "B",
+         "R",
+         "(B ; R)"
+        ],
+        [
+         "B",
+         "B",
+         "(B ; B)"
+        ],
+        [
+         "B",
+         "J",
+         "(B ; J)"
+        ],
+        [
+         "J",
+         "R",
+         "(J ; R)"
+        ],
+        [
+         "J",
+         "B",
+         "(J ; B)"
+        ],
+        [
+         "J",
+         "J",
+         "(J ; J)"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "9"
+      ],
+      "explanation": "3² (ص53)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الحدث البسيط مجموعة جزئية تحتوي .......... عنصرًا",
+      "source_pages": 54,
+      "options": [],
+      "answers": [
+       "عنصرًا واحدًا"
+      ],
+      "explanation": "الكتاب (ص54)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "الحدث المستحيل يُرمز له بـ ..........",
+      "source_pages": 54,
+      "options": [],
+      "answers": [
+       "z"
+      ],
+      "explanation": "الكتاب (ص54)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A ∪ A' = ..........",
+      "source_pages": 55,
+      "options": [],
+      "answers": [
+       "U"
+      ],
+      "explanation": "الكتاب (ص55)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A ∩ A' = ..........",
+      "source_pages": 55,
+      "options": [],
+      "answers": [
+       "z"
+      ],
+      "explanation": "الكتاب (ص55)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l1-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l1-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "A − B = ..........",
+      "source_pages": 55,
+      "options": [],
+      "answers": [
+       "A ∩ B'"
+      ],
+      "explanation": "الكتاب (ص55)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "يقال إن A و B متنافيان إذا كان ..........",
+      "source_pages": 56,
+      "options": [],
+      "answers": [
+       "A ∩ B = z"
+      ],
+      "explanation": "الكتاب (ص56)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف التجربة العشوائية، وبيّن أي التجارب في مثال 1 عشوائية وأيها ليست، مع السبب.",
+      "source_pages": 50,
+      "options": [],
+      "correct_answer": "التجربة العشوائية تجربة يمكن تحديد كل نتائجها الممكنة مسبقًا لكن لا يمكن التنبؤ بأي نتيجة ستحدث. وفي مثال 1: إلقاء حجر نرد غير مغشوش (a) عشوائية، وإلقاء قطعة نقود (c) عشوائية، وسحب كرة من كيس به أربع كرات معروفة الألوان (d) عشوائية؛ أما (b) سحب كرة من كيس به كرات مختلفة دون معرفة ألوانها فليست عشوائية لأن نتائجها الممكنة لا يمكن تحديدها مسبقًا.",
+      "rubric": [
+       {
+        "criterion": "يمكن تحديد النتائج مسبقًا",
+        "points": 2
+       },
+       {
+        "criterion": "a وc وd عشوائية",
+        "points": 1
+       },
+       {
+        "criterion": "b ليست عشوائية",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|الحكم على التجارب"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح معنى فضاء الإمكانيات وcard(U)، ثم اكتب فضاء إلقاء قطعة نقود مرتين وعدد عناصره.",
+      "source_pages": 51,
+      "table": {
+       "headers": [
+        "الرمية الأولى",
+        "الرمية الثانية",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "F",
+         "F",
+         "(F ; F)"
+        ],
+        [
+         "F",
+         "P",
+         "(F ; P)"
+        ],
+        [
+         "P",
+         "F",
+         "(P ; F)"
+        ],
+        [
+         "P",
+         "P",
+         "(P ; P)"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "فضاء الإمكانيات هو مجموعة كل النتائج الممكنة للتجربة ويُرمز له بـ U، وعدد عناصره card(U). وعند إلقاء قطعة نقود مرتين متتاليتين يكون U = {(F ; F) ، (F ; P) ، (P ; F) ، (P ; P)} و card(U) = 2 × 2 = 4 = 2²، مع ملاحظة أن (F ; P) تختلف عن (P ; F) لاختلاف الترتيب.",
+      "rubric": [
+       {
+        "criterion": "U و card(U)",
+        "points": 2
+       },
+       {
+        "criterion": "الأزواج الأربعة",
+        "points": 1
+       },
+       {
+        "criterion": "card = 4",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|الفضاء والعدد"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اكتب فضاء إمكانيات إلقاء حجر نرد مرتين، وبيّن عدد عناصره وسبب هذا العدد.",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "الرمية الأولى \\ الثانية",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "1",
+         "(1 ; 1)",
+         "(1 ; 2)",
+         "(1 ; 3)",
+         "(1 ; 4)",
+         "(1 ; 5)",
+         "(1 ; 6)"
+        ],
+        [
+         "2",
+         "(2 ; 1)",
+         "(2 ; 2)",
+         "(2 ; 3)",
+         "(2 ; 4)",
+         "(2 ; 5)",
+         "(2 ; 6)"
+        ],
+        [
+         "3",
+         "(3 ; 1)",
+         "(3 ; 2)",
+         "(3 ; 3)",
+         "(3 ; 4)",
+         "(3 ; 5)",
+         "(3 ; 6)"
+        ],
+        [
+         "4",
+         "(4 ; 1)",
+         "(4 ; 2)",
+         "(4 ; 3)",
+         "(4 ; 4)",
+         "(4 ; 5)",
+         "(4 ; 6)"
+        ],
+        [
+         "5",
+         "(5 ; 1)",
+         "(5 ; 2)",
+         "(5 ; 3)",
+         "(5 ; 4)",
+         "(5 ; 5)",
+         "(5 ; 6)"
+        ],
+        [
+         "6",
+         "(6 ; 1)",
+         "(6 ; 2)",
+         "(6 ; 3)",
+         "(6 ; 4)",
+         "(6 ; 5)",
+         "(6 ; 6)"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "كل نتيجة زوج مرتب (x ; y) حيث x و y من {1 ; 2 ; 3 ; 4 ; 5 ; 6}. فعدد النتائج = 6 × 6 = 36 = 6²، ويمكن تمثيلها بجدول 6×6 أو بشجرة. وإلقاء حجري نرد معًا مرة واحدة يعطي نفس الفضاء.",
+      "rubric": [
+       {
+        "criterion": "أزواج مرتبة",
+        "points": 2
+       },
+       {
+        "criterion": "36 = 6²",
+        "points": 1
+       }
+      ],
+      "explanation": "الفضاء|العدد"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 2: كيس به ثلاث كرات R و B و J، نسحب كرتين متتاليتين مع الإحلال. اكتب فضاء الإمكانيات وعدد عناصره، وبيّن معنى الإحلال.",
+      "source_pages": 53,
+      "table": {
+       "headers": [
+        "السحب الأول",
+        "السحب الثاني",
+        "الزوج"
+       ],
+       "rows": [
+        [
+         "R",
+         "R",
+         "(R ; R)"
+        ],
+        [
+         "R",
+         "B",
+         "(R ; B)"
+        ],
+        [
+         "R",
+         "J",
+         "(R ; J)"
+        ],
+        [
+         "B",
+         "R",
+         "(B ; R)"
+        ],
+        [
+         "B",
+         "B",
+         "(B ; B)"
+        ],
+        [
+         "B",
+         "J",
+         "(B ; J)"
+        ],
+        [
+         "J",
+         "R",
+         "(J ; R)"
+        ],
+        [
+         "J",
+         "B",
+         "(J ; B)"
+        ],
+        [
+         "J",
+         "J",
+         "(J ; J)"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "الإحلال يعني إعادة الكرة المسحوبة إلى الكيس قبل السحب التالي، فيمكن أن تتكرر نفس الكرة. والفضاء: {(R;R)، (R;B)، (R;J)، (B;R)، (B;B)، (B;J)، (J;R)، (J;B)، (J;J)} و card(U) = 3² = 9. أما بدون إحلال فلا يمكن أن تتكرر الكرة في السحب الثاني.",
+      "rubric": [
+       {
+        "criterion": "الأزواج التسعة",
+        "points": 2
+       },
+       {
+        "criterion": "9 = 3²",
+        "points": 1
+       },
+       {
+        "criterion": "الإحلال يسمح بالتكرار",
+        "points": 1
+       }
+      ],
+      "explanation": "الفضاء|العدد|الإحلال"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 3 (إلقاء قطعة نقود حتى الحصول على وجه مرة وظهر ثلاث مرات): اكتب الفضاء وحدد الأحداث A وB وC وD.",
+      "source_pages": 54,
+      "table": {
+       "headers": [
+        "النتيجة",
+        "عدد الرميات",
+        "وجه (F)",
+        "ظهر (P)"
+       ],
+       "rows": [
+        [
+         "F",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "(P ; F)",
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "(P ; P ; F)",
+         "3",
+         "1",
+         "2"
+        ],
+        [
+         "(P ; P ; P)",
+         "3",
+         "0",
+         "3"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "الفضاء U = {F ، (P;F) ، (P;P;F) ، (P;P;P)}. والحدث A «وجه مرة واحدة على الأكثر» = U لأنه لا توجد نتيجة بوجهين. والحدث B «وجه مرة واحدة على الأقل» = {F ، (P;F) ، (P;P;F)}. والحدث C «ظهر مرتين على الأقل» = {(P;P;F) ، (P;P;P)}. والحدث D «وجه مرتين على الأقل» = z لأنه حدث مستحيل.",
+      "rubric": [
+       {
+        "criterion": "U بأربع نتائج",
+        "points": 2
+       },
+       {
+        "criterion": "A = U",
+        "points": 1
+       },
+       {
+        "criterion": "D = z",
+        "points": 1
+       }
+      ],
+      "explanation": "الفضاء|الأحداث"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح العمليات على الأحداث: التقاطع والاتحاد والمتمم والفرق، مع العلاقتين A ∪ A' = U و A ∩ A' = z.",
+      "source_pages": 55,
+      "options": [],
+      "correct_answer": "تقاطع A و B هو الحدث الذي يحتوي عناصر الفضاء المنتمية إلى A و B معًا (تحقق الحدثين). واتحادهما هو الحدث الذي يحتوي عناصر A أو B أو كليهما (تحقق أحدهما على الأقل). ومتمم A هو كل عناصر الفضاء التي لا تنتمي إلى A (عدم تحقق A)، ومنه A ∪ A' = U و A ∩ A' = z. والفرق A − B هو عناصر A التي لا تنتمي إلى B، ويساوي A ∩ B' = A − (A ∩ B).",
+      "rubric": [
+       {
+        "criterion": "التقاطع والاتحاد",
+        "points": 2
+       },
+       {
+        "criterion": "المتمم",
+        "points": 1
+       },
+       {
+        "criterion": "الفرق",
+        "points": 1
+       },
+       {
+        "criterion": "A ∪ A' = U",
+        "points": 1
+       }
+      ],
+      "explanation": "العمليات|العلاقتان"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر قانوني دي مورجان واشرح معناهما بكلماتك.",
+      "source_pages": 55,
+      "options": [],
+      "correct_answer": "القانون الأول: A' ∩ B' = (A ∪ B)' ومعناه عدم تحقق أحدهما على الأقل، أي عدم تحقق A وعدم تحقق B معًا. والقانون الثاني: A' ∪ B' = (A ∩ B)' ومعناه عدم تحقق الحدثين معًا في الوقت نفسه، أي تحقق أحدهما على الأكثر.",
+      "rubric": [
+       {
+        "criterion": "A' ∩ B' = (A ∪ B)'",
+        "points": 2
+       },
+       {
+        "criterion": "A' ∪ B' = (A ∩ B)'",
+        "points": 1
+       }
+      ],
+      "explanation": "القانونان|المعنى"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l1-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l1-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف الحدثين المتنافيين، وبيّن بمثال من الكتاب لماذا الحدثان «عدد فردي» و«عدد زوجي» متنافيان.",
+      "source_pages": 56,
+      "options": [],
+      "correct_answer": "الحدثان A و B متنافيان إذا كانت تحقق أحدهما يستلزم عدم تحقق الآخر، أي A ∩ B = z. وعند إلقاء حجر نرد مرة واحدة: A = {1 ; 3 ; 5} و B = {2 ; 4 ; 6}، فتقاطعهما المجموعة الخالية، لذلك لا يمكن أن تتحقق النتيجتان معًا. ويقال إن عدة أحداث متنافية إذا كانت متنافية مثنى مثنى.",
+      "rubric": [
+       {
+        "criterion": "A ∩ B = z",
+        "points": 2
+       },
+       {
+        "criterion": "التقاطع خالٍ في المثال",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|المثال"
+     }
+    }
+   ]
+  }
+ ]
+}
