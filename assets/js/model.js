@@ -601,12 +601,14 @@
       const body = (Array.isArray(sec.body) ? sec.body : [])
         .map(function (p) { return String(p == null ? '' : p).trim(); })
         .filter(function (p) { return !!p; });
-      if (!heading && !body.length) return;
+      const table = (sec.table && typeof sec.table === 'object') ? sec.table : null;
+      if (!heading && !body.length && !table) return;
       out.push({
         heading: heading,
         page: (typeof sec.page === 'number' && sec.page > 0) ? sec.page : null,
         page_type: (sec.page_type === 'lesson') ? 'lesson' : 'question',
-        body: body
+        body: body,
+        table: table
       });
     });
     return out;

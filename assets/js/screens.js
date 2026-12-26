@@ -1172,7 +1172,8 @@
         '<div class="ex-body">' +
         (function () {
           const kind = tableKind(s.heading);
-          const tbl = kind ? renderTable(kind, s.heading, s.body) : '';
+          // جدول الكاتب (table:{headers,rows}) بيغلب أي استنتاج من النص
+          const tbl = s.table ? DR.tableHtml(s.table) : (kind ? renderTable(kind, s.heading, s.body) : '');
           return tbl || s.body.map(exParagraph).join('');
         })() + '</div>' +
         '</section>';
