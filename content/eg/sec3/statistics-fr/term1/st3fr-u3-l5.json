@@ -1,0 +1,4969 @@
+{
+ "id": "st3fr-u3-l5",
+ "unit": "st3fr-u3",
+ "order": 5,
+ "type": "درس",
+ "title": "الأحداث المستقلة (Événements indépendants)",
+ "concept": "استقلال الأحداث وعلاقته بالاحتمال الشرطي والتنافي",
+ "objectives": [
+  "يعرف الحدثين المستقلين وشرطهما",
+  "يميز المستقل من غير المستقل في أمثلة حياتية",
+  "يستخدم P(A|B) = P(A) في الاستقلال",
+  "يفرق بين التنافي والاستقلال",
+  "يحل مسائل على الاستقلال"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u3-l5.json",
+ "page_book": "77-80",
+ "source_pages": [
+  77,
+  78,
+  79,
+  80
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 77,
+   "body": "هل يؤثر تحقق حدث في احتمال تحقق حدث آخر؟ أحيانًا لا يؤثر، وأحيانًا يؤثر. في هذا الدرس نتعلم شرط استقلال حدثين، ونميز المستقل من غير المستقل في مواقف حياتية، ونفرق بين التنافي والاستقلال، ونحل مسائل على الاستقلال."
+  },
+  {
+   "heading": "أمثلة على الاستقلال والاعتماد",
+   "page": 77,
+   "body": "عرض الكتاب خمسة مواقف: إلقاء قطعة نقود ونرد (مستقلان لأن نتيجة النرد لا تتوقف على النقود)؛ النجاح في الرياضيات والنجاح في الكيمياء (مستقلان)؛ سحب كرتين مع الإحلال (مستقلان لأن الإحلال يعيد عدد الكرات كما كان)؛ النجاح في الامتحان العملي والنظري للفيزياء (غير مستقل لأن العملي يؤثر في النظري)؛ وسحب كرتين بدون إحلال (غير مستقل لأن عدد الكرات يتغير بعد السحب الأول).",
+   "table": {
+    "headers": [
+     "المثال",
+     "الحدثان",
+     "مستقلان؟",
+     "السبب"
+    ],
+    "rows": [
+     [
+      "1",
+      "قطعة نقود ونرد",
+      "نعم",
+      "نتيجة النرد لا تتوقف على النقود"
+     ],
+     [
+      "2",
+      "النجاح في الرياضيات والكيمياء",
+      "نعم",
+      "لا تأثير لأحدهما على الآخر"
+     ],
+     [
+      "3",
+      "سحب كرتين مع الإحلال",
+      "نعم",
+      "الإحلال يعيد العدد كما كان"
+     ],
+     [
+      "4",
+      "النجاح في العملي والنظري للفيزياء",
+      "لا",
+      "العملي يؤثر في النظري"
+     ],
+     [
+      "5",
+      "سحب كرتين بدون إحلال",
+      "لا",
+      "عدد الكرات يتغير بعد السحب"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "تعريف الحدثين المستقلين",
+   "page": 77,
+   "body": "الحدثان A و B مستقلان إذا وفقط إذا كان P(A ∩ B) = P(A) × P(B)، أي أن احتمال تحقق الحدثين معًا يساوي حاصل ضرب احتمال تحقق كل منهما. وهذا هو الشرط الوحيد المعتمد في الكتاب للحكم على الاستقلال."
+  },
+  {
+   "heading": "الاستقلال والاحتمال الشرطي",
+   "page": 78,
+   "body": "إذا كان A و B مستقلين وكان P(B) ≠ 0 فإن P(A | B) = P(A)، أي أن تحقق أحد الحدثين لا يؤثر في احتمال تحقق الآخر. ومثال الكتاب: قطعة نقود مرتين، A «ظهر في الرمية الثانية» و B «وجه في الأولى»، فـ P(A | B) = (1/4) ÷ (1/2) = 1/2 = P(A). وأما الحدثان المتنافيان فهما مستقلان إذا وفقط إذا كان P(A) × P(B) = 0؛ ومثال الكتاب: {F} و {P} متنافيان لأن تقاطعهما خالٍ، لكن 1/2 × 1/2 = 1/4 ≠ 0 فهما ليسا مستقلين."
+  },
+  {
+   "heading": "مثال 1 ومثال 2",
+   "page": 78,
+   "body": "مثال 1: إلقاء قطعة نقود ثم نرد، والمطلوب احتمال «وجه و5»؛ والحدثان مستقلان فـ P = 1/2 × 1/6 = 1/12. ومثال 2: P(A) = 0.5 و P(B) = 0.6 و P(A ∪ B) = 0.8؛ نحسب P(A ∩ B) = 0.5 + 0.6 − 0.8 = 0.3، ثم P(A) × P(B) = 0.3، فالقيمتان متساويتان والحدثان مستقلان. وفي «حاول أن تحل 2»: A = {2;3;5;6} و B = {1;4;5;6}، فـ P(A) = P(B) = 2/3 و P(A ∩ B) = 1/3، وحاصل الضرب 4/9 ≠ 1/3 فالحدثان غير مستقلين.",
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "تطبيقات: مثال 3 ومثال 4",
+   "page": 79,
+   "body": "مثال 3 (تأمين): احتمال أن يعيش الرجل أكثر من 20 سنة 0.2 وزوجته 0.3، والحدثان مستقلان؛ فيكون احتمال أن يعيشا معًا 0.06، وأحدهما على الأقل 0.2 + 0.3 − 0.06 = 0.44، وأحدهما فقط 0.44 − 0.06 = 0.38. ومثال 4 (سحب بإحلال من كيس به 6 زرقاء و4 حمراء): الكرتان حمراوين (4/10)(4/10) = 4/25، وزرقاوين (6/10)(6/10) = 9/25، والأولى حمراء والثانية زرقاء (4/10)(6/10) = 6/25، وإحداهما حمراء والأخرى زرقاء 2 × 6/25 = 12/25.",
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 80,
+   "body": "A و B مستقلان ⇔ P(A ∩ B) = P(A) × P(B)، وعندها P(A | B) = P(A) إن كان P(B) ≠ 0. والسحب مع الإحلال مستقل وبدون الإحلال غير مستقل. والتنافي شيء آخر: المتنافيان تقاطعهما خالٍ ولا يكونان مستقلين إلا إذا كان P(A) × P(B) = 0. ولحساب «أحدهما على الأقل» نجمع ونطرح التقاطع، ولحساب «أحدهما فقط» نطرح التقاطع من الاتحاد."
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u3-l5-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الحدثان A و B مستقلان إذا وفقط إذا:",
+   "source_pages": 77,
+   "options": [
+    "P(A ∩ B) = P(A) × P(B)",
+    "P(A ∩ B) = 0",
+    "P(A ∪ B) = P(A) + P(B)",
+    "P(A | B) = P(B)"
+   ],
+   "correct_index": 0,
+   "answer": "P(A ∩ B) = P(A) × P(B)",
+   "explanation": "تعريف الكتاب (ص77).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A ∩ B) = 0",
+     "reason": "هذا التنافي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A ∪ B) = P(A) + P(B)",
+     "reason": "هذا قانون المتنافيين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A | B) = P(B)",
+     "reason": "الشرط خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "معنى استقلال حدثين أن:",
+   "source_pages": 77,
+   "options": [
+    "احتمالهما متساوٍ",
+    "تحقق أحدهما لا يؤثر في احتمال تحقق الآخر",
+    "لا يمكن أن يتحققا معًا",
+    "أحدهما يحتوي الآخر"
+   ],
+   "correct_index": 1,
+   "answer": "تحقق أحدهما لا يؤثر في احتمال تحقق الآخر",
+   "explanation": "الكتاب (ص77–78).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "احتمالهما متساوٍ",
+     "reason": "ليس شرطًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا يمكن أن يتحققا معًا",
+     "reason": "هذا التنافي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أحدهما يحتوي الآخر",
+     "reason": "لا احتواء"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في الأمثلة التي عرضها الكتاب: إلقاء قطعة نقود ونرد في وقت واحد يمثل حدثين:",
+   "source_pages": 77,
+   "table": {
+    "headers": [
+     "المثال",
+     "الحدثان",
+     "مستقلان؟",
+     "السبب"
+    ],
+    "rows": [
+     [
+      "1",
+      "قطعة نقود ونرد",
+      "نعم",
+      "نتيجة النرد لا تتوقف على النقود"
+     ],
+     [
+      "2",
+      "النجاح في الرياضيات والكيمياء",
+      "نعم",
+      "لا تأثير لأحدهما على الآخر"
+     ],
+     [
+      "3",
+      "سحب كرتين مع الإحلال",
+      "نعم",
+      "الإحلال يعيد العدد كما كان"
+     ],
+     [
+      "4",
+      "النجاح في العملي والنظري للفيزياء",
+      "لا",
+      "العملي يؤثر في النظري"
+     ],
+     [
+      "5",
+      "سحب كرتين بدون إحلال",
+      "لا",
+      "عدد الكرات يتغير بعد السحب"
+     ]
+    ]
+   },
+   "options": [
+    "متساويين",
+    "أحدهما مستحيل",
+    "مستقلين",
+    "متنافيين"
+   ],
+   "correct_index": 2,
+   "answer": "مستقلين",
+   "explanation": "الكتاب (ص77).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "متساويين",
+     "reason": "ليسا متساويين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "أحدهما مستحيل",
+     "reason": "ليسا مستحيلين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "متنافيين",
+     "reason": "ليسا متنافيين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "النجاح في الرياضيات والنجاح في الكيمياء في مثال الكتاب:",
+   "source_pages": 77,
+   "table": {
+    "headers": [
+     "المثال",
+     "الحدثان",
+     "مستقلان؟",
+     "السبب"
+    ],
+    "rows": [
+     [
+      "1",
+      "قطعة نقود ونرد",
+      "نعم",
+      "نتيجة النرد لا تتوقف على النقود"
+     ],
+     [
+      "2",
+      "النجاح في الرياضيات والكيمياء",
+      "نعم",
+      "لا تأثير لأحدهما على الآخر"
+     ],
+     [
+      "3",
+      "سحب كرتين مع الإحلال",
+      "نعم",
+      "الإحلال يعيد العدد كما كان"
+     ],
+     [
+      "4",
+      "النجاح في العملي والنظري للفيزياء",
+      "لا",
+      "العملي يؤثر في النظري"
+     ],
+     [
+      "5",
+      "سحب كرتين بدون إحلال",
+      "لا",
+      "عدد الكرات يتغير بعد السحب"
+     ]
+    ]
+   },
+   "options": [
+    "حدثان متنافيان",
+    "حدث واحد",
+    "حدثان مستحيلان",
+    "حدثان مستقلان"
+   ],
+   "correct_index": 3,
+   "answer": "حدثان مستقلان",
+   "explanation": "الكتاب (ص77).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حدثان متنافيان",
+     "reason": "ليسا متنافيين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "حدث واحد",
+     "reason": "ليسا حدثًا واحدًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "حدثان مستحيلان",
+     "reason": "ليسا مستحيلين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "سحب كرتين من كيس مع الإحلال يجعل الحدثين:",
+   "source_pages": 77,
+   "options": [
+    "مستقلين لأن عدد الكرات لا يتغير",
+    "متنافيين",
+    "متساويين",
+    "مستحيلين"
+   ],
+   "correct_index": 0,
+   "answer": "مستقلين لأن عدد الكرات لا يتغير",
+   "explanation": "الكتاب (ص77).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "متنافيين",
+     "reason": "ليسا مستحيلين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "متساويين",
+     "reason": "ليسا متنافيين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مستحيلين",
+     "reason": "ليسا متساويين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "سحب كرتين بدون إحلال يجعل الحدثين:",
+   "source_pages": 77,
+   "options": [
+    "أحدهما مستحيل",
+    "مستقلين",
+    "متنافيين دائمًا",
+    "متساويين"
+   ],
+   "correct_index": 1,
+   "answer": "مستقلين",
+   "explanation": "الكتاب (ص77): عدد الكرات يتغير فالثاني يعتمد على الأول.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "أحدهما مستحيل",
+     "reason": "ليسا متساويين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "متنافيين دائمًا",
+     "reason": "ليسا مستقلين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "متساويين",
+     "reason": "ليسا متنافيين بالضرورة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "النجاح في الامتحان العملي والنظري للفيزياء مثال على:",
+   "source_pages": 77,
+   "options": [
+    "حدثين متنافيين",
+    "حدث مستحيل",
+    "حدثين غير مستقلين (يعتمدان)",
+    "حدثين مستقلين"
+   ],
+   "correct_index": 2,
+   "answer": "حدثين غير مستقلين (يعتمدان)",
+   "explanation": "الكتاب (ص77).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حدثين متنافيين",
+     "reason": "ليسا متنافيين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "حدث مستحيل",
+     "reason": "ليس مستحيلًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "حدثين مستقلين",
+     "reason": "ليسا مستقلين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن:",
+   "source_pages": 78,
+   "options": [
+    "P(A | B) = P(B)",
+    "P(A | B) = 0",
+    "P(A | B) = 1",
+    "P(A | B) = P(A)"
+   ],
+   "correct_index": 3,
+   "answer": "P(A | B) = P(A)",
+   "explanation": "الكتاب (ص78).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A | B) = P(B)",
+     "reason": "القيمة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(A | B) = 0",
+     "reason": "القيمة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A | B) = 1",
+     "reason": "القيمة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الحدثان المتنافيان يكونان مستقلين إذا وفقط إذا:",
+   "source_pages": 78,
+   "options": [
+    "P(A) × P(B) = 0",
+    "P(A) = P(B)",
+    "P(A) + P(B) = 1",
+    "P(A ∩ B) = P(A)"
+   ],
+   "correct_index": 0,
+   "answer": "P(A) × P(B) = 0",
+   "explanation": "الكتاب (ص78).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A) = P(B)",
+     "reason": "ليست هذه الحالة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) + P(B) = 1",
+     "reason": "هذا تعريف الاستقلال لا التنافي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A ∩ B) = P(A)",
+     "reason": "ليست هذه الحالة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال قطعة النقود مرتين: A «ظهر في الرمية الثانية» و B «وجه في الأولى» فإن P(A | B) يساوي:",
+   "source_pages": 78,
+   "options": [
+    "1",
+    "1/2 وهو يساوي P(A) فالحدثان مستقلان",
+    "1/4",
+    "0"
+   ],
+   "correct_index": 1,
+   "answer": "1/2 وهو يساوي P(A) فالحدثان مستقلان",
+   "explanation": "الكتاب (ص78).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "هذه P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/4",
+     "reason": "هذا التنافي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1 (قطعة نقود ثم نرد) فإن احتمال «وجه و5» يساوي:",
+   "source_pages": 78,
+   "options": [
+    "1/2",
+    "1/36",
+    "1/12",
+    "1/6"
+   ],
+   "correct_index": 2,
+   "answer": "1/12",
+   "explanation": "الكتاب (ص78): 1/2 × 1/6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/36",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2: P(A) = 0.5 و P(B) = 0.6 و P(A ∪ B) = 0.8 فإن P(A ∩ B) يساوي:",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "0.1",
+    "0.5",
+    "0.8",
+    "0.3"
+   ],
+   "correct_index": 3,
+   "answer": "0.3",
+   "explanation": "الكتاب (ص79): 0.5 + 0.6 − 0.8.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.1",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 فإن P(A) × P(B) يساوي:",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "0.3",
+    "0.5",
+    "0.8",
+    "1.1"
+   ],
+   "correct_index": 0,
+   "answer": "0.3",
+   "explanation": "0.5 × 0.6 = 0.3 (ص79).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.1",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 فإن الحدثين A و B:",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "متساويان",
+    "مستقلان لأن P(A ∩ B) = P(A) × P(B)",
+    "غير مستقلين",
+    "متنافيان"
+   ],
+   "correct_index": 1,
+   "answer": "مستقلان لأن P(A ∩ B) = P(A) × P(B)",
+   "explanation": "الكتاب (ص79).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "متساويان",
+     "reason": "ليس شرط تنافٍ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "غير مستقلين",
+     "reason": "ليسا متساويين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "متنافيان",
+     "reason": "التساوي يثبت الاستقلال"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2»: U = {1..6} و A = {2;3;5;6} و B = {1;4;5;6} فإن P(A) يساوي:",
+   "source_pages": 79,
+   "options": [
+    "1/3",
+    "5/6",
+    "2/3",
+    "1/2"
+   ],
+   "correct_index": 2,
+   "answer": "2/3",
+   "explanation": "4/6 = 2/3 (ص79).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/3",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5/6",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن P(A ∩ B) يساوي:",
+   "source_pages": 79,
+   "options": [
+    "1/2",
+    "2/3",
+    "1/6",
+    "1/3"
+   ],
+   "correct_index": 3,
+   "answer": "1/3",
+   "explanation": "A ∩ B = {5;6} فاحتماله 2/6 = 1/3 (ص79).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/3",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/6",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن الحدثين A و B:",
+   "source_pages": 79,
+   "options": [
+    "غير مستقلين لأن P(A) × P(B) = 4/9 ≠ 1/3",
+    "مستقلان",
+    "متنافيان",
+    "أحدهما مستحيل"
+   ],
+   "correct_index": 0,
+   "answer": "غير مستقلين لأن P(A) × P(B) = 4/9 ≠ 1/3",
+   "explanation": "الكتاب (ص79).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "مستقلان",
+     "reason": "التقاطع ليس خاليًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "متنافيان",
+     "reason": "ليس أحدهما مستحيلًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "أحدهما مستحيل",
+     "reason": "الضرب لا يساوي التقاطع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (تأمين) فإن احتمال أن يعيش الزوجان معًا أكثر من 20 سنة يساوي:",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [
+    "0.38",
+    "0.06",
+    "0.5",
+    "0.44"
+   ],
+   "correct_index": 1,
+   "answer": "0.06",
+   "explanation": "الكتاب (ص79): 0.2 × 0.3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.38",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "هذا احتمال أحدهما فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.44",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن احتمال أن يعيش أحدهما على الأقل أكثر من 20 سنة يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [
+    "0.06",
+    "0.38",
+    "0.44",
+    "0.5"
+   ],
+   "correct_index": 2,
+   "answer": "0.44",
+   "explanation": "الكتاب (ص80): 0.2 + 0.3 − 0.06.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.06",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.38",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "هذا أحدهما فقط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن احتمال أن يعيش أحدهما فقط أكثر من 20 سنة يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [
+    "0.44",
+    "0.06",
+    "0.5",
+    "0.38"
+   ],
+   "correct_index": 3,
+   "answer": "0.38",
+   "explanation": "الكتاب (ص80): 0.44 − 0.06.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.44",
+     "reason": "هذا أحدهما على الأقل"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.06",
+     "reason": "هذا كلاهما"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» (راميان، 0.6 و0.5) فإن احتمال إصابة الهدف من الاثنين معًا يساوي:",
+   "source_pages": 80,
+   "options": [
+    "0.3",
+    "0.55",
+    "0.8",
+    "0.5"
+   ],
+   "correct_index": 0,
+   "answer": "0.3",
+   "explanation": "0.6 × 0.5 = 0.3 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.55",
+     "reason": "هذا الجمع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "هذا أحدهما على الأقل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» فإن احتمال إصابة الهدف من أحدهما على الأقل يساوي:",
+   "source_pages": 80,
+   "options": [
+    "1.1",
+    "0.8",
+    "0.3",
+    "0.5"
+   ],
+   "correct_index": 1,
+   "answer": "0.8",
+   "explanation": "0.6 + 0.5 − 0.3 = 0.8 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.1",
+     "reason": "قيمة مستحيلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.3",
+     "reason": "هذا الاثنان معًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "هذا واحد فقط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» فإن احتمال إصابة الهدف من واحد فقط يساوي:",
+   "source_pages": 80,
+   "options": [
+    "0.3",
+    "0.2",
+    "0.5",
+    "0.8"
+   ],
+   "correct_index": 2,
+   "answer": "0.5",
+   "explanation": "0.8 − 0.3 = 0.5 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3",
+     "reason": "هذا الاثنان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.2",
+     "reason": "هذا عدم الإصابة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.8",
+     "reason": "هذا أحدهما على الأقل"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» فإن احتمال ألا يُصاب الهدف يساوي:",
+   "source_pages": 80,
+   "options": [
+    "0.5",
+    "0.3",
+    "0",
+    "0.2"
+   ],
+   "correct_index": 3,
+   "answer": "0.2",
+   "explanation": "1 − 0.8 = 0.2 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.3",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 (6 زرقاء و4 حمراء، سحبان بإحلال) فإن احتمال أن تكون الكرتان حمراوين يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "4/25",
+    "4/10",
+    "2/5",
+    "16/10"
+   ],
+   "correct_index": 0,
+   "answer": "4/25",
+   "explanation": "الكتاب (ص80): (4/10) × (4/10) = 4/25.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "4/10",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/5",
+     "reason": "هذه احتمال واحدة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "16/10",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 فإن احتمال أن تكون الكرتان زرقاوين يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "36/10",
+    "9/25",
+    "6/10",
+    "3/5"
+   ],
+   "correct_index": 1,
+   "answer": "9/25",
+   "explanation": "(6/10) × (6/10) = 9/25 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "36/10",
+     "reason": "هذه احتمال واحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6/10",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3/5",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 فإن احتمال أن تكون الأولى حمراء والثانية زرقاء يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "4/25",
+    "1/2",
+    "6/25",
+    "9/25"
+   ],
+   "correct_index": 2,
+   "answer": "6/25",
+   "explanation": "(4/10) × (6/10) = 6/25 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4/25",
+     "reason": "هذا الاثنان حمراوان"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "9/25",
+     "reason": "هذا الاثنان زرقاوان"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 فإن احتمال أن تكون إحداهما حمراء والأخرى زرقاء (بأي ترتيب) يساوي:",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "6/25",
+    "1/2",
+    "10/25",
+    "12/25"
+   ],
+   "correct_index": 3,
+   "answer": "12/25",
+   "explanation": "2 × 6/25 = 12/25 (ص80).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6/25",
+     "reason": "هذا ترتيب واحد"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10/25",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الحدثان A و B مستقلان إذا كان P(A ∩ B) = P(A) × P(B).",
+   "source_pages": 77,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص77)."
+  },
+  {
+   "id": "st3fr-u3-l5-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "السحب مع الإحلال يجعل الحدثين مستقلين.",
+   "source_pages": 77,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص77)."
+  },
+  {
+   "id": "st3fr-u3-l5-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "السحب بدون إحلال يجعل الحدثين مستقلين.",
+   "source_pages": 77,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يصيرهما غير مستقلين لأن العدد يتغير (ص77)."
+  },
+  {
+   "id": "st3fr-u3-l5-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الحدثان المتنافيان مستقلان دائمًا.",
+   "source_pages": 78,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الكتاب (ص78): يكونان مستقلين فقط إذا كان P(A)×P(B) = 0."
+  },
+  {
+   "id": "st3fr-u3-l5-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن P(A | B) = P(A).",
+   "source_pages": 78,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص78)."
+  },
+  {
+   "id": "st3fr-u3-l5-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 2 الحدثان A و B مستقلان.",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "P(A∩B) = 0.3 = 0.5×0.6 (ص79)."
+  },
+  {
+   "id": "st3fr-u3-l5-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» الحدثان A و B مستقلان.",
+   "source_pages": 79,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(A)×P(B) = 4/9 والتقاطع 1/3 (ص79)."
+  },
+  {
+   "id": "st3fr-u3-l5-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن يعيش الزوجان معًا 0.06.",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.2 × 0.3 (ص79)."
+  },
+  {
+   "id": "st3fr-u3-l5-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن يعيش أحدهما فقط 0.44.",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "0.44 هو احتمال أحدهما على الأقل، وأحدهما فقط 0.38 (ص80)."
+  },
+  {
+   "id": "st3fr-u3-l5-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» احتمال إصابة الهدف من واحد فقط 0.5.",
+   "source_pages": 80,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.8 − 0.3 (ص80)."
+  },
+  {
+   "id": "st3fr-u3-l5-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 احتمال أن تكون الكرتان حمراوين 4/25.",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص80)."
+  },
+  {
+   "id": "st3fr-u3-l5-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 احتمال أن تكون إحداهما حمراء والأخرى زرقاء 12/25.",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "2 × 6/25 (ص80)."
+  },
+  {
+   "id": "st3fr-u3-l5-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "شرط استقلال الحدثين: P(A ∩ B) = ..........",
+   "source_pages": 77,
+   "options": [],
+   "answers": [
+    "P(A) × P(B)"
+   ],
+   "explanation": "الكتاب (ص77)."
+  },
+  {
+   "id": "st3fr-u3-l5-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن P(A | B) = ..........",
+   "source_pages": 78,
+   "options": [],
+   "answers": [
+    "P(A)"
+   ],
+   "explanation": "الكتاب (ص78)."
+  },
+  {
+   "id": "st3fr-u3-l5-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 1 احتمال «وجه و5» = ..........",
+   "source_pages": 78,
+   "options": [],
+   "answers": [
+    "1/12"
+   ],
+   "explanation": "ص78."
+  },
+  {
+   "id": "st3fr-u3-l5-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 P(A ∩ B) = ..........",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.3"
+   ],
+   "explanation": "ص79."
+  },
+  {
+   "id": "st3fr-u3-l5-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» P(A ∩ B) = ..........",
+   "source_pages": 79,
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "ص79."
+  },
+  {
+   "id": "st3fr-u3-l5-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن يعيش الزوجان معًا = ..........",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.06"
+   ],
+   "explanation": "ص79."
+  },
+  {
+   "id": "st3fr-u3-l5-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن يعيش أحدهما على الأقل = ..........",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.44"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن يعيش أحدهما فقط = ..........",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.38"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» احتمال إصابة الاثنين معًا = ..........",
+   "source_pages": 80,
+   "options": [],
+   "answers": [
+    "0.3"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 4 احتمال أن تكون الكرتان حمراوين = ..........",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "4/25"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 4 احتمال أن تكون الكرتان زرقاوين = ..........",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "9/25"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 4 احتمال إحداهما حمراء والأخرى زرقاء = ..........",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "12/25"
+   ],
+   "explanation": "ص80."
+  },
+  {
+   "id": "st3fr-u3-l5-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف الحدثين المستقلين، وبيّن من أمثلة الكتاب الخمسة أيها مستقل وأيها غير مستقل مع السبب.",
+   "source_pages": 77,
+   "table": {
+    "headers": [
+     "المثال",
+     "الحدثان",
+     "مستقلان؟",
+     "السبب"
+    ],
+    "rows": [
+     [
+      "1",
+      "قطعة نقود ونرد",
+      "نعم",
+      "نتيجة النرد لا تتوقف على النقود"
+     ],
+     [
+      "2",
+      "النجاح في الرياضيات والكيمياء",
+      "نعم",
+      "لا تأثير لأحدهما على الآخر"
+     ],
+     [
+      "3",
+      "سحب كرتين مع الإحلال",
+      "نعم",
+      "الإحلال يعيد العدد كما كان"
+     ],
+     [
+      "4",
+      "النجاح في العملي والنظري للفيزياء",
+      "لا",
+      "العملي يؤثر في النظري"
+     ],
+     [
+      "5",
+      "سحب كرتين بدون إحلال",
+      "لا",
+      "عدد الكرات يتغير بعد السحب"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "الحدثان A و B مستقلان إذا وفقط إذا كان P(A ∩ B) = P(A) × P(B)، أي أن تحقق أحدهما لا يؤثر في احتمال تحقق الآخر. ومن أمثلة الكتاب: إلقاء قطعة نقود ونرد (مستقلان لأن نتيجة النرد لا تتوقف على النقود)، والنجاح في الرياضيات والكيمياء (مستقلان)، والسحب مع الإحلال (مستقلان لأن عدد الكرات لا يتغير). أما النجاح في الامتحان العملي والنظري للفيزياء فغير مستقل لأن العملي يؤثر في النظري، والسحب بدون إحلال غير مستقل لأن عدد الكرات يتغير بعد السحب الأول.",
+   "rubric": [
+    {
+     "criterion": "P(A ∩ B) = P(A) × P(B)",
+     "points": 2
+    },
+    {
+     "criterion": "ثلاثة مستقلة",
+     "points": 1
+    },
+    {
+     "criterion": "اثنان غير مستقلين",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|الأمثلة"
+  },
+  {
+   "id": "st3fr-u3-l5-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح العلاقة بين الاستقلال والاحتمال الشرطي، وبيّن لماذا الحدثان المتنافيان ليسا مستقلين بالضرورة.",
+   "source_pages": 78,
+   "options": [],
+   "correct_answer": "إذا كان A و B مستقلين وكان P(B) ≠ 0 فإن P(A | B) = P(A)، أي أن معرفة تحقق B لا تغير احتمال A. ومثال الكتاب: قطعة نقود مرتين، A «ظهر في الرمية الثانية» و B «وجه في الأولى»، فـ P(A | B) = (1/4) ÷ (1/2) = 1/2 = P(A). وأما المتنافيان فتقاطعهما خالٍ فـ P(A ∩ B) = 0، ويكونان مستقلين فقط إذا كان P(A) × P(B) = 0؛ ومثال الكتاب: الحدثان {F} و {P} عند إلقاء قطعة نقود متنافيان لكن P({P} ∩ {F}) = 0 لا يساوي P(P) × P(F) = 1/4، فهما غير مستقلين.",
+   "rubric": [
+    {
+     "criterion": "P(A|B) = P(A)",
+     "points": 2
+    },
+    {
+     "criterion": "الشرط P(A)×P(B) = 0",
+     "points": 1
+    }
+   ],
+   "explanation": "العلاقة|المتنافيان"
+  },
+  {
+   "id": "st3fr-u3-l5-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 2: P(A) = 0.5 و P(B) = 0.6 و P(A ∪ B) = 0.8. أثبت أن A و B مستقلان.",
+   "source_pages": 79,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A)",
+      "0.5"
+     ],
+     [
+      "P(B)",
+      "0.6"
+     ],
+     [
+      "P(A ∪ B)",
+      "0.8"
+     ],
+     [
+      "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+      "0.3"
+     ],
+     [
+      "P(A) × P(B)",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "نحسب P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = 0.5 + 0.6 − 0.8 = 0.3. ثم نحسب P(A) × P(B) = 0.5 × 0.6 = 0.3. وبما أن القيمتين متساويتان فإن A و B مستقلان.",
+   "rubric": [
+    {
+     "criterion": "0.3",
+     "points": 2
+    },
+    {
+     "criterion": "0.3",
+     "points": 1
+    },
+    {
+     "criterion": "متساويان فمستقلان",
+     "points": 1
+    }
+   ],
+   "explanation": "التقاطع|الضرب|الحكم"
+  },
+  {
+   "id": "st3fr-u3-l5-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2»: U = {1;2;3;4;5;6} و A = {2;3;5;6} و B = {1;4;5;6}. هل A و B مستقلان؟ برّر.",
+   "source_pages": 79,
+   "options": [],
+   "correct_answer": "P(A) = 4/6 = 2/3 و P(B) = 4/6 = 2/3، و A ∩ B = {5;6} فـ P(A ∩ B) = 2/6 = 1/3. وحاصل الضرب P(A) × P(B) = (2/3)(2/3) = 4/9، وهو لا يساوي 1/3، فالحدثان غير مستقلين.",
+   "rubric": [
+    {
+     "criterion": "2/3 و2/3 و1/3",
+     "points": 2
+    },
+    {
+     "criterion": "4/9 ≠ 1/3",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتمالات|المقارنة"
+  },
+  {
+   "id": "st3fr-u3-l5-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 3 (تأمين): احتمال أن يعيش الرجل أكثر من 20 سنة 0.2 وزوجته 0.3. أوجد احتمال أن يعيشا معًا، وأحدهما على الأقل، وأحدهما فقط.",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "الحدث",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "كلاهما يعيش",
+      "0.2 × 0.3",
+      "0.06"
+     ],
+     [
+      "أحدهما على الأقل",
+      "0.2 + 0.3 − 0.06",
+      "0.44"
+     ],
+     [
+      "أحدهما فقط",
+      "0.44 − 0.06",
+      "0.38"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "بما أن الحدثين مستقلان: احتمال أن يعيشا معًا = 0.2 × 0.3 = 0.06. واحتمال أن يعيش أحدهما على الأقل = 0.2 + 0.3 − 0.06 = 0.44. واحتمال أن يعيش أحدهما فقط = 0.44 − 0.06 = 0.38.",
+   "rubric": [
+    {
+     "criterion": "0.06",
+     "points": 2
+    },
+    {
+     "criterion": "0.44",
+     "points": 1
+    },
+    {
+     "criterion": "0.38",
+     "points": 1
+    }
+   ],
+   "explanation": "معًا|على الأقل|فقط"
+  },
+  {
+   "id": "st3fr-u3-l5-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3»: احتمال إصابة الرامي A هو 0.6 و B هو 0.5. أوجد احتمال إصابة الهدف من الاثنين، ومن أحدهما على الأقل، ومن واحد فقط، وعدم إصابته.",
+   "source_pages": 80,
+   "options": [],
+   "correct_answer": "الحدثان مستقلان: إصابة الاثنين = 0.6 × 0.5 = 0.3. وإصابة أحدهما على الأقل = 0.6 + 0.5 − 0.3 = 0.8. وإصابة واحد فقط = 0.8 − 0.3 = 0.5. وعدم إصابة الهدف = 1 − 0.8 = 0.2.",
+   "rubric": [
+    {
+     "criterion": "0.3",
+     "points": 2
+    },
+    {
+     "criterion": "0.8",
+     "points": 1
+    },
+    {
+     "criterion": "0.5",
+     "points": 1
+    },
+    {
+     "criterion": "0.2",
+     "points": 1
+    }
+   ],
+   "explanation": "الاثنان|على الأقل|واحد فقط|لا إصابة"
+  },
+  {
+   "id": "st3fr-u3-l5-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 4 (6 زرقاء و4 حمراء، سحبان متتاليان مع الإحلال): أوجد احتمال أن تكون الكرتان حمراوين، وزرقاوين، والأولى حمراء والثانية زرقاء، وإحداهما حمراء والأخرى زرقاء.",
+   "source_pages": 80,
+   "table": {
+    "headers": [
+     "اللون",
+     "العدد"
+    ],
+    "rows": [
+     [
+      "أزرق",
+      "6"
+     ],
+     [
+      "أحمر",
+      "4"
+     ],
+     [
+      "المجموع",
+      "10"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "لأن السحب مع الإحلال فالحدثان مستقلان واحتمال كل سحب ثابت. الكرتان حمراوين = (4/10)(4/10) = 4/25. وزرقاوين = (6/10)(6/10) = 9/25. والأولى حمراء والثانية زرقاء = (4/10)(6/10) = 6/25. وإحداهما حمراء والأخرى زرقاء بأي ترتيب = 2 × 6/25 = 12/25.",
+   "rubric": [
+    {
+     "criterion": "4/25",
+     "points": 2
+    },
+    {
+     "criterion": "9/25",
+     "points": 1
+    },
+    {
+     "criterion": "6/25",
+     "points": 1
+    },
+    {
+     "criterion": "12/25",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتمالات الأربعة"
+  },
+  {
+   "id": "st3fr-u3-l5-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح الفرق بين الحدثين المتنافيين والحدثين المستقلين، مع مثال من الكتاب لكل حالة.",
+   "source_pages": 78,
+   "options": [],
+   "correct_answer": "المتنافيان لا يتحققان معًا فتقاطعهما خالٍ و P(A ∩ B) = 0، ومثاله عند إلقاء قطعة نقود: {F} و {P}. والمستقلان يتحقق أحدهما دون أن يؤثر في احتمال الآخر فـ P(A ∩ B) = P(A) × P(B)، ومثاله إلقاء قطعة نقود ونرد معًا. والحدثان المتنافيان يكونان مستقلين فقط إذا كان P(A) × P(B) = 0، وهو ما لا يتحقق في مثال قطعة النقود لأن 1/2 × 1/2 = 1/4.",
+   "rubric": [
+    {
+     "criterion": "التقاطع خالٍ",
+     "points": 2
+    },
+    {
+     "criterion": "الضرب يساوي التقاطع",
+     "points": 1
+    },
+    {
+     "criterion": "مستقلان فقط إذا كان الضرب صفرًا",
+     "points": 1
+    }
+   ],
+   "explanation": "التنافي|الاستقلال|العلاقة بينهما"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u3-l5-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الحدثان A و B مستقلان إذا وفقط إذا:",
+      "source_pages": 77,
+      "options": [
+       "P(A ∩ B) = P(A) × P(B)",
+       "P(A ∩ B) = 0",
+       "P(A ∪ B) = P(A) + P(B)",
+       "P(A | B) = P(B)"
+      ],
+      "correct_index": 0,
+      "answer": "P(A ∩ B) = P(A) × P(B)",
+      "explanation": "تعريف الكتاب (ص77).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A ∩ B) = 0",
+        "reason": "هذا التنافي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A ∪ B) = P(A) + P(B)",
+        "reason": "هذا قانون المتنافيين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A | B) = P(B)",
+        "reason": "الشرط خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "معنى استقلال حدثين أن:",
+      "source_pages": 77,
+      "options": [
+       "تحقق أحدهما لا يؤثر في احتمال تحقق الآخر",
+       "لا يمكن أن يتحققا معًا",
+       "أحدهما يحتوي الآخر",
+       "احتمالهما متساوٍ"
+      ],
+      "correct_index": 0,
+      "answer": "تحقق أحدهما لا يؤثر في احتمال تحقق الآخر",
+      "explanation": "الكتاب (ص77–78).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لا يمكن أن يتحققا معًا",
+        "reason": "هذا التنافي"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أحدهما يحتوي الآخر",
+        "reason": "لا احتواء"
+       },
+       {
+        "option_index": 3,
+        "option_text": "احتمالهما متساوٍ",
+        "reason": "ليس شرطًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في الأمثلة التي عرضها الكتاب: إلقاء قطعة نقود ونرد في وقت واحد يمثل حدثين:",
+      "source_pages": 77,
+      "table": {
+       "headers": [
+        "المثال",
+        "الحدثان",
+        "مستقلان؟",
+        "السبب"
+       ],
+       "rows": [
+        [
+         "1",
+         "قطعة نقود ونرد",
+         "نعم",
+         "نتيجة النرد لا تتوقف على النقود"
+        ],
+        [
+         "2",
+         "النجاح في الرياضيات والكيمياء",
+         "نعم",
+         "لا تأثير لأحدهما على الآخر"
+        ],
+        [
+         "3",
+         "سحب كرتين مع الإحلال",
+         "نعم",
+         "الإحلال يعيد العدد كما كان"
+        ],
+        [
+         "4",
+         "النجاح في العملي والنظري للفيزياء",
+         "لا",
+         "العملي يؤثر في النظري"
+        ],
+        [
+         "5",
+         "سحب كرتين بدون إحلال",
+         "لا",
+         "عدد الكرات يتغير بعد السحب"
+        ]
+       ]
+      },
+      "options": [
+       "متنافيين",
+       "متساويين",
+       "أحدهما مستحيل",
+       "مستقلين"
+      ],
+      "correct_index": 3,
+      "answer": "مستقلين",
+      "explanation": "الكتاب (ص77).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متنافيين",
+        "reason": "ليسا متنافيين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "متساويين",
+        "reason": "ليسا متساويين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أحدهما مستحيل",
+        "reason": "ليسا مستحيلين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "النجاح في الرياضيات والنجاح في الكيمياء في مثال الكتاب:",
+      "source_pages": 77,
+      "table": {
+       "headers": [
+        "المثال",
+        "الحدثان",
+        "مستقلان؟",
+        "السبب"
+       ],
+       "rows": [
+        [
+         "1",
+         "قطعة نقود ونرد",
+         "نعم",
+         "نتيجة النرد لا تتوقف على النقود"
+        ],
+        [
+         "2",
+         "النجاح في الرياضيات والكيمياء",
+         "نعم",
+         "لا تأثير لأحدهما على الآخر"
+        ],
+        [
+         "3",
+         "سحب كرتين مع الإحلال",
+         "نعم",
+         "الإحلال يعيد العدد كما كان"
+        ],
+        [
+         "4",
+         "النجاح في العملي والنظري للفيزياء",
+         "لا",
+         "العملي يؤثر في النظري"
+        ],
+        [
+         "5",
+         "سحب كرتين بدون إحلال",
+         "لا",
+         "عدد الكرات يتغير بعد السحب"
+        ]
+       ]
+      },
+      "options": [
+       "حدثان مستقلان",
+       "حدثان متنافيان",
+       "حدث واحد",
+       "حدثان مستحيلان"
+      ],
+      "correct_index": 0,
+      "answer": "حدثان مستقلان",
+      "explanation": "الكتاب (ص77).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "حدثان متنافيان",
+        "reason": "ليسا متنافيين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "حدث واحد",
+        "reason": "ليسا حدثًا واحدًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حدثان مستحيلان",
+        "reason": "ليسا مستحيلين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "سحب كرتين من كيس مع الإحلال يجعل الحدثين:",
+      "source_pages": 77,
+      "options": [
+       "متساويين",
+       "مستحيلين",
+       "مستقلين لأن عدد الكرات لا يتغير",
+       "متنافيين"
+      ],
+      "correct_index": 2,
+      "answer": "مستقلين لأن عدد الكرات لا يتغير",
+      "explanation": "الكتاب (ص77).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متساويين",
+        "reason": "ليسا متنافيين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "مستحيلين",
+        "reason": "ليسا متساويين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "متنافيين",
+        "reason": "ليسا مستحيلين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "سحب كرتين بدون إحلال يجعل الحدثين:",
+      "source_pages": 77,
+      "options": [
+       "متنافيين دائمًا",
+       "متساويين",
+       "أحدهما مستحيل",
+       "مستقلين"
+      ],
+      "correct_index": 3,
+      "answer": "مستقلين",
+      "explanation": "الكتاب (ص77): عدد الكرات يتغير فالثاني يعتمد على الأول.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متنافيين دائمًا",
+        "reason": "ليسا مستقلين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "متساويين",
+        "reason": "ليسا متنافيين بالضرورة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "أحدهما مستحيل",
+        "reason": "ليسا متساويين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "النجاح في الامتحان العملي والنظري للفيزياء مثال على:",
+      "source_pages": 77,
+      "options": [
+       "حدثين مستقلين",
+       "حدثين متنافيين",
+       "حدث مستحيل",
+       "حدثين غير مستقلين (يعتمدان)"
+      ],
+      "correct_index": 3,
+      "answer": "حدثين غير مستقلين (يعتمدان)",
+      "explanation": "الكتاب (ص77).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "حدثين مستقلين",
+        "reason": "ليسا مستقلين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "حدثين متنافيين",
+        "reason": "ليسا متنافيين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "حدث مستحيل",
+        "reason": "ليس مستحيلًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن:",
+      "source_pages": 78,
+      "options": [
+       "P(A | B) = P(A)",
+       "P(A | B) = P(B)",
+       "P(A | B) = 0",
+       "P(A | B) = 1"
+      ],
+      "correct_index": 0,
+      "answer": "P(A | B) = P(A)",
+      "explanation": "الكتاب (ص78).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) = P(B)",
+        "reason": "القيمة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A | B) = 0",
+        "reason": "القيمة خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A | B) = 1",
+        "reason": "القيمة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الحدثان المتنافيان يكونان مستقلين إذا وفقط إذا:",
+      "source_pages": 78,
+      "options": [
+       "P(A ∩ B) = P(A)",
+       "P(A) × P(B) = 0",
+       "P(A) = P(B)",
+       "P(A) + P(B) = 1"
+      ],
+      "correct_index": 1,
+      "answer": "P(A) × P(B) = 0",
+      "explanation": "الكتاب (ص78).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A ∩ B) = P(A)",
+        "reason": "ليست هذه الحالة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) = P(B)",
+        "reason": "ليست هذه الحالة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A) + P(B) = 1",
+        "reason": "هذا تعريف الاستقلال لا التنافي"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال قطعة النقود مرتين: A «ظهر في الرمية الثانية» و B «وجه في الأولى» فإن P(A | B) يساوي:",
+      "source_pages": 78,
+      "options": [
+       "1",
+       "1/2 وهو يساوي P(A) فالحدثان مستقلان",
+       "1/4",
+       "0"
+      ],
+      "correct_index": 1,
+      "answer": "1/2 وهو يساوي P(A) فالحدثان مستقلان",
+      "explanation": "الكتاب (ص78).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/4",
+        "reason": "هذا التنافي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1 (قطعة نقود ثم نرد) فإن احتمال «وجه و5» يساوي:",
+      "source_pages": 78,
+      "options": [
+       "1/6",
+       "1/2",
+       "1/36",
+       "1/12"
+      ],
+      "correct_index": 3,
+      "answer": "1/12",
+      "explanation": "الكتاب (ص78): 1/2 × 1/6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/6",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/36",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2: P(A) = 0.5 و P(B) = 0.6 و P(A ∪ B) = 0.8 فإن P(A ∩ B) يساوي:",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "0.8",
+       "0.3",
+       "0.1",
+       "0.5"
+      ],
+      "correct_index": 1,
+      "answer": "0.3",
+      "explanation": "الكتاب (ص79): 0.5 + 0.6 − 0.8.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 فإن P(A) × P(B) يساوي:",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "1.1",
+       "0.3",
+       "0.5",
+       "0.8"
+      ],
+      "correct_index": 1,
+      "answer": "0.3",
+      "explanation": "0.5 × 0.6 = 0.3 (ص79).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.1",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 فإن الحدثين A و B:",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "متنافيان",
+       "متساويان",
+       "مستقلان لأن P(A ∩ B) = P(A) × P(B)",
+       "غير مستقلين"
+      ],
+      "correct_index": 2,
+      "answer": "مستقلان لأن P(A ∩ B) = P(A) × P(B)",
+      "explanation": "الكتاب (ص79).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "متنافيان",
+        "reason": "التساوي يثبت الاستقلال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "متساويان",
+        "reason": "ليس شرط تنافٍ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "غير مستقلين",
+        "reason": "ليسا متساويين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2»: U = {1..6} و A = {2;3;5;6} و B = {1;4;5;6} فإن P(A) يساوي:",
+      "source_pages": 79,
+      "options": [
+       "1/3",
+       "5/6",
+       "2/3",
+       "1/2"
+      ],
+      "correct_index": 2,
+      "answer": "2/3",
+      "explanation": "4/6 = 2/3 (ص79).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/3",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "5/6",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن P(A ∩ B) يساوي:",
+      "source_pages": 79,
+      "options": [
+       "1/3",
+       "1/2",
+       "2/3",
+       "1/6"
+      ],
+      "correct_index": 0,
+      "answer": "1/3",
+      "explanation": "A ∩ B = {5;6} فاحتماله 2/6 = 1/3 (ص79).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/3",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/6",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن الحدثين A و B:",
+      "source_pages": 79,
+      "options": [
+       "أحدهما مستحيل",
+       "غير مستقلين لأن P(A) × P(B) = 4/9 ≠ 1/3",
+       "مستقلان",
+       "متنافيان"
+      ],
+      "correct_index": 1,
+      "answer": "غير مستقلين لأن P(A) × P(B) = 4/9 ≠ 1/3",
+      "explanation": "الكتاب (ص79).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "أحدهما مستحيل",
+        "reason": "الضرب لا يساوي التقاطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مستقلان",
+        "reason": "التقاطع ليس خاليًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "متنافيان",
+        "reason": "ليس أحدهما مستحيلًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (تأمين) فإن احتمال أن يعيش الزوجان معًا أكثر من 20 سنة يساوي:",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [
+       "0.44",
+       "0.38",
+       "0.06",
+       "0.5"
+      ],
+      "correct_index": 2,
+      "answer": "0.06",
+      "explanation": "الكتاب (ص79): 0.2 × 0.3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.44",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.38",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "هذا احتمال أحدهما فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن احتمال أن يعيش أحدهما على الأقل أكثر من 20 سنة يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [
+       "0.06",
+       "0.38",
+       "0.44",
+       "0.5"
+      ],
+      "correct_index": 2,
+      "answer": "0.44",
+      "explanation": "الكتاب (ص80): 0.2 + 0.3 − 0.06.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.06",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.38",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "هذا أحدهما فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن احتمال أن يعيش أحدهما فقط أكثر من 20 سنة يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [
+       "0.38",
+       "0.44",
+       "0.06",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "0.38",
+      "explanation": "الكتاب (ص80): 0.44 − 0.06.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.44",
+        "reason": "هذا أحدهما على الأقل"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.06",
+        "reason": "هذا كلاهما"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» (راميان، 0.6 و0.5) فإن احتمال إصابة الهدف من الاثنين معًا يساوي:",
+      "source_pages": 80,
+      "options": [
+       "0.3",
+       "0.55",
+       "0.8",
+       "0.5"
+      ],
+      "correct_index": 0,
+      "answer": "0.3",
+      "explanation": "0.6 × 0.5 = 0.3 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.55",
+        "reason": "هذا الجمع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "هذا أحدهما على الأقل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» فإن احتمال إصابة الهدف من أحدهما على الأقل يساوي:",
+      "source_pages": 80,
+      "options": [
+       "0.3",
+       "0.5",
+       "1.1",
+       "0.8"
+      ],
+      "correct_index": 3,
+      "answer": "0.8",
+      "explanation": "0.6 + 0.5 − 0.3 = 0.8 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3",
+        "reason": "هذا الاثنان معًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.5",
+        "reason": "هذا واحد فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.1",
+        "reason": "قيمة مستحيلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» فإن احتمال إصابة الهدف من واحد فقط يساوي:",
+      "source_pages": 80,
+      "options": [
+       "0.8",
+       "0.3",
+       "0.2",
+       "0.5"
+      ],
+      "correct_index": 3,
+      "answer": "0.5",
+      "explanation": "0.8 − 0.3 = 0.5 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "هذا أحدهما على الأقل"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "هذا الاثنان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.2",
+        "reason": "هذا عدم الإصابة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» فإن احتمال ألا يُصاب الهدف يساوي:",
+      "source_pages": 80,
+      "options": [
+       "0.2",
+       "0.5",
+       "0.3",
+       "0"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "1 − 0.8 = 0.2 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.3",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 (6 زرقاء و4 حمراء، سحبان بإحلال) فإن احتمال أن تكون الكرتان حمراوين يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "2/5",
+       "16/10",
+       "4/25",
+       "4/10"
+      ],
+      "correct_index": 2,
+      "answer": "4/25",
+      "explanation": "الكتاب (ص80): (4/10) × (4/10) = 4/25.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/5",
+        "reason": "هذه احتمال واحدة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "16/10",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4/10",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 فإن احتمال أن تكون الكرتان زرقاوين يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "36/10",
+       "9/25",
+       "6/10",
+       "3/5"
+      ],
+      "correct_index": 1,
+      "answer": "9/25",
+      "explanation": "(6/10) × (6/10) = 9/25 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "36/10",
+        "reason": "هذه احتمال واحدة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "6/10",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 فإن احتمال أن تكون الأولى حمراء والثانية زرقاء يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "6/25",
+       "9/25",
+       "4/25",
+       "1/2"
+      ],
+      "correct_index": 0,
+      "answer": "6/25",
+      "explanation": "(4/10) × (6/10) = 6/25 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "9/25",
+        "reason": "هذا الاثنان زرقاوان"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4/25",
+        "reason": "هذا الاثنان حمراوان"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 فإن احتمال أن تكون إحداهما حمراء والأخرى زرقاء (بأي ترتيب) يساوي:",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "6/25",
+       "1/2",
+       "10/25",
+       "12/25"
+      ],
+      "correct_index": 3,
+      "answer": "12/25",
+      "explanation": "2 × 6/25 = 12/25 (ص80).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "6/25",
+        "reason": "هذا ترتيب واحد"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "10/25",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الحدثان A و B مستقلان إذا كان P(A ∩ B) = P(A) × P(B).",
+      "source_pages": 77,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص77)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "السحب مع الإحلال يجعل الحدثين مستقلين.",
+      "source_pages": 77,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص77)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "السحب بدون إحلال يجعل الحدثين مستقلين.",
+      "source_pages": 77,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يصيرهما غير مستقلين لأن العدد يتغير (ص77)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الحدثان المتنافيان مستقلان دائمًا.",
+      "source_pages": 78,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الكتاب (ص78): يكونان مستقلين فقط إذا كان P(A)×P(B) = 0."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن P(A | B) = P(A).",
+      "source_pages": 78,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص78)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 2 الحدثان A و B مستقلان.",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "P(A∩B) = 0.3 = 0.5×0.6 (ص79)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» الحدثان A و B مستقلان.",
+      "source_pages": 79,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A)×P(B) = 4/9 والتقاطع 1/3 (ص79)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن يعيش الزوجان معًا 0.06.",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.2 × 0.3 (ص79)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن يعيش أحدهما فقط 0.44.",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "0.44 هو احتمال أحدهما على الأقل، وأحدهما فقط 0.38 (ص80)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» احتمال إصابة الهدف من واحد فقط 0.5.",
+      "source_pages": 80,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.8 − 0.3 (ص80)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 احتمال أن تكون الكرتان حمراوين 4/25.",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص80)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 احتمال أن تكون إحداهما حمراء والأخرى زرقاء 12/25.",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "2 × 6/25 (ص80)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "شرط استقلال الحدثين: P(A ∩ B) = ..........",
+      "source_pages": 77,
+      "options": [],
+      "answers": [
+       "P(A) × P(B)"
+      ],
+      "explanation": "الكتاب (ص77)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان A و B مستقلين و P(B) ≠ 0 فإن P(A | B) = ..........",
+      "source_pages": 78,
+      "options": [],
+      "answers": [
+       "P(A)"
+      ],
+      "explanation": "الكتاب (ص78)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 1 احتمال «وجه و5» = ..........",
+      "source_pages": 78,
+      "options": [],
+      "answers": [
+       "1/12"
+      ],
+      "explanation": "ص78."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 P(A ∩ B) = ..........",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.3"
+      ],
+      "explanation": "ص79."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» P(A ∩ B) = ..........",
+      "source_pages": 79,
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "ص79."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن يعيش الزوجان معًا = ..........",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.06"
+      ],
+      "explanation": "ص79."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن يعيش أحدهما على الأقل = ..........",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.44"
+      ],
+      "explanation": "ص80."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن يعيش أحدهما فقط = ..........",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.38"
+      ],
+      "explanation": "ص80."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» احتمال إصابة الاثنين معًا = ..........",
+      "source_pages": 80,
+      "options": [],
+      "answers": [
+       "0.3"
+      ],
+      "explanation": "ص80."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 4 احتمال أن تكون الكرتان حمراوين = ..........",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "4/25"
+      ],
+      "explanation": "ص80."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l5-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l5-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 4 احتمال أن تكون الكرتان زرقاوين = ..........",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "9/25"
+      ],
+      "explanation": "ص80."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 4 احتمال إحداهما حمراء والأخرى زرقاء = ..........",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "12/25"
+      ],
+      "explanation": "ص80."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف الحدثين المستقلين، وبيّن من أمثلة الكتاب الخمسة أيها مستقل وأيها غير مستقل مع السبب.",
+      "source_pages": 77,
+      "table": {
+       "headers": [
+        "المثال",
+        "الحدثان",
+        "مستقلان؟",
+        "السبب"
+       ],
+       "rows": [
+        [
+         "1",
+         "قطعة نقود ونرد",
+         "نعم",
+         "نتيجة النرد لا تتوقف على النقود"
+        ],
+        [
+         "2",
+         "النجاح في الرياضيات والكيمياء",
+         "نعم",
+         "لا تأثير لأحدهما على الآخر"
+        ],
+        [
+         "3",
+         "سحب كرتين مع الإحلال",
+         "نعم",
+         "الإحلال يعيد العدد كما كان"
+        ],
+        [
+         "4",
+         "النجاح في العملي والنظري للفيزياء",
+         "لا",
+         "العملي يؤثر في النظري"
+        ],
+        [
+         "5",
+         "سحب كرتين بدون إحلال",
+         "لا",
+         "عدد الكرات يتغير بعد السحب"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "الحدثان A و B مستقلان إذا وفقط إذا كان P(A ∩ B) = P(A) × P(B)، أي أن تحقق أحدهما لا يؤثر في احتمال تحقق الآخر. ومن أمثلة الكتاب: إلقاء قطعة نقود ونرد (مستقلان لأن نتيجة النرد لا تتوقف على النقود)، والنجاح في الرياضيات والكيمياء (مستقلان)، والسحب مع الإحلال (مستقلان لأن عدد الكرات لا يتغير). أما النجاح في الامتحان العملي والنظري للفيزياء فغير مستقل لأن العملي يؤثر في النظري، والسحب بدون إحلال غير مستقل لأن عدد الكرات يتغير بعد السحب الأول.",
+      "rubric": [
+       {
+        "criterion": "P(A ∩ B) = P(A) × P(B)",
+        "points": 2
+       },
+       {
+        "criterion": "ثلاثة مستقلة",
+        "points": 1
+       },
+       {
+        "criterion": "اثنان غير مستقلين",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|الأمثلة"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح العلاقة بين الاستقلال والاحتمال الشرطي، وبيّن لماذا الحدثان المتنافيان ليسا مستقلين بالضرورة.",
+      "source_pages": 78,
+      "options": [],
+      "correct_answer": "إذا كان A و B مستقلين وكان P(B) ≠ 0 فإن P(A | B) = P(A)، أي أن معرفة تحقق B لا تغير احتمال A. ومثال الكتاب: قطعة نقود مرتين، A «ظهر في الرمية الثانية» و B «وجه في الأولى»، فـ P(A | B) = (1/4) ÷ (1/2) = 1/2 = P(A). وأما المتنافيان فتقاطعهما خالٍ فـ P(A ∩ B) = 0، ويكونان مستقلين فقط إذا كان P(A) × P(B) = 0؛ ومثال الكتاب: الحدثان {F} و {P} عند إلقاء قطعة نقود متنافيان لكن P({P} ∩ {F}) = 0 لا يساوي P(P) × P(F) = 1/4، فهما غير مستقلين.",
+      "rubric": [
+       {
+        "criterion": "P(A|B) = P(A)",
+        "points": 2
+       },
+       {
+        "criterion": "الشرط P(A)×P(B) = 0",
+        "points": 1
+       }
+      ],
+      "explanation": "العلاقة|المتنافيان"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 2: P(A) = 0.5 و P(B) = 0.6 و P(A ∪ B) = 0.8. أثبت أن A و B مستقلان.",
+      "source_pages": 79,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A)",
+         "0.5"
+        ],
+        [
+         "P(B)",
+         "0.6"
+        ],
+        [
+         "P(A ∪ B)",
+         "0.8"
+        ],
+        [
+         "P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+         "0.3"
+        ],
+        [
+         "P(A) × P(B)",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "نحسب P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = 0.5 + 0.6 − 0.8 = 0.3. ثم نحسب P(A) × P(B) = 0.5 × 0.6 = 0.3. وبما أن القيمتين متساويتان فإن A و B مستقلان.",
+      "rubric": [
+       {
+        "criterion": "0.3",
+        "points": 2
+       },
+       {
+        "criterion": "0.3",
+        "points": 1
+       },
+       {
+        "criterion": "متساويان فمستقلان",
+        "points": 1
+       }
+      ],
+      "explanation": "التقاطع|الضرب|الحكم"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2»: U = {1;2;3;4;5;6} و A = {2;3;5;6} و B = {1;4;5;6}. هل A و B مستقلان؟ برّر.",
+      "source_pages": 79,
+      "options": [],
+      "correct_answer": "P(A) = 4/6 = 2/3 و P(B) = 4/6 = 2/3، و A ∩ B = {5;6} فـ P(A ∩ B) = 2/6 = 1/3. وحاصل الضرب P(A) × P(B) = (2/3)(2/3) = 4/9، وهو لا يساوي 1/3، فالحدثان غير مستقلين.",
+      "rubric": [
+       {
+        "criterion": "2/3 و2/3 و1/3",
+        "points": 2
+       },
+       {
+        "criterion": "4/9 ≠ 1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتمالات|المقارنة"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 3 (تأمين): احتمال أن يعيش الرجل أكثر من 20 سنة 0.2 وزوجته 0.3. أوجد احتمال أن يعيشا معًا، وأحدهما على الأقل، وأحدهما فقط.",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "الحدث",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "كلاهما يعيش",
+         "0.2 × 0.3",
+         "0.06"
+        ],
+        [
+         "أحدهما على الأقل",
+         "0.2 + 0.3 − 0.06",
+         "0.44"
+        ],
+        [
+         "أحدهما فقط",
+         "0.44 − 0.06",
+         "0.38"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "بما أن الحدثين مستقلان: احتمال أن يعيشا معًا = 0.2 × 0.3 = 0.06. واحتمال أن يعيش أحدهما على الأقل = 0.2 + 0.3 − 0.06 = 0.44. واحتمال أن يعيش أحدهما فقط = 0.44 − 0.06 = 0.38.",
+      "rubric": [
+       {
+        "criterion": "0.06",
+        "points": 2
+       },
+       {
+        "criterion": "0.44",
+        "points": 1
+       },
+       {
+        "criterion": "0.38",
+        "points": 1
+       }
+      ],
+      "explanation": "معًا|على الأقل|فقط"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3»: احتمال إصابة الرامي A هو 0.6 و B هو 0.5. أوجد احتمال إصابة الهدف من الاثنين، ومن أحدهما على الأقل، ومن واحد فقط، وعدم إصابته.",
+      "source_pages": 80,
+      "options": [],
+      "correct_answer": "الحدثان مستقلان: إصابة الاثنين = 0.6 × 0.5 = 0.3. وإصابة أحدهما على الأقل = 0.6 + 0.5 − 0.3 = 0.8. وإصابة واحد فقط = 0.8 − 0.3 = 0.5. وعدم إصابة الهدف = 1 − 0.8 = 0.2.",
+      "rubric": [
+       {
+        "criterion": "0.3",
+        "points": 2
+       },
+       {
+        "criterion": "0.8",
+        "points": 1
+       },
+       {
+        "criterion": "0.5",
+        "points": 1
+       },
+       {
+        "criterion": "0.2",
+        "points": 1
+       }
+      ],
+      "explanation": "الاثنان|على الأقل|واحد فقط|لا إصابة"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 4 (6 زرقاء و4 حمراء، سحبان متتاليان مع الإحلال): أوجد احتمال أن تكون الكرتان حمراوين، وزرقاوين، والأولى حمراء والثانية زرقاء، وإحداهما حمراء والأخرى زرقاء.",
+      "source_pages": 80,
+      "table": {
+       "headers": [
+        "اللون",
+        "العدد"
+       ],
+       "rows": [
+        [
+         "أزرق",
+         "6"
+        ],
+        [
+         "أحمر",
+         "4"
+        ],
+        [
+         "المجموع",
+         "10"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "لأن السحب مع الإحلال فالحدثان مستقلان واحتمال كل سحب ثابت. الكرتان حمراوين = (4/10)(4/10) = 4/25. وزرقاوين = (6/10)(6/10) = 9/25. والأولى حمراء والثانية زرقاء = (4/10)(6/10) = 6/25. وإحداهما حمراء والأخرى زرقاء بأي ترتيب = 2 × 6/25 = 12/25.",
+      "rubric": [
+       {
+        "criterion": "4/25",
+        "points": 2
+       },
+       {
+        "criterion": "9/25",
+        "points": 1
+       },
+       {
+        "criterion": "6/25",
+        "points": 1
+       },
+       {
+        "criterion": "12/25",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتمالات الأربعة"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l5-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l5-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح الفرق بين الحدثين المتنافيين والحدثين المستقلين، مع مثال من الكتاب لكل حالة.",
+      "source_pages": 78,
+      "options": [],
+      "correct_answer": "المتنافيان لا يتحققان معًا فتقاطعهما خالٍ و P(A ∩ B) = 0، ومثاله عند إلقاء قطعة نقود: {F} و {P}. والمستقلان يتحقق أحدهما دون أن يؤثر في احتمال الآخر فـ P(A ∩ B) = P(A) × P(B)، ومثاله إلقاء قطعة نقود ونرد معًا. والحدثان المتنافيان يكونان مستقلين فقط إذا كان P(A) × P(B) = 0، وهو ما لا يتحقق في مثال قطعة النقود لأن 1/2 × 1/2 = 1/4.",
+      "rubric": [
+       {
+        "criterion": "التقاطع خالٍ",
+        "points": 2
+       },
+       {
+        "criterion": "الضرب يساوي التقاطع",
+        "points": 1
+       },
+       {
+        "criterion": "مستقلان فقط إذا كان الضرب صفرًا",
+        "points": 1
+       }
+      ],
+      "explanation": "التنافي|الاستقلال|العلاقة بينهما"
+     }
+    }
+   ]
+  }
+ ]
+}
