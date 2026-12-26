@@ -696,11 +696,15 @@
       minutes: e.duration_minutes || 0,
       extra: !!extra,
       items: (e.questions || []).map(function (it, ii) {
+        // جدول السؤال في بنك الدرس بس — بنجيبه بالـid قبل الرسم
+        let qq = it.question || {};
+        const bankQ = (qq && qq.id && C.questionsById) ? C.questionsById[qq.id] : null;
+        if (qq && !qq.table && bankQ && bankQ.table) qq = Object.assign({}, qq, { table: bankQ.table });
         return {
           qid: it.question_id,
           score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
           order: ii,
-          q: normQuestion(it.question || {}, lesson.id, lesson.title, lesson.subjectId, it.question_id)
+          q: normQuestion(qq, lesson.id, lesson.title, lesson.subjectId, it.question_id)
         };
       })
     };
