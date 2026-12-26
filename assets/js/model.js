@@ -835,6 +835,7 @@
   const PAST_CLASS_LABEL = {
     official_administered: 'ورق رسمي — امتُحن فيه الطلاب',
     ministry_assessment: 'تقييم رسمي من الوزارة — كتاب الأداءات والتقييمات',
+    commercial_assessment_book: 'من إعداد ناشر خارجي (مش وزارة)',
     official_model_paper: 'نموذج رسمي منشور',
     official_style_model: 'نماذج استرشادية — من إعداد ناشر خارجي (مش وزارة)',
     teacher_model: 'نموذج من إعداد مدرّس — مش ورقة وزارة',
