@@ -644,8 +644,11 @@
       return normQuestion(q, lesson.id, lesson.title, lesson.subjectId, q.id);
     });
 
+    // بنك الدرس نفسه — بنستخدمه عشان نكمّل جدول السؤال في بنود الامتحان
+    const bankById = {};
+    lesson.questions.forEach(function (q) { bankById[q.id] = q; });
     lesson.exams = (json.exams || []).map(function (e, ei) {
-      return normExam(e, lesson, ei, 0, false);
+      return normExam(e, lesson, ei, 0, false, bankById);
     });
     // الأرقام المعروضة تتبع الملف نفسه، مش الفهرس المحفوظ (الفهرس ممكن يبقى قديم)
     lesson.questionCount = lesson.questions.length;
@@ -679,7 +682,7 @@
     return String(lesson.file || '').replace(/\.json$/, '') + '-extra.json';
   }
 
-  function normExam(e, lesson, ei, levelOffset, extra) {
+  function normExam(e, lesson, ei, levelOffset, extra, bank) {
     const total = e.total_score || 100;
     const passScore = (typeof e.pass_score === 'number') ? e.pass_score
       : Math.ceil(total * ((e.pass_percentage || 50) / 100));
@@ -698,7 +701,10 @@
       items: (e.questions || []).map(function (it, ii) {
         // جدول السؤال في بنك الدرس بس — بنجيبه بالـid قبل الرسم
         let qq = it.question || {};
-        if (qq && !qq.table) { const bt3 = bankTableFor(qq.id); if (bt3) qq = Object.assign({}, qq, { table: bt3 }); }
+        if (qq && !qq.table) {
+          const bt3 = (bank && qq.id && bank[qq.id] && bank[qq.id].table) || bankTableFor(qq.id);
+          if (bt3) qq = Object.assign({}, qq, { table: bt3 });
+        }
         return {
           qid: it.question_id,
           score: it.score || Math.round(total / Math.max(1, (e.questions || []).length)),
