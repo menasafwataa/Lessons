@@ -1,0 +1,4738 @@
+{
+ "id": "st3fr-u4-l4",
+ "unit": "st3fr-u4",
+ "order": 4,
+ "type": "درس",
+ "title": "دالة الكثافة للمتغير العشوائي المستمر (Fonction de densité)",
+ "concept": "المتغير العشوائي المستمر ودالة الكثافة والمساحات",
+ "objectives": [
+  "يعرف المتغير العشوائي المستمر ومجموعة صوره",
+  "يميز المتقطع من المستمر",
+  "يعرف دالة الكثافة وشرطيها",
+  "يحسب الاحتمالات بمساحات المستطيل والمثلث وشبه المنحرف",
+  "يوجد ثابتًا مجهولًا في دالة الكثافة",
+  "يحل معادلات على الاحتمال لإيجاد حدود الفترة"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u4-l4.json",
+ "page_book": "110-115",
+ "source_pages": [
+  110,
+  111,
+  112,
+  113,
+  114,
+  115
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 110,
+   "body": "في الدروس السابقة كانت قيم المتغير العشوائي أعدادًا منفصلة يمكن عدّها. لكن كثيرًا من الظواهر تُقاس بأعداد حقيقية داخل فترة: الزمن، والطول، ودرجة الحرارة. في هذا الدرس نتعلم المتغير العشوائي المستمر، ودالة الكثافة التي تصف توزيعه، وكيف نحسب الاحتمالات بمساحات بسيطة، وكيف نوجد ثابتًا مجهولًا فيها."
+  },
+  {
+   "heading": "المتغير العشوائي المستمر",
+   "page": 110,
+   "body": "مجموعة صور المتغير العشوائي المستمر فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية، أي مجموعة غير قابلة للعد. ومن أمثلته: أجر عامل دولة مختار عشوائيًا، ودرجة الحرارة المتوقعة خلال يوم، وطول لاعب مختار لفريق كرة السلة. وفي مثال 1: النقطة (x ; y) داخل الدائرة x² + y² = 4 أو عليها، والمتغير هو بُعد النقطة عن المركز، فيحقق 0 ≤ a ≤ 2 ومجموعة صوره [0 ; 2]. وفي «حاول أن تحل 2» نميز المتقطع (عدد أرغفة الخبز في ساعة، عدد الأهداف في مباراة، عدد مخالفات المرور في يوم) من المستمر (زمن انتظار كريم لصديقه، زمن شرح المعلم للدرس).",
+   "table": {
+    "headers": [
+     "المتغير",
+     "النوع"
+    ],
+    "rows": [
+     [
+      "عدد أرغفة الخبز في ساعة",
+      "متقطع"
+     ],
+     [
+      "زمن انتظار كريم لصديقه",
+      "مستمر"
+     ],
+     [
+      "عدد الأهداف في مباراة",
+      "متقطع"
+     ],
+     [
+      "عدد مخالفات المرور في يوم",
+      "متقطع"
+     ],
+     [
+      "زمن شرح المعلم للدرس",
+      "مستمر"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "دالة الكثافة وشرطاها",
+   "page": 111,
+   "body": "يرتبط بالمتغير المستمر دالة حقيقية غير سالبة f(x) تسمى دالة الكثافة، والمساحة بين منحناها ومحور السينات على فترة تساوي احتمال المتغير في تلك الفترة، أي أن P(a < X < b) هو مساحة الجزء المظلل. ويجب أن تحقق شرطين: f(x) ≥ 0 على مجالها، والمساحة الكلية بين المنحنى ومحور السينات تساوي 1. ولحساب المساحات نستخدم مساحة المستطيل والمثلث وشبه المنحرف.",
+   "table": {
+    "headers": [
+     "الشرط",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "f(x) ≥ 0",
+      "الدالة غير سالبة على مجالها"
+     ],
+     [
+      "المساحة تحت المنحنى = 1",
+      "مساحة المنطقة بين المنحنى ومحور السينات كلها تساوي 1"
+     ],
+     [
+      "P(a < X < b)",
+      "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "مثال 2: f(x) = (2x − 1) ÷ 6 على [1 ; 3]",
+   "page": 111,
+   "body": "نحسب قيم الدالة عند طرفي كل فترة: f(1) = 1/6 و f(2) = 3/6 و f(2.5) = 4/6 و f(3) = 5/6. فمساحة شبه المنحرف من 1 إلى 3 = ½(1/6 + 5/6) × 2 = 1 وهو الشرط الثاني. ثم P(X ≤ 2) = ½(1/6 + 3/6) × 1 = 1/3، و P(X > 2.5) = ½(4/6 + 5/6) × 0.5 = 3/8، و P(2 ≤ X ≤ 2.5) = ½(3/6 + 4/6) × 0.5 = 7/24، ويلاحظ أن 7/24 = 1 − (1/3 + 3/8).",
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "مثال 3: إيجاد الثابت k",
+   "page": 112,
+   "body": "إذا كانت f(x) = (2x + k) ÷ 24 على 1 < x < 4 فإن المساحة الكلية تساوي 1: ½ × 3 × [(2 + k)/24 + (8 + k)/24] = 1 أي 3(10 + 2k)/48 = 1 فـ 10 + 2k = 16 ومنه k = 3. ثم f(3) = 9/24 و f(4) = 11/24، فـ P(X > 3) = ½(9/24 + 11/24) × 1 = 5/12.",
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "«حاول أن تحل» 3 و4",
+   "page": 112,
+   "body": "«حاول 3»: f(x) = (17 − 2x)/50 على 1 < x < 6؛ الدالة خطية موجبة، ومساحتها ½(15/50 + 5/50) × 5 = 1 فهي دالة كثافة، و P(X > 3) = ½(11/50 + 5/50) × 3 = 12/25، و P(4 < X < 7) = P(4 < X < 6) = ½(9/50 + 5/50) × 2 = 7/25. و«حاول 4»: f(x) = (2x + 1)/28 على [1 ; 5]؛ من P(X < a) = 1/7 نحصل على (a + 2)(a − 1) = 4 فـ a = 2، ومن P(b < X < b + 2) = 1/2 نحصل على (4b + 6)/28 = 1/2 فـ b = 2.",
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 115,
+   "body": "المتغير المستمر صوره فترة غير قابلة للعد، واحتماله في أي فترة هو مساحة تحت منحنى الكثافة، واحتمال أي نقطة منفردة صفر. ودالة الكثافة غير سالبة ومساحتها الكلية 1. ولإيجاد ثابت مجهول نساوي المساحة الكلية بـ1، ولإيجاد حدّ فترة من معادلة احتمال نكتب المساحة بدلالة المجهول ثم نحل المعادلة كما في «حاول 4» وتمرين 13.",
+   "table": {
+    "headers": [
+     "الشكل",
+     "قانون المساحة"
+    ],
+    "rows": [
+     [
+      "مستطيل",
+      "الطول × العرض"
+     ],
+     [
+      "مثلث",
+      "½ × القاعدة × الارتفاع المقابل"
+     ],
+     [
+      "شبه منحرف",
+      "½ × مجموع القاعدتين المتوازيتين × الارتفاع"
+     ]
+    ]
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u4-l4-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "المتغير العشوائي المستمر تكون مجموعة صوره:",
+   "source_pages": 110,
+   "options": [
+    "فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية",
+    "مجموعة منتهية من الأعداد",
+    "مجموعة من الأعداد الطبيعية",
+    "مجموعة من نقطتين"
+   ],
+   "correct_index": 0,
+   "answer": "فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية",
+   "explanation": "تعريف الكتاب (ص110): صوره مجموعة غير قابلة للعد.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "مجموعة منتهية من الأعداد",
+     "reason": "هذا المتقطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "مجموعة من الأعداد الطبيعية",
+     "reason": "المتقطع هو المنتهي"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مجموعة من نقطتين",
+     "reason": "نقطتان مجموعة منتهية"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من أمثلة الكتاب على المتغير العشوائي المستمر:",
+   "source_pages": 110,
+   "options": [
+    "عدد الحوادث في أسبوع",
+    "طول لاعب مختار لفريق كرة السلة",
+    "عدد الأسهم الممنوحة لشخص",
+    "عدد مكالمات أسرة في شهر"
+   ],
+   "correct_index": 1,
+   "answer": "طول لاعب مختار لفريق كرة السلة",
+   "explanation": "الكتاب (ص110).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "عدد الحوادث في أسبوع",
+     "reason": "هذا متقطع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "عدد الأسهم الممنوحة لشخص",
+     "reason": "هذا متقطع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "عدد مكالمات أسرة في شهر",
+     "reason": "هذا متقطع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1 (نقطة داخل دائرة نصف قطرها 2 ومركزها الأصل) مجموعة صور المتغير «بُعد النقطة عن المركز» هي:",
+   "source_pages": 110,
+   "options": [
+    "{0 ; 1 ; 2}",
+    "]2 ; ∞[",
+    "[0 ; 2]",
+    "[0 ; 4]"
+   ],
+   "correct_index": 2,
+   "answer": "[0 ; 2]",
+   "explanation": "الكتاب (ص110): البُعد يتراوح بين 0 و2.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{0 ; 1 ; 2}",
+     "reason": "هذه قيم منتهية"
+    },
+    {
+     "option_index": 1,
+     "option_text": "]2 ; ∞[",
+     "reason": "البُعد لا يتجاوز نصف القطر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "[0 ; 4]",
+     "reason": "هذا مربع نصف القطر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "دالة الكثافة لمتغير عشوائي مستمر يجب أن تحقق:",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "الشرط",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "f(x) ≥ 0",
+      "الدالة غير سالبة على مجالها"
+     ],
+     [
+      "المساحة تحت المنحنى = 1",
+      "مساحة المنطقة بين المنحنى ومحور السينات كلها تساوي 1"
+     ],
+     [
+      "P(a < X < b)",
+      "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b"
+     ]
+    ]
+   },
+   "options": [
+    "f(x) ≤ 1 فقط",
+    "مجموع قيمها يساوي 1",
+    "f(x) عدد صحيح",
+    "f(x) ≥ 0 والمساحة تحت منحناها تساوي 1"
+   ],
+   "correct_index": 3,
+   "answer": "f(x) ≥ 0 والمساحة تحت منحناها تساوي 1",
+   "explanation": "الكتاب (ص111).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "f(x) ≤ 1 فقط",
+     "reason": "هذا شرط المتقطع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مجموع قيمها يساوي 1",
+     "reason": "الكثافة ليست أعدادًا صحيحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(x) عدد صحيح",
+     "reason": "القيمة قد تتجاوز 1"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الاحتمال P(a < X < b) في المتغير المستمر يساوي:",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "الشرط",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "f(x) ≥ 0",
+      "الدالة غير سالبة على مجالها"
+     ],
+     [
+      "المساحة تحت المنحنى = 1",
+      "مساحة المنطقة بين المنحنى ومحور السينات كلها تساوي 1"
+     ],
+     [
+      "P(a < X < b)",
+      "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b"
+     ]
+    ]
+   },
+   "options": [
+    "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b",
+    "قيمة f(a)",
+    "f(b) − f(a)",
+    "مجموع f عند كل نقطة"
+   ],
+   "correct_index": 0,
+   "answer": "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b",
+   "explanation": "الكتاب (ص111).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "قيمة f(a)",
+     "reason": "القيمة عند نقطة ليست احتمالًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "f(b) − f(a)",
+     "reason": "الفرق بين قيمتين ليس مساحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مجموع f عند كل نقطة",
+     "reason": "المتغير غير قابل للعد"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 إذا كانت f(x) = (2x − 1) ÷ 6 على [1 ; 3] فإن P(1 ≤ X ≤ 3) تساوي:",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "3",
+    "1",
+    "1/6",
+    "5/6"
+   ],
+   "correct_index": 1,
+   "answer": "1",
+   "explanation": "مساحة شبه المنحرف = ½(1/6 + 5/6) × 2 = 1 (ص111).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "هذا طول الفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/6",
+     "reason": "هذه f(1)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/6",
+     "reason": "هذه f(3)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 قيمة f(2) تساوي:",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "4/6",
+    "5/6",
+    "3/6",
+    "1/6"
+   ],
+   "correct_index": 2,
+   "answer": "3/6",
+   "explanation": "(2×2 − 1) ÷ 6 = 3/6 (ص111).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4/6",
+     "reason": "هذه f(2.5)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5/6",
+     "reason": "هذه f(3)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "هذه f(1)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(X ≤ 2) تساوي:",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "1/2",
+    "2/3",
+    "3/6",
+    "1/3"
+   ],
+   "correct_index": 3,
+   "answer": "1/3",
+   "explanation": "½(1/6 + 3/6) × 1 = 4/12 = 1/3 (ص111).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "نسيان قسمة المساحة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/3",
+     "reason": "جمع القيم دون ½"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/6",
+     "reason": "هذه f(2) نفسها"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(X > 2.5) تساوي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "3/8",
+    "5/8",
+    "9/24",
+    "1/2"
+   ],
+   "correct_index": 0,
+   "answer": "3/8",
+   "explanation": "½(4/6 + 5/6) × 0.5 = 9/24 = 3/8 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5/8",
+     "reason": "خطأ في القاعدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9/24",
+     "reason": "هذا 1 − 3/8 بالخطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "نسيان الضرب في 0.5 مرتين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(2 ≤ X ≤ 2.5) تساوي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "3/8",
+    "7/24",
+    "5/24",
+    "1/2"
+   ],
+   "correct_index": 1,
+   "answer": "7/24",
+   "explanation": "½(3/6 + 4/6) × 0.5 = 7/24 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/8",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/24",
+     "reason": "هذا نصف الفترة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "هذا P(X>2.5)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» (f(x) = (17 − 2x) ÷ 50 على 1 < x < 6) قيمة P(X > 3) تساوي:",
+   "source_pages": 112,
+   "options": [
+    "1/2",
+    "13/25",
+    "12/25",
+    "11/50"
+   ],
+   "correct_index": 2,
+   "answer": "12/25",
+   "explanation": "½(11/50 + 5/50) × 3 = 24/50 = 12/25 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "خطأ في الطول"
+    },
+    {
+     "option_index": 1,
+     "option_text": "13/25",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "11/50",
+     "reason": "هذه f(3)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» قيمة P(4 < X < 7) تساوي:",
+   "source_pages": 112,
+   "options": [
+    "9/50",
+    "1/2",
+    "14/50",
+    "7/25"
+   ],
+   "correct_index": 3,
+   "answer": "7/25",
+   "explanation": "الدالة صفر بعد 6، فالمساحة من 4 إلى 6 = ½(9/50 + 5/50) × 2 = 14/50 = 7/25 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "9/50",
+     "reason": "هذه f(4)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "إهمال أن الدالة صفر بعد 6"
+    },
+    {
+     "option_index": 2,
+     "option_text": "14/50",
+     "reason": "قاعدة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 إذا كانت f(x) = (2x + k) ÷ 24 على 1 < x < 4 فإن k تساوي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [
+    "3",
+    "4",
+    "2",
+    "6"
+   ],
+   "correct_index": 0,
+   "answer": "3",
+   "explanation": "½ × 3 × (10 + 2k)/24 = 1 فـ 10 + 2k = 16 ومنه k = 3 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "تعطي مساحة أكبر من 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2",
+     "reason": "تعطي مساحة أصغر من 1"
+    },
+    {
+     "option_index": 3,
+     "option_text": "6",
+     "reason": "تعطي مساحة أكبر من 1"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 قيمة P(X > 3) تساوي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [
+    "1/2",
+    "5/12",
+    "9/24",
+    "11/24"
+   ],
+   "correct_index": 1,
+   "answer": "5/12",
+   "explanation": "½(9/24 + 11/24) × 1 = 20/48 = 5/12 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "هذه f(4)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "9/24",
+     "reason": "جمع بلا قسمة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "11/24",
+     "reason": "هذه f(3)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» (f(x) = (2x + 1) ÷ 28 على [1 ; 5]) قيمة a التي تحقق P(X < a) = 1/7 هي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   },
+   "options": [
+    "3",
+    "2.5",
+    "2",
+    "1"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "½(f(1) + f(a))(a − 1) = 1/7 تعطي a² + a − 6 = 0 ومنه a = 2 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "لا تحقق المعادلة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2.5",
+     "reason": "تعطي احتمالًا أصغر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "تعطي احتمالًا أكبر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» قيمة b التي تحقق P(b < X < b + 2) = 1/2 هي:",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   },
+   "options": [
+    "3",
+    "1.5",
+    "4",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "½(f(b) + f(b+2)) × 2 = 1/2 تعطي 4b + 6 = 14 ومنه b = 2 (ص112).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "تعطي احتمالًا أصغر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.5",
+     "reason": "تعطي احتمالًا أكبر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "تعطي احتمالًا أصغر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في تمرين 1: f(x) = 1/2 على 2 < x < 4، فإن P(X > 3) تساوي:",
+   "source_pages": 113,
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "1/2",
+   "explanation": "مساحة مستطيل طوله 1 وارتفاعه 1/2 (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/4",
+     "reason": "هذا طول نصف الفترة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/4",
+     "reason": "هذا 1 − 1/4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "هذا المساحة الكلية"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في تمرين 2: f(x) = k x على 2 < x < 4، فإن k تساوي:",
+   "source_pages": 113,
+   "options": [
+    "3/4",
+    "1/6",
+    "1/3",
+    "1/2"
+   ],
+   "correct_index": 1,
+   "answer": "1/6",
+   "explanation": "مساحة شبه المنحرف من 2 إلى 4 = ½(2k + 4k) × 2 = 6k = 1 فـ k = 1/6 (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/4",
+     "reason": "تعطي مساحة 4.5"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/3",
+     "reason": "تعطي مساحة 9"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "تعطي مساحة 3"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في تمرين 3: f(x) = 1/6 على −3 < x < 3، فإن P(X = 3) تساوي:",
+   "source_pages": 113,
+   "options": [
+    "1/3",
+    "1/2",
+    "صفر",
+    "1/6"
+   ],
+   "correct_index": 2,
+   "answer": "صفر",
+   "explanation": "في المتغير المستمر احتمال أي نقطة منفردة صفر (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/3",
+     "reason": "القيمة عند نقطة ليست احتمالًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "القيمة عند نقطة ليست احتمالًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "هذه قيمة الكثافة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في تمرين 4: f(x) = (x + 3) ÷ 18 على −3 < x < 3، فإن P(X < 0) تساوي:",
+   "source_pages": 113,
+   "options": [
+    "1/2",
+    "3/4",
+    "1/3",
+    "1/4"
+   ],
+   "correct_index": 3,
+   "answer": "1/4",
+   "explanation": "½(0 + 3/18) × 3 = 1/4 (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3/4",
+     "reason": "هذا نصف المساحة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/3",
+     "reason": "هذا ثلاثة أرباع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 4 قيمة P(−1 < X < 2) تساوي:",
+   "source_pages": 113,
+   "options": [
+    "7/12",
+    "5/12",
+    "1/2",
+    "2/3"
+   ],
+   "correct_index": 0,
+   "answer": "7/12",
+   "explanation": "½(2/18 + 5/18) × 3 = 7/12 (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "5/12",
+     "reason": "جمع بلا ½"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "هذا نصف الفترة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/3",
+     "reason": "قاعدة خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 5: f(x) = (2x + 1) ÷ 24 على 2 < x < 5، فإن P(3 < X < 5) تساوي:",
+   "source_pages": 113,
+   "options": [
+    "1/2",
+    "3/4",
+    "5/12",
+    "7/24"
+   ],
+   "correct_index": 1,
+   "answer": "3/4",
+   "explanation": "½(7/24 + 11/24) × 2 = 18/24 = 3/4 (ص113).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "هذه f(3)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/12",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "7/24",
+     "reason": "هذا P(X>4)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 6: f(x) = 2(x + 1) ÷ 27 على 2 < x < 5، فإن P(X > 3) تساوي:",
+   "source_pages": 114,
+   "options": [
+    "12/27",
+    "2/3",
+    "20/27",
+    "8/27"
+   ],
+   "correct_index": 2,
+   "answer": "20/27",
+   "explanation": "½(8/27 + 12/27) × 2 = 20/27 (ص114).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "12/27",
+     "reason": "هذه f(5)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/3",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8/27",
+     "reason": "هذه f(3)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 8: f(x) = a x على 0 < x < 4، فإن a تساوي:",
+   "source_pages": 114,
+   "options": [
+    "1/4",
+    "1/2",
+    "1/16",
+    "1/8"
+   ],
+   "correct_index": 3,
+   "answer": "1/8",
+   "explanation": "مساحة المثلث ½ × 4 × 4a = 8a = 1 (ص114).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/4",
+     "reason": "تعطي مساحة 4"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "تعطي مساحة 0.5"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/16",
+     "reason": "تعطي مساحة 2"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 10: f(x) = a x ÷ 2 على 0 < x < 4، فإن a تساوي:",
+   "source_pages": 114,
+   "options": [
+    "1/4",
+    "1/8",
+    "1/2",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "1/4",
+   "explanation": "½ × 4 × 2a = 4a = 1 فـ a = 1/4 (ص114).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/8",
+     "reason": "تعطي مساحة 2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "تعطي مساحة 4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "تعطي مساحة 0.5"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 12: f(x) = x ÷ 6 على 0 < x < 2 و 1/3 على 2 < x < 4، فإن P(1 < X < 2) تساوي:",
+   "source_pages": 115,
+   "options": [
+    "3/4",
+    "1/4",
+    "1/3",
+    "1/2"
+   ],
+   "correct_index": 1,
+   "answer": "1/4",
+   "explanation": "مساحة شبه المنحرف من 1 إلى 2 = ½(1/6 + 2/6) × 1 = 1/4 (ص115).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/4",
+     "reason": "هذه مساحة 2 إلى 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/3",
+     "reason": "قاعدة خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "هذه مساحة 0 إلى 2"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 12 قيمة a التي تحقق P(2 < X < a) = 0.5 هي:",
+   "source_pages": 115,
+   "options": [
+    "2.25",
+    "3.5",
+    "2.5",
+    "3"
+   ],
+   "correct_index": 2,
+   "answer": "2.5",
+   "explanation": "المساحة من 2 إلى a = (a − 2)/3 = 1/6 فـ a = 2.5 (ص115).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2.25",
+     "reason": "تعطي احتمالًا أكبر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3.5",
+     "reason": "تعطي احتمالًا أصغر"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "تعطي احتمالًا أكبر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 13: f(x) = (3x + 1) ÷ 40 على [1 ; 5]، قيمة a التي تحقق P(a < X < a + 2) = 7/20 هي:",
+   "source_pages": 115,
+   "options": [
+    "2",
+    "3",
+    "1.5",
+    "1"
+   ],
+   "correct_index": 3,
+   "answer": "1",
+   "explanation": "½(f(a) + f(a+2)) × 2 = (6a + 8)/40 = 7/20 فـ a = 1 (ص115).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2",
+     "reason": "تعطي احتمالًا أصغر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "تعطي احتمالًا أكبر"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.5",
+     "reason": "تعطي احتمالًا أصغر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "مجموعة صور المتغير العشوائي المستمر فترة من الأعداد الحقيقية.",
+   "source_pages": 110,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "تعريف الكتاب (ص110)."
+  },
+  {
+   "id": "st3fr-u4-l4-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المتغير العشوائي المستمر صوره مجموعة منتهية قابلة للعد.",
+   "source_pages": 110,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "هذا تعريف المتقطع؛ المستمر صوره غير قابلة للعد (ص110)."
+  },
+  {
+   "id": "st3fr-u4-l4-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "دالة الكثافة يجب أن تكون غير سالبة على مجالها.",
+   "source_pages": 111,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الشرط الأول (ص111)."
+  },
+  {
+   "id": "st3fr-u4-l4-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "المساحة الكلية تحت منحنى دالة الكثافة تساوي 1.",
+   "source_pages": 111,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الشرط الثاني (ص111)."
+  },
+  {
+   "id": "st3fr-u4-l4-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في المتغير المستمر P(X = 3) = f(3).",
+   "source_pages": 113,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "احتمال نقطة منفردة صفر، و f(3) قيمة كثافة لا احتمال (ص113)."
+  },
+  {
+   "id": "st3fr-u4-l4-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 2 مجموع P(X ≤ 2) و P(X > 2.5) و P(2 ≤ X ≤ 2.5) يساوي 1.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "1/3 + 3/8 + 7/24 = 8/24 + 9/24 + 7/24 = 1 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 قيمة k تساوي 3.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "10 + 2k = 16 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 قيمة P(X > 3) تساوي 5/12.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "½(9/24 + 11/24) × 1 = 5/12 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» الدالة f(x) = (17 − 2x) ÷ 50 تصلح دالة كثافة على 1 < x < 6.",
+   "source_pages": 112,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "مساحتها = ½(15/50 + 5/50) × 5 = 1 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» قيمة b التي تحقق P(b < X < b + 2) = 1/2 هي 2.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "4b + 6 = 14 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 6 مجموع المساحة تحت الدالة f(x) = 2(x + 1) ÷ 27 على 2 < x < 5 يساوي 1.",
+   "source_pages": 114,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "½(6/27 + 12/27) × 3 = 1 (ص114)."
+  },
+  {
+   "id": "st3fr-u4-l4-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 9 قيمة a في f(x) = x ÷ 8 + a على [0 ; 4] تساوي 0.",
+   "source_pages": 114,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "مساحة x/8 من 0 إلى 4 تساوي 1 بالفعل فيكون a = 0 (ص114)."
+  },
+  {
+   "id": "st3fr-u4-l4-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة f(2) = ..........",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "3/6"
+   ],
+   "explanation": "(4 − 1) ÷ 6 (ص111)."
+  },
+  {
+   "id": "st3fr-u4-l4-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(X ≤ 2) = ..........",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "½(1/6 + 3/6) × 1 (ص111)."
+  },
+  {
+   "id": "st3fr-u4-l4-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(X > 2.5) = ..........",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "3/8"
+   ],
+   "explanation": "½(4/6 + 5/6) × 0.5 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة P(2 ≤ X ≤ 2.5) = ..........",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "7/24"
+   ],
+   "explanation": "½(3/6 + 4/6) × 0.5 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» قيمة P(X > 3) = ..........",
+   "source_pages": 112,
+   "options": [],
+   "answers": [
+    "12/25"
+   ],
+   "explanation": "½(11/50 + 5/50) × 3 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» قيمة P(4 < X < 7) = ..........",
+   "source_pages": 112,
+   "options": [],
+   "answers": [
+    "7/25"
+   ],
+   "explanation": "المساحة من 4 إلى 6 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 قيمة k = ..........",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "3"
+   ],
+   "explanation": "10 + 2k = 16 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 قيمة P(X > 3) = ..........",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "5/12"
+   ],
+   "explanation": "½(9/24 + 11/24) (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» قيمة a = ..........",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "a² + a − 6 = 0 (ص112)."
+  },
+  {
+   "id": "st3fr-u4-l4-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في تمرين 8 قيمة a = ..........",
+   "source_pages": 114,
+   "options": [],
+   "answers": [
+    "1/8"
+   ],
+   "explanation": "8a = 1 (ص114)."
+  },
+  {
+   "id": "st3fr-u4-l4-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في تمرين 12 قيمة a التي تحقق P(2 < X < a) = 0.5 هي ..........",
+   "source_pages": 115,
+   "options": [],
+   "answers": [
+    "2.5"
+   ],
+   "explanation": "(a − 2)/3 = 1/6 (ص115)."
+  },
+  {
+   "id": "st3fr-u4-l4-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في تمرين 13 قيمة a = ..........",
+   "source_pages": 115,
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "(6a + 8)/40 = 7/20 (ص115)."
+  },
+  {
+   "id": "st3fr-u4-l4-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف المتغير العشوائي المستمر، واذكر مثالين من الكتاب، وميّز المتقطع من المستمر في «حاول أن تحل 2».",
+   "source_pages": 110,
+   "table": {
+    "headers": [
+     "المتغير",
+     "النوع"
+    ],
+    "rows": [
+     [
+      "عدد أرغفة الخبز في ساعة",
+      "متقطع"
+     ],
+     [
+      "زمن انتظار كريم لصديقه",
+      "مستمر"
+     ],
+     [
+      "عدد الأهداف في مباراة",
+      "متقطع"
+     ],
+     [
+      "عدد مخالفات المرور في يوم",
+      "متقطع"
+     ],
+     [
+      "زمن شرح المعلم للدرس",
+      "مستمر"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "المتغير العشوائي المستمر مجموع صوره فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية، أي مجموعة غير قابلة للعد. ومن أمثلته في الكتاب: أجر عامل دولة مختار عشوائيًا، ودرجة الحرارة المتوقعة خلال يوم، وطول لاعب مختار لفريق كرة السلة. وفي «حاول أن تحل 2»: عدد أرغفة الخبز في ساعة متقطع، وزمن انتظار كريم لصديقه مستمر، وعدد الأهداف في مباراة متقطع، وعدد مخالفات المرور في يوم متقطع، وزمن شرح المعلم للدرس مستمر.",
+   "rubric": [
+    {
+     "criterion": "فترة من الأعداد الحقيقية",
+     "points": 2
+    },
+    {
+     "criterion": "مثالان صحيحان",
+     "points": 1
+    },
+    {
+     "criterion": "ثلاثة مستمرة واثنان متقطعان",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|مثالان|التمييز"
+  },
+  {
+   "id": "st3fr-u4-l4-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 1: نقطة (x ; y) داخل الدائرة x² + y² ≤ 4 أو عليها. أوجد مجموعة صور المتغير «بُعد النقطة عن المركز».",
+   "source_pages": 110,
+   "options": [],
+   "correct_answer": "منطقة النقاط تحقق x² + y² ≤ 4، والبُعد عن المركز a يحقق 0 ≤ a ≤ 2، لأن أصغر بُعد صفر (النقطة هي المركز) وأكبره نصف القطر 2. إذن مجموعة الصور هي الفترة [0 ; 2].",
+   "rubric": [
+    {
+     "criterion": "x² + y² ≤ 4",
+     "points": 2
+    },
+    {
+     "criterion": "[0 ; 2]",
+     "points": 1
+    }
+   ],
+   "explanation": "الشرط|مجموعة الصور"
+  },
+  {
+   "id": "st3fr-u4-l4-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف دالة الكثافة واذكر شرطيها، وبيّن كيف يُحسب P(a < X < b) في مثال 2.",
+   "source_pages": 111,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "دالة الكثافة دالة حقيقية غير سالبة f(x) ترتبط بالمتغير المستمر، والمساحة بين منحناها ومحور السينات على فترة تساوي احتمال المتغير في تلك الفترة. وشرطاها: f(x) ≥ 0 على مجالها، والمساحة الكلية بين المنحنى ومحور السينات تساوي 1. وفي مثال 2: f(x) = (2x − 1)/6 على [1 ; 3]، و P(a < X < b) هو مساحة شبه المنحرف = ½(f(a) + f(b))(b − a)، فـ P(X ≤ 2) = ½(1/6 + 3/6) × 1 = 1/3، و P(X > 2.5) = ½(4/6 + 5/6) × 0.5 = 3/8، و P(2 ≤ X ≤ 2.5) = ½(3/6 + 4/6) × 0.5 = 7/24، ومجموعها 1.",
+   "rubric": [
+    {
+     "criterion": "مساحة = احتمال",
+     "points": 2
+    },
+    {
+     "criterion": "f ≥ 0 والمساحة 1",
+     "points": 1
+    },
+    {
+     "criterion": "1/3 و 3/8 و 7/24",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|الشرطان|الحساب"
+  },
+  {
+   "id": "st3fr-u4-l4-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 2 تحقق أن P(1 ≤ X ≤ 3) = 1، ثم أوجد P(X ≤ 2) و P(X > 2.5) و P(2 ≤ X ≤ 2.5)، وبيّن العلاقة بينها.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "1/6",
+      "3/6",
+      "4/6",
+      "5/6"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "f(1) = 1/6 و f(3) = 5/6، فمساحة شبه المنحرف = ½(1/6 + 5/6) × 2 = 1 وهو الشرط الثاني للكثافة. و P(X ≤ 2) = ½(1/6 + 3/6) × 1 = 1/3، و P(X > 2.5) = ½(4/6 + 5/6) × 0.5 = 9/24 = 3/8، و P(2 ≤ X ≤ 2.5) = ½(3/6 + 4/6) × 0.5 = 7/24، ويلاحظ أن P(2 ≤ X ≤ 2.5) = 1 − [P(X ≤ 2) + P(X > 2.5)] = 1 − 17/24 = 7/24.",
+   "rubric": [
+    {
+     "criterion": "1",
+     "points": 2
+    },
+    {
+     "criterion": "1/3 و 3/8 و 7/24",
+     "points": 1
+    },
+    {
+     "criterion": "1 − 17/24",
+     "points": 1
+    }
+   ],
+   "explanation": "المساحة الكلية|الثلاث قيم|العلاقة"
+  },
+  {
+   "id": "st3fr-u4-l4-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل «حاول أن تحل 3»: أثبت أن f(x) = (17 − 2x) ÷ 50 دالة كثافة على 1 < x < 6، ثم أوجد P(X > 3) و P(4 < X < 7).",
+   "source_pages": 112,
+   "options": [],
+   "correct_answer": "f(1) = 15/50 و f(6) = 5/50، والدالة خطية موجبة على الفترة، فمساحتها = ½(15/50 + 5/50) × 5 = 100/100 = 1، فهي دالة كثافة. و P(X > 3) = ½(11/50 + 5/50) × 3 = 48/100 = 12/25. و P(4 < X < 7) = P(4 < X < 6) لأن الدالة صفر بعد 6 = ½(9/50 + 5/50) × 2 = 28/100 = 7/25.",
+   "rubric": [
+    {
+     "criterion": "المساحة 1",
+     "points": 2
+    },
+    {
+     "criterion": "12/25",
+     "points": 1
+    },
+    {
+     "criterion": "7/25",
+     "points": 1
+    }
+   ],
+   "explanation": "إثبات الكثافة|P(X>3)|P(4<X<7)"
+  },
+  {
+   "id": "st3fr-u4-l4-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 3: f(x) = (2x + k) ÷ 24 على 1 < x < 4. أوجد k ثم P(X > 3).",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "الخطوة",
+     "الحساب",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "f(1)",
+      "(2 + k) ÷ 24",
+      "(2+k)/24"
+     ],
+     [
+      "f(4)",
+      "(8 + k) ÷ 24",
+      "(8+k)/24"
+     ],
+     [
+      "المساحة = 1",
+      "½ × 3 × (10 + 2k) ÷ 24 = 1",
+      "k = 3"
+     ],
+     [
+      "P(X > 3)",
+      "½ × (9/24 + 11/24) × 1",
+      "5/12"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "المساحة الكلية تساوي 1: ½ × 3 × [(2 + k)/24 + (8 + k)/24] = 1 أي 3(10 + 2k)/48 = 1 فـ 10 + 2k = 16 ومنه k = 3. ثم f(3) = 9/24 و f(4) = 11/24، فـ P(X > 3) = ½(9/24 + 11/24) × 1 = 20/48 = 5/12.",
+   "rubric": [
+    {
+     "criterion": "k = 3",
+     "points": 2
+    },
+    {
+     "criterion": "5/12",
+     "points": 1
+    }
+   ],
+   "explanation": "k|P(X>3)"
+  },
+  {
+   "id": "st3fr-u4-l4-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "حل «حاول أن تحل 4»: f(x) = (2x + 1) ÷ 28 على [1 ; 5]. أوجد a إذا كان P(X < a) = 1/7، ثم b إذا كان P(b < X < b + 2) = 1/2.",
+   "source_pages": 112,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "المعادلة",
+     "النتيجة"
+    ],
+    "rows": [
+     [
+      "a",
+      "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+      "a = 2"
+     ],
+     [
+      "b",
+      "½ × (f(b) + f(b+2)) × 2 = 1/2",
+      "b = 2"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "أولًا: ½(f(1) + f(a))(a − 1) = 1/7، و f(1) = 3/28 و f(a) = (2a + 1)/28، فتكون (a + 2)(a − 1) = 4 أي a² + a − 6 = 0 ومنه a = 2 (القيمة الموجبة). ثانيًا: ½(f(b) + f(b + 2)) × 2 = 1/2 أي (4b + 6)/28 = 1/2 فـ 4b + 6 = 14 ومنه b = 2.",
+   "rubric": [
+    {
+     "criterion": "a = 2",
+     "points": 2
+    },
+    {
+     "criterion": "b = 2",
+     "points": 1
+    }
+   ],
+   "explanation": "a|b"
+  },
+  {
+   "id": "st3fr-u4-l4-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في تمرين 13: f(x) = (3x + 1) ÷ 40 على [1 ; 5]. أوجد a إذا كان P(a < X < a + 2) = 7/20، ثم b إذا كان P(X > b) = 69/80.",
+   "source_pages": 115,
+   "options": [],
+   "correct_answer": "أولًا: ½(f(a) + f(a + 2)) × 2 = 7/20 أي (3a + 1 + 3a + 7)/40 = 7/20 فـ (6a + 8)/40 = 14/40 ومنه a = 1. ثانيًا: ½(f(b) + f(5))(5 − b) = 69/80 أي (3b + 17)(5 − b) = 69، وبحل المعادلة 3b² + 2b − 16 = 0 نجد b = 2 (القيمة داخل الفترة).",
+   "rubric": [
+    {
+     "criterion": "a = 1",
+     "points": 2
+    },
+    {
+     "criterion": "b = 2",
+     "points": 1
+    }
+   ],
+   "explanation": "a|b"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u4-l4-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "المتغير العشوائي المستمر تكون مجموعة صوره:",
+      "source_pages": 110,
+      "options": [
+       "فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية",
+       "مجموعة منتهية من الأعداد",
+       "مجموعة من الأعداد الطبيعية",
+       "مجموعة من نقطتين"
+      ],
+      "correct_index": 0,
+      "answer": "فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية",
+      "explanation": "تعريف الكتاب (ص110): صوره مجموعة غير قابلة للعد.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "مجموعة منتهية من الأعداد",
+        "reason": "هذا المتقطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مجموعة من الأعداد الطبيعية",
+        "reason": "المتقطع هو المنتهي"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مجموعة من نقطتين",
+        "reason": "نقطتان مجموعة منتهية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من أمثلة الكتاب على المتغير العشوائي المستمر:",
+      "source_pages": 110,
+      "options": [
+       "عدد الحوادث في أسبوع",
+       "طول لاعب مختار لفريق كرة السلة",
+       "عدد الأسهم الممنوحة لشخص",
+       "عدد مكالمات أسرة في شهر"
+      ],
+      "correct_index": 1,
+      "answer": "طول لاعب مختار لفريق كرة السلة",
+      "explanation": "الكتاب (ص110).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "عدد الحوادث في أسبوع",
+        "reason": "هذا متقطع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "عدد الأسهم الممنوحة لشخص",
+        "reason": "هذا متقطع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "عدد مكالمات أسرة في شهر",
+        "reason": "هذا متقطع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1 (نقطة داخل دائرة نصف قطرها 2 ومركزها الأصل) مجموعة صور المتغير «بُعد النقطة عن المركز» هي:",
+      "source_pages": 110,
+      "options": [
+       "[0 ; 4]",
+       "{0 ; 1 ; 2}",
+       "]2 ; ∞[",
+       "[0 ; 2]"
+      ],
+      "correct_index": 3,
+      "answer": "[0 ; 2]",
+      "explanation": "الكتاب (ص110): البُعد يتراوح بين 0 و2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "[0 ; 4]",
+        "reason": "هذا مربع نصف القطر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{0 ; 1 ; 2}",
+        "reason": "هذه قيم منتهية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "]2 ; ∞[",
+        "reason": "البُعد لا يتجاوز نصف القطر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "دالة الكثافة لمتغير عشوائي مستمر يجب أن تحقق:",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "الشرط",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "f(x) ≥ 0",
+         "الدالة غير سالبة على مجالها"
+        ],
+        [
+         "المساحة تحت المنحنى = 1",
+         "مساحة المنطقة بين المنحنى ومحور السينات كلها تساوي 1"
+        ],
+        [
+         "P(a < X < b)",
+         "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b"
+        ]
+       ]
+      },
+      "options": [
+       "f(x) عدد صحيح",
+       "f(x) ≥ 0 والمساحة تحت منحناها تساوي 1",
+       "f(x) ≤ 1 فقط",
+       "مجموع قيمها يساوي 1"
+      ],
+      "correct_index": 1,
+      "answer": "f(x) ≥ 0 والمساحة تحت منحناها تساوي 1",
+      "explanation": "الكتاب (ص111).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "f(x) عدد صحيح",
+        "reason": "القيمة قد تتجاوز 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(x) ≤ 1 فقط",
+        "reason": "هذا شرط المتقطع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مجموع قيمها يساوي 1",
+        "reason": "الكثافة ليست أعدادًا صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الاحتمال P(a < X < b) في المتغير المستمر يساوي:",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "الشرط",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "f(x) ≥ 0",
+         "الدالة غير سالبة على مجالها"
+        ],
+        [
+         "المساحة تحت المنحنى = 1",
+         "مساحة المنطقة بين المنحنى ومحور السينات كلها تساوي 1"
+        ],
+        [
+         "P(a < X < b)",
+         "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b"
+        ]
+       ]
+      },
+      "options": [
+       "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b",
+       "قيمة f(a)",
+       "f(b) − f(a)",
+       "مجموع f عند كل نقطة"
+      ],
+      "correct_index": 0,
+      "answer": "مساحة المنطقة بين المنحنى ومحور السينات من a إلى b",
+      "explanation": "الكتاب (ص111).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قيمة f(a)",
+        "reason": "القيمة عند نقطة ليست احتمالًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "f(b) − f(a)",
+        "reason": "الفرق بين قيمتين ليس مساحة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "مجموع f عند كل نقطة",
+        "reason": "المتغير غير قابل للعد"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 إذا كانت f(x) = (2x − 1) ÷ 6 على [1 ; 3] فإن P(1 ≤ X ≤ 3) تساوي:",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "1",
+       "1/6",
+       "5/6",
+       "3"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "مساحة شبه المنحرف = ½(1/6 + 5/6) × 2 = 1 (ص111).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/6",
+        "reason": "هذه f(1)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/6",
+        "reason": "هذه f(3)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "هذا طول الفترة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 قيمة f(2) تساوي:",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "3/6",
+       "1/6",
+       "4/6",
+       "5/6"
+      ],
+      "correct_index": 0,
+      "answer": "3/6",
+      "explanation": "(2×2 − 1) ÷ 6 = 3/6 (ص111).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/6",
+        "reason": "هذه f(1)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4/6",
+        "reason": "هذه f(2.5)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/6",
+        "reason": "هذه f(3)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(X ≤ 2) تساوي:",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "1/3",
+       "1/2",
+       "2/3",
+       "3/6"
+      ],
+      "correct_index": 0,
+      "answer": "1/3",
+      "explanation": "½(1/6 + 3/6) × 1 = 4/12 = 1/3 (ص111).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "نسيان قسمة المساحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/3",
+        "reason": "جمع القيم دون ½"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/6",
+        "reason": "هذه f(2) نفسها"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(X > 2.5) تساوي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "9/24",
+       "1/2",
+       "3/8",
+       "5/8"
+      ],
+      "correct_index": 2,
+      "answer": "3/8",
+      "explanation": "½(4/6 + 5/6) × 0.5 = 9/24 = 3/8 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "9/24",
+        "reason": "هذا 1 − 3/8 بالخطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "نسيان الضرب في 0.5 مرتين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/8",
+        "reason": "خطأ في القاعدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(2 ≤ X ≤ 2.5) تساوي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "3/8",
+       "7/24",
+       "5/24",
+       "1/2"
+      ],
+      "correct_index": 1,
+      "answer": "7/24",
+      "explanation": "½(3/6 + 4/6) × 0.5 = 7/24 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3/8",
+        "reason": "قاعدة خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/24",
+        "reason": "هذا نصف الفترة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "هذا P(X>2.5)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» (f(x) = (17 − 2x) ÷ 50 على 1 < x < 6) قيمة P(X > 3) تساوي:",
+      "source_pages": 112,
+      "options": [
+       "11/50",
+       "1/2",
+       "13/25",
+       "12/25"
+      ],
+      "correct_index": 3,
+      "answer": "12/25",
+      "explanation": "½(11/50 + 5/50) × 3 = 24/50 = 12/25 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11/50",
+        "reason": "هذه f(3)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "خطأ في الطول"
+       },
+       {
+        "option_index": 2,
+        "option_text": "13/25",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» قيمة P(4 < X < 7) تساوي:",
+      "source_pages": 112,
+      "options": [
+       "7/25",
+       "9/50",
+       "1/2",
+       "14/50"
+      ],
+      "correct_index": 0,
+      "answer": "7/25",
+      "explanation": "الدالة صفر بعد 6، فالمساحة من 4 إلى 6 = ½(9/50 + 5/50) × 2 = 14/50 = 7/25 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "9/50",
+        "reason": "هذه f(4)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "إهمال أن الدالة صفر بعد 6"
+       },
+       {
+        "option_index": 3,
+        "option_text": "14/50",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 إذا كانت f(x) = (2x + k) ÷ 24 على 1 < x < 4 فإن k تساوي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [
+       "3",
+       "4",
+       "2",
+       "6"
+      ],
+      "correct_index": 0,
+      "answer": "3",
+      "explanation": "½ × 3 × (10 + 2k)/24 = 1 فـ 10 + 2k = 16 ومنه k = 3 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "4",
+        "reason": "تعطي مساحة أكبر من 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2",
+        "reason": "تعطي مساحة أصغر من 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "تعطي مساحة أكبر من 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 قيمة P(X > 3) تساوي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [
+       "11/24",
+       "1/2",
+       "5/12",
+       "9/24"
+      ],
+      "correct_index": 2,
+      "answer": "5/12",
+      "explanation": "½(9/24 + 11/24) × 1 = 20/48 = 5/12 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "11/24",
+        "reason": "هذه f(3)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "هذه f(4)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "9/24",
+        "reason": "جمع بلا قسمة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» (f(x) = (2x + 1) ÷ 28 على [1 ; 5]) قيمة a التي تحقق P(X < a) = 1/7 هي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "المعادلة",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "a",
+         "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+         "a = 2"
+        ],
+        [
+         "b",
+         "½ × (f(b) + f(b+2)) × 2 = 1/2",
+         "b = 2"
+        ]
+       ]
+      },
+      "options": [
+       "2.5",
+       "2",
+       "1",
+       "3"
+      ],
+      "correct_index": 1,
+      "answer": "2",
+      "explanation": "½(f(1) + f(a))(a − 1) = 1/7 تعطي a² + a − 6 = 0 ومنه a = 2 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.5",
+        "reason": "تعطي احتمالًا أصغر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "تعطي احتمالًا أكبر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "لا تحقق المعادلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» قيمة b التي تحقق P(b < X < b + 2) = 1/2 هي:",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "المعادلة",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "a",
+         "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+         "a = 2"
+        ],
+        [
+         "b",
+         "½ × (f(b) + f(b+2)) × 2 = 1/2",
+         "b = 2"
+        ]
+       ]
+      },
+      "options": [
+       "2",
+       "3",
+       "1.5",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "2",
+      "explanation": "½(f(b) + f(b+2)) × 2 = 1/2 تعطي 4b + 6 = 14 ومنه b = 2 (ص112).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "تعطي احتمالًا أصغر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.5",
+        "reason": "تعطي احتمالًا أكبر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "تعطي احتمالًا أصغر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في تمرين 1: f(x) = 1/2 على 2 < x < 4، فإن P(X > 3) تساوي:",
+      "source_pages": 113,
+      "options": [
+       "1/2",
+       "1/4",
+       "3/4",
+       "1"
+      ],
+      "correct_index": 0,
+      "answer": "1/2",
+      "explanation": "مساحة مستطيل طوله 1 وارتفاعه 1/2 (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/4",
+        "reason": "هذا طول نصف الفترة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/4",
+        "reason": "هذا 1 − 1/4"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "هذا المساحة الكلية"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في تمرين 2: f(x) = k x على 2 < x < 4، فإن k تساوي:",
+      "source_pages": 113,
+      "options": [
+       "1/2",
+       "3/4",
+       "1/6",
+       "1/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/6",
+      "explanation": "مساحة شبه المنحرف من 2 إلى 4 = ½(2k + 4k) × 2 = 6k = 1 فـ k = 1/6 (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/2",
+        "reason": "تعطي مساحة 3"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3/4",
+        "reason": "تعطي مساحة 4.5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "تعطي مساحة 9"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في تمرين 3: f(x) = 1/6 على −3 < x < 3، فإن P(X = 3) تساوي:",
+      "source_pages": 113,
+      "options": [
+       "1/6",
+       "1/3",
+       "1/2",
+       "صفر"
+      ],
+      "correct_index": 3,
+      "answer": "صفر",
+      "explanation": "في المتغير المستمر احتمال أي نقطة منفردة صفر (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/6",
+        "reason": "هذه قيمة الكثافة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/3",
+        "reason": "القيمة عند نقطة ليست احتمالًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "القيمة عند نقطة ليست احتمالًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في تمرين 4: f(x) = (x + 3) ÷ 18 على −3 < x < 3، فإن P(X < 0) تساوي:",
+      "source_pages": 113,
+      "options": [
+       "3/4",
+       "1/3",
+       "1/4",
+       "1/2"
+      ],
+      "correct_index": 2,
+      "answer": "1/4",
+      "explanation": "½(0 + 3/18) × 3 = 1/4 (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3/4",
+        "reason": "هذا نصف المساحة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/3",
+        "reason": "هذا ثلاثة أرباع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 4 قيمة P(−1 < X < 2) تساوي:",
+      "source_pages": 113,
+      "options": [
+       "7/12",
+       "5/12",
+       "1/2",
+       "2/3"
+      ],
+      "correct_index": 0,
+      "answer": "7/12",
+      "explanation": "½(2/18 + 5/18) × 3 = 7/12 (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5/12",
+        "reason": "جمع بلا ½"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "هذا نصف الفترة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2/3",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 5: f(x) = (2x + 1) ÷ 24 على 2 < x < 5، فإن P(3 < X < 5) تساوي:",
+      "source_pages": 113,
+      "options": [
+       "7/24",
+       "1/2",
+       "3/4",
+       "5/12"
+      ],
+      "correct_index": 2,
+      "answer": "3/4",
+      "explanation": "½(7/24 + 11/24) × 2 = 18/24 = 3/4 (ص113).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "7/24",
+        "reason": "هذا P(X>4)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "هذه f(3)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5/12",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 6: f(x) = 2(x + 1) ÷ 27 على 2 < x < 5، فإن P(X > 3) تساوي:",
+      "source_pages": 114,
+      "options": [
+       "20/27",
+       "8/27",
+       "12/27",
+       "2/3"
+      ],
+      "correct_index": 0,
+      "answer": "20/27",
+      "explanation": "½(8/27 + 12/27) × 2 = 20/27 (ص114).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "8/27",
+        "reason": "هذه f(3)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "12/27",
+        "reason": "هذه f(5)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2/3",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 8: f(x) = a x على 0 < x < 4، فإن a تساوي:",
+      "source_pages": 114,
+      "options": [
+       "1/16",
+       "1/8",
+       "1/4",
+       "1/2"
+      ],
+      "correct_index": 1,
+      "answer": "1/8",
+      "explanation": "مساحة المثلث ½ × 4 × 4a = 8a = 1 (ص114).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/16",
+        "reason": "تعطي مساحة 2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/4",
+        "reason": "تعطي مساحة 4"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "تعطي مساحة 0.5"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 10: f(x) = a x ÷ 2 على 0 < x < 4، فإن a تساوي:",
+      "source_pages": 114,
+      "options": [
+       "1",
+       "1/4",
+       "1/8",
+       "1/2"
+      ],
+      "correct_index": 1,
+      "answer": "1/4",
+      "explanation": "½ × 4 × 2a = 4a = 1 فـ a = 1/4 (ص114).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "تعطي مساحة 0.5"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/8",
+        "reason": "تعطي مساحة 2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "تعطي مساحة 4"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 12: f(x) = x ÷ 6 على 0 < x < 2 و 1/3 على 2 < x < 4، فإن P(1 < X < 2) تساوي:",
+      "source_pages": 115,
+      "options": [
+       "1/2",
+       "3/4",
+       "1/4",
+       "1/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/4",
+      "explanation": "مساحة شبه المنحرف من 1 إلى 2 = ½(1/6 + 2/6) × 1 = 1/4 (ص115).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/2",
+        "reason": "هذه مساحة 0 إلى 2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3/4",
+        "reason": "هذه مساحة 2 إلى 4"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "قاعدة خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 12 قيمة a التي تحقق P(2 < X < a) = 0.5 هي:",
+      "source_pages": 115,
+      "options": [
+       "2.25",
+       "3.5",
+       "2.5",
+       "3"
+      ],
+      "correct_index": 2,
+      "answer": "2.5",
+      "explanation": "المساحة من 2 إلى a = (a − 2)/3 = 1/6 فـ a = 2.5 (ص115).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.25",
+        "reason": "تعطي احتمالًا أكبر"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3.5",
+        "reason": "تعطي احتمالًا أصغر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "تعطي احتمالًا أكبر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 13: f(x) = (3x + 1) ÷ 40 على [1 ; 5]، قيمة a التي تحقق P(a < X < a + 2) = 7/20 هي:",
+      "source_pages": 115,
+      "options": [
+       "1",
+       "2",
+       "3",
+       "1.5"
+      ],
+      "correct_index": 0,
+      "answer": "1",
+      "explanation": "½(f(a) + f(a+2)) × 2 = (6a + 8)/40 = 7/20 فـ a = 1 (ص115).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "تعطي احتمالًا أصغر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "تعطي احتمالًا أكبر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.5",
+        "reason": "تعطي احتمالًا أصغر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "مجموعة صور المتغير العشوائي المستمر فترة من الأعداد الحقيقية.",
+      "source_pages": 110,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تعريف الكتاب (ص110)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المتغير العشوائي المستمر صوره مجموعة منتهية قابلة للعد.",
+      "source_pages": 110,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "هذا تعريف المتقطع؛ المستمر صوره غير قابلة للعد (ص110)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "دالة الكثافة يجب أن تكون غير سالبة على مجالها.",
+      "source_pages": 111,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الشرط الأول (ص111)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "المساحة الكلية تحت منحنى دالة الكثافة تساوي 1.",
+      "source_pages": 111,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الشرط الثاني (ص111)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في المتغير المستمر P(X = 3) = f(3).",
+      "source_pages": 113,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "احتمال نقطة منفردة صفر، و f(3) قيمة كثافة لا احتمال (ص113)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 2 مجموع P(X ≤ 2) و P(X > 2.5) و P(2 ≤ X ≤ 2.5) يساوي 1.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "1/3 + 3/8 + 7/24 = 8/24 + 9/24 + 7/24 = 1 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 قيمة k تساوي 3.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "10 + 2k = 16 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 قيمة P(X > 3) تساوي 5/12.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "½(9/24 + 11/24) × 1 = 5/12 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» الدالة f(x) = (17 − 2x) ÷ 50 تصلح دالة كثافة على 1 < x < 6.",
+      "source_pages": 112,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "مساحتها = ½(15/50 + 5/50) × 5 = 1 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» قيمة b التي تحقق P(b < X < b + 2) = 1/2 هي 2.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "المعادلة",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "a",
+         "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+         "a = 2"
+        ],
+        [
+         "b",
+         "½ × (f(b) + f(b+2)) × 2 = 1/2",
+         "b = 2"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "4b + 6 = 14 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 6 مجموع المساحة تحت الدالة f(x) = 2(x + 1) ÷ 27 على 2 < x < 5 يساوي 1.",
+      "source_pages": 114,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "½(6/27 + 12/27) × 3 = 1 (ص114)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 9 قيمة a في f(x) = x ÷ 8 + a على [0 ; 4] تساوي 0.",
+      "source_pages": 114,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "مساحة x/8 من 0 إلى 4 تساوي 1 بالفعل فيكون a = 0 (ص114)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة f(2) = ..........",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "3/6"
+      ],
+      "explanation": "(4 − 1) ÷ 6 (ص111)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(X ≤ 2) = ..........",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "½(1/6 + 3/6) × 1 (ص111)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(X > 2.5) = ..........",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "3/8"
+      ],
+      "explanation": "½(4/6 + 5/6) × 0.5 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة P(2 ≤ X ≤ 2.5) = ..........",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "7/24"
+      ],
+      "explanation": "½(3/6 + 4/6) × 0.5 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» قيمة P(X > 3) = ..........",
+      "source_pages": 112,
+      "options": [],
+      "answers": [
+       "12/25"
+      ],
+      "explanation": "½(11/50 + 5/50) × 3 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» قيمة P(4 < X < 7) = ..........",
+      "source_pages": 112,
+      "options": [],
+      "answers": [
+       "7/25"
+      ],
+      "explanation": "المساحة من 4 إلى 6 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 قيمة k = ..........",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "3"
+      ],
+      "explanation": "10 + 2k = 16 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 قيمة P(X > 3) = ..........",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "5/12"
+      ],
+      "explanation": "½(9/24 + 11/24) (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» قيمة a = ..........",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "المعادلة",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "a",
+         "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+         "a = 2"
+        ],
+        [
+         "b",
+         "½ × (f(b) + f(b+2)) × 2 = 1/2",
+         "b = 2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "a² + a − 6 = 0 (ص112)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في تمرين 8 قيمة a = ..........",
+      "source_pages": 114,
+      "options": [],
+      "answers": [
+       "1/8"
+      ],
+      "explanation": "8a = 1 (ص114)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l4-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l4-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في تمرين 12 قيمة a التي تحقق P(2 < X < a) = 0.5 هي ..........",
+      "source_pages": 115,
+      "options": [],
+      "answers": [
+       "2.5"
+      ],
+      "explanation": "(a − 2)/3 = 1/6 (ص115)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في تمرين 13 قيمة a = ..........",
+      "source_pages": 115,
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "(6a + 8)/40 = 7/20 (ص115)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف المتغير العشوائي المستمر، واذكر مثالين من الكتاب، وميّز المتقطع من المستمر في «حاول أن تحل 2».",
+      "source_pages": 110,
+      "table": {
+       "headers": [
+        "المتغير",
+        "النوع"
+       ],
+       "rows": [
+        [
+         "عدد أرغفة الخبز في ساعة",
+         "متقطع"
+        ],
+        [
+         "زمن انتظار كريم لصديقه",
+         "مستمر"
+        ],
+        [
+         "عدد الأهداف في مباراة",
+         "متقطع"
+        ],
+        [
+         "عدد مخالفات المرور في يوم",
+         "متقطع"
+        ],
+        [
+         "زمن شرح المعلم للدرس",
+         "مستمر"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "المتغير العشوائي المستمر مجموع صوره فترة (مفتوحة أو مغلقة) من الأعداد الحقيقية، أي مجموعة غير قابلة للعد. ومن أمثلته في الكتاب: أجر عامل دولة مختار عشوائيًا، ودرجة الحرارة المتوقعة خلال يوم، وطول لاعب مختار لفريق كرة السلة. وفي «حاول أن تحل 2»: عدد أرغفة الخبز في ساعة متقطع، وزمن انتظار كريم لصديقه مستمر، وعدد الأهداف في مباراة متقطع، وعدد مخالفات المرور في يوم متقطع، وزمن شرح المعلم للدرس مستمر.",
+      "rubric": [
+       {
+        "criterion": "فترة من الأعداد الحقيقية",
+        "points": 2
+       },
+       {
+        "criterion": "مثالان صحيحان",
+        "points": 1
+       },
+       {
+        "criterion": "ثلاثة مستمرة واثنان متقطعان",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|مثالان|التمييز"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 1: نقطة (x ; y) داخل الدائرة x² + y² ≤ 4 أو عليها. أوجد مجموعة صور المتغير «بُعد النقطة عن المركز».",
+      "source_pages": 110,
+      "options": [],
+      "correct_answer": "منطقة النقاط تحقق x² + y² ≤ 4، والبُعد عن المركز a يحقق 0 ≤ a ≤ 2، لأن أصغر بُعد صفر (النقطة هي المركز) وأكبره نصف القطر 2. إذن مجموعة الصور هي الفترة [0 ; 2].",
+      "rubric": [
+       {
+        "criterion": "x² + y² ≤ 4",
+        "points": 2
+       },
+       {
+        "criterion": "[0 ; 2]",
+        "points": 1
+       }
+      ],
+      "explanation": "الشرط|مجموعة الصور"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف دالة الكثافة واذكر شرطيها، وبيّن كيف يُحسب P(a < X < b) في مثال 2.",
+      "source_pages": 111,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "دالة الكثافة دالة حقيقية غير سالبة f(x) ترتبط بالمتغير المستمر، والمساحة بين منحناها ومحور السينات على فترة تساوي احتمال المتغير في تلك الفترة. وشرطاها: f(x) ≥ 0 على مجالها، والمساحة الكلية بين المنحنى ومحور السينات تساوي 1. وفي مثال 2: f(x) = (2x − 1)/6 على [1 ; 3]، و P(a < X < b) هو مساحة شبه المنحرف = ½(f(a) + f(b))(b − a)، فـ P(X ≤ 2) = ½(1/6 + 3/6) × 1 = 1/3، و P(X > 2.5) = ½(4/6 + 5/6) × 0.5 = 3/8، و P(2 ≤ X ≤ 2.5) = ½(3/6 + 4/6) × 0.5 = 7/24، ومجموعها 1.",
+      "rubric": [
+       {
+        "criterion": "مساحة = احتمال",
+        "points": 2
+       },
+       {
+        "criterion": "f ≥ 0 والمساحة 1",
+        "points": 1
+       },
+       {
+        "criterion": "1/3 و 3/8 و 7/24",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|الشرطان|الحساب"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 2 تحقق أن P(1 ≤ X ≤ 3) = 1، ثم أوجد P(X ≤ 2) و P(X > 2.5) و P(2 ≤ X ≤ 2.5)، وبيّن العلاقة بينها.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "x",
+        "1",
+        "2",
+        "2.5",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "1/6",
+         "3/6",
+         "4/6",
+         "5/6"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "f(1) = 1/6 و f(3) = 5/6، فمساحة شبه المنحرف = ½(1/6 + 5/6) × 2 = 1 وهو الشرط الثاني للكثافة. و P(X ≤ 2) = ½(1/6 + 3/6) × 1 = 1/3، و P(X > 2.5) = ½(4/6 + 5/6) × 0.5 = 9/24 = 3/8، و P(2 ≤ X ≤ 2.5) = ½(3/6 + 4/6) × 0.5 = 7/24، ويلاحظ أن P(2 ≤ X ≤ 2.5) = 1 − [P(X ≤ 2) + P(X > 2.5)] = 1 − 17/24 = 7/24.",
+      "rubric": [
+       {
+        "criterion": "1",
+        "points": 2
+       },
+       {
+        "criterion": "1/3 و 3/8 و 7/24",
+        "points": 1
+       },
+       {
+        "criterion": "1 − 17/24",
+        "points": 1
+       }
+      ],
+      "explanation": "المساحة الكلية|الثلاث قيم|العلاقة"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل «حاول أن تحل 3»: أثبت أن f(x) = (17 − 2x) ÷ 50 دالة كثافة على 1 < x < 6، ثم أوجد P(X > 3) و P(4 < X < 7).",
+      "source_pages": 112,
+      "options": [],
+      "correct_answer": "f(1) = 15/50 و f(6) = 5/50، والدالة خطية موجبة على الفترة، فمساحتها = ½(15/50 + 5/50) × 5 = 100/100 = 1، فهي دالة كثافة. و P(X > 3) = ½(11/50 + 5/50) × 3 = 48/100 = 12/25. و P(4 < X < 7) = P(4 < X < 6) لأن الدالة صفر بعد 6 = ½(9/50 + 5/50) × 2 = 28/100 = 7/25.",
+      "rubric": [
+       {
+        "criterion": "المساحة 1",
+        "points": 2
+       },
+       {
+        "criterion": "12/25",
+        "points": 1
+       },
+       {
+        "criterion": "7/25",
+        "points": 1
+       }
+      ],
+      "explanation": "إثبات الكثافة|P(X>3)|P(4<X<7)"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 3: f(x) = (2x + k) ÷ 24 على 1 < x < 4. أوجد k ثم P(X > 3).",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "الخطوة",
+        "الحساب",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "f(1)",
+         "(2 + k) ÷ 24",
+         "(2+k)/24"
+        ],
+        [
+         "f(4)",
+         "(8 + k) ÷ 24",
+         "(8+k)/24"
+        ],
+        [
+         "المساحة = 1",
+         "½ × 3 × (10 + 2k) ÷ 24 = 1",
+         "k = 3"
+        ],
+        [
+         "P(X > 3)",
+         "½ × (9/24 + 11/24) × 1",
+         "5/12"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "المساحة الكلية تساوي 1: ½ × 3 × [(2 + k)/24 + (8 + k)/24] = 1 أي 3(10 + 2k)/48 = 1 فـ 10 + 2k = 16 ومنه k = 3. ثم f(3) = 9/24 و f(4) = 11/24، فـ P(X > 3) = ½(9/24 + 11/24) × 1 = 20/48 = 5/12.",
+      "rubric": [
+       {
+        "criterion": "k = 3",
+        "points": 2
+       },
+       {
+        "criterion": "5/12",
+        "points": 1
+       }
+      ],
+      "explanation": "k|P(X>3)"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "حل «حاول أن تحل 4»: f(x) = (2x + 1) ÷ 28 على [1 ; 5]. أوجد a إذا كان P(X < a) = 1/7، ثم b إذا كان P(b < X < b + 2) = 1/2.",
+      "source_pages": 112,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "المعادلة",
+        "النتيجة"
+       ],
+       "rows": [
+        [
+         "a",
+         "½ × (f(1) + f(a)) × (a − 1) = 1/7",
+         "a = 2"
+        ],
+        [
+         "b",
+         "½ × (f(b) + f(b+2)) × 2 = 1/2",
+         "b = 2"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "أولًا: ½(f(1) + f(a))(a − 1) = 1/7، و f(1) = 3/28 و f(a) = (2a + 1)/28، فتكون (a + 2)(a − 1) = 4 أي a² + a − 6 = 0 ومنه a = 2 (القيمة الموجبة). ثانيًا: ½(f(b) + f(b + 2)) × 2 = 1/2 أي (4b + 6)/28 = 1/2 فـ 4b + 6 = 14 ومنه b = 2.",
+      "rubric": [
+       {
+        "criterion": "a = 2",
+        "points": 2
+       },
+       {
+        "criterion": "b = 2",
+        "points": 1
+       }
+      ],
+      "explanation": "a|b"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l4-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l4-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في تمرين 13: f(x) = (3x + 1) ÷ 40 على [1 ; 5]. أوجد a إذا كان P(a < X < a + 2) = 7/20، ثم b إذا كان P(X > b) = 69/80.",
+      "source_pages": 115,
+      "options": [],
+      "correct_answer": "أولًا: ½(f(a) + f(a + 2)) × 2 = 7/20 أي (3a + 1 + 3a + 7)/40 = 7/20 فـ (6a + 8)/40 = 14/40 ومنه a = 1. ثانيًا: ½(f(b) + f(5))(5 − b) = 69/80 أي (3b + 17)(5 − b) = 69، وبحل المعادلة 3b² + 2b − 16 = 0 نجد b = 2 (القيمة داخل الفترة).",
+      "rubric": [
+       {
+        "criterion": "a = 1",
+        "points": 2
+       },
+       {
+        "criterion": "b = 2",
+        "points": 1
+       }
+      ],
+      "explanation": "a|b"
+     }
+    }
+   ]
+  }
+ ]
+}
