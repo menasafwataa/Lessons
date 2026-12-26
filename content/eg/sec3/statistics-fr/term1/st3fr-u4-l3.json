@@ -1,0 +1,4525 @@
+{
+ "id": "st3fr-u4-l3",
+ "unit": "st3fr-u4",
+ "order": 3,
+ "type": "درس",
+ "title": "التوزيعان الهندسي وذو الحدين (Distributions géométrique et binomiale)",
+ "concept": "تجربة برنولي والتوزيع الهندسي والتوزيع ذو الحدين",
+ "objectives": [
+  "يعرف تجربة برنولي وشروطها",
+  "يعرف التجربة الهندسية ويحسب احتمالاتها",
+  "يحسب توقع التوزيع الهندسي وتباينه",
+  "يعرف التجربة ذات الحدين ويحسب احتمالاتها",
+  "يحسب توقع التوزيع ذي الحدين وتباينه",
+  "يحل مسائل حياتية على التوزيعين"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u4-l3.json",
+ "page_book": "100-109",
+ "source_pages": [
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 100,
+   "body": "كثير من التجارب تتكرر بنفس الشروط: نرمي قطعة نقود حتى يظهر الوجه، أو نسأل أشخاصًا حتى يقبل أحدهم عرضًا، أو نختبر عددًا محددًا من القطع فنعدّ التالفة. في هذا الدرس نتعلم تجربة برنولي، والتوزيع الهندسي الذي يصف عدد المحاولات حتى أول نجاح، والتوزيع ذي الحدين الذي يصف عدد النجاحات في عدد محدد من المحاولات، مع توقع كل منهما وتباينه."
+  },
+  {
+   "heading": "تجربة برنولي والتجربة الهندسية",
+   "page": 100,
+   "body": "تجربة برنولي تجربة عشوائية لها نتيجتان فقط، إحداهما نجاح والأخرى فشل؛ مثل إلقاء قطعة نقود مرة واعتبار ظهور الوجه نجاحًا، أو إلقاء نرد واعتبار ظهور رقم أكبر من 3 نجاحًا. والتجربة الاحتمالية الهندسية هي تكرار تجربة برنولي عددًا من المرات المستقلة حتى الحصول على أول نجاح. وشروطها أربعة: محاولات مستقلة ومتكررة، ونتيجتان في كل محاولة (نجاح أو فشل)، واحتمال النجاح ثابت، والتوقف عند أول نجاح. ونرمز للمتغير العشوائي الهندسي بـ X ~ Geo(S) حيث S احتمال النجاح.",
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد المحاولات حتى أول نجاح"
+     ],
+     [
+      "X ~ Geo(S)",
+      "المتغير العشوائي الهندسي"
+     ],
+     [
+      "P(X = r)",
+      "S (1 − S)^(r−1)"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "دالة التوزيع الهندسي",
+   "page": 101,
+   "body": "إذا كانت X ~ Geo(S) فإن P(X = r) = S (1 − S)^(r−1) حيث r = 1 ; 2 ; 3 ; ... و S احتمال النجاح و r عدد المحاولات حتى أول نجاح. وفي مثال 1: قطعة نقود، والنجاح ظهور الوجه، فـ S = 1/2 و P(X = 4) = (1/2)(1/2)³ = 1/16. وفي «حاول أن تحل 1» مع S = 0.8: P(X = 3) = 0.8(0.2)² = 0.032، و P(X ≤ 3) = 1 − 0.2³ = 0.992، و P(X > 3) = 0.2³ = 0.008، و P(X < 2) = 0.8، و P(2 < X ≤ 4) = 0.032 + 0.0064 = 0.0384."
+  },
+  {
+   "heading": "مثال 2 ومثال 3 والتوقع والتباين",
+   "page": 102,
+   "body": "مثال 2: X ~ Geo(0.4)؛ فـ P(X = 2) = 0.4(0.6) = 0.24، و P(X > 4) = 1 − [0.4 + 0.24 + 0.144 + 0.0864] = 0.1296 وهي 0.6^4، و P(X = 6) = 0.4(0.6)^5 = 0.031104. ومثال 3: قرص دوّار فيه الأعداد الأولية 2 و3 و5 و7 من ثمانية أقسام فـ S = 4/8 = 0.5، واحتمال الحاجة إلى أكثر من أربع دورات = 0.5^4 = 0.0625، وهو نفس الناتج من 1 − P(X ≤ 4). وتوقع التوزيع الهندسي μ = 1 ÷ S وتباينه σ² = (1 − S) ÷ S²؛ وفي مثال 3: μ = 2 و σ² = 2 و σ = √2 ≈ 1.414.",
+   "table": {
+    "headers": [
+     "r",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "P(X = r)",
+      "0.4",
+      "0.24",
+      "0.144",
+      "0.0864"
+     ],
+     [
+      "1 − P(X ≤ r)",
+      "0.6",
+      "0.36",
+      "0.216",
+      "0.1296"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "التوزيع ذو الحدين ودالته",
+   "page": 103,
+   "body": "التجربة الاحتمالية ذات الحدين هي تكرار تجربة برنولي عددًا محددًا من المرات المستقلة، وشروطها: محاولات مستقلة ومتكررة، ونتيجتان في كل محاولة، واحتمال نجاح ثابت، وعدد محدد من المحاولات. ونرمز بـ X ~ B(n ; S)، ودالة توزيعها P(X = r) = C(n;r) S^r (1 − S)^(n−r). وفي مثال 4: قطعة نقود 15 مرة و X عدد الوجوه، فـ P(X = 5) = C(15;5)(1/2)^15 ≈ 0.0916. وفي مثال 5: اختبار من 50 سؤالًا بأربعة اختيارات، واحتمال الإجابة الصحيحة 1/4، فـ P(X = 10) = C(50;10)(1/4)^10(3/4)^40 ≈ 0.09852.",
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "n",
+      "عدد المحاولات"
+     ],
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد النجاحات المطلوب"
+     ],
+     [
+      "P(X = r)",
+      "C(n ; r) × S^r × (1 − S)^(n−r)"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "أمثلة 6 و7 و8 و9",
+   "page": 104,
+   "body": "مثال 6: X ~ B(7 ; 0.6)؛ P(X = 4) = C(7;4)(0.6)^4(0.4)^3 = 0.290304، و P(X ≥ 6) = P(X=6) + P(X=7) = 0.15863، و P(X ≤ 2) = 0.096256. ومثال 7: X ~ B(3 ; S) و P(X ≥ 1) = 19/27؛ فـ 1 − (1 − S)³ = 19/27 أي (1 − S)³ = 8/27 ومنه S = 1/3، ثم P(X = 2) = C(3;2)(1/3)²(2/3) = 2/9. وتوقع التوزيع ذي الحدين μ = n S وتباينه σ² = n S (1 − S). ومثال 8: X ~ B(150 ; 0.1) فالتوقع 15. ومثال 9: S = 140/200 = 0.7 فالتوقع 14 والتباين 4.2.",
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 109,
+   "body": "تجربة برنولي لها نتيجتان فقط. والتجربة الهندسية تكررها حتى أول نجاح، ودالتها P(X = r) = S (1 − S)^(r−1)، وتوقعها 1 ÷ S وتباينها (1 − S) ÷ S². والتجربة ذات الحدين تكررها عددًا محددًا n من المرات، ودالتها P(X = r) = C(n;r) S^r (1 − S)^(n−r)، وتوقعها n S وتباينها n S (1 − S). ولحساب «على الأقل» أو «على الأكثر» نجمع الاحتمالات المطلوبة أو نطرح من 1، ولإيجاد S من معطى نستعمل الجذر المناسب كما في مثال 7.",
+   "table": {
+    "headers": [
+     "المقياس",
+     "التوزيع الهندسي",
+     "التوزيع ذو الحدين"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "1 ÷ S",
+      "n × S"
+     ],
+     [
+      "التباين σ²",
+      "(1 − S) ÷ S²",
+      "n × S × (1 − S)"
+     ],
+     [
+      "الانحراف σ",
+      "√σ²",
+      "√σ²"
+     ]
+    ]
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u4-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تجربة برنولي هي تجربة عشوائية:",
+   "source_pages": 100,
+   "options": [
+    "لها نتيجتان فقط إحداهما نجاح والأخرى فشل",
+    "لها ثلاث نتائج أو أكثر",
+    "لا يمكن تكرارها",
+    "احتمال نجاحها متغير في كل محاولة"
+   ],
+   "correct_index": 0,
+   "answer": "لها نتيجتان فقط إحداهما نجاح والأخرى فشل",
+   "explanation": "تعريف الكتاب (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "لها ثلاث نتائج أو أكثر",
+     "reason": "النتيجتان شرط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا يمكن تكرارها",
+     "reason": "قابلة للتكرار"
+    },
+    {
+     "option_index": 3,
+     "option_text": "احتمال نجاحها متغير في كل محاولة",
+     "reason": "الاحتمال ثابت"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التجربة الاحتمالية الهندسية هي تكرار تجربة برنولي:",
+   "source_pages": 100,
+   "options": [
+    "حتى آخر فشل",
+    "عددًا من المرات المستقلة حتى أول نجاح",
+    "عددًا محددًا من المرات",
+    "مرة واحدة فقط"
+   ],
+   "correct_index": 1,
+   "answer": "عددًا من المرات المستقلة حتى أول نجاح",
+   "explanation": "تعريف الكتاب (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "حتى آخر فشل",
+     "reason": "نتوقف عند أول نجاح لا عند آخر فشل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "عددًا محددًا من المرات",
+     "reason": "هذا التوزيع ذو الحدين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مرة واحدة فقط",
+     "reason": "مرة واحدة ليست تكرارًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من شروط التجربة الهندسية:",
+   "source_pages": 100,
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد المحاولات حتى أول نجاح"
+     ],
+     [
+      "X ~ Geo(S)",
+      "المتغير العشوائي الهندسي"
+     ],
+     [
+      "P(X = r)",
+      "S (1 − S)^(r−1)"
+     ]
+    ]
+   },
+   "options": [
+    "ثلاث نتائج في كل محاولة",
+    "احتمال متغير في كل محاولة",
+    "التوقف عند أول نجاح",
+    "عدد محاولات محدد مسبقًا"
+   ],
+   "correct_index": 2,
+   "answer": "التوقف عند أول نجاح",
+   "explanation": "الكتاب (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ثلاث نتائج في كل محاولة",
+     "reason": "نتيجتان فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "احتمال متغير في كل محاولة",
+     "reason": "الاحتمال ثابت"
+    },
+    {
+     "option_index": 3,
+     "option_text": "عدد محاولات محدد مسبقًا",
+     "reason": "العدد المحدد شرط ذي الحدين"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(S) فإن دالة توزيعها هي:",
+   "source_pages": 101,
+   "options": [
+    "P(X = r) = C(n;r) S^r (1−S)^(n−r)",
+    "P(X = r) = (1 − S)^r",
+    "P(X = r) = S^r",
+    "P(X = r) = S (1 − S)^(r−1)"
+   ],
+   "correct_index": 3,
+   "answer": "P(X = r) = S (1 − S)^(r−1)",
+   "explanation": "الكتاب (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(X = r) = C(n;r) S^r (1−S)^(n−r)",
+     "reason": "هذه دالة ذي الحدين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(X = r) = (1 − S)^r",
+     "reason": "الأس خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(X = r) = S^r",
+     "reason": "الأس خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1 (قطعة نقود، النجاح ظهور الوجه) احتمال أن يظهر الوجه في المحاولة الرابعة يساوي:",
+   "source_pages": 101,
+   "options": [
+    "1/16",
+    "1/8",
+    "1/4",
+    "1/2"
+   ],
+   "correct_index": 0,
+   "answer": "1/16",
+   "explanation": "P(X=4) = (1/2)(1/2)³ = 1/16 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/8",
+     "reason": "أس خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/4",
+     "reason": "لم يُضرب في S"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/2",
+     "reason": "لم يُرفع للأس"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 2) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.6",
+    "0.24",
+    "0.16",
+    "0.4"
+   ],
+   "correct_index": 1,
+   "answer": "0.24",
+   "explanation": "0.4 × 0.6 = 0.24 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.6",
+     "reason": "هذا S نفسه"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.16",
+     "reason": "هذا احتمال الفشل"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.4",
+     "reason": "تربيع الاحتمال"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) تساوي:",
+   "source_pages": 101,
+   "table": {
+    "headers": [
+     "r",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "P(X = r)",
+      "0.4",
+      "0.24",
+      "0.144",
+      "0.0864"
+     ],
+     [
+      "1 − P(X ≤ r)",
+      "0.6",
+      "0.36",
+      "0.216",
+      "0.1296"
+     ]
+    ]
+   },
+   "options": [
+    "0.0256",
+    "0.4096",
+    "0.1296",
+    "0.8704"
+   ],
+   "correct_index": 2,
+   "answer": "0.1296",
+   "explanation": "1 − [P(1)+P(2)+P(3)+P(4)] = 0.6^4 = 0.1296 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.0256",
+     "reason": "أس خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.4096",
+     "reason": "أس خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.8704",
+     "reason": "هذا 1 − 0.1296"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 6) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.01024",
+    "0.046656",
+    "0.015552",
+    "0.031104"
+   ],
+   "correct_index": 3,
+   "answer": "0.031104",
+   "explanation": "0.4 × 0.6^5 = 0.031104 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.01024",
+     "reason": "نسيان ضرب S"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.046656",
+     "reason": "ضرب 0.6^5 في 0.6"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.015552",
+     "reason": "أس خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(X = 3) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.032",
+    "0.128",
+    "0.008",
+    "0.16"
+   ],
+   "correct_index": 0,
+   "answer": "0.032",
+   "explanation": "0.8 × 0.2² = 0.032 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.128",
+     "reason": "ضرب 0.8^3"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.008",
+     "reason": "هذا P(X>3)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.16",
+     "reason": "ضرب خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(X > 3) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.16",
+    "0.008",
+    "0.032",
+    "0.992"
+   ],
+   "correct_index": 1,
+   "answer": "0.008",
+   "explanation": "0.2³ = 0.008 أي فشل في المحاولات الثلاث الأولى (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.16",
+     "reason": "هذا P(X=3)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.032",
+     "reason": "هذا P(X≤3)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.992",
+     "reason": "أس خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(2 < X ≤ 4) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.032",
+    "0.0064",
+    "0.0384",
+    "0.04"
+   ],
+   "correct_index": 2,
+   "answer": "0.0384",
+   "explanation": "P(X=3) + P(X=4) = 0.032 + 0.0064 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.032",
+     "reason": "P(X=4) فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.0064",
+     "reason": "جمع خاطئ للحدود"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.04",
+     "reason": "P(X=3) فقط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (قرص دوّار، احتمال العدد الأولي 4/8) احتمال أن نحتاج أكثر من أربع دورات هو:",
+   "source_pages": 102,
+   "options": [
+    "0.9375",
+    "0.5",
+    "0.25",
+    "0.0625"
+   ],
+   "correct_index": 3,
+   "answer": "0.0625",
+   "explanation": "0.5^4 = 0.0625 أي فشل في أربع دورات متتالية (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9375",
+     "reason": "هذا S"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "هذا 1 − 0.0625"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.25",
+     "reason": "أس خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "توقع التوزيع الهندسي هو:",
+   "source_pages": 102,
+   "table": {
+    "headers": [
+     "المقياس",
+     "التوزيع الهندسي",
+     "التوزيع ذو الحدين"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "1 ÷ S",
+      "n × S"
+     ],
+     [
+      "التباين σ²",
+      "(1 − S) ÷ S²",
+      "n × S × (1 − S)"
+     ],
+     [
+      "الانحراف σ",
+      "√σ²",
+      "√σ²"
+     ]
+    ]
+   },
+   "options": [
+    "1 ÷ S",
+    "S",
+    "1 − S",
+    "S ÷ (1 − S)"
+   ],
+   "correct_index": 0,
+   "answer": "1 ÷ S",
+   "explanation": "الكتاب (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "S",
+     "reason": "هذا احتمال الفشل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1 − S",
+     "reason": "علاقة غير صحيحة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "S ÷ (1 − S)",
+     "reason": "هذا الاحتمال نفسه"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تباين التوزيع الهندسي هو:",
+   "source_pages": 102,
+   "table": {
+    "headers": [
+     "المقياس",
+     "التوزيع الهندسي",
+     "التوزيع ذو الحدين"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "1 ÷ S",
+      "n × S"
+     ],
+     [
+      "التباين σ²",
+      "(1 − S) ÷ S²",
+      "n × S × (1 − S)"
+     ],
+     [
+      "الانحراف σ",
+      "√σ²",
+      "√σ²"
+     ]
+    ]
+   },
+   "options": [
+    "S (1 − S)",
+    "(1 − S) ÷ S²",
+    "S ÷ (1 − S)²",
+    "1 ÷ S²"
+   ],
+   "correct_index": 1,
+   "answer": "(1 − S) ÷ S²",
+   "explanation": "الكتاب (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "S (1 − S)",
+     "reason": "هذا تباين ذي الحدين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "S ÷ (1 − S)²",
+     "reason": "مقلوب العلاقة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1 ÷ S²",
+     "reason": "مربع التوقع خطأً"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» على مثال 3 (S = 0.5) التوقع والانحراف المعياري هما:",
+   "source_pages": 102,
+   "options": [
+    "4 و 2",
+    "2 و 2",
+    "2 و √2",
+    "0.5 و 0.25"
+   ],
+   "correct_index": 2,
+   "answer": "2 و √2",
+   "explanation": "1/0.5 = 2 و σ² = 0.5/0.25 = 2 فـ σ = √2 ≈ 1.414 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4 و 2",
+     "reason": "الخلط بين S والتوقع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2 و 2",
+     "reason": "مقلوب التوقع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5 و 0.25",
+     "reason": "نسيان الجذر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من شروط التجربة ذات الحدين:",
+   "source_pages": 102,
+   "options": [
+    "التوقف عند أول نجاح",
+    "ثلاث نتائج لكل محاولة",
+    "احتمال متغير لكل محاولة",
+    "عدد محدد من المحاولات المستقللة"
+   ],
+   "correct_index": 3,
+   "answer": "عدد محدد من المحاولات المستقللة",
+   "explanation": "الكتاب (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "التوقف عند أول نجاح",
+     "reason": "نتيجتان فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ثلاث نتائج لكل محاولة",
+     "reason": "الاحتمال ثابت"
+    },
+    {
+     "option_index": 2,
+     "option_text": "احتمال متغير لكل محاولة",
+     "reason": "هذا شرط الهندسية"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كانت X ~ B(n ; S) فإن دالة التوزيع هي:",
+   "source_pages": 103,
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "n",
+      "عدد المحاولات"
+     ],
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد النجاحات المطلوب"
+     ],
+     [
+      "P(X = r)",
+      "C(n ; r) × S^r × (1 − S)^(n−r)"
+     ]
+    ]
+   },
+   "options": [
+    "P(X = r) = C(n;r) S^r (1 − S)^(n−r)",
+    "P(X = r) = S (1 − S)^(r−1)",
+    "P(X = r) = n S",
+    "P(X = r) = S^r"
+   ],
+   "correct_index": 0,
+   "answer": "P(X = r) = C(n;r) S^r (1 − S)^(n−r)",
+   "explanation": "الكتاب (ص103).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(X = r) = S (1 − S)^(r−1)",
+     "reason": "هذه دالة الهندسي"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(X = r) = n S",
+     "reason": "هذا التوقع"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(X = r) = S^r",
+     "reason": "ناقص معامل التوافيق"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 4 (قطعة نقود 15 مرة) احتمال ظهور الوجه 5 مرات يساوي تقريبًا:",
+   "source_pages": 103,
+   "options": [
+    "0.1964",
+    "0.0916",
+    "0.5",
+    "0.0033"
+   ],
+   "correct_index": 1,
+   "answer": "0.0916",
+   "explanation": "C(15;5)(1/2)^15 = 0.09164 (ص103).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.1964",
+     "reason": "ضرب خاطئ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5",
+     "reason": "هذا الاحتمال نفسه"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.0033",
+     "reason": "تجاهل التوافيق"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 5 (50 سؤالًا بأربعة اختيارات، إجابة عشوائية) احتمال أن تكون 10 إجابات صحيحة يساوي تقريبًا:",
+   "source_pages": 103,
+   "options": [
+    "0.2",
+    "0.0069",
+    "0.0985",
+    "0.25"
+   ],
+   "correct_index": 2,
+   "answer": "0.0985",
+   "explanation": "C(50;10)(1/4)^10(3/4)^40 ≈ 0.09852 (ص103).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.2",
+     "reason": "هذا احتمال الإجابة الصحيحة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.0069",
+     "reason": "هذا 1/5"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.25",
+     "reason": "خطأ في التوافيق"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 6 (فريق يفوز باحتمال 0.6 في 7 مباريات) احتمال الفوز في 4 مباريات بالضبط هو:",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   },
+   "options": [
+    "0.15863",
+    "0.096256",
+    "0.6",
+    "0.290304"
+   ],
+   "correct_index": 3,
+   "answer": "0.290304",
+   "explanation": "C(7;4)(0.6)^4(0.4)^3 = 0.290304 (ص104).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.15863",
+     "reason": "هذا احتمال 6 أو 7"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.096256",
+     "reason": "هذا احتمال 2 أو أقل"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.6",
+     "reason": "هذا احتمال الفوز في مباراة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 6 احتمال الفوز في 6 مباريات على الأقل يساوي تقريبًا:",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   },
+   "options": [
+    "0.1586",
+    "0.2903",
+    "0.0963",
+    "0.0280"
+   ],
+   "correct_index": 0,
+   "answer": "0.1586",
+   "explanation": "P(X=6) + P(X=7) = 0.15863 (ص104).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.2903",
+     "reason": "هذا P(X=4)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.0963",
+     "reason": "هذا P(X≤2)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.0280",
+     "reason": "هذا P(X=7) وحده"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 7 إذا كانت X ~ B(3 ; S) و P(X ≥ 1) = 19/27 فإن S تساوي:",
+   "source_pages": 104,
+   "options": [
+    "1/2",
+    "1/3",
+    "2/3",
+    "1/9"
+   ],
+   "correct_index": 1,
+   "answer": "1/3",
+   "explanation": "(1 − S)³ = 8/27 فـ 1 − S = 2/3 ومنه S = 1/3 (ص104).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "لا تحقق المعادلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/3",
+     "reason": "تعطي 19/27 للسالب"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/9",
+     "reason": "لا تحقق المعادلة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 7 قيمة P(X = 2) تساوي:",
+   "source_pages": 104,
+   "options": [
+    "4/9",
+    "8/27",
+    "2/9",
+    "1/9"
+   ],
+   "correct_index": 2,
+   "answer": "2/9",
+   "explanation": "C(3;2)(1/3)²(2/3) = 2/9 (ص104).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4/9",
+     "reason": "ضرب خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "8/27",
+     "reason": "نسيان معامل التوافيق"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/9",
+     "reason": "تربيع خاطئ"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "توقع التوزيع ذي الحدين وتباينه هما:",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المقياس",
+     "التوزيع الهندسي",
+     "التوزيع ذو الحدين"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "1 ÷ S",
+      "n × S"
+     ],
+     [
+      "التباين σ²",
+      "(1 − S) ÷ S²",
+      "n × S × (1 − S)"
+     ],
+     [
+      "الانحراف σ",
+      "√σ²",
+      "√σ²"
+     ]
+    ]
+   },
+   "options": [
+    "μ = 1 ÷ S و σ² = (1 − S) ÷ S²",
+    "μ = n S و σ² = n S",
+    "μ = S و σ² = S (1 − S)",
+    "μ = n S و σ² = n S (1 − S)"
+   ],
+   "correct_index": 3,
+   "answer": "μ = n S و σ² = n S (1 − S)",
+   "explanation": "الكتاب (ص104).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "μ = 1 ÷ S و σ² = (1 − S) ÷ S²",
+     "reason": "هذان قانونا الهندسي"
+    },
+    {
+     "option_index": 1,
+     "option_text": "μ = n S و σ² = n S",
+     "reason": "ناقص (1 − S)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "μ = S و σ² = S (1 − S)",
+     "reason": "نسيان عدد المحاولات"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 8 (150 طفلًا واحتمال الآثار الجانبية 0.1) العدد المتوقع للأطفال الذين تظهر لديهم الآثار هو:",
+   "source_pages": 105,
+   "options": [
+    "15",
+    "1.5",
+    "150",
+    "0.1"
+   ],
+   "correct_index": 0,
+   "answer": "15",
+   "explanation": "150 × 0.1 = 15 (ص105).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1.5",
+     "reason": "خطأ في الفاصلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "150",
+     "reason": "هذا عدد الأطفال"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.1",
+     "reason": "هذا الاحتمال"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 9 (قطعة غير منتظمة ظهر الصدور 140 مرة في 200 رمية) إذا ألقيت 20 مرة فإن التوقع والتباين هما:",
+   "source_pages": 105,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "S",
+      "140 ÷ 200",
+      "0.7"
+     ],
+     [
+      "التوقع",
+      "20 × 0.7",
+      "14"
+     ],
+     [
+      "التباين",
+      "20 × 0.7 × 0.3",
+      "4.2"
+     ]
+    ]
+   },
+   "options": [
+    "140 و 42",
+    "14 و 4.2",
+    "14 و 0.7",
+    "20 و 6"
+   ],
+   "correct_index": 1,
+   "answer": "14 و 4.2",
+   "explanation": "S = 0.7 فـ μ = 20 × 0.7 = 14 و σ² = 20 × 0.7 × 0.3 = 4.2 (ص105).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "140 و 42",
+     "reason": "استخدام 0.7 تباينًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "14 و 0.7",
+     "reason": "استخدام عدد المحاولات توقعًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "20 و 6",
+     "reason": "خطأ في الفاصلة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 1 من تمارين 4-3 (S = 0.3) احتمال أن يحدث أول نجاح في المحاولة الثالثة هو:",
+   "source_pages": 105,
+   "options": [
+    "0.343",
+    "0.09",
+    "0.147",
+    "0.027"
+   ],
+   "correct_index": 2,
+   "answer": "0.147",
+   "explanation": "0.3 × 0.7² = 0.147 (ص105).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.343",
+     "reason": "هذا 0.7³"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.09",
+     "reason": "تربيع خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.027",
+     "reason": "ضرب 0.3³"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 14: إذا كانت X ~ B(n ; S) وتوقعها 8 وتباينها 20/3 فإن n تساوي:",
+   "source_pages": 107,
+   "options": [
+    "56",
+    "64",
+    "32",
+    "48"
+   ],
+   "correct_index": 3,
+   "answer": "48",
+   "explanation": "8(1 − S) = 20/3 فـ S = 1/6 ومنه n = 48 (ص107).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "56",
+     "reason": "لا تحقق التباين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "64",
+     "reason": "لا تحقق التوقع"
+    },
+    {
+     "option_index": 2,
+     "option_text": "32",
+     "reason": "لا تحقق التوقع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تجربة برنولي تجربة لها نتيجتان فقط: نجاح أو فشل.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "تعريف الكتاب (ص100)."
+  },
+  {
+   "id": "st3fr-u4-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في التجربة الهندسية نتوقف عند آخر نجاح نحصل عليه.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "نتوقف عند أول نجاح لا آخره (ص100)."
+  },
+  {
+   "id": "st3fr-u4-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "من شروط التجربة الهندسية أن يكون احتمال النجاح ثابتًا في كل محاولة.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الشرط الثالث (ص100)."
+  },
+  {
+   "id": "st3fr-u4-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(S) فإن P(X = r) = S (1 − S)^(r−1).",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) = 0.6^4.",
+   "source_pages": 101,
+   "table": {
+    "headers": [
+     "r",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "P(X = r)",
+      "0.4",
+      "0.24",
+      "0.144",
+      "0.0864"
+     ],
+     [
+      "1 − P(X ≤ r)",
+      "0.6",
+      "0.36",
+      "0.216",
+      "0.1296"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "أي الفشل في المحاولات الأربع الأولى (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "توقع التوزيع الهندسي يساوي S.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التوقع 1 ÷ S لا S (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تباين التوزيع الهندسي يساوي (1 − S) ÷ S².",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 احتمال أن نحتاج أكثر من أربع دورات يساوي 0.5^4.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "لأن S = 0.5 ونتوقف عند أول نجاح (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التجربة ذات الحدين تحتاج عددًا محددًا من المحاولات.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الشرط الرابع (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "توقع التوزيع ذي الحدين يساوي n × S.",
+   "source_pages": 104,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص104)."
+  },
+  {
+   "id": "st3fr-u4-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 6 احتمال الفوز في 6 مباريات على الأقل يساوي P(X = 6) فقط.",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "يشمل P(X = 7) أيضًا فيكون 0.15863 (ص104)."
+  },
+  {
+   "id": "st3fr-u4-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 8 العدد المتوقع للأطفال الذين تظهر لديهم الآثار الجانبية هو 15.",
+   "source_pages": 105,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "150 × 0.1 = 15 (ص105)."
+  },
+  {
+   "id": "st3fr-u4-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 1 احتمال ظهور الوجه في المحاولة الرابعة = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "1/16"
+   ],
+   "explanation": "(1/2)^4 (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 2) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.24"
+   ],
+   "explanation": "0.4 × 0.6 (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) = ..........",
+   "source_pages": 101,
+   "table": {
+    "headers": [
+     "r",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "P(X = r)",
+      "0.4",
+      "0.24",
+      "0.144",
+      "0.0864"
+     ],
+     [
+      "1 − P(X ≤ r)",
+      "0.6",
+      "0.36",
+      "0.216",
+      "0.1296"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.1296"
+   ],
+   "explanation": "0.6^4 (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» (S = 0.8) فإن P(X = 3) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.032"
+   ],
+   "explanation": "0.8 × 0.2² (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» (S = 0.8) فإن P(X > 3) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.008"
+   ],
+   "explanation": "0.2³ (ص101)."
+  },
+  {
+   "id": "st3fr-u4-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 (S = 0.5) احتمال أن نحتاج أكثر من أربع دورات = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "0.0625"
+   ],
+   "explanation": "0.5^4 (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "توقع التوزيع الهندسي عندما S = 0.5 = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "1 ÷ 0.5 (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "تباين التوزيع الهندسي عندما S = 0.5 = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "0.5 ÷ 0.25 (ص102)."
+  },
+  {
+   "id": "st3fr-u4-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 4 (قطعة نقود 15 مرة) احتمال ظهور الوجه 5 مرات ≈ ..........",
+   "source_pages": 103,
+   "options": [],
+   "answers": [
+    "0.0916"
+   ],
+   "explanation": "C(15;5)(1/2)^15 (ص103)."
+  },
+  {
+   "id": "st3fr-u4-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 5 (50 سؤالًا) احتمال 10 إجابات صحيحة ≈ ..........",
+   "source_pages": 103,
+   "options": [],
+   "answers": [
+    "0.0985"
+   ],
+   "explanation": "C(50;10)(1/4)^10(3/4)^40 (ص103)."
+  },
+  {
+   "id": "st3fr-u4-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 6 (B(7 ; 0.6)) احتمال الفوز في 4 مباريات بالضبط = ..........",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.290304"
+   ],
+   "explanation": "C(7;4)(0.6)^4(0.4)^3 (ص104)."
+  },
+  {
+   "id": "st3fr-u4-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 9 (S = 0.7 و n = 20) التباين = ..........",
+   "source_pages": 105,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "S",
+      "140 ÷ 200",
+      "0.7"
+     ],
+     [
+      "التوقع",
+      "20 × 0.7",
+      "14"
+     ],
+     [
+      "التباين",
+      "20 × 0.7 × 0.3",
+      "4.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "4.2"
+   ],
+   "explanation": "20 × 0.7 × 0.3 (ص105)."
+  },
+  {
+   "id": "st3fr-u4-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف تجربة برنولي والتجربة الاحتمالية الهندسية، واذكر شروط التجربة الهندسية الأربعة.",
+   "source_pages": 100,
+   "options": [],
+   "correct_answer": "تجربة برنولي تجربة عشوائية لها نتيجتان فقط، إحداهما تسمى نجاحًا والأخرى فشلًا، مثل إلقاء قطعة نقود مرة وظهور الوجه، أو إلقاء نرد واعتبار الرقم الأكبر من 3 نجاحًا. والتجربة الاحتمالية الهندسية هي تكرار تجربة برنولي عددًا من المرات المستقلة حتى الحصول على أول نجاح. وشروطها أربعة: محاولات مستقلة ومتكررة، ونتيجتان فقط في كل محاولة (نجاح أو فشل)، واحتمال النجاح ثابت في كل محاولة، والتوقف عند أول نجاح.",
+   "rubric": [
+    {
+     "criterion": "تعريف برنولي",
+     "points": 2
+    },
+    {
+     "criterion": "تعريف الهندسية",
+     "points": 1
+    },
+    {
+     "criterion": "الشروط الأربعة",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريفان|الشروط الأربعة"
+  },
+  {
+   "id": "st3fr-u4-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اكتب دالة التوزيع الهندسي، ثم حل مثال 1 (قطعة نقود، النجاح ظهور الوجه، المطلوب المحاولة الرابعة).",
+   "source_pages": 101,
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد المحاولات حتى أول نجاح"
+     ],
+     [
+      "X ~ Geo(S)",
+      "المتغير العشوائي الهندسي"
+     ],
+     [
+      "P(X = r)",
+      "S (1 − S)^(r−1)"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "إذا كانت X ~ Geo(S) فإن P(X = r) = S (1 − S)^(r−1) حيث r عدد المحاولات حتى أول نجاح. وفي مثال 1: S = 1/2 و r = 4، فـ P(X = 4) = (1/2)(1 − 1/2)³ = (1/2)(1/2)³ = (1/2)^4 = 1/16.",
+   "rubric": [
+    {
+     "criterion": "S (1 − S)^(r−1)",
+     "points": 2
+    },
+    {
+     "criterion": "1/16",
+     "points": 1
+    }
+   ],
+   "explanation": "الدالة|الحساب"
+  },
+  {
+   "id": "st3fr-u4-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "إذا كانت X ~ Geo(0.4) فأوجد P(X = 2) و P(X > 4) و P(X = 6).",
+   "source_pages": 101,
+   "table": {
+    "headers": [
+     "r",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "P(X = r)",
+      "0.4",
+      "0.24",
+      "0.144",
+      "0.0864"
+     ],
+     [
+      "1 − P(X ≤ r)",
+      "0.6",
+      "0.36",
+      "0.216",
+      "0.1296"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "P(X = 2) = 0.4 (0.6)^1 = 0.24. و P(X > 4) = 1 − P(X ≤ 4) = 1 − [0.4 + 0.24 + 0.144 + 0.0864] = 0.1296، وهي أيضًا 0.6^4. و P(X = 6) = 0.4 (0.6)^5 = 0.031104.",
+   "rubric": [
+    {
+     "criterion": "0.24",
+     "points": 2
+    },
+    {
+     "criterion": "0.1296",
+     "points": 1
+    },
+    {
+     "criterion": "0.031104",
+     "points": 1
+    }
+   ],
+   "explanation": "الثلاث قيم"
+  },
+  {
+   "id": "st3fr-u4-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فأوجد P(X = 3) و P(X ≤ 3) و P(X > 3) و P(X < 2) و P(2 < X ≤ 4).",
+   "source_pages": 101,
+   "options": [],
+   "correct_answer": "P(X = 3) = 0.8 (0.2)² = 0.032. و P(X ≤ 3) = 1 − 0.2³ = 0.992. و P(X > 3) = 0.2³ = 0.008. و P(X < 2) = P(X = 1) = 0.8. و P(2 < X ≤ 4) = P(X = 3) + P(X = 4) = 0.032 + 0.8(0.2)³ = 0.032 + 0.0064 = 0.0384.",
+   "rubric": [
+    {
+     "criterion": "0.032",
+     "points": 2
+    },
+    {
+     "criterion": "0.992",
+     "points": 1
+    },
+    {
+     "criterion": "0.008",
+     "points": 1
+    },
+    {
+     "criterion": "0.8",
+     "points": 1
+    },
+    {
+     "criterion": "0.0384",
+     "points": 1
+    }
+   ],
+   "explanation": "الخمس قيم"
+  },
+  {
+   "id": "st3fr-u4-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح طريقة حل مثال 3 (القرص الدوّار) بطريقتين، ثم أوجد التوقع والانحراف المعياري («حاول أن تحل 2»).",
+   "source_pages": 102,
+   "options": [],
+   "correct_answer": "الأعداد الأولية على القرص 2 و3 و5 و7 فهي أربعة من ثمانية أقسام، إذن S = 4/8 = 0.5. والطريقة الأولى: P(X > 4) = 1 − [P(1) + P(2) + P(3) + P(4)] = 1 − [0.5 + 0.25 + 0.125 + 0.0625] = 0.0625. والطريقة الثانية: «أكثر من أربع دورات» تعني الفشل في الدورات الأربع الأولى، فـ P(X > 4) = 0.5^4 = 0.0625. والتوقع = 1 ÷ 0.5 = 2، والتباين = 0.5 ÷ 0.25 = 2، فالانحراف المعياري = √2 ≈ 1.414.",
+   "rubric": [
+    {
+     "criterion": "0.0625 بالطريقتين",
+     "points": 2
+    },
+    {
+     "criterion": "μ = 2",
+     "points": 1
+    },
+    {
+     "criterion": "σ ≈ 1.414",
+     "points": 1
+    }
+   ],
+   "explanation": "الطريقتان|التوقع|الانحراف"
+  },
+  {
+   "id": "st3fr-u4-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اكتب دالة التوزيع ذي الحدين وشروطه، ثم حل مثال 4 (قطعة نقود 15 مرة، احتمال ظهور الوجه 5 مرات).",
+   "source_pages": 103,
+   "table": {
+    "headers": [
+     "الرمز",
+     "المعنى"
+    ],
+    "rows": [
+     [
+      "n",
+      "عدد المحاولات"
+     ],
+     [
+      "S",
+      "احتمال النجاح في المحاولة الواحدة"
+     ],
+     [
+      "r",
+      "عدد النجاحات المطلوب"
+     ],
+     [
+      "P(X = r)",
+      "C(n ; r) × S^r × (1 − S)^(n−r)"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "إذا كانت X ~ B(n ; S) فإن P(X = r) = C(n;r) S^r (1 − S)^(n−r)، وشروط التجربة: محاولات مستقلة متكررة، ونتيجتان في كل محاولة، واحتمال نجاح ثابت، وعدد محدد من المحاولات. وفي مثال 4: n = 15 و S = 1/2 و r = 5، فـ P(X = 5) = C(15;5)(1/2)^5(1/2)^10 = 3003/32768 ≈ 0.0916.",
+   "rubric": [
+    {
+     "criterion": "C(n;r) S^r (1−S)^(n−r)",
+     "points": 2
+    },
+    {
+     "criterion": "الشروط الأربعة",
+     "points": 1
+    },
+    {
+     "criterion": "≈ 0.0916",
+     "points": 1
+    }
+   ],
+   "explanation": "الدالة|الشروط|الحساب"
+  },
+  {
+   "id": "st3fr-u4-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 6 (B(7 ; 0.6)) أوجد احتمال الفوز في 4 مباريات بالضبط، وفي 6 على الأقل، وفي 2 على الأكثر.",
+   "source_pages": 104,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(X = 4)",
+      "C(7;4)(0.6)^4(0.4)^3",
+      "0.290304"
+     ],
+     [
+      "P(X ≥ 6)",
+      "P(X=6) + P(X=7)",
+      "0.15863"
+     ],
+     [
+      "P(X ≤ 2)",
+      "P(0) + P(1) + P(2)",
+      "0.096256"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "P(X = 4) = C(7;4)(0.6)^4(0.4)^3 = 0.290304. و P(X ≥ 6) = P(X=6) + P(X=7) = C(7;6)(0.6)^6(0.4) + (0.6)^7 = 0.15863. و P(X ≤ 2) = P(0) + P(1) + P(2) = (0.4)^7 + 7(0.6)(0.4)^6 + 21(0.6)^2(0.4)^5 = 0.096256.",
+   "rubric": [
+    {
+     "criterion": "0.290304",
+     "points": 2
+    },
+    {
+     "criterion": "0.15863",
+     "points": 1
+    },
+    {
+     "criterion": "0.096256",
+     "points": 1
+    }
+   ],
+   "explanation": "الثلاث قيم"
+  },
+  {
+   "id": "st3fr-u4-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 8 ومثال 9: احسب العدد المتوقع في كل منهما، ثم بيّن الفرق بين قانون التوقع في التوزيع الهندسي وذي الحدين.",
+   "source_pages": 105,
+   "table": {
+    "headers": [
+     "المطلوب",
+     "الحساب",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "S",
+      "140 ÷ 200",
+      "0.7"
+     ],
+     [
+      "التوقع",
+      "20 × 0.7",
+      "14"
+     ],
+     [
+      "التباين",
+      "20 × 0.7 × 0.3",
+      "4.2"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "مثال 8: X ~ B(150 ; 0.1) فالتوقع = 150 × 0.1 = 15 طفلًا. ومثال 9: S = 140/200 = 0.7، فالتوقع = 20 × 0.7 = 14 والتباين = 20 × 0.7 × 0.3 = 4.2. وفي التوزيع الهندسي التوقع 1 ÷ S لأنه عدد المحاولات حتى أول نجاح، أما في ذي الحدين فالتوقع n × S لأنه عدد النجاحات في n محاولة، وكذلك التباين: (1 − S) ÷ S² للهندسي و n S (1 − S) لذي الحدين.",
+   "rubric": [
+    {
+     "criterion": "15",
+     "points": 2
+    },
+    {
+     "criterion": "14 و 4.2",
+     "points": 1
+    },
+    {
+     "criterion": "1/S مقابل nS",
+     "points": 1
+    }
+   ],
+   "explanation": "مثال 8|مثال 9|الفرق"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u4-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تجربة برنولي هي تجربة عشوائية:",
+      "source_pages": 100,
+      "options": [
+       "لها نتيجتان فقط إحداهما نجاح والأخرى فشل",
+       "لها ثلاث نتائج أو أكثر",
+       "لا يمكن تكرارها",
+       "احتمال نجاحها متغير في كل محاولة"
+      ],
+      "correct_index": 0,
+      "answer": "لها نتيجتان فقط إحداهما نجاح والأخرى فشل",
+      "explanation": "تعريف الكتاب (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لها ثلاث نتائج أو أكثر",
+        "reason": "النتيجتان شرط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "لا يمكن تكرارها",
+        "reason": "قابلة للتكرار"
+       },
+       {
+        "option_index": 3,
+        "option_text": "احتمال نجاحها متغير في كل محاولة",
+        "reason": "الاحتمال ثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التجربة الاحتمالية الهندسية هي تكرار تجربة برنولي:",
+      "source_pages": 100,
+      "options": [
+       "عددًا من المرات المستقلة حتى أول نجاح",
+       "عددًا محددًا من المرات",
+       "مرة واحدة فقط",
+       "حتى آخر فشل"
+      ],
+      "correct_index": 0,
+      "answer": "عددًا من المرات المستقلة حتى أول نجاح",
+      "explanation": "تعريف الكتاب (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عددًا محددًا من المرات",
+        "reason": "هذا التوزيع ذو الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مرة واحدة فقط",
+        "reason": "مرة واحدة ليست تكرارًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "حتى آخر فشل",
+        "reason": "نتوقف عند أول نجاح لا عند آخر فشل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من شروط التجربة الهندسية:",
+      "source_pages": 100,
+      "table": {
+       "headers": [
+        "الرمز",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "S",
+         "احتمال النجاح في المحاولة الواحدة"
+        ],
+        [
+         "r",
+         "عدد المحاولات حتى أول نجاح"
+        ],
+        [
+         "X ~ Geo(S)",
+         "المتغير العشوائي الهندسي"
+        ],
+        [
+         "P(X = r)",
+         "S (1 − S)^(r−1)"
+        ]
+       ]
+      },
+      "options": [
+       "التوقف عند أول نجاح",
+       "عدد محاولات محدد مسبقًا",
+       "ثلاث نتائج في كل محاولة",
+       "احتمال متغير في كل محاولة"
+      ],
+      "correct_index": 0,
+      "answer": "التوقف عند أول نجاح",
+      "explanation": "الكتاب (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "عدد محاولات محدد مسبقًا",
+        "reason": "العدد المحدد شرط ذي الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ثلاث نتائج في كل محاولة",
+        "reason": "نتيجتان فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "احتمال متغير في كل محاولة",
+        "reason": "الاحتمال ثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(S) فإن دالة توزيعها هي:",
+      "source_pages": 101,
+      "options": [
+       "P(X = r) = S (1 − S)^(r−1)",
+       "P(X = r) = C(n;r) S^r (1−S)^(n−r)",
+       "P(X = r) = (1 − S)^r",
+       "P(X = r) = S^r"
+      ],
+      "correct_index": 0,
+      "answer": "P(X = r) = S (1 − S)^(r−1)",
+      "explanation": "الكتاب (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(X = r) = C(n;r) S^r (1−S)^(n−r)",
+        "reason": "هذه دالة ذي الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(X = r) = (1 − S)^r",
+        "reason": "الأس خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(X = r) = S^r",
+        "reason": "الأس خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1 (قطعة نقود، النجاح ظهور الوجه) احتمال أن يظهر الوجه في المحاولة الرابعة يساوي:",
+      "source_pages": 101,
+      "options": [
+       "1/8",
+       "1/4",
+       "1/2",
+       "1/16"
+      ],
+      "correct_index": 3,
+      "answer": "1/16",
+      "explanation": "P(X=4) = (1/2)(1/2)³ = 1/16 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/8",
+        "reason": "أس خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/4",
+        "reason": "لم يُضرب في S"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "لم يُرفع للأس"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 2) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.4",
+       "0.6",
+       "0.24",
+       "0.16"
+      ],
+      "correct_index": 2,
+      "answer": "0.24",
+      "explanation": "0.4 × 0.6 = 0.24 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.4",
+        "reason": "تربيع الاحتمال"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.6",
+        "reason": "هذا S نفسه"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.16",
+        "reason": "هذا احتمال الفشل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) تساوي:",
+      "source_pages": 101,
+      "table": {
+       "headers": [
+        "r",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "P(X = r)",
+         "0.4",
+         "0.24",
+         "0.144",
+         "0.0864"
+        ],
+        [
+         "1 − P(X ≤ r)",
+         "0.6",
+         "0.36",
+         "0.216",
+         "0.1296"
+        ]
+       ]
+      },
+      "options": [
+       "0.1296",
+       "0.8704",
+       "0.0256",
+       "0.4096"
+      ],
+      "correct_index": 0,
+      "answer": "0.1296",
+      "explanation": "1 − [P(1)+P(2)+P(3)+P(4)] = 0.6^4 = 0.1296 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.8704",
+        "reason": "هذا 1 − 0.1296"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.0256",
+        "reason": "أس خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4096",
+        "reason": "أس خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 6) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.01024",
+       "0.046656",
+       "0.015552",
+       "0.031104"
+      ],
+      "correct_index": 3,
+      "answer": "0.031104",
+      "explanation": "0.4 × 0.6^5 = 0.031104 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.01024",
+        "reason": "نسيان ضرب S"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.046656",
+        "reason": "ضرب 0.6^5 في 0.6"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.015552",
+        "reason": "أس خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(X = 3) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.128",
+       "0.008",
+       "0.16",
+       "0.032"
+      ],
+      "correct_index": 3,
+      "answer": "0.032",
+      "explanation": "0.8 × 0.2² = 0.032 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.128",
+        "reason": "ضرب 0.8^3"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.008",
+        "reason": "هذا P(X>3)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.16",
+        "reason": "ضرب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(X > 3) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.16",
+       "0.008",
+       "0.032",
+       "0.992"
+      ],
+      "correct_index": 1,
+      "answer": "0.008",
+      "explanation": "0.2³ = 0.008 أي فشل في المحاولات الثلاث الأولى (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.16",
+        "reason": "هذا P(X=3)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.032",
+        "reason": "هذا P(X≤3)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.992",
+        "reason": "أس خطأ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فإن P(2 < X ≤ 4) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.0064",
+       "0.0384",
+       "0.04",
+       "0.032"
+      ],
+      "correct_index": 1,
+      "answer": "0.0384",
+      "explanation": "P(X=3) + P(X=4) = 0.032 + 0.0064 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.0064",
+        "reason": "جمع خاطئ للحدود"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.04",
+        "reason": "P(X=3) فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.032",
+        "reason": "P(X=4) فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (قرص دوّار، احتمال العدد الأولي 4/8) احتمال أن نحتاج أكثر من أربع دورات هو:",
+      "source_pages": 102,
+      "options": [
+       "0.5",
+       "0.25",
+       "0.0625",
+       "0.9375"
+      ],
+      "correct_index": 2,
+      "answer": "0.0625",
+      "explanation": "0.5^4 = 0.0625 أي فشل في أربع دورات متتالية (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "هذا 1 − 0.0625"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.25",
+        "reason": "أس خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9375",
+        "reason": "هذا S"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "توقع التوزيع الهندسي هو:",
+      "source_pages": 102,
+      "table": {
+       "headers": [
+        "المقياس",
+        "التوزيع الهندسي",
+        "التوزيع ذو الحدين"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "1 ÷ S",
+         "n × S"
+        ],
+        [
+         "التباين σ²",
+         "(1 − S) ÷ S²",
+         "n × S × (1 − S)"
+        ],
+        [
+         "الانحراف σ",
+         "√σ²",
+         "√σ²"
+        ]
+       ]
+      },
+      "options": [
+       "S ÷ (1 − S)",
+       "1 ÷ S",
+       "S",
+       "1 − S"
+      ],
+      "correct_index": 1,
+      "answer": "1 ÷ S",
+      "explanation": "الكتاب (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "S ÷ (1 − S)",
+        "reason": "هذا الاحتمال نفسه"
+       },
+       {
+        "option_index": 2,
+        "option_text": "S",
+        "reason": "هذا احتمال الفشل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1 − S",
+        "reason": "علاقة غير صحيحة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تباين التوزيع الهندسي هو:",
+      "source_pages": 102,
+      "table": {
+       "headers": [
+        "المقياس",
+        "التوزيع الهندسي",
+        "التوزيع ذو الحدين"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "1 ÷ S",
+         "n × S"
+        ],
+        [
+         "التباين σ²",
+         "(1 − S) ÷ S²",
+         "n × S × (1 − S)"
+        ],
+        [
+         "الانحراف σ",
+         "√σ²",
+         "√σ²"
+        ]
+       ]
+      },
+      "options": [
+       "(1 − S) ÷ S²",
+       "S ÷ (1 − S)²",
+       "1 ÷ S²",
+       "S (1 − S)"
+      ],
+      "correct_index": 0,
+      "answer": "(1 − S) ÷ S²",
+      "explanation": "الكتاب (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "S ÷ (1 − S)²",
+        "reason": "مقلوب العلاقة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1 ÷ S²",
+        "reason": "مربع التوقع خطأً"
+       },
+       {
+        "option_index": 3,
+        "option_text": "S (1 − S)",
+        "reason": "هذا تباين ذي الحدين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» على مثال 3 (S = 0.5) التوقع والانحراف المعياري هما:",
+      "source_pages": 102,
+      "options": [
+       "4 و 2",
+       "2 و 2",
+       "2 و √2",
+       "0.5 و 0.25"
+      ],
+      "correct_index": 2,
+      "answer": "2 و √2",
+      "explanation": "1/0.5 = 2 و σ² = 0.5/0.25 = 2 فـ σ = √2 ≈ 1.414 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4 و 2",
+        "reason": "الخلط بين S والتوقع"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2 و 2",
+        "reason": "مقلوب التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5 و 0.25",
+        "reason": "نسيان الجذر"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من شروط التجربة ذات الحدين:",
+      "source_pages": 102,
+      "options": [
+       "احتمال متغير لكل محاولة",
+       "عدد محدد من المحاولات المستقللة",
+       "التوقف عند أول نجاح",
+       "ثلاث نتائج لكل محاولة"
+      ],
+      "correct_index": 1,
+      "answer": "عدد محدد من المحاولات المستقللة",
+      "explanation": "الكتاب (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "احتمال متغير لكل محاولة",
+        "reason": "هذا شرط الهندسية"
+       },
+       {
+        "option_index": 2,
+        "option_text": "التوقف عند أول نجاح",
+        "reason": "نتيجتان فقط"
+       },
+       {
+        "option_index": 3,
+        "option_text": "ثلاث نتائج لكل محاولة",
+        "reason": "الاحتمال ثابت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كانت X ~ B(n ; S) فإن دالة التوزيع هي:",
+      "source_pages": 103,
+      "table": {
+       "headers": [
+        "الرمز",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "n",
+         "عدد المحاولات"
+        ],
+        [
+         "S",
+         "احتمال النجاح في المحاولة الواحدة"
+        ],
+        [
+         "r",
+         "عدد النجاحات المطلوب"
+        ],
+        [
+         "P(X = r)",
+         "C(n ; r) × S^r × (1 − S)^(n−r)"
+        ]
+       ]
+      },
+      "options": [
+       "P(X = r) = S (1 − S)^(r−1)",
+       "P(X = r) = n S",
+       "P(X = r) = S^r",
+       "P(X = r) = C(n;r) S^r (1 − S)^(n−r)"
+      ],
+      "correct_index": 3,
+      "answer": "P(X = r) = C(n;r) S^r (1 − S)^(n−r)",
+      "explanation": "الكتاب (ص103).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(X = r) = S (1 − S)^(r−1)",
+        "reason": "هذه دالة الهندسي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(X = r) = n S",
+        "reason": "هذا التوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(X = r) = S^r",
+        "reason": "ناقص معامل التوافيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 4 (قطعة نقود 15 مرة) احتمال ظهور الوجه 5 مرات يساوي تقريبًا:",
+      "source_pages": 103,
+      "options": [
+       "0.5",
+       "0.0033",
+       "0.1964",
+       "0.0916"
+      ],
+      "correct_index": 3,
+      "answer": "0.0916",
+      "explanation": "C(15;5)(1/2)^15 = 0.09164 (ص103).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "هذا الاحتمال نفسه"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.0033",
+        "reason": "تجاهل التوافيق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1964",
+        "reason": "ضرب خاطئ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 5 (50 سؤالًا بأربعة اختيارات، إجابة عشوائية) احتمال أن تكون 10 إجابات صحيحة يساوي تقريبًا:",
+      "source_pages": 103,
+      "options": [
+       "0.2",
+       "0.0069",
+       "0.0985",
+       "0.25"
+      ],
+      "correct_index": 2,
+      "answer": "0.0985",
+      "explanation": "C(50;10)(1/4)^10(3/4)^40 ≈ 0.09852 (ص103).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.2",
+        "reason": "هذا احتمال الإجابة الصحيحة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.0069",
+        "reason": "هذا 1/5"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.25",
+        "reason": "خطأ في التوافيق"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 6 (فريق يفوز باحتمال 0.6 في 7 مباريات) احتمال الفوز في 4 مباريات بالضبط هو:",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(X = 4)",
+         "C(7;4)(0.6)^4(0.4)^3",
+         "0.290304"
+        ],
+        [
+         "P(X ≥ 6)",
+         "P(X=6) + P(X=7)",
+         "0.15863"
+        ],
+        [
+         "P(X ≤ 2)",
+         "P(0) + P(1) + P(2)",
+         "0.096256"
+        ]
+       ]
+      },
+      "options": [
+       "0.290304",
+       "0.15863",
+       "0.096256",
+       "0.6"
+      ],
+      "correct_index": 0,
+      "answer": "0.290304",
+      "explanation": "C(7;4)(0.6)^4(0.4)^3 = 0.290304 (ص104).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.15863",
+        "reason": "هذا احتمال 6 أو 7"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.096256",
+        "reason": "هذا احتمال 2 أو أقل"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6",
+        "reason": "هذا احتمال الفوز في مباراة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 6 احتمال الفوز في 6 مباريات على الأقل يساوي تقريبًا:",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(X = 4)",
+         "C(7;4)(0.6)^4(0.4)^3",
+         "0.290304"
+        ],
+        [
+         "P(X ≥ 6)",
+         "P(X=6) + P(X=7)",
+         "0.15863"
+        ],
+        [
+         "P(X ≤ 2)",
+         "P(0) + P(1) + P(2)",
+         "0.096256"
+        ]
+       ]
+      },
+      "options": [
+       "0.2903",
+       "0.0963",
+       "0.0280",
+       "0.1586"
+      ],
+      "correct_index": 3,
+      "answer": "0.1586",
+      "explanation": "P(X=6) + P(X=7) = 0.15863 (ص104).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.2903",
+        "reason": "هذا P(X=4)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.0963",
+        "reason": "هذا P(X≤2)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.0280",
+        "reason": "هذا P(X=7) وحده"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 7 إذا كانت X ~ B(3 ; S) و P(X ≥ 1) = 19/27 فإن S تساوي:",
+      "source_pages": 104,
+      "options": [
+       "2/3",
+       "1/9",
+       "1/2",
+       "1/3"
+      ],
+      "correct_index": 3,
+      "answer": "1/3",
+      "explanation": "(1 − S)³ = 8/27 فـ 1 − S = 2/3 ومنه S = 1/3 (ص104).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/3",
+        "reason": "تعطي 19/27 للسالب"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/9",
+        "reason": "لا تحقق المعادلة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "لا تحقق المعادلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 7 قيمة P(X = 2) تساوي:",
+      "source_pages": 104,
+      "options": [
+       "8/27",
+       "2/9",
+       "1/9",
+       "4/9"
+      ],
+      "correct_index": 1,
+      "answer": "2/9",
+      "explanation": "C(3;2)(1/3)²(2/3) = 2/9 (ص104).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "8/27",
+        "reason": "نسيان معامل التوافيق"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/9",
+        "reason": "تربيع خاطئ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4/9",
+        "reason": "ضرب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "توقع التوزيع ذي الحدين وتباينه هما:",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المقياس",
+        "التوزيع الهندسي",
+        "التوزيع ذو الحدين"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "1 ÷ S",
+         "n × S"
+        ],
+        [
+         "التباين σ²",
+         "(1 − S) ÷ S²",
+         "n × S × (1 − S)"
+        ],
+        [
+         "الانحراف σ",
+         "√σ²",
+         "√σ²"
+        ]
+       ]
+      },
+      "options": [
+       "μ = 1 ÷ S و σ² = (1 − S) ÷ S²",
+       "μ = n S و σ² = n S",
+       "μ = S و σ² = S (1 − S)",
+       "μ = n S و σ² = n S (1 − S)"
+      ],
+      "correct_index": 3,
+      "answer": "μ = n S و σ² = n S (1 − S)",
+      "explanation": "الكتاب (ص104).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "μ = 1 ÷ S و σ² = (1 − S) ÷ S²",
+        "reason": "هذان قانونا الهندسي"
+       },
+       {
+        "option_index": 1,
+        "option_text": "μ = n S و σ² = n S",
+        "reason": "ناقص (1 − S)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = S و σ² = S (1 − S)",
+        "reason": "نسيان عدد المحاولات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 8 (150 طفلًا واحتمال الآثار الجانبية 0.1) العدد المتوقع للأطفال الذين تظهر لديهم الآثار هو:",
+      "source_pages": 105,
+      "options": [
+       "15",
+       "1.5",
+       "150",
+       "0.1"
+      ],
+      "correct_index": 0,
+      "answer": "15",
+      "explanation": "150 × 0.1 = 15 (ص105).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1.5",
+        "reason": "خطأ في الفاصلة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "150",
+        "reason": "هذا عدد الأطفال"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.1",
+        "reason": "هذا الاحتمال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 9 (قطعة غير منتظمة ظهر الصدور 140 مرة في 200 رمية) إذا ألقيت 20 مرة فإن التوقع والتباين هما:",
+      "source_pages": 105,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "S",
+         "140 ÷ 200",
+         "0.7"
+        ],
+        [
+         "التوقع",
+         "20 × 0.7",
+         "14"
+        ],
+        [
+         "التباين",
+         "20 × 0.7 × 0.3",
+         "4.2"
+        ]
+       ]
+      },
+      "options": [
+       "140 و 42",
+       "14 و 4.2",
+       "14 و 0.7",
+       "20 و 6"
+      ],
+      "correct_index": 1,
+      "answer": "14 و 4.2",
+      "explanation": "S = 0.7 فـ μ = 20 × 0.7 = 14 و σ² = 20 × 0.7 × 0.3 = 4.2 (ص105).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "140 و 42",
+        "reason": "استخدام 0.7 تباينًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "14 و 0.7",
+        "reason": "استخدام عدد المحاولات توقعًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "20 و 6",
+        "reason": "خطأ في الفاصلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 1 من تمارين 4-3 (S = 0.3) احتمال أن يحدث أول نجاح في المحاولة الثالثة هو:",
+      "source_pages": 105,
+      "options": [
+       "0.027",
+       "0.343",
+       "0.09",
+       "0.147"
+      ],
+      "correct_index": 3,
+      "answer": "0.147",
+      "explanation": "0.3 × 0.7² = 0.147 (ص105).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.027",
+        "reason": "ضرب 0.3³"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.343",
+        "reason": "هذا 0.7³"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.09",
+        "reason": "تربيع خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 14: إذا كانت X ~ B(n ; S) وتوقعها 8 وتباينها 20/3 فإن n تساوي:",
+      "source_pages": 107,
+      "options": [
+       "48",
+       "56",
+       "64",
+       "32"
+      ],
+      "correct_index": 0,
+      "answer": "48",
+      "explanation": "8(1 − S) = 20/3 فـ S = 1/6 ومنه n = 48 (ص107).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "56",
+        "reason": "لا تحقق التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "64",
+        "reason": "لا تحقق التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "32",
+        "reason": "لا تحقق التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تجربة برنولي تجربة لها نتيجتان فقط: نجاح أو فشل.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تعريف الكتاب (ص100)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في التجربة الهندسية نتوقف عند آخر نجاح نحصل عليه.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "نتوقف عند أول نجاح لا آخره (ص100)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "من شروط التجربة الهندسية أن يكون احتمال النجاح ثابتًا في كل محاولة.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الشرط الثالث (ص100)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(S) فإن P(X = r) = S (1 − S)^(r−1).",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) = 0.6^4.",
+      "source_pages": 101,
+      "table": {
+       "headers": [
+        "r",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "P(X = r)",
+         "0.4",
+         "0.24",
+         "0.144",
+         "0.0864"
+        ],
+        [
+         "1 − P(X ≤ r)",
+         "0.6",
+         "0.36",
+         "0.216",
+         "0.1296"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "أي الفشل في المحاولات الأربع الأولى (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "توقع التوزيع الهندسي يساوي S.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التوقع 1 ÷ S لا S (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تباين التوزيع الهندسي يساوي (1 − S) ÷ S².",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 احتمال أن نحتاج أكثر من أربع دورات يساوي 0.5^4.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "لأن S = 0.5 ونتوقف عند أول نجاح (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التجربة ذات الحدين تحتاج عددًا محددًا من المحاولات.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الشرط الرابع (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "توقع التوزيع ذي الحدين يساوي n × S.",
+      "source_pages": 104,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص104)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 6 احتمال الفوز في 6 مباريات على الأقل يساوي P(X = 6) فقط.",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(X = 4)",
+         "C(7;4)(0.6)^4(0.4)^3",
+         "0.290304"
+        ],
+        [
+         "P(X ≥ 6)",
+         "P(X=6) + P(X=7)",
+         "0.15863"
+        ],
+        [
+         "P(X ≤ 2)",
+         "P(0) + P(1) + P(2)",
+         "0.096256"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "يشمل P(X = 7) أيضًا فيكون 0.15863 (ص104)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 8 العدد المتوقع للأطفال الذين تظهر لديهم الآثار الجانبية هو 15.",
+      "source_pages": 105,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "150 × 0.1 = 15 (ص105)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 1 احتمال ظهور الوجه في المحاولة الرابعة = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "1/16"
+      ],
+      "explanation": "(1/2)^4 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X = 2) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.24"
+      ],
+      "explanation": "0.4 × 0.6 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فإن P(X > 4) = ..........",
+      "source_pages": 101,
+      "table": {
+       "headers": [
+        "r",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "P(X = r)",
+         "0.4",
+         "0.24",
+         "0.144",
+         "0.0864"
+        ],
+        [
+         "1 − P(X ≤ r)",
+         "0.6",
+         "0.36",
+         "0.216",
+         "0.1296"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.1296"
+      ],
+      "explanation": "0.6^4 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» (S = 0.8) فإن P(X = 3) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.032"
+      ],
+      "explanation": "0.8 × 0.2² (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» (S = 0.8) فإن P(X > 3) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.008"
+      ],
+      "explanation": "0.2³ (ص101)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 (S = 0.5) احتمال أن نحتاج أكثر من أربع دورات = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "0.0625"
+      ],
+      "explanation": "0.5^4 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "توقع التوزيع الهندسي عندما S = 0.5 = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "1 ÷ 0.5 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "تباين التوزيع الهندسي عندما S = 0.5 = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "0.5 ÷ 0.25 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 4 (قطعة نقود 15 مرة) احتمال ظهور الوجه 5 مرات ≈ ..........",
+      "source_pages": 103,
+      "options": [],
+      "answers": [
+       "0.0916"
+      ],
+      "explanation": "C(15;5)(1/2)^15 (ص103)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 5 (50 سؤالًا) احتمال 10 إجابات صحيحة ≈ ..........",
+      "source_pages": 103,
+      "options": [],
+      "answers": [
+       "0.0985"
+      ],
+      "explanation": "C(50;10)(1/4)^10(3/4)^40 (ص103)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 6 (B(7 ; 0.6)) احتمال الفوز في 4 مباريات بالضبط = ..........",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(X = 4)",
+         "C(7;4)(0.6)^4(0.4)^3",
+         "0.290304"
+        ],
+        [
+         "P(X ≥ 6)",
+         "P(X=6) + P(X=7)",
+         "0.15863"
+        ],
+        [
+         "P(X ≤ 2)",
+         "P(0) + P(1) + P(2)",
+         "0.096256"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.290304"
+      ],
+      "explanation": "C(7;4)(0.6)^4(0.4)^3 (ص104)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 9 (S = 0.7 و n = 20) التباين = ..........",
+      "source_pages": 105,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "S",
+         "140 ÷ 200",
+         "0.7"
+        ],
+        [
+         "التوقع",
+         "20 × 0.7",
+         "14"
+        ],
+        [
+         "التباين",
+         "20 × 0.7 × 0.3",
+         "4.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "4.2"
+      ],
+      "explanation": "20 × 0.7 × 0.3 (ص105)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف تجربة برنولي والتجربة الاحتمالية الهندسية، واذكر شروط التجربة الهندسية الأربعة.",
+      "source_pages": 100,
+      "options": [],
+      "correct_answer": "تجربة برنولي تجربة عشوائية لها نتيجتان فقط، إحداهما تسمى نجاحًا والأخرى فشلًا، مثل إلقاء قطعة نقود مرة وظهور الوجه، أو إلقاء نرد واعتبار الرقم الأكبر من 3 نجاحًا. والتجربة الاحتمالية الهندسية هي تكرار تجربة برنولي عددًا من المرات المستقلة حتى الحصول على أول نجاح. وشروطها أربعة: محاولات مستقلة ومتكررة، ونتيجتان فقط في كل محاولة (نجاح أو فشل)، واحتمال النجاح ثابت في كل محاولة، والتوقف عند أول نجاح.",
+      "rubric": [
+       {
+        "criterion": "تعريف برنولي",
+        "points": 2
+       },
+       {
+        "criterion": "تعريف الهندسية",
+        "points": 1
+       },
+       {
+        "criterion": "الشروط الأربعة",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريفان|الشروط الأربعة"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اكتب دالة التوزيع الهندسي، ثم حل مثال 1 (قطعة نقود، النجاح ظهور الوجه، المطلوب المحاولة الرابعة).",
+      "source_pages": 101,
+      "table": {
+       "headers": [
+        "الرمز",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "S",
+         "احتمال النجاح في المحاولة الواحدة"
+        ],
+        [
+         "r",
+         "عدد المحاولات حتى أول نجاح"
+        ],
+        [
+         "X ~ Geo(S)",
+         "المتغير العشوائي الهندسي"
+        ],
+        [
+         "P(X = r)",
+         "S (1 − S)^(r−1)"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "إذا كانت X ~ Geo(S) فإن P(X = r) = S (1 − S)^(r−1) حيث r عدد المحاولات حتى أول نجاح. وفي مثال 1: S = 1/2 و r = 4، فـ P(X = 4) = (1/2)(1 − 1/2)³ = (1/2)(1/2)³ = (1/2)^4 = 1/16.",
+      "rubric": [
+       {
+        "criterion": "S (1 − S)^(r−1)",
+        "points": 2
+       },
+       {
+        "criterion": "1/16",
+        "points": 1
+       }
+      ],
+      "explanation": "الدالة|الحساب"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "إذا كانت X ~ Geo(0.4) فأوجد P(X = 2) و P(X > 4) و P(X = 6).",
+      "source_pages": 101,
+      "table": {
+       "headers": [
+        "r",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "P(X = r)",
+         "0.4",
+         "0.24",
+         "0.144",
+         "0.0864"
+        ],
+        [
+         "1 − P(X ≤ r)",
+         "0.6",
+         "0.36",
+         "0.216",
+         "0.1296"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "P(X = 2) = 0.4 (0.6)^1 = 0.24. و P(X > 4) = 1 − P(X ≤ 4) = 1 − [0.4 + 0.24 + 0.144 + 0.0864] = 0.1296، وهي أيضًا 0.6^4. و P(X = 6) = 0.4 (0.6)^5 = 0.031104.",
+      "rubric": [
+       {
+        "criterion": "0.24",
+        "points": 2
+       },
+       {
+        "criterion": "0.1296",
+        "points": 1
+       },
+       {
+        "criterion": "0.031104",
+        "points": 1
+       }
+      ],
+      "explanation": "الثلاث قيم"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» إذا كانت X ~ Geo(0.8) فأوجد P(X = 3) و P(X ≤ 3) و P(X > 3) و P(X < 2) و P(2 < X ≤ 4).",
+      "source_pages": 101,
+      "options": [],
+      "correct_answer": "P(X = 3) = 0.8 (0.2)² = 0.032. و P(X ≤ 3) = 1 − 0.2³ = 0.992. و P(X > 3) = 0.2³ = 0.008. و P(X < 2) = P(X = 1) = 0.8. و P(2 < X ≤ 4) = P(X = 3) + P(X = 4) = 0.032 + 0.8(0.2)³ = 0.032 + 0.0064 = 0.0384.",
+      "rubric": [
+       {
+        "criterion": "0.032",
+        "points": 2
+       },
+       {
+        "criterion": "0.992",
+        "points": 1
+       },
+       {
+        "criterion": "0.008",
+        "points": 1
+       },
+       {
+        "criterion": "0.8",
+        "points": 1
+       },
+       {
+        "criterion": "0.0384",
+        "points": 1
+       }
+      ],
+      "explanation": "الخمس قيم"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح طريقة حل مثال 3 (القرص الدوّار) بطريقتين، ثم أوجد التوقع والانحراف المعياري («حاول أن تحل 2»).",
+      "source_pages": 102,
+      "options": [],
+      "correct_answer": "الأعداد الأولية على القرص 2 و3 و5 و7 فهي أربعة من ثمانية أقسام، إذن S = 4/8 = 0.5. والطريقة الأولى: P(X > 4) = 1 − [P(1) + P(2) + P(3) + P(4)] = 1 − [0.5 + 0.25 + 0.125 + 0.0625] = 0.0625. والطريقة الثانية: «أكثر من أربع دورات» تعني الفشل في الدورات الأربع الأولى، فـ P(X > 4) = 0.5^4 = 0.0625. والتوقع = 1 ÷ 0.5 = 2، والتباين = 0.5 ÷ 0.25 = 2، فالانحراف المعياري = √2 ≈ 1.414.",
+      "rubric": [
+       {
+        "criterion": "0.0625 بالطريقتين",
+        "points": 2
+       },
+       {
+        "criterion": "μ = 2",
+        "points": 1
+       },
+       {
+        "criterion": "σ ≈ 1.414",
+        "points": 1
+       }
+      ],
+      "explanation": "الطريقتان|التوقع|الانحراف"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اكتب دالة التوزيع ذي الحدين وشروطه، ثم حل مثال 4 (قطعة نقود 15 مرة، احتمال ظهور الوجه 5 مرات).",
+      "source_pages": 103,
+      "table": {
+       "headers": [
+        "الرمز",
+        "المعنى"
+       ],
+       "rows": [
+        [
+         "n",
+         "عدد المحاولات"
+        ],
+        [
+         "S",
+         "احتمال النجاح في المحاولة الواحدة"
+        ],
+        [
+         "r",
+         "عدد النجاحات المطلوب"
+        ],
+        [
+         "P(X = r)",
+         "C(n ; r) × S^r × (1 − S)^(n−r)"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "إذا كانت X ~ B(n ; S) فإن P(X = r) = C(n;r) S^r (1 − S)^(n−r)، وشروط التجربة: محاولات مستقلة متكررة، ونتيجتان في كل محاولة، واحتمال نجاح ثابت، وعدد محدد من المحاولات. وفي مثال 4: n = 15 و S = 1/2 و r = 5، فـ P(X = 5) = C(15;5)(1/2)^5(1/2)^10 = 3003/32768 ≈ 0.0916.",
+      "rubric": [
+       {
+        "criterion": "C(n;r) S^r (1−S)^(n−r)",
+        "points": 2
+       },
+       {
+        "criterion": "الشروط الأربعة",
+        "points": 1
+       },
+       {
+        "criterion": "≈ 0.0916",
+        "points": 1
+       }
+      ],
+      "explanation": "الدالة|الشروط|الحساب"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 6 (B(7 ; 0.6)) أوجد احتمال الفوز في 4 مباريات بالضبط، وفي 6 على الأقل، وفي 2 على الأكثر.",
+      "source_pages": 104,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(X = 4)",
+         "C(7;4)(0.6)^4(0.4)^3",
+         "0.290304"
+        ],
+        [
+         "P(X ≥ 6)",
+         "P(X=6) + P(X=7)",
+         "0.15863"
+        ],
+        [
+         "P(X ≤ 2)",
+         "P(0) + P(1) + P(2)",
+         "0.096256"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "P(X = 4) = C(7;4)(0.6)^4(0.4)^3 = 0.290304. و P(X ≥ 6) = P(X=6) + P(X=7) = C(7;6)(0.6)^6(0.4) + (0.6)^7 = 0.15863. و P(X ≤ 2) = P(0) + P(1) + P(2) = (0.4)^7 + 7(0.6)(0.4)^6 + 21(0.6)^2(0.4)^5 = 0.096256.",
+      "rubric": [
+       {
+        "criterion": "0.290304",
+        "points": 2
+       },
+       {
+        "criterion": "0.15863",
+        "points": 1
+       },
+       {
+        "criterion": "0.096256",
+        "points": 1
+       }
+      ],
+      "explanation": "الثلاث قيم"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 8 ومثال 9: احسب العدد المتوقع في كل منهما، ثم بيّن الفرق بين قانون التوقع في التوزيع الهندسي وذي الحدين.",
+      "source_pages": 105,
+      "table": {
+       "headers": [
+        "المطلوب",
+        "الحساب",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "S",
+         "140 ÷ 200",
+         "0.7"
+        ],
+        [
+         "التوقع",
+         "20 × 0.7",
+         "14"
+        ],
+        [
+         "التباين",
+         "20 × 0.7 × 0.3",
+         "4.2"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "مثال 8: X ~ B(150 ; 0.1) فالتوقع = 150 × 0.1 = 15 طفلًا. ومثال 9: S = 140/200 = 0.7، فالتوقع = 20 × 0.7 = 14 والتباين = 20 × 0.7 × 0.3 = 4.2. وفي التوزيع الهندسي التوقع 1 ÷ S لأنه عدد المحاولات حتى أول نجاح، أما في ذي الحدين فالتوقع n × S لأنه عدد النجاحات في n محاولة، وكذلك التباين: (1 − S) ÷ S² للهندسي و n S (1 − S) لذي الحدين.",
+      "rubric": [
+       {
+        "criterion": "15",
+        "points": 2
+       },
+       {
+        "criterion": "14 و 4.2",
+        "points": 1
+       },
+       {
+        "criterion": "1/S مقابل nS",
+        "points": 1
+       }
+      ],
+      "explanation": "مثال 8|مثال 9|الفرق"
+     }
+    }
+   ]
+  }
+ ]
+}
