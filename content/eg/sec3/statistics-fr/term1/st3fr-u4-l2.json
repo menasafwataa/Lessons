@@ -1,0 +1,5035 @@
+{
+ "id": "st3fr-u4-l2",
+ "unit": "st3fr-u4",
+ "order": 2,
+ "type": "درس",
+ "title": "التوقع والتباين للمتغير العشوائي المتقطع (Espérance et variance)",
+ "concept": "التوقع والتباين والانحراف المعياري ومعامل الاختلاف",
+ "objectives": [
+  "يحسب توقع متغير عشوائي متقطع",
+  "يوجد ثابتًا مجهولًا بمعلومية التوقع",
+  "يحسب التباين والانحراف المعياري",
+  "يعرف معامل الاختلاف ويحسبه",
+  "يقارن مجموعتين بمعامل الاختلاف"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u4-l2.json",
+ "page_book": "93-99",
+ "source_pages": [
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 93,
+   "body": "لوصف توزيع احتمال متغير عشوائي لا يكفي أن نعرف قيمه واحتمالاتها؛ نحتاج مقياسًا لموضعه في الوسط وهو التوقع (المتوسط)، ومقياسًا لتشتته وهو التباين. وفي هذا الدرس نتعلم قانون التوقع، وقانون التباين والانحراف المعياري، ومعامل الاختلاف الذي يسمح بالمقارنة بين مجموعتين مختلفتي الوحدة."
+  },
+  {
+   "heading": "التوقع (المتوسط)",
+   "page": 93,
+   "body": "التوقع قيمة تقع تقريبًا في وسط قيم المتغير وتسمى أيضًا المتوسط، ويرمز لها في الكتاب بالرمز μ. فإذا كان X متغيرًا عشوائيًا متقطعًا قيمه x₁ ; x₂ ; ... ; xₙ واحتمالاتها f(x₁) ; f(x₂) ; ... ; f(xₙ) فإن μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ). وفي مثال 1 (x: −1 ; 0 ; 1 ; 2 ; 3 و f: 0.3 ; 0.1 ; 0.1 ; a ; 0.2) نوجد a من مجموع الاحتمالات: a + 0.7 = 1 فـ a = 0.3، ثم μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = 1.",
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "مثال 2 و«حاول أن تحل 1» و«حاول أن تحل 2»",
+   "page": 94,
+   "body": "مثال 2: x: 0 ; 1 ; 2 ; b ; 6 و f: 0.1 ; 0.1 ; 0.3 ; a ; 0.3 والتوقع 3.5؛ من مجموع الاحتمالات a = 0.2، ومن قانون التوقع 0.1 + 0.6 + 0.2b + 1.8 = 3.5 فـ b = 5. و«حاول 1»: P(X=0) = P(X=4) = 1/16 و P(X=1) = P(X=3) = 1/4، فـ P(X=2) = 1 − 10/16 = 3/8، والتوقع = 0 + 1/4 + 2(6/16) + 3/4 + 4/16 = 2. و«حاول 2»: f: 3/16 ; 2p ; 1/16 ; p فـ 3p = 12/16 ومنه p = 1/4، والتوقع = 2(1/2) + 3/16 + 4(1/4) = 35/16.",
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "التباين والانحراف المعياري",
+   "page": 95,
+   "body": "التباين σ² يقيس تشتت قيم المتغير حول توقعها ويعرّف بالعلاقة σ² = Σxᵣ²f(xᵣ) − μ²، والانحراف المعياري σ هو الجذر التربيعي الموجب للتباين، وكلاهما قيمة موجبة. وفي مثال 3: f(x) = (x + 4)/16 حيث x = −2 ; m ; 1 ; 2؛ من مجموع الاحتمالات (17 + m)/16 = 1 فـ m = −1. ثم Σxᵣf(xᵣ) = (−4 − 3 + 5 + 12)/16 = 10/16 = 5/8 وهو التوقع، و Σxᵣ²f(xᵣ) = (8 + 3 + 5 + 24)/16 = 40/16 = 5/2، فالتباين = 5/2 − 25/64 = 135/64 ≈ 2.11. وفي «حاول 3»: f(x) = a/(x+1) حيث x = 0 ; 1 ; 2 ; 3، فـ a(25/12) = 1 ومنه a = 12/25، والتوقع 23/25 والتباين 696/625.",
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−2",
+     "−1",
+     "1",
+     "2"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/16",
+      "3/16",
+      "5/16",
+      "6/16"
+     ],
+     [
+      "xᵣ · f(xᵣ)",
+      "−4/16",
+      "−3/16",
+      "5/16",
+      "12/16"
+     ],
+     [
+      "xᵣ² · f(xᵣ)",
+      "8/16",
+      "3/16",
+      "5/16",
+      "24/16"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "معامل الاختلاف",
+   "page": 96,
+   "body": "الانحراف المعياري يحمل وحدة القياس نفسها فيصلح للمقارنة بين مجموعتين من الوحدة نفسها، أما إذا اختلفت الوحدات فنحتاج معامل الاختلاف وهو نسبة الانحراف المعياري إلى المتوسط مئويًا: CV = (σ ÷ μ) × 100%، وهو نسبة بلا وحدة. وفي مثال 4: التاريخ متوسطه 70 وانحرافه 7 فمعامل اختلافه 10%، والجغرافيا متوسطها 96 وانحرافها 8 فمعامل اختلافها ≈ 8.3%، فطلاب الجغرافيا أكثر تجانسًا. وفي «حاول 4»: مصابيح A متوسطها 1850 وانحرافها 250 فمعامل اختلافها ≈ 13.51%، ومصابيح B متوسطها 1580 وانحرافها 230 فمعامل اختلافها ≈ 14.56%، فـ B أكثر تشتتًا نسبيًا.",
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "مثال 5 و«حاول أن تحل 5»",
+   "page": 97,
+   "body": "مثال 5: كيس فيه ست بطاقات، اثنتان تحملان 2 وثلاث تحمل 3 وواحدة تحمل 11؛ فالتوزيع f(2) = 2/6 و f(3) = 3/6 و f(11) = 1/6، والتوقع μ = (4 + 9 + 11)/6 = 4، و Σxᵣ²f(xᵣ) = (8 + 27 + 121)/6 = 26، فالتباين 10 والانحراف √10 ≈ 3.16، ومعامل الاختلاف ≈ 79%. وفي «حاول 5»: عشر بطاقات فيها واحدة 1 واثنتان 2 وثلاث 3 وأربع 4، فالتوزيع 0.1 و0.2 و0.3 و0.4، والتوقع 3، و Σxᵣ²f(xᵣ) = 10 فالتباين 1 والانحراف 1 ومعامل الاختلاف ≈ 33.3%.",
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 99,
+   "body": "التوقع μ = Σxᵣf(xᵣ) هو مركز التوزيع، والتباين σ² = Σxᵣ²f(xᵣ) − μ² هو تشتته، والانحراف المعياري σ = √σ² بالوحدة نفسها، ومعامل الاختلاف CV = (σ ÷ μ) × 100% نسبة بلا وحدة تسمح بالمقارنة بين مجموعتين مختلفتي الوحدة. ولإيجاد ثابت مجهول نستخدم شرط مجموع الاحتمالات = 1، ولإيجاد قيمة مجهولة في القيم (مثل b أو a في تمارين 4-2) نستخدم قانون التوقع.",
+   "table": {
+    "headers": [
+     "المقياس",
+     "القانون"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+     ],
+     [
+      "التباين σ²",
+      "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+     ],
+     [
+      "الانحراف المعياري σ",
+      "σ = √σ²"
+     ],
+     [
+      "معامل الاختلاف",
+      "CV = (σ ÷ μ) × 100%"
+     ]
+    ]
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u4-l2-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "توقع (متوسط) المتغير العشوائي المتقطع X الذي قيمه x₁ ; x₂ ; ... ; xₙ واحتمالاتها f(xᵣ) هو:",
+   "source_pages": 93,
+   "table": {
+    "headers": [
+     "المقياس",
+     "القانون"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+     ],
+     [
+      "التباين σ²",
+      "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+     ],
+     [
+      "الانحراف المعياري σ",
+      "σ = √σ²"
+     ],
+     [
+      "معامل الاختلاف",
+      "CV = (σ ÷ μ) × 100%"
+     ]
+    ]
+   },
+   "options": [
+    "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)",
+    "μ = f(x₁) + f(x₂) + ... + f(xₙ)",
+    "μ = (x₁ + x₂ + ... + xₙ) ÷ n",
+    "μ = x₁²f(x₁) + ... + xₙ²f(xₙ)"
+   ],
+   "correct_index": 0,
+   "answer": "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)",
+   "explanation": "تعريف الكتاب (ص93): مجموع جداءات كل قيمة في احتمالها.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "μ = f(x₁) + f(x₂) + ... + f(xₙ)",
+     "reason": "هذا مجموع الاحتمالات ويساوي 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "μ = (x₁ + x₂ + ... + xₙ) ÷ n",
+     "reason": "هذا متوسط القيم دون احتمالات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "μ = x₁²f(x₁) + ... + xₙ²f(xₙ)",
+     "reason": "هذا القانون يعطي مجموع المربعات"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1 (x: −1 ; 0 ; 1 ; 2 ; 3 و f: 0.3 ; 0.1 ; 0.1 ; a ; 0.2) قيمة a هي:",
+   "source_pages": 93,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "0.4",
+    "0.3",
+    "0.2",
+    "0.1"
+   ],
+   "correct_index": 1,
+   "answer": "0.3",
+   "explanation": "مجموع الاحتمالات 1 فـ a + 0.7 = 1 (ص93).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4",
+     "reason": "تعطي مجموعًا 0.8"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.2",
+     "reason": "تعطي مجموعًا 1.1"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.1",
+     "reason": "تعطي مجموعًا 0.9"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 1 التوقع (المتوسط) يساوي:",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "1.3",
+    "0",
+    "1",
+    "0.7"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "−0.3 + 0 + 0.1 + 0.6 + 0.6 = 1 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.3",
+     "reason": "هذا مجموع الاحتمالات"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "حساب خاطئ للقيمة 2"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.7",
+     "reason": "القيم السالبة لا تُهمل"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1»: P(X = 0) = P(X = 4) = 1/16 و P(X = 1) = P(X = 3) = 1/4، فإن P(X = 2) تساوي:",
+   "source_pages": 94,
+   "options": [
+    "1/4",
+    "1/8",
+    "1/2",
+    "3/8"
+   ],
+   "correct_index": 3,
+   "answer": "3/8",
+   "explanation": "1 − (1/16 + 1/4 + 1/4 + 1/16) = 6/16 = 3/8 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/4",
+     "reason": "تعطي مجموعًا 13/16"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/8",
+     "reason": "تعطي مجموعًا 1/2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "تعطي مجموعًا أكبر من 1"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» التوقع يساوي:",
+   "source_pages": 94,
+   "options": [
+    "2",
+    "2.5",
+    "1.5",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "2",
+   "explanation": "0 + 1/4 + 2(6/16) + 3/4 + 4/16 = 2 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2.5",
+     "reason": "حساب خاطئ للقيمة 2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.5",
+     "reason": "إهمال القيمتين 3 و4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "تساوي التوقع بمجموع الاحتمالات"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 (x: 0 ; 1 ; 2 ; b ; 6 و f: 0.1 ; 0.1 ; 0.3 ; a ; 0.3) قيمة a هي:",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "0.4",
+    "0.2",
+    "0.3",
+    "0.1"
+   ],
+   "correct_index": 1,
+   "answer": "0.2",
+   "explanation": "0.1 + 0.1 + 0.3 + 0.3 = 0.8 فـ a = 0.2 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4",
+     "reason": "تعطي مجموعًا 1.1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.3",
+     "reason": "تعطي مجموعًا 0.9"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.1",
+     "reason": "تعطي مجموعًا 0.8"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 2 إذا كان التوقع يساوي 3.5 فإن b تساوي:",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [
+    "6",
+    "3",
+    "5",
+    "4"
+   ],
+   "correct_index": 2,
+   "answer": "5",
+   "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5 فـ 0.2b = 1 ومنه b = 5 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "تعطي توقعًا 2.9"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "تعطي توقعًا 3.3"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "تعطي توقعًا 3.7"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» (x: 0 ; 2 ; 3 ; 4 و f: 3/16 ; 2p ; 1/16 ; p) قيمة p هي:",
+   "source_pages": 94,
+   "options": [
+    "1/2",
+    "3/16",
+    "1/8",
+    "1/4"
+   ],
+   "correct_index": 3,
+   "answer": "1/4",
+   "explanation": "3/16 + 1/16 + 3p = 1 فـ 3p = 12/16 ومنه p = 1/4 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "تعطي مجموعًا أكبر من 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3/16",
+     "reason": "لا تحقق مجموع الاحتمالات"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/8",
+     "reason": "تعطي مجموعًا 15/16"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» التوقع يساوي:",
+   "source_pages": 94,
+   "options": [
+    "35/16",
+    "2",
+    "15/8",
+    "3"
+   ],
+   "correct_index": 0,
+   "answer": "35/16",
+   "explanation": "0 + 2(1/2) + 3/16 + 4(1/4) = 2 + 3/16 = 35/16 (ص94).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "تساوي القيمة 3 خطأً"
+    },
+    {
+     "option_index": 2,
+     "option_text": "15/8",
+     "reason": "إهمال الحد الأخير"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3",
+     "reason": "خطأ في جمع الحدود"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "قانون تباين المتغير العشوائي المتقطع هو:",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "المقياس",
+     "القانون"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+     ],
+     [
+      "التباين σ²",
+      "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+     ],
+     [
+      "الانحراف المعياري σ",
+      "σ = √σ²"
+     ],
+     [
+      "معامل الاختلاف",
+      "CV = (σ ÷ μ) × 100%"
+     ]
+    ]
+   },
+   "options": [
+    "σ² = √(Σxᵣ²f(xᵣ)) − μ",
+    "σ² = x₁²f(x₁) + x₂²f(x₂) + ... + xₙ²f(xₙ) − μ²",
+    "σ² = μ² − x₁²f(x₁) − ... − xₙ²f(xₙ)",
+    "σ² = x₁f(x₁) + ... + xₙf(xₙ) − μ"
+   ],
+   "correct_index": 1,
+   "answer": "σ² = x₁²f(x₁) + x₂²f(x₂) + ... + xₙ²f(xₙ) − μ²",
+   "explanation": "الكتاب (ص94): مجموع مربعات القيم مضروبة في احتمالاتها ناقص مربع التوقع.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "σ² = √(Σxᵣ²f(xᵣ)) − μ",
+     "reason": "الإشارة معكوسة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "σ² = μ² − x₁²f(x₁) − ... − xₙ²f(xₙ)",
+     "reason": "القانون للتوقع لا للتباين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "σ² = x₁f(x₁) + ... + xₙf(xₙ) − μ",
+     "reason": "الجذر للانحراف المعياري"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الانحراف المعياري σ للمتغير العشوائي هو:",
+   "source_pages": 95,
+   "options": [
+    "التوقع نفسه",
+    "مجموع الاحتمالات",
+    "الجذر التربيعي الموجب للتباين",
+    "مربع التباين"
+   ],
+   "correct_index": 2,
+   "answer": "الجذر التربيعي الموجب للتباين",
+   "explanation": "الكتاب (ص95).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "التوقع نفسه",
+     "reason": "التوقع مقياس آخر"
+    },
+    {
+     "option_index": 1,
+     "option_text": "مجموع الاحتمالات",
+     "reason": "هذا يساوي 1 دائمًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "مربع التباين",
+     "reason": "هذا عكس العلاقة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التباين والانحراف المعياري:",
+   "source_pages": 95,
+   "options": [
+    "قيمتان سالبتان دائمًا",
+    "إحداهما سالبة والأخرى موجبة",
+    "لا علاقة لهما بالتشتت",
+    "قيمتان موجبتان أو إحداهما صفر"
+   ],
+   "correct_index": 3,
+   "answer": "قيمتان موجبتان أو إحداهما صفر",
+   "explanation": "الكتاب (ص95): كلتاهما موجبة لأنهما مقياسا تشتت.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "قيمتان سالبتان دائمًا",
+     "reason": "التشتت لا يكون سالبًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "إحداهما سالبة والأخرى موجبة",
+     "reason": "لا يوجد مقياس سالب"
+    },
+    {
+     "option_index": 2,
+     "option_text": "لا علاقة لهما بالتشتت",
+     "reason": "هما مقياسا التشتت"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3: f(x) = (x + 4) ÷ 16 حيث x = −2 ; m ; 1 ; 2، فإن m تساوي:",
+   "source_pages": 95,
+   "options": [
+    "−1",
+    "1",
+    "0",
+    "−2"
+   ],
+   "correct_index": 0,
+   "answer": "−1",
+   "explanation": "17 + m = 16 فـ m = −1 (ص95).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "تعطي مجموعًا 19/16"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0",
+     "reason": "تعطي مجموعًا 18/16"
+    },
+    {
+     "option_index": 3,
+     "option_text": "−2",
+     "reason": "القيمة −2 مكرّرة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 التوقع يساوي:",
+   "source_pages": 95,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−2",
+     "−1",
+     "1",
+     "2"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/16",
+      "3/16",
+      "5/16",
+      "6/16"
+     ],
+     [
+      "xᵣ · f(xᵣ)",
+      "−4/16",
+      "−3/16",
+      "5/16",
+      "12/16"
+     ],
+     [
+      "xᵣ² · f(xᵣ)",
+      "8/16",
+      "3/16",
+      "5/16",
+      "24/16"
+     ]
+    ]
+   },
+   "options": [
+    "3/8",
+    "5/8",
+    "5/2",
+    "1"
+   ],
+   "correct_index": 1,
+   "answer": "5/8",
+   "explanation": "(−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8 (ص95).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3/8",
+     "reason": "إهمال القيمة 2"
+    },
+    {
+     "option_index": 2,
+     "option_text": "5/2",
+     "reason": "هذا مجموع xᵣ²f(xᵣ)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "حساب دون القيم السالبة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 التباين يساوي:",
+   "source_pages": 95,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−2",
+     "−1",
+     "1",
+     "2"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/16",
+      "3/16",
+      "5/16",
+      "6/16"
+     ],
+     [
+      "xᵣ · f(xᵣ)",
+      "−4/16",
+      "−3/16",
+      "5/16",
+      "12/16"
+     ],
+     [
+      "xᵣ² · f(xᵣ)",
+      "8/16",
+      "3/16",
+      "5/16",
+      "24/16"
+     ]
+    ]
+   },
+   "options": [
+    "25/64",
+    "10/16",
+    "135/64",
+    "5/2"
+   ],
+   "correct_index": 2,
+   "answer": "135/64",
+   "explanation": "σ² = 5/2 − (5/8)² = 160/64 − 25/64 = 135/64 (ص95).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "25/64",
+     "reason": "هذا التوقع"
+    },
+    {
+     "option_index": 1,
+     "option_text": "10/16",
+     "reason": "هذا Σxᵣ²f(xᵣ)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5/2",
+     "reason": "هذا μ² وحده"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3»: f(x) = a ÷ (x + 1) حيث x = 0 ; 1 ; 2 ; 3، فإن a تساوي:",
+   "source_pages": 95,
+   "options": [
+    "25/12",
+    "1",
+    "12/13",
+    "12/25"
+   ],
+   "correct_index": 3,
+   "answer": "12/25",
+   "explanation": "a(1 + 1/2 + 1/3 + 1/4) = 1 فـ a = 12/25 (ص95).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "25/12",
+     "reason": "لا تحقق المجموع 1"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "مجموع الكسور خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "12/13",
+     "reason": "مقلوب القيمة الصحيحة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "معامل الاختلاف يعرّف بالعلاقة:",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "القانون"
+    ],
+    "rows": [
+     [
+      "التوقع μ",
+      "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+     ],
+     [
+      "التباين σ²",
+      "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+     ],
+     [
+      "الانحراف المعياري σ",
+      "σ = √σ²"
+     ],
+     [
+      "معامل الاختلاف",
+      "CV = (σ ÷ μ) × 100%"
+     ]
+    ]
+   },
+   "options": [
+    "(الانحراف المعياري ÷ المتوسط) × 100%",
+    "(المتوسط ÷ الانحراف المعياري) × 100%",
+    "الانحراف المعياري × المتوسط",
+    "التباين ÷ المتوسط"
+   ],
+   "correct_index": 0,
+   "answer": "(الانحراف المعياري ÷ المتوسط) × 100%",
+   "explanation": "الكتاب (ص96): نسبة الانحراف المعياري إلى المتوسط مئويًا.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(المتوسط ÷ الانحراف المعياري) × 100%",
+     "reason": "التباين ليس انحرافًا معياريًا"
+    },
+    {
+     "option_index": 2,
+     "option_text": "الانحراف المعياري × المتوسط",
+     "reason": "هذه النسبة معكوسة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "التباين ÷ المتوسط",
+     "reason": "الضرب لا يعطي نسبة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 4 معامل اختلاف درجات التاريخ (متوسط 70 وانحراف 7) يساوي:",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   },
+   "options": [
+    "1%",
+    "10%",
+    "7%",
+    "70%"
+   ],
+   "correct_index": 1,
+   "answer": "10%",
+   "explanation": "7 ÷ 70 × 100% = 10% (ص96).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1%",
+     "reason": "هذه النسبة 1/70"
+    },
+    {
+     "option_index": 2,
+     "option_text": "7%",
+     "reason": "هذا الانحراف نفسه"
+    },
+    {
+     "option_index": 3,
+     "option_text": "70%",
+     "reason": "هذا المتوسط"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 4 أي المادتين أكثر تجانسًا؟",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   },
+   "options": [
+    "الجغرافيا لأن متوسطها أكبر",
+    "لا يمكن المقارنة",
+    "الجغرافيا لأن معامل اختلافها أصغر",
+    "التاريخ لأن انحرافه أصغر"
+   ],
+   "correct_index": 2,
+   "answer": "الجغرافيا لأن معامل اختلافها أصغر",
+   "explanation": "معامل اختلاف الجغرافيا 8/96 ≈ 8.3% أقل من 10% (ص96).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "الجغرافيا لأن متوسطها أكبر",
+     "reason": "المتوسط الأكبر لا يعني تجانسًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "لا يمكن المقارنة",
+     "reason": "المقارنة ممكنة بمعامل الاختلاف"
+    },
+    {
+     "option_index": 3,
+     "option_text": "التاريخ لأن انحرافه أصغر",
+     "reason": "الانحراف الأصغر ليس الأصغر نسبيًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» متوسط أعمار مصابيح A هو 1850 ساعة وانحرافها 250، فمعامل اختلافها يساوي تقريبًا:",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "النوع",
+     "المتوسط (ساعة)",
+     "الانحراف المعياري"
+    ],
+    "rows": [
+     [
+      "A",
+      "1850",
+      "250"
+     ],
+     [
+      "B",
+      "1580",
+      "230"
+     ]
+    ]
+   },
+   "options": [
+    "7.4%",
+    "74%",
+    "1.35%",
+    "13.5%"
+   ],
+   "correct_index": 3,
+   "answer": "13.5%",
+   "explanation": "250 ÷ 1850 × 100% ≈ 13.51% (ص96).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "7.4%",
+     "reason": "ضرب بدل القسمة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "74%",
+     "reason": "خطأ في الفاصلة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.35%",
+     "reason": "مقلوب النسبة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 5 (كيس فيه بطاقتان تحملان 2 وثلاث تحمل 3 وواحدة تحمل 11) التوقع يساوي:",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [
+    "4",
+    "3",
+    "16/6",
+    "5"
+   ],
+   "correct_index": 0,
+   "answer": "4",
+   "explanation": "2(2/6) + 3(3/6) + 11(1/6) = (4 + 9 + 11)/6 = 4 (ص97).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "3",
+     "reason": "إهمال البطاقة 11"
+    },
+    {
+     "option_index": 2,
+     "option_text": "16/6",
+     "reason": "هذا مجموع الاحتمالات"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5",
+     "reason": "تساوي القيمة الوسطى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 5 الانحراف المعياري يساوي تقريبًا:",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [
+    "1.58",
+    "3.16",
+    "10",
+    "4"
+   ],
+   "correct_index": 1,
+   "answer": "3.16",
+   "explanation": "σ² = 26 − 16 = 10 فـ σ = √10 ≈ 3.16 (ص97).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.58",
+     "reason": "هذا نصف الانحراف"
+    },
+    {
+     "option_index": 2,
+     "option_text": "10",
+     "reason": "هذا التباين لا الانحراف"
+    },
+    {
+     "option_index": 3,
+     "option_text": "4",
+     "reason": "هذا التوقع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 5 معامل الاختلاف يساوي تقريبًا:",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [
+    "10%",
+    "316%",
+    "79%",
+    "3.16%"
+   ],
+   "correct_index": 2,
+   "answer": "79%",
+   "explanation": "(3.16 ÷ 4) × 100% ≈ 79% (ص97).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "10%",
+     "reason": "عكس النسبة"
+    },
+    {
+     "option_index": 1,
+     "option_text": "316%",
+     "reason": "نسيان الضرب في 100"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3.16%",
+     "reason": "استخدام التباين بدل الانحراف"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 5» (10 بطاقات: واحدة 1 واثنتان 2 وثلاث 3 وأربع 4) التوقع والتباين هما:",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "الرقم",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "عدد البطاقات",
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    ]
+   },
+   "options": [
+    "μ = 2.5 و σ² = 1.25",
+    "μ = 3 و σ² = 10",
+    "μ = 4 و σ² = 2",
+    "μ = 3 و σ² = 1"
+   ],
+   "correct_index": 3,
+   "answer": "μ = 3 و σ² = 1",
+   "explanation": "μ = 0.1 + 0.4 + 0.9 + 1.6 = 3، و Σx²f = 0.1 + 0.8 + 2.7 + 6.4 = 10 فـ σ² = 1 (ص97).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "μ = 2.5 و σ² = 1.25",
+     "reason": "الخلط بين Σx²f والتباين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "μ = 3 و σ² = 10",
+     "reason": "أخذ أكبر رقم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "μ = 4 و σ² = 2",
+     "reason": "حساب خطأ للتوقع"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 1: التوزيع {(0 ; 0.25) ; (1 ; 0.5) ; (2 ; 0.25)}، التوقع يساوي:",
+   "source_pages": 98,
+   "options": [
+    "1",
+    "0.5",
+    "1.25",
+    "1.5"
+   ],
+   "correct_index": 0,
+   "answer": "1",
+   "explanation": "0 + 0.5 + 0.5 = 1 (ص98).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "إضافة قيمة غير موجودة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.25",
+     "reason": "هذا احتمال القيمة 1"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.5",
+     "reason": "حساب خطأ للقيمة 2"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 2: إذا كان التوقع 0.6 و Σxᵣ²f(xᵣ) = 4.36 فإن الانحراف المعياري يساوي:",
+   "source_pages": 98,
+   "options": [
+    "4",
+    "2",
+    "1.94",
+    "3.76"
+   ],
+   "correct_index": 1,
+   "answer": "2",
+   "explanation": "σ² = 4.36 − 0.36 = 4 فـ σ = 2 (ص98).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "هذا التباين لا الانحراف"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1.94",
+     "reason": "إهمال طرح μ²"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3.76",
+     "reason": "نسيان الجذر"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 3: إذا كان التوقع 0.4 و Σxᵣ²f(xᵣ) = 6.16 فإن التباين يساوي:",
+   "source_pages": 98,
+   "options": [
+    "2.4",
+    "6.56",
+    "6",
+    "5.76"
+   ],
+   "correct_index": 2,
+   "answer": "6",
+   "explanation": "σ² = 6.16 − 0.16 = 6 (ص98).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2.4",
+     "reason": "هذا Σxᵣ²f(xᵣ)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "6.56",
+     "reason": "خطأ في تربيع 0.4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "5.76",
+     "reason": "جمع بدل الطرح"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمرين 7 (x: 1 ; 2 ; 4 ; 6 و f: 0.2 ; 0.3 ; a ; 0.1) قيمة a هي:",
+   "source_pages": 98,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "1",
+     "2",
+     "4",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.2",
+      "0.3",
+      "a",
+      "0.1"
+     ]
+    ]
+   },
+   "options": [
+    "0.3",
+    "0.5",
+    "0.6",
+    "0.4"
+   ],
+   "correct_index": 3,
+   "answer": "0.4",
+   "explanation": "0.2 + 0.3 + 0.1 = 0.6 فـ a = 0.4 (ص98).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3",
+     "reason": "تعطي مجموعًا 0.9"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "تعطي مجموعًا أكبر من 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.6",
+     "reason": "تعطي مجموعًا 1.1"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "توقع المتغير العشوائي المتقطع يساوي مجموع جداءات كل قيمة في احتمالها.",
+   "source_pages": 93,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "تعريف الكتاب (ص93)."
+  },
+  {
+   "id": "st3fr-u4-l2-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 1 التوقع يساوي مجموع الاحتمالات.",
+   "source_pages": 94,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "مجموع الاحتمالات 1 دائمًا، والتوقع هنا 1 بعد الحساب لا لأنه مجموع الاحتمالات (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "قانون التباين هو σ² = Σxᵣ²f(xᵣ) + μ².",
+   "source_pages": 94,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصحيح الطرح: σ² = Σxᵣ²f(xᵣ) − μ² (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الانحراف المعياري هو الجذر التربيعي الموجب للتباين.",
+   "source_pages": 95,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يمكن أن يكون التباين عددًا سالبًا.",
+   "source_pages": 95,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التباين والانحراف المعياري قيمتان موجبتان (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "معامل الاختلاف نسبة مئوية بلا وحدة قياس.",
+   "source_pages": 96,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص96): يظهر التشتت كنسبة مئوية بلا وحدة."
+  },
+  {
+   "id": "st3fr-u4-l2-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 4 طلاب الجغرافيا أكثر تجانسًا من طلاب التاريخ.",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "معامل اختلاف الجغرافيا ≈ 8.3% أقل من 10% (ص96)."
+  },
+  {
+   "id": "st3fr-u4-l2-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» المصباح B أقل تشتتًا نسبيًا من المصباح A.",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "النوع",
+     "المتوسط (ساعة)",
+     "الانحراف المعياري"
+    ],
+    "rows": [
+     [
+      "A",
+      "1850",
+      "250"
+     ],
+     [
+      "B",
+      "1580",
+      "230"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "معامل اختلاف B ≈ 14.56% أكبر من A ≈ 13.51% (ص96)."
+  },
+  {
+   "id": "st3fr-u4-l2-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 5 التوقع يساوي 4 والتباين يساوي 10.",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "Σxᵣf(xᵣ) = 4 و Σxᵣ²f(xᵣ) = 26 فـ σ² = 10 (ص97)."
+  },
+  {
+   "id": "st3fr-u4-l2-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 قيمة m تساوي 1.",
+   "source_pages": 95,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "17 + m = 16 فـ m = −1 (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» قيمة a تساوي 25/12.",
+   "source_pages": 95,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الصحيح a = 12/25 (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "يُستخدم معامل الاختلاف للمقارنة بين مجموعتين مختلفتين في وحدة القياس.",
+   "source_pages": 96,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص95–96)."
+  },
+  {
+   "id": "st3fr-u4-l2-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 1 قيمة a = ..........",
+   "source_pages": 93,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.3"
+   ],
+   "explanation": "a + 0.7 = 1 (ص93)."
+  },
+  {
+   "id": "st3fr-u4-l2-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 1 التوقع = ..........",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "−0.3 + 0.1 + 0.6 + 0.6 (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» قيمة P(X = 2) = ..........",
+   "source_pages": 94,
+   "options": [],
+   "answers": [
+    "3/8"
+   ],
+   "explanation": "1 − 10/16 = 6/16 (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة a = ..........",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.2"
+   ],
+   "explanation": "1 − 0.8 (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 2 قيمة b = ..........",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "5"
+   ],
+   "explanation": "0.2b = 1 (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» قيمة p = ..........",
+   "source_pages": 94,
+   "options": [],
+   "answers": [
+    "1/4"
+   ],
+   "explanation": "3p = 12/16 (ص94)."
+  },
+  {
+   "id": "st3fr-u4-l2-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 قيمة m = ..........",
+   "source_pages": 95,
+   "options": [],
+   "answers": [
+    "−1"
+   ],
+   "explanation": "17 + m = 16 (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 التباين = ..........",
+   "source_pages": 95,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−2",
+     "−1",
+     "1",
+     "2"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/16",
+      "3/16",
+      "5/16",
+      "6/16"
+     ],
+     [
+      "xᵣ · f(xᵣ)",
+      "−4/16",
+      "−3/16",
+      "5/16",
+      "12/16"
+     ],
+     [
+      "xᵣ² · f(xᵣ)",
+      "8/16",
+      "3/16",
+      "5/16",
+      "24/16"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "135/64"
+   ],
+   "explanation": "5/2 − 25/64 (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 3» قيمة a = ..........",
+   "source_pages": 95,
+   "options": [],
+   "answers": [
+    "12/25"
+   ],
+   "explanation": "a × 25/12 = 1 (ص95)."
+  },
+  {
+   "id": "st3fr-u4-l2-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 4 معامل اختلاف الجغرافيا ≈ .......... %",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "8.3"
+   ],
+   "explanation": "8 ÷ 96 × 100 (ص96)."
+  },
+  {
+   "id": "st3fr-u4-l2-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 5 معامل الاختلاف ≈ .......... %",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "79"
+   ],
+   "explanation": "3.16 ÷ 4 × 100 (ص97)."
+  },
+  {
+   "id": "st3fr-u4-l2-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في «حاول أن تحل 5» التباين = ..........",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "الرقم",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "عدد البطاقات",
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "10 − 9 = 1 (ص97)."
+  },
+  {
+   "id": "st3fr-u4-l2-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف توقع المتغير العشوائي المتقطع، وبيّن لماذا يصلح مقياسًا للنزعة المركزية، مع مثال 1 كاملًا.",
+   "source_pages": 93,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.3",
+      "0.1",
+      "0.1",
+      "a",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "التوقع (المتوسط) هو مجموع جداءات كل قيمة من قيم المتغير في احتمالها: μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ). ويصلح مقياسًا للنزعة المركزية لأنه يمثل القيمة التي تدور حولها قيم المتغير موزونة باحتمالاتها، فيقع تقريبًا في وسط القيم. وفي مثال 1: مجموع الاحتمالات 0.3 + 0.1 + 0.1 + a + 0.2 = 1 يعطي a = 0.3، ثم μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1.",
+   "rubric": [
+    {
+     "criterion": "μ = Σxᵣf(xᵣ)",
+     "points": 2
+    },
+    {
+     "criterion": "يقع وسط القيم موزونًا بالاحتمالات",
+     "points": 1
+    },
+    {
+     "criterion": "a = 0.3 و μ = 1",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|السبب|الحساب"
+  },
+  {
+   "id": "st3fr-u4-l2-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 2: x: 0 ; 1 ; 2 ; b ; 6 و f: 0.1 ; 0.1 ; 0.3 ; a ; 0.3 والتوقع 3.5. أوجد a و b.",
+   "source_pages": 94,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "0",
+     "1",
+     "2",
+     "b",
+     "6"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.1",
+      "0.1",
+      "0.3",
+      "a",
+      "0.3"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "من شرط مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 فـ a = 1 − 0.8 = 0.2. ومن قانون التوقع: 0(0.1) + 1(0.1) + 2(0.3) + b(0.2) + 6(0.3) = 3.5 أي 0.1 + 0.6 + 0.2b + 1.8 = 3.5 فـ 0.2b = 1 ومنه b = 5.",
+   "rubric": [
+    {
+     "criterion": "a = 0.2",
+     "points": 2
+    },
+    {
+     "criterion": "0.2b = 1 ومنه b = 5",
+     "points": 1
+    }
+   ],
+   "explanation": "a|b"
+  },
+  {
+   "id": "st3fr-u4-l2-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 3: f(x) = (x + 4) ÷ 16 حيث x = −2 ; m ; 1 ; 2. أوجد m ثم التوقع والتباين.",
+   "source_pages": 95,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "−2",
+     "−1",
+     "1",
+     "2"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/16",
+      "3/16",
+      "5/16",
+      "6/16"
+     ],
+     [
+      "xᵣ · f(xᵣ)",
+      "−4/16",
+      "−3/16",
+      "5/16",
+      "12/16"
+     ],
+     [
+      "xᵣ² · f(xᵣ)",
+      "8/16",
+      "3/16",
+      "5/16",
+      "24/16"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "من مجموع الاحتمالات: 2/16 + (m+4)/16 + 5/16 + 6/16 = 1 أي (17 + m)/16 = 1 فـ m = −1. ثم جدول الحساب: Σxᵣf(xᵣ) = (−4 − 3 + 5 + 12)/16 = 10/16 = 5/8 وهو التوقع، و Σxᵣ²f(xᵣ) = (8 + 3 + 5 + 24)/16 = 40/16 = 5/2. فالتباين σ² = 5/2 − (5/8)² = 160/64 − 25/64 = 135/64 ≈ 2.11.",
+   "rubric": [
+    {
+     "criterion": "m = −1",
+     "points": 2
+    },
+    {
+     "criterion": "μ = 5/8",
+     "points": 1
+    },
+    {
+     "criterion": "σ² = 135/64",
+     "points": 1
+    }
+   ],
+   "explanation": "m|التوقع|التباين"
+  },
+  {
+   "id": "st3fr-u4-l2-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "عرّف التباين والانحراف المعياري للمتغير العشوائي المتقطع، واذكر خواصهما، وبيّن لماذا نحتاج معامل الاختلاف.",
+   "source_pages": 94,
+   "options": [],
+   "correct_answer": "التباين σ² يقيس تشتت قيم المتغير حول توقعها ويعرّف بالعلاقة σ² = Σxᵣ²f(xᵣ) − μ². والانحراف المعياري σ هو الجذر التربيعي الموجب للتباين، وكلاهما قيمة موجبة أو صفر. والانحراف المعياري يحمل وحدة القياس نفسها (درجة، متر، كجم)، فيصلح للمقارنة بين مجموعتين من الوحدة نفسها فقط؛ أما إذا اختلفت الوحدات فلا تصلح المقارنة به، ولهذا نستخدم معامل الاختلاف الذي يعبر عن التشتت كنسبة مئوية بلا وحدة.",
+   "rubric": [
+    {
+     "criterion": "σ² = Σxᵣ²f(xᵣ) − μ²",
+     "points": 2
+    },
+    {
+     "criterion": "σ = √σ² وكلاهما موجب",
+     "points": 1
+    },
+    {
+     "criterion": "المقارنة بين وحدات مختلفة",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريفان|الخواص|سبب الحاجة"
+  },
+  {
+   "id": "st3fr-u4-l2-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح معامل الاختلاف ثم احسبه في مثال 4 (تاريخ: متوسط 70 وانحراف 7، جغرافيا: متوسط 96 وانحراف 8) وفسّر النتيجة.",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "المقياس",
+     "امتحان التاريخ",
+     "امتحان الجغرافيا"
+    ],
+    "rows": [
+     [
+      "التوقع (المتوسط)",
+      "70",
+      "96"
+     ],
+     [
+      "الانحراف المعياري",
+      "7",
+      "8"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "معامل الاختلاف = (الانحراف المعياري ÷ المتوسط) × 100%، ويقيس التشتت نسبةً إلى المتوسط. للتاريخ: 7 ÷ 70 × 100% = 10%. وللجغرافيا: 8 ÷ 96 × 100% ≈ 8.3%. وبما أن معامل اختلاف الجغرافيا أصغر فإن التشتت النسبي فيها أقل، أي أن الطلاب أكثر تجانسًا في الجغرافيا من التاريخ، مع أن الانحراف المعياري للجغرافيا (8) أكبر من التاريخ (7)؛ فالفرق في المتوسطات يقلب المقارنة.",
+   "rubric": [
+    {
+     "criterion": "(σ ÷ μ) × 100%",
+     "points": 2
+    },
+    {
+     "criterion": "10% و 8.3%",
+     "points": 1
+    },
+    {
+     "criterion": "الجغرافيا أكثر تجانسًا",
+     "points": 1
+    }
+   ],
+   "explanation": "التعريف|الحسابان|التفسير"
+  },
+  {
+   "id": "st3fr-u4-l2-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4»: مصابيح A متوسط عمرها 1850 ساعة وانحرافها 250، ومصابيح B متوسطها 1580 وانحرافها 230. احسب معامل الاختلاف لكل نوع وبيّن أيهما أكثر تشتتًا نسبيًا.",
+   "source_pages": 96,
+   "table": {
+    "headers": [
+     "النوع",
+     "المتوسط (ساعة)",
+     "الانحراف المعياري"
+    ],
+    "rows": [
+     [
+      "A",
+      "1850",
+      "250"
+     ],
+     [
+      "B",
+      "1580",
+      "230"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "معامل اختلاف A = 250 ÷ 1850 × 100% ≈ 13.51%. ومعامل اختلاف B = 230 ÷ 1580 × 100% ≈ 14.56%. وبما أن معامل اختلاف B أكبر فإن مصابيح B أكثر تشتتًا نسبيًا حول متوسطها من A، مع أن انحرافها المطلق أصغر.",
+   "rubric": [
+    {
+     "criterion": "13.51% و 14.56%",
+     "points": 2
+    },
+    {
+     "criterion": "B أكثر تشتتًا نسبيًا",
+     "points": 1
+    }
+   ],
+   "explanation": "الحسابان|المقارنة"
+  },
+  {
+   "id": "st3fr-u4-l2-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 5: كيس فيه ست بطاقات، اثنتان تحملان 2 وثلاث تحمل 3 وواحدة تحمل 11. اكتب توزيع الاحتمال ثم أوجد التوقع والانحراف المعياري ومعامل الاختلاف.",
+   "source_pages": 97,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "2",
+     "3",
+     "11"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "2/6",
+      "3/6",
+      "1/6"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "التوزيع: f(2) = 2/6 و f(3) = 3/6 و f(11) = 1/6. والتوقع μ = 2(2/6) + 3(3/6) + 11(1/6) = (4 + 9 + 11)/6 = 4. و Σxᵣ²f(xᵣ) = 4(2/6) + 9(3/6) + 121(1/6) = (8 + 27 + 121)/6 = 26، فالتباين σ² = 26 − 16 = 10 والانحراف σ = √10 ≈ 3.16. ومعامل الاختلاف = (3.16 ÷ 4) × 100% ≈ 79%.",
+   "rubric": [
+    {
+     "criterion": "2/6 و 3/6 و 1/6",
+     "points": 2
+    },
+    {
+     "criterion": "μ = 4",
+     "points": 1
+    },
+    {
+     "criterion": "σ ≈ 3.16",
+     "points": 1
+    },
+    {
+     "criterion": "≈ 79%",
+     "points": 1
+    }
+   ],
+   "explanation": "التوزيع|التوقع|الانحراف|معامل الاختلاف"
+  },
+  {
+   "id": "st3fr-u4-l2-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في تمرين 11: x: 1 ; 2 ; 4 ; a و f: 0.2 ; 0.3 ; 0.4 ; 0.1 والتوقع 3. أوجد a ثم الانحراف المعياري.",
+   "source_pages": 99,
+   "table": {
+    "headers": [
+     "xᵣ",
+     "1",
+     "2",
+     "4",
+     "a"
+    ],
+    "rows": [
+     [
+      "f(xᵣ)",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.1"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "من قانون التوقع: 1(0.2) + 2(0.3) + 4(0.4) + a(0.1) = 3 أي 0.2 + 0.6 + 1.6 + 0.1a = 3 فـ 0.1a = 0.6 ومنه a = 6. ثم Σxᵣ²f(xᵣ) = 1(0.2) + 4(0.3) + 16(0.4) + 36(0.1) = 0.2 + 1.2 + 6.4 + 3.6 = 11.4، فالتباين σ² = 11.4 − 9 = 2.4 والانحراف σ = √2.4 ≈ 1.55.",
+   "rubric": [
+    {
+     "criterion": "a = 6",
+     "points": 2
+    },
+    {
+     "criterion": "σ² = 2.4",
+     "points": 1
+    },
+    {
+     "criterion": "σ ≈ 1.55",
+     "points": 1
+    }
+   ],
+   "explanation": "a|التباين|الانحراف"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u4-l2-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "توقع (متوسط) المتغير العشوائي المتقطع X الذي قيمه x₁ ; x₂ ; ... ; xₙ واحتمالاتها f(xᵣ) هو:",
+      "source_pages": 93,
+      "table": {
+       "headers": [
+        "المقياس",
+        "القانون"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+        ],
+        [
+         "التباين σ²",
+         "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+        ],
+        [
+         "الانحراف المعياري σ",
+         "σ = √σ²"
+        ],
+        [
+         "معامل الاختلاف",
+         "CV = (σ ÷ μ) × 100%"
+        ]
+       ]
+      },
+      "options": [
+       "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)",
+       "μ = f(x₁) + f(x₂) + ... + f(xₙ)",
+       "μ = (x₁ + x₂ + ... + xₙ) ÷ n",
+       "μ = x₁²f(x₁) + ... + xₙ²f(xₙ)"
+      ],
+      "correct_index": 0,
+      "answer": "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)",
+      "explanation": "تعريف الكتاب (ص93): مجموع جداءات كل قيمة في احتمالها.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "μ = f(x₁) + f(x₂) + ... + f(xₙ)",
+        "reason": "هذا مجموع الاحتمالات ويساوي 1"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = (x₁ + x₂ + ... + xₙ) ÷ n",
+        "reason": "هذا متوسط القيم دون احتمالات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "μ = x₁²f(x₁) + ... + xₙ²f(xₙ)",
+        "reason": "هذا القانون يعطي مجموع المربعات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1 (x: −1 ; 0 ; 1 ; 2 ; 3 و f: 0.3 ; 0.1 ; 0.1 ; a ; 0.2) قيمة a هي:",
+      "source_pages": 93,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.3",
+         "0.1",
+         "0.1",
+         "a",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "0.1",
+       "0.4",
+       "0.3",
+       "0.2"
+      ],
+      "correct_index": 2,
+      "answer": "0.3",
+      "explanation": "مجموع الاحتمالات 1 فـ a + 0.7 = 1 (ص93).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.1",
+        "reason": "تعطي مجموعًا 0.9"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.4",
+        "reason": "تعطي مجموعًا 0.8"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.2",
+        "reason": "تعطي مجموعًا 1.1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 1 التوقع (المتوسط) يساوي:",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.3",
+         "0.1",
+         "0.1",
+         "a",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "1.3",
+       "0",
+       "1",
+       "0.7"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "−0.3 + 0 + 0.1 + 0.6 + 0.6 = 1 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.3",
+        "reason": "هذا مجموع الاحتمالات"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0",
+        "reason": "حساب خاطئ للقيمة 2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.7",
+        "reason": "القيم السالبة لا تُهمل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1»: P(X = 0) = P(X = 4) = 1/16 و P(X = 1) = P(X = 3) = 1/4، فإن P(X = 2) تساوي:",
+      "source_pages": 94,
+      "options": [
+       "1/4",
+       "1/8",
+       "1/2",
+       "3/8"
+      ],
+      "correct_index": 3,
+      "answer": "3/8",
+      "explanation": "1 − (1/16 + 1/4 + 1/4 + 1/16) = 6/16 = 3/8 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/4",
+        "reason": "تعطي مجموعًا 13/16"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/8",
+        "reason": "تعطي مجموعًا 1/2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/2",
+        "reason": "تعطي مجموعًا أكبر من 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» التوقع يساوي:",
+      "source_pages": 94,
+      "options": [
+       "2.5",
+       "1.5",
+       "3",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "0 + 1/4 + 2(6/16) + 3/4 + 4/16 = 2 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.5",
+        "reason": "حساب خاطئ للقيمة 2"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.5",
+        "reason": "إهمال القيمتين 3 و4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3",
+        "reason": "تساوي التوقع بمجموع الاحتمالات"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 (x: 0 ; 1 ; 2 ; b ; 6 و f: 0.1 ; 0.1 ; 0.3 ; a ; 0.3) قيمة a هي:",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "0",
+        "1",
+        "2",
+        "b",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.1",
+         "0.1",
+         "0.3",
+         "a",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "0.2",
+       "0.3",
+       "0.1",
+       "0.4"
+      ],
+      "correct_index": 0,
+      "answer": "0.2",
+      "explanation": "0.1 + 0.1 + 0.3 + 0.3 = 0.8 فـ a = 0.2 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "تعطي مجموعًا 0.9"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.1",
+        "reason": "تعطي مجموعًا 0.8"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4",
+        "reason": "تعطي مجموعًا 1.1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 2 إذا كان التوقع يساوي 3.5 فإن b تساوي:",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "0",
+        "1",
+        "2",
+        "b",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.1",
+         "0.1",
+         "0.3",
+         "a",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [
+       "3",
+       "5",
+       "4",
+       "6"
+      ],
+      "correct_index": 1,
+      "answer": "5",
+      "explanation": "0.1 + 0.6 + 0.2b + 1.8 = 3.5 فـ 0.2b = 1 ومنه b = 5 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3",
+        "reason": "تعطي توقعًا 3.3"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "تعطي توقعًا 3.7"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "تعطي توقعًا 2.9"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» (x: 0 ; 2 ; 3 ; 4 و f: 3/16 ; 2p ; 1/16 ; p) قيمة p هي:",
+      "source_pages": 94,
+      "options": [
+       "1/2",
+       "3/16",
+       "1/8",
+       "1/4"
+      ],
+      "correct_index": 3,
+      "answer": "1/4",
+      "explanation": "3/16 + 1/16 + 3p = 1 فـ 3p = 12/16 ومنه p = 1/4 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/2",
+        "reason": "تعطي مجموعًا أكبر من 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3/16",
+        "reason": "لا تحقق مجموع الاحتمالات"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/8",
+        "reason": "تعطي مجموعًا 15/16"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» التوقع يساوي:",
+      "source_pages": 94,
+      "options": [
+       "15/8",
+       "3",
+       "35/16",
+       "2"
+      ],
+      "correct_index": 2,
+      "answer": "35/16",
+      "explanation": "0 + 2(1/2) + 3/16 + 4(1/4) = 2 + 3/16 = 35/16 (ص94).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "15/8",
+        "reason": "إهمال الحد الأخير"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "خطأ في جمع الحدود"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2",
+        "reason": "تساوي القيمة 3 خطأً"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "قانون تباين المتغير العشوائي المتقطع هو:",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "المقياس",
+        "القانون"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+        ],
+        [
+         "التباين σ²",
+         "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+        ],
+        [
+         "الانحراف المعياري σ",
+         "σ = √σ²"
+        ],
+        [
+         "معامل الاختلاف",
+         "CV = (σ ÷ μ) × 100%"
+        ]
+       ]
+      },
+      "options": [
+       "σ² = √(Σxᵣ²f(xᵣ)) − μ",
+       "σ² = x₁²f(x₁) + x₂²f(x₂) + ... + xₙ²f(xₙ) − μ²",
+       "σ² = μ² − x₁²f(x₁) − ... − xₙ²f(xₙ)",
+       "σ² = x₁f(x₁) + ... + xₙf(xₙ) − μ"
+      ],
+      "correct_index": 1,
+      "answer": "σ² = x₁²f(x₁) + x₂²f(x₂) + ... + xₙ²f(xₙ) − μ²",
+      "explanation": "الكتاب (ص94): مجموع مربعات القيم مضروبة في احتمالاتها ناقص مربع التوقع.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "σ² = √(Σxᵣ²f(xᵣ)) − μ",
+        "reason": "الإشارة معكوسة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "σ² = μ² − x₁²f(x₁) − ... − xₙ²f(xₙ)",
+        "reason": "القانون للتوقع لا للتباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "σ² = x₁f(x₁) + ... + xₙf(xₙ) − μ",
+        "reason": "الجذر للانحراف المعياري"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الانحراف المعياري σ للمتغير العشوائي هو:",
+      "source_pages": 95,
+      "options": [
+       "مربع التباين",
+       "التوقع نفسه",
+       "مجموع الاحتمالات",
+       "الجذر التربيعي الموجب للتباين"
+      ],
+      "correct_index": 3,
+      "answer": "الجذر التربيعي الموجب للتباين",
+      "explanation": "الكتاب (ص95).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "مربع التباين",
+        "reason": "هذا عكس العلاقة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "التوقع نفسه",
+        "reason": "التوقع مقياس آخر"
+       },
+       {
+        "option_index": 2,
+        "option_text": "مجموع الاحتمالات",
+        "reason": "هذا يساوي 1 دائمًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التباين والانحراف المعياري:",
+      "source_pages": 95,
+      "options": [
+       "قيمتان موجبتان أو إحداهما صفر",
+       "قيمتان سالبتان دائمًا",
+       "إحداهما سالبة والأخرى موجبة",
+       "لا علاقة لهما بالتشتت"
+      ],
+      "correct_index": 0,
+      "answer": "قيمتان موجبتان أو إحداهما صفر",
+      "explanation": "الكتاب (ص95): كلتاهما موجبة لأنهما مقياسا تشتت.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "قيمتان سالبتان دائمًا",
+        "reason": "التشتت لا يكون سالبًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "إحداهما سالبة والأخرى موجبة",
+        "reason": "لا يوجد مقياس سالب"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا علاقة لهما بالتشتت",
+        "reason": "هما مقياسا التشتت"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3: f(x) = (x + 4) ÷ 16 حيث x = −2 ; m ; 1 ; 2، فإن m تساوي:",
+      "source_pages": 95,
+      "options": [
+       "−1",
+       "1",
+       "0",
+       "−2"
+      ],
+      "correct_index": 0,
+      "answer": "−1",
+      "explanation": "17 + m = 16 فـ m = −1 (ص95).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "تعطي مجموعًا 19/16"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "تعطي مجموعًا 18/16"
+       },
+       {
+        "option_index": 3,
+        "option_text": "−2",
+        "reason": "القيمة −2 مكرّرة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 التوقع يساوي:",
+      "source_pages": 95,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−2",
+        "−1",
+        "1",
+        "2"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/16",
+         "3/16",
+         "5/16",
+         "6/16"
+        ],
+        [
+         "xᵣ · f(xᵣ)",
+         "−4/16",
+         "−3/16",
+         "5/16",
+         "12/16"
+        ],
+        [
+         "xᵣ² · f(xᵣ)",
+         "8/16",
+         "3/16",
+         "5/16",
+         "24/16"
+        ]
+       ]
+      },
+      "options": [
+       "5/8",
+       "5/2",
+       "1",
+       "3/8"
+      ],
+      "correct_index": 0,
+      "answer": "5/8",
+      "explanation": "(−4 − 3 + 5 + 12) ÷ 16 = 10/16 = 5/8 (ص95).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5/2",
+        "reason": "هذا مجموع xᵣ²f(xᵣ)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "حساب دون القيم السالبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3/8",
+        "reason": "إهمال القيمة 2"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 التباين يساوي:",
+      "source_pages": 95,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−2",
+        "−1",
+        "1",
+        "2"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/16",
+         "3/16",
+         "5/16",
+         "6/16"
+        ],
+        [
+         "xᵣ · f(xᵣ)",
+         "−4/16",
+         "−3/16",
+         "5/16",
+         "12/16"
+        ],
+        [
+         "xᵣ² · f(xᵣ)",
+         "8/16",
+         "3/16",
+         "5/16",
+         "24/16"
+        ]
+       ]
+      },
+      "options": [
+       "10/16",
+       "135/64",
+       "5/2",
+       "25/64"
+      ],
+      "correct_index": 1,
+      "answer": "135/64",
+      "explanation": "σ² = 5/2 − (5/8)² = 160/64 − 25/64 = 135/64 (ص95).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "10/16",
+        "reason": "هذا Σxᵣ²f(xᵣ)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "5/2",
+        "reason": "هذا μ² وحده"
+       },
+       {
+        "option_index": 3,
+        "option_text": "25/64",
+        "reason": "هذا التوقع"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3»: f(x) = a ÷ (x + 1) حيث x = 0 ; 1 ; 2 ; 3، فإن a تساوي:",
+      "source_pages": 95,
+      "options": [
+       "12/13",
+       "12/25",
+       "25/12",
+       "1"
+      ],
+      "correct_index": 1,
+      "answer": "12/25",
+      "explanation": "a(1 + 1/2 + 1/3 + 1/4) = 1 فـ a = 12/25 (ص95).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "12/13",
+        "reason": "مقلوب القيمة الصحيحة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "25/12",
+        "reason": "لا تحقق المجموع 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1",
+        "reason": "مجموع الكسور خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "معامل الاختلاف يعرّف بالعلاقة:",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "القانون"
+       ],
+       "rows": [
+        [
+         "التوقع μ",
+         "μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ)"
+        ],
+        [
+         "التباين σ²",
+         "σ² = x₁²f(x₁) + ... + xₙ²f(xₙ) − μ²"
+        ],
+        [
+         "الانحراف المعياري σ",
+         "σ = √σ²"
+        ],
+        [
+         "معامل الاختلاف",
+         "CV = (σ ÷ μ) × 100%"
+        ]
+       ]
+      },
+      "options": [
+       "الانحراف المعياري × المتوسط",
+       "التباين ÷ المتوسط",
+       "(الانحراف المعياري ÷ المتوسط) × 100%",
+       "(المتوسط ÷ الانحراف المعياري) × 100%"
+      ],
+      "correct_index": 2,
+      "answer": "(الانحراف المعياري ÷ المتوسط) × 100%",
+      "explanation": "الكتاب (ص96): نسبة الانحراف المعياري إلى المتوسط مئويًا.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "الانحراف المعياري × المتوسط",
+        "reason": "هذه النسبة معكوسة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "التباين ÷ المتوسط",
+        "reason": "الضرب لا يعطي نسبة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "(المتوسط ÷ الانحراف المعياري) × 100%",
+        "reason": "التباين ليس انحرافًا معياريًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 4 معامل اختلاف درجات التاريخ (متوسط 70 وانحراف 7) يساوي:",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "امتحان التاريخ",
+        "امتحان الجغرافيا"
+       ],
+       "rows": [
+        [
+         "التوقع (المتوسط)",
+         "70",
+         "96"
+        ],
+        [
+         "الانحراف المعياري",
+         "7",
+         "8"
+        ]
+       ]
+      },
+      "options": [
+       "7%",
+       "70%",
+       "1%",
+       "10%"
+      ],
+      "correct_index": 3,
+      "answer": "10%",
+      "explanation": "7 ÷ 70 × 100% = 10% (ص96).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "7%",
+        "reason": "هذا الانحراف نفسه"
+       },
+       {
+        "option_index": 1,
+        "option_text": "70%",
+        "reason": "هذا المتوسط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1%",
+        "reason": "هذه النسبة 1/70"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 4 أي المادتين أكثر تجانسًا؟",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "امتحان التاريخ",
+        "امتحان الجغرافيا"
+       ],
+       "rows": [
+        [
+         "التوقع (المتوسط)",
+         "70",
+         "96"
+        ],
+        [
+         "الانحراف المعياري",
+         "7",
+         "8"
+        ]
+       ]
+      },
+      "options": [
+       "الجغرافيا لأن معامل اختلافها أصغر",
+       "التاريخ لأن انحرافه أصغر",
+       "الجغرافيا لأن متوسطها أكبر",
+       "لا يمكن المقارنة"
+      ],
+      "correct_index": 0,
+      "answer": "الجغرافيا لأن معامل اختلافها أصغر",
+      "explanation": "معامل اختلاف الجغرافيا 8/96 ≈ 8.3% أقل من 10% (ص96).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "التاريخ لأن انحرافه أصغر",
+        "reason": "الانحراف الأصغر ليس الأصغر نسبيًا"
+       },
+       {
+        "option_index": 2,
+        "option_text": "الجغرافيا لأن متوسطها أكبر",
+        "reason": "المتوسط الأكبر لا يعني تجانسًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "لا يمكن المقارنة",
+        "reason": "المقارنة ممكنة بمعامل الاختلاف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» متوسط أعمار مصابيح A هو 1850 ساعة وانحرافها 250، فمعامل اختلافها يساوي تقريبًا:",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "النوع",
+        "المتوسط (ساعة)",
+        "الانحراف المعياري"
+       ],
+       "rows": [
+        [
+         "A",
+         "1850",
+         "250"
+        ],
+        [
+         "B",
+         "1580",
+         "230"
+        ]
+       ]
+      },
+      "options": [
+       "1.35%",
+       "13.5%",
+       "7.4%",
+       "74%"
+      ],
+      "correct_index": 1,
+      "answer": "13.5%",
+      "explanation": "250 ÷ 1850 × 100% ≈ 13.51% (ص96).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.35%",
+        "reason": "مقلوب النسبة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "7.4%",
+        "reason": "ضرب بدل القسمة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "74%",
+        "reason": "خطأ في الفاصلة"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 5 (كيس فيه بطاقتان تحملان 2 وثلاث تحمل 3 وواحدة تحمل 11) التوقع يساوي:",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [
+       "4",
+       "3",
+       "16/6",
+       "5"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "2(2/6) + 3(3/6) + 11(1/6) = (4 + 9 + 11)/6 = 4 (ص97).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "3",
+        "reason": "إهمال البطاقة 11"
+       },
+       {
+        "option_index": 2,
+        "option_text": "16/6",
+        "reason": "هذا مجموع الاحتمالات"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5",
+        "reason": "تساوي القيمة الوسطى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 5 الانحراف المعياري يساوي تقريبًا:",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [
+       "3.16",
+       "10",
+       "4",
+       "1.58"
+      ],
+      "correct_index": 0,
+      "answer": "3.16",
+      "explanation": "σ² = 26 − 16 = 10 فـ σ = √10 ≈ 3.16 (ص97).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "10",
+        "reason": "هذا التباين لا الانحراف"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "هذا التوقع"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1.58",
+        "reason": "هذا نصف الانحراف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 5 معامل الاختلاف يساوي تقريبًا:",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [
+       "316%",
+       "79%",
+       "3.16%",
+       "10%"
+      ],
+      "correct_index": 1,
+      "answer": "79%",
+      "explanation": "(3.16 ÷ 4) × 100% ≈ 79% (ص97).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "316%",
+        "reason": "نسيان الضرب في 100"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3.16%",
+        "reason": "استخدام التباين بدل الانحراف"
+       },
+       {
+        "option_index": 3,
+        "option_text": "10%",
+        "reason": "عكس النسبة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 5» (10 بطاقات: واحدة 1 واثنتان 2 وثلاث 3 وأربع 4) التوقع والتباين هما:",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "الرقم",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "عدد البطاقات",
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       ]
+      },
+      "options": [
+       "μ = 4 و σ² = 2",
+       "μ = 3 و σ² = 1",
+       "μ = 2.5 و σ² = 1.25",
+       "μ = 3 و σ² = 10"
+      ],
+      "correct_index": 1,
+      "answer": "μ = 3 و σ² = 1",
+      "explanation": "μ = 0.1 + 0.4 + 0.9 + 1.6 = 3، و Σx²f = 0.1 + 0.8 + 2.7 + 6.4 = 10 فـ σ² = 1 (ص97).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "μ = 4 و σ² = 2",
+        "reason": "حساب خطأ للتوقع"
+       },
+       {
+        "option_index": 2,
+        "option_text": "μ = 2.5 و σ² = 1.25",
+        "reason": "الخلط بين Σx²f والتباين"
+       },
+       {
+        "option_index": 3,
+        "option_text": "μ = 3 و σ² = 10",
+        "reason": "أخذ أكبر رقم"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 1: التوزيع {(0 ; 0.25) ; (1 ; 0.5) ; (2 ; 0.25)}، التوقع يساوي:",
+      "source_pages": 98,
+      "options": [
+       "1.25",
+       "1.5",
+       "1",
+       "0.5"
+      ],
+      "correct_index": 2,
+      "answer": "1",
+      "explanation": "0 + 0.5 + 0.5 = 1 (ص98).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.25",
+        "reason": "هذا احتمال القيمة 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.5",
+        "reason": "حساب خطأ للقيمة 2"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "إضافة قيمة غير موجودة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 2: إذا كان التوقع 0.6 و Σxᵣ²f(xᵣ) = 4.36 فإن الانحراف المعياري يساوي:",
+      "source_pages": 98,
+      "options": [
+       "2",
+       "1.94",
+       "3.76",
+       "4"
+      ],
+      "correct_index": 0,
+      "answer": "2",
+      "explanation": "σ² = 4.36 − 0.36 = 4 فـ σ = 2 (ص98).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1.94",
+        "reason": "إهمال طرح μ²"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3.76",
+        "reason": "نسيان الجذر"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "هذا التباين لا الانحراف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 3: إذا كان التوقع 0.4 و Σxᵣ²f(xᵣ) = 6.16 فإن التباين يساوي:",
+      "source_pages": 98,
+      "options": [
+       "2.4",
+       "6.56",
+       "6",
+       "5.76"
+      ],
+      "correct_index": 2,
+      "answer": "6",
+      "explanation": "σ² = 6.16 − 0.16 = 6 (ص98).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.4",
+        "reason": "هذا Σxᵣ²f(xᵣ)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6.56",
+        "reason": "خطأ في تربيع 0.4"
+       },
+       {
+        "option_index": 3,
+        "option_text": "5.76",
+        "reason": "جمع بدل الطرح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمرين 7 (x: 1 ; 2 ; 4 ; 6 و f: 0.2 ; 0.3 ; a ; 0.1) قيمة a هي:",
+      "source_pages": 98,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "1",
+        "2",
+        "4",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.2",
+         "0.3",
+         "a",
+         "0.1"
+        ]
+       ]
+      },
+      "options": [
+       "0.4",
+       "0.3",
+       "0.5",
+       "0.6"
+      ],
+      "correct_index": 0,
+      "answer": "0.4",
+      "explanation": "0.2 + 0.3 + 0.1 = 0.6 فـ a = 0.4 (ص98).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.3",
+        "reason": "تعطي مجموعًا 0.9"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "تعطي مجموعًا أكبر من 1"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.6",
+        "reason": "تعطي مجموعًا 1.1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "توقع المتغير العشوائي المتقطع يساوي مجموع جداءات كل قيمة في احتمالها.",
+      "source_pages": 93,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "تعريف الكتاب (ص93)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 1 التوقع يساوي مجموع الاحتمالات.",
+      "source_pages": 94,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "مجموع الاحتمالات 1 دائمًا، والتوقع هنا 1 بعد الحساب لا لأنه مجموع الاحتمالات (ص94)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "قانون التباين هو σ² = Σxᵣ²f(xᵣ) + μ².",
+      "source_pages": 94,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصحيح الطرح: σ² = Σxᵣ²f(xᵣ) − μ² (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الانحراف المعياري هو الجذر التربيعي الموجب للتباين.",
+      "source_pages": 95,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يمكن أن يكون التباين عددًا سالبًا.",
+      "source_pages": 95,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التباين والانحراف المعياري قيمتان موجبتان (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "معامل الاختلاف نسبة مئوية بلا وحدة قياس.",
+      "source_pages": 96,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص96): يظهر التشتت كنسبة مئوية بلا وحدة."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 4 طلاب الجغرافيا أكثر تجانسًا من طلاب التاريخ.",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "امتحان التاريخ",
+        "امتحان الجغرافيا"
+       ],
+       "rows": [
+        [
+         "التوقع (المتوسط)",
+         "70",
+         "96"
+        ],
+        [
+         "الانحراف المعياري",
+         "7",
+         "8"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "معامل اختلاف الجغرافيا ≈ 8.3% أقل من 10% (ص96)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» المصباح B أقل تشتتًا نسبيًا من المصباح A.",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "النوع",
+        "المتوسط (ساعة)",
+        "الانحراف المعياري"
+       ],
+       "rows": [
+        [
+         "A",
+         "1850",
+         "250"
+        ],
+        [
+         "B",
+         "1580",
+         "230"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "معامل اختلاف B ≈ 14.56% أكبر من A ≈ 13.51% (ص96)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 5 التوقع يساوي 4 والتباين يساوي 10.",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "Σxᵣf(xᵣ) = 4 و Σxᵣ²f(xᵣ) = 26 فـ σ² = 10 (ص97)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 قيمة m تساوي 1.",
+      "source_pages": 95,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "17 + m = 16 فـ m = −1 (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» قيمة a تساوي 25/12.",
+      "source_pages": 95,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الصحيح a = 12/25 (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "يُستخدم معامل الاختلاف للمقارنة بين مجموعتين مختلفتين في وحدة القياس.",
+      "source_pages": 96,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص95–96)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 1 قيمة a = ..........",
+      "source_pages": 93,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.3",
+         "0.1",
+         "0.1",
+         "a",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.3"
+      ],
+      "explanation": "a + 0.7 = 1 (ص93)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 1 التوقع = ..........",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.3",
+         "0.1",
+         "0.1",
+         "a",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "−0.3 + 0.1 + 0.6 + 0.6 (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» قيمة P(X = 2) = ..........",
+      "source_pages": 94,
+      "options": [],
+      "answers": [
+       "3/8"
+      ],
+      "explanation": "1 − 10/16 = 6/16 (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة a = ..........",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "0",
+        "1",
+        "2",
+        "b",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.1",
+         "0.1",
+         "0.3",
+         "a",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.2"
+      ],
+      "explanation": "1 − 0.8 (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 2 قيمة b = ..........",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "0",
+        "1",
+        "2",
+        "b",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.1",
+         "0.1",
+         "0.3",
+         "a",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "5"
+      ],
+      "explanation": "0.2b = 1 (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» قيمة p = ..........",
+      "source_pages": 94,
+      "options": [],
+      "answers": [
+       "1/4"
+      ],
+      "explanation": "3p = 12/16 (ص94)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 قيمة m = ..........",
+      "source_pages": 95,
+      "options": [],
+      "answers": [
+       "−1"
+      ],
+      "explanation": "17 + m = 16 (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 التباين = ..........",
+      "source_pages": 95,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−2",
+        "−1",
+        "1",
+        "2"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/16",
+         "3/16",
+         "5/16",
+         "6/16"
+        ],
+        [
+         "xᵣ · f(xᵣ)",
+         "−4/16",
+         "−3/16",
+         "5/16",
+         "12/16"
+        ],
+        [
+         "xᵣ² · f(xᵣ)",
+         "8/16",
+         "3/16",
+         "5/16",
+         "24/16"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "135/64"
+      ],
+      "explanation": "5/2 − 25/64 (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 3» قيمة a = ..........",
+      "source_pages": 95,
+      "options": [],
+      "answers": [
+       "12/25"
+      ],
+      "explanation": "a × 25/12 = 1 (ص95)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 4 معامل اختلاف الجغرافيا ≈ .......... %",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "امتحان التاريخ",
+        "امتحان الجغرافيا"
+       ],
+       "rows": [
+        [
+         "التوقع (المتوسط)",
+         "70",
+         "96"
+        ],
+        [
+         "الانحراف المعياري",
+         "7",
+         "8"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "8.3"
+      ],
+      "explanation": "8 ÷ 96 × 100 (ص96)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u4-l2-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u4-l2-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 5 معامل الاختلاف ≈ .......... %",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "79"
+      ],
+      "explanation": "3.16 ÷ 4 × 100 (ص97)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في «حاول أن تحل 5» التباين = ..........",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "الرقم",
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "rows": [
+        [
+         "عدد البطاقات",
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "10 − 9 = 1 (ص97)."
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف توقع المتغير العشوائي المتقطع، وبيّن لماذا يصلح مقياسًا للنزعة المركزية، مع مثال 1 كاملًا.",
+      "source_pages": 93,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−1",
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.3",
+         "0.1",
+         "0.1",
+         "a",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "التوقع (المتوسط) هو مجموع جداءات كل قيمة من قيم المتغير في احتمالها: μ = x₁f(x₁) + x₂f(x₂) + ... + xₙf(xₙ). ويصلح مقياسًا للنزعة المركزية لأنه يمثل القيمة التي تدور حولها قيم المتغير موزونة باحتمالاتها، فيقع تقريبًا في وسط القيم. وفي مثال 1: مجموع الاحتمالات 0.3 + 0.1 + 0.1 + a + 0.2 = 1 يعطي a = 0.3، ثم μ = (−1)(0.3) + 0(0.1) + 1(0.1) + 2(0.3) + 3(0.2) = −0.3 + 0 + 0.1 + 0.6 + 0.6 = 1.",
+      "rubric": [
+       {
+        "criterion": "μ = Σxᵣf(xᵣ)",
+        "points": 2
+       },
+       {
+        "criterion": "يقع وسط القيم موزونًا بالاحتمالات",
+        "points": 1
+       },
+       {
+        "criterion": "a = 0.3 و μ = 1",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|السبب|الحساب"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 2: x: 0 ; 1 ; 2 ; b ; 6 و f: 0.1 ; 0.1 ; 0.3 ; a ; 0.3 والتوقع 3.5. أوجد a و b.",
+      "source_pages": 94,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "0",
+        "1",
+        "2",
+        "b",
+        "6"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.1",
+         "0.1",
+         "0.3",
+         "a",
+         "0.3"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "من شرط مجموع الاحتمالات: 0.1 + 0.1 + 0.3 + a + 0.3 = 1 فـ a = 1 − 0.8 = 0.2. ومن قانون التوقع: 0(0.1) + 1(0.1) + 2(0.3) + b(0.2) + 6(0.3) = 3.5 أي 0.1 + 0.6 + 0.2b + 1.8 = 3.5 فـ 0.2b = 1 ومنه b = 5.",
+      "rubric": [
+       {
+        "criterion": "a = 0.2",
+        "points": 2
+       },
+       {
+        "criterion": "0.2b = 1 ومنه b = 5",
+        "points": 1
+       }
+      ],
+      "explanation": "a|b"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 3: f(x) = (x + 4) ÷ 16 حيث x = −2 ; m ; 1 ; 2. أوجد m ثم التوقع والتباين.",
+      "source_pages": 95,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "−2",
+        "−1",
+        "1",
+        "2"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/16",
+         "3/16",
+         "5/16",
+         "6/16"
+        ],
+        [
+         "xᵣ · f(xᵣ)",
+         "−4/16",
+         "−3/16",
+         "5/16",
+         "12/16"
+        ],
+        [
+         "xᵣ² · f(xᵣ)",
+         "8/16",
+         "3/16",
+         "5/16",
+         "24/16"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "من مجموع الاحتمالات: 2/16 + (m+4)/16 + 5/16 + 6/16 = 1 أي (17 + m)/16 = 1 فـ m = −1. ثم جدول الحساب: Σxᵣf(xᵣ) = (−4 − 3 + 5 + 12)/16 = 10/16 = 5/8 وهو التوقع، و Σxᵣ²f(xᵣ) = (8 + 3 + 5 + 24)/16 = 40/16 = 5/2. فالتباين σ² = 5/2 − (5/8)² = 160/64 − 25/64 = 135/64 ≈ 2.11.",
+      "rubric": [
+       {
+        "criterion": "m = −1",
+        "points": 2
+       },
+       {
+        "criterion": "μ = 5/8",
+        "points": 1
+       },
+       {
+        "criterion": "σ² = 135/64",
+        "points": 1
+       }
+      ],
+      "explanation": "m|التوقع|التباين"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "عرّف التباين والانحراف المعياري للمتغير العشوائي المتقطع، واذكر خواصهما، وبيّن لماذا نحتاج معامل الاختلاف.",
+      "source_pages": 94,
+      "options": [],
+      "correct_answer": "التباين σ² يقيس تشتت قيم المتغير حول توقعها ويعرّف بالعلاقة σ² = Σxᵣ²f(xᵣ) − μ². والانحراف المعياري σ هو الجذر التربيعي الموجب للتباين، وكلاهما قيمة موجبة أو صفر. والانحراف المعياري يحمل وحدة القياس نفسها (درجة، متر، كجم)، فيصلح للمقارنة بين مجموعتين من الوحدة نفسها فقط؛ أما إذا اختلفت الوحدات فلا تصلح المقارنة به، ولهذا نستخدم معامل الاختلاف الذي يعبر عن التشتت كنسبة مئوية بلا وحدة.",
+      "rubric": [
+       {
+        "criterion": "σ² = Σxᵣ²f(xᵣ) − μ²",
+        "points": 2
+       },
+       {
+        "criterion": "σ = √σ² وكلاهما موجب",
+        "points": 1
+       },
+       {
+        "criterion": "المقارنة بين وحدات مختلفة",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريفان|الخواص|سبب الحاجة"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح معامل الاختلاف ثم احسبه في مثال 4 (تاريخ: متوسط 70 وانحراف 7، جغرافيا: متوسط 96 وانحراف 8) وفسّر النتيجة.",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "المقياس",
+        "امتحان التاريخ",
+        "امتحان الجغرافيا"
+       ],
+       "rows": [
+        [
+         "التوقع (المتوسط)",
+         "70",
+         "96"
+        ],
+        [
+         "الانحراف المعياري",
+         "7",
+         "8"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "معامل الاختلاف = (الانحراف المعياري ÷ المتوسط) × 100%، ويقيس التشتت نسبةً إلى المتوسط. للتاريخ: 7 ÷ 70 × 100% = 10%. وللجغرافيا: 8 ÷ 96 × 100% ≈ 8.3%. وبما أن معامل اختلاف الجغرافيا أصغر فإن التشتت النسبي فيها أقل، أي أن الطلاب أكثر تجانسًا في الجغرافيا من التاريخ، مع أن الانحراف المعياري للجغرافيا (8) أكبر من التاريخ (7)؛ فالفرق في المتوسطات يقلب المقارنة.",
+      "rubric": [
+       {
+        "criterion": "(σ ÷ μ) × 100%",
+        "points": 2
+       },
+       {
+        "criterion": "10% و 8.3%",
+        "points": 1
+       },
+       {
+        "criterion": "الجغرافيا أكثر تجانسًا",
+        "points": 1
+       }
+      ],
+      "explanation": "التعريف|الحسابان|التفسير"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4»: مصابيح A متوسط عمرها 1850 ساعة وانحرافها 250، ومصابيح B متوسطها 1580 وانحرافها 230. احسب معامل الاختلاف لكل نوع وبيّن أيهما أكثر تشتتًا نسبيًا.",
+      "source_pages": 96,
+      "table": {
+       "headers": [
+        "النوع",
+        "المتوسط (ساعة)",
+        "الانحراف المعياري"
+       ],
+       "rows": [
+        [
+         "A",
+         "1850",
+         "250"
+        ],
+        [
+         "B",
+         "1580",
+         "230"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "معامل اختلاف A = 250 ÷ 1850 × 100% ≈ 13.51%. ومعامل اختلاف B = 230 ÷ 1580 × 100% ≈ 14.56%. وبما أن معامل اختلاف B أكبر فإن مصابيح B أكثر تشتتًا نسبيًا حول متوسطها من A، مع أن انحرافها المطلق أصغر.",
+      "rubric": [
+       {
+        "criterion": "13.51% و 14.56%",
+        "points": 2
+       },
+       {
+        "criterion": "B أكثر تشتتًا نسبيًا",
+        "points": 1
+       }
+      ],
+      "explanation": "الحسابان|المقارنة"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 5: كيس فيه ست بطاقات، اثنتان تحملان 2 وثلاث تحمل 3 وواحدة تحمل 11. اكتب توزيع الاحتمال ثم أوجد التوقع والانحراف المعياري ومعامل الاختلاف.",
+      "source_pages": 97,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "2",
+        "3",
+        "11"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "2/6",
+         "3/6",
+         "1/6"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "التوزيع: f(2) = 2/6 و f(3) = 3/6 و f(11) = 1/6. والتوقع μ = 2(2/6) + 3(3/6) + 11(1/6) = (4 + 9 + 11)/6 = 4. و Σxᵣ²f(xᵣ) = 4(2/6) + 9(3/6) + 121(1/6) = (8 + 27 + 121)/6 = 26، فالتباين σ² = 26 − 16 = 10 والانحراف σ = √10 ≈ 3.16. ومعامل الاختلاف = (3.16 ÷ 4) × 100% ≈ 79%.",
+      "rubric": [
+       {
+        "criterion": "2/6 و 3/6 و 1/6",
+        "points": 2
+       },
+       {
+        "criterion": "μ = 4",
+        "points": 1
+       },
+       {
+        "criterion": "σ ≈ 3.16",
+        "points": 1
+       },
+       {
+        "criterion": "≈ 79%",
+        "points": 1
+       }
+      ],
+      "explanation": "التوزيع|التوقع|الانحراف|معامل الاختلاف"
+     }
+    },
+    {
+     "question_id": "st3fr-u4-l2-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u4-l2-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في تمرين 11: x: 1 ; 2 ; 4 ; a و f: 0.2 ; 0.3 ; 0.4 ; 0.1 والتوقع 3. أوجد a ثم الانحراف المعياري.",
+      "source_pages": 99,
+      "table": {
+       "headers": [
+        "xᵣ",
+        "1",
+        "2",
+        "4",
+        "a"
+       ],
+       "rows": [
+        [
+         "f(xᵣ)",
+         "0.2",
+         "0.3",
+         "0.4",
+         "0.1"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "من قانون التوقع: 1(0.2) + 2(0.3) + 4(0.4) + a(0.1) = 3 أي 0.2 + 0.6 + 1.6 + 0.1a = 3 فـ 0.1a = 0.6 ومنه a = 6. ثم Σxᵣ²f(xᵣ) = 1(0.2) + 4(0.3) + 16(0.4) + 36(0.1) = 0.2 + 1.2 + 6.4 + 3.6 = 11.4، فالتباين σ² = 11.4 − 9 = 2.4 والانحراف σ = √2.4 ≈ 1.55.",
+      "rubric": [
+       {
+        "criterion": "a = 6",
+        "points": 2
+       },
+       {
+        "criterion": "σ² = 2.4",
+        "points": 1
+       },
+       {
+        "criterion": "σ ≈ 1.55",
+        "points": 1
+       }
+      ],
+      "explanation": "a|التباين|الانحراف"
+     }
+    }
+   ]
+  }
+ ]
+}
