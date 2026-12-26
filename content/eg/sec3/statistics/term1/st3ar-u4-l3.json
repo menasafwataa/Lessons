@@ -1,0 +1,3479 @@
+{
+ "id": "st3ar-u4-l3",
+ "unit": "st3ar-u4",
+ "order": 3,
+ "type": "درس",
+ "title": "التوزيع الهندسي (التجربة الاحتمالية الهندسية)",
+ "concept": "تجربة بيرنولي والتجربة الهندسية ودالة توزيعها وتوقعها وتباينها",
+ "objectives": [
+  "يعرف تجربة بيرنولي وشروط التجربة الهندسية",
+  "يحسب ل(س = ن) في التوزيع الهندسي",
+  "يحسب ل(س ≤ ن) و ل(س > ن)",
+  "يحسب التوقع والتباين والانحراف المعياري"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics/term1/st3ar-u4-l3.json",
+ "page_book": "100-102",
+ "source_pages": [
+  100,
+  101,
+  102,
+  105,
+  106,
+  107,
+  109
+ ],
+ "explanation": [
+  {
+   "heading": "هنعمل إيه النهاردة؟",
+   "page": 100,
+   "body": "لو بتكرر تجربة لحد ما تنجح أول مرة، عدد المحاولات اللي هتحتاجها هو متغير عشوائي له توزيع اسمه الهندسي. هنتعلم شروطه وصيغة احتمالاته، وبعدها التوقع والتباين والانحراف المعياري."
+  },
+  {
+   "heading": "تجربة بيرنولي والتجربة الهندسية",
+   "page": 100,
+   "body": "تجربة بيرنولي هي تجربة عشوائية لها أحد ناتجين فقط، يعبر عن أحدهما بالنجاح والآخر بالفشل؛ مثل إلقاء قطعة نقود مرة واحدة. والتجربة الاحتمالية الهندسية هي تكرار تجربة بيرنولي عددًا من المرات المستقلة حتى التوصل إلى أول نجاح، وتشترط أربعة شروط: محاولات متكررة ومستقلة، وكل محاولة لها نتيجتان متنافيتان (نجاح أو فشل)، وثبات احتمال النجاح في كل محاولة، والتوقف عند أول نجاح. ونرمز للمتغير العشوائي الذي يعبر عن عدد المحاولات اللازمة لأول نجاح بـ س ~ هندسي(ح) حيث ح احتمال النجاح."
+  },
+  {
+   "heading": "دالة التوزيع الاحتمالي الهندسي",
+   "page": 101,
+   "body": "إذا كان س ~ هندسي(ح) فإن ل(س = ن) = ح(1 − ح)^(ن − 1) لـ ن = 1، 2، 3، …، حيث ح احتمال النجاح، ون عدد المحاولات وصولًا إلى أول نجاح. وفي مثال 1: رمى أحمد قطعة نقود والنجاح ظهور صورة، فـح(صورة) = 1/2 و ل(س = 4) = (1/2)(1/2)³ = 1/16."
+  },
+  {
+   "heading": "مثال 2: توزيع هندسي بـ ح = 0.4",
+   "page": 101,
+   "body": "ل(س = 2) = 0.4(1 − 0.4)^1 = 0.24. ول(س = 6) = 0.4(1 − 0.4)^5 = 0.4(0.6)^5 = 0.031104. ومن جمع الاحتمالات: ل(1) + ل(2) + ل(3) + ل(4) = 0.4 + 0.24 + 0.144 + 0.0864 = 0.8704، ومتممها 0.1296 هو احتمال أن يستغرق الأمر أكثر من أربع محاولات."
+  },
+  {
+   "heading": "مثال 3: قرص به 8 أقسام",
+   "page": 102,
+   "body": "القرص مقسم إلى ثمانية أقسام متساوية مرقمة من 1 إلى 8، والأعداد الأولية فيه 2، 3، 5، 7 أي 4 أعداد، فـح = 4/8 = 0.5. واحتمال أن يستغرق الأمر أكثر من أربع مرات لظهور عدد أولي للمرة الأولى = ل(س > 4) = (1 − 0.5)^4 = 0.0625، أي أننا نفشل في الأربع دورات الأولى."
+  },
+  {
+   "heading": "التوقع والتباين للتوزيع الهندسي",
+   "page": 102,
+   "body": "المتوسط (التوقع) μ = 1/ح، والتباين σ² = (1 − ح)/ح²، والانحراف المعياري σ = الجذر التربيعي الموجب للتباين. وفي مثال 3 حيث ح = 0.5: التوقع = 1/0.5 = 2، والتباين = 0.5/0.25 = 2، والانحراف المعياري = جذر 2 ≈ 1.414."
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 102,
+   "body": "التجربة الهندسية تكرار لتجربة بيرنولي حتى أول نجاح، ولها أربعة شروط أهمها ثبات احتمال النجاح والتوقف عند أول نجاح. ول(س = ن) = ح(1 − ح)^(ن − 1)، والتوقع = 1/ح، والتباين = (1 − ح)/ح². ولو المطلوب «أكثر من ن محاولات» فالأسهل (1 − ح)^ن، ولو «قبل أو في ن» فالأسهل 1 − (1 − ح)^ن."
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3ar-u4-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "تجربة بيرنولي هي تجربة عشوائية:",
+   "source_pages": 100,
+   "options": [
+    "لها أحد ناتجين فقط يعبر عن أحدهما بالنجاح والآخر بالفشل",
+    "لها ثلاثة نواتج",
+    "ليس لها نواتج محددة",
+    "نواتجها أعداد متصلة"
+   ],
+   "correct_index": 0,
+   "answer": "لها أحد ناتجين فقط يعبر عن أحدهما بالنجاح والآخر بالفشل",
+   "explanation": "تعريف الكتاب: تجربة عشوائية لها أحد ناتجين فقط (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "لها ثلاثة نواتج",
+     "reason": "ناتجان لا ثلاثة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ليس لها نواتج محددة",
+     "reason": "لها نواتج"
+    },
+    {
+     "option_index": 3,
+     "option_text": "نواتجها أعداد متصلة",
+     "reason": "ليست متصلة"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التجربة الاحتمالية الهندسية هي:",
+   "source_pages": 100,
+   "options": [
+    "قياس زمن متصل",
+    "تكرار تجربة بيرنولي عددًا من المرات المستقلة حتى التوصل إلى أول نجاح",
+    "تكرار التجربة عددًا محددًا من المرات",
+    "سحب بطاقة من صندوق"
+   ],
+   "correct_index": 1,
+   "answer": "تكرار تجربة بيرنولي عددًا من المرات المستقلة حتى التوصل إلى أول نجاح",
+   "explanation": "تعريف الكتاب (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "قياس زمن متصل",
+     "reason": "هذا تعريف ذات الحدين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "تكرار التجربة عددًا محددًا من المرات",
+     "reason": "ليست سحبًا واحدًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "سحب بطاقة من صندوق",
+     "reason": "ليست متصلة"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من شروط التجربة الاحتمالية الهندسية:",
+   "source_pages": 100,
+   "options": [
+    "تغير احتمال النجاح",
+    "ثلاث نتائج لكل محاولة",
+    "التوقف عند أول نجاح",
+    "عدد محاولات محدد سلفًا"
+   ],
+   "correct_index": 2,
+   "answer": "التوقف عند أول نجاح",
+   "explanation": "الشرط الرابع: التوقف عند أول نجاح (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "تغير احتمال النجاح",
+     "reason": "نتيجتان فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "ثلاث نتائج لكل محاولة",
+     "reason": "هذا شرط ذات الحدين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "عدد محاولات محدد سلفًا",
+     "reason": "الاحتمال ثابت"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "عدد شروط التجربة الاحتمالية الهندسية المذكورة في الكتاب:",
+   "source_pages": 100,
+   "options": [
+    "3",
+    "5",
+    "2",
+    "4"
+   ],
+   "correct_index": 3,
+   "answer": "4",
+   "explanation": "الشروط: محاولات متكررة ومستقلة، نتيجتان متنافيتان، ثبات احتمال النجاح، التوقف عند أول نجاح (ص100).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "3",
+     "reason": "أكثر من اثنين"
+    },
+    {
+     "option_index": 1,
+     "option_text": "5",
+     "reason": "ليست ثلاثة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2",
+     "reason": "ليست خمسة"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(ح) فإن ل(س = ن) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "ح (1 − ح)^(ن − 1)",
+    "(1 − ح)^ن",
+    "ن ق ر ح^ر",
+    "ح^ن"
+   ],
+   "correct_index": 0,
+   "answer": "ح (1 − ح)^(ن − 1)",
+   "explanation": "صيغة الكتاب: ل(س = ن) = ح(1 − ح)^(ن − 1) (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "(1 − ح)^ن",
+     "reason": "ناقص ح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "ن ق ر ح^ر",
+     "reason": "هذه صيغة ذات الحدين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ح^ن",
+     "reason": "ح^ن خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في التوزيع الهندسي فإن ن تعبر عن:",
+   "source_pages": 101,
+   "options": [
+    "احتمال النجاح",
+    "عدد المحاولات وصولًا إلى أول نجاح",
+    "عدد مرات النجاح",
+    "عدد المحاولات الكلي المحدد"
+   ],
+   "correct_index": 1,
+   "answer": "عدد المحاولات وصولًا إلى أول نجاح",
+   "explanation": "الكتاب: ن هي عدد المحاولات وصولًا إلى أول نجاح (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "احتمال النجاح",
+     "reason": "ليست عدد مرات النجاح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "عدد مرات النجاح",
+     "reason": "لا يوجد عدد محدد"
+    },
+    {
+     "option_index": 3,
+     "option_text": "عدد المحاولات الكلي المحدد",
+     "reason": "ح هي الاحتمال"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "رمى أحمد قطعة نقود والنجاح ظهور صورة، فإن احتمال ظهور الصورة عند المحاولة الرابعة يساوي:",
+   "source_pages": 101,
+   "options": [
+    "1/4",
+    "1/2",
+    "1/16",
+    "1/8"
+   ],
+   "correct_index": 2,
+   "answer": "1/16",
+   "explanation": "ل(س=4) = (1/2)(1/2)³ = 1/16 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/4",
+     "reason": "1/8 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "1/4 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/8",
+     "reason": "1/2 احتمال نجاح محاولة واحدة"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.4",
+    "0.16",
+    "0.6",
+    "0.24"
+   ],
+   "correct_index": 3,
+   "answer": "0.24",
+   "explanation": "ل(س=2) = 0.4(1 − 0.4)^1 = 0.24 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4",
+     "reason": "0.16 = 0.4²"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.16",
+     "reason": "0.6 = 1 − ح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.6",
+     "reason": "0.4 هو ح"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 6) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.031104",
+    "0.24",
+    "0.01024",
+    "0.046656"
+   ],
+   "correct_index": 0,
+   "answer": "0.031104",
+   "explanation": "ل(س=6) = 0.4(0.6)^5 = 0.031104 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.24",
+     "reason": "0.01024 خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.01024",
+     "reason": "0.046656 = 0.6^5 × 0.2؟"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.046656",
+     "reason": "0.24 لس = 2"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن مجموع ل(س=1) + ل(س=2) + ل(س=3) + ل(س=4) يساوي:",
+   "source_pages": 101,
+   "options": [
+    "1",
+    "0.8704",
+    "0.1296",
+    "0.24"
+   ],
+   "correct_index": 1,
+   "answer": "0.8704",
+   "explanation": "من حل الكتاب: 0.4 + 0.24 + 0.144 + 0.0864 = 0.8704 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "المجموع ليس 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.1296",
+     "reason": "0.1296 هو المتمم"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.24",
+     "reason": "0.24 احتمال واحد فقط"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (قرص به 8 أقسام مرقمة من 1 إلى 8) فإن احتمال النجاح ح يساوي:",
+   "source_pages": 102,
+   "options": [
+    "0.4",
+    "0.125",
+    "0.5",
+    "0.25"
+   ],
+   "correct_index": 2,
+   "answer": "0.5",
+   "explanation": "الأعداد الأولية 2، 3، 5، 7 أي 4 من 8 فـح = 4/8 = 0.5 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.4",
+     "reason": "0.25 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.125",
+     "reason": "0.4 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.25",
+     "reason": "0.125 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 فإن احتمال أن يستغرق الأمر أكثر من أربع مرات ليشير المؤشر لعدد أولي للمرة الأولى يساوي:",
+   "source_pages": 102,
+   "options": [
+    "0.9375",
+    "0.5",
+    "0.125",
+    "0.0625"
+   ],
+   "correct_index": 3,
+   "answer": "0.0625",
+   "explanation": "ل(س>4) = (0.5)^4 = 0.0625 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.9375",
+     "reason": "0.125 = 0.5³"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "0.9375 هو المتمم"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.125",
+     "reason": "0.5 هو ح"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التوقع (المتوسط) للتوزيع الهندسي يساوي:",
+   "source_pages": 102,
+   "options": [
+    "1/ح",
+    "ح",
+    "(1 − ح)/ح²",
+    "ن × ح"
+   ],
+   "correct_index": 0,
+   "answer": "1/ح",
+   "explanation": "الكتاب: المتوسط μ = 1/ح (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "ح",
+     "reason": "ح خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "(1 − ح)/ح²",
+     "reason": "هذه صيغة التباين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ن × ح",
+     "reason": "هذه صيغة ذات الحدين"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "التباين للتوزيع الهندسي يساوي:",
+   "source_pages": 102,
+   "options": [
+    "ح²",
+    "(1 − ح)/ح²",
+    "1/ح",
+    "ح(1 − ح)"
+   ],
+   "correct_index": 1,
+   "answer": "(1 − ح)/ح²",
+   "explanation": "الكتاب: التباين σ² = (1 − ح)/ح² (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "ح²",
+     "reason": "هذه صيغة تباين ذات الحدين لمرة واحدة"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/ح",
+     "reason": "ح² خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "ح(1 − ح)",
+     "reason": "هذه صيغة المتوسط"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (ح = 0.5) فإن التوقع يساوي:",
+   "source_pages": 102,
+   "options": [
+    "4",
+    "1",
+    "2",
+    "0.5"
+   ],
+   "correct_index": 2,
+   "answer": "2",
+   "explanation": "μ = 1/0.5 = 2 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "4",
+     "reason": "1 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "0.5 هو ح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.5",
+     "reason": "4 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (ح = 0.5) فإن التباين يساوي:",
+   "source_pages": 102,
+   "options": [
+    "0.5",
+    "1",
+    "4",
+    "2"
+   ],
+   "correct_index": 3,
+   "answer": "2",
+   "explanation": "σ² = (1 − 0.5)/(0.5)² = 0.5/0.25 = 2 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.5",
+     "reason": "0.5 هو ح"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "1 خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "4",
+     "reason": "4 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 3 (ح = 0.5) فإن الانحراف المعياري يساوي تقريبًا:",
+   "source_pages": 102,
+   "options": [
+    "1.414",
+    "2",
+    "1",
+    "0.707"
+   ],
+   "correct_index": 0,
+   "answer": "1.414",
+   "explanation": "σ = جذر 2 ≈ 1.414 (ص102).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "2",
+     "reason": "2 هو التباين"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1",
+     "reason": "1 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.707",
+     "reason": "0.707 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س = 3) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.008",
+    "0.032",
+    "0.8",
+    "0.16"
+   ],
+   "correct_index": 1,
+   "answer": "0.032",
+   "explanation": "ل(س=3) = 0.8(0.2)² = 0.032 (ص101، حاول أن تحل 1).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.008",
+     "reason": "0.008 = 0.2³"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "0.8 هو ح"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.16",
+     "reason": "0.16 لس = 2"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س ≤ 3) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.96",
+    "0.104",
+    "0.992",
+    "0.008"
+   ],
+   "correct_index": 2,
+   "answer": "0.992",
+   "explanation": "ل(س≤3) = 1 − (0.2)³ = 1 − 0.008 = 0.992 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.96",
+     "reason": "0.104 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.104",
+     "reason": "0.008 هو ل(س>3)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.008",
+     "reason": "0.96 هي ل(س<3)"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س < 3) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.992",
+    "0.04",
+    "0.032",
+    "0.96"
+   ],
+   "correct_index": 3,
+   "answer": "0.96",
+   "explanation": "ل(س<3) = ل(1) + ل(2) = 0.8 + 0.16 = 0.96 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.992",
+     "reason": "0.992 هي ل(س≤3)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.04",
+     "reason": "0.04 هي ل(س>2)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.032",
+     "reason": "0.032 لس = 3"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س > 2) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.04",
+    "0.96",
+    "0.008",
+    "0.2"
+   ],
+   "correct_index": 0,
+   "answer": "0.04",
+   "explanation": "ل(س>2) = (0.2)² = 0.04 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.96",
+     "reason": "0.2 = 1 − ح"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.008",
+     "reason": "0.96 هي ل(س≤2)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.2",
+     "reason": "0.008 = 0.2³"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(2 < س ≤ 4) تساوي:",
+   "source_pages": 101,
+   "options": [
+    "0.0064",
+    "0.0384",
+    "0.032",
+    "0.04"
+   ],
+   "correct_index": 1,
+   "answer": "0.0384",
+   "explanation": "ل(3) + ل(4) = 0.032 + 0.8(0.2)³ = 0.032 + 0.0064 = 0.0384 (ص101).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.0064",
+     "reason": "0.0064 لس = 4 فقط"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.032",
+     "reason": "0.032 لس = 3 فقط"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.04",
+     "reason": "0.04 لس > 2"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (1): إذا كان احتمال النجاح 0.3 فإن احتمال أن تكون المحاولة الأولى التي تحقق فيها النجاح هي الثالثة يساوي:",
+   "source_pages": 105,
+   "options": [
+    "0.189",
+    "0.343",
+    "0.147",
+    "0.027"
+   ],
+   "correct_index": 2,
+   "answer": "0.147",
+   "explanation": "(0.7)²(0.3) = 0.147 (ص105).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.189",
+     "reason": "0.189 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.343",
+     "reason": "0.343 = 0.7³"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.027",
+     "reason": "0.027 = 0.3³"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (2): إذا كان احتمال حدوث الفشل 0.8 فإن عدد المحاولات المتوقعة قبل النجاح الأول يساوي:",
+   "source_pages": 105,
+   "options": [
+    "5",
+    "1.25",
+    "0.8",
+    "4"
+   ],
+   "correct_index": 3,
+   "answer": "4",
+   "explanation": "ح = 0.2، والتوقع = (1 − ح)/ح = 0.8/0.2 = 4 (ص105).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "5",
+     "reason": "5 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1.25",
+     "reason": "1.25 = 1/0.8"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.8",
+     "reason": "0.8 هو احتمال الفشل"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (4): إذا كان احتمال النجاح 0.2 فإن احتمال أن يستغرق الأمر أكثر من أربع محاولات لرؤية النجاح الأول يساوي:",
+   "source_pages": 106,
+   "options": [
+    "0.4096",
+    "0.0016",
+    "0.5904",
+    "0.8"
+   ],
+   "correct_index": 0,
+   "answer": "0.4096",
+   "explanation": "(0.8)^4 = 0.4096 (ص106).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.0016",
+     "reason": "0.0016 = 0.2^4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.5904",
+     "reason": "0.5904 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.8",
+     "reason": "0.8 = 1 − ح"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (5): التباين لتوزيع هندسي احتمال نجاحه 0.4 يساوي:",
+   "source_pages": 106,
+   "options": [
+    "0.25",
+    "3.75",
+    "2.5",
+    "1.25"
+   ],
+   "correct_index": 1,
+   "answer": "3.75",
+   "explanation": "σ² = 0.6/0.16 = 3.75 (ص106).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.25",
+     "reason": "0.25 = 0.5²"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2.5",
+     "reason": "2.5 = 1/0.4"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1.25",
+     "reason": "1.25 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (6): إذا كان احتمال النجاح 0.25 فإن احتمال أن يحدث النجاح الأول قبل أو في المحاولة الثالثة يساوي:",
+   "source_pages": 106,
+   "options": [
+    "15/64",
+    "7/16",
+    "37/64",
+    "27/64"
+   ],
+   "correct_index": 2,
+   "answer": "37/64",
+   "explanation": "1 − (0.75)³ = 1 − 27/64 = 37/64 (ص106).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "15/64",
+     "reason": "15/64 خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "7/16",
+     "reason": "7/16 خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "27/64",
+     "reason": "27/64 هو احتمال الفشل في الثلاث"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في تمارين 4-3 (7): إذا كان احتمال النجاح 0.2 فإن احتمال أن يحدث النجاح الأول بعد 3 محاولات فاشلة يساوي:",
+   "source_pages": 106,
+   "options": [
+    "0.512",
+    "0.251",
+    "0.008",
+    "0.1024"
+   ],
+   "correct_index": 3,
+   "answer": "0.1024",
+   "explanation": "(0.8)³(0.2) = 0.1024 (ص106).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.512",
+     "reason": "0.008 = 0.2³"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.251",
+     "reason": "0.512 = 0.8³"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.008",
+     "reason": "0.251 خطأ"
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "تجربة بيرنولي تجربة لها أحد ناتجين فقط.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نص الكتاب (ص100)."
+  },
+  {
+   "id": "st3ar-u4-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في التجربة الاحتمالية الهندسية نتوقف عند أول نجاح.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الشرط الرابع (ص100)."
+  },
+  {
+   "id": "st3ar-u4-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "احتمال النجاح يتغير من محاولة إلى أخرى في التجربة الهندسية.",
+   "source_pages": 100,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الشرط الثالث: ثبات احتمال النجاح في كل محاولة (ص100)."
+  },
+  {
+   "id": "st3ar-u4-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في التوزيع الهندسي ل(س = ن) = ح (1 − ح)^(ن − 1).",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "صيغة الكتاب (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 1 احتمال ظهور الصورة عند المحاولة الرابعة يساوي 1/16.",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "(1/2)^4 = 1/16 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) = 0.24.",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.4 × 0.6 = 0.24 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 6) = 0.031104.",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.4(0.6)^5 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 احتمال النجاح ح يساوي 0.5.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "4 أعداد أولية من 8 (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التوقع في التوزيع الهندسي يساوي ح.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "التوقع = 1/ح (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "التباين في التوزيع الهندسي يساوي (1 − ح)/ح².",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "نص الكتاب (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 3 الانحراف المعياري يساوي 2.",
+   "source_pages": 102,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الانحراف = جذر 2 ≈ 1.414 لأن التباين 2 (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س > 2) = 0.04.",
+   "source_pages": 101,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "(0.2)² = 0.04 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في التوزيع الهندسي ل(س = ن) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "ح (1 − ح)^(ن − 1)"
+   ],
+   "explanation": "صيغة الكتاب (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "التوقع (المتوسط) للتوزيع الهندسي = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "1/ح"
+   ],
+   "explanation": "ص102."
+  },
+  {
+   "id": "st3ar-u4-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "التباين للتوزيع الهندسي = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "(1 − ح)/ح²"
+   ],
+   "explanation": "ص102."
+  },
+  {
+   "id": "st3ar-u4-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 1 ل(س = 4) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "1/16"
+   ],
+   "explanation": "(1/2)^4 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.24"
+   ],
+   "explanation": "0.4 × 0.6 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 قيمة ح = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "0.5"
+   ],
+   "explanation": "4/8 (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 ل(س > 4) = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "0.0625"
+   ],
+   "explanation": "(0.5)^4 (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 3 التوقع = ..........",
+   "source_pages": 102,
+   "options": [],
+   "answers": [
+    "2"
+   ],
+   "explanation": "1/0.5 (ص102)."
+  },
+  {
+   "id": "st3ar-u4-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س = 3) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.032"
+   ],
+   "explanation": "0.8(0.2)² (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فإن ل(س ≤ 3) = ..........",
+   "source_pages": 101,
+   "options": [],
+   "answers": [
+    "0.992"
+   ],
+   "explanation": "1 − 0.008 (ص101)."
+  },
+  {
+   "id": "st3ar-u4-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في تمارين 4-3 (3) التوقع لتوزيع هندسي مع احتمال نجاح 0.25 = ..........",
+   "source_pages": 105,
+   "options": [],
+   "answers": [
+    "4"
+   ],
+   "explanation": "1/0.25 (ص105)."
+  },
+  {
+   "id": "st3ar-u4-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في تمارين 4-3 (1) احتمال أن تكون المحاولة الثالثة هي أول نجاح = ..........",
+   "source_pages": 105,
+   "options": [],
+   "answers": [
+    "0.147"
+   ],
+   "explanation": "(0.7)²(0.3) (ص105)."
+  },
+  {
+   "id": "st3ar-u4-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح متى تكون التجربة العشوائية تجربة احتمالية هندسية، واكتب صيغة توزيعها الاحتمالي.",
+   "source_pages": 100,
+   "options": [],
+   "correct_answer": "تكون التجربة هندسية إذا توافرت أربعة شروط: محاولات متكررة ومستقلة، وكل محاولة لها نتيجتان متنافيتان (نجاح أو فشل)، وثبات احتمال النجاح في كل محاولة، والتوقف عند أول نجاح. وإذا كان س عدد المحاولات حتى أول نجاح فإن ل(س = ن) = ح(1 − ح)^(ن − 1) لـ ن = 1، 2، 3، …",
+   "rubric": [
+    {
+     "criterion": "المحاولات متكررة ومستقلة",
+     "points": 2
+    },
+    {
+     "criterion": "نتيجتان وثبات الاحتمال",
+     "points": 1
+    },
+    {
+     "criterion": "التوقف عند أول نجاح",
+     "points": 1
+    },
+    {
+     "criterion": "ل(س=ن) = ح(1−ح)^(ن−1)",
+     "points": 1
+    }
+   ],
+   "explanation": "الشروط الأربعة|الصيغة"
+  },
+  {
+   "id": "st3ar-u4-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "رمى أحمد قطعة نقود والنجاح هو ظهور صورة. أوجد احتمال ظهور الصورة عند المحاولة الرابعة، مع بيان التوزيع المستخدم.",
+   "source_pages": 101,
+   "options": [],
+   "correct_answer": "س يرمز لعدد المحاولات حتى أول نجاح، وس ~ هندسي(1/2). ل(س = 4) = (1/2)(1 − 1/2)³ = (1/2)(1/2)³ = 1/16.",
+   "rubric": [
+    {
+     "criterion": "هندسي(1/2)",
+     "points": 2
+    },
+    {
+     "criterion": "ل(س=4) = (1/2)(1/2)³",
+     "points": 1
+    },
+    {
+     "criterion": "1/16",
+     "points": 1
+    }
+   ],
+   "explanation": "تحديد التوزيع|التعويض|النتيجة"
+  },
+  {
+   "id": "st3ar-u4-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.4) فأوجد ل(س = 2) و ل(س = 6).",
+   "source_pages": 101,
+   "options": [],
+   "correct_answer": "ل(س = 2) = 0.4(1 − 0.4)^1 = 0.24. ول(س = 6) = 0.4(1 − 0.4)^5 = 0.4(0.6)^5 = 0.031104.",
+   "rubric": [
+    {
+     "criterion": "0.24",
+     "points": 2
+    },
+    {
+     "criterion": "0.031104",
+     "points": 1
+    }
+   ],
+   "explanation": "ل(س=2)|ل(س=6)"
+  },
+  {
+   "id": "st3ar-u4-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "يحتوي قرص دوار على ثمانية أقسام متساوية مرقمة من 1 إلى 8، فإذا أدير القرص عدة مرات فأوجد احتمال أن يستغرق الأمر أكثر من أربع مرات ليشير مؤشره لظهور عدد أولي للمرة الأولى، ثم احسب التوقع والانحراف المعياري.",
+   "source_pages": 102,
+   "options": [],
+   "correct_answer": "الأعداد الأولية 2، 3، 5، 7 أي 4 من 8 فـح = 0.5. ول(س > 4) = (1 − 0.5)^4 = 0.0625 (أي الفشل في الأربع دورات الأولى). والتوقع = 1/ح = 2، والتباين = (1 − 0.5)/(0.5)² = 2، فالانحراف المعياري = جذر 2 ≈ 1.414.",
+   "rubric": [
+    {
+     "criterion": "ح = 0.5",
+     "points": 2
+    },
+    {
+     "criterion": "0.0625",
+     "points": 1
+    },
+    {
+     "criterion": "التوقع 2 والانحراف ≈ 1.414",
+     "points": 1
+    }
+   ],
+   "explanation": "إيجاد ح|ل(س>4)|التوقع والانحراف"
+  },
+  {
+   "id": "st3ar-u4-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "إذا كان س ~ هندسي(0.8) فأوجد ل(س = 3)، ل(س ≤ 3)، ل(س < 3)، ل(س > 2)، ل(2 < س ≤ 4).",
+   "source_pages": 101,
+   "options": [],
+   "correct_answer": "ل(س=3) = 0.8(0.2)² = 0.032. ول(س≤3) = 1 − (0.2)³ = 0.992. ول(س<3) = ل(1) + ل(2) = 0.8 + 0.16 = 0.96. ول(س>2) = (0.2)² = 0.04. ول(2<س≤4) = ل(3) + ل(4) = 0.032 + 0.0064 = 0.0384.",
+   "rubric": [
+    {
+     "criterion": "0.032",
+     "points": 2
+    },
+    {
+     "criterion": "0.992",
+     "points": 1
+    },
+    {
+     "criterion": "0.96",
+     "points": 1
+    },
+    {
+     "criterion": "0.04",
+     "points": 1
+    },
+    {
+     "criterion": "0.0384",
+     "points": 1
+    }
+   ],
+   "explanation": "الخمسة مطالب"
+  },
+  {
+   "id": "st3ar-u4-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مركز خدمة العملاء احتمال أن تُحل مشكلة العميل في المكالمة الأولى 0.2. ما احتمال أن تُحل المشكلة في المكالمة الثالثة؟",
+   "source_pages": 107,
+   "options": [],
+   "correct_answer": "التوزيع هندسي بـ ح = 0.2، فـل(س = 3) = 0.2(1 − 0.2)² = 0.2(0.64) = 0.128.",
+   "rubric": [
+    {
+     "criterion": "ح = 0.2",
+     "points": 2
+    },
+    {
+     "criterion": "ل(س=3) = 0.2(0.8)²",
+     "points": 1
+    },
+    {
+     "criterion": "0.128",
+     "points": 1
+    }
+   ],
+   "explanation": "تحديد ح|التعويض"
+  },
+  {
+   "id": "st3ar-u4-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احتمال أن ينجح الفني في إصلاح الآلة من المحاولة الأولى 0.6. ما احتمال أن يتم الإصلاح بنجاح في المحاولة الثانية؟",
+   "source_pages": 109,
+   "options": [],
+   "correct_answer": "ل(س = 2) = 0.6(1 − 0.6)^1 = 0.6 × 0.4 = 0.24.",
+   "rubric": [
+    {
+     "criterion": "ح = 0.6",
+     "points": 2
+    },
+    {
+     "criterion": "0.6 × 0.4",
+     "points": 1
+    },
+    {
+     "criterion": "0.24",
+     "points": 1
+    }
+   ],
+   "explanation": "التعويض|النتيجة"
+  },
+  {
+   "id": "st3ar-u4-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "احتمال أن تحصل شركة على موافقة جهة تنظيمية من المحاولة الأولى 0.3. ما احتمال الحصول على الموافقة في المحاولة الثالثة على الأكثر؟",
+   "source_pages": 109,
+   "options": [],
+   "correct_answer": "ل(س ≤ 3) = 1 − (1 − 0.3)³ = 1 − (0.7)³ = 1 − 0.343 = 0.657.",
+   "rubric": [
+    {
+     "criterion": "ل(س≤3) = 1 − (0.7)³",
+     "points": 2
+    },
+    {
+     "criterion": "0.657",
+     "points": 1
+    }
+   ],
+   "explanation": "طريقة الحل|الحساب"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3ar-u4-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "تجربة بيرنولي هي تجربة عشوائية:",
+      "source_pages": 100,
+      "options": [
+       "لها أحد ناتجين فقط يعبر عن أحدهما بالنجاح والآخر بالفشل",
+       "لها ثلاثة نواتج",
+       "ليس لها نواتج محددة",
+       "نواتجها أعداد متصلة"
+      ],
+      "correct_index": 0,
+      "answer": "لها أحد ناتجين فقط يعبر عن أحدهما بالنجاح والآخر بالفشل",
+      "explanation": "تعريف الكتاب: تجربة عشوائية لها أحد ناتجين فقط (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "لها ثلاثة نواتج",
+        "reason": "ناتجان لا ثلاثة"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ليس لها نواتج محددة",
+        "reason": "لها نواتج"
+       },
+       {
+        "option_index": 3,
+        "option_text": "نواتجها أعداد متصلة",
+        "reason": "ليست متصلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التجربة الاحتمالية الهندسية هي:",
+      "source_pages": 100,
+      "options": [
+       "قياس زمن متصل",
+       "تكرار تجربة بيرنولي عددًا من المرات المستقلة حتى التوصل إلى أول نجاح",
+       "تكرار التجربة عددًا محددًا من المرات",
+       "سحب بطاقة من صندوق"
+      ],
+      "correct_index": 1,
+      "answer": "تكرار تجربة بيرنولي عددًا من المرات المستقلة حتى التوصل إلى أول نجاح",
+      "explanation": "تعريف الكتاب (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "قياس زمن متصل",
+        "reason": "هذا تعريف ذات الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "تكرار التجربة عددًا محددًا من المرات",
+        "reason": "ليست سحبًا واحدًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "سحب بطاقة من صندوق",
+        "reason": "ليست متصلة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من شروط التجربة الاحتمالية الهندسية:",
+      "source_pages": 100,
+      "options": [
+       "ثلاث نتائج لكل محاولة",
+       "التوقف عند أول نجاح",
+       "عدد محاولات محدد سلفًا",
+       "تغير احتمال النجاح"
+      ],
+      "correct_index": 1,
+      "answer": "التوقف عند أول نجاح",
+      "explanation": "الشرط الرابع: التوقف عند أول نجاح (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ثلاث نتائج لكل محاولة",
+        "reason": "هذا شرط ذات الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "عدد محاولات محدد سلفًا",
+        "reason": "الاحتمال ثابت"
+       },
+       {
+        "option_index": 3,
+        "option_text": "تغير احتمال النجاح",
+        "reason": "نتيجتان فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "عدد شروط التجربة الاحتمالية الهندسية المذكورة في الكتاب:",
+      "source_pages": 100,
+      "options": [
+       "5",
+       "2",
+       "4",
+       "3"
+      ],
+      "correct_index": 2,
+      "answer": "4",
+      "explanation": "الشروط: محاولات متكررة ومستقلة، نتيجتان متنافيتان، ثبات احتمال النجاح، التوقف عند أول نجاح (ص100).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "5",
+        "reason": "ليست ثلاثة"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2",
+        "reason": "ليست خمسة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "3",
+        "reason": "أكثر من اثنين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(ح) فإن ل(س = ن) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "(1 − ح)^ن",
+       "ن ق ر ح^ر",
+       "ح^ن",
+       "ح (1 − ح)^(ن − 1)"
+      ],
+      "correct_index": 3,
+      "answer": "ح (1 − ح)^(ن − 1)",
+      "explanation": "صيغة الكتاب: ل(س = ن) = ح(1 − ح)^(ن − 1) (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "(1 − ح)^ن",
+        "reason": "ناقص ح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ن ق ر ح^ر",
+        "reason": "هذه صيغة ذات الحدين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ح^ن",
+        "reason": "ح^ن خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في التوزيع الهندسي فإن ن تعبر عن:",
+      "source_pages": 101,
+      "options": [
+       "احتمال النجاح",
+       "عدد المحاولات وصولًا إلى أول نجاح",
+       "عدد مرات النجاح",
+       "عدد المحاولات الكلي المحدد"
+      ],
+      "correct_index": 1,
+      "answer": "عدد المحاولات وصولًا إلى أول نجاح",
+      "explanation": "الكتاب: ن هي عدد المحاولات وصولًا إلى أول نجاح (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "احتمال النجاح",
+        "reason": "ليست عدد مرات النجاح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "عدد مرات النجاح",
+        "reason": "لا يوجد عدد محدد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "عدد المحاولات الكلي المحدد",
+        "reason": "ح هي الاحتمال"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "رمى أحمد قطعة نقود والنجاح ظهور صورة، فإن احتمال ظهور الصورة عند المحاولة الرابعة يساوي:",
+      "source_pages": 101,
+      "options": [
+       "1/4",
+       "1/2",
+       "1/16",
+       "1/8"
+      ],
+      "correct_index": 2,
+      "answer": "1/16",
+      "explanation": "ل(س=4) = (1/2)(1/2)³ = 1/16 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/4",
+        "reason": "1/8 خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1/2",
+        "reason": "1/4 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/8",
+        "reason": "1/2 احتمال نجاح محاولة واحدة"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.6",
+       "0.24",
+       "0.4",
+       "0.16"
+      ],
+      "correct_index": 1,
+      "answer": "0.24",
+      "explanation": "ل(س=2) = 0.4(1 − 0.4)^1 = 0.24 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.6",
+        "reason": "0.4 هو ح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.4",
+        "reason": "0.16 = 0.4²"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.16",
+        "reason": "0.6 = 1 − ح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 6) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.046656",
+       "0.031104",
+       "0.24",
+       "0.01024"
+      ],
+      "correct_index": 1,
+      "answer": "0.031104",
+      "explanation": "ل(س=6) = 0.4(0.6)^5 = 0.031104 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.046656",
+        "reason": "0.24 لس = 2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.24",
+        "reason": "0.01024 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.01024",
+        "reason": "0.046656 = 0.6^5 × 0.2؟"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن مجموع ل(س=1) + ل(س=2) + ل(س=3) + ل(س=4) يساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.1296",
+       "0.24",
+       "1",
+       "0.8704"
+      ],
+      "correct_index": 3,
+      "answer": "0.8704",
+      "explanation": "من حل الكتاب: 0.4 + 0.24 + 0.144 + 0.0864 = 0.8704 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.1296",
+        "reason": "0.1296 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.24",
+        "reason": "0.24 احتمال واحد فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "المجموع ليس 1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (قرص به 8 أقسام مرقمة من 1 إلى 8) فإن احتمال النجاح ح يساوي:",
+      "source_pages": 102,
+      "options": [
+       "0.4",
+       "0.125",
+       "0.5",
+       "0.25"
+      ],
+      "correct_index": 2,
+      "answer": "0.5",
+      "explanation": "الأعداد الأولية 2، 3، 5، 7 أي 4 من 8 فـح = 4/8 = 0.5 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.4",
+        "reason": "0.25 خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.125",
+        "reason": "0.4 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.25",
+        "reason": "0.125 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 فإن احتمال أن يستغرق الأمر أكثر من أربع مرات ليشير المؤشر لعدد أولي للمرة الأولى يساوي:",
+      "source_pages": 102,
+      "options": [
+       "0.5",
+       "0.125",
+       "0.0625",
+       "0.9375"
+      ],
+      "correct_index": 2,
+      "answer": "0.0625",
+      "explanation": "ل(س>4) = (0.5)^4 = 0.0625 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "0.9375 هو المتمم"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.125",
+        "reason": "0.5 هو ح"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.9375",
+        "reason": "0.125 = 0.5³"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التوقع (المتوسط) للتوزيع الهندسي يساوي:",
+      "source_pages": 102,
+      "options": [
+       "ح",
+       "(1 − ح)/ح²",
+       "ن × ح",
+       "1/ح"
+      ],
+      "correct_index": 3,
+      "answer": "1/ح",
+      "explanation": "الكتاب: المتوسط μ = 1/ح (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ح",
+        "reason": "ح خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "(1 − ح)/ح²",
+        "reason": "هذه صيغة التباين"
+       },
+       {
+        "option_index": 2,
+        "option_text": "ن × ح",
+        "reason": "هذه صيغة ذات الحدين"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "التباين للتوزيع الهندسي يساوي:",
+      "source_pages": 102,
+      "options": [
+       "ح(1 − ح)",
+       "ح²",
+       "(1 − ح)/ح²",
+       "1/ح"
+      ],
+      "correct_index": 2,
+      "answer": "(1 − ح)/ح²",
+      "explanation": "الكتاب: التباين σ² = (1 − ح)/ح² (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "ح(1 − ح)",
+        "reason": "هذه صيغة المتوسط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "ح²",
+        "reason": "هذه صيغة تباين ذات الحدين لمرة واحدة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/ح",
+        "reason": "ح² خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (ح = 0.5) فإن التوقع يساوي:",
+      "source_pages": 102,
+      "options": [
+       "1",
+       "2",
+       "0.5",
+       "4"
+      ],
+      "correct_index": 1,
+      "answer": "2",
+      "explanation": "μ = 1/0.5 = 2 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "0.5 هو ح"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5",
+        "reason": "4 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "4",
+        "reason": "1 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (ح = 0.5) فإن التباين يساوي:",
+      "source_pages": 102,
+      "options": [
+       "0.5",
+       "1",
+       "4",
+       "2"
+      ],
+      "correct_index": 3,
+      "answer": "2",
+      "explanation": "σ² = (1 − 0.5)/(0.5)² = 0.5/0.25 = 2 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.5",
+        "reason": "0.5 هو ح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "1 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "4",
+        "reason": "4 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 3 (ح = 0.5) فإن الانحراف المعياري يساوي تقريبًا:",
+      "source_pages": 102,
+      "options": [
+       "2",
+       "1",
+       "0.707",
+       "1.414"
+      ],
+      "correct_index": 3,
+      "answer": "1.414",
+      "explanation": "σ = جذر 2 ≈ 1.414 (ص102).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2",
+        "reason": "2 هو التباين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1",
+        "reason": "1 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.707",
+        "reason": "0.707 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س = 3) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.8",
+       "0.16",
+       "0.008",
+       "0.032"
+      ],
+      "correct_index": 3,
+      "answer": "0.032",
+      "explanation": "ل(س=3) = 0.8(0.2)² = 0.032 (ص101، حاول أن تحل 1).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "0.8 هو ح"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.16",
+        "reason": "0.16 لس = 2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.008",
+        "reason": "0.008 = 0.2³"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س ≤ 3) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.104",
+       "0.992",
+       "0.008",
+       "0.96"
+      ],
+      "correct_index": 1,
+      "answer": "0.992",
+      "explanation": "ل(س≤3) = 1 − (0.2)³ = 1 − 0.008 = 0.992 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.104",
+        "reason": "0.008 هو ل(س>3)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.008",
+        "reason": "0.96 هي ل(س<3)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.96",
+        "reason": "0.104 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س < 3) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.992",
+       "0.04",
+       "0.032",
+       "0.96"
+      ],
+      "correct_index": 3,
+      "answer": "0.96",
+      "explanation": "ل(س<3) = ل(1) + ل(2) = 0.8 + 0.16 = 0.96 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.992",
+        "reason": "0.992 هي ل(س≤3)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.04",
+        "reason": "0.04 هي ل(س>2)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.032",
+        "reason": "0.032 لس = 3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س > 2) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.008",
+       "0.2",
+       "0.04",
+       "0.96"
+      ],
+      "correct_index": 2,
+      "answer": "0.04",
+      "explanation": "ل(س>2) = (0.2)² = 0.04 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.008",
+        "reason": "0.96 هي ل(س≤2)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.2",
+        "reason": "0.008 = 0.2³"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.96",
+        "reason": "0.2 = 1 − ح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(2 < س ≤ 4) تساوي:",
+      "source_pages": 101,
+      "options": [
+       "0.032",
+       "0.04",
+       "0.0064",
+       "0.0384"
+      ],
+      "correct_index": 3,
+      "answer": "0.0384",
+      "explanation": "ل(3) + ل(4) = 0.032 + 0.8(0.2)³ = 0.032 + 0.0064 = 0.0384 (ص101).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.032",
+        "reason": "0.032 لس = 3 فقط"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.04",
+        "reason": "0.04 لس > 2"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.0064",
+        "reason": "0.0064 لس = 4 فقط"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (1): إذا كان احتمال النجاح 0.3 فإن احتمال أن تكون المحاولة الأولى التي تحقق فيها النجاح هي الثالثة يساوي:",
+      "source_pages": 105,
+      "options": [
+       "0.027",
+       "0.189",
+       "0.343",
+       "0.147"
+      ],
+      "correct_index": 3,
+      "answer": "0.147",
+      "explanation": "(0.7)²(0.3) = 0.147 (ص105).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.027",
+        "reason": "0.027 = 0.3³"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.189",
+        "reason": "0.189 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.343",
+        "reason": "0.343 = 0.7³"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (2): إذا كان احتمال حدوث الفشل 0.8 فإن عدد المحاولات المتوقعة قبل النجاح الأول يساوي:",
+      "source_pages": 105,
+      "options": [
+       "4",
+       "5",
+       "1.25",
+       "0.8"
+      ],
+      "correct_index": 0,
+      "answer": "4",
+      "explanation": "ح = 0.2، والتوقع = (1 − ح)/ح = 0.8/0.2 = 4 (ص105).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "5",
+        "reason": "5 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1.25",
+        "reason": "1.25 = 1/0.8"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 هو احتمال الفشل"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (4): إذا كان احتمال النجاح 0.2 فإن احتمال أن يستغرق الأمر أكثر من أربع محاولات لرؤية النجاح الأول يساوي:",
+      "source_pages": 106,
+      "options": [
+       "0.4096",
+       "0.0016",
+       "0.5904",
+       "0.8"
+      ],
+      "correct_index": 0,
+      "answer": "0.4096",
+      "explanation": "(0.8)^4 = 0.4096 (ص106).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "0.0016",
+        "reason": "0.0016 = 0.2^4"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.5904",
+        "reason": "0.5904 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.8",
+        "reason": "0.8 = 1 − ح"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (5): التباين لتوزيع هندسي احتمال نجاحه 0.4 يساوي:",
+      "source_pages": 106,
+      "options": [
+       "2.5",
+       "1.25",
+       "0.25",
+       "3.75"
+      ],
+      "correct_index": 3,
+      "answer": "3.75",
+      "explanation": "σ² = 0.6/0.16 = 3.75 (ص106).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2.5",
+        "reason": "2.5 = 1/0.4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1.25",
+        "reason": "1.25 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.25",
+        "reason": "0.25 = 0.5²"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (6): إذا كان احتمال النجاح 0.25 فإن احتمال أن يحدث النجاح الأول قبل أو في المحاولة الثالثة يساوي:",
+      "source_pages": 106,
+      "options": [
+       "27/64",
+       "15/64",
+       "7/16",
+       "37/64"
+      ],
+      "correct_index": 3,
+      "answer": "37/64",
+      "explanation": "1 − (0.75)³ = 1 − 27/64 = 37/64 (ص106).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "27/64",
+        "reason": "27/64 هو احتمال الفشل في الثلاث"
+       },
+       {
+        "option_index": 1,
+        "option_text": "15/64",
+        "reason": "15/64 خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "7/16",
+        "reason": "7/16 خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في تمارين 4-3 (7): إذا كان احتمال النجاح 0.2 فإن احتمال أن يحدث النجاح الأول بعد 3 محاولات فاشلة يساوي:",
+      "source_pages": 106,
+      "options": [
+       "0.251",
+       "0.008",
+       "0.1024",
+       "0.512"
+      ],
+      "correct_index": 2,
+      "answer": "0.1024",
+      "explanation": "(0.8)³(0.2) = 0.1024 (ص106).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.251",
+        "reason": "0.512 = 0.8³"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.008",
+        "reason": "0.251 خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.512",
+        "reason": "0.008 = 0.2³"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "تجربة بيرنولي تجربة لها أحد ناتجين فقط.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب (ص100)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في التجربة الاحتمالية الهندسية نتوقف عند أول نجاح.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الشرط الرابع (ص100)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "احتمال النجاح يتغير من محاولة إلى أخرى في التجربة الهندسية.",
+      "source_pages": 100,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الشرط الثالث: ثبات احتمال النجاح في كل محاولة (ص100)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في التوزيع الهندسي ل(س = ن) = ح (1 − ح)^(ن − 1).",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "صيغة الكتاب (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 1 احتمال ظهور الصورة عند المحاولة الرابعة يساوي 1/16.",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "(1/2)^4 = 1/16 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) = 0.24.",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.4 × 0.6 = 0.24 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 6) = 0.031104.",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.4(0.6)^5 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 احتمال النجاح ح يساوي 0.5.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "4 أعداد أولية من 8 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التوقع في التوزيع الهندسي يساوي ح.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "التوقع = 1/ح (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "التباين في التوزيع الهندسي يساوي (1 − ح)/ح².",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "نص الكتاب (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 3 الانحراف المعياري يساوي 2.",
+      "source_pages": 102,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الانحراف = جذر 2 ≈ 1.414 لأن التباين 2 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س > 2) = 0.04.",
+      "source_pages": 101,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "(0.2)² = 0.04 (ص101)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في التوزيع الهندسي ل(س = ن) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "ح (1 − ح)^(ن − 1)"
+      ],
+      "explanation": "صيغة الكتاب (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "التوقع (المتوسط) للتوزيع الهندسي = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "1/ح"
+      ],
+      "explanation": "ص102."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "التباين للتوزيع الهندسي = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "(1 − ح)/ح²"
+      ],
+      "explanation": "ص102."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 1 ل(س = 4) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "1/16"
+      ],
+      "explanation": "(1/2)^4 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فإن ل(س = 2) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.24"
+      ],
+      "explanation": "0.4 × 0.6 (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 قيمة ح = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "0.5"
+      ],
+      "explanation": "4/8 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 ل(س > 4) = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "0.0625"
+      ],
+      "explanation": "(0.5)^4 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 3 التوقع = ..........",
+      "source_pages": 102,
+      "options": [],
+      "answers": [
+       "2"
+      ],
+      "explanation": "1/0.5 (ص102)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س = 3) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.032"
+      ],
+      "explanation": "0.8(0.2)² (ص101)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فإن ل(س ≤ 3) = ..........",
+      "source_pages": 101,
+      "options": [],
+      "answers": [
+       "0.992"
+      ],
+      "explanation": "1 − 0.008 (ص101)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3ar-u4-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3ar-u4-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في تمارين 4-3 (3) التوقع لتوزيع هندسي مع احتمال نجاح 0.25 = ..........",
+      "source_pages": 105,
+      "options": [],
+      "answers": [
+       "4"
+      ],
+      "explanation": "1/0.25 (ص105)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في تمارين 4-3 (1) احتمال أن تكون المحاولة الثالثة هي أول نجاح = ..........",
+      "source_pages": 105,
+      "options": [],
+      "answers": [
+       "0.147"
+      ],
+      "explanation": "(0.7)²(0.3) (ص105)."
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح متى تكون التجربة العشوائية تجربة احتمالية هندسية، واكتب صيغة توزيعها الاحتمالي.",
+      "source_pages": 100,
+      "options": [],
+      "correct_answer": "تكون التجربة هندسية إذا توافرت أربعة شروط: محاولات متكررة ومستقلة، وكل محاولة لها نتيجتان متنافيتان (نجاح أو فشل)، وثبات احتمال النجاح في كل محاولة، والتوقف عند أول نجاح. وإذا كان س عدد المحاولات حتى أول نجاح فإن ل(س = ن) = ح(1 − ح)^(ن − 1) لـ ن = 1، 2، 3، …",
+      "rubric": [
+       {
+        "criterion": "المحاولات متكررة ومستقلة",
+        "points": 2
+       },
+       {
+        "criterion": "نتيجتان وثبات الاحتمال",
+        "points": 1
+       },
+       {
+        "criterion": "التوقف عند أول نجاح",
+        "points": 1
+       },
+       {
+        "criterion": "ل(س=ن) = ح(1−ح)^(ن−1)",
+        "points": 1
+       }
+      ],
+      "explanation": "الشروط الأربعة|الصيغة"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "رمى أحمد قطعة نقود والنجاح هو ظهور صورة. أوجد احتمال ظهور الصورة عند المحاولة الرابعة، مع بيان التوزيع المستخدم.",
+      "source_pages": 101,
+      "options": [],
+      "correct_answer": "س يرمز لعدد المحاولات حتى أول نجاح، وس ~ هندسي(1/2). ل(س = 4) = (1/2)(1 − 1/2)³ = (1/2)(1/2)³ = 1/16.",
+      "rubric": [
+       {
+        "criterion": "هندسي(1/2)",
+        "points": 2
+       },
+       {
+        "criterion": "ل(س=4) = (1/2)(1/2)³",
+        "points": 1
+       },
+       {
+        "criterion": "1/16",
+        "points": 1
+       }
+      ],
+      "explanation": "تحديد التوزيع|التعويض|النتيجة"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.4) فأوجد ل(س = 2) و ل(س = 6).",
+      "source_pages": 101,
+      "options": [],
+      "correct_answer": "ل(س = 2) = 0.4(1 − 0.4)^1 = 0.24. ول(س = 6) = 0.4(1 − 0.4)^5 = 0.4(0.6)^5 = 0.031104.",
+      "rubric": [
+       {
+        "criterion": "0.24",
+        "points": 2
+       },
+       {
+        "criterion": "0.031104",
+        "points": 1
+       }
+      ],
+      "explanation": "ل(س=2)|ل(س=6)"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "يحتوي قرص دوار على ثمانية أقسام متساوية مرقمة من 1 إلى 8، فإذا أدير القرص عدة مرات فأوجد احتمال أن يستغرق الأمر أكثر من أربع مرات ليشير مؤشره لظهور عدد أولي للمرة الأولى، ثم احسب التوقع والانحراف المعياري.",
+      "source_pages": 102,
+      "options": [],
+      "correct_answer": "الأعداد الأولية 2، 3، 5، 7 أي 4 من 8 فـح = 0.5. ول(س > 4) = (1 − 0.5)^4 = 0.0625 (أي الفشل في الأربع دورات الأولى). والتوقع = 1/ح = 2، والتباين = (1 − 0.5)/(0.5)² = 2، فالانحراف المعياري = جذر 2 ≈ 1.414.",
+      "rubric": [
+       {
+        "criterion": "ح = 0.5",
+        "points": 2
+       },
+       {
+        "criterion": "0.0625",
+        "points": 1
+       },
+       {
+        "criterion": "التوقع 2 والانحراف ≈ 1.414",
+        "points": 1
+       }
+      ],
+      "explanation": "إيجاد ح|ل(س>4)|التوقع والانحراف"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "إذا كان س ~ هندسي(0.8) فأوجد ل(س = 3)، ل(س ≤ 3)، ل(س < 3)، ل(س > 2)، ل(2 < س ≤ 4).",
+      "source_pages": 101,
+      "options": [],
+      "correct_answer": "ل(س=3) = 0.8(0.2)² = 0.032. ول(س≤3) = 1 − (0.2)³ = 0.992. ول(س<3) = ل(1) + ل(2) = 0.8 + 0.16 = 0.96. ول(س>2) = (0.2)² = 0.04. ول(2<س≤4) = ل(3) + ل(4) = 0.032 + 0.0064 = 0.0384.",
+      "rubric": [
+       {
+        "criterion": "0.032",
+        "points": 2
+       },
+       {
+        "criterion": "0.992",
+        "points": 1
+       },
+       {
+        "criterion": "0.96",
+        "points": 1
+       },
+       {
+        "criterion": "0.04",
+        "points": 1
+       },
+       {
+        "criterion": "0.0384",
+        "points": 1
+       }
+      ],
+      "explanation": "الخمسة مطالب"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مركز خدمة العملاء احتمال أن تُحل مشكلة العميل في المكالمة الأولى 0.2. ما احتمال أن تُحل المشكلة في المكالمة الثالثة؟",
+      "source_pages": 107,
+      "options": [],
+      "correct_answer": "التوزيع هندسي بـ ح = 0.2، فـل(س = 3) = 0.2(1 − 0.2)² = 0.2(0.64) = 0.128.",
+      "rubric": [
+       {
+        "criterion": "ح = 0.2",
+        "points": 2
+       },
+       {
+        "criterion": "ل(س=3) = 0.2(0.8)²",
+        "points": 1
+       },
+       {
+        "criterion": "0.128",
+        "points": 1
+       }
+      ],
+      "explanation": "تحديد ح|التعويض"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احتمال أن ينجح الفني في إصلاح الآلة من المحاولة الأولى 0.6. ما احتمال أن يتم الإصلاح بنجاح في المحاولة الثانية؟",
+      "source_pages": 109,
+      "options": [],
+      "correct_answer": "ل(س = 2) = 0.6(1 − 0.6)^1 = 0.6 × 0.4 = 0.24.",
+      "rubric": [
+       {
+        "criterion": "ح = 0.6",
+        "points": 2
+       },
+       {
+        "criterion": "0.6 × 0.4",
+        "points": 1
+       },
+       {
+        "criterion": "0.24",
+        "points": 1
+       }
+      ],
+      "explanation": "التعويض|النتيجة"
+     }
+    },
+    {
+     "question_id": "st3ar-u4-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "st3ar-u4-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "احتمال أن تحصل شركة على موافقة جهة تنظيمية من المحاولة الأولى 0.3. ما احتمال الحصول على الموافقة في المحاولة الثالثة على الأكثر؟",
+      "source_pages": 109,
+      "options": [],
+      "correct_answer": "ل(س ≤ 3) = 1 − (1 − 0.3)³ = 1 − (0.7)³ = 1 − 0.343 = 0.657.",
+      "rubric": [
+       {
+        "criterion": "ل(س≤3) = 1 − (0.7)³",
+        "points": 2
+       },
+       {
+        "criterion": "0.657",
+        "points": 1
+       }
+      ],
+      "explanation": "طريقة الحل|الحساب"
+     }
+    }
+   ]
+  }
+ ]
+}
