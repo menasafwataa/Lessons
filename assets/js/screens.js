@@ -856,6 +856,14 @@
           '<span>كل درس سيصدر له فيديو شرح على قناتنا على يوتيوب، ويُحمَّل على الهاتف مرة واحدة ويُشاهد دون إنترنت. الدرس جاهز بأسئلته وامتحاناته حتى نزول الفيديو.</span></div>') +
       '</article>' +
 
+      /* المفردات — جدول بدل السرد */
+      ((l.vocab && l.vocab.length)
+        ? '<article class="card block vocab-block">' +
+          '<div class="block-h"><span class="bh-ico">📒</span><b>المفردات</b>' +
+          '<span class="bh-tag">' + DR.arNum(l.vocab.length) + ' كلمة</span></div>' +
+          DR.vocabTable(l.vocab) +
+          '</article>'
+        : '') +
       /* أهداف الدرس */
       (l.objectives.length
         ? '<article class="card block"><div class="block-h"><span class="bh-ico">🎯</span><b>ماذا ستتعلم في الدرس؟</b></div>' +

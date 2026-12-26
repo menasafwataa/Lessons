@@ -457,6 +457,40 @@
     return html;
   };
 
+  /* جدول المفردات — مكوّن واحد لكل الدروس.
+     rows: [{word, meaning, pronunciation, antonym, singular, plural}]
+     الأعمدة بتظهر لو فيها بيانات فعلية بس؛ مفيش خانة بتتألف. */
+  DR.vocabTable = function (rows, opts) {
+    if (!Array.isArray(rows) || !rows.length) return '';
+    const o = opts || {};
+    const cols = [
+      { key: 'word', label: o.wordLabel || 'الكلمة' },
+      { key: 'meaning', label: o.meaningLabel || 'المعنى' },
+      { key: 'pronunciation', label: 'النطق' },
+      { key: 'antonym', label: 'المضاد' },
+      { key: 'singular', label: 'المفرد' },
+      { key: 'plural', label: 'الجمع' }
+    ].filter(function (c) {
+      if (c.key === 'word' || c.key === 'meaning') return true;
+      return rows.some(function (r) { return r && r[c.key]; });
+    });
+    let html = '<div class="vocab-wrap"><table class="vocab-table" dir="rtl"><thead><tr>';
+    cols.forEach(function (c) { html += '<th>' + esc(c.label) + '</th>'; });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      if (!r || !r.word) return;
+      html += '<tr>';
+      cols.forEach(function (c) {
+        const v = r[c.key];
+        const latin = c.key === 'word' || c.key === 'pronunciation' || c.key === 'plural' && DR.isLatinText(v);
+        html += '<td' + (latin ? ' dir="ltr" class="lat"' : ' dir="auto"') + '>' + (v ? esc(String(v)) : '—') + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  };
+
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '').replace(/\?.*$/, '');
     const parts = raw.split('/').filter(Boolean);

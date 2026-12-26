@@ -333,6 +333,7 @@
             page: firstBookPage(l.page_book),
             pageBook: l.page_book || '',
             objectives: l.objectives || [],
+            vocab: l.vocab || [],
             hasExplanation: !!l.has_explanation,   // فيه شرح مكتوب؟ (شاشة الشرح قبل الأسئلة)
             explanation: [],                        // أقسام الشرح — بتتحمّل مع ملف الدرس
             ready: !!l.content_ready,
@@ -638,6 +639,7 @@
     if (json.video_id) lesson.video_id = json.video_id;
     if (json.download) lesson.download = json.download;
     const questionsById = C.questionsById;
+    if (Array.isArray(json.vocab)) lesson.vocab = json.vocab;
     lesson.explanation = normExplanation(json.explanation);
     lesson.hasExplanation = lesson.explanation.length > 0;
     lesson.questions = (json.questions || []).map(function (q) {
