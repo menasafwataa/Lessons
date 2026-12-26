@@ -1,0 +1,147 @@
+/* ============================================================
+   هوية «دفتر ومدرسة» — نيلي غامق + نعناعي + أصفر دافي
+   شكل بس: مفيش أي تغيير في المحتوى أو الحسابات.
+   ============================================================ */
+:root {
+  --bg: #fbf8f2;            /* ورق دافي مش رمادي بارد */
+  --card: #ffffff;
+  --ink: #1b1a3a;
+  --ink-2: #3a3866;
+  --muted: #6f6d90;
+  --line: #eee6d9;
+  --primary: #312e81;       /* نيلي غامق */
+  --primary-2: #4f46e5;
+  --primary-soft: #ecebff;
+  --accent: #f6b93b;        /* أصفر دافي */
+  --ok: #10b981;            /* نعناعي */
+  --ok-soft: #e3fbf3;
+  --bad: #e05656;
+  --bad-soft: #fdeeee;
+  --radius: 26px;
+  --shadow: 0 14px 34px rgba(49, 46, 129, .10);
+  --shadow-sm: 0 4px 14px rgba(49, 46, 129, .07);
+  --paper-line: #efe7d8;
+}
+
+body { background: var(--bg); }
+
+/* خط الورق: سطر رقيق تحت كل قسم كأنه دفتر */
+.screen { background:
+  repeating-linear-gradient(to bottom, transparent 0 33px, rgba(49,46,129,.035) 33px 34px);
+}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar {
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 60%, #4f46e5 100%) !important;
+  color: #fff !important;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 26px rgba(49,46,129,.22);
+}
+.topbar * { color: #fff !important; }
+.topbar .tb-sub, .topbar .tb-title small { color: rgba(255,255,255,.78) !important; }
+
+/* ---------- الكروت ---------- */
+.card, .block {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--card) !important;
+}
+
+/* ---------- الأرقام بطلة الشاشة ---------- */
+.hero-nums, .stats-row { display: flex; gap: 10px; margin: 14px 0; }
+.stat-big {
+  flex: 1; text-align: center; padding: 16px 10px;
+  border-radius: 22px; background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.stat-big b {
+  display: block; font-size: 30px; line-height: 1.1; font-weight: 800;
+  color: var(--primary); letter-spacing: -.5px;
+}
+.stat-big span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.stat-big.mint b { color: var(--ok); }
+.stat-big.amber b { color: #b47407; }
+
+/* ---------- بطاقات الصفوف ---------- */
+.grade-tile, .tile {
+  border-radius: 24px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: #fff !important;
+  position: relative;
+  overflow: hidden;
+}
+.grade-tile::before, .tile::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0;
+  width: 6px; background: var(--c, var(--primary-2)); opacity: .9;
+}
+.grade-tile b, .tile b { font-size: 17px; color: var(--ink); }
+.grade-tile span, .tile span { color: var(--muted); }
+.grade-tile.cur { border-color: var(--primary-2) !important; box-shadow: 0 10px 24px rgba(79,70,229,.16) !important; }
+
+/* ---------- الأزرار ---------- */
+.btn {
+  border-radius: 999px !important;
+  padding: 14px 22px !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, #4338ca, #4f46e5) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(67,56,202,.28) !important;
+}
+.btn-ghost {
+  background: #fff !important; color: var(--primary) !important;
+  border: 1.5px solid var(--line) !important; box-shadow: none !important;
+}
+.btn-ok { background: linear-gradient(135deg, #0ea97a, #10b981) !important; box-shadow: 0 10px 22px rgba(16,185,129,.28) !important; }
+
+/* ---------- هيرو الدرس ---------- */
+.lesson-hero {
+  border-radius: 28px !important;
+  background: linear-gradient(150deg, #ffffff 0%, #f3f1ff 100%) !important;
+  border: 1px solid #e6e2ff !important;
+  box-shadow: var(--shadow) !important;
+  padding: 18px !important;
+}
+.lesson-hero h1 { font-size: 24px !important; line-height: 1.35 !important; }
+.lh-pill {
+  background: #fff !important; border: 1px solid #e6e2ff !important;
+  color: var(--primary) !important; border-radius: 999px !important;
+  padding: 6px 12px !important; font-weight: 700 !important;
+}
+.lh-prog { margin-top: 12px; }
+
+/* ---------- شريط التقدّم ---------- */
+.bar, .progress, .pbar { border-radius: 999px !important; background: #eee9ff !important; }
+.bar > i, .progress > i, .pbar > i {
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+
+/* ---------- خيارات الأسئلة ---------- */
+.opt, .q-opt, .answer {
+  border-radius: 20px !important;
+  border: 1.5px solid var(--line) !important;
+  background: #fff !important;
+  padding: 14px 16px !important;
+  font-size: 16px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.opt.sel, .q-opt.sel { border-color: var(--primary-2) !important; background: #f4f3ff !important; }
+.opt.ok, .q-opt.ok { border-color: var(--ok) !important; background: var(--ok-soft) !important; }
+.opt.bad, .q-opt.bad { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
+
+/* ---------- شرائح المستويات ---------- */
+.dot, .dots i { border-radius: 999px !important; }
+.meta-chip {
+  border-radius: 999px !important; background: #fff6e2 !important;
+  border: 1px solid #f7e2b6 !important; color: #8a5a05 !important;
+  padding: 6px 12px !important; font-weight: 700 !important;
+}
+
+/* ---------- عناوين الأقسام ---------- */
+.block-h b { font-size: 17px !important; color: var(--primary) !important; }
+.block-h .bh-ico { background: var(--ok-soft) !important; border-radius: 14px !important; }
