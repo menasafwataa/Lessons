@@ -872,6 +872,8 @@
         || (!opts.length && type !== 'true_false' && type !== 'tf'));
       if (isOpen) {
         // سؤال مقالي: بيتحسب لو الورقة محددة درجته (marks) — الطالب يقارن إجابته بالنموذج ويقدّر درجته بنفسه
+        const bankEssay = (q.id && C.questionsById && C.questionsById[q.id]) || null;
+        if (!q.table && bankEssay && bankEssay.table) q = Object.assign({}, q, { table: bankEssay.table });
         const essayMarks = Number(q.marks);
         const modelAnswer = String(q.correct_answer || q.answer || '');
         essays.push({
@@ -900,6 +902,10 @@
           correct_index: ci,
           correct_answer: ['صح', 'غلط'][ci]
         });
+      }
+      // جدول السؤال ممكن يكون في بنك الدرس بس (نسخة الامتحان مش شايلة الحقل) — بنجيبه من البنك
+      if (!base.table && base.id && C.questionsById && C.questionsById[base.id] && C.questionsById[base.id].table) {
+        base = Object.assign({}, base, { table: C.questionsById[base.id].table });
       }
       const norm = normQuestion(base, '', '', '', examId + '-q' + no);
       const itemMarks = Number(q.marks);
