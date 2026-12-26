@@ -4,7 +4,7 @@ TASH=re.compile(r'[\u064B-\u0652\u0670\u0640]')
 AR_DIGITS=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
 def norm(s):
     t=TASH.sub('',str(s or '')).translate(AR_DIGITS).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ٱ','ا').replace('ى','ي').replace('ة','ه')
-    t=re.sub(r'[«»،,:;.!؟?…"\'’‘“”]',' ',t); t=re.sub(r'(?<=\d),(?=\d{3}\b)','',t)
+    t=re.sub(r'[«»،,:;.!؟?…"“”]',' ',t)  # الفاصلة العليا ' و ’ مش بتتشال: P(A'|B) ≠ P(A|B); t=re.sub(r'(?<=\d),(?=\d{3}\b)','',t)
     return re.sub(r'\s+',' ',t).strip().lower()
 def ans_text(q):
     a=q.get('answer')
