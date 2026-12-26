@@ -684,10 +684,10 @@
           (e.answerNote ? '<span class="past-note">الإجابات مراجَعة وغير منشورة من الوزارة</span>' : '');
         return openable
           ? '<a class="lesson-row past-row" href="' + href + '">' +
-            '<span class="lr-t"><b>' + esc(shownTitle) + '</b>' + meta + '</span>' +
+            '<span class="lr-t"><b dir="' + (DR.isLatinText(shownTitle) ? 'ltr' : 'auto') + '"' + (DR.isLatinText(shownTitle) ? ' class="lat-num"' : '') + '>' + esc(shownTitle) + '</b>' + meta + '</span>' +
             '<span class="lr-dots">' + DR.icon('play') + '</span></a>'
           : '<div class="lesson-row past-row">' +
-            '<span class="lr-t"><b>' + esc(shownTitle) + '</b>' + meta + '</span>' +
+            '<span class="lr-t"><b dir="' + (DR.isLatinText(shownTitle) ? 'ltr' : 'auto') + '"' + (DR.isLatinText(shownTitle) ? ' class="lat-num"' : '') + '>' + esc(shownTitle) + '</b>' + meta + '</span>' +
             '<span class="soon-chip">قريبًا</span></div>';
       }
       html += pastSection(pastReal, 'امتحانات سابقة', '📄', '');

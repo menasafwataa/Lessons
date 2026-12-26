@@ -873,6 +873,7 @@
         const modelAnswer = String(q.correct_answer || q.answer || '');
         essays.push({
           no: no,
+          page: (typeof q.book_page === 'number') ? q.book_page : ((typeof q.page === 'number') ? q.page : null),
           text: q.question || q.text || '',
           modelAnswer: modelAnswer,
           rubric: normalizeRubric(q.rubric),

@@ -146,8 +146,8 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      '<div class="qt-meta"><b dir="auto">' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
-      '<span>مقالي · سؤال ' + number + ' من ' + total + '</span></div>' +
+      '<div class="qt-meta"><b dir="auto"' + (DR.isLatinText(lesson ? lesson.title : (Q.exam ? Q.exam.title : '')) ? ' class="lat-num"' : '') + '>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
+      '<span>مقالي · سؤال ' + number + ' من ' + total + (essay.page ? ' · صفحة ' + DR.arNum(essay.page) : '') + '</span></div>' +
       '<span class="qt-score">' + (isExam ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100)
         : (Q.mode === 'pastexam' ? Q.score + ' من ' + ((Q.exam && Q.exam.totalScore) || '—')
         : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'بنك الأسئلة'))) + '</span>' +
@@ -208,8 +208,8 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      '<div class="qt-meta"><b dir="auto">' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
-      '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + '</span></div>' +
+      '<div class="qt-meta"><b dir="auto"' + (DR.isLatinText(lesson ? lesson.title : (Q.exam ? Q.exam.title : '')) ? ' class="lat-num"' : '') + '>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
+      '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + ((q && q.page) ? ' · صفحة ' + DR.arNum(q.page) : '') + '</span></div>' +
       (isExam && Q.endsAt
         ? '<span class="qt-timer" id="qTimer">' + DR.arNum(remaining()) + '</span>'
         : '<span class="qt-score">' + ((isExam || Q.mode === 'pastexam')
