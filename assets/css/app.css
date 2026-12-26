@@ -1347,3 +1347,18 @@ body { font-size: 16px; }
 .q-table th, .q-table td { border: 1px solid rgba(15,23,42,.18); padding: 7px 9px; text-align: center; vertical-align: middle; line-height: 1.5; white-space: nowrap; }
 .q-table th { background: rgba(99,102,241,.10); font-weight: 700; }
 .q-table tbody tr:nth-child(even) td { background: rgba(15,23,42,.03); }
+
+/* جداول عريضة (٥ أعمدة أو أكتر): تصغير تدريجي لحد ما تدخل في ٣٦٠px من غير سكرول */
+@media (max-width: 430px) {
+  .q-table--wide { font-size: 11px; }
+  .q-table--wide th, .q-table--wide td { padding: 4px 5px; }
+}
+@media (max-width: 385px) {
+  .q-table--wide { font-size: 9.8px; }
+  .q-table--wide th, .q-table--wide td { padding: 2px 3px; line-height: 1.35; }
+}
+/* لو الجدول لسه فايض: ظل واضح على الحرف + سكرول رفيع مقصود */
+.q-table-wrap--wide { position: relative; scrollbar-width: thin; }
+.q-table-wrap--wide { box-shadow: inset -14px 0 12px -12px rgba(15,23,42,.45), inset 14px 0 12px -12px rgba(15,23,42,.45); }
+.q-table-wrap--wide::-webkit-scrollbar { height: 6px; }
+.q-table-wrap--wide::-webkit-scrollbar-thumb { background: rgba(15,23,42,.35); border-radius: 3px; }

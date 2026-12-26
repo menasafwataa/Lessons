@@ -439,7 +439,8 @@
     const flat = headers.concat([].concat.apply([], rows.map(function (r) { return Array.isArray(r) ? r : [r]; })));
     const latin = flat.some(function (c) { return DR.isLatinText(c); }) && !flat.some(function (c) { return /[\u0600-\u06FF]/.test(String(c == null ? '' : c)); });
     const cols = Math.max(headers.length, rows.reduce(function (m, r) { return Math.max(m, Array.isArray(r) ? r.length : 1); }, 0));
-    let html = '<div class="q-table-wrap"><table class="q-table" dir="' + (latin ? 'ltr' : 'rtl') + '">';
+    const wide = cols >= 5 ? ' q-table--wide' : '';
+    let html = '<div class="q-table-wrap' + (wide ? ' q-table-wrap--wide' : '') + '"><table class="q-table' + wide + '" dir="' + (latin ? 'ltr' : 'rtl') + '">';
     if (headers.length) {
       html += '<thead><tr>';
       for (let i = 0; i < cols; i++) html += '<th>' + DR.mathHtml(String(headers[i] == null ? '' : headers[i])) + '</th>';
