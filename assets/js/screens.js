@@ -104,7 +104,9 @@
         let subs = 0, lessons = 0, qs = 0;
         allGradesOfCountry.forEach(function (g) {
           (g.subjects || []).forEach(function (x) {
-            subs += 1; lessons += (x.lessons || 0); qs += (x.questions || 0);
+            subs += 1;
+            var st2 = x.stats || {};
+            lessons += (st2.lessons || 0); qs += (st2.questions || 0);
           });
         });
         return '<div class="hero-big">' +
