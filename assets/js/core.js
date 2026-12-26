@@ -429,6 +429,33 @@
     list.forEach(function (n) { n.nodeValue = DR.arNum(n.nodeValue); });
   };
 
+  /* جدول السؤال: {headers:[...], rows:[[...]]} — بيتحول لجدول HTML حقيقي.
+     الاتجاه: لو الخلايا لاتينية بحتة → LTR، وإلا RTL. الخلايا الناقصة بتتكمّل فاضية. */
+  DR.tableHtml = function (t) {
+    if (!t || typeof t !== 'object') return '';
+    const headers = Array.isArray(t.headers) ? t.headers : [];
+    const rows = Array.isArray(t.rows) ? t.rows : [];
+    if (!headers.length && !rows.length) return '';
+    const flat = headers.concat([].concat.apply([], rows.map(function (r) { return Array.isArray(r) ? r : [r]; })));
+    const latin = flat.some(function (c) { return DR.isLatinText(c); }) && !flat.some(function (c) { return /[\u0600-\u06FF]/.test(String(c == null ? '' : c)); });
+    const cols = Math.max(headers.length, rows.reduce(function (m, r) { return Math.max(m, Array.isArray(r) ? r.length : 1); }, 0));
+    let html = '<div class="q-table-wrap"><table class="q-table" dir="' + (latin ? 'ltr' : 'rtl') + '">';
+    if (headers.length) {
+      html += '<thead><tr>';
+      for (let i = 0; i < cols; i++) html += '<th>' + DR.mathHtml(String(headers[i] == null ? '' : headers[i])) + '</th>';
+      html += '</tr></thead>';
+    }
+    html += '<tbody>';
+    rows.forEach(function (r) {
+      const cells = Array.isArray(r) ? r : [r];
+      html += '<tr>';
+      for (let i = 0; i < cols; i++) html += '<td>' + DR.mathHtml(String(cells[i] == null ? '' : cells[i])) + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  };
+
   DR.route = function () {
     const raw = (location.hash || '').replace(/^#/, '').replace(/\?.*$/, '');
     const parts = raw.split('/').filter(Boolean);

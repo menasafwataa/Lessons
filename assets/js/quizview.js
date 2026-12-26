@@ -156,7 +156,8 @@
       '<span class="qdiff">' + (selfGraded
         ? 'سؤال مقالي · ' + essay.marks + ' درجة — تقارن إجابتك بالنموذج وتقدّر درجتك'
         : 'سؤال مقالي · خارج الدرجة الآلية') + '</span>' +
-      '<h2 class="qtext" dir="auto">' + DR.mathHtml(essay.text) + '</h2>';
+      '<h2 class="qtext" dir="auto">' + DR.mathHtml(essay.text) + '</h2>' +
+      (essay.table ? DR.tableHtml(essay.table) : '');
 
     if (!essay.submitted) {
       html += '<div class="essay-answer-form">' +
@@ -230,7 +231,8 @@
           '<img class="qimg" src="' + esc(q.image) + '" alt="صورة السؤال" decoding="async" loading="eager"></button>' +
           '<span class="qimg-hint">' + DR.icon('zoom') + ' اضغط على الصورة للتكبير</span>'
         : '') +
-      '<h2 class="qtext" dir="auto">' + DR.mathHtml(q.text) + '</h2>';
+      '<h2 class="qtext" dir="auto">' + DR.mathHtml(q.text) + '</h2>' +
+      (q.table ? DR.tableHtml(q.table) : '');
 
     if (q.type === 'fill') {
       // «أكمل»: خانة كتابة بدل الاختيارات
