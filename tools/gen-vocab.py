@@ -12,6 +12,14 @@
 """
 import json, glob, re, sys, os
 
+LEX = {}
+try:
+    LEX = json.load(open(os.path.join(os.path.dirname(__file__), 'vocab-lexicon.json'), encoding='utf-8'))
+except Exception:
+    LEX = {}
+PRON = LEX.get('pron') or {}
+AR = LEX.get('ar') or {}
+
 PAT = re.compile(r'(?:ماذا|ما)\s+معنى\s+(.+?)\s*[؟?]?\s*$')
 
 def pairs(lesson):
@@ -34,7 +42,16 @@ def pairs(lesson):
         if k in seen:
             continue
         seen.add(k)
-        out.append({'word': word, 'meaning': ans.strip()})
+        row = {'word': word, 'meaning': ans.strip()}
+        pr = PRON.get(word.strip().lower())
+        if pr:
+            row['pronunciation'] = pr
+        ar = AR.get(word.strip())
+        if ar:
+            for f in ('singular', 'plural', 'antonym'):
+                if ar.get(f):
+                    row[f] = ar[f]
+        out.append(row)
     return out
 
 def main():
