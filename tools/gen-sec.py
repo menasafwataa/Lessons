@@ -19,7 +19,7 @@ SUBJECT_DIRS = {
     'french-first': 'اللغة الفرنسية', 'french-first-story': 'اللغة الفرنسية — القصة', 'french-second': 'اللغة الفرنسية — لغة ثانية',
     'math': 'الرياضيات', 'math-en': 'Mathematics', 'integrated-science': 'العلوم المتكاملة', 'integrated-science-en': 'Integrated Science',
     'pure-math-en': 'Pure Mathematics', 'general-math-en': 'General Mathematics', 'applied-math-en': 'Applied Mathematics',
-    'physics-en': 'Physics', 'chemistry-en': 'Chemistry', 'biology-en': 'Biology', 'statistics-en': 'Statistics',
+    'physics-en': 'Physics', 'chemistry-en': 'Chemistry', 'biology-en': 'Biology', 'statistics-en': 'Statistics', 'statistics-fr': 'Statistique',
     'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء', 'statistics': 'الإحصاء',
     'pure-math': 'الرياضيات البحتة', 'applied-math': 'الرياضيات التطبيقية',
     'history': 'التاريخ', 'geography': 'جغرافيا التنمية', 'political-geography': 'الجغرافيا السياسية',
@@ -58,6 +58,8 @@ def build(src, subject):
         base = {'id': qid, 'type': q['t'], 'difficulty': diff,
                 'difficulty_label': DIFF[diff], 'origin': 'book',
                 'question': q['q'], 'source_pages': q['p']}
+        if q.get('table'):
+            base['table'] = q['table']
         if q['t'] == 'mcq':
             _o, _a = _rotate_options(qid, q['o'], q['a'])
             base['options'] = _o

@@ -114,6 +114,7 @@ const SUBJECT_META = {
   'chemistry-en': 'Chemistry',
   'biology-en': 'Biology',
   'statistics-en': 'Statistics',
+  'statistics-fr': 'Statistique',
   history: 'التاريخ',
   geography: 'جغرافيا التنمية',
   'political-geography': 'الجغرافيا السياسية',

@@ -1,0 +1,4745 @@
+{
+ "id": "st3fr-u3-l3",
+ "unit": "st3fr-u3",
+ "order": 3,
+ "type": "درس",
+ "title": "الاحتمال الشرطي (Probabilité conditionnelle)",
+ "concept": "الاحتمال الشرطي وخواصه وقاعدة الضرب والتطبيقات",
+ "objectives": [
+  "يعرف الاحتمال الشرطي ويكتب تعريفه",
+  "يستخدم خواص الاحتمال الشرطي وملاحظاته",
+  "يحسب احتمالًا شرطيًا من جدول تكراري",
+  "يستخدم قاعدة الضرب في السحب بدون إحلال",
+  "يحل مسائل حياتية بالاحتمال الشرطي"
+ ],
+ "content_ready": true,
+ "question_count": 60,
+ "exam_count": 6,
+ "file": "eg/sec3/statistics-fr/term1/st3fr-u3-l3.json",
+ "page_book": "68-72",
+ "source_pages": [
+  68,
+  69,
+  70,
+  71,
+  72
+ ],
+ "explanation": [
+  {
+   "heading": "ماذا نتعلم في هذا الدرس؟",
+   "page": 68,
+   "body": "حتى الآن حسبنا احتمال الحدث من فضاء الإمكانيات كله. لكن ماذا لو عرفنا أن حدثًا آخر قد تحقق؟ هل يتغير الاحتمال؟ في هذا الدرس نتعلم الاحتمال الشرطي: معناه، وتعريفه، وخواصه، وكيف نحسب به احتمالات السحب بدون إحلال والجداول الحياتية."
+  },
+  {
+   "heading": "تذكير: المتنافي والمتوافق",
+   "page": 68,
+   "body": "الحدثان المتنافيان هما الحدثان اللذان لا يتحققان معًا لأن تقاطعهما المجموعة الخالية z، ومنه P(A ∩ B) = 0 و P(A ∪ B) = P(A) + P(B). والحدثان المتوافقان بينهما عناصر مشتركة، ومنه P(A ∪ B) = P(A) + P(B) − P(A ∩ B). ومن النتائج المستخدمة: P(A') = 1 − P(A)، و P(A − B) = P(A) − P(A ∩ B)، و P(A ∩ B') = P(A − B)، و P(A' ∩ B) = P(B − A) = P(B) − P(A ∩ B)."
+  },
+  {
+   "heading": "تعريف الاحتمال الشرطي",
+   "page": 69,
+   "body": "إذا كان A و B حدثين من الفضاء U فإن احتمال تحقق A بشرط تحقق B يُكتب P(A | B) ويعرَّف بـ P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0. وفي مثال المقدمة: نرد، A = {1;2;3} و B = {2;4;6}؛ فـ P(A) = 1/2، لكن بشرط أن العدد زوجي يصبح الفضاء B والحدث A ∩ B = {2}، فيكون P(A | B) = (1/6) ÷ (1/2) = 1/3. أي أن الفضاء يتغير بتغير الشرط.",
+   "table": {
+    "headers": [
+     "الحدث",
+     "العناصر",
+     "card"
+    ],
+    "rows": [
+     [
+      "A (أقل من 4)",
+      "1، 2، 3",
+      "3"
+     ],
+     [
+      "B (عدد زوجي)",
+      "2، 4، 6",
+      "3"
+     ],
+     [
+      "A ∩ B",
+      "2",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "خواص الاحتمال الشرطي وملاحظاته",
+   "page": 69,
+   "body": "للاحتمال الشرطي خواص الاحتمال العادي: 0 ≤ P(A | B) ≤ 1، و P(U | B) = 1، وإذا كان A1 ∩ A2 = z فإن P[(A1 ∪ A2) | B] = P(A1 | B) + P(A2 | B). ومن الملاحظات المهمة: P(A | B) قد تختلف عن P(B | A)، و P(A' | B) = 1 − P(A | B)، و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0."
+  },
+  {
+   "heading": "أمثلة: 14 و15 وحاول 1 و2",
+   "page": 70,
+   "body": "مثال 14: احتمال الحصول على 2 بشرط أن العدد زوجي = (1/6) ÷ (1/2) = 1/3. و«حاول أن تحل 1»: نرد مرتين، الأزواج التي فرقها المطلق 2 هي ثمانية، ومنها ستة رميتها الأولى لا تزيد على 4، فالاحتمال = 6/8 = 3/4. ومثال 15: P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8، فيكون P(A ∩ B) = 0.8 × 0.45 = 0.36، و P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69، و P(A | B) = 0.36 ÷ 0.6 = 0.6، و P(B' | A) = (0.45 − 0.36) ÷ 0.45 = 0.2. و«حاول أن تحل 2»: P(A) = 0.7 و P(B) = 0.25 و P(A − B) = 0.45، فيكون P(A ∩ B) = 0.25 و P(A | B) = 1 و P(B | A) = 5/14 و P(A' | B) = 0.",
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "تطبيقات: جدول الحياة والسحب بدون إحلال",
+   "page": 71,
+   "body": "مثال 16: جدول 2000 شخص (800 رجل يحمل نظارة و600 لا، و400 امرأة تحمل نظارة و200 لا)، فـ P(امرأة ∩ نظارة) = 400/2000 = 1/5، و P(نظارة) = 1200/2000 = 3/5، و P(امرأة | نظارة) = 1/3. ومثال 17: صندوق به 10 بيضاء و15 حمراء، سحبان متتاليان بدون إحلال، فاحتمال أن تكون الكرتان بيضاوين = (10/25) × (9/24) = 3/20، وللحمراوين (15/25) × (14/24) = 7/20. ومثال 18: 100 طالب، 60 إنجليزي و50 فرنسي و35 الاثنان، فاحتمال إحدى اللغتين على الأقل = 0.75.",
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "ما تعلمناه",
+   "page": 72,
+   "body": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0، والشرط يغير الفضاء. وللاحتمال الشرطي خواص الاحتمال: 0 ≤ P(A | B) ≤ 1 و P(U | B) = 1 والجمع للمتنافيين. و P(A | B) قد تختلف عن P(B | A)، و P(A' | B) = 1 − P(A | B)، وقاعدة الضرب P(A ∩ B) = P(A | B) × P(B) = P(B | A) × P(A). وبها نحسب احتمالات السحب المتتالي بدون إحلال، والاحتمالات الشرطية من الجداول."
+  }
+ ],
+ "questions": [
+  {
+   "id": "st3fr-u3-l3-q01",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان الحدثان A و B متوافقين فإن:",
+   "source_pages": 68,
+   "options": [
+    "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+    "P(A ∪ B) = P(A) + P(B)",
+    "P(A ∪ B) = P(A) × P(B)",
+    "P(A ∪ B) = 1"
+   ],
+   "correct_index": 0,
+   "answer": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+   "explanation": "الكتاب (ص68).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A ∪ B) = P(A) + P(B)",
+     "reason": "ليس بالضرورة 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A ∪ B) = P(A) × P(B)",
+     "reason": "هذه حالة المتنافيين"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A ∪ B) = 1",
+     "reason": "الضرب ليس قانون اتحاد"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q02",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(A ∩ B') يساوي:",
+   "source_pages": 68,
+   "options": [
+    "P(A) × P(B)",
+    "P(A) − P(A ∩ B)",
+    "P(A) + P(B)",
+    "P(B) − P(A ∩ B)"
+   ],
+   "correct_index": 1,
+   "answer": "P(A) − P(A ∩ B)",
+   "explanation": "الكتاب (ص68): P(A ∩ B') = P(A − B).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A) × P(B)",
+     "reason": "الضرب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) + P(B)",
+     "reason": "الجمع خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(B) − P(A ∩ B)",
+     "reason": "هذه P(A' ∩ B)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q03",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "P(A' ∩ B) يساوي:",
+   "source_pages": 68,
+   "options": [
+    "P(A) + P(B)",
+    "P(B) − P(A)",
+    "P(B) − P(A ∩ B)",
+    "P(A) − P(A ∩ B)"
+   ],
+   "correct_index": 2,
+   "answer": "P(B) − P(A ∩ B)",
+   "explanation": "الكتاب (ص68): P(A' ∩ B) = P(B − A).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A) + P(B)",
+     "reason": "الجمع خطأ"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(B) − P(A)",
+     "reason": "الطرح المباشر خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A) − P(A ∩ B)",
+     "reason": "هذه P(A ∩ B')"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q04",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "الاحتمال الشرطي P(A | B) يساوي:",
+   "source_pages": 69,
+   "options": [
+    "P(A ∩ B) ÷ P(A)",
+    "P(B) ÷ P(A ∩ B)",
+    "P(A) × P(B)",
+    "P(A ∩ B) ÷ P(B) بشرط P(B) > 0"
+   ],
+   "correct_index": 3,
+   "answer": "P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+   "explanation": "تعريف الكتاب (ص69).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A ∩ B) ÷ P(A)",
+     "reason": "الضرب ليس التعريف"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(B) ÷ P(A ∩ B)",
+     "reason": "القسمة على P(A) خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A) × P(B)",
+     "reason": "الصيغة معكوسة"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q05",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي (نرد، A = {1;2;3} و B = {2;4;6}) فإن P(A) يساوي:",
+   "source_pages": 69,
+   "options": [
+    "1/2",
+    "1/3",
+    "1/6",
+    "2/3"
+   ],
+   "correct_index": 0,
+   "answer": "1/2",
+   "explanation": "الكتاب (ص69): 3/6 = 1/2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/3",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/6",
+     "reason": "هذه P(A|B)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/3",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q06",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي فإن P(A | B) يساوي:",
+   "source_pages": 69,
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "1/6"
+   ],
+   "correct_index": 1,
+   "answer": "1/3",
+   "explanation": "الكتاب (ص69): (1/6) ÷ (1/2) = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2/3",
+     "reason": "هذه P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "هذه P(A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q07",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في المثال التمهيدي فإن الحدث A ∩ B يساوي:",
+   "source_pages": 69,
+   "options": [
+    "{2;4;6}",
+    "z",
+    "{2}",
+    "{1;2;3}"
+   ],
+   "correct_index": 2,
+   "answer": "{2}",
+   "explanation": "الكتاب (ص69).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "{2;4;6}",
+     "reason": "هذا B"
+    },
+    {
+     "option_index": 1,
+     "option_text": "z",
+     "reason": "التقاطع ليس خاليًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "{1;2;3}",
+     "reason": "هذا A"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q08",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "من خواص الاحتمال الشرطي أن:",
+   "source_pages": 69,
+   "options": [
+    "P(A | B) ≥ 1",
+    "P(A | B) ≤ 0",
+    "P(A | B) = 1 دائمًا",
+    "0 ≤ P(A | B) ≤ 1"
+   ],
+   "correct_index": 3,
+   "answer": "0 ≤ P(A | B) ≤ 1",
+   "explanation": "الكتاب (ص69).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A | B) ≥ 1",
+     "reason": "ليس 1 دائمًا"
+    },
+    {
+     "option_index": 1,
+     "option_text": "P(A | B) ≤ 0",
+     "reason": "الاحتمال لا يزيد على 1"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A | B) = 1 دائمًا",
+     "reason": "الاحتمال لا يكون سالبًا"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q09",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "إذا كان A1 ∩ A2 = z فإن P[(A1 ∪ A2) | B] يساوي:",
+   "source_pages": 69,
+   "options": [
+    "P(A1 | B) + P(A2 | B)",
+    "P(A1 | B) × P(A2 | B)",
+    "P(A1 | B) − P(A2 | B)",
+    "1"
+   ],
+   "correct_index": 0,
+   "answer": "P(A1 | B) + P(A2 | B)",
+   "explanation": "الكتاب (ص69).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "P(A1 | B) × P(A2 | B)",
+     "reason": "الضرب خطأ"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A1 | B) − P(A2 | B)",
+     "reason": "الطرح خطأ"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1",
+     "reason": "ليس بالضرورة 1"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q10",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "أي العبارات الآتية صحيحة دائمًا؟",
+   "source_pages": 69,
+   "options": [
+    "P(A | B) = P(B) دائمًا",
+    "P(A | B) قد تختلف عن P(B | A)",
+    "P(A | B) = P(B | A) دائمًا",
+    "P(A | B) = P(A) دائمًا"
+   ],
+   "correct_index": 1,
+   "answer": "P(A | B) قد تختلف عن P(B | A)",
+   "explanation": "الكتاب (ص69): P(A|B) ≠ P(B|A) في العموم.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "P(A | B) = P(B) دائمًا",
+     "reason": "ليست P(B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "P(A | B) = P(B | A) دائمًا",
+     "reason": "التساوي ليس لازمًا"
+    },
+    {
+     "option_index": 3,
+     "option_text": "P(A | B) = P(A) دائمًا",
+     "reason": "ليست P(A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q11",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 14 (نرد مرة واحدة) فإن احتمال الحصول على 2 بشرط أن العدد ظهر زوجيًا يساوي:",
+   "source_pages": 70,
+   "options": [
+    "1/2",
+    "2/3",
+    "1/3",
+    "1/6"
+   ],
+   "correct_index": 2,
+   "answer": "1/3",
+   "explanation": "الكتاب (ص70): (1/6) ÷ (1/2) = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/2",
+     "reason": "هذه P(2)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/3",
+     "reason": "هذه P(زوجي)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/6",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q12",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» (نرد مرتين): عدد الأزواج التي فرقها المطلق 2 يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الزوج",
+     "الفرق المطلق",
+     "الرمية الأولى"
+    ],
+    "rows": [
+     [
+      "(1 ; 3)",
+      "2",
+      "1"
+     ],
+     [
+      "(2 ; 4)",
+      "2",
+      "2"
+     ],
+     [
+      "(3 ; 5)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 6)",
+      "2",
+      "4"
+     ],
+     [
+      "(3 ; 1)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 2)",
+      "2",
+      "4"
+     ],
+     [
+      "(5 ; 3)",
+      "2",
+      "5"
+     ],
+     [
+      "(6 ; 4)",
+      "2",
+      "6"
+     ]
+    ]
+   },
+   "options": [
+    "6",
+    "4",
+    "36",
+    "8"
+   ],
+   "correct_index": 3,
+   "answer": "8",
+   "explanation": "الأزواج: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2)، (5;3)، (6;4) (ص70).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "6",
+     "reason": "هذا card(U)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "4",
+     "reason": "هذا عدد الأزواج التي رميتها الأولى لا تزيد على 4"
+    },
+    {
+     "option_index": 2,
+     "option_text": "36",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q13",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1» فإن احتمال أن الرمية الأولى لا تزيد على 4 بشرط أن الفرق المطلق 2 يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الزوج",
+     "الفرق المطلق",
+     "الرمية الأولى"
+    ],
+    "rows": [
+     [
+      "(1 ; 3)",
+      "2",
+      "1"
+     ],
+     [
+      "(2 ; 4)",
+      "2",
+      "2"
+     ],
+     [
+      "(3 ; 5)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 6)",
+      "2",
+      "4"
+     ],
+     [
+      "(3 ; 1)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 2)",
+      "2",
+      "4"
+     ],
+     [
+      "(5 ; 3)",
+      "2",
+      "5"
+     ],
+     [
+      "(6 ; 4)",
+      "2",
+      "6"
+     ]
+    ]
+   },
+   "options": [
+    "3/4",
+    "1/2",
+    "6/36",
+    "8/36"
+   ],
+   "correct_index": 0,
+   "answer": "3/4",
+   "explanation": "6 من 8 أزواج (ص70).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/2",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "6/36",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "8/36",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q14",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 15: P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8 فإن P(A ∩ B) يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "0.8",
+    "0.36",
+    "0.45",
+    "0.48"
+   ],
+   "correct_index": 1,
+   "answer": "0.36",
+   "explanation": "الكتاب (ص70): 0.8 × 0.45 = 0.36.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.8",
+     "reason": "هذه P(A)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.45",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.48",
+     "reason": "هذه P(B|A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q15",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 15 فإن P(A ∪ B) يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "1.05",
+    "0.6",
+    "0.69",
+    "0.36"
+   ],
+   "correct_index": 2,
+   "answer": "0.69",
+   "explanation": "الكتاب (ص70): 0.45 + 0.6 − 0.36 = 0.69.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1.05",
+     "reason": "هذه P(A ∩ B)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.6",
+     "reason": "قيمة مستحيلة"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.36",
+     "reason": "هذه P(B)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q16",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 15 فإن P(A | B) يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "0.8",
+    "0.36",
+    "0.45",
+    "0.6"
+   ],
+   "correct_index": 3,
+   "answer": "0.6",
+   "explanation": "الكتاب (ص70): 0.36 ÷ 0.6 = 0.6.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.8",
+     "reason": "هذه P(B|A)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.36",
+     "reason": "هذه P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.45",
+     "reason": "هذه P(A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q17",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في مثال 15 فإن P(B' | A) يساوي:",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "0.2",
+    "0.8",
+    "0.4",
+    "0.55"
+   ],
+   "correct_index": 0,
+   "answer": "0.2",
+   "explanation": "الكتاب (ص70): (0.45 − 0.36) ÷ 0.45 = 0.2.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "0.8",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.4",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.55",
+     "reason": "هذه P(B|A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q18",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2»: P(A) = 0.7 و P(B) = 0.25 و P(A − B) = 0.45 فإن P(A ∩ B) يساوي:",
+   "source_pages": 71,
+   "options": [
+    "0.3",
+    "0.25",
+    "0.45",
+    "0.7"
+   ],
+   "correct_index": 1,
+   "answer": "0.25",
+   "explanation": "0.7 − 0.45 = 0.25 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.3",
+     "reason": "هذه P(A − B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.45",
+     "reason": "هذه P(A)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.7",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q19",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن P(A | B) يساوي:",
+   "source_pages": 71,
+   "options": [
+    "0.36",
+    "0",
+    "1",
+    "0.25"
+   ],
+   "correct_index": 2,
+   "answer": "1",
+   "explanation": "0.25 ÷ 0.25 = 1 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.36",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.25",
+     "reason": "هذه P(A ∩ B)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q20",
+   "type": "mcq",
+   "difficulty": 1,
+   "difficulty_label": "سهل جدًا",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن P(B | A) يساوي:",
+   "source_pages": 71,
+   "options": [
+    "1",
+    "0.25",
+    "7/10",
+    "5/14"
+   ],
+   "correct_index": 3,
+   "answer": "5/14",
+   "explanation": "0.25 ÷ 0.7 = 25/70 = 5/14 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.25",
+     "reason": "هذه P(A ∩ B)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "7/10",
+     "reason": "هذه P(A)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q21",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن P(A' | B) يساوي:",
+   "source_pages": 71,
+   "options": [
+    "0",
+    "1",
+    "0.75",
+    "0.25"
+   ],
+   "correct_index": 0,
+   "answer": "0",
+   "explanation": "P(A ∩ B) = P(B) فكل B داخل A (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.75",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "0.25",
+     "reason": "هذه P(B)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 16 (جدول النوع والنظارة) فإن عدد أفراد المجتمع يساوي:",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [
+    "600",
+    "2000",
+    "1800",
+    "1400"
+   ],
+   "correct_index": 1,
+   "answer": "2000",
+   "explanation": "800 + 600 + 400 + 200 = 2000 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "600",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1800",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1400",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 16 فإن P(امرأة ∩ تحمل نظارة) يساوي:",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [
+    "2/5",
+    "3/5",
+    "1/5",
+    "1/3"
+   ],
+   "correct_index": 2,
+   "answer": "1/5",
+   "explanation": "400/2000 = 1/5 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "2/5",
+     "reason": "هذه P(امرأة | نظارة)"
+    },
+    {
+     "option_index": 1,
+     "option_text": "3/5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "1/3",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q24",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 16 فإن P(يحمل نظارة) يساوي:",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [
+    "1/5",
+    "1/3",
+    "2/5",
+    "3/5"
+   ],
+   "correct_index": 3,
+   "answer": "3/5",
+   "explanation": "1200/2000 = 3/5 (ص71).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "1/3",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "2/5",
+     "reason": "هذه P(امرأة ∩ نظارة)"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 16 فإن احتمال أن تكون الشخصية امرأة بشرط أنها تحمل نظارة يساوي:",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [
+    "1/3",
+    "1/5",
+    "3/5",
+    "2/3"
+   ],
+   "correct_index": 0,
+   "answer": "1/3",
+   "explanation": "الكتاب (ص71): (1/5) ÷ (3/5) = 1/3.",
+   "wrong_options": [
+    {
+     "option_index": 1,
+     "option_text": "1/5",
+     "reason": "هذه P(امرأة ∩ نظارة)"
+    },
+    {
+     "option_index": 2,
+     "option_text": "3/5",
+     "reason": "هذه P(نظارة)"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/3",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 17 (10 بيضاء و15 حمراء، سحبان بدون إحلال) فإن احتمال أن تكون الكرتان بيضاوين يساوي:",
+   "source_pages": 72,
+   "options": [
+    "1/4",
+    "3/20",
+    "1/5",
+    "2/5"
+   ],
+   "correct_index": 1,
+   "answer": "3/20",
+   "explanation": "الكتاب (ص72): (10/25) × (9/24) = 3/20.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "1/4",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "1/5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "2/5",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q27",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» فإن احتمال أن تكون الكرتان حمراوين يساوي:",
+   "source_pages": 72,
+   "options": [
+    "15/25",
+    "2/5",
+    "7/20",
+    "3/20"
+   ],
+   "correct_index": 2,
+   "answer": "7/20",
+   "explanation": "(15/25) × (14/24) = 7/20 (ص72).",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "15/25",
+     "reason": "هذه احتمال الأولى فقط"
+    },
+    {
+     "option_index": 1,
+     "option_text": "2/5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 3,
+     "option_text": "3/20",
+     "reason": "هذه حالة البيضاء"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 18 (100 طالب: 60 إنجليزي، 50 فرنسي، 35 الاثنان) فإن احتمال أن يدرس الطالب إحدى اللغتين على الأقل يساوي:",
+   "source_pages": 72,
+   "options": [
+    "0.6",
+    "0.5",
+    "0.35",
+    "0.75"
+   ],
+   "correct_index": 3,
+   "answer": "0.75",
+   "explanation": "الكتاب (ص72): (60 + 50 − 35)/100 = 0.75.",
+   "wrong_options": [
+    {
+     "option_index": 0,
+     "option_text": "0.6",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 1,
+     "option_text": "0.5",
+     "reason": "قيمة أخرى"
+    },
+    {
+     "option_index": 2,
+     "option_text": "0.35",
+     "reason": "قيمة أخرى"
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-q29",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "الحدثان المتنافيان تقاطعهما المجموعة الخالية.",
+   "source_pages": 68,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص68)."
+  },
+  {
+   "id": "st3fr-u3-l3-q30",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "إذا كان الحدثان متوافقين فإن P(A ∪ B) = P(A) + P(B).",
+   "source_pages": 68,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "هذا للمتنافيين؛ وللمتوافقين نطرح P(A ∩ B) (ص68)."
+  },
+  {
+   "id": "st3fr-u3-l3-q31",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0.",
+   "source_pages": 69,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q32",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A | B) = P(B | A) دائمًا.",
+   "source_pages": 69,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "الكتاب (ص69): قد تختلفان."
+  },
+  {
+   "id": "st3fr-u3-l3-q33",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A' | B) = 1 − P(A | B).",
+   "source_pages": 69,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q34",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "P(A ∩ B) = P(A | B) × P(B).",
+   "source_pages": 69,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q35",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 14 احتمال الحصول على 2 بشرط الزوجية يساوي 1/3.",
+   "source_pages": 70,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص70)."
+  },
+  {
+   "id": "st3fr-u3-l3-q36",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 15 فإن P(A ∩ B) = 0.36.",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.8 × 0.45 (ص70)."
+  },
+  {
+   "id": "st3fr-u3-l3-q37",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 15 فإن P(A | B) = 0.8.",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 1,
+   "answer": "غلط",
+   "explanation": "P(A|B) = 0.6، و0.8 هي P(B|A) (ص70)."
+  },
+  {
+   "id": "st3fr-u3-l3-q38",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2» فإن P(A | B) = 1.",
+   "source_pages": 71,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "0.25 ÷ 0.25 (ص71)."
+  },
+  {
+   "id": "st3fr-u3-l3-q39",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في مثال 17 احتمال أن تكون الكرتان بيضاوين 3/20.",
+   "source_pages": 72,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص72)."
+  },
+  {
+   "id": "st3fr-u3-l3-q40",
+   "type": "tf",
+   "difficulty": 2,
+   "difficulty_label": "سهل",
+   "origin": "book",
+   "question": "في «حاول أن تحل 4» احتمال أن تكون الكرتان حمراوين 7/20.",
+   "source_pages": 72,
+   "options": [
+    "صح",
+    "غلط"
+   ],
+   "correct_index": 0,
+   "answer": "صح",
+   "explanation": "الكتاب (ص72)."
+  },
+  {
+   "id": "st3fr-u3-l3-q41",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A | B) = ..........",
+   "source_pages": 69,
+   "options": [],
+   "answers": [
+    "P(A ∩ B) ÷ P(B)"
+   ],
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q42",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A ∩ B) = .......... (بشرط P(B) > 0)",
+   "source_pages": 69,
+   "options": [],
+   "answers": [
+    "P(A | B) × P(B)"
+   ],
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q43",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(A' | B) = ..........",
+   "source_pages": 69,
+   "options": [],
+   "answers": [
+    "1 − P(A | B)"
+   ],
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q44",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "P(U | B) = ..........",
+   "source_pages": 69,
+   "options": [],
+   "answers": [
+    "1"
+   ],
+   "explanation": "الكتاب (ص69)."
+  },
+  {
+   "id": "st3fr-u3-l3-q45",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في المثال التمهيدي P(A | B) = ..........",
+   "source_pages": 69,
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "ص69."
+  },
+  {
+   "id": "st3fr-u3-l3-q46",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 14 احتمال الحصول على 2 بشرط الزوجية = ..........",
+   "source_pages": 70,
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "ص70."
+  },
+  {
+   "id": "st3fr-u3-l3-q47",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 15 P(A ∩ B) = ..........",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.36"
+   ],
+   "explanation": "ص70."
+  },
+  {
+   "id": "st3fr-u3-l3-q48",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 15 P(A ∪ B) = ..........",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.69"
+   ],
+   "explanation": "ص70."
+  },
+  {
+   "id": "st3fr-u3-l3-q49",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 15 P(B' | A) = ..........",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "0.2"
+   ],
+   "explanation": "ص70."
+  },
+  {
+   "id": "st3fr-u3-l3-q50",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 16 احتمال امرأة بشرط أنها تحمل نظارة = ..........",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [],
+   "answers": [
+    "1/3"
+   ],
+   "explanation": "ص71."
+  },
+  {
+   "id": "st3fr-u3-l3-q51",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 17 احتمال أن تكون الكرتان بيضاوين = ..........",
+   "source_pages": 72,
+   "options": [],
+   "answers": [
+    "3/20"
+   ],
+   "explanation": "ص72."
+  },
+  {
+   "id": "st3fr-u3-l3-q52",
+   "type": "fill",
+   "difficulty": 3,
+   "difficulty_label": "متوسط",
+   "origin": "book",
+   "question": "في مثال 18 احتمال إحدى اللغتين على الأقل = ..........",
+   "source_pages": 72,
+   "options": [],
+   "answers": [
+    "0.75"
+   ],
+   "explanation": "ص72."
+  },
+  {
+   "id": "st3fr-u3-l3-q53",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اشرح معنى الاحتمال الشرطي P(A | B)، واكتب تعريفه، وبيّن بمثال المقدمة كيف يتغير الاحتمال بتغير الفضاء.",
+   "source_pages": 69,
+   "options": [],
+   "correct_answer": "الاحتمال الشرطي P(A | B) هو احتمال تحقق الحدث A بشرط أن الحدث B قد تحقق، أي أن فضاء الإمكانيات يصبح B بدلًا من U. وتعريفه P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0. وفي مثال المقدمة: عند إلقاء نرد، A = {1;2;3} فـ P(A) = 1/2، لكن إذا علمنا أن العدد زوجي (B = {2;4;6}) فإن الفضاء يصبح B والحدث المطلوب A ∩ B = {2}، فيكون P(A | B) = (1/6) ÷ (1/2) = 1/3.",
+   "rubric": [
+    {
+     "criterion": "الشرط يغير الفضاء",
+     "points": 2
+    },
+    {
+     "criterion": "P(A ∩ B) ÷ P(B)",
+     "points": 1
+    },
+    {
+     "criterion": "1/3",
+     "points": 1
+    }
+   ],
+   "explanation": "المعنى|التعريف|المثال"
+  },
+  {
+   "id": "st3fr-u3-l3-q54",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "اذكر خواص الاحتمال الشرطي الثلاث كما وردت في الكتاب، ثم اكتب الملاحظات الأربع عليه.",
+   "source_pages": 69,
+   "options": [],
+   "correct_answer": "الخواص: 0 ≤ P(A | B) ≤ 1، و P(U | B) = 1، وإذا كان A1 ∩ A2 = z فإن P[(A1 ∪ A2) | B] = P(A1 | B) + P(A2 | B). والملاحظات: P(A | B) قد تختلف عن P(B | A)، و P(A' | B) = 1 − P(A | B)، و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+   "rubric": [
+    {
+     "criterion": "الثلاث خواص",
+     "points": 2
+    },
+    {
+     "criterion": "عدم التماثل",
+     "points": 1
+    },
+    {
+     "criterion": "المتمم",
+     "points": 1
+    },
+    {
+     "criterion": "قاعدة الضرب",
+     "points": 1
+    }
+   ],
+   "explanation": "الخواص|الملاحظات"
+  },
+  {
+   "id": "st3fr-u3-l3-q55",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 15: P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8. أوجد P(A ∩ B) و P(A ∪ B) و P(A | B) و P(B' | A).",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الحدث",
+     "القانون",
+     "القيمة"
+    ],
+    "rows": [
+     [
+      "P(A ∩ B)",
+      "P(B|A) × P(A)",
+      "0.36"
+     ],
+     [
+      "P(A ∪ B)",
+      "P(A) + P(B) − P(A ∩ B)",
+      "0.69"
+     ],
+     [
+      "P(A|B)",
+      "P(A ∩ B) ÷ P(B)",
+      "0.6"
+     ],
+     [
+      "P(B'|A)",
+      "[P(A) − P(A ∩ B)] ÷ P(A)",
+      "0.2"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. و P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69. و P(A | B) = 0.36 ÷ 0.6 = 0.6، وهي لا تساوي P(B | A) = 0.8. و P(B' | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+   "rubric": [
+    {
+     "criterion": "0.36",
+     "points": 2
+    },
+    {
+     "criterion": "0.69",
+     "points": 1
+    },
+    {
+     "criterion": "0.6 و0.2",
+     "points": 1
+    }
+   ],
+   "explanation": "التقاطع|الاتحاد|الشرطيان"
+  },
+  {
+   "id": "st3fr-u3-l3-q56",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 1»: نرد مرتين. أوجد احتمال أن الرمية الأولى لا تزيد على 4 بشرط أن الفرق المطلق بين العددين 2.",
+   "source_pages": 70,
+   "table": {
+    "headers": [
+     "الزوج",
+     "الفرق المطلق",
+     "الرمية الأولى"
+    ],
+    "rows": [
+     [
+      "(1 ; 3)",
+      "2",
+      "1"
+     ],
+     [
+      "(2 ; 4)",
+      "2",
+      "2"
+     ],
+     [
+      "(3 ; 5)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 6)",
+      "2",
+      "4"
+     ],
+     [
+      "(3 ; 1)",
+      "2",
+      "3"
+     ],
+     [
+      "(4 ; 2)",
+      "2",
+      "4"
+     ],
+     [
+      "(5 ; 3)",
+      "2",
+      "5"
+     ],
+     [
+      "(6 ; 4)",
+      "2",
+      "6"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "الأزواج التي فرقها المطلق 2 هي: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2)، (5;3)، (6;4) أي 8 أزواج. ومنها ما رميته الأولى لا تزيد على 4: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2) أي 6 أزواج. فالاحتمال الشرطي = 6/8 = 3/4.",
+   "rubric": [
+    {
+     "criterion": "8 أزواج",
+     "points": 2
+    },
+    {
+     "criterion": "6 أزواج",
+     "points": 1
+    },
+    {
+     "criterion": "3/4",
+     "points": 1
+    }
+   ],
+   "explanation": "الشرط|المطلوب"
+  },
+  {
+   "id": "st3fr-u3-l3-q57",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 16 (جدول النوع والنظارة) أوجد احتمال أن تكون الشخص المختارة امرأة تحمل نظارة، ثم احتمال أنها امرأة بشرط أنها تحمل نظارة.",
+   "source_pages": 71,
+   "table": {
+    "headers": [
+     "النوع",
+     "يحمل نظارة",
+     "لا يحمل نظارة",
+     "المجموع"
+    ],
+    "rows": [
+     [
+      "رجل",
+      "800",
+      "600",
+      "1400"
+     ],
+     [
+      "امرأة",
+      "400",
+      "200",
+      "600"
+     ],
+     [
+      "المجموع",
+      "1200",
+      "800",
+      "2000"
+     ]
+    ]
+   },
+   "options": [],
+   "correct_answer": "card(U) = 2000. و P(امرأة ∩ نظارة) = 400/2000 = 1/5. و P(نظارة) = 1200/2000 = 3/5. فـ P(امرأة | نظارة) = (1/5) ÷ (3/5) = 1/3.",
+   "rubric": [
+    {
+     "criterion": "1/5",
+     "points": 2
+    },
+    {
+     "criterion": "1/3",
+     "points": 1
+    }
+   ],
+   "explanation": "الاحتمال المشترك|الشرطي"
+  },
+  {
+   "id": "st3fr-u3-l3-q58",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 17 (10 بيضاء و15 حمراء، سحبان متتاليان بدون إحلال) أوجد احتمال أن تكون الكرتان بيضاوين، ثم احتمال أن تكونا حمراوين.",
+   "source_pages": 72,
+   "options": [],
+   "correct_answer": "عدد الكرات 25. احتمال أن تكون الأولى بيضاء 10/25، وبعدها يبقى 24 كرة منها 9 بيضاء فاحتمال الثانية بيضاء بشرط الأولى بيضاء 9/24، فيكون الاحتمال المشترك (10/25) × (9/24) = 3/20. وبالمثل للكرتين الحمراوين: (15/25) × (14/24) = 7/20.",
+   "rubric": [
+    {
+     "criterion": "3/20",
+     "points": 2
+    },
+    {
+     "criterion": "7/20",
+     "points": 1
+    }
+   ],
+   "explanation": "البيضاوان|الحمراوان"
+  },
+  {
+   "id": "st3fr-u3-l3-q59",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في مثال 18 (100 طالب: 60 إنجليزي، 50 فرنسي، 35 الاثنان) أوجد احتمال أن يدرس الطالب إحدى اللغتين على الأقل.",
+   "source_pages": 72,
+   "options": [],
+   "correct_answer": "P(إنجليزي ∪ فرنسي) = P(إنجليزي) + P(فرنسي) − P(الاثنان) = 0.6 + 0.5 − 0.35 = 0.75، أي 75 طالبًا من 100.",
+   "rubric": [
+    {
+     "criterion": "0.35",
+     "points": 2
+    },
+    {
+     "criterion": "0.75",
+     "points": 1
+    }
+   ],
+   "explanation": "التقاطع|الاتحاد"
+  },
+  {
+   "id": "st3fr-u3-l3-q60",
+   "type": "open",
+   "difficulty": 4,
+   "difficulty_label": "صعب",
+   "origin": "book",
+   "question": "في «حاول أن تحل 2»: P(A) = 0.7 و P(B) = 0.25 و P(A − B) = 0.45. أوجد P(A | B) و P(B | A) و P(A' | B) و P(A' | B').",
+   "source_pages": 71,
+   "options": [],
+   "correct_answer": "P(A ∩ B) = P(A) − P(A − B) = 0.7 − 0.45 = 0.25. فـ P(A | B) = 0.25 ÷ 0.25 = 1، و P(B | A) = 0.25 ÷ 0.7 = 5/14، و P(A' | B) = 1 − P(A | B) = 0. وأما P(A' | B'): فـ P(B') = 0.75، و P(A ∪ B) = 0.7 + 0.25 − 0.25 = 0.7 فـ P(A' ∩ B') = 1 − 0.7 = 0.3، ومنه P(A' | B') = 0.3 ÷ 0.75 = 0.4.",
+   "rubric": [
+    {
+     "criterion": "0.25",
+     "points": 2
+    },
+    {
+     "criterion": "1 و5/14",
+     "points": 1
+    },
+    {
+     "criterion": "0 و0.4",
+     "points": 1
+    }
+   ],
+   "explanation": "التقاطع|الشرطيان الأولان|الأخيران"
+  }
+ ],
+ "exams": [
+  {
+   "id": "st3fr-u3-l3-exam1",
+   "level": 1,
+   "level_label": "فهم الدرس واستخراج المعلومات",
+   "title": "امتحان المستوى الأول — فهم الدرس واستخراج المعلومات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q01",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q01",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان الحدثان A و B متوافقين فإن:",
+      "source_pages": 68,
+      "options": [
+       "P(A ∪ B) = P(A) × P(B)",
+       "P(A ∪ B) = 1",
+       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+       "P(A ∪ B) = P(A) + P(B)"
+      ],
+      "correct_index": 2,
+      "answer": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+      "explanation": "الكتاب (ص68).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A ∪ B) = P(A) × P(B)",
+        "reason": "هذه حالة المتنافيين"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A ∪ B) = 1",
+        "reason": "الضرب ليس قانون اتحاد"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A ∪ B) = P(A) + P(B)",
+        "reason": "ليس بالضرورة 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q02",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q02",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(A ∩ B') يساوي:",
+      "source_pages": 68,
+      "options": [
+       "P(A) + P(B)",
+       "P(B) − P(A ∩ B)",
+       "P(A) × P(B)",
+       "P(A) − P(A ∩ B)"
+      ],
+      "correct_index": 3,
+      "answer": "P(A) − P(A ∩ B)",
+      "explanation": "الكتاب (ص68): P(A ∩ B') = P(A − B).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A) + P(B)",
+        "reason": "الجمع خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(B) − P(A ∩ B)",
+        "reason": "هذه P(A' ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) × P(B)",
+        "reason": "الضرب خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q03",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q03",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "P(A' ∩ B) يساوي:",
+      "source_pages": 68,
+      "options": [
+       "P(B) − P(A ∩ B)",
+       "P(A) − P(A ∩ B)",
+       "P(A) + P(B)",
+       "P(B) − P(A)"
+      ],
+      "correct_index": 0,
+      "answer": "P(B) − P(A ∩ B)",
+      "explanation": "الكتاب (ص68): P(A' ∩ B) = P(B − A).",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "P(A) − P(A ∩ B)",
+        "reason": "هذه P(A ∩ B')"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A) + P(B)",
+        "reason": "الجمع خطأ"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(B) − P(A)",
+        "reason": "الطرح المباشر خطأ"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q04",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q04",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "الاحتمال الشرطي P(A | B) يساوي:",
+      "source_pages": 69,
+      "options": [
+       "P(B) ÷ P(A ∩ B)",
+       "P(A) × P(B)",
+       "P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+       "P(A ∩ B) ÷ P(A)"
+      ],
+      "correct_index": 2,
+      "answer": "P(A ∩ B) ÷ P(B) بشرط P(B) > 0",
+      "explanation": "تعريف الكتاب (ص69).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(B) ÷ P(A ∩ B)",
+        "reason": "القسمة على P(A) خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A) × P(B)",
+        "reason": "الصيغة معكوسة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A ∩ B) ÷ P(A)",
+        "reason": "الضرب ليس التعريف"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q05",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q05",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي (نرد، A = {1;2;3} و B = {2;4;6}) فإن P(A) يساوي:",
+      "source_pages": 69,
+      "options": [
+       "1/6",
+       "2/3",
+       "1/2",
+       "1/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/2",
+      "explanation": "الكتاب (ص69): 3/6 = 1/2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/6",
+        "reason": "هذه P(A|B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2/3",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q06",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q06",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي فإن P(A | B) يساوي:",
+      "source_pages": 69,
+      "options": [
+       "1/6",
+       "2/3",
+       "1/3",
+       "1/2"
+      ],
+      "correct_index": 2,
+      "answer": "1/3",
+      "explanation": "الكتاب (ص69): (1/6) ÷ (1/2) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/6",
+        "reason": "هذه P(A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2/3",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q07",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q07",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في المثال التمهيدي فإن الحدث A ∩ B يساوي:",
+      "source_pages": 69,
+      "options": [
+       "{1;2;3}",
+       "{2;4;6}",
+       "z",
+       "{2}"
+      ],
+      "correct_index": 3,
+      "answer": "{2}",
+      "explanation": "الكتاب (ص69).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "{1;2;3}",
+        "reason": "هذا A"
+       },
+       {
+        "option_index": 1,
+        "option_text": "{2;4;6}",
+        "reason": "هذا B"
+       },
+       {
+        "option_index": 2,
+        "option_text": "z",
+        "reason": "التقاطع ليس خاليًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q08",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q08",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "من خواص الاحتمال الشرطي أن:",
+      "source_pages": 69,
+      "options": [
+       "P(A | B) ≤ 0",
+       "P(A | B) = 1 دائمًا",
+       "0 ≤ P(A | B) ≤ 1",
+       "P(A | B) ≥ 1"
+      ],
+      "correct_index": 2,
+      "answer": "0 ≤ P(A | B) ≤ 1",
+      "explanation": "الكتاب (ص69).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A | B) ≤ 0",
+        "reason": "الاحتمال لا يزيد على 1"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) = 1 دائمًا",
+        "reason": "الاحتمال لا يكون سالبًا"
+       },
+       {
+        "option_index": 3,
+        "option_text": "P(A | B) ≥ 1",
+        "reason": "ليس 1 دائمًا"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q09",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q09",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "إذا كان A1 ∩ A2 = z فإن P[(A1 ∪ A2) | B] يساوي:",
+      "source_pages": 69,
+      "options": [
+       "P(A1 | B) × P(A2 | B)",
+       "P(A1 | B) − P(A2 | B)",
+       "1",
+       "P(A1 | B) + P(A2 | B)"
+      ],
+      "correct_index": 3,
+      "answer": "P(A1 | B) + P(A2 | B)",
+      "explanation": "الكتاب (ص69).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A1 | B) × P(A2 | B)",
+        "reason": "الضرب خطأ"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A1 | B) − P(A2 | B)",
+        "reason": "الطرح خطأ"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1",
+        "reason": "ليس بالضرورة 1"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q10",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q10",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "أي العبارات الآتية صحيحة دائمًا؟",
+      "source_pages": 69,
+      "options": [
+       "P(A | B) = P(B | A) دائمًا",
+       "P(A | B) = P(A) دائمًا",
+       "P(A | B) = P(B) دائمًا",
+       "P(A | B) قد تختلف عن P(B | A)"
+      ],
+      "correct_index": 3,
+      "answer": "P(A | B) قد تختلف عن P(B | A)",
+      "explanation": "الكتاب (ص69): P(A|B) ≠ P(B|A) في العموم.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "P(A | B) = P(B | A) دائمًا",
+        "reason": "التساوي ليس لازمًا"
+       },
+       {
+        "option_index": 1,
+        "option_text": "P(A | B) = P(A) دائمًا",
+        "reason": "ليست P(A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "P(A | B) = P(B) دائمًا",
+        "reason": "ليست P(B)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-exam2",
+   "level": 2,
+   "level_label": "الأفكار والمفاهيم الأساسية",
+   "title": "امتحان المستوى الثاني — الأفكار والمفاهيم الأساسية",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q11",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q11",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 14 (نرد مرة واحدة) فإن احتمال الحصول على 2 بشرط أن العدد ظهر زوجيًا يساوي:",
+      "source_pages": 70,
+      "options": [
+       "1/2",
+       "2/3",
+       "1/3",
+       "1/6"
+      ],
+      "correct_index": 2,
+      "answer": "1/3",
+      "explanation": "الكتاب (ص70): (1/6) ÷ (1/2) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/2",
+        "reason": "هذه P(2)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2/3",
+        "reason": "هذه P(زوجي)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/6",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q12",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q12",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» (نرد مرتين): عدد الأزواج التي فرقها المطلق 2 يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الزوج",
+        "الفرق المطلق",
+        "الرمية الأولى"
+       ],
+       "rows": [
+        [
+         "(1 ; 3)",
+         "2",
+         "1"
+        ],
+        [
+         "(2 ; 4)",
+         "2",
+         "2"
+        ],
+        [
+         "(3 ; 5)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 6)",
+         "2",
+         "4"
+        ],
+        [
+         "(3 ; 1)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 2)",
+         "2",
+         "4"
+        ],
+        [
+         "(5 ; 3)",
+         "2",
+         "5"
+        ],
+        [
+         "(6 ; 4)",
+         "2",
+         "6"
+        ]
+       ]
+      },
+      "options": [
+       "4",
+       "36",
+       "8",
+       "6"
+      ],
+      "correct_index": 2,
+      "answer": "8",
+      "explanation": "الأزواج: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2)، (5;3)، (6;4) (ص70).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "4",
+        "reason": "هذا عدد الأزواج التي رميتها الأولى لا تزيد على 4"
+       },
+       {
+        "option_index": 1,
+        "option_text": "36",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "6",
+        "reason": "هذا card(U)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q13",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q13",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1» فإن احتمال أن الرمية الأولى لا تزيد على 4 بشرط أن الفرق المطلق 2 يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الزوج",
+        "الفرق المطلق",
+        "الرمية الأولى"
+       ],
+       "rows": [
+        [
+         "(1 ; 3)",
+         "2",
+         "1"
+        ],
+        [
+         "(2 ; 4)",
+         "2",
+         "2"
+        ],
+        [
+         "(3 ; 5)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 6)",
+         "2",
+         "4"
+        ],
+        [
+         "(3 ; 1)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 2)",
+         "2",
+         "4"
+        ],
+        [
+         "(5 ; 3)",
+         "2",
+         "5"
+        ],
+        [
+         "(6 ; 4)",
+         "2",
+         "6"
+        ]
+       ]
+      },
+      "options": [
+       "1/2",
+       "6/36",
+       "8/36",
+       "3/4"
+      ],
+      "correct_index": 3,
+      "answer": "3/4",
+      "explanation": "6 من 8 أزواج (ص70).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/2",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "6/36",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "8/36",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q14",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q14",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 15: P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8 فإن P(A ∩ B) يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "0.8",
+       "0.36",
+       "0.45",
+       "0.48"
+      ],
+      "correct_index": 1,
+      "answer": "0.36",
+      "explanation": "الكتاب (ص70): 0.8 × 0.45 = 0.36.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "هذه P(A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.45",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.48",
+        "reason": "هذه P(B|A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q15",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q15",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 15 فإن P(A ∪ B) يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "1.05",
+       "0.6",
+       "0.69",
+       "0.36"
+      ],
+      "correct_index": 2,
+      "answer": "0.69",
+      "explanation": "الكتاب (ص70): 0.45 + 0.6 − 0.36 = 0.69.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1.05",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.6",
+        "reason": "قيمة مستحيلة"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.36",
+        "reason": "هذه P(B)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q16",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q16",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 15 فإن P(A | B) يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "0.8",
+       "0.36",
+       "0.45",
+       "0.6"
+      ],
+      "correct_index": 3,
+      "answer": "0.6",
+      "explanation": "الكتاب (ص70): 0.36 ÷ 0.6 = 0.6.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.8",
+        "reason": "هذه P(B|A)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.45",
+        "reason": "هذه P(A)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q17",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q17",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في مثال 15 فإن P(B' | A) يساوي:",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "0.55",
+       "0.2",
+       "0.8",
+       "0.4"
+      ],
+      "correct_index": 1,
+      "answer": "0.2",
+      "explanation": "الكتاب (ص70): (0.45 − 0.36) ÷ 0.45 = 0.2.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.55",
+        "reason": "هذه P(B|A)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.8",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.4",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q18",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q18",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2»: P(A) = 0.7 و P(B) = 0.25 و P(A − B) = 0.45 فإن P(A ∩ B) يساوي:",
+      "source_pages": 71,
+      "options": [
+       "0.3",
+       "0.25",
+       "0.45",
+       "0.7"
+      ],
+      "correct_index": 1,
+      "answer": "0.25",
+      "explanation": "0.7 − 0.45 = 0.25 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.3",
+        "reason": "هذه P(A − B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.45",
+        "reason": "هذه P(A)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.7",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q19",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q19",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن P(A | B) يساوي:",
+      "source_pages": 71,
+      "options": [
+       "0.25",
+       "0.36",
+       "0",
+       "1"
+      ],
+      "correct_index": 3,
+      "answer": "1",
+      "explanation": "0.25 ÷ 0.25 = 1 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.25",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.36",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q20",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q20",
+      "type": "mcq",
+      "difficulty": 1,
+      "difficulty_label": "سهل جدًا",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن P(B | A) يساوي:",
+      "source_pages": 71,
+      "options": [
+       "1",
+       "0.25",
+       "7/10",
+       "5/14"
+      ],
+      "correct_index": 3,
+      "answer": "5/14",
+      "explanation": "0.25 ÷ 0.7 = 25/70 = 5/14 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.25",
+        "reason": "هذه P(A ∩ B)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "7/10",
+        "reason": "هذه P(A)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-exam3",
+   "level": 3,
+   "level_label": "المصطلحات والمفردات",
+   "title": "امتحان المستوى الثالث — المصطلحات والمفردات",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 15,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q21",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q21",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن P(A' | B) يساوي:",
+      "source_pages": 71,
+      "options": [
+       "1",
+       "0.75",
+       "0.25",
+       "0"
+      ],
+      "correct_index": 3,
+      "answer": "0",
+      "explanation": "P(A ∩ B) = P(B) فكل B داخل A (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "0.75",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.25",
+        "reason": "هذه P(B)"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q22",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q22",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 16 (جدول النوع والنظارة) فإن عدد أفراد المجتمع يساوي:",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [
+       "1800",
+       "1400",
+       "600",
+       "2000"
+      ],
+      "correct_index": 3,
+      "answer": "2000",
+      "explanation": "800 + 600 + 400 + 200 = 2000 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1800",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "1400",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "600",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q23",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q23",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 16 فإن P(امرأة ∩ تحمل نظارة) يساوي:",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [
+       "2/5",
+       "3/5",
+       "1/5",
+       "1/3"
+      ],
+      "correct_index": 2,
+      "answer": "1/5",
+      "explanation": "400/2000 = 1/5 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/5",
+        "reason": "هذه P(امرأة | نظارة)"
+       },
+       {
+        "option_index": 1,
+        "option_text": "3/5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q24",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q24",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 16 فإن P(يحمل نظارة) يساوي:",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [
+       "2/5",
+       "3/5",
+       "1/5",
+       "1/3"
+      ],
+      "correct_index": 1,
+      "answer": "3/5",
+      "explanation": "1200/2000 = 3/5 (ص71).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "2/5",
+        "reason": "هذه P(امرأة ∩ نظارة)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "1/3",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q25",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q25",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 16 فإن احتمال أن تكون الشخصية امرأة بشرط أنها تحمل نظارة يساوي:",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [
+       "1/3",
+       "1/5",
+       "3/5",
+       "2/3"
+      ],
+      "correct_index": 0,
+      "answer": "1/3",
+      "explanation": "الكتاب (ص71): (1/5) ÷ (3/5) = 1/3.",
+      "wrong_options": [
+       {
+        "option_index": 1,
+        "option_text": "1/5",
+        "reason": "هذه P(امرأة ∩ نظارة)"
+       },
+       {
+        "option_index": 2,
+        "option_text": "3/5",
+        "reason": "هذه P(نظارة)"
+       },
+       {
+        "option_index": 3,
+        "option_text": "2/3",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q26",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q26",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 17 (10 بيضاء و15 حمراء، سحبان بدون إحلال) فإن احتمال أن تكون الكرتان بيضاوين يساوي:",
+      "source_pages": 72,
+      "options": [
+       "1/5",
+       "2/5",
+       "1/4",
+       "3/20"
+      ],
+      "correct_index": 3,
+      "answer": "3/20",
+      "explanation": "الكتاب (ص72): (10/25) × (9/24) = 3/20.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "1/5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 1,
+        "option_text": "2/5",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "1/4",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q27",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q27",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» فإن احتمال أن تكون الكرتان حمراوين يساوي:",
+      "source_pages": 72,
+      "options": [
+       "3/20",
+       "15/25",
+       "2/5",
+       "7/20"
+      ],
+      "correct_index": 3,
+      "answer": "7/20",
+      "explanation": "(15/25) × (14/24) = 7/20 (ص72).",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "3/20",
+        "reason": "هذه حالة البيضاء"
+       },
+       {
+        "option_index": 1,
+        "option_text": "15/25",
+        "reason": "هذه احتمال الأولى فقط"
+       },
+       {
+        "option_index": 2,
+        "option_text": "2/5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q28",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q28",
+      "type": "mcq",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 18 (100 طالب: 60 إنجليزي، 50 فرنسي، 35 الاثنان) فإن احتمال أن يدرس الطالب إحدى اللغتين على الأقل يساوي:",
+      "source_pages": 72,
+      "options": [
+       "0.35",
+       "0.75",
+       "0.6",
+       "0.5"
+      ],
+      "correct_index": 1,
+      "answer": "0.75",
+      "explanation": "الكتاب (ص72): (60 + 50 − 35)/100 = 0.75.",
+      "wrong_options": [
+       {
+        "option_index": 0,
+        "option_text": "0.35",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 2,
+        "option_text": "0.6",
+        "reason": "قيمة أخرى"
+       },
+       {
+        "option_index": 3,
+        "option_text": "0.5",
+        "reason": "قيمة أخرى"
+       }
+      ]
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q29",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q29",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "الحدثان المتنافيان تقاطعهما المجموعة الخالية.",
+      "source_pages": 68,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص68)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q30",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q30",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "إذا كان الحدثان متوافقين فإن P(A ∪ B) = P(A) + P(B).",
+      "source_pages": 68,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "هذا للمتنافيين؛ وللمتوافقين نطرح P(A ∩ B) (ص68)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-exam4",
+   "level": 4,
+   "level_label": "التطبيق والتحليل",
+   "title": "امتحان المستوى الرابع — التطبيق والتحليل",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q31",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q31",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0.",
+      "source_pages": 69,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q32",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q32",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A | B) = P(B | A) دائمًا.",
+      "source_pages": 69,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "الكتاب (ص69): قد تختلفان."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q33",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q33",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A' | B) = 1 − P(A | B).",
+      "source_pages": 69,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q34",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q34",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "P(A ∩ B) = P(A | B) × P(B).",
+      "source_pages": 69,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q35",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q35",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 14 احتمال الحصول على 2 بشرط الزوجية يساوي 1/3.",
+      "source_pages": 70,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص70)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q36",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q36",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 15 فإن P(A ∩ B) = 0.36.",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.8 × 0.45 (ص70)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q37",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q37",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 15 فإن P(A | B) = 0.8.",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 1,
+      "answer": "غلط",
+      "explanation": "P(A|B) = 0.6، و0.8 هي P(B|A) (ص70)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q38",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q38",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2» فإن P(A | B) = 1.",
+      "source_pages": 71,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "0.25 ÷ 0.25 (ص71)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q39",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q39",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في مثال 17 احتمال أن تكون الكرتان بيضاوين 3/20.",
+      "source_pages": 72,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص72)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q40",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q40",
+      "type": "tf",
+      "difficulty": 2,
+      "difficulty_label": "سهل",
+      "origin": "book",
+      "question": "في «حاول أن تحل 4» احتمال أن تكون الكرتان حمراوين 7/20.",
+      "source_pages": 72,
+      "options": [
+       "صح",
+       "غلط"
+      ],
+      "correct_index": 0,
+      "answer": "صح",
+      "explanation": "الكتاب (ص72)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-exam5",
+   "level": 5,
+   "level_label": "الربط والاستنتاج",
+   "title": "امتحان المستوى الخامس — الربط والاستنتاج",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q41",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q41",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A | B) = ..........",
+      "source_pages": 69,
+      "options": [],
+      "answers": [
+       "P(A ∩ B) ÷ P(B)"
+      ],
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q42",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q42",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A ∩ B) = .......... (بشرط P(B) > 0)",
+      "source_pages": 69,
+      "options": [],
+      "answers": [
+       "P(A | B) × P(B)"
+      ],
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q43",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q43",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(A' | B) = ..........",
+      "source_pages": 69,
+      "options": [],
+      "answers": [
+       "1 − P(A | B)"
+      ],
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q44",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q44",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "P(U | B) = ..........",
+      "source_pages": 69,
+      "options": [],
+      "answers": [
+       "1"
+      ],
+      "explanation": "الكتاب (ص69)."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q45",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q45",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في المثال التمهيدي P(A | B) = ..........",
+      "source_pages": 69,
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "ص69."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q46",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q46",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 14 احتمال الحصول على 2 بشرط الزوجية = ..........",
+      "source_pages": 70,
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "ص70."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q47",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q47",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 15 P(A ∩ B) = ..........",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.36"
+      ],
+      "explanation": "ص70."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q48",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q48",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 15 P(A ∪ B) = ..........",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.69"
+      ],
+      "explanation": "ص70."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q49",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q49",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 15 P(B' | A) = ..........",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "0.2"
+      ],
+      "explanation": "ص70."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q50",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q50",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 16 احتمال امرأة بشرط أنها تحمل نظارة = ..........",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [],
+      "answers": [
+       "1/3"
+      ],
+      "explanation": "ص71."
+     }
+    }
+   ]
+  },
+  {
+   "id": "st3fr-u3-l3-exam6",
+   "level": 6,
+   "level_label": "مراجعة مختلطة",
+   "title": "امتحان المستوى السادس — مراجعة مختلطة",
+   "total_score": 100,
+   "pass_score": 50,
+   "duration_minutes": 20,
+   "questions": [
+    {
+     "question_id": "st3fr-u3-l3-q51",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q51",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 17 احتمال أن تكون الكرتان بيضاوين = ..........",
+      "source_pages": 72,
+      "options": [],
+      "answers": [
+       "3/20"
+      ],
+      "explanation": "ص72."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q52",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q52",
+      "type": "fill",
+      "difficulty": 3,
+      "difficulty_label": "متوسط",
+      "origin": "book",
+      "question": "في مثال 18 احتمال إحدى اللغتين على الأقل = ..........",
+      "source_pages": 72,
+      "options": [],
+      "answers": [
+       "0.75"
+      ],
+      "explanation": "ص72."
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q53",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q53",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اشرح معنى الاحتمال الشرطي P(A | B)، واكتب تعريفه، وبيّن بمثال المقدمة كيف يتغير الاحتمال بتغير الفضاء.",
+      "source_pages": 69,
+      "options": [],
+      "correct_answer": "الاحتمال الشرطي P(A | B) هو احتمال تحقق الحدث A بشرط أن الحدث B قد تحقق، أي أن فضاء الإمكانيات يصبح B بدلًا من U. وتعريفه P(A | B) = P(A ∩ B) ÷ P(B) بشرط P(B) > 0. وفي مثال المقدمة: عند إلقاء نرد، A = {1;2;3} فـ P(A) = 1/2، لكن إذا علمنا أن العدد زوجي (B = {2;4;6}) فإن الفضاء يصبح B والحدث المطلوب A ∩ B = {2}، فيكون P(A | B) = (1/6) ÷ (1/2) = 1/3.",
+      "rubric": [
+       {
+        "criterion": "الشرط يغير الفضاء",
+        "points": 2
+       },
+       {
+        "criterion": "P(A ∩ B) ÷ P(B)",
+        "points": 1
+       },
+       {
+        "criterion": "1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "المعنى|التعريف|المثال"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q54",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q54",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "اذكر خواص الاحتمال الشرطي الثلاث كما وردت في الكتاب، ثم اكتب الملاحظات الأربع عليه.",
+      "source_pages": 69,
+      "options": [],
+      "correct_answer": "الخواص: 0 ≤ P(A | B) ≤ 1، و P(U | B) = 1، وإذا كان A1 ∩ A2 = z فإن P[(A1 ∪ A2) | B] = P(A1 | B) + P(A2 | B). والملاحظات: P(A | B) قد تختلف عن P(B | A)، و P(A' | B) = 1 − P(A | B)، و P(A ∩ B) = P(A | B) × P(B) بشرط P(B) > 0، و P(A ∩ B) = P(B | A) × P(A) بشرط P(A) > 0.",
+      "rubric": [
+       {
+        "criterion": "الثلاث خواص",
+        "points": 2
+       },
+       {
+        "criterion": "عدم التماثل",
+        "points": 1
+       },
+       {
+        "criterion": "المتمم",
+        "points": 1
+       },
+       {
+        "criterion": "قاعدة الضرب",
+        "points": 1
+       }
+      ],
+      "explanation": "الخواص|الملاحظات"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q55",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q55",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 15: P(A) = 0.45 و P(B) = 0.6 و P(B | A) = 0.8. أوجد P(A ∩ B) و P(A ∪ B) و P(A | B) و P(B' | A).",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الحدث",
+        "القانون",
+        "القيمة"
+       ],
+       "rows": [
+        [
+         "P(A ∩ B)",
+         "P(B|A) × P(A)",
+         "0.36"
+        ],
+        [
+         "P(A ∪ B)",
+         "P(A) + P(B) − P(A ∩ B)",
+         "0.69"
+        ],
+        [
+         "P(A|B)",
+         "P(A ∩ B) ÷ P(B)",
+         "0.6"
+        ],
+        [
+         "P(B'|A)",
+         "[P(A) − P(A ∩ B)] ÷ P(A)",
+         "0.2"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "P(A ∩ B) = P(B | A) × P(A) = 0.8 × 0.45 = 0.36. و P(A ∪ B) = 0.45 + 0.6 − 0.36 = 0.69. و P(A | B) = 0.36 ÷ 0.6 = 0.6، وهي لا تساوي P(B | A) = 0.8. و P(B' | A) = [P(A) − P(A ∩ B)] ÷ P(A) = (0.45 − 0.36) ÷ 0.45 = 0.2.",
+      "rubric": [
+       {
+        "criterion": "0.36",
+        "points": 2
+       },
+       {
+        "criterion": "0.69",
+        "points": 1
+       },
+       {
+        "criterion": "0.6 و0.2",
+        "points": 1
+       }
+      ],
+      "explanation": "التقاطع|الاتحاد|الشرطيان"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q56",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q56",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 1»: نرد مرتين. أوجد احتمال أن الرمية الأولى لا تزيد على 4 بشرط أن الفرق المطلق بين العددين 2.",
+      "source_pages": 70,
+      "table": {
+       "headers": [
+        "الزوج",
+        "الفرق المطلق",
+        "الرمية الأولى"
+       ],
+       "rows": [
+        [
+         "(1 ; 3)",
+         "2",
+         "1"
+        ],
+        [
+         "(2 ; 4)",
+         "2",
+         "2"
+        ],
+        [
+         "(3 ; 5)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 6)",
+         "2",
+         "4"
+        ],
+        [
+         "(3 ; 1)",
+         "2",
+         "3"
+        ],
+        [
+         "(4 ; 2)",
+         "2",
+         "4"
+        ],
+        [
+         "(5 ; 3)",
+         "2",
+         "5"
+        ],
+        [
+         "(6 ; 4)",
+         "2",
+         "6"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "الأزواج التي فرقها المطلق 2 هي: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2)، (5;3)، (6;4) أي 8 أزواج. ومنها ما رميته الأولى لا تزيد على 4: (1;3)، (2;4)، (3;5)، (4;6)، (3;1)، (4;2) أي 6 أزواج. فالاحتمال الشرطي = 6/8 = 3/4.",
+      "rubric": [
+       {
+        "criterion": "8 أزواج",
+        "points": 2
+       },
+       {
+        "criterion": "6 أزواج",
+        "points": 1
+       },
+       {
+        "criterion": "3/4",
+        "points": 1
+       }
+      ],
+      "explanation": "الشرط|المطلوب"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q57",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q57",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 16 (جدول النوع والنظارة) أوجد احتمال أن تكون الشخص المختارة امرأة تحمل نظارة، ثم احتمال أنها امرأة بشرط أنها تحمل نظارة.",
+      "source_pages": 71,
+      "table": {
+       "headers": [
+        "النوع",
+        "يحمل نظارة",
+        "لا يحمل نظارة",
+        "المجموع"
+       ],
+       "rows": [
+        [
+         "رجل",
+         "800",
+         "600",
+         "1400"
+        ],
+        [
+         "امرأة",
+         "400",
+         "200",
+         "600"
+        ],
+        [
+         "المجموع",
+         "1200",
+         "800",
+         "2000"
+        ]
+       ]
+      },
+      "options": [],
+      "correct_answer": "card(U) = 2000. و P(امرأة ∩ نظارة) = 400/2000 = 1/5. و P(نظارة) = 1200/2000 = 3/5. فـ P(امرأة | نظارة) = (1/5) ÷ (3/5) = 1/3.",
+      "rubric": [
+       {
+        "criterion": "1/5",
+        "points": 2
+       },
+       {
+        "criterion": "1/3",
+        "points": 1
+       }
+      ],
+      "explanation": "الاحتمال المشترك|الشرطي"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q58",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q58",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 17 (10 بيضاء و15 حمراء، سحبان متتاليان بدون إحلال) أوجد احتمال أن تكون الكرتان بيضاوين، ثم احتمال أن تكونا حمراوين.",
+      "source_pages": 72,
+      "options": [],
+      "correct_answer": "عدد الكرات 25. احتمال أن تكون الأولى بيضاء 10/25، وبعدها يبقى 24 كرة منها 9 بيضاء فاحتمال الثانية بيضاء بشرط الأولى بيضاء 9/24، فيكون الاحتمال المشترك (10/25) × (9/24) = 3/20. وبالمثل للكرتين الحمراوين: (15/25) × (14/24) = 7/20.",
+      "rubric": [
+       {
+        "criterion": "3/20",
+        "points": 2
+       },
+       {
+        "criterion": "7/20",
+        "points": 1
+       }
+      ],
+      "explanation": "البيضاوان|الحمراوان"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q59",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q59",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في مثال 18 (100 طالب: 60 إنجليزي، 50 فرنسي، 35 الاثنان) أوجد احتمال أن يدرس الطالب إحدى اللغتين على الأقل.",
+      "source_pages": 72,
+      "options": [],
+      "correct_answer": "P(إنجليزي ∪ فرنسي) = P(إنجليزي) + P(فرنسي) − P(الاثنان) = 0.6 + 0.5 − 0.35 = 0.75، أي 75 طالبًا من 100.",
+      "rubric": [
+       {
+        "criterion": "0.35",
+        "points": 2
+       },
+       {
+        "criterion": "0.75",
+        "points": 1
+       }
+      ],
+      "explanation": "التقاطع|الاتحاد"
+     }
+    },
+    {
+     "question_id": "st3fr-u3-l3-q60",
+     "score": 10,
+     "question": {
+      "id": "st3fr-u3-l3-q60",
+      "type": "open",
+      "difficulty": 4,
+      "difficulty_label": "صعب",
+      "origin": "book",
+      "question": "في «حاول أن تحل 2»: P(A) = 0.7 و P(B) = 0.25 و P(A − B) = 0.45. أوجد P(A | B) و P(B | A) و P(A' | B) و P(A' | B').",
+      "source_pages": 71,
+      "options": [],
+      "correct_answer": "P(A ∩ B) = P(A) − P(A − B) = 0.7 − 0.45 = 0.25. فـ P(A | B) = 0.25 ÷ 0.25 = 1، و P(B | A) = 0.25 ÷ 0.7 = 5/14، و P(A' | B) = 1 − P(A | B) = 0. وأما P(A' | B'): فـ P(B') = 0.75، و P(A ∪ B) = 0.7 + 0.25 − 0.25 = 0.7 فـ P(A' ∩ B') = 1 − 0.7 = 0.3، ومنه P(A' | B') = 0.3 ÷ 0.75 = 0.4.",
+      "rubric": [
+       {
+        "criterion": "0.25",
+        "points": 2
+       },
+       {
+        "criterion": "1 و5/14",
+        "points": 1
+       },
+       {
+        "criterion": "0 و0.4",
+        "points": 1
+       }
+      ],
+      "explanation": "التقاطع|الشرطيان الأولان|الأخيران"
+     }
+    }
+   ]
+  }
+ ]
+}
