@@ -347,6 +347,11 @@ def main():
         last_sync = (sync.stdout.strip().splitlines() or [''])[-1]
         if sync.returncode != 0:
             fail('exam-sync', '%s: نسخة الامتحان مخالفة للبنك (%s)' % (os.path.relpath(path, ROOT), last_sync))
+        # كمان من مسار الملف: content/eg/<grade>/<subject>/termN/<lesson>.json
+        # (دروس كتير مالهاش grade/subject جوه الملف، فبوابة التكرار كانت بتتخطاها)
+        parts = os.path.relpath(path, ROOT).replace(os.sep, '/').split('/')
+        if len(parts) >= 5 and parts[0] == 'content':
+            pairs.add((parts[2], parts[3]))
         print('اتفحص: %s' % os.path.relpath(path, ROOT))
     if SKIPPED_TYPES:
         print('نوع محتوى تاني — متخطى: %d (%s)' % (len(SKIPPED_TYPES), ' · '.join(sorted({c for _,c in SKIPPED_TYPES}))))
@@ -357,12 +362,27 @@ def main():
         proc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/dedupe-cross-lessons.py'),
                                '--grade', str(grade), '--subject', str(subject), '--dry'],
                               cwd=ROOT, capture_output=True, text=True)
-        last = (proc.stdout.strip().splitlines() or [''])[-1]
+        lines = proc.stdout.strip().splitlines()
+        last = (lines or [''])[-1]
         print('dedupe %s/%s: %s' % (grade, subject, last))
         if proc.returncode != 0:
             fail('dedupe', '%s/%s: السكربت فشل (%s)' % (grade, subject, last))
-        if 'مكررة حرفيًا 0' not in last:
-            fail('dedupe', '%s/%s: فيه أسئلة مكررة حرفيًا (%s)' % (grade, subject, last))
+            continue
+        # التكرار اللي بيتحاسب: أي تكرار فيه ملف من الملفات اللي بتتفحص.
+        # تكرار قديم بين دروس مش في الدفعة بيتطبع كتحذير ومش بيفشل الدفعة،
+        # عشان درس ما يتحمّلش غلط درس تاني مالوش علاقة بالشغل الحالي.
+        checked = {os.path.basename(f) for f in files}
+        for line in lines:
+            if not line.startswith('  - '):
+                continue
+            first = line[4:].split('|')[0].strip().split(' ')
+            names = {t for t in first if t.endswith('.json')}
+            origin = line.split('الأصل في')[-1].strip() if 'الأصل في' in line else ''
+            names.add(os.path.basename(origin)) if origin else None
+            if names & checked:
+                fail('dedupe', '%s/%s: %s' % (grade, subject, line[4:].strip()))
+            else:
+                warn('dedupe', '%s/%s (درس برّه الدفعة): %s' % (grade, subject, line[4:].strip()))
 
     if fails:
         print('\nفشل %d بوابة:' % len(fails))
