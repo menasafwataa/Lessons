@@ -13,6 +13,7 @@
      إكمال ≥ ١٢ · مقالي ≥ ٨). عدد أقسام الشرح يطابق بنية الكتاب — تنبيه مش فشل.
   4) شكل الامتحانات: min(10, بنك//10) امتحان · كل امتحان ١٠ أسئلة × ١٠ درجات = ١٠٠ · مفيش سؤال مشترك.
   5) تكرار حرفي بين الدروس (dedupe-cross-lessons --dry) لنفس الصف والمادة.
+  6) نسخة السؤال جوه الامتحانات مطابقة لنسخته في البنك (check-exam-bank-sync).
   6) سبب الاختيار الغلط لازم يوصف الغلط نفسه (tools/check-wrong-option-reason.py):
      ممنوع سبب بيقول «صواب» على اختيار غلط، وممنوع سبب بيقتبس اختيارًا تاني،
      وممنوع سبب فاضي أو أقصر من ٨ حروف، وممنوع سببان متطابقان لاختيارين في سؤال واحد.
@@ -341,6 +342,11 @@ def main():
         # بعض الملفات فيها subject/grade كقاموس أو فاضي — مش مفتاح صالح للتكرار بين الدروس
         if isinstance(grade, (str, int)) and isinstance(subject, (str, int)) and grade and subject:
             pairs.add((str(grade), str(subject)))
+        sync = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/check-exam-bank-sync.py'), path],
+                              cwd=ROOT, capture_output=True, text=True)
+        last_sync = (sync.stdout.strip().splitlines() or [''])[-1]
+        if sync.returncode != 0:
+            fail('exam-sync', '%s: نسخة الامتحان مخالفة للبنك (%s)' % (os.path.relpath(path, ROOT), last_sync))
         print('اتفحص: %s' % os.path.relpath(path, ROOT))
     if SKIPPED_TYPES:
         print('نوع محتوى تاني — متخطى: %d (%s)' % (len(SKIPPED_TYPES), ' · '.join(sorted({c for _,c in SKIPPED_TYPES}))))
