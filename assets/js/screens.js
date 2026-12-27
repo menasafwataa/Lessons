@@ -888,10 +888,25 @@
       '<p class="block-p">كل مستوى امتحان كامل بدرجاته ونسبة نجاحه. النجاح فيه يفتح الذي يليه.</p>' +
       '<div class="levels">';
 
+    // مجموع الامتحان اللي بيتصحح آليًا: السؤال المقالي مش داخل الدرجة (زي splitOpen في quizview)
+    function autoTotalOf(ex, fallback) {
+      if (!ex || !ex.items || !ex.items.length) return fallback;
+      let hasOpen = false, total = 0;
+      ex.items.forEach(function (it) {
+        if (it && it.q && it.q.type === 'open') { hasOpen = true; return; }
+        total += Number(it.score) || 0;
+      });
+      return (hasOpen && total > 0) ? total : fallback;
+    }
+    function autoTotalFor(level, fallback) {
+      const ex = (l.exams || []).filter(function (e) { return !e.extra && Number(e.level) === Number(level); })[0];
+      return autoTotalOf(ex, fallback);
+    }
+
     levelMeta.forEach(function (m) {
       const lv = S.level(l.id, m.level);
       const unlocked = S.isLevelUnlocked(l.id, m.level);
-      const totalScore = m.totalScore || 100;
+      const totalScore = autoTotalFor(m.level, m.totalScore || 100);
       let state = 'locked', label = 'مغلق حتى النجاح في المستوى السابق', btn = 'مقفول';
       if (lv.passed) { state = 'passed'; label = 'نجحت فيه · أفضل نتيجة ' + lv.best + '/' + totalScore; btn = 'أعد'; }
       else if (unlocked) { state = 'open'; label = (lv.tries ? 'أحسن نتيجة ' + lv.best + '/' + totalScore + ' · ' : '') + 'نجاح ' + (m.passPercent || 50) + '٪'; btn = 'ابدأ'; }
@@ -925,7 +940,7 @@
               '<span class="lvl-n">' + (i + 1) + '</span>' +
               '<span class="lvl-t"><b>' + esc(ex.title || ex.label || ('تدريب إضافي ' + (i + 1))) + '</b>' +
               '<span>' + ((ex.items && ex.items.length) || ex.count || 0) + ' سؤال · النجاح ' + (ex.passPercent || ex.pass_percentage || 50) + '٪' +
-              (best && best.best ? ' · أحسن نتيجة ' + best.best + '/' + (ex.totalScore || 100) : '') + '</span></span>' +
+              (best && best.best ? ' · أحسن نتيجة ' + best.best + '/' + autoTotalOf(ex, ex.totalScore || 100) : '') + '</span></span>' +
               '<button class="btn btn-sm btn-ghost" data-act="start-exam" data-id="' + l.id + '" data-l="' + ex.level + '" data-extra="1">ابدأ</button>' +
               '</div>';
           }).join('') +
