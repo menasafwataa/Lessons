@@ -547,7 +547,7 @@
       '<div class="sh-t"><b>' + esc(sub.name) + '</b></div>' +
       (sub.ready ? DR.ring(pct, 64) : '') +
       '<div class="subj-stats">' + (sub.ready
-        ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')
+        ? DR.plural(statsOf(sub).units, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + DR.plural(statsOf(sub).ready, 'درس واحد', 'درسان', 'دروس', 'درس') + ' · ' + DR.plural(statsOf(sub).questions, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + ((statsOf(sub).exams || 0) ? ' · ' + DR.plural(statsOf(sub).exams, 'امتحان واحد', 'امتحانان', 'امتحانات', 'امتحانًا') : '')
         : (sub.plan
             ? 'مش منشور من الأزهر · ' + (((sub.plan.units || []).length) ? DR.plural((sub.plan.units || []).length, 'وحدة واحدة في الخطة', 'وحدتان في الخطة', 'وحدات في الخطة', 'وحدة في الخطة') : 'الخطة بدون وحدات')
             : 'المنهج قيد التجهيز')) + '</div>' +
