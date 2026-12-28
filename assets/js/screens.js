@@ -685,7 +685,9 @@
           ((e.count || e.essayCount) ? DR.plural((e.count || e.essayCount),'سؤال واحد','سؤالان','أسئلة','سؤالًا') : '') + genChip +
           (e.essayCount ? '<span class="past-essay-chip">+ ' + DR.plural(e.essayCount,'سؤال مقالي داخل الورقة','سؤالان مقاليان داخل الورقة','أسئلة مقالية داخل الورقة','سؤالًا مقاليًا داخل الورقة') + '</span>' : '') +
           (e.source ? ' · ' + esc(e.source) : '') + '</span>' +
-          (e.answerNote ? '<span class="past-note">الإجابات مراجَعة وغير منشورة من الوزارة</span>' : '');
+          (e.officialAnswerKey === false
+            ? '<span class="past-note">الإجابات من إعداد البرنامج — مش من الوزارة</span>'
+            : (e.answerNote ? '<span class="past-note">الإجابات مراجَعة وغير منشورة من الوزارة</span>' : ''));
         return openable
           ? '<a class="lesson-row past-row" href="' + href + '">' +
             '<span class="lr-t"><b dir="' + (DR.isLatinText(shownTitle) ? 'ltr' : 'auto') + '"' + (DR.isLatinText(shownTitle) ? ' class="lat-num"' : '') + '>' + esc(shownTitle) + '</b>' + meta + '</span>' +

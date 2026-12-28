@@ -209,6 +209,7 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
+      (Q.exam && Q.exam.keyNote ? '<div class="past-note" style="width:100%;text-align:center;font-size:12px;padding:2px 0 0">' + esc(Q.exam.keyNote) + '</div>' : '') +
       '<div class="qt-meta"><b dir="auto"' + (DR.isLatinText(lesson ? lesson.title : (Q.exam ? Q.exam.title : '')) ? ' class="lat-num"' : '') + '>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + ((q && q.page) ? ' · صفحة ' + DR.arNum(q.page) : '') + '</span></div>' +
       (isExam && Q.endsAt
@@ -436,7 +437,8 @@
           lessonId: '',
           pastArg: arg,
           backTo: backTo,
-          exam: { id: exam.id, title: exam.title, minutes: 0, totalScore: exam.totalMarks || exam.items.length },
+          exam: { id: exam.id, title: exam.title, minutes: 0, totalScore: exam.totalMarks || exam.items.length,
+            keyNote: exam.officialAnswerKey === false ? 'الإجابات من إعداد البرنامج — مش من الوزارة' : '' },
           items: exam.items.map(function (q) { return { q: q, score: Number(q.marks) || 1 }; }),
           essays: (exam.essays || []).map(function (e) { return Object.assign({}, e); })
         });
