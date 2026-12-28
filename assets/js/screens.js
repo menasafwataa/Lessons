@@ -645,7 +645,11 @@
       const pastReal = past.filter(function (e) {
         return e.paperClass !== 'generated_practice' && e.paperClass !== 'ministry_weekly';
       });
-      const pastGen = past.filter(function (e) { return e.paperClass === 'generated_practice'; });
+      // الورقة المولَّدة ما تت عرضش غير لما تتبني كاملة: وقت التحميل بتبان بسؤال واحد
+      // فبتطلع «١ أسئلة» والطالب يحسب البرنامج بايظ. أقل من ٥ أسئلة = مش ورقة.
+      const pastGen = past.filter(function (e) {
+        return e.paperClass === 'generated_practice' && (e.count || 0) >= 5;
+      });
       const pastWeekly = past.filter(function (e) { return e.paperClass === 'ministry_weekly'; });
       function pastSection(list, title, icon, note) {
         if (!list.length) return '';
@@ -829,7 +833,7 @@
       (l.type && l.type !== 'درس' ? '<span class="meta-chip">' + esc(l.type) + '</span>' : '') +
       '</div>' +
       '<div class="lh-prog">' + DR.dots(l.id, totalLevels) +
-      '<span>' + (done ? 'أتممت الدرس 🎉' : 'المستوى ' + cur + ' من ' + totalLevels) + '</span></div>' +
+      (totalLevels > 0 ? '<span>' + (done ? 'أتممت الدرس 🎉' : 'المستوى ' + cur + ' من ' + totalLevels) + '</span>' : '') + '</div>' +
       '</section>';
 
     if (!l.ready) {
