@@ -209,7 +209,6 @@
     let html = '<div class="screen quiz-screen">' +
       '<header class="quiz-top">' +
       '<button class="icon-btn" data-act="quit-quiz" aria-label="خروج">' + DR.icon('x') + '</button>' +
-      (Q.exam && Q.exam.keyNote ? '<div class="past-note" style="width:100%;text-align:center;font-size:12px;padding:2px 0 0">' + esc(Q.exam.keyNote) + '</div>' : '') +
       '<div class="qt-meta"><b dir="auto"' + (DR.isLatinText(lesson ? lesson.title : (Q.exam ? Q.exam.title : '')) ? ' class="lat-num"' : '') + '>' + esc(lesson ? lesson.title : (Q.exam ? Q.exam.title : modeLabel())) + '</b>' +
       '<span>' + esc(modeLabel()) + ' · سؤال ' + (Q.i + 1) + ' من ' + totalQuestions + ((q && q.page) ? ' · صفحة ' + DR.arNum(q.page) : '') + '</span></div>' +
       (isExam && Q.endsAt
@@ -218,6 +217,9 @@
             ? Q.score + ' من ' + (Q.exam ? Q.exam.totalScore : 100)
             : (Q.answers.length ? rightCount + ' صح من ' + Q.answers.length : 'لم تبدأ بعد')) + '</span>') +
       '</header>' +
+      (Q.exam && Q.exam.keyNote
+        ? '<div class="past-note quiz-keynote">' + esc(Q.exam.keyNote) + '</div>'
+        : '') +
       '<div class="qbar"><i style="width:' + pct + '%"></i></div>' +
       (Q.essays && Q.essays.length
         ? '<div class="essay-peek-wrap"><button class="essay-peek" data-act="peek-essays">' + DR.icon('book') +
