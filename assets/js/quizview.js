@@ -438,7 +438,7 @@
           pastArg: arg,
           backTo: backTo,
           exam: { id: exam.id, title: exam.title, minutes: 0, totalScore: exam.totalMarks || exam.items.length,
-            keyNote: exam.officialAnswerKey === false ? 'الإجابات من إعداد البرنامج — مش من الوزارة' : '' },
+            keyNote: exam.officialAnswerKey === false ? (exam.answerNote || 'الإجابات من إعداد البرنامج — مش من الوزارة') : '' },
           items: exam.items.map(function (q) { return { q: q, score: Number(q.marks) || 1 }; }),
           essays: (exam.essays || []).map(function (e) { return Object.assign({}, e); })
         });
