@@ -860,7 +860,8 @@
     training: 'نماذج تدريبية',
     ministry_weekly: 'كتاب الأداءات والتقييمات — تدريب أسبوعي',
     generated_practice: 'تدريب مولَّد من شرح الدرس — ليس من الوزارة',
-    midterm_model: 'نموذج نصف العام'
+    midterm_model: 'نموذج نصف العام',
+    model_exam: 'نماذج امتحانات استرشادية'
   };
   C.pastClassLabel = function (k) { return PAST_CLASS_LABEL[k] || PAST_CLASS_LABEL.training; };
 
@@ -965,7 +966,9 @@
         source: (e.source && (e.source.name || e.source.title)) || e.source_name || '',
         note: e.note || '',
         // ملاحظة مفتاح الإجابة: «الإجابات مراجَعة وغير منشورة من الوزارة» — بتتعرض للطالب
-        answerNote: String(e.answer_key_note || '')
+        answerNote: String(e.answer_key_note || ''),
+        // مفتاح الإجابة مش من الوزارة؟ (الورقة الأصلية بدون إجابات والبانيه كتبها)
+        officialAnswerKey: e.official_answer_key !== false
       };
     });
     term.pastExamsLoaded = true;
